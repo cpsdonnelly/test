@@ -18,10 +18,13 @@ const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[
 const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','espd','erng','etor','eprow']   // SHARP_F in game.js
 // every base weight, and for each of these a slope per fleet feature (limited to +- its range)
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
-const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
-  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0}))))
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
 const SCEN_LIST=(process.env.SCENS||'fleet').split(' ')
+// for every scenario but Fleet Battle (the base), one multiplier per weight: weight#scen = x scales the weight by e^x,
+// x within +-1 (x0.37 to x2.7), starting at 0 so what the base weights learned carries over unchanged
+const SCENW=SCEN_LIST.filter(s=>s!=='fleet').flatMap(s=>Object.keys(SPACE).map(n=>({k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0})))
+const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
+  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW)
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
 if(!isMainThread){
@@ -42,14 +45,21 @@ if(!isMainThread){
       for(let j=0;j<60;j++){b.units.push(copy(pool[Math.floor(rand()*pool.length)]));if(a.buildPts(b)>1000)b.units.pop()}
       if(1000-a.buildPts(b)>50)continue;a.fixAdm(b);if(a.buildWhy(b))continue;if(process.env.DEBUG)console.error(id,a.buildPts(b),b.units.map(u=>u.ships.join('+')).join(' '));return b}
     if(process.env.DEBUG)console.error(id,'DEFAULT');return def}
-  parentPort.on('message',async({minds,weights,match,key,varied,gen,fixed,seat0})=>{try{
-    if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});parentPort.postMessage({build:build(0,gen,seed('cand/'+key))});return}
+  // the first game of a scenario in a worker plays differently from the same seed played later (scenario code that
+  // loads or sets up on first use), so each worker plays one throwaway game of a scenario before any that counts
+  const warmed=new Set()
+  parentPort.on('message',async msg=>{try{if(!msg.gen)for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
+    parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
+  async function pair({minds,weights,match,key,varied,gen,fixed,seat0,only}){
+    if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
     const [L0,L1]=match.split(','),out=[]
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
     for(const side of seat0?[0]:[0,1]){
       for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{})
-      const scen=SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
+      const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
       a.SCENS[scen].limit=1000;a.setup({scen,atk:0,auto:true})
+      // scenarios with their own limits muster through the game's random builder: seed it too, so a seed is a seed
+      Math.random=seed('muster/'+key)
       const r=seed('fleet/'+key),lists=(varied?[build(0,L0,r),build(1,L1,r)]:[a.defaultBuild(0,L0,true),a.defaultBuild(1,L1,true)]).map(copy);if(fixed)lists[0]=copy(fixed);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
       Math.random=seed(key)
       const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0]};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
@@ -58,8 +68,8 @@ if(!isMainThread){
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
     }
-    parentPort.postMessage({score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length})
-  }catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
+    return {score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
+  }
 }else{
   const here=fileURLToPath(import.meta.url),N=+(process.env.WORKERS||4),pool=Array.from({length:N},()=>new Worker(here))
   // play every job (one seeded pair each) across the workers; returns results in job order
@@ -73,7 +83,7 @@ if(!isMainThread){
   const evaluate=(minds,weights,fx)=>run(fx.map(f=>({...f,minds,weights,varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
   try{
-  if(mode==='compare'){const [A,B,pairs,tag,w]=args,r=await evaluate([A,B],w?JSON.parse(w):null,fixtures(tag,+pairs))
+  if(mode==='compare'){const [A,B,pairs,tag,w]=args,fx=fixtures(tag,+pairs).slice(+(process.env.SKIP||0)),r=await evaluate([A,B],w?JSON.parse(w):null,fx);if(process.env.PER)r.forEach((x,i)=>console.error('PAIR',fx[i].key,x.margin))
     const s=stat(r.map(x=>x.score)),v=stat(r.map(x=>x.margin))
     console.log(`${A} vs ${B}: ${r.length*2} games, score ${(100*s.m).toFixed(1)}% ±${(196*s.se).toFixed(1)}, VP margin ${v.m.toFixed(1)} ±${(1.96*v.se).toFixed(1)}`)}
   if(mode==='tune'){
@@ -82,7 +92,7 @@ if(!isMainThread){
     // evaluations a step however many weights. A step moves a weight at most a tenth of its range, so one noisy step
     // can't throw it across the range. The ledger keeps every step; a rerun resumes from its last line.
     const [steps,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
-    let u=rows.length?rows.at(-1).u:PARAMS.map(p=>p.v0/p.scale)
+    let u=PARAMS.map(p=>(rows.length&&p.k in rows.at(-1).weights?rows.at(-1).weights[p.k]:p.v0)/p.scale)
     const val=u=>Object.fromEntries(PARAMS.map((p,i)=>[p.k,+Math.min(p.hi,Math.max(p.lo,u[i]*p.scale)).toFixed(4)]))
     for(let k=rows.length;k<+steps;k++){
       const rnd=seed('spsa/'+k),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(k+1,.101),aK=.03/Math.pow(k+11,.602)

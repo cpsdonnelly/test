@@ -57,6 +57,11 @@ Every weight is its base value, plus a slope for each fleet feature times that f
 
 Features, for both fleets as mustered (`e` prefix = enemy): `car` / `esc` / `tor` / `prow` share of points on carriers / escorts / torpedo ships / armoured prows; `lan` lances' share of the guns; `spd` (average speed − 20) / 10; `rng` (average longest gun − 45) / 30. So one tuned set can fly a torpedo-and-prow Imperial fleet, a Tau Protector carrier-and-missile fleet, a Chaos gun line and an Ork escort swarm differently, and covers builds it has never seen. All slopes start at 0.
 
+## Adapting to the scenario
+Each weight also has a scenario multiplier, learned from the scenario's id alone (the AI never reads the scenario's rules): in scenario X the AI uses weight_i x e^(x_i), where `SHARP['threat#raid']` is x for `threat` in the Raiders. Every x starts at 0 (multiplier 1), so what the Fleet Battle weights learned carries over unchanged, and the tuner moves each x within ±1 (x0.37 to x2.7): a small, transferable change, as intended. Fleet Battle is the base and has none. The tuner adds these for every scenario in `SCENS` except `fleet`.
+
+How it learns the victory condition: the tuning fitness is VP margin / 100 + `WINW` x (score − ½) x 2, so with `WINW=3` a win is worth about 300 VP on top of the VP margin. The multipliers then climb toward whatever wins each scenario. Two limits: a multiplier can only reshape behaviour some weight already controls (say, more caution, more weight on stopping runners); it can't invent a new plan. And a weight whose base is 0 (`ram`, `dfire`, `dsafe`) stays 0 in every scenario until the Fleet Battle tune turns it on.
+
 ## Measured (paired seeds, sides swapped, 1000-pt Fleet Battle, random legal builds)
 | Version | Games | Score | VP margin |
 |---|---|---|---|
@@ -87,7 +92,14 @@ VARIED=1 node sharpbench.mjs holdout 100 /tmp/sharp-tune.ndjson
   - **Cost:** 2 x 14 matchups x pairs x 2 games a step; at 25 pairs, 1,400 games, about 90 s on 4 workers. 400 steps is about 10 hours on 4 workers.
   - **Ledger:** every step is appended; a rerun resumes from the last line. If `fPlus` and `fMinus` stay within `diffSE` of each other for hundreds of steps, there's nothing left to learn at this sample size.
 - `holdout` plays the final weights against the defaults on seeds no step used. Adopt (copy `weights` into the `SHARP` defaults in game.js) only on `"adopt":true`.
-- **Scenarios:** `SCENS="fleet engage raid blockade chance assault bait"` makes each seed draw one. Use it with `WINW=1`, which adds (score − ½) x 2 to the fitness so winning the scenario counts, not only VP. Run a fleet-only tune first, then a scenario tune from its ledger (copy the file).
+- **Scenarios:** `SCENS="fleet engage raid blockade chance assault bait"` makes each seed draw one, and adds the scenario multipliers to the tune. Run the Fleet Battle tune first, then copy its ledger and continue it with scenarios and wins counted; the ledger resumes by weight name, so the new multipliers start at 0 and everything learned carries over:
+  ```
+  cp /tmp/sharp-tune.ndjson /tmp/sharp-scen.ndjson
+  SCENS="fleet engage raid blockade chance assault bait" WINW=3 VARIED=1 WORKERS=8 node sharpbench.mjs tune 800 15 /tmp/sharp-scen.ndjson
+  SCENS="fleet engage raid blockade chance assault bait" WINW=3 VARIED=1 node sharpbench.mjs holdout 60 /tmp/sharp-scen.ndjson
+  ```
+  Steps are numbered on from the copied ledger, so 800 means about 400 more steps after a 400-step Fleet Battle tune.
+- **Reproducibility:** a seed now plays the same game whatever worker or order it runs in, for every scenario. Two bench fixes made that true: scenarios with their own points limits built a fleet before the dice were seeded, and the first game of a scenario in a worker played differently from later ones (each worker now plays one throwaway game per scenario first). Fleet Battles were already reproducible, so the Fleet Battle results below stand; the earlier mixed-scenario rows were noisier than their ± suggests.
 - Start a fresh ledger whenever the sharp code changes.
 
 ## Fleet lists

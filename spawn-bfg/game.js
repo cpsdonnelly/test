@@ -5295,7 +5295,10 @@ function sharpFleet(team){const c=(G.sharpF??={})[team];if(c)return c;
       tor:ships.filter(q=>q.weapons.some(w=>w.torp)).reduce((a,q)=>a+shipPts(q),0)/pts,prow:ships.filter(q=>(q.armorFront||q.armor)>q.armor).reduce((a,q)=>a+shipPts(q),0)/pts}};
   const a=own(team),b=own(1-team),f={...a};for(const k in b)f['e'+k]=b[k];return G.sharpF[team]=f}
 function W(name,team){let v=SHARP[name];if(SHARP_F.some(k=>SHARP[name+'_'+k])){const f=sharpFleet(team);for(const k of SHARP_F)v+=(SHARP[name+'_'+k]||0)*f[k]}
-  const fac=G.ships.find(q=>q.team===team)?.faction;if(fac&&SHARP[name+'@'+fac])v+=SHARP[name+'@'+fac];return Math.max(0,v)}
+  const fac=G.ships.find(q=>q.team===team)?.faction;if(fac&&SHARP[name+'@'+fac])v+=SHARP[name+'@'+fac];
+  // the scenario multiplier: SHARP[name+'#'+scenario] = x scales this weight by e^x (0 = unchanged), learned per
+  // scenario from its id alone, without reading the scenario's rules
+  const x=SHARP[name+'#'+G.scen];if(x)v*=Math.exp(x);return Math.max(0,v)}
 function sharpShields(t){if(t.dead||t.shieldsGone||t.crit.spores)return 0;let n=cystPower62(t,t.shields+((hasUp(t,'kff')||hasUp(t,'kffBig'))&&t.fieldTurn!==G.turn?1:(t.fieldRoll||0)));for(const b of G.blasts)if(Math.hypot(b.x-t.x,b.z-t.z)<t.base+BM+.00001)n--;return Math.max(0,n-clouds47(t)-(t.spd?0:cloudsOn(t)))}
 function sharpDist(dice,p,out=[1]){out=out.slice();for(let i=0;i<dice;i++){out.push(0);for(let j=out.length-1;j>=0;j--)out[j]=(1-p)*out[j]+(j?p*out[j-1]:0)}return out}
 function sharpConv(a,b){const o=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)if(a[i])for(let j=0;j<b.length;j++)o[i+j]+=a[i]*b[j];return o}
