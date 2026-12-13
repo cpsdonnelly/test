@@ -69,3 +69,51 @@ Each one needs owner sign-off, or the rule from the booklet.
 
 ## Not a rules issue, but different from BFG
 `d6()` is `Math.random()` (`game.js:1960`), unseeded. Spawn's replay records positions rather than re-rolling dice, so it doesn't break its own replay, but games can't be reproduced from a seed the way BFG's golden games are.
+
+# Phase 2: faction rules, scenarios, campaign
+
+Same snapshot (Spawn commit 898b41e). Rules authority: `BFG/bfgxr/rules`.
+
+## Rule mistakes found
+
+1. **Mark of Slaanesh only applies to command checks.** `slaNear` (`game.js:1541`) is used only in `cmdLd` (`game.js:2094`). XR 07 gives enemy ships within 15cm -1 Ld, so it also belongs in disengage tests (`game.js:2904`) and other Ld tests. BFG applies it in `disengage.py:307`, `refits.py:267` and `movement.py:950`.
+2. **Ork Magno-Tracktor Beams work on crippled ships** (`game.js:3489`, no crippled check). XR 11: "Crippled vessels cannot use them."
+3. **Ork Grabbin' Klaws work on crippled ships** (`game.js:3118`). XR 11: "Crippled ships cannot use grabbin' klaws."
+4. **Disciplined Crew and Elite Command Crew only help command checks.** Both are used only inside the command check (`game.js:3201`, `game.js:3208`). Appendix 2 says "leadership test or command check", so disengage, warp rift, asteroid and standby tests should be able to use them too.
+
+## Minor or open readings
+
+- **Mark of Chaos Undivided is spent automatically** at the first command check where the marked ship's Ld is higher (`game.js:3198`). The rule makes it the player's choice, and it may also be used before a Ld test.
+- **Blockade Run escort scoring.** Spawn scores an escaped squadron in proportion to the ships that escaped (`u.pts * escaped / len`, in `vp()` near `game.js:5745`) and never applies the 25% crippled rate to a squadron. BFG scores each escort separately (`scenarios.py:2310-2321`). The book says capital ships and escort squadrons score 100% if not crippled, else 25%, which neither engine does for a squadron that lost under half its ships. Low confidence in which reading the owner wants.
+- **Renown for raids outside "war" mode.** In the solo register without a war, a raid win gives +2 like a battle (`game.js:1280`). XR 15 gives +1 for a raid. The war mode (`tour89`, `game.js:1268`) does it right.
+- **Commander promotions are not implemented.** The renown promotion tables (rank, Ld, re-rolls, Marks, Gifts) are not used; the commander is bought from the list as in a one-off game.
+
+## Checked and correct
+
+Factions:
+- Leadership tables for Mechanicus, Astartes, Orks, Eldar and Dark Eldar; Grey Knights on the Astartes table, other Inquisition ships on the default one.
+- Imperial: Emperor/Oberon +1 Ld, Apocalypse lance overload, Dauntless-type +D6 on All Ahead Full.
+- Chaos: Marks of Khorne, Nurgle and Tzeentch; Chaos boarding bonus.
+- Space Marines: bombardment cannon 4+ to hit and crit on 4+, raids and elite boarding modifiers.
+- Orks: turrets 5+, 'Ere We Go!, +3D6 AAF, Mob Rule cap of 8, Zzapp, Killkannon, Fighta-Bommerz, Big Mek.
+- Eldar: holofields, turrets, ordnance against Eldar, Pulsar Lock On re-roll, fragility, asteroids, warp rift -2 Ld.
+- Tyranids: navigation Ld 10, boarding, raids, spore cysts. Necrons: power conservation, awakened VP, star pulse and nightmare field limits, AAF D6x10.
+- Tau: tracking systems 20cm/10cm; missile strength loss follows BFG's owner ruling.
+- Dark Eldar: raids and crew bonuses. Phantom lances are not implemented, but no ship in Spawn's roster carries them.
+
+Scenarios:
+- Turn limits, forces and first turn for the booklet scenarios, with Planetary Assault's 10-turn cap already listed as a Spawn choice.
+- Cruiser Clash damage scoring, Line Breaker defence, Space Assault station, Convoy 100/50.
+- Raiders and Rearguard -1 Ld for D6 turns; Ambush no orders or disengaging.
+- Surprise Attack: D3 on alert, standby restrictions, wake-up Ld test with no special orders that turn, planetary defences.
+- Exterminatus: Armageddon weapon 4+, virus bombs 3+ for battle barges and Inquisitorial Cruisers with torpedoes (booklet 04), patrol arrival 5+/4+/3+ by speed.
+- Alien Intervention: 2D6 against D6 for first turn, ally arrival 4+/3+/2+/2+/auto, eight turns.
+- Navigate the Storm: 750 against 1000, lost attackers return on 2+ within 20cm.
+- Warp Storm: Ld test for disengaged ships. Domination: 15cm control, contested scores nothing, first to 10.
+
+Campaign:
+- Renown table in war mode, including the bigger-fleet and higher-renown bonuses; minimum 1.
+- Ship experience: 2D6 over Ld, Ld 6-7 must take Ld, crippled -1 Ld to a minimum of 6, destroyed ships reset to Ld 6 with no skills or refits, escorts crippled at 50% losses.
+- Crew skill pools match the Imperial and Xenos tables.
+- System repair table, including penal worlds' D6-x with a minimum of 1.
+- Appeals: number by renown (1/2/3/4), up to two of each type, reinforcements 2+, refits 4+, refit category 1-2 ship / 3-4 engine / 5-6 weapon, +10% points per refit.
