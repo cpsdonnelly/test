@@ -11,7 +11,8 @@
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,appendFileSync} from 'node:fs'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
-const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh').split(' ')
+const mega=process.env.SHARP922==='1'
+const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh'+(mega?' greentide,crusade crusade13,explorator armageddon,harvest bastion,hivefleet incursion,corsair banisher,bakka':'')).split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
 const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5}   // keep in step with SHARP in game.js
 const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[-2,2],edge:[0,3],flee:[0,2],reroll:[0,1.5],board:[0,3],grip:[0,2],ram:[0,3],dfire:[-.2,.2],dsafe:[0,.2],lead:[0,1.5],obj:[0,3],run:[0,2]}
@@ -19,7 +20,9 @@ const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','esp
 // every base weight, and for each of these a slope per fleet feature (limited to +- its range)
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
-const SCEN_LIST=(process.env.SCENS||'fleet').split(' ')
+// every scenario in the game (SCENS=all); a worker checks this against the game's own SCENS and stops if one is missing
+const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden'.split(' ')
+const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet').split(' ')
 // one multiplier per weight per scenario (Fleet Battle included: no scenario is the default), weight#scen = x scales the
 // weight by e^x. Only products are ever observed (double a weight, halve its multipliers: the same games), so after
 // every tuning step each weight's x are re-centred to sum to zero across the scenarios and the mean moves into the
@@ -39,38 +42,78 @@ if(!isMainThread){
   const patch=(a,b)=>{if(!src.includes(a))throw Error('game.js changed: cannot patch '+a);src=src.replace(a,b)}
   patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
   patch('function newGame() {','function newGame() { clock=0;')
-  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP};export function setup(g){G=g}')
+  if(mega){
+    // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
+    patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
+  }
+  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
+  if(mega){
+    if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(BASE).some(k=>BASE[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
+  }
+  {const miss=Object.keys(a.SCENS).filter(s=>!ALL_SCENS.includes(s));if(miss.length)throw Error('new scenarios not in ALL_SCENS: '+miss.join(' '))}
   const base={...a.SHARP},copy=x=>JSON.parse(JSON.stringify(x))
   // a random legal build of list id near 1000 points (after curriculum.mjs's draw): the list's own units and fresh
   // single hulls and escort groups, drawn until full, checked by the game's own muster rules; the default if none fits
-  function build(team,id,rand){const def=a.defaultBuild(team,id,true),L=a.LISTS[id];
+  // a random legal build of list id at this side's points limit in the scenario (1000 in a Fleet Battle)
+  function build(team,id,rand){const lim=a.LIMIT_(team);if(!(lim>0))return null;let def;try{def=a.defaultBuild(team,id,true)}catch{return null}const L=a.LISTS[id],tol=Math.max(50,lim*.05);
     for(let t=0;t<300;t++){const b=copy(def);delete b.owner;b.rank=0;b.units=[];b.adm=null;b.cmd=true
       const pool=def.units.concat(L.ships.filter(h=>!a.isEsc(h)).map(h=>({ships:[h]})));for(const h of L.ships)if(a.isEsc(h))pool.push({ships:Array((L.esc?.[0]||2)+Math.floor(rand()*3)).fill(h)})
-      for(let j=0;j<60;j++){b.units.push(copy(pool[Math.floor(rand()*pool.length)]));if(a.buildPts(b)>1000)b.units.pop()}
-      if(1000-a.buildPts(b)>50)continue;a.fixAdm(b);if(a.buildWhy(b))continue;if(process.env.DEBUG)console.error(id,a.buildPts(b),b.units.map(u=>u.ships.join('+')).join(' '));return b}
+      for(let j=0;j<60;j++){b.units.push(copy(pool[Math.floor(rand()*pool.length)]));if(a.buildPts(b)>lim)b.units.pop()}
+      if(lim-a.buildPts(b)>tol)continue;a.fixAdm(b);if(a.buildWhy(b))continue;if(process.env.DEBUG)console.error(id,a.buildPts(b),b.units.map(u=>u.ships.join('+')).join(' '));return b}
     if(process.env.DEBUG)console.error(id,'DEFAULT');return def}
   // the first game of a scenario in a worker plays differently from the same seed played later (scenario code that
   // loads or sets up on first use), so each worker plays one throwaway game of a scenario before any that counts
+  const bank=new Map()
+  function muster922(team,id,r,scen){
+    if(scen==='chance')return a.defaultBuild(team)
+    const cap=a.LIMIT_(team)
+    // Construct the pool from the intended faction even when the scenario's points differ from Fleet Battle.
+    const before=a.G;a.setup({scen:'fleet',auto:true,atk:0});const def=a.defaultBuild(team,id,true);a.setup(before)
+    const L=a.LISTS[id],key=[scen,team,id,cap].join('/');if(!bank.has(key)){
+      const v=[],seen=new Set(),rnd=seed('rosters922/'+key),pick=a=>a[Math.floor(rnd()*a.length)]
+      const pool=def.units.concat(L.ships.filter(h=>!a.isEsc(h)).map(h=>({ships:[h]})))
+      for(const h of L.ships)if(a.isEsc(h))for(let size=L.esc?.[0]||2;size<=Math.min(6,L.esc?.[1]||6);size++)pool.push({ships:Array(size).fill(h)})
+      for(let t=0;t<240&&v.length<24;t++){
+        const b=copy(def);delete b.owner;b.rank=0;b.units=[];b.adm=null;b.cmd=cap>=750||rnd()<.3
+        for(let i=0;i<35;i++){b.units.push(pick(pool));const pts=a.buildPts(b);if(pts>cap)b.units.pop();if(pts===cap)break}
+        if(!b.units.length||cap-a.buildPts(b)>50)continue
+        const z=JSON.stringify(b.units);if(seen.has(z))continue;b.units=copy(b.units);a.fixAdm(b);if(a.buildWhy(b))continue;seen.add(z);v.push(b)
+      }
+      if(!v.length&&cap===1000&&!a.buildWhy(def))v.push(def)
+      bank.set(key,v)
+      if(process.env.CHECK922)console.log('MUSTER',key,v.length)
+    }
+    const v=bank.get(key);if(!v.length)throw Error('no legal roster '+key);return copy(v[Math.floor(r()*v.length)])
+  }
   const warmed=new Set()
   parentPort.on('message',async msg=>{try{if(!msg.gen)for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
-  async function pair({minds,weights,match,key,varied,gen,fixed,seat0,only}){
+  async function pair({minds,weights,match,key,varied,gen,fixed,seat0,only,seat922}){
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
     const [L0,L1]=match.split(','),out=[]
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
-    for(const side of seat0?[0]:[0,1]){
+    for(const side of seat922!=null?[seat922]:seat0?[0]:[0,1]){
       for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{})
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
-      a.SCENS[scen].limit=1000;a.setup({scen,atk:0,auto:true})
+      a.SCENS.fleet.limit=1000;a.SCENS[scen].limit=1000;a.setup({scen,atk:0,auto:true})
       // scenarios with their own limits muster through the game's random builder: seed it too, so a seed is a seed
       Math.random=seed('muster/'+key)
-      const r=seed('fleet/'+key),lists=(varied?[build(0,L0,r),build(1,L1,r)]:[a.defaultBuild(0,L0,true),a.defaultBuild(1,L1,true)]).map(copy);if(fixed)lists[0]=copy(fixed);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
+      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r):a.defaultBuild(t,id,true)}catch{}
+        // a scenario that fixes a side's faction or points (the muster check refuses the list): that side flies the
+        // scenario's own fleet, so every scenario trains, and the list search skips the seed (below)
+        if(!(a.LIMIT_(t)>0)){own[t]=true;return {team:t,cmd:false,units:[],adm:null}}   // a side with no points (Pelucidar's Orks arrive by the scenario's own rules)
+        if(!b||(b.team=t,a.buildWhy(b))){b=a.defaultBuild(t,null,true);own[t]=true}if(b.list!==id)own[t]=true;return b}).map(copy);   // the scenario chose this side's fleet (Cruiser Clash's fixed cruisers and the like)
+      if(fixed){const f=copy(fixed);f.team=0;if(a.buildWhy(f))return {skip:true};lists[0]=f}if(fixed)lists[0]=copy(fixed);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
+      if(mega){for(const [i,b] of lists.entries()){
+        const why=a.buildWhy(b);if(why&&!own[i]||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)
+      }}
       Math.random=seed(key)
       const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0]};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
       if(!B.done)throw Error('unfinished '+key)
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
+      if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
     }
     return {score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
@@ -88,6 +131,14 @@ if(!isMainThread){
   const evaluate=(minds,weights,fx)=>run(fx.map(f=>({...f,minds,weights,varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
   try{
+  if(mode==='pools'){
+    for(const only of SCEN_LIST){const jobs=fixtures('pool922',1).map(f=>({...f,minds:['sharp','heur'],varied:true,only}));await run(jobs);console.log('ok',only)}
+  }
+  async function gothic(k,weights,ledger){
+    const jobs=[];for(let j=0;j<20;j++)for(const bot of ['normal','default','tuned'])jobs.push({match:'gothic,gothic',key:'control922/'+k+'/'+j,minds:[bot==='normal'?'heur':'sharp','heur'],weights:bot==='tuned'?weights:null,seat922:j%2,only:'fleet',varied:false})
+    const res=await run(jobs);const wdl=[0,1,2].map(i=>[1,.5,0].map(score=>res.filter((q,j)=>j%3===i&&q.score===score).length).join('-'))
+    const row={games:k*2000,normal:wdl[0],stock:wdl[1],sharp:wdl[2]};appendFileSync(ledger+'.checks',JSON.stringify({...row,res})+'\n');console.log('CHECKPOINT',JSON.stringify(row))
+  }
   if(mode==='compare'){const [A,B,pairs,tag,w]=args,fx=fixtures(tag,+pairs).slice(+(process.env.SKIP||0)),r=await evaluate([A,B],w?JSON.parse(w):null,fx);if(process.env.PER)r.forEach((x,i)=>console.error('PAIR',fx[i].key,x.margin))
     const s=stat(r.map(x=>x.score)),v=stat(r.map(x=>x.margin))
     console.log(`${A} vs ${B}: ${r.length*2} games, score ${(100*s.m).toFixed(1)}% ±${(196*s.se).toFixed(1)}, VP margin ${v.m.toFixed(1)} ±${(1.96*v.se).toFixed(1)}`)}
@@ -105,7 +156,10 @@ if(!isMainThread){
     // evaluations a step however many weights. A step moves a weight at most a tenth of its range, so one noisy step
     // can't throw it across the range. The ledger keeps every step; a rerun resumes from its last line.
     const [steps,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
+    if(mega&&(+pairs!==25||MATCHES.length!==20||process.env.VARIED!=='1'))throw Error('fixture count')
+    if(mega&&rows.length&&rows.length%10===0&&(!existsSync(ledger+'.checks')||JSON.parse(readFileSync(ledger+'.checks','utf8').trim().split('\n').at(-1)).games<rows.length*2000))await gothic(rows.length,rows.at(-1).weights,ledger)
     let u=PARAMS.map(p=>(rows.length&&p.k in rows.at(-1).weights?rows.at(-1).weights[p.k]:p.v0)/p.scale)
+    if(mega&&rows.length&&rows.at(-1).u.length===u.length)u=rows.at(-1).u
     const val=u=>Object.fromEntries(PARAMS.map((p,i)=>[p.k,+Math.min(p.hi,Math.max(p.lo,u[i]*p.scale)).toFixed(4)]))
     for(let k=rows.length;k<+steps;k++){
       const rnd=seed('spsa/'+k),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(k+1,.101),aK=.03/Math.pow(k+11,.602)
@@ -114,12 +168,15 @@ if(!isMainThread){
       u=u.map((x,i)=>{const p=PARAMS[i],n=x+Math.max(-.1,Math.min(.1,aK*(fp-fm)/(2*c*d[i])));return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
       u=centre(u)
       const row={k,fPlus:+(fp*100).toFixed(1),fMinus:+(fm*100).toFixed(1),diffSE:+(diff.se*100).toFixed(1),weights:val(u),u}
-      appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE}))}
+      if(mega){row.trainingGames=2000*(k+1);row.scenarios=SCEN_LIST;row.winWeight=WINW;row.scores=[plus,minus].map(r=>stat(r.map(x=>x.score)).m);if(!u.every(Number.isFinite)||!Number.isFinite(row.diffSE))throw Error('nonfinite step')}
+      appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE,scores:row.scores}))
+      if(mega&&(k+1)%10===0)await gothic(k+1,row.weights,ledger)}
     console.log('weights',JSON.stringify(val(u)))}
   if(mode==='holdout'){
     // the tuned weights against the defaults on seeds no generation used; adopt only if the gain holds here
-    const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).weights,fx=fixtures('holdout',+pairs)
+    const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).weights,fx=fixtures(mega?'blind922':'holdout',+pairs)
     const [d0,d1]=[await evaluate(['sharp','heur'],null,fx),await evaluate(['sharp','heur'],w,fx)],d=stat(d1.map((x,i)=>100*(fit(x)-fit(d0[i]))))
+    if(mega){writeFileSync(ledger+'.blind',JSON.stringify({fx,d0,d1}));console.log('paired score delta',stat(d1.map((x,i)=>x.score-d0[i].score)))}
     const s=k=>stat(k.map(x=>x.score)).m*100
     console.log(JSON.stringify({weights:w,defaultScore:+s(d0).toFixed(1),tunedScore:+s(d1).toFixed(1),marginGain:+d.m.toFixed(2),se:+d.se.toFixed(2),adopt:d.m>2*d.se}))}
   if(mode==='build'){
@@ -132,12 +189,12 @@ if(!isMainThread){
     let field=(await run(Array.from({length:+cands},(_,i)=>({gen:list,key:list+'/'+i})))).map((r,i)=>({i,build:r.build,fit:0,n:0}))
     for(let round=0,p=+pairs;field.length>1;round++,p*=2){
       for(const c of field){const fx=opp.flatMap(o=>Array.from({length:p},(_,j)=>({match:list+','+o,key:'build'+round+'/'+o+'/'+j})))
-        const r=await run(fx.map(f=>({...f,minds:['sharp','sharp'],weights,varied:true,seat0:true,fixed:c.build})));c.fit=stat(r.map(fit)).m;c.n=r.length}
+        const r=(await run(fx.map(f=>({...f,minds:['sharp','sharp'],weights,varied:true,seat0:true,fixed:c.build})))).filter(x=>!x.skip);c.fit=r.length?stat(r.map(fit)).m:-1e9;c.n=r.length}
       field.sort((a,b)=>b.fit-a.fit);appendFileSync(out,JSON.stringify({round,pairs:p,field:field.map(c=>({i:c.i,fit:+c.fit.toFixed(3),units:c.build.units.map(u=>u.ships.join('+'))}))})+'\n')
       console.log('round',round,field.map(c=>c.i+':'+c.fit.toFixed(2)).join(' '));field=field.slice(0,Math.ceil(field.length/2))}
     const best=field[0],fx=opp.flatMap(o=>Array.from({length:+pairs*4},(_,j)=>({match:list+','+o,key:'buildfinal/'+o+'/'+j})))
     const job=f=>({...f,minds:['sharp','sharp'],weights,varied:true,seat0:true})
-    const [rb,rd]=[await run(fx.map(f=>({...job(f),fixed:best.build}))),await run(fx.map(f=>({...job(f),gen:undefined})))]
+    let [rb,rd]=[await run(fx.map(f=>({...job(f),fixed:best.build}))),await run(fx.map(f=>({...job(f),gen:undefined})))];const ok=rb.map(x=>!x.skip);rb=rb.filter((x,i)=>ok[i]);rd=rd.filter((x,i)=>ok[i])
     const d=stat(rb.map((x,i)=>100*(fit(x)-fit(rd[i]))))
     // rd plays a random build each seed (varied), so this is the winner against the average random build
     const row={final:true,i:best.i,units:best.build.units.map(u=>u.ships.join('+')),gainVsRandom:+d.m.toFixed(2),se:+d.se.toFixed(2),better:d.m>2*d.se}

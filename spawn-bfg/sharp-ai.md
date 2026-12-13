@@ -98,11 +98,11 @@ VARIED=1 node sharpbench.mjs holdout 100 /tmp/sharp-tune.ndjson
   - **Cost:** 2 x 14 matchups x pairs x 2 games a step; at 25 pairs, 1,400 games, about 90 s on 4 workers. 400 steps is about 10 hours on 4 workers.
   - **Ledger:** every step is appended; a rerun resumes from the last line. If `fPlus` and `fMinus` stay within `diffSE` of each other for hundreds of steps, there's nothing left to learn at this sample size.
 - `holdout` plays the final weights against the defaults on seeds no step used. Adopt (copy `weights` into the `SHARP` defaults in game.js) only on `"adopt":true`.
-- **Scenarios:** `SCENS="fleet engage raid blockade chance assault bait"` makes each seed draw one, and adds the scenario multipliers to the tune. Run the Fleet Battle tune first, then copy its ledger and continue it with scenarios and wins counted; the ledger resumes by weight name, so the new multipliers start at 0 and everything learned carries over (the weights then drift from Fleet Battle values toward the common factor of all the scenarios):
+- **Scenarios:** `SCENS=all` plays every one of the game's 30 scenarios (each seed draws one) and adds the scenario multipliers to the tune; `SCENS="raid blockade ..."` picks a subset. Each side musters at its own points limit in that scenario (Raiders 500 against 1000, and so on). Where a scenario fixes a side's faction or fleet (Craftworld Assault's Eldar, the Daemon Blockade's Chaos, Parol's Bait's Orks, Cruiser Clash's cruisers, Pelucidar's Ork arrivals), that side flies the scenario's own fleet, so every scenario trains. A worker stops with an error if the game gains a scenario `ALL_SCENS` doesn't list. Run the Fleet Battle tune first, then copy its ledger and continue it with scenarios and wins counted; the ledger resumes by weight name, so the new multipliers start at 0 and everything learned carries over (the weights then drift from Fleet Battle values toward the common factor of all the scenarios):
   ```
   cp /tmp/sharp-tune.ndjson /tmp/sharp-scen.ndjson
-  SCENS="fleet engage raid blockade chance assault bait" WINW=3 VARIED=1 WORKERS=8 node sharpbench.mjs tune 800 15 /tmp/sharp-scen.ndjson
-  SCENS="fleet engage raid blockade chance assault bait" WINW=3 VARIED=1 node sharpbench.mjs holdout 60 /tmp/sharp-scen.ndjson
+  SCENS=all WINW=3 VARIED=1 WORKERS=8 node sharpbench.mjs tune 800 15 /tmp/sharp-scen.ndjson
+  SCENS=all WINW=3 VARIED=1 node sharpbench.mjs holdout 60 /tmp/sharp-scen.ndjson
   ```
   Steps are numbered on from the copied ledger, so 800 means about 400 more steps after a 400-step Fleet Battle tune.
 - **Reproducibility:** a seed now plays the same game whatever worker or order it runs in, for every scenario. Two bench fixes made that true: scenarios with their own points limits built a fleet before the dice were seeded, and the first game of a scenario in a worker played differently from later ones (each worker now plays one throwaway game per scenario first). Fleet Battles were already reproducible, so the Fleet Battle results below stand; the earlier mixed-scenario rows were noisier than their ± suggests.
@@ -113,6 +113,8 @@ VARIED=1 node sharpbench.mjs holdout 100 /tmp/sharp-tune.ndjson
 VARIED=1 node sharpbench.mjs build gothic 32 4 /tmp/gothic-lists.ndjson
 ```
 Races 32 random legal builds of a list with the sharp mind flying both sides, so only the list differs. Opponents are the second lists of the `MATCHES` entries that start with this list (set `MATCHES` to choose them), each seed with a random build. Each round the better half plays twice the pairs on fresh seeds; the winner then plays against random builds on fresh seeds and reports `gainVsRandom` ± `se`. The ledger keeps every round with the units. Run it after the tuning batch (so the pilot can fly carriers and torpedoes well), and treat it as advice for the AI's own list choice and for players, never as a points change. At 32 candidates and 4 pairs, about 2,000 games per opponent list.
+
+With `SCENS=all` the list search plays its candidates in every scenario where the list is legal at 1000 points; seeds that draw a scenario with other points or a fixed faction are skipped for the candidate and its comparison alike (a 1000-point list can't fly there). Searching lists for those scenarios would need candidates drawn at their limits: not built yet.
 
 ## Known limits
 - Fitness is measured against Normal. Weights tuned only against Normal can learn to exploit it: before adopting, also `compare` the tuned weights against `sharp` at the defaults.

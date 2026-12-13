@@ -63,14 +63,15 @@ achievements:
   build0: {"name": "Wolfpack Tactics Expert", "description": "Win five times with at least 75% escort points.", "trophy": "trophies/build0.json"}
   build1: {"name": "Carrier Tactics Expert", "description": "Win five times with at least 75% of points in ships with two or more launch bays.", "trophy": "trophies/build1.json"}
   build2: {"name": "Ship of the Line Expert", "description": "Win five times with 75% or more capital ship points and at least 75% of hulls without bays.", "trophy": "trophies/build2.json"}
-  kill0: {"name": "Gunnery Master", "description": "Destroy 100 enemy ships with direct fire.", "trophy": "trophies/kill0.json"}
-  kill1: {"name": "Missile Massacre", "description": "Destroy 100 enemy ships with torpedoes or missiles.", "trophy": "trophies/kill1.json"}
-  kill2: {"name": "Boarding Party", "description": "Destroy 100 enemy ships with assault boats.", "trophy": "trophies/kill2.json"}
-  kill3: {"name": "Death from Above", "description": "Destroy 100 enemy ships with bombers.", "trophy": "trophies/kill3.json"}
-  kill4: {"name": "Silent Hunter", "description": "Destroy 100 enemy ships with mines.", "trophy": "trophies/kill4.json"}
+  kill0: {"name": "Gunnery Master", "description": "Destroy 10 enemy ships with direct fire.", "trophy": "trophies/kill0.json"}
+  kill1: {"name": "Missile Massacre", "description": "Destroy 10 enemy ships with torpedoes or missiles.", "trophy": "trophies/kill1.json"}
+  kill2: {"name": "Boarding Party", "description": "Destroy 10 enemy ships with assault boats, teleport attacks, boarding torpedoes or boarding actions.", "trophy": "trophies/kill2.json"}
+  kill3: {"name": "Death from Above", "description": "Destroy 10 enemy ships with bombers.", "trophy": "trophies/kill3.json"}
+  kill4: {"name": "Every ship is a minesweeper... once", "description": "Destroy 10 enemy ships with mines.", "trophy": "trophies/kill4.json"}
+  kill5: {"name": "Hold On to Your Butts", "description": "Destroy 10 enemy ships in ramming attacks.", "trophy": "trophies/kill5.json"}
   sacrifice: {"name": "No Sacrifice is too great", "description": "Win a scenario despite finishing behind on victory points.", "trophy": "trophies/sacrifice.json"}
   woops: {"name": "Woops!", "description": "Hit a friendly ship with your own torpedoes.", "trophy": "trophies/woops.json"}
-  campaign_chaos: {"name": "The First Seal", "description": "Capture the primary enemy’s last campaign system as Chaos.", "trophy": "trophies/war_chaos_chaos.json"}
+  campaign_chaos: {"name": "For the Glory of Chaos!", "description": "Capture the primary enemy’s last campaign system as Chaos.", "trophy": "trophies/war_chaos_chaos.json"}
   campaign_navy: {"name": "By Admiralty Order", "description": "Capture the primary enemy’s last campaign system as Imperial Navy.", "trophy": "trophies/war_navy_navy.json"}
   campaign_mech: {"name": "The Omnissiah Provides", "description": "Capture the primary enemy’s last campaign system as Adeptus Mechanicus.", "trophy": "trophies/war_mech_mech.json"}
   campaign_necron: {"name": "The Long Awakening", "description": "Capture the primary enemy’s last campaign system as Necrons.", "trophy": "trophies/war_necron_necron.json"}

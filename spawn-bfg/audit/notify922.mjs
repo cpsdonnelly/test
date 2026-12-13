@@ -1,0 +1,2 @@
+// Wait for a completed, durable checkpoint or worker exit; never trigger training.
+import {watch,existsSync,readFileSync} from 'node:fs';const n=+process.argv[2],file='sharp922.ndjson.checks';const w=watch('.',check);function check(){const rows=(existsSync(file)?readFileSync(file,'utf8'):'').split('\n').slice(0,-1);if(rows.length>=n||existsSync('exit922')){console.log(rows[n-1]?.split(',"res":')[0]??'training ended');w.close()}}check()

@@ -1,6 +1,6 @@
 import {citations} from './citations.js'
-import {grant,seedCarrier} from './honours.js'
-export const schema={next:'time',watch:'time',career87:'bool',admiral:'bool',yards:'bool',rival:'bool',issued:'u8',flags:'u8[256]',pending:'bool',elo:'u32',buildWins:'u32[3]',kills:'u32[5]',wins:'u32',factions:'u32[12]',last:'u32',foe:'u32'}
+import {grant,seedCarrier,checkKills} from './honours.js'
+export const schema={next:'time',watch:'time',career87:'bool',admiral:'bool',yards:'bool',rival:'bool',issued:'u8',flags:'u8[256]',pending:'bool',elo:'u32',buildWins:'u32[3]',kills:'u32[5]',rams:'u32',wins:'u32',factions:'u32[12]',last:'u32',foe:'u32'}
 // Only add creators verified by Spawn's player mods catalogue.
 const modAuthors=[]
 // 1 earned, 2 submitted, 3 acknowledged. Retry interrupted submissions on entry.
@@ -12,7 +12,7 @@ export function step(){
   if(t.player===me&&seedCarrier())grant(r,'virus')
   if(t.player===me&&modAuthors.includes(me.name))grant(r,'modder')
   const enter=!checked.has(t);checked.add(t)
-  const state=r; if(enter){state.next=0;state.watch=0}
+  const state=r; if(enter){checkKills(r);state.next=0;state.watch=0}
   const active=new Set()
   for(const a of having('honours','player'))if(a.player===t.player){
    const j=a.honours,i=j.slot?j.slot-1:citations.indexOf(j.name)

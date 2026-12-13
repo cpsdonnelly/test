@@ -1,3 +1,21 @@
+f70dcde 2026-12-13 20:24:44 +0000 Claude sharpbench: SCENS=all trains on all 30 scenarios (scenario points limits, scenario-fixed fleets, list search skips illegal seeds); sharp volley for squadron-less ships
+4a0740b 2026-12-13 20:23:17 +0000 savi edited gothic933 results
+17be34b 2026-12-13 20:23:12 +0000 platform edited architecture
+18d0312 2026-12-13 20:18:54 +0000 Spawn refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+9e56bf2 2026-12-13 20:16:14 +0000 savi changed muster933
+1363748 2026-12-13 20:16:13 +0000 savi edited muster933
+85b95c2 2026-12-13 08:09:39 +0000 platform edited architecture
+6e2455e 2026-12-13 08:04:34 +0000 savi A silver ram with curling gilt horns for ten ramming kills
+ffdbf36 2026-12-13 07:56:14 +0000 savi changed medallist and 1 more
+d87ef83 2026-12-13 07:51:02 +0000 savi Keep existing kill totals, award at ten on entry and count boarding, teleport and ram finishers
+bf47cc7 2026-12-13 07:51:02 +0000 savi Six destruction trophies at ten kills, including ramming, plus For the Glory of Chaos!
+27d3fea 2026-12-13 07:32:37 +0000 platform edited architecture
+7a3899b 2026-12-13 07:26:07 +0000 savi edited notify922, score922 and sharp922
+6052e6c 2026-12-13 07:26:02 +0000 savi Checkpoint Sharp against stock Sharp and Normal on fresh mirrored Gothic fleets
+1aa959a 2026-12-13 07:25:43 +0000 savi edited launch922
+0cd5af4 2026-12-13 07:25:10 +0000 savi edited sharp922
+8ccb399 2026-12-13 07:24:11 +0000 savi edited review921
+e268bfd 2026-12-13 07:23:38 +0000 savi Crew choices for Warp Storm, Jink, guidance and materialising. Correct raid renown
 b1472fd 2026-12-13 07:16:20 +0000 Claude Sharp AI: bold and dfire are signed (either direction), with additive sum-to-zero scenario offsets
 59dcfca 2026-12-13 07:10:07 +0000 Claude Sharp tuner: scenario multipliers sum to zero per weight, the mean folded into the weight (no default scenario)
 f269b18 2026-12-13 07:08:21 +0000 Claude Sharp AI: per-scenario weight multipliers learned from the scenario id; bench: seeded musters, per-scenario warm-up, ledger resumes by weight name

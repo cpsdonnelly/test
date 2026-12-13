@@ -18,6 +18,16 @@ export function settle(B){const a=B.books[B.side].online,t=B.books[1-B.side],b=t
  if(friend(t.player))grant(r,'friend');if(!w)return;qualify(r,B.composition);victory(r,[2,5,7,10].includes(a.list)?'chaos':'navy');grant(r,'rival');grant(r,'onlinewin');if(friend(t.player))grant(r,'friendly');if(b.infected)grant(r,'virus');if(y*4>=x*5)grant(r,'dog')}
 export function profile(ships,points){let total=0,esc=0,capital=0,bay=0,clean=0,count=0;for(const s of ships){const p=points(s);if(!(p>0)||s.fixed)continue;const b=s.weapons.reduce((n,w)=>n+(w.bays||0),0);count++;total+=p;if(s.escort)esc+=p;else if(!s.transport&&!s.convoy)capital+=p;if(b>=2)bay+=p;if(!b)clean++}return total?[4*esc>=3*total,4*bay>=3*total,4*capital>=3*total&&4*clean>=3*count]:[]}
 function qualify(r,groups){groups?.forEach((ok,i)=>{if(ok){r.buildWins[i]++;if(r.buildWins[i]>=5)grant(r,'build'+i)}})}
-export function sink(k){if(!(k>=0&&k<5))return;const r=recordOf(me);if(r){r.kills[k]++;if(r.kills[k]>=100)grant(r,'kill'+k)}}
+export function killsFor(r,k){return (k===5?r?.rams:r?.kills[k])||0}
+export function checkKills(r){for(let k=0;k<6;k++)if(killsFor(r,k)>=10)grant(r,'kill'+k)}
+export function sink(k){
+ if(!Number.isInteger(k)||k<0||k>6)return
+ const r=recordOf(me);if(!r)return
+ // A boarding torpedo is both a torpedo and a boarding raid. One destroyed hull, two eligible records.
+ if(k===6){r.kills[1]++;r.kills[2]++}
+ else if(k===5)r.rams++
+ else r.kills[k]++
+ checkKills(r)
+}
 
 export function fleet89(l,team=0){return ({mechanicus:'mech',necrons:'necron',eldar:'eldar',darkeldar:'dark',tau:'tau',tyranids:'hive',orks:'ork',marines:'marine',rogue:'trader',inquisition:'inq'})[l?.fac]||((l?.side??team)?'chaos':'navy')}

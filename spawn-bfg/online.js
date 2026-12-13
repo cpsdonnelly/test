@@ -1,3 +1,4 @@
+import { killsFor } from './honours.js'
 import {footprint} from "./bases.js"
 import {officer79,squad79,fractionVP,unitVP,scoreHull79} from './victory.js'
 import {campaigns,citations} from './citations.js'
@@ -497,7 +498,7 @@ function clear106(B){const a=B.dice(),b=B.dice();let left=a+b;B.blasts=(B.blasts
 function resolve(h,B){
  const order=s=>B.books[s.team].online.orders[turn*5+s.j]
  const dice=B.dice;const hits=[0,0],rolls=[[],[]];let launched=0
- for(const s of B.ships){if(!(turn%2))s.finish=-1;s.guard=s.hp<=s.max/2?Math.ceil(s.shields/2):s.shields;s.pending=turn%2?(s.crossHit||0)+((s.impact||0)-block106(B,s,s,s.impact||0)):0;s.guard=Math.max(0,s.guard-(s.impact||0));s.track=null;s.cap??=0}
+ for(const s of B.ships){if(s.hp>0&&!(turn%2))s.finish=-1;s.guard=s.hp<=s.max/2?Math.ceil(s.shields/2):s.shields;s.pending=turn%2?(s.crossHit||0)+((s.impact||0)-block106(B,s,s,s.impact||0)):0;s.guard=Math.max(0,s.guard-(s.impact||0));s.track=null;s.cap??=0}
  // CAP screens first. Mines and salvos share turret tracking; attacking craft do not.
  let stopped=0,massed=0,passes=0,contacts=0,mineHits=0
  const guns=q=>q.hp<=q.max/2?Math.ceil(q.turrets/2):q.turrets
@@ -739,7 +740,7 @@ function medalsMenu84(h){
  box('mHead',`BATTLE HONOURS    ·    ${all.filter(won).length} / ${all.length}`,place(0))
  for(let d of [-1,1])if(box('mDir'+d,d===1?'▶':'◀',place(40,d===1?W-44:0,44),true)){group84=(group84+d+7)%7;sheet84=0;return true}
  if(box(group84===6?'mFaction87':'mGroup',group84===6?fleets87[war87]+' ↻':sections84[group84].toUpperCase(),place(40,48,W-96),group84===6)){war87=(war87+1)%12;sheet84=0;return true}
- keys.slice(sheet84*n,sheet84*n+n).forEach((k,j)=>{const [title,desc]=awards[k],i=bins84[group84].indexOf(k),progress=group84===1?(r?.buildWins[i]||0)+'/5':group84===2?(r?.kills[i]||0)+'/100':group84===3?(r?.factions[i]||0)+'/100':k==='veteran'?(r?.wins||0)+'/5':k==='modder'?'manual verification':''
+ keys.slice(sheet84*n,sheet84*n+n).forEach((k,j)=>{const [title,desc]=awards[k],i=bins84[group84].indexOf(k),progress=group84===1?(r?.buildWins[i]||0)+'/5':group84===2?Math.min(10,killsFor(r,Number(k.slice(4))))+'/10':group84===3?(r?.factions[i]||0)+'/100':k==='veteran'?(r?.wins||0)+'/5':k==='modder'?'manual verification':''
  box('mLine'+j,(won(k)?'★  ':'◇  ')+title+(progress?'   ·   '+progress:'')+'\n'+desc,place(81+j*step,0,W,step-4),false,won(k)?gold:ice)})
  if(pages>1){if(box('mPrev','◀',place(height-65,0,48),true))sheet84=(sheet84+pages-1)%pages
  if(box('mNext','▶',place(height-65,W-48,48),true))sheet84=(sheet84+1)%pages}
