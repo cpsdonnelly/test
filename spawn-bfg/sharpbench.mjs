@@ -20,9 +20,12 @@ const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','esp
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
 const SCEN_LIST=(process.env.SCENS||'fleet').split(' ')
-// for every scenario but Fleet Battle (the base), one multiplier per weight: weight#scen = x scales the weight by e^x,
-// x within +-1 (x0.37 to x2.7), starting at 0 so what the base weights learned carries over unchanged
-const SCENW=SCEN_LIST.filter(s=>s!=='fleet').flatMap(s=>Object.keys(SPACE).map(n=>({k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0})))
+// one multiplier per weight per scenario (Fleet Battle included: no scenario is the default), weight#scen = x scales the
+// weight by e^x. Only products are ever observed (double a weight, halve its multipliers: the same games), so after
+// every tuning step each weight's x are re-centred to sum to zero across the scenarios and the mean moves into the
+// weight itself (its base and fleet slopes x e^mean, which leaves every product unchanged). The weight is then the
+// geometric mean of what every scenario wants, the common game; x is how far one scenario pulls away from it.
+const SCENW=(SCEN_LIST.length>1?SCEN_LIST:[]).flatMap(s=>Object.keys(SPACE).map(n=>({k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0})))
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
   .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW)
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
@@ -86,6 +89,13 @@ if(!isMainThread){
   if(mode==='compare'){const [A,B,pairs,tag,w]=args,fx=fixtures(tag,+pairs).slice(+(process.env.SKIP||0)),r=await evaluate([A,B],w?JSON.parse(w):null,fx);if(process.env.PER)r.forEach((x,i)=>console.error('PAIR',fx[i].key,x.margin))
     const s=stat(r.map(x=>x.score)),v=stat(r.map(x=>x.margin))
     console.log(`${A} vs ${B}: ${r.length*2} games, score ${(100*s.m).toFixed(1)}% ±${(196*s.se).toFixed(1)}, VP margin ${v.m.toFixed(1)} ±${(1.96*v.se).toFixed(1)}`)}
+  // the sum-to-zero step above: per weight, the mean of its scenario log-multipliers goes into the weight
+  const idx=Object.fromEntries(PARAMS.map((p,i)=>[p.k,i]))
+  function centre(u){if(!SCENW.length)return u;u=u.slice()
+    for(const n of Object.keys(SPACE)){const xs=SCEN_LIST.map(s=>idx[n+'#'+s]);const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
+      for(const i of xs)u[i]-=m/PARAMS[i].scale
+      for(const k of [n,...FEAT.map(f=>n+'_'+f)])if(k in idx){const i=idx[k],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]*Math.exp(m)))}}
+    return u}
   if(mode==='tune'){
     // SPSA: every step moves all weights at once by +-c of their range (random signs), plays both versions on the same
     // fresh seeds against Normal, and steps every weight toward the better side by the VP-margin difference. Two
@@ -99,6 +109,7 @@ if(!isMainThread){
       const fx=fixtures('tune'+k,+pairs),plus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x+c*d[i])),fx),minus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x-c*d[i])),fx)
       const fp=stat(plus.map(fit)).m,fm=stat(minus.map(fit)).m,diff=stat(plus.map((x,i)=>fit(x)-fit(minus[i])))
       u=u.map((x,i)=>{const p=PARAMS[i],n=x+Math.max(-.1,Math.min(.1,aK*(fp-fm)/(2*c*d[i])));return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
+      u=centre(u)
       const row={k,fPlus:+(fp*100).toFixed(1),fMinus:+(fm*100).toFixed(1),diffSE:+(diff.se*100).toFixed(1),weights:val(u),u}
       appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE}))}
     console.log('weights',JSON.stringify(val(u)))}
