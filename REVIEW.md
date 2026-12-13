@@ -7,12 +7,8 @@ Scope: the core rules engine in `spawn-bfg/game.js` (7,656 lines, 778 KB) and `v
 
 ## Rule mistakes (verified in code)
 
-### 1. Damage control and fires run only for the active player's ships
-`game.js:5589` (`endPhase`, called from the standard turn at `game.js:5524` → `service54(false, upkeep==='both'?null:upkeep?team:null)`). In standard (IGOUGO) turns `upkeep` is undefined, so `only = team`: only the ships of the player whose turn it is roll repairs and take fire damage.
-
-Core s.2 and s.36: "Both players may attempt to repair critical damage" in each end phase, the player whose turn it is rolling first. BFG does this: `src/end_phase.py:413` loops over every ship for damage control and for fires.
-
-Effect: each fleet gets half the repair rolls it should, and a fire burns once per game turn instead of twice. Alternate-activation rounds call `service54(false)` for both fleets (`game.js:5368`) and are unaffected. The comment above `endPhase` itself says "damage control on every ship".
+### 1. (Withdrawn) Damage control and fires for both fleets
+I was wrong here; Savi caught it. In the standard turn `endPhase(team)` is called with no `upkeep` argument, so `upkeep?team:null` gives `null` and `service54` repairs both fleets, as core s.36 and BFG `end_phase.py:413` do. The only remaining difference is order: XR has the player whose turn it is roll first, and Spawn goes in roster order.
 
 ### 2. Blast markers touching the target's base give no gunnery shift
 `game.js:4076`: the "through blast" right shift counts a marker only if `Math.hypot(b.x - t.x, b.z - t.z) > t.base + BM`, i.e. it skips every marker touching the target.
@@ -117,3 +113,10 @@ Campaign:
 - Crew skill pools match the Imperial and Xenos tables.
 - System repair table, including penal worlds' D6-x with a minimum of 1.
 - Appeals: number by renown (1/2/3/4), up to two of each type, reinforcements 2+, refits 4+, refit category 1-2 ship / 3-4 engine / 5-6 weapon, +10% points per refit.
+
+## Owner decisions (2026-12-13)
+- Turn limits: standardise to 10 turns in every game mode, with an option for players to set their own limit or switch it off.
+- AI doctrine thresholds: acceptable as Spawn's own values.
+- All other values listed under "Values the Spawn AI says it chose itself" need fixing from the booklet.
+- Blockade Run: XR scores "capital ships and escort squadrons" at 100%, or 25% if crippled, so a squadron is scored as a unit. For a partial escape, scoring only the escaped ships' share avoids paying the runner for ships the blockader already scored as destroyed.
+- Commander promotions: 12 faction tables in XR 15 (checked).
