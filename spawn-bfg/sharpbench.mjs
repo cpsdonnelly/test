@@ -31,8 +31,16 @@ const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet')
 // signed weights (SHARP_SIGNED in game.js) take an additive scenario offset within +-half their range instead
 const SIGNED=['bold','dfire']
 const SCENW=(SCEN_LIST.length>1?SCEN_LIST:[]).flatMap(s=>Object.keys(SPACE).map(n=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k:n+'#'+s,lo:-r/2,hi:r/2,scale:r,v0:0}:{k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0}}))
+// the faction factors: our faction (@) and the enemy's (!), one offset per weight per faction, for the factions the
+// MATCHES lists fly (the sharp mind sits on both seats of a pair, so both sets are the same). A faction never played
+// gets no offset at all: an offset no game reads would only random-walk under SPSA and leak noise through the centring.
+const LIST_FAC=isMainThread?await new Promise((ok,no)=>{const w=new Worker(fileURLToPath(import.meta.url));w.once('message',m=>{w.terminate();m.error?no(Error(m.error)):ok(m.factions)});w.postMessage({match:'?factions',key:'',minds:[]})}):{}
+const ALL_FACS=[...new Set(Object.values(LIST_FAC))].sort(),FACS=isMainThread?[...new Set(MATCHES.flatMap(m=>m.split(',')).map(id=>LIST_FAC[id]))].sort():[]
+const facParam=(n,k)=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k,lo:-r/2,hi:r/2,scale:r,v0:0}:{k,lo:-1,hi:1,scale:2,v0:0}}
+const FACW=FACS.length>1?FACS.flatMap(f=>Object.keys(SPACE).flatMap(n=>[facParam(n,n+'@'+f),facParam(n,n+'!'+f)])):[]
+if(isMainThread&&process.argv[2]==='tune'&&FACS.length>1){const miss=ALL_FACS.filter(f=>!FACS.includes(f));if(miss.length)console.error('factions with no offsets (no MATCHES list flies them):',miss.join(' '))}
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
-  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW)
+  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW)
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
 if(!isMainThread){
@@ -87,9 +95,11 @@ if(!isMainThread){
     const v=bank.get(key);if(!v.length)throw Error('no legal roster '+key);return copy(v[Math.floor(r()*v.length)])
   }
   const warmed=new Set()
-  parentPort.on('message',async msg=>{try{if(!msg.gen)for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
+  parentPort.on('message',async msg=>{try{if(!msg.gen&&!String(msg.match).startsWith('?'))for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
   async function pair({minds,weights,match,key,varied,gen,fixed,seat0,only,seat922}){
+    // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
+    if(match==='?factions')return {factions:Object.fromEntries(Object.entries(a.LISTS).map(([id,L])=>[id,L.fac||(L.side?'chaos':'imperial')]))}
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
     const [L0,L1]=match.split(','),out=[]
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
@@ -130,6 +140,7 @@ if(!isMainThread){
   const WINW=+(process.env.WINW||0),fit=x=>x.margin/100+WINW*(x.score-.5)*2
   const evaluate=(minds,weights,fx)=>run(fx.map(f=>({...f,minds,weights,varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
+  if(mode==='factions'){console.log('trained:',FACS.join(' ')||'(one faction: no faction factor)');console.log('never in MATCHES:',ALL_FACS.filter(f=>!FACS.includes(f)).join(' ')||'none');for(const w of pool)w.terminate();process.exit(0)}
   try{
   if(mode==='pools'){
     for(const only of SCEN_LIST){const jobs=fixtures('pool922',1).map(f=>({...f,minds:['sharp','heur'],varied:true,only}));await run(jobs);console.log('ok',only)}
@@ -144,8 +155,11 @@ if(!isMainThread){
     console.log(`${A} vs ${B}: ${r.length*2} games, score ${(100*s.m).toFixed(1)}% ±${(196*s.se).toFixed(1)}, VP margin ${v.m.toFixed(1)} ±${(1.96*v.se).toFixed(1)}`)}
   // the sum-to-zero step above: per weight, the mean of its scenario log-multipliers goes into the weight
   const idx=Object.fromEntries(PARAMS.map((p,i)=>[p.k,i]))
-  function centre(u){if(!SCENW.length)return u;u=u.slice()
-    for(const n of Object.keys(SPACE)){const xs=SCEN_LIST.map(s=>idx[n+'#'+s]);const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
+  function centre(u){u=u.slice()
+    // one sum-to-zero group per factor: scenarios (#), our faction (@), the enemy's (!); each over the levels trained
+    const groups=[SCENW.length?SCEN_LIST.map(s=>'#'+s):[],FACW.length?FACS.map(f=>'@'+f):[],FACW.length?FACS.map(f=>'!'+f):[]].filter(g=>g.length)
+    for(const g of groups)for(const n of Object.keys(SPACE)){const xs=g.map(s=>idx[n+s]).filter(i=>i!=null);if(!xs.length)continue
+      const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
       for(const i of xs)u[i]-=m/PARAMS[i].scale
       if(SIGNED.includes(n)){const i=idx[n],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]+m/p.scale));continue}   // additive: the mean moves into the base
       for(const k of [n,...FEAT.map(f=>n+'_'+f)])if(k in idx){const i=idx[k],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]*Math.exp(m)))}}

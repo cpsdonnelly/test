@@ -8,7 +8,7 @@ The person's preferences: open with the answer, say plainly when they are wrong,
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
   - A push to `main` reaches the build room only (`@dev`). `spawn publish` puts it in front of players. **Never publish unless asked.** Savi also pushes to main: always `git pull --rebase origin main` before pushing.
 - **This repo (cpsdonnelly/test)** is the workspace/notebook:
-  - `spawn-bfg/`: snapshot of the world at Spawn commit f70dcde, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
+  - `spawn-bfg/`: snapshot of the world at Spawn commit 9df007f, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
   - `REVIEW.md`: rules review, phases 1 and 2, plus the owner's decisions. `ML_REVIEW.md`: review of Savi's movement-learning code.
   - `ai-bench/SHARP_AI_HANDOFF.md`: copy of `sharp-ai.md`, the sharp AI handoff for Savi.
   - Refresh the snapshot after each round: `git archive HEAD` of the world into `spawn-bfg/`, plus the log file.
@@ -67,6 +67,7 @@ Then review everything else Savi changed since b1472fd for new rule mistakes. Th
   - Env: `VARIED=1`, `SCENS=...`, `WINW=3`, `WORKERS`.
   - All the details are in `sharp-ai.md`.
 - **Scenarios**: `SCENS=all` trains on all 30 scenarios. Savi had found the bench didn't; fixed in f70dcde, which also made Savi's `SHARP922=1` mode accept scenario-fixed fleets.
+- **Factions**: each weight has own-faction (`@`) and enemy-faction (`!`) offsets, constrained to sum to zero over the factions MATCHES flies (9df007f). Dark Eldar and Rogue Traders are not in the default MATCHES, so they get no offsets until a matchup is added. Same commit: the sharp mind now prices both fleets' losses with the deciding team's weights (`G.sharpBy`).
 - **Quick health check**: `VARIED=1 WORKERS=4 node sharpbench.mjs compare sharp heur 5 check` should finish with no error. `compare heur heur` must be exactly 50%.
 - **The bench patches two strings in game.js** (`const winName = (team) => {` and `function newGame() {`) and throws if Savi changes them. If it throws, update the patch, not the game.
 - **Savi's state**: Savi was asked to run the batches in `sharp-ai.md` order. Savi's own 2M-game movement-only training run (audit pass103 item 17) can't improve play. Its fleet builder pilot found nothing: too few games, and Normal as the pilot.

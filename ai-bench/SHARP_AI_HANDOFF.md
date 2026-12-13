@@ -68,6 +68,16 @@ Each x stays within ±1 (x0.37 to x2.7), so scenarios change behaviour a little 
 
 How it learns the victory condition: the tuning fitness is VP margin / 100 + `WINW` x (score − ½) x 2, so with `WINW=3` a win is worth about 300 VP on top of the VP margin, and the multipliers climb toward whatever wins each scenario. Limits: a multiplier can only reshape behaviour some weight already controls (more caution, more weight on stopping runners); it can't invent a new plan. A weight whose common value is 0 (`ram`, `dfire`, `dsafe` by default) stays 0 in every scenario; the tuner has to raise the weight itself first. And if a weight hits the edge of its range when the mean moves into it, the product there shifts slightly.
 
+## Adapting to the factions
+
+Each weight also takes an offset for our own faction (`name@faction`) and one for the enemy's (`name!faction`), learned from the faction's id alone, the same way as the scenario offsets: log W = w + x(scenario) + f(our faction) + e(enemy faction). Signed weights (`bold`, `dfire`) add the offsets instead. A side's faction is its mustered list's `fac`, or Imperial or Chaos by the list's side when the list names none (the game's own Imperial and Chaos ships carry no faction tag). Scenario and faction enter as separate main effects, not one value per scenario-faction pair: pairs would be about 9,000 numbers per few dozen weights, far more than the games can pin down.
+
+**Constrained to sum to zero, to make the split unique.** Only the sum w + x + f + e reaches a game, so adding c to w and taking c off every faction offset plays identically. The tuner removes that freedom after every step: each group's offsets (scenario, own faction, enemy faction) are constrained to sum to zero, with their mean moved into the weight. This is a convention, not a finding: w reads as the common factor across the levels trained, and each offset as that level's difference from the unweighted average of those levels. It changes no game, which was checked (moving a faction mean into the weight left 12 games identical).
+
+**Coverage.** Faction offsets are created only for factions the MATCHES lists fly, and centred only over those. A faction that is never played would otherwise random-walk under SPSA (every step moves every parameter by the noise of the rest) and leak that noise into the weight through the centring. `node sharpbench.mjs factions` prints which factions are trained; `tune` prints those left out. The default MATCHES fly every faction but `darkeldar` and `rogue`; add a matchup with a Dark Eldar and a Rogue Trader list to train them. A rarely played faction still gets a small share of the signal and a full share of the noise; if a run shows such offsets wandering, a pull toward 0 for rare levels is the next step, left out until a run shows it is needed.
+
+**Whose weights price a loss.** Each sharp decision records the team deciding (`G.sharpBy`), and the valuation of hits, threat, guns and raids uses that team's weights for both fleets' ships. Before, a ship's own losses were priced with the enemy's weights, which did not matter while both sides shared one set but would have once fleet slopes or faction offsets differ by side.
+
 ## Measured (paired seeds, sides swapped, 1000-pt Fleet Battle, random legal builds)
 | Version | Games | Score | VP margin |
 |---|---|---|---|
