@@ -172,16 +172,23 @@ if(!isMainThread){
     const [steps,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
     if(mega&&(+pairs!==25||MATCHES.length!==20||process.env.VARIED!=='1'))throw Error('fixture count')
     if(mega&&rows.length&&rows.length%10===0&&(!existsSync(ledger+'.checks')||JSON.parse(readFileSync(ledger+'.checks','utf8').trim().split('\n').at(-1)).games<rows.length*2000))await gothic(rows.length,rows.at(-1).weights,ledger)
-    let u=PARAMS.map(p=>(rows.length&&p.k in rows.at(-1).weights?rows.at(-1).weights[p.k]:p.v0)/p.scale)
-    if(mega&&rows.length&&rows.at(-1).u.length===u.length)u=rows.at(-1).u
+    // FROM=<older ledger>: start a fresh ledger from that run's last weights (an aborted run's are better than the defaults),
+    // matched by name, so weights the older run did not have (faction or new scenario offsets) start at their defaults.
+    // The step schedule and the seeds carry on from where that run stopped, so it neither re-trains on its seeds nor
+    // restarts with large steps that would throw away what it learned
+    const from=!rows.length&&process.env.FROM?readFileSync(process.env.FROM,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):null
+    const start=rows.length?rows:from||[],K0=rows.length?(rows[0].k0||0):from?(from.at(-1).k0||0)+from.length:0
+    if(from)console.error('starting from',process.env.FROM,'step',K0,':',PARAMS.filter(p=>p.k in from.at(-1).weights).length,'weights carried,',PARAMS.filter(p=>!(p.k in from.at(-1).weights)).length,'new at defaults')
+    let u=PARAMS.map(p=>(start.length&&p.k in start.at(-1).weights?start.at(-1).weights[p.k]:p.v0)/p.scale)
+    if(mega&&start.length&&start.at(-1).u?.length===u.length)u=start.at(-1).u
     const val=u=>Object.fromEntries(PARAMS.map((p,i)=>[p.k,+Math.min(p.hi,Math.max(p.lo,u[i]*p.scale)).toFixed(4)]))
     for(let k=rows.length;k<+steps;k++){
-      const rnd=seed('spsa/'+k),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(k+1,.101),aK=.03/Math.pow(k+11,.602)
-      const fx=fixtures('tune'+k,+pairs),plus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x+c*d[i])),fx),minus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x-c*d[i])),fx)
+      const kk=k+K0,rnd=seed('spsa/'+kk),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(kk+1,.101),aK=.03/Math.pow(kk+11,.602)
+      const fx=fixtures('tune'+kk,+pairs),plus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x+c*d[i])),fx),minus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x-c*d[i])),fx)
       const fp=stat(plus.map(fit)).m,fm=stat(minus.map(fit)).m,diff=stat(plus.map((x,i)=>fit(x)-fit(minus[i])))
       u=u.map((x,i)=>{const p=PARAMS[i],n=x+Math.max(-.1,Math.min(.1,aK*(fp-fm)/(2*c*d[i])));return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
       u=centre(u)
-      const row={k,fPlus:+(fp*100).toFixed(1),fMinus:+(fm*100).toFixed(1),diffSE:+(diff.se*100).toFixed(1),weights:val(u),u}
+      const row={k,k0:K0,fPlus:+(fp*100).toFixed(1),fMinus:+(fm*100).toFixed(1),diffSE:+(diff.se*100).toFixed(1),weights:val(u),u}
       if(mega){row.trainingGames=2000*(k+1);row.scenarios=SCEN_LIST;row.winWeight=WINW;row.scores=[plus,minus].map(r=>stat(r.map(x=>x.score)).m);if(!u.every(Number.isFinite)||!Number.isFinite(row.diffSE))throw Error('nonfinite step')}
       appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE,scores:row.scores}))
       if(mega&&(k+1)%10===0)await gothic(k+1,row.weights,ledger)}

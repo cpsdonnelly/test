@@ -1,87 +1,87 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 935,
-  "updatedAt": "2026-12-13T20:23:11.894Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet-battle game with local solo scenarios and enlisted-fleet progression alongside a shared Fleet Duel. `game.js` owns local battle, campaign and title/editor flow; `online.js` runs shared duel matchmaking and simulation. Persistent honours are delivered by `ribbons.js` from counters maintained through `honours.js`.",
+  "basedOnSpecVersion": 939,
+  "updatedAt": "2026-12-13T20:55:37.192Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic game with local solo scenarios, enlisted-fleet progression and shared Fleet Duel. `game.js` owns local battle/campaign flow; `online.js` runs the duel. Player honours persist through `ribbons.js` and `honours.js`; AI training and evaluation are offline Node scripts.",
   "scriptPaths": [],
   "places": [
-    "space 1 - tabletop battle and spatially distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
+    "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
   ],
   "roots": [
-    "`world.yml` - tools in order `[lib/light, lib/sound, ribbons, game]`; lighting and sound precede award delivery and battle setup",
-    "`game.js` - frame-driven local battle, fleet/faction setup, deployment, turns, scenarios, AI, results and persistent enlisted-fleet campaign services",
-    "`game.js` - owns the local `view` camera, title screen, single-player scenario flow, editor access, table interaction and HUD",
-    "`keys.js` - local action-button schema; `game.js` creates and reads the player's bindings",
-    "`sun.yml` - starts the `sun` light thing; `lib/light` runs before the game tool",
-    "`board.js` - local table, grid and tactical shader fed by buffers written in `game.js`",
-    "`chronicle.yml` / `chronicle.js` - per-player film property and replay/archive UI; `online.js` - title menu, shared Fleet Duel and Campaign Honours",
-    "`sharpbench.mjs` - offline Sharp compare/tune/holdout/fleet-list search; `audit/muster933.mjs` / `audit/muster933.md` - separate blind held-out evaluation; `mega.mjs`, `curriculum.mjs`, `evolve.mjs` and `control113.mjs` are offline training/control tools"
+    "`world.yml` - tool order `[lib/light, lib/sound, ribbons, game]`; lighting and sound precede awards and local battle setup",
+    "`game.js` - local battle, fleet/faction setup, turns, scenarios, AI, results and enlisted-fleet campaign; also owns the `view` camera, title/editor and HUD",
+    "`online.js` - shared Fleet Duel menu, matchmaking, roster fitting, order-book simulation, combat and results; exports `duel`",
+    "`keys.js` and `signal.js` - local action bindings and per-player menu/duel persistence; consumed by `game.js` and `online.js`",
+    "`sun.yml` / `lib/light` and `board.js` - scene light and tactical table/shader; `game.js` supplies board buffers",
+    "`chronicle.yml` / `chronicle.js` - per-player film, replay/archive and duel-result records; `online.js` routes title flow and Fleet Duel",
+    "`sharpbench.mjs` - offline Sharp tuning/holdout/list search; `curriculum.mjs`, `mega.mjs`, `evolve.mjs` train and evolve fleet policies",
+    "`control113.mjs` and `audit/` scripts - offline control, validation and reporting; `world.config.yaml` holds published-game metadata/configuration"
   ],
   "shared": [
     "`board.js` - GPU buffers `marks` and `tmarks`; `game.js` fills/uploads them for table, tactical overlays and contested Domination beacons",
     "`lib/sound` - ordered world tool imported by `game.js`; `sound()` plays music and battle/event effects",
-    "`keys.js` - local button fields and keyboard starts; `game.js` owns each player's action-binding thing",
-    "`chronicle.yml` / `chronicle.js` - per-player `film` and `stamp` publish recordings; local archive also uses device storage",
-    "`online.js` - shared Fleet Duel order-book schema holds pairing, roster fits, rating/infection, custom-map vote and append-only `u16` orders; title routes here",
-    "`signal.yml` / `signal.js` - per-player backup `signal` holds roster, duel salts, seat, locked-order bytes, custom-map offer/vote and `fit`; local `route` selects menu page; `online.js` reads/writes it",
-    "`lib/mesh` - shared mesh builder used by bespoke hull renderers and aliases; `heraldry.js` supplies fine fittings to core hull renderers",
-    "`bases.js` - `footprint(h,fields)` shares XR base-radius sizing; imported by `game.js` and `online.js` for battle and duel ship footprints"
+    "`keys.js` - local action fields and starts; `game.js` owns each player's bindings. `capitalHelm.js` is local `snapCm`; `helm.js` supplies course controls",
+    "`signal.js` - local `route` and persistent duel backup schema; `online.js` reads/writes backup fields while `game.js` selects menu route",
+    "`chronicle.yml` / `chronicle.js` - per-player `film`/`stamp`, capture, projection, scenery, archive and duel-result flow; archive uses device storage",
+    "`musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` - muster/planet costs, Tau rosters, scenario setup/scoring and campaign promotion helpers for `game.js`",
+    "`honours.js`, `ribbons.js`, `citations.js`, `medallist.js` - persistent counters/award delivery, citation IDs and award display text",
+    "`bases.js` - XR footprint sizing imported by `game.js` and `online.js`; `heraldry.js` supplies hull fittings; `lib/mesh` builds bespoke hulls and aliases"
   ],
   "notableExports": [
-    "`game.js` - frame-driven tool; imports sound, board, game helpers and `fleet89`/`medal`/`solo`/`profile`/`sink`; exports no named API",
-    "`board.js` - `schema`, `local`, `marks`, `tmarks`, `buffers`, `mesh`, `shader`; `reaper.js` - `schema`, `local`, `shader`, `mesh`; `cinematic.js` - `schema`, `local`; `heraldry.js` - `galleries`",
-    "`capitals85.js` - `capitals85`, profile definitions for Emperor, Oberon, Retribution, Apocalypse and Despoiler battleships",
-    "`missions.js` - `missions`, `missionZones`, `prepMission`, `addFreight`, `cargoReport`, `charter67`, `claim67`, `score67`, `pull67`, `missionExit`, `divides63`, `return63`, `port65`, `portPoints65`",
-    "`storm98.js` - `exit98`, `count98`, `clear98`, `field98`; `iyanden.js` - `stop138`, `damage138`, `pulse138`",
-    "`musterRules.js` - command, planetary-cost and full-muster helpers; `tauEmpire.js` - Merchant/Defender roster and outfit helpers; `flights.js` - ordnance helpers; `helm.js` - bearing controls; `capitalHelm.js` - local schema with `snapCm`",
-    "`online.js` - `schema`, `duel`; `bases.js` - `footprint`; `medallist.js` - `awards`; `chronicle.js` - `schema`, `capture`, `project`, `scenery`, `opened`, `duelResult`, `cover`, `archive`",
-    "`promotion111.js` - `promote111`; `victory.js` - integer VP helpers; `honours.js` - `schema`, `job`, `recordOf`, `grant`, `medal`, `rating`, `carrier`, `seedCarrier`, `solo`, `friend`, `settle`, `profile`, `sink`, `killsFor`, `checkKills`,…"
+    "`game.js` - frame-driven tool; imports sound, board and battle/campaign helpers; no named API",
+    "`online.js` - `schema`, `duel`; `signal.js` - local `route` and persistent duel schema; `capitalHelm.js` - local schema with `snapCm`",
+    "`missions.js` - `missions`, `missionZones`, `prepMission`, freight/cargo, charter/claim/score/pull/exit, return/division and port helpers",
+    "`musterRules.js` - commands, planetary costs/profiles, generic mine and full-muster helpers; `tauEmpire.js` - Tau combine/caste/systems/hulls/outfits",
+    "`helm.js` - heading/course helpers and panel; `keys.js` - local action schema/starts; `citations.js` - citation, scenario and campaign tables",
+    "`honours.js` - ribbon schema/job and record/grant/medal/rating/carrier/solo/friend/settle/profile/sink/kill helpers; `ribbons.js` - award schema/tool",
+    "`board.js` - schema, local, marks/tmarks, buffers, mesh and shader; `chronicle.js` - schema, capture/project/scenery/opened/duelResult/cover/archive",
+    "`bases.js` - `footprint`; `medallist.js` - `awards`; `promotion111.js` - `promote111`; `storm98.js`/`iyanden.js` - scenario helpers; `victory.js` - integer VP helpers"
   ],
   "ownership": [
-    "`game.js` - owns local `G` battle state: fleets, ship/unit records, class/faction data, scenario, terrain, ordnance, phases, AI, results and per-device replay state",
-    "`game.js` - writes spawned ships' `at`, `size`, `rotation`, `color` and class properties; matching local class properties draw hulls",
-    "`game.js` - creates/updates terrain and tactical marks; owns collision, line of fire, gravity/orbit, deployment, movement, gunnery, damage, victory, faction rules and AI course scoring",
-    "`game.js` - owns scenario setup/scoring and enlisted-fleet campaign records including `own`, `rivals66`, `war91`, `standing89`, campaign verdict and rotating raider state",
-    "`game.js` - career111 uses persistent renown and `promotion111.js` to select the service commander's title/benefits; `ledger111` applies career fortune to muster rating",
-    "`game.js` - Iyanden scenario records carry `web138`; battle state tracks `fort138`/`spear138`, ships use `phase137` and `forge138`; frame loop reads `cinematic.cinematic` as rendering/simulation gate",
-    "`online.js` - owns shared duel ship/order and ordnance simulation; `B.mines`, waves and per-ship CAP (`cap`) track mine interception, patrol fighters, launch capacity and hits",
-    "`ribbons.js` - per-player `honours` schema stores award flags and progression counters including `kills: u32[5]` and `rams: u32`; `honours.js` updates kill counters and grants eligible citations"
+    "`game.js` - local `G` battle state, fleets/classes/factions, scenarios/terrain/ordnance, phases, AI, results, replay and enlisted campaign records; spawns ship transforms/class properties",
+    "`game.js` - owns collision, firing, gravity/orbit, deployment, movement, gunnery, damage, victory, campaign scoring and title/editor/HUD; class properties draw hulls",
+    "`online.js` - shared duel books, roster fits, rating/infection/map vote and `u16[80]` orders; simulates duel ships, mines/CAP/ordnance and results",
+    "`sharpbench.mjs` - offline parameter/seed/scenario/faction tuning, holdout and list search; `sharp-ai.md` documents Sharp tuning and measurements",
+    "`curriculum.mjs`, `mega.mjs`, `evolve.mjs`, `admiral-C.json` - policy features/training, generation batches/evolution and saved experiment checkpoint",
+    "`ribbons.js` stores per-player award flags and progression (`kills: u32[5]`, `rams`, wins/faction/build counters); `honours.js` updates counters and grants citations",
+    "`audit/control113.csv`, `audit/500k.json`, `audit/fleet96.json`, `audit/validation107.json` - offline audit/control results or checkpoint data; `stats114.py` is the statistics script",
+    "`trophies/war_tau_tau.json`, `trophies/kill5.json`, `trophies/war_chaos_chaos.json`, `trophies/war_hive_hive.json`, `trophies/war_marine_marine.json`, `trophies/war_mech_mech.json`, `trophies/woops.json` - palette/layer award art"
   ],
   "flows": [
-    "`world.yml` tool order `[lib/light, lib/sound, ribbons, game]` → lighting/sound services and ribbon awards run before `game.js` scene updates",
-    "`game.js` → spawns each ship with class property and transforms/color → matching local class renderer draws its hull; Dynasty Reaper, Grunt, Space Hulk, Rok and Planet Killer have dedicated renderers",
-    "`game.js` frame → reads `having(\"cinematic\")`; a true `cinematic` property hides `style` boxes, moves `rift` things to y=-50 and skips normal frame updates",
-    "`game.js` → terrain and ship records → collision, line of fire, gravity/orbit and deployment rules; `planet.js`, `rocks.js`, `rift.js` draw terrain",
-    "`game.js` → writes/uploads `board.js` `marks`/`tmarks` → board shader draws table and tactical overlays, including Domination contested beacon indicators",
-    "`game.js` → local `view` position/rotation/camera → `view.js`; pointer/canvas → table picking, pan and zoom in `game.js`",
-    "Fleet-builder UI and records → `musterRules.js`, `tauEmpire.js`, `expedition.js` and `promotion111.js` → `game.js` validates/instantiates fleets and derives enlisted command career benefits",
-    "`game.js` imports `capitals85.js` `capitals85` → adds five battleship combat profiles to `CLASSES`; sector lists, points and refits in `game.js` expose them to muster/combat",
-    "`missions.js` → `game.js` scenario setup/scoring; `missionZones` supplies mission-specific deployment zones/depths; `docks.js`, `breaker.js`, `storm98.js` support objectives and mission rules",
-    "Enlisted campaign records in `game.js` → `war91` briefing selects primary enemy and optional rotating raiders; `tour89` advances renown and `settle91` transfers adjacent systems until a primary side loses all systems",
-    "`game.js` qualifying enemy ship losses → `honours.js` `sink(k)` increments `kills` or `rams` and checks ten-kill awards; boarding torpedo finishers count for both `kills[1]` and `kills[2]`, with rams tracked separately as index 5",
-    "`online.js` Fleet Duel result → `honours.js` `sink(t.finish)` records eligible player-caused finishes; `ribbons.js` checks thresholds on player entry and delivers `citations.js` awards, while `online.js` reads `killsFor` for progress and `…"
+    "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → light/sound and awards precede local battle; `game.js` spawns classed ships → renderers, while `planet.js`, `rocks.js`, `rift.js` draw terrain",
+    "`game.js` terrain/ships → collision, firing, gravity/orbit and deployment; it uploads `board.js` `marks`/`tmarks` → tactical shader; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
+    "Fleet-builder UI/records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js` validates/instantiates fleets, scenarios and enlisted career benefits",
+    "`game.js` imports `capitals85.js` profiles → `CLASSES`; class profiles and scenario/faction rules connect roster choices to combat and renderers",
+    "`online.js` reads/writes `signal.js` duel backup → paired online books hold roster/orders; duel completion → `honours.js` `settle` and player progress",
+    "`game.js` qualifying losses → `honours.js` `sink`; `ribbons.js` checks progression and uses `citations.js`/`medallist.js`; images include `trophies/sacrifice.json`, `trophies/war_dark_dark.json`, `trophies/war_eldar_eldar.json`, `trophies/war_inq_inq.json`",
+    "Award images also include `trophies/war_navy_navy.json`, `trophies/war_necron_necron.json`, `trophies/war_ork_ork.json`, `trophies/war_trader_trader.json`; `citations.js` names the award IDs",
+    "`game.js` campaign records → `war91` selects enemy/raiders; `tour89` advances renown, `settle91` transfers systems; `promotion111.js` derives career title/benefits",
+    "`sharpbench.mjs` loads `game.js` in workers; `SCENS=all` covers 30 scenarios/limits/fixed fleets, and learns own/enemy faction offsets only for factions in MATCHES",
+    "`curriculum.mjs` evaluates policies; `mega.mjs` batches worker games and calls `evolve.mjs`; `control113.mjs`, `validate107.mjs`, `audit/review921.mjs` run separate tests",
+    "`audit/launch922.sh` starts Sharp tuning; `audit/notify922.mjs` watches checkpoints; `audit/score922.mjs` summarizes results; `audit/gothic108.mjs` and `audit/muster933.mjs` evaluate fleets",
+    "`audit/gothic933-results.md` records held-out results from `audit/muster933.mjs`; `audit/control113.csv` and JSON audit files preserve separate offline outputs"
   ],
   "behaviorFamilies": [
-    "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` `galleries(g,chaos,escort,lod)` adds faction and escort fi…",
-    "`capitals85.js` supplies Emperor, Oberon, Retribution, Apocalypse and Despoiler combat profiles; `emperor.js`, `oberon.js`, `retribution.js`, `apocalypse.js` and `despoiler.js` reuse related capital hull renderers",
-    "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` and Mechanicus aliases reuse related hulls; class profiles stay in `game.js`",
-    "`eclipse.js` - Eldar capital hull shared by Eclipse, Shadow, Aurora, Solaris, Supernova, Void Stalker and Dark Eldar variants; `hellebore.js` shares Eldar escort geometry with related variants",
+    "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
+    "`capitals85.js` supplies Emperor, Oberon, Retribution, Apocalypse and Despoiler profiles; their named renderer files reuse related capital hulls",
+    "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` and Mechanicus aliases reuse hulls; profiles stay in `game.js`",
+    "`eclipse.js` - Eldar capital hull shared by Eclipse, Shadow, Aurora, Solaris, Supernova, Void Stalker and Dark Eldar variants; `hellebore.js` shares escort geometry",
     "`inqcruiser.js` also draws Black Ship; Grey Knights' `gkbarge.js`, `gkgladius.js`, `gkhunter.js`, `gknova.js`, `gkstrike.js` reuse Space Marine hulls",
-    "`rtbrig.js`/`rtcarrack.js`/`rtescort.js` and `taucustodian.js`/`tauescort.js` provide reused Rogue Trader and Tau hull families; `rtgrandbay.js` reuses `rtbrig.js` geometry",
-    "`scylla.js` hull reused by `prowler.js`, `carnivore.js`, `guardian.js`; `edrone.js` reused by `kraken.js` and `vdrone.js`; `charybdis.js` is bespoke; `biofit.js` adds shared Tyranid biomorph fitting/profile rules",
-    "`silo.js` → `msilo.js`, `rtmonitor.js` → `dmon.js`; `sword.js` and `firestorm.js` are bespoke frigate hulls, `sysesc.js` is Sword-derived; Ork hull renderers include `gorbag.js`, `hammer74.js`, `slamblasta.js`, `grunt.js` and `levi96.js`"
+    "`rtbrig.js`/`rtcarrack.js`/`rtescort.js` and `taucustodian.js`/`tauescort.js` provide Rogue Trader/Tau hulls; `rtgrandbay.js` reuses `rtbrig.js`",
+    "`scylla.js` reused by `prowler.js`, `carnivore.js`, `guardian.js`; `edrone.js` by `kraken.js`/`vdrone.js`; `biofit.js` adds Tyranid fitting/profile rules",
+    "`silo.js` → `msilo.js`, `rtmonitor.js` → `dmon.js`; `sword.js`/`firestorm.js` are bespoke frigates, `sysesc.js` Sword-derived; Ork hulls include `gorbag.js`, `hammer74.js`, `slamblasta.js`, `grunt.js`, `levi96.js`"
   ],
   "probableOrphans": [
     "`admiral.js` - exports dice-distribution scoring and nova-template helpers, but no import or other use in the current tree was found",
     "`admiral-B.json` - offline Admiral experiment snapshot; no game/tool import found in the current tree"
   ],
   "migrationNotes": [
-    "Battle simulation and spawned battle things in `game.js` are local to each device; Fleet Duel is the separate shared order-book path in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters, table half-extents are 6m × 4m.",
-    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks` and `tmarks` arrays from `board.js`; records 60–63 hold Domination beacon data and are also rendered by the board shader.",
-    "Campaign state is part of the enlisted fleet's persistent local service record: `own`/`rivals66` hold system ownership and `war91` retains enemy, raider picks/cursor, scores and verdict. Raids in six scenarios never transfer territory.",
-    "`signal.js` `route` is local menu navigation; persistent `signal` and `online` records carry custom map/vote fields and `u16[80]` locked orders, so keep both schemas aligned when changing duel persistence.",
-    "`capitalHelm.snapCm` is a local range (default configured in `game.js` as 1.6 cm); `helm.js` course pivot/turn rules remain authoritative, and its touch control can switch between end pivot and straight-course/tap restore.",
-    "`game.js` turn limits use `G.limit112` or mode defaults (5 alternate-activation, 10 standard; zero unbounded); XR footprints use `bases.js`. Kill progress is persistent in `ribbons.js`: preserve `kills: u32[5]` for kill classes 0–4 plus se…"
+    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; half-extents are 6m × 4m.",
+    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`; records 60–63 hold beacon data drawn by the board shader.",
+    "Sharp own-faction (`name@faction`) and enemy-faction (`name!faction`) offsets are separate from scenario (`name#scenario`) offsets; tuner centers each family over trained levels only.",
+    "Sharp values both fleets' losses with the deciding side's weights (`G.sharpBy`); preserve that context through move, flee, brace, torpedo, lock, board and ram valuation.",
+    "Keep `sharpbench.mjs` `ALL_SCENS` aligned with game `SCENS`; `SCENS=all` trains scenario limits/fixed fleets, while 1000-point list search skips seeds illegal for its candidate/comparison.",
+    "Campaign `own`/`rivals66`/`war91` are local persistent service state; `signal.js` `route` is local navigation, but duel persistence must stay aligned with `online.js` including `u16[80]` orders."
   ],
-  "basedOnManifest": "0d827ec6fe317a02115d187251fbeb7aeddeb01a010a372d3d902cd19cab9f4f"
+  "basedOnManifest": "7aad7b963ed73ed1b81880b5d99423f91f44decae74d616df84da8021a94098f"
 }

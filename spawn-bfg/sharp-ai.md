@@ -70,7 +70,7 @@ How it learns the victory condition: the tuning fitness is VP margin / 100 + `WI
 
 ## Adapting to the factions
 
-Each weight also takes an offset for our own faction (`name@faction`) and one for the enemy's (`name!faction`), learned from the faction's id alone, the same way as the scenario offsets: log W = w + x(scenario) + f(our faction) + e(enemy faction). Signed weights (`bold`, `dfire`) add the offsets instead. A side's faction is its mustered list's `fac`, or Imperial or Chaos by the list's side when the list names none (the game's own Imperial and Chaos ships carry no faction tag). Scenario and faction enter as separate main effects, not one value per scenario-faction pair: pairs would be about 9,000 numbers per few dozen weights, far more than the games can pin down.
+Each weight also takes an offset for our own faction (`name@faction`) and one for the enemy's (`name!faction`), learned from the faction's id alone, the same way as the scenario offsets: log W = w + x(scenario) + f(our faction) + e(enemy faction). Signed weights (`bold`, `dfire`) add the offsets instead. A side's faction is the faction of the list it mustered, by the game's own muster rule (the list's `fac`, else Imperial or Chaos by the list's side), so allied, support or looted ships don't decide it. Scenario and faction enter as separate main effects, not one value per scenario-faction pair: pairs would be about 9,000 numbers per few dozen weights, far more than the games can pin down.
 
 **Constrained to sum to zero, to make the split unique.** Only the sum w + x + f + e reaches a game, so adding c to w and taking c off every faction offset plays identically. The tuner removes that freedom after every step: each group's offsets (scenario, own faction, enemy faction) are constrained to sum to zero, with their mean moved into the weight. This is a convention, not a finding: w reads as the common factor across the levels trained, and each offset as that level's difference from the unweighted average of those levels. It changes no game, which was checked (moving a faction mean into the weight left 12 games identical).
 
@@ -117,6 +117,15 @@ VARIED=1 node sharpbench.mjs holdout 100 /tmp/sharp-tune.ndjson
   Steps are numbered on from the copied ledger, so 800 means about 400 more steps after a 400-step Fleet Battle tune.
 - **Reproducibility:** a seed now plays the same game whatever worker or order it runs in, for every scenario. Two bench fixes made that true: scenarios with their own points limits built a fleet before the dice were seeded, and the first game of a scenario in a worker played differently from later ones (each worker now plays one throwaway game per scenario first). Fleet Battles were already reproducible, so the Fleet Battle results below stand; the earlier mixed-scenario rows were noisier than their ± suggests.
 - Start a fresh ledger whenever the sharp code changes.
+
+**Carrying an aborted run into a new one.** `FROM=<old ledger>` starts a fresh ledger from the old run's last weights, matched by name: everything it learned carries over, and weights it never had (faction offsets, scenarios it didn't play) start at their defaults, which changes nothing in play. The step-size schedule and the seeds continue from the old run's step count, so the carried values aren't thrown about by large early steps and the old run's seeds aren't reused. The old ledger is only read. For Savi's aborted `sharp922.ndjson` (20 matchups, so `SHARP922=1`):
+
+```
+FROM=sharp922.ndjson SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 25 sharp-fac.ndjson
+FROM=sharp922.ndjson SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 100 sharp-fac.ndjson
+```
+
+`tune N` counts the new run's steps only. The carried values were learned on the older code (before the rule fixes and the faction factor), so they are a starting point, not a result: the holdout check on the new code still decides adoption. Within one stage of the 922 run, the unrounded state carries over when the parameter list is unchanged; across a change like this one the weights carry at four decimals, which is far below a step.
 
 ## Fleet lists
 ```

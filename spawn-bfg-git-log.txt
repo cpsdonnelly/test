@@ -1,3 +1,5 @@
+3f045ee 2026-12-13 21:02:50 +0000 Claude sharpbench: FROM= starts a new tune from an older run's weights; correct the faction-tag comment
+9c04432 2026-12-13 20:55:37 +0000 platform edited architecture
 9df007f 2026-12-13 20:40:26 +0000 Claude Sharp AI: own- and enemy-faction weight factors with coverage filter; price losses with the deciding team's weights
 f70dcde 2026-12-13 20:24:44 +0000 Claude sharpbench: SCENS=all trains on all 30 scenarios (scenario points limits, scenario-fixed fleets, list search skips illegal seeds); sharp volley for squadron-less ships
 4a0740b 2026-12-13 20:23:17 +0000 savi edited gothic933 results

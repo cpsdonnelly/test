@@ -5315,8 +5315,8 @@ function W(name,team){let v=SHARP[name];if(SHARP_F.some(k=>SHARP[name+'_'+k])){c
   // The faction factors work the same way: log W = w + x(scenario) + f(our faction) + e(enemy faction), each factor's
   // offsets constrained by the tuner to sum to zero over the levels it trains on, so w is the common factor of them all.
   const x=(SHARP[name+'#'+G.scen]||0)+f+e;if(SHARP_SIGNED.includes(name))return v+x;if(x)v*=Math.exp(x);return Math.max(0,v)}
-// a side's faction for the sharp weights: its list's faction (Imperial or Chaos by the list's side when the list names
-// none, as the game's own ships carry no faction tag then), else its ships' faction, else by team
+// a side's faction for the sharp weights: the faction of the list it mustered, by musterUnit's own rule (the list's fac,
+// else Imperial or Chaos by the list's side), so allies, support ships and looted hulks don't decide it; else by team
 function sharpFac(team){const c=(G.sharpFac??={})[team];if(c)return c;const L=LISTS[G.sharpLists?.[team]??G.build?.lists?.[team]?.list];
   const s=G.ships.find(q=>q.team===team&&!q.fixed&&q.faction);const _r=G.sharpFac[team]=L?(L.fac||(L.side?'chaos':'imperial')):s?.faction||(team?'chaos':'imperial');return _r}
 function sharpShields(t){if(t.dead||t.shieldsGone||t.crit.spores)return 0;let n=cystPower62(t,t.shields+((hasUp(t,'kff')||hasUp(t,'kffBig'))&&t.fieldTurn!==G.turn?1:(t.fieldRoll||0)));for(const b of G.blasts)if(Math.hypot(b.x-t.x,b.z-t.z)<t.base+BM+.00001)n--;return Math.max(0,n-clouds47(t)-(t.spd?0:cloudsOn(t)))}
