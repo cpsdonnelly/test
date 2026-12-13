@@ -5286,6 +5286,8 @@ const SHARP=Object.assign({wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.
 // slope SHARP[name+'_'+k] x that feature, plus an optional per-faction offset SHARP[name+'@'+faction]; never below 0.
 // Features (the fleets as mustered, per side): car / esc = share of points on carriers / escorts, lan = lances' share
 // of the guns, spd = (average speed - 20) / 10, rng = (average longest gun - 45) / 30; e-prefixed, the enemy's.
+// bold: late caution when ahead (+) or when behind (-); dfire: deploy into (+) or out of (-) first-turn range
+const SHARP_SIGNED=['bold','dfire'];
 const SHARP_F=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','espd','erng','etor','eprow'];
 function sharpFleet(team){const c=(G.sharpF??={})[team];if(c)return c;
   const own=k=>{const ships=G.ships.filter(q=>q.team===k&&!q.hulk&&!q.fixed),pts=ships.reduce((a,q)=>a+shipPts(q),0)||1,n=ships.length||1;
@@ -5299,7 +5301,9 @@ function W(name,team){let v=SHARP[name];if(SHARP_F.some(k=>SHARP[name+'_'+k])){c
   // the scenario multiplier: SHARP[name+'#'+scenario] = x scales this weight by e^x (0 = unchanged), learned per
   // scenario from its id alone, without reading the scenario's rules. The tuner keeps each weight's x summing to zero
   // over the scenarios it plays, so the weight itself is the common factor (geometric mean) across them all
-  const x=SHARP[name+'#'+G.scen];if(x)v*=Math.exp(x);return Math.max(0,v)}
+  // Weights whose sign is a direction the rules don't settle (SHARP_SIGNED) take the scenario's x as an offset and may
+  // go negative; every other weight is an amount whose sign the rules fix, scaled by e^x and floored at 0
+  const x=SHARP[name+'#'+G.scen];if(SHARP_SIGNED.includes(name))return v+(x||0);if(x)v*=Math.exp(x);return Math.max(0,v)}
 function sharpShields(t){if(t.dead||t.shieldsGone||t.crit.spores)return 0;let n=cystPower62(t,t.shields+((hasUp(t,'kff')||hasUp(t,'kffBig'))&&t.fieldTurn!==G.turn?1:(t.fieldRoll||0)));for(const b of G.blasts)if(Math.hypot(b.x-t.x,b.z-t.z)<t.base+BM+.00001)n--;return Math.max(0,n-clouds47(t)-(t.spd?0:cloudsOn(t)))}
 function sharpDist(dice,p,out=[1]){out=out.slice();for(let i=0;i<dice;i++){out.push(0);for(let j=out.length-1;j>=0;j--)out[j]=(1-p)*out[j]+(j?p*out[j-1]:0)}return out}
 function sharpConv(a,b){const o=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)if(a[i])for(let j=0;j<b.length;j++)o[i+j]+=a[i]*b[j];return o}

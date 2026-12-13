@@ -14,7 +14,7 @@ import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
 const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh').split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
 const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5}   // keep in step with SHARP in game.js
-const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[0,2],edge:[0,3],flee:[0,2],reroll:[0,1.5],board:[0,3],grip:[0,2],ram:[0,3],dfire:[0,.2],dsafe:[0,.2],lead:[0,1.5],obj:[0,3],run:[0,2]}
+const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[-2,2],edge:[0,3],flee:[0,2],reroll:[0,1.5],board:[0,3],grip:[0,2],ram:[0,3],dfire:[-.2,.2],dsafe:[0,.2],lead:[0,1.5],obj:[0,3],run:[0,2]}
 const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','espd','erng','etor','eprow']   // SHARP_F in game.js
 // every base weight, and for each of these a slope per fleet feature (limited to +- its range)
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
@@ -25,7 +25,9 @@ const SCEN_LIST=(process.env.SCENS||'fleet').split(' ')
 // every tuning step each weight's x are re-centred to sum to zero across the scenarios and the mean moves into the
 // weight itself (its base and fleet slopes x e^mean, which leaves every product unchanged). The weight is then the
 // geometric mean of what every scenario wants, the common game; x is how far one scenario pulls away from it.
-const SCENW=(SCEN_LIST.length>1?SCEN_LIST:[]).flatMap(s=>Object.keys(SPACE).map(n=>({k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0})))
+// signed weights (SHARP_SIGNED in game.js) take an additive scenario offset within +-half their range instead
+const SIGNED=['bold','dfire']
+const SCENW=(SCEN_LIST.length>1?SCEN_LIST:[]).flatMap(s=>Object.keys(SPACE).map(n=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k:n+'#'+s,lo:-r/2,hi:r/2,scale:r,v0:0}:{k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0}}))
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
   .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW)
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
@@ -94,6 +96,7 @@ if(!isMainThread){
   function centre(u){if(!SCENW.length)return u;u=u.slice()
     for(const n of Object.keys(SPACE)){const xs=SCEN_LIST.map(s=>idx[n+'#'+s]);const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
       for(const i of xs)u[i]-=m/PARAMS[i].scale
+      if(SIGNED.includes(n)){const i=idx[n],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]+m/p.scale));continue}   // additive: the mean moves into the base
       for(const k of [n,...FEAT.map(f=>n+'_'+f)])if(k in idx){const i=idx[k],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]*Math.exp(m)))}}
     return u}
   if(mode==='tune'){

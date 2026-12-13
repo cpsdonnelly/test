@@ -40,13 +40,13 @@ Every decision below is worked out in expected VP, from the exact chance of ever
 | flee | 0.5 | how much the danger to a crippled ship counts against its guns when deciding to disengage |
 | move | 0 | movement term on (0 = Normal's movement) |
 | risk | 0.5 | caution in the movement term |
-| bold | 0.5 | late in the game, less caution when behind on VP and more when ahead |
+| bold | 0.5 | late in the game, less caution when behind on VP and more when ahead (+); the reverse (−). Signed: range −2 to 2 |
 | torp | 1 | torpedo value in the movement term (prow-on approach) |
 | edge | 1 | weight of the forced next move (table edge, hazards) |
 | board | 1 | weight of a boarding action's expected VP against the guns given up |
 | grip | 0.5 | cost of a grapple (draw) as a share of both ships' guns |
 | ram | 0 | weight of a ram's VP taken; 0 never rams (measured best so far) |
-| dfire | 0 | deployment: first-turn firepower at placed enemies (VP; Normal's placement terms are about 1) |
+| dfire | 0 | deployment: deploy into (+) or out of (−) first-turn range of the placed enemy (VP; Normal's placement terms are about 1). Signed: range −0.2 to 0.2 |
 | dsafe | 0 | deployment: return fire from placed enemies |
 | lead | 0.7 | torpedo lead as a share of the target's full move |
 | obj | 1 | scenario target priorities and stopping enemy runners |
@@ -63,6 +63,8 @@ Each weight has a multiplier per scenario, learned from the scenario's id alone 
 **Disentangling the weight from the scenario.** Only the product W_i x e^(x_is) ever reaches a game: double a weight and lower all its multipliers to match, and every game plays the same. So the split needs one rule, and it treats every scenario alike (Fleet Battle is one scenario among them, not a default): for each weight, the x over the scenarios played sum to zero. In log space this is log W_is = w_i + x_is with Σ_s x_is = 0, the main-effects model of a two-way analysis of variance. w_i is then the geometric mean of what every scenario wants, the common game; x_is is how far scenario s pulls away from it. After every tuning step the tuner moves each weight's mean x into the weight (base and fleet slopes x e^mean) and subtracts it from the x; checked to leave every game identical. The split is only as good as the scenarios in `SCENS`: w_i is the common factor of those, and a scenario never played keeps x = 0.
 
 Each x stays within ±1 (x0.37 to x2.7), so scenarios change behaviour a little and share the rest, as intended.
+
+**Amounts and directions.** For almost every weight the rules fix the sign (a negative `crit` would prefer weaker hits, a negative `threat` would spare the ships that hurt us), so those are amounts: multiplied per scenario and floored at 0, which also stops a noisy run from flipping them. Two are directions the rules don't settle, listed in `SHARP_SIGNED`: `bold` (late caution when ahead, or when behind) and `dfire` (deploy into or out of first-turn range). These may go negative, take an additive scenario offset instead of a multiplier (within ± half their range), and their offsets also sum to zero across scenarios, the mean moving into the base (an arithmetic mean, where the amounts use a geometric one).
 
 How it learns the victory condition: the tuning fitness is VP margin / 100 + `WINW` x (score − ½) x 2, so with `WINW=3` a win is worth about 300 VP on top of the VP margin, and the multipliers climb toward whatever wins each scenario. Limits: a multiplier can only reshape behaviour some weight already controls (more caution, more weight on stopping runners); it can't invent a new plan. A weight whose common value is 0 (`ram`, `dfire`, `dsafe` by default) stays 0 in every scenario; the tuner has to raise the weight itself first. And if a weight hits the edge of its range when the mean moves into it, the product there shifts slightly.
 
