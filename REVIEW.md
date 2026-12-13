@@ -77,6 +77,8 @@ Same snapshot (Spawn commit 898b41e). Rules authority: `BFG/bfgxr/rules`.
 3. **Ork Grabbin' Klaws work on crippled ships** (`game.js:3118`). XR 11: "Crippled ships cannot use grabbin' klaws."
 4. **Disciplined Crew and Elite Command Crew only help command checks.** Both are used only inside the command check (`game.js:3201`, `game.js:3208`). Appendix 2 says "leadership test or command check", so disengage, warp rift, asteroid and standby tests should be able to use them too.
 
+5. **Holding the Field VP is missing.** XR s.38: the fleet that holds the field (no enemy vessels left, at least one operational ship of its own) scores 50% of the points of every hulk on the table, friendly and enemy, on top of the kill VP. Spawn's `vp()` (`game.js:5829`, build b4aff9a) has no such term; hulks are only counted for campaign renown (`game.js:1275`). BFG scores it (`src/victory_points.py:157`).
+
 ## Minor or open readings
 
 - **Mark of Chaos Undivided is spent automatically** at the first command check where the marked ship's Ld is higher (`game.js:3198`). The rule makes it the player's choice, and it may also be used before a Ld test.
