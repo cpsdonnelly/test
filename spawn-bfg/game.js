@@ -5277,6 +5277,19 @@ function evScore(s, x, z, yaw) {
 // it moves, against our most exposed ship), plus the older SHARP.guns x its points if that is set.
 // globalThis.bfgMind = ["sharp", ...] picks it; globalThis.bfgSharp overrides the weights. No dice are rolled while it thinks.
 const SHARP=Object.assign({wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1},globalThis.bfgSharp);
+// The weights adapt to the fleets: each weight is its base value plus, for every fleet feature k, the weight's own
+// slope SHARP[name+'_'+k] x that feature, plus an optional per-faction offset SHARP[name+'@'+faction]; never below 0.
+// Features (the fleets as mustered, per side): car / esc = share of points on carriers / escorts, lan = lances' share
+// of the guns, spd = (average speed - 20) / 10, rng = (average longest gun - 45) / 30; e-prefixed, the enemy's.
+const SHARP_F=['car','esc','lan','spd','rng','ecar','eesc','elan','espd','erng'];
+function sharpFleet(team){const c=(G.sharpF??={})[team];if(c)return c;
+  const own=k=>{const ships=G.ships.filter(q=>q.team===k&&!q.hulk&&!q.fixed),pts=ships.reduce((a,q)=>a+shipPts(q),0)||1,n=ships.length||1;
+    let fp=0,ln=0;for(const q of ships)for(const w of q.weapons){fp+=w.fp||0;ln+=(w.lance||0)*2}
+    return {car:ships.filter(q=>q.weapons.some(w=>w.bays)).reduce((a,q)=>a+shipPts(q),0)/pts,esc:ships.filter(q=>q.escort).reduce((a,q)=>a+shipPts(q),0)/pts,
+      lan:ln/((fp+ln)||1),spd:(ships.reduce((a,q)=>a+(q.speed||0),0)/n-20)/10,rng:(ships.reduce((a,q)=>a+Math.max(0,...q.weapons.map(w=>(w.fp||w.lance)?w.range||0:0)),0)/n-45)/30}};
+  const a=own(team),b=own(1-team),f={...a};for(const k in b)f['e'+k]=b[k];return G.sharpF[team]=f}
+function W(name,team){let v=SHARP[name];if(SHARP_F.some(k=>SHARP[name+'_'+k])){const f=sharpFleet(team);for(const k of SHARP_F)v+=(SHARP[name+'_'+k]||0)*f[k]}
+  const fac=G.ships.find(q=>q.team===team)?.faction;if(fac&&SHARP[name+'@'+fac])v+=SHARP[name+'@'+fac];return Math.max(0,v)}
 function sharpShields(t){if(t.dead||t.shieldsGone||t.crit.spores)return 0;let n=cystPower62(t,t.shields+((hasUp(t,'kff')||hasUp(t,'kffBig'))&&t.fieldTurn!==G.turn?1:(t.fieldRoll||0)));for(const b of G.blasts)if(Math.hypot(b.x-t.x,b.z-t.z)<t.base+BM+.00001)n--;return Math.max(0,n-clouds47(t)-(t.spd?0:cloudsOn(t)))}
 function sharpDist(dice,p,out=[1]){out=out.slice();for(let i=0;i<dice;i++){out.push(0);for(let j=out.length-1;j>=0;j--)out[j]=(1-p)*out[j]+(j?p*out[j-1]:0)}return out}
 function sharpConv(a,b){const o=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)if(a[i])for(let j=0;j<b.length;j++)o[i+j]+=a[i]*b[j];return o}
@@ -5306,8 +5319,8 @@ function sharpShip(q,t,g,{now=true,reach=0,lock=q.order==='lock'}={}){
 function sharpVolley(m,t){let pool=[1];for(const q of crewFor(m,t))pool=sharpConv(pool,sharpShip(q,t,q));return pool}
 // VP (with the wear credit) t is worth standing at hp, or with `lost` of its squadron gone
 function sharpVP(t,hp,lost){
-  if(t.escort){const sq=t.unit.ships,n=sq.length,p=sq.reduce((a,q)=>a+shipPts(q),0);return unitVP(p,n,lost,false)+lost*p/n*SHARP.wear}
-  const p=shipPts(t);return (hp<=0?p:hp<=t.maxHp/2?p/4:0)+(t.maxHp-Math.max(0,hp))*p/t.maxHp*SHARP.wear}
+  if(t.escort){const sq=t.unit.ships,n=sq.length,p=sq.reduce((a,q)=>a+shipPts(q),0);return unitVP(p,n,lost,false)+lost*p/n*W('wear',1-t.team)}
+  const p=shipPts(t);return (hp<=0?p:hp<=t.maxHp/2?p/4:0)+(t.maxHp-Math.max(0,hp))*p/t.maxHp*W('wear',1-t.team)}
 // the chance a hit past the shields is saved: Brace 4+ (a Necron reactive hull 2+), else the reactive hull or
 // Tyranid exo-plating (facSave)
 const sharpSave=(t,braced)=>braced?(t.rh?5/6:.5):t.faction==='necrons'&&t.rh?(7-t.rh)/6:t.exo?.5:0;
@@ -5326,11 +5339,11 @@ function sharpThreat(e){let best=0;const mv=speedM(e)/CM;
     const side=(L.reduce((a,w)=>a+(w.fp||w.lance||0),0)>=R.reduce((a,w)=>a+(w.fp||w.lance||0),0))?R:L,keep={...e,weapons:e.weapons.filter(w=>!side.includes(w))};
     best=Math.max(best,sharpLoss(q,sharpShip(keep,q,e,{now:false,reach:mv,lock:false}),false))}
   return best}
-function sharpThreatOf(t){if(SHARP.threat<=0)return 0;return t.escort?t.unit.ships.filter(q=>alive(q)).reduce((a,q)=>a+sharpThreat(q),0):sharpThreat(t)}
+function sharpThreatOf(t){if(W('threat',1-t.team)<=0)return 0;return t.escort?t.unit.ships.filter(q=>alive(q)).reduce((a,q)=>a+sharpThreat(q),0):sharpThreat(t)}
 // what t is worth to the side shooting it at hp / with `lost` of its squadron gone: VP, wear, and the guns taken away
 function sharpWorth(t,hp,lost,thr){
-  if(t.escort){const sq=t.unit.ships,n=sq.length,up=sq.filter(q=>alive(q)).length,gone=Math.max(0,lost-(n-up)),p=sq.reduce((a,q)=>a+shipPts(q),0);return sharpVP(t,0,lost)+gone*(p/n*SHARP.guns+(up?thr/up:0)*SHARP.threat)}
-  const f=hp<=0?1:hp<=t.maxHp/2?.5:0,was=t.hp<=t.maxHp/2?.5:0;return sharpVP(t,hp,0)+Math.max(0,f-was)*(shipPts(t)*SHARP.guns+thr*SHARP.threat)}
+  if(t.escort){const sq=t.unit.ships,n=sq.length,up=sq.filter(q=>alive(q)).length,gone=Math.max(0,lost-(n-up)),p=sq.reduce((a,q)=>a+shipPts(q),0);return sharpVP(t,0,lost)+gone*(p/n*W('guns',1-t.team)+(up?thr/up:0)*W('threat',1-t.team))}
+  const f=hp<=0?1:hp<=t.maxHp/2?.5:0,was=t.hp<=t.maxHp/2?.5:0;return sharpVP(t,hp,0)+Math.max(0,f-was)*(shipPts(t)*W('guns',1-t.team)+thr*W('threat',1-t.team))}
 // expected VP (and lasting value) a volley from m's squadron takes from t
 function sharpValue(m,t){
   if(!alive(t)||t.hulk)return -1;
@@ -5350,19 +5363,19 @@ function sharpValue(m,t){
 function sharpHits(s,h){const sh=sharpShields(s),through=Math.max(0,h-sh);if(!through)return 0;
   if(s.escort){const sq=s.unit.ships,up=sq.filter(q=>alive(q)).length,lost=sq.length-up,k=through/Math.max(1,sh+s.hp),lo=Math.floor(k),f=k-lo,w=n=>sharpVP(s,0,lost+Math.min(up,n));return (1-f)*w(lo)+f*w(lo+1)-w(0)}
   const lo=Math.floor(through),f=through-lo,w=n=>sharpVP(s,s.hp-n,0);return (1-f)*w(lo)+f*w(lo+1)-w(0)}
-function sharpMove(s,x,z,yaw){const base=score(s,x,z,yaw);if(!SHARP.move)return base;
+function sharpMove(s,x,z,yaw){const base=score(s,x,z,yaw),mv=W('move',s.team);if(!mv)return base;
   const g={...s,x,z,yaw};let gain=0,loss=0;
   for(const t of G.ships){if(!alive(t)||t.team===s.team||t.hulk||!onTable(t)||!!t.low!==!!s.low)continue;
     gain=Math.max(gain,sharpLoss(t,sharpShip(s,t,g,{now:false})));
     const share=1+G.ships.filter(q=>q!==s&&q.team===s.team&&alive(q)&&distCm(t,q)<=45).length;
     loss+=sharpHits(s,evThreat(t,g))/share}
-  return base+SHARP.move*(gain-SHARP.risk*loss)}
+  return base+mv*(gain-W('risk',s.team)*loss)}
 // Brace for the sharp mind: the VP the 4+ saves keep from this volley, against half the squadron's guns on its next
 // turn (SHARP.brace x its best volley from where it stands now)
 function sharpBrace(t,by){const sq=mates(t).filter(alive),was=sq.map(q=>q.braced);
   const lose=sharpValue(by,t);sq.forEach(q=>q.braced=true);const keep=lose-sharpValue(by,t);sq.forEach((q,i)=>q.braced=was[i]);
   let guns=0;for(const q of sq){let best=0;for(const e of G.ships)if(alive(e)&&e.team!==t.team&&!e.hulk&&onTable(e)&&!!e.low===!!q.low)best=Math.max(best,sharpLoss(e,sharpShip(q,e,q,{now:false})));guns+=best}
-  return keep>SHARP.brace*.5*guns}
+  return keep>W('brace',t.team)*.5*guns}
 // the bench: AI against AI at frame speed, both minds, sides swapped each game; globalThis.bfgBench = { left: 20 }
 function benchDone(mine, theirs) { aftermath(mine,theirs);
   if(!globalThis.bfgBench&&!G.auto&&/VICTORY/.test(G.result)){if(mine<theirs)medal("sacrifice");solo(G,LISTS);medal("admiral");if(G.scen==="docks"&&ATK()===0)medal("yards");try{page.moment(SC().name+" · "+G.result,8,3)}catch{}}

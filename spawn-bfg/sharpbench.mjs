@@ -1,8 +1,9 @@
 // Offline bench and tuner for the sharp AI mind. Never touches the live game. Run from the world root:
 //   node sharpbench.mjs compare <mindA> <mindB> <pairs> <seedTag> [weightsJSON]   pooled result over MATCHES
-//   node sharpbench.mjs tune <generations> <pairsPerMatch> <ledger.ndjson>          tune the SHARP weights (resumes)
+//   node sharpbench.mjs tune <steps> <pairsPerMatch> <ledger.ndjson>                tune the SHARP weights by SPSA (resumes)
 //   node sharpbench.mjs holdout <pairs> <ledger.ndjson>                            final weights vs defaults on fresh seeds
-// Env: WORKERS (default 4), MATCHES (space-separated "listA,listB" pairs; default below).
+// Env: WORKERS (default 4), MATCHES (space-separated "listA,listB" pairs; default below), VARIED=1 (each seed musters
+// a random legal 1000-pt build of each list instead of its default fleet: needed to learn fleet makeup).
 // A pair plays one seed twice with the two minds swapping sides, so Normal vs Normal scores exactly 50%.
 // Fitness is the VP margin (lower noise than wins; running away or holding back costs VP, so cowardice is punished).
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,appendFileSync} from 'node:fs'
@@ -10,7 +11,13 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
 const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh').split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
+const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1}   // keep in step with SHARP in game.js
 const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2]}
+const FEAT=['car','esc','lan','spd','rng','ecar','eesc','elan','espd','erng']   // SHARP_F in game.js
+// every base weight, and for each of these a slope per fleet feature (limited to +- its range)
+const SLOPED=['wear','threat','brace','move','risk']
+const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
+  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0}))))
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
 if(!isMainThread){
@@ -20,15 +27,23 @@ if(!isMainThread){
   const patch=(a,b)=>{if(!src.includes(a))throw Error('game.js changed: cannot patch '+a);src=src.replace(a,b)}
   patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
   patch('function newGame() {','function newGame() { clock=0;')
-  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,defaultBuild,newGame,scenarioPhase,G,SHARP};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   const base={...a.SHARP},copy=x=>JSON.parse(JSON.stringify(x))
-  parentPort.on('message',async({minds,weights,match,key})=>{try{
+  // a random legal build of list id near 1000 points (after curriculum.mjs's draw): the list's own units and fresh
+  // single hulls and escort groups, drawn until full, checked by the game's own muster rules; the default if none fits
+  function build(team,id,rand){const def=a.defaultBuild(team,id,true),L=a.LISTS[id];
+    for(let t=0;t<300;t++){const b=copy(def);delete b.owner;b.rank=0;b.units=[];b.adm=null;b.cmd=true
+      const pool=def.units.concat(L.ships.filter(h=>!a.isEsc(h)).map(h=>({ships:[h]})));for(const h of L.ships)if(a.isEsc(h))pool.push({ships:Array((L.esc?.[0]||2)+Math.floor(rand()*3)).fill(h)})
+      for(let j=0;j<60;j++){b.units.push(copy(pool[Math.floor(rand()*pool.length)]));if(a.buildPts(b)>1000)b.units.pop()}
+      if(1000-a.buildPts(b)>50)continue;a.fixAdm(b);if(a.buildWhy(b))continue;if(process.env.DEBUG)console.error(id,a.buildPts(b),b.units.map(u=>u.ships.join('+')).join(' '));return b}
+    if(process.env.DEBUG)console.error(id,'DEFAULT');return def}
+  parentPort.on('message',async({minds,weights,match,key,varied})=>{try{
     const [L0,L1]=match.split(','),out=[]
     for(const side of [0,1]){
       Object.assign(a.SHARP,base,weights||{})
       a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true})
-      const lists=[a.defaultBuild(0,L0,true),a.defaultBuild(1,L1,true)].map(copy);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
+      const r=seed('fleet/'+key),lists=(varied?[build(0,L0,r),build(1,L1,r)]:[a.defaultBuild(0,L0,true),a.defaultBuild(1,L1,true)]).map(copy);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
       Math.random=seed(key)
       const B=globalThis.bfgBench={scen:'fleet',left:1,lists,trials:[0,0]};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
@@ -46,31 +61,30 @@ if(!isMainThread){
     return res}
   const stat=v=>{const m=v.reduce((a,b)=>a+b,0)/v.length,se=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length*(v.length-1)));return {m,se}}
   const fixtures=(tag,pairs)=>MATCHES.flatMap(match=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+match+'/'+i})))
-  const evaluate=(minds,weights,fx)=>run(fx.map(f=>({...f,minds,weights})))
+  const evaluate=(minds,weights,fx)=>run(fx.map(f=>({...f,minds,weights,varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
   try{
   if(mode==='compare'){const [A,B,pairs,tag,w]=args,r=await evaluate([A,B],w?JSON.parse(w):null,fixtures(tag,+pairs))
     const s=stat(r.map(x=>x.score)),v=stat(r.map(x=>x.margin))
     console.log(`${A} vs ${B}: ${r.length*2} games, score ${(100*s.m).toFixed(1)}% ±${(196*s.se).toFixed(1)}, VP margin ${v.m.toFixed(1)} ±${(1.96*v.se).toFixed(1)}`)}
   if(mode==='tune'){
-    // (1+1) search with common random numbers: each generation draws fresh seeds, plays the incumbent and one candidate
-    // (the incumbent with one or two weights moved) on the same seeds, and keeps the candidate only when its paired
-    // VP-margin gain is above two standard errors. Every generation is appended to the ledger; a rerun resumes.
-    const [gens,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
-    let best=rows.length?rows.at(-1).incumbent:{},start=rows.length
-    for(let g=start;g<+gens;g++){
-      const rnd=seed('tune/'+g),cand={...best},keys=Object.keys(SPACE)
-      for(let k=0;k<1+(rnd()<.4);k++){const name=keys[Math.floor(rnd()*keys.length)],[lo,hi]=SPACE[name],cur=cand[name]??{wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1}[name]
-        cand[name]=+Math.min(hi,Math.max(lo,cur+(rnd()*2-1)*(hi-lo)*.25)).toFixed(3)}
-      const fx=fixtures('tune'+g,+pairs),[inc,can]=[await evaluate(['sharp','heur'],best,fx),await evaluate(['sharp','heur'],cand,fx)]
-      const d=stat(can.map((x,i)=>x.margin-inc[i].margin)),keep=d.m>2*d.se
-      const row={g,incumbent:keep?cand:best,tried:cand,gain:+d.m.toFixed(2),se:+d.se.toFixed(2),kept:keep,
-        incScore:+(stat(inc.map(x=>x.score)).m*100).toFixed(1),canScore:+(stat(can.map(x=>x.score)).m*100).toFixed(1)}
-      appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify(row));if(keep)best=cand}
-    console.log('weights',JSON.stringify(best))}
+    // SPSA: every step moves all weights at once by +-c of their range (random signs), plays both versions on the same
+    // fresh seeds against Normal, and steps every weight toward the better side by the VP-margin difference. Two
+    // evaluations a step however many weights. The ledger keeps every step; a rerun resumes from its last line.
+    const [steps,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
+    let u=rows.length?rows.at(-1).u:PARAMS.map(p=>p.v0/p.scale)
+    const val=u=>Object.fromEntries(PARAMS.map((p,i)=>[p.k,+Math.min(p.hi,Math.max(p.lo,u[i]*p.scale)).toFixed(4)]))
+    for(let k=rows.length;k<+steps;k++){
+      const rnd=seed('spsa/'+k),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(k+1,.101),aK=.03/Math.pow(k+11,.602)
+      const fx=fixtures('tune'+k,+pairs),plus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x+c*d[i])),fx),minus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x-c*d[i])),fx)
+      const fp=stat(plus.map(x=>x.margin)).m/100,fm=stat(minus.map(x=>x.margin)).m/100,diff=stat(plus.map((x,i)=>(x.margin-minus[i].margin)/100))
+      u=u.map((x,i)=>{const p=PARAMS[i],n=x+aK*(fp-fm)/(2*c*d[i]);return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
+      const row={k,fPlus:+(fp*100).toFixed(1),fMinus:+(fm*100).toFixed(1),diffSE:+(diff.se*100).toFixed(1),weights:val(u),u}
+      appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE}))}
+    console.log('weights',JSON.stringify(val(u)))}
   if(mode==='holdout'){
     // the tuned weights against the defaults on seeds no generation used; adopt only if the gain holds here
-    const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).incumbent,fx=fixtures('holdout',+pairs)
+    const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).weights,fx=fixtures('holdout',+pairs)
     const [d0,d1]=[await evaluate(['sharp','heur'],null,fx),await evaluate(['sharp','heur'],w,fx)],d=stat(d1.map((x,i)=>x.margin-d0[i].margin))
     const s=k=>stat(k.map(x=>x.score)).m*100
     console.log(JSON.stringify({weights:w,defaultScore:+s(d0).toFixed(1),tunedScore:+s(d1).toFixed(1),marginGain:+d.m.toFixed(2),se:+d.se.toFixed(2),adopt:d.m>2*d.se}))}
