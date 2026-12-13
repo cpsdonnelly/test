@@ -1,3 +1,4 @@
+1fc8561 2026-12-13 06:38:43 +0000 Claude Sharp AI: boarding by exact odds, ramming (off by default), teleport targets, deployment, torpedo lead, scenario objective weights
 5c67f6b 2026-12-13 06:13:58 +0000 Claude sharpbench: scenarios, win-weighted fitness, fleet-list search, capped tuning steps; handoff note
 57ca6f9 2026-12-13 06:07:37 +0000 Claude Sharp AI: commander re-rolls spent by value
 ce48d18 2026-12-13 06:07:05 +0000 Claude Sharp AI: turn-limit boldness, forced next-turn moves off the table or into hazards, value-based disengaging (never uncrippled)

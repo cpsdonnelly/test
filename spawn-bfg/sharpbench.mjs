@@ -13,11 +13,11 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
 const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh').split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
-const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3}   // keep in step with SHARP in game.js
-const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[0,2],edge:[0,3],flee:[0,2],reroll:[0,1.5]}
+const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5}   // keep in step with SHARP in game.js
+const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[0,2],edge:[0,3],flee:[0,2],reroll:[0,1.5],board:[0,3],grip:[0,2],ram:[0,3],dfire:[0,.2],dsafe:[0,.2],lead:[0,1.5],obj:[0,3],run:[0,2]}
 const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','espd','erng','etor','eprow']   // SHARP_F in game.js
 // every base weight, and for each of these a slope per fleet feature (limited to +- its range)
-const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee']
+const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
   .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0}))))
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default

@@ -14,6 +14,12 @@ Every decision below is worked out in expected VP, from the exact chance of ever
 - **Special orders**: squadrons act biggest guns first, so a failed command check (which ends orders for the fleet) falls on the cheapest. Lock On when the VP its re-rolls add from the straight-ahead position is worth the turn it gives up.
 - **Commander re-rolls**: spent when chance-to-pass x the squadron's guns beats the fleet's average squadron, scaled by turns left per re-roll left. Brace re-rolls keep Normal's rule (always).
 - **Disengaging**: only a crippled capital ship, and only when what the enemy could take from it next turn outweighs what its guns can take now. Never an uncrippled ship (that hands over a tenth for nothing, the cowardice seen in the BFG sim).
+- **Boarding**: exact odds of the boarding roll (each side's D6, Tyranids the better of two, plus every modifier the game uses, through the same `boardMods`), the hull hits and criticals either way, and a draw's grapple. Boards when that beats the guns it gives up; picks the target worth most to raid.
+- **Ramming**: exact chance of passing the Ld test on 1-3D6, the rammer's dice against the armour it meets and the hits back (head on or not), no shields, and the half guns All Ahead Full costs. The sharp mind may now burn to ram a ship dead ahead (Normal only burns when the enemy is over 60cm away, so it never rams). **Default off** (`ram` 0): at 1 it cost 17-29 VP a game, so the tuner decides.
+- **Teleport raids** (Space Marines, Necron portals and others): the target where a raid is worth most, not the most expensive.
+- **Deployment** (`dfire`, `dsafe`, default 0 = Normal's placement): adds the best volley the unit could fire after one move at the enemy already placed, less what they could fire back.
+- **Torpedo aim**: a salvo that can't reach its target this ordnance phase is aimed `lead` x the target's move ahead along its heading. Attack craft home on their target, so they need no lead.
+- **Scenario objectives**: the scenario's own target priorities count `obj` times; an enemy that scores by leaving the table (a runner, cargo, a rescue) is worth (1 + `obj`) times its VP to stop; our own runner gains `run` x its points x the share of the table it closes, and the table-edge penalty never applies to a ship meant to leave.
 - **Movement** (only when `move` > 0): Normal's move score plus (best volley from the end position + torpedo value with the prow on target − return fire there x boldness − the forced next move). The forced move is half speed straight on: off the table counts as disengaged (a tenth, a quarter crippled, and its guns), across asteroids, a gas cloud or a rift costs about one and a half hits. Terrain also enters through the shot itself: gas-cloud shields, lines of sight, range shifts.
 
 ## Weights (`SHARP` in game.js; `globalThis.bfgSharp` or the tuner overrides them)
@@ -37,6 +43,14 @@ Every decision below is worked out in expected VP, from the exact chance of ever
 | bold | 0.5 | late in the game, less caution when behind on VP and more when ahead |
 | torp | 1 | torpedo value in the movement term (prow-on approach) |
 | edge | 1 | weight of the forced next move (table edge, hazards) |
+| board | 1 | weight of a boarding action's expected VP against the guns given up |
+| grip | 0.5 | cost of a grapple (draw) as a share of both ships' guns |
+| ram | 0 | weight of a ram's VP taken; 0 never rams (measured best so far) |
+| dfire | 0 | deployment: first-turn firepower at placed enemies (VP; Normal's placement terms are about 1) |
+| dsafe | 0 | deployment: return fire from placed enemies |
+| lead | 0.7 | torpedo lead as a share of the target's full move |
+| obj | 1 | scenario target priorities and stopping enemy runners |
+| run | 0.5 | our runners' value for closing on their exit edge |
 
 ## Adapting to the fleets
 Every weight is its base value, plus a slope for each fleet feature times that feature, plus an optional per-faction offset (`SHARP['threat@tyranids']`). It never goes below 0. Slopes are named like `threat_car`.
@@ -52,7 +66,12 @@ Features, for both fleets as mustered (`e` prefix = enemy): `car` / `esc` / `tor
 | + firing order, nova, crits, explosions | 1,120 | 58.6% ±2.5 | +94 ±18 (previous: +74) |
 | + boldness, forced moves, disengaging, re-rolls | 1,120 | 56.3% ±2.3 | +67 ±17 (previous on these seeds: +66) |
 | mixed scenarios (fleet, engage, raid, blockade, chance, assault, bait) | 420 | 50.4% ±3.7 | +47 ±29 |
-| **this handoff, fresh seeds, all 14 matchups** | 1,400 | **57.9% ±2.3** | **+81 ±16** (previous handoff on the same seeds: 55.0%, +59) |
+| attack-craft handoff, fresh seeds, all 14 matchups | 1,400 | 57.9% ±2.3 | +81 ±16 (previous handoff on the same seeds: 55.0%, +59) |
+| + boarding, ramming (on, `ram` 1), teleports, deployment, lead, objectives | 1,120 | 56.2% ±2.5 | +62 ±18 (previous on these seeds: +79) |
+| same, ramming off | 1,120 | 59.0% ±2.5 | +91 ±17 |
+| same, torpedo lead off | 1,120 | 54.3% ±2.5 | +54 ±18 |
+| **this handoff (ramming off), fresh seeds** | 1,120 | **59.8% ±2.5** | **+95 ±18** (previous on the same seeds: 56.9%, +77) |
+| this handoff, mixed scenarios | 420 | 50.5% ±3.8 | +36 ±28 (previous: 50.7%, +40) |
 
 Rows compare versions on the same seeds; different rows' seeds differ, so compare within a row. The disengage and re-roll rules made no measurable difference at default weights; the tuner decides them. `move` = 1 with every movement term: 60.0% ±5.0 over 280 games (not significant). In objective scenarios sharp wins VP but not games: it doesn't know scenario objectives beyond Normal's scenario bonuses, which is what `WINW` tuning on `SCENS` is for.
 
@@ -79,7 +98,9 @@ Races 32 random legal builds of a list with the sharp mind flying both sides, so
 
 ## Known limits
 - Fitness is measured against Normal. Weights tuned only against Normal can learn to exploit it: before adopting, also `compare` the tuned weights against `sharp` at the defaults.
-- Not decided by the sharp mind yet: deployment (scripted per scenario), boarding, ramming and teleports (Normal's rules), scenario objectives (Normal's scenario bonuses only), aiming a salvo or wave at where the target will be rather than where it is.
+- Scenario objectives have weights but no scenario-specific planning: at default weights sharp still wins scenarios no more often than Normal. Tune with `SCENS` and `WINW=1`; if that doesn't move the score, the next step is per-scenario goals (for example, a runner's path to its exit edge as a search, not a pull).
+- Boarding odds ignore boarding re-rolls (Space Marine training, titans and others) and Dark Eldar pain tokens.
+- Deployment places the biggest unit first, as Normal does; the order units deploy in isn't chosen.
 - Holding the Field hulk VP isn't counted: Spawn doesn't score it yet (rules review finding 5).
 - Escort kills assume each escort needs shields + hits; Spawn's exact hit spreading isn't modelled.
 - `sharpbench.mjs` patches two lines of game.js and stops with an error if they change; keep `BASE` and `FEAT` in it in step with `SHARP` and `SHARP_F`.
