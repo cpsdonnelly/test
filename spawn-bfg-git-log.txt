@@ -1,3 +1,4 @@
+5c5fb53 2026-12-13 05:36:55 +0000 Claude Sharp AI: computed threat, exact random firepower, reactive hull saves, Tau/Eldar targeting, tuner
 b4aff9a 2026-12-13 05:12:42 +0000 Claude Opt-in sharp AI mind: expected-VP target choice from exact dice odds, priced Brace
 f7a1e63 2026-12-13 05:04:43 +0000 platform edited architecture
 e6e73ae 2026-12-13 04:58:43 +0000 savi edited gothic108
