@@ -96,11 +96,11 @@ if(action==='run'){
 if(action==='worker'){
  const {parentPort}=await import('node:worker_threads');const groups=new Map();for(const {j} of jobs){const key=j.scen==='fleet'?j.scen+j.caps[0]:j.scen;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(j)}const sets=[...groups.values()];jobs.length=0;
  let weights=[];globalThis.labMove=(s,x,z,yaw,g)=>{const w=weights[s.team];return w?features(s,x,z,yaw,g).reduce((n,v,i)=>n+v*w[i],0):0};
- parentPort.on('message',async({epoch,slot,index,retry,m,prior,test,opp,gothic108})=>{try{
+ parentPort.on('message',async({epoch,slot,index,retry,m,prior,test,opp,gothic108,seat113})=>{try{
  if(globalThis.drawEpoch!==epoch){cache.clear();globalThis.drawEpoch=epoch}cache.clear(); Object.assign(training,m);const rand=seed(epoch+'/'+index+'/'+retry);const group=sets[(index+(test?0:m.generation))%sets.length];const j=gothic108?{scen:"fleet",atk:0,kind:"preset",caps:[1000,1000],keys:["gothic","gothic"],k:[true,true]}:group[Math.floor(rand()*group.length)];const key=epoch+'/'+index+'/'+retry+'/'+jobId(j);Math.random=seed(key);const mat=materialize(j);if(mat.gap)throw Error(mat.gap);
  if(gothic108){if(mat.pts.some(p=>p!==1000)||!src.includes('globalThis.labMove(s,x,z,yaw,G)'))throw Error('invalid mirror '+mat.pts);mat.lists[1]={...copy(mat.lists[0]),team:1};a.G.build={lists:mat.lists};if(mat.lists.some(b=>a.buildWhy(b)))throw Error('invalid muster')}
  const rows=[];genome=test?0:Math.floor(slot/10);
- for(let side=0;side<2;side++){
+ for(let side=0;side<2;side++){if(seat113!=null&&seat113!==side)continue;
  const pol=side?[...opp].reverse():opp;labSide=side;traces=[];weights=pol.map(p=>{const model=p.startsWith('old')?prior:m;p=p.replace(/^old/,'');if(p==='normal'||p==='ev')return null;return model.value.map((v,i)=>(p==='learned'?0:model.population[genome][i])+(p==='genetic'?0:v*.25))});
  context(j.scen,j.atk,j.scen==='fleet'?j.caps[0]:1000);Math.random=seed(key+'/battle');const B=globalThis.bfgBench={scen:j.scen,left:1,lists:mat.lists&&copy(mat.lists)};globalThis.bfgAtk=j.atk;globalThis.bfgMind=pol.map(p=>p==='ev'?'ev':'heur');a.newGame();await a.scenarioPhase();await new Promise(r=>setImmediate(r));const win=/^SEAT([01]) WINS/.exec(a.G.result);if(!B.done||(!win&&a.G.result!=='STALEMATE'))throw Error('incomplete '+j.scen);
  if(!traces.flat().every(Number.isFinite))throw Error('invalid traces');rows.push({id:key+'/'+side,slot,opp,j,lists:mat.lists,winner:win?+win[1]:null,learning:{objective:true,generation:m.generation,genome,labSide,traces:test?[]:traces}})

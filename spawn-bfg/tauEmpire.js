@@ -25,7 +25,7 @@ export function combine62(lists,cmd,cap){
    if(num('warden5')>ward)return ward+' Warden hooks available';
    if(num('messenger4')>Math.ceil(cap(b.team)/500))return 'One Messenger per 500 pts or part';
    if(num('custodian')){
-    if(!b.cmd||cmd(b).ld!==9)return 'Custodian requires a Kor’O';
+    if(!b.cmd||(cmd(b).career?cmd(b).ld<9:cmd(b).ld!==9))return 'Custodian requires a Kor’O';
     if(num('custodian')*750>p-cmd(b).pts)return 'Each Custodian needs 750 pts of Tau ships';
     if(b.units[b.adm?.u]?.ships[b.adm?.s]!=='custodian')return 'Seat the Kor’O on the Custodian';
    }
