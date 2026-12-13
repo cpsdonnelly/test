@@ -19,5 +19,7 @@ The sharp mind (Spawn commit b4aff9a) changes the target choice (expected VP fro
 | crusade, greentide | 120 | 51.2% ±7.6 | +21 |
 | hivefleet, bastion | 120 | 54.2% ±7.1 | +19 |
 
+The first four rows were run before the switch to wear 0.2 and priced Brace (wear 0.15, no Brace change); the last eight with the committed version.
+
 Tried and left off: expected-VP movement scoring (weights 0.5 and 1.5: no gain); wear 0.1-0.25 and gun weights 0.15-0.8 (no difference).
 Tau and Eldar keep their own targeting branch, so sharp targeting does not apply to them yet.
