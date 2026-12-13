@@ -1,0 +1,85 @@
+name: "Battlefleet: Heretek's Tactica"
+description: "Built by a heretical abominable intelligence. Master fleet combat and carve your name onto the sea of stars of the grimdark future"
+engine:
+  core: 2
+achievements:
+  admiral: { name: "Lord of the Line", description: "Command a fleet to victory against the computer.", trophy: trophies/admiral.json }
+  yards: { name: "Ashes of Industry", description: "Win Destroy the Docks as the attacking admiral.", trophy: trophies/yards.json }
+  rival: { name: "Crossed Stars", description: "Outscore a rival captain in Fleet Duel.", trophy: trophies/rival.json }
+  ai_iyanden: {"name": "Craftworld Assault • Victor", "description": "Beat the machine in Craftworld Assault.", "trophy": "trophies/ai_iyanden.json"}
+  ai_clash: {"name": "Cruiser Clash • Victor", "description": "Beat the machine in Cruiser Clash.", "trophy": "trophies/ai_clash.json"}
+  ai_fleet: {"name": "Fleet Battle • Victor", "description": "Beat the machine in Fleet Battle · 1000 Pts.", "trophy": "trophies/ai_fleet.json"}
+  ai_engage: {"name": "Fleet Engagement • Victor", "description": "Beat the machine in Fleet Engagement.", "trophy": "trophies/ai_engage.json"}
+  ai_raid: {"name": "The Raiders • Victor", "description": "Beat the machine in The Raiders.", "trophy": "trophies/ai_raid.json"}
+  ai_daemon131: {"name": "Daemon Blockade • Victor", "description": "Beat the machine in Daemon Blockade.", "trophy": "trophies/ai_daemon131.json"}
+  ai_blockade: {"name": "Blockade Run • Victor", "description": "Beat the machine in Blockade Run.", "trophy": "trophies/ai_blockade.json"}
+  ai_chance: {"name": "Chance Encounter • Victor", "description": "Beat the machine in Chance Encounter.", "trophy": "trophies/ai_chance.json"}
+  ai_assault: {"name": "Planetary Assault • Victor", "description": "Beat the machine in Planetary Assault.", "trophy": "trophies/ai_assault.json"}
+  ai_parol132: {"name": "Parol’S Bait • Victor", "description": "Beat the machine in Parol’S Bait.", "trophy": "trophies/ai_parol132.json"}
+  ai_bait: {"name": "The Bait • Victor", "description": "Beat the machine in The Bait.", "trophy": "trophies/ai_bait.json"}
+  ai_surprise136: {"name": "Surprise Attack • Victor", "description": "Beat the machine in Surprise Attack.", "trophy": "trophies/ai_surprise136.json"}
+  ai_alien135: {"name": "Alien Intervention • Victor", "description": "Beat the machine in Alien Intervention.", "trophy": "trophies/ai_alien135.json"}
+  ai_purge: {"name": "Exterminatus • Victor", "description": "Beat the machine in Exterminatus.", "trophy": "trophies/ai_purge.json"}
+  ai_strike: {"name": "Planet Strike • Victor", "description": "Beat the machine in Planet Strike.", "trophy": "trophies/ai_strike.json"}
+  ai_escalation: {"name": "Escalation • Victor", "description": "Beat the machine in Escalation.", "trophy": "trophies/ai_escalation.json"}
+  ai_mach: {"name": "Macharia’S End • Victor", "description": "Beat the machine in Macharia’S End.", "trophy": "trophies/ai_mach.json"}
+  ai_pelu: {"name": "Pelucidar • Victor", "description": "Beat the machine in Pelucidar.", "trophy": "trophies/ai_pelu.json"}
+  ai_hidden: {"name": "Hidden Convoy • Victor", "description": "Beat the machine in Hidden Convoy.", "trophy": "trophies/ai_hidden.json"}
+  ai_navigate: {"name": "Navigate The Storm • Victor", "description": "Beat the machine in Navigate The Storm.", "trophy": "trophies/ai_navigate.json"}
+  ai_domination: {"name": "Domination • Victor", "description": "Beat the machine in Domination.", "trophy": "trophies/ai_domination.json"}
+  ai_storm: {"name": "Warp Storm • Victor", "description": "Beat the machine in Warp Storm.", "trophy": "trophies/ai_storm.json"}
+  ai_convoy: {"name": "Convoy • Victor", "description": "Beat the machine in Convoy.", "trophy": "trophies/ai_convoy.json"}
+  ai_clashline: {"name": "Confrontation • Victor", "description": "Beat the machine in Confrontation.", "trophy": "trophies/ai_clashline.json"}
+  ai_ambush: {"name": "Ambush • Victor", "description": "Beat the machine in Ambush.", "trophy": "trophies/ai_ambush.json"}
+  ai_rear: {"name": "Rearguard Attack • Victor", "description": "Beat the machine in Rearguard Attack.", "trophy": "trophies/ai_rear.json"}
+  ai_spaceport: {"name": "Space Assault • Victor", "description": "Beat the machine in Space Assault.", "trophy": "trophies/ai_spaceport.json"}
+  ai_rescue: {"name": "Rescue • Victor", "description": "Beat the machine in Rescue.", "trophy": "trophies/ai_rescue.json"}
+  ai_docks: {"name": "Destroy The Docks • Victor", "description": "Beat the machine in Destroy The Docks.", "trophy": "trophies/ai_docks.json"}
+  ai_breaker: {"name": "Line Breaker • Victor", "description": "Beat the machine in Line Breaker.", "trophy": "trophies/ai_breaker.json"}
+  turn0: {"name": "Standard • Victor", "description": "Beat the machine using Standard turns.", "trophy": "trophies/turn0.json"}
+  turn1: {"name": "Dice Bag • Victor", "description": "Beat the machine using Dice Bag turns.", "trophy": "trophies/turn1.json"}
+  turn2: {"name": "Initiative • Victor", "description": "Beat the machine using Initiative turns.", "trophy": "trophies/turn2.json"}
+  turn3: {"name": "Adjusted Bag • Victor", "description": "Beat the machine using Adjusted Bag turns.", "trophy": "trophies/turn3.json"}
+  conquer: {"name": "Silence the Machine", "description": "Beat the machine in all 30 scenarios.", "trophy": "trophies/conquer.json"}
+  veteran: {"name": "Veteran", "description": "Win 5 battles across any modes.", "trophy": "trophies/veteran.json"}
+  virus: {"name": "Heretek's Virus", "description": "Defeat an infected player.", "trophy": "trophies/virus.json"}
+  friend: {"name": "Battle Brothers", "description": "Play a multiplayer battle with a Spawn friend.", "trophy": "trophies/friend.json"}
+  friendly: {"name": "Friendly Fire", "description": "Beat a Spawn friend in multiplayer.", "trophy": "trophies/friendly.json"}
+  dog: {"name": "Underdog of the Void", "description": "Beat a captain rated at least 25% above you.", "trophy": "trophies/dog.json"}
+  modder: {"name": "Double Tech Heresy", "description": "Make a player mod of Tactica.", "trophy": "trophies/modder.json"}
+  onlinewin: {"name": "Master of the Void", "description": "Win a Fleet Duel against another player.", "trophy": "trophies/onlinewin.json"}
+  rank_chaos: {"name": "Warmaster", "description": "Win 100 battles as Chaos.", "trophy": "trophies/rank_chaos.json"}
+  rank_navy: {"name": "Lord High Admiral", "description": "Win 100 battles as Imperial Navy.", "trophy": "trophies/rank_navy.json"}
+  rank_mech: {"name": "Fabricator-General", "description": "Win 100 battles as Adeptus Mechanicus.", "trophy": "trophies/rank_mech.json"}
+  rank_necron: {"name": "Phaeron", "description": "Win 100 battles as Necrons.", "trophy": "trophies/rank_necron.json"}
+  rank_eldar: {"name": "Autarch", "description": "Win 100 battles as Eldar.", "trophy": "trophies/rank_eldar.json"}
+  rank_dark: {"name": "Archon", "description": "Win 100 battles as Dark Eldar.", "trophy": "trophies/rank_dark.json"}
+  rank_tau: {"name": "Ethereal Supreme", "description": "Win 100 battles as Tau.", "trophy": "trophies/rank_tau.json"}
+  rank_hive: {"name": "Will of the Hive Mind", "description": "Win 100 battles as Tyranids.", "trophy": "trophies/rank_hive.json"}
+  rank_ork: {"name": "Warboss", "description": "Win 100 battles as Orks.", "trophy": "trophies/rank_ork.json"}
+  rank_marine: {"name": "Chapter Master", "description": "Win 100 battles as Space Marines.", "trophy": "trophies/rank_marine.json"}
+  rank_trader: {"name": "Lord Captain", "description": "Win 100 games with Rogue Traders.", "trophy": "trophies/rank_trader.json"}
+  rank_inq: {"name": "Lord Inquisitor", "description": "Win 100 games with the Inquisition.", "trophy": "trophies/rank_inq.json"}
+  build0: {"name": "Wolfpack Tactics Expert", "description": "Win five times with at least 75% escort points.", "trophy": "trophies/build0.json"}
+  build1: {"name": "Carrier Tactics Expert", "description": "Win five times with at least 75% of points in ships with two or more launch bays.", "trophy": "trophies/build1.json"}
+  build2: {"name": "Ship of the Line Expert", "description": "Win five times with 75% or more capital ship points and at least 75% of hulls without bays.", "trophy": "trophies/build2.json"}
+  kill0: {"name": "Gunnery Master", "description": "Destroy 100 enemy ships with direct fire.", "trophy": "trophies/kill0.json"}
+  kill1: {"name": "Missile Massacre", "description": "Destroy 100 enemy ships with torpedoes or missiles.", "trophy": "trophies/kill1.json"}
+  kill2: {"name": "Boarding Party", "description": "Destroy 100 enemy ships with assault boats.", "trophy": "trophies/kill2.json"}
+  kill3: {"name": "Death from Above", "description": "Destroy 100 enemy ships with bombers.", "trophy": "trophies/kill3.json"}
+  kill4: {"name": "Silent Hunter", "description": "Destroy 100 enemy ships with mines.", "trophy": "trophies/kill4.json"}
+  sacrifice: {"name": "No Sacrifice is too great", "description": "Win a scenario despite finishing behind on victory points.", "trophy": "trophies/sacrifice.json"}
+  woops: {"name": "Woops!", "description": "Hit a friendly ship with your own torpedoes.", "trophy": "trophies/woops.json"}
+  campaign_chaos: {"name": "The First Seal", "description": "Capture the primary enemy’s last campaign system as Chaos.", "trophy": "trophies/war_chaos_chaos.json"}
+  campaign_navy: {"name": "By Admiralty Order", "description": "Capture the primary enemy’s last campaign system as Imperial Navy.", "trophy": "trophies/war_navy_navy.json"}
+  campaign_mech: {"name": "The Omnissiah Provides", "description": "Capture the primary enemy’s last campaign system as Adeptus Mechanicus.", "trophy": "trophies/war_mech_mech.json"}
+  campaign_necron: {"name": "The Long Awakening", "description": "Capture the primary enemy’s last campaign system as Necrons.", "trophy": "trophies/war_necron_necron.json"}
+  campaign_eldar: {"name": "A Thread of Fate", "description": "Capture the primary enemy’s last campaign system as Eldar.", "trophy": "trophies/war_eldar_eldar.json"}
+  campaign_dark: {"name": "Spoils of the Raid", "description": "Capture the primary enemy’s last campaign system as Dark Eldar.", "trophy": "trophies/war_dark_dark.json"}
+  campaign_tau: {"name": "The Sphere Expands", "description": "Capture the primary enemy’s last campaign system as Tau.", "trophy": "trophies/war_tau_tau.json"}
+  campaign_hive: {"name": "First Feeding", "description": "Capture the primary enemy’s last campaign system as Tyranids.", "trophy": "trophies/war_hive_hive.json"}
+  campaign_ork: {"name": "Ere We Go!", "description": "Capture the primary enemy’s last campaign system as Orks.", "trophy": "trophies/war_ork_ork.json"}
+  campaign_marine: {"name": "Angels of Victory", "description": "Capture the primary enemy’s last campaign system as Space Marines.", "trophy": "trophies/war_marine_marine.json"}
+  campaign_trader: {"name": "A Profitable Venture", "description": "Capture the primary enemy’s last campaign system as Rogue Traders.", "trophy": "trophies/war_trader_trader.json"}
+  campaign_inq: {"name": "Judgement Delivered", "description": "Capture the primary enemy’s last campaign system as Inquisition.", "trophy": "trophies/war_inq_inq.json"}
+cover: "https://spawnfile.io/dev/character-assets/1797101362927-box-art-a06d989a-2b54-4dad-9cfd-0e5d49d76f87-closeup-cyanotype-in-deep-prussian-1797101339441-1797101362927-x1536.webp"

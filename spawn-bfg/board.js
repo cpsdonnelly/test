@@ -1,0 +1,218 @@
+// The table: a black-velvet starfield mat 120 x 80 cm (12 x 8 m in the world, 1 cm = 0.1 m), a faint 10 cm grid,
+// nebula drifts, and what the game marks on it: ship bases, the move fan of a selected ship, its fire arcs.
+export const schema = "bool";
+export const local = true;
+// marks: rows of vec4f the game (game.js) writes, then hands to gpu.writeBuffer.
+// 0: selected x, z, yaw, mode (0 none, 1 move, 2 shoot)   1: min move m, max move m, pivot m, turn limit rad
+// 2: arc ranges m: front, left, right, rear (0: none)   3: hover x, z, valid (1/0), shown (1/0)
+// 4: board half width, half depth, base radius, time   5..7: terrain: x, z, radius, kind (1 planet, 2 asteroids)
+// 8..47: ship bases: x, z, team + base radius (-1 empty), state (0 idle, 1 selected, 2 a target, 3 done)
+// 48: deployment zone: z from, z to, team, shown (1/0)   50..55: where a unit being placed would stand: x, z, radius, valid (1/0, -1 none)
+// 63: the sunward edge: direction x, z, its light counts (1/0), shown
+export const marks = new Float32Array(64 * 4);
+// tmarks: celestial phenomena, two rows each: [x, z, a (radius / half length / outer radius), kind] [b (half width), turn, gravity well, inner radius]
+//   kind 1 planet, 2 asteroid field, 5 gas/dust cloud, 6 warp rift, 7 gas ring, 8 asteroid ring, 9 moon; +20 a piece being placed, +40 where it can't go
+export const tmarks = new Float32Array(64 * 4);
+export const buffers = { marks, tmarks };
+export function mesh(m) {
+  m.vertex(-.5, 0, -.5); m.vertex(.5, 0, -.5); m.vertex(.5, 0, .5);
+  m.vertex(-.5, 0, -.5); m.vertex(.5, 0, .5); m.vertex(-.5, 0, .5);
+}
+export const shader = `
+var<storage, read> marks: array<vec4f>;
+var<storage, read> tmarks: array<vec4f>;
+struct VertexOutput { at: vec3f }
+fn bh2(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(127.1, 311.7))) * 43758.5453); }
+fn bnoise(p: vec2f) -> f32 {
+  let i = floor(p); let f = fract(p); let u = f * f * (3. - 2. * f);
+  return mix(mix(bh2(i), bh2(i + vec2f(1., 0.)), u.x), mix(bh2(i + vec2f(0., 1.)), bh2(i + vec2f(1., 1.)), u.x), u.y);
+}
+fn bfbm(p: vec2f) -> f32 { var s = 0.; var a = .5; var q = p; for (var i = 0; i < 5; i++) { s += a * bnoise(q); q = q * 2.03 + vec2f(1.7, 9.2); a *= .5; } return s; }
+fn stars(p: vec2f, scale: f32) -> f32 {
+  let q = p * scale; let cell = floor(q); let h = bh2(cell);
+  if (h < .93) { return 0.; }
+  let c = vec2f(bh2(cell + 3.1), bh2(cell + 7.7)) * .8 + .1;
+  let d = length(fract(q) - c);
+  return smoothstep(.09, 0., d) * (h - .93) * 14.;
+}
+fn arcOf(rel: f32) -> i32 {
+  let a = abs(rel);
+  if (a <= .7854) { return 0; } if (a >= 2.3562) { return 3; }
+  if (rel < 0.) { return 1; } return 2;
+}
+fn ring(d: f32, r: f32, w: f32) -> f32 { return smoothstep(w, 0., abs(d - r)); }
+fn fragment(c: VertexOutput) -> vec4f {
+  let p = c.at.xz; let info = marks[4]; let hw = info.x; let hd = info.y; let R = info.z; let t = info.w;
+  let neb = bfbm(p * .11 + vec2f(3., 1.)); let neb2 = bfbm(p * .23 - vec2f(5., 2.));
+  var col = vec3f(.003, .002, .007);
+  col += vec3f(.045, .006, .05) * smoothstep(.45, .85, neb) + vec3f(.05, .018, .004) * smoothstep(.55, .9, neb2) * .7;
+  col += vec3f(.9, .85, 1.) * (stars(p, 3.) + .6 * stars(p + 11., 7.) + .35 * stars(p - 5., 13.));
+  let inside = abs(p.x) < hw && abs(p.y) < hd;
+  if (inside) {
+    let g = abs(fract(p / 1. + .5) - .5); let g2 = abs(fract(p / .1 + .5) - .5);
+    col += vec3f(.05, .04, .06) * smoothstep(.012, 0., min(g.x, g.y)) + vec3f(.012, .01, .015) * smoothstep(.04, 0., min(g2.x, g2.y));
+  } else { col *= .3; }
+  // Keep tactical marks on top; the star mat itself would hide the table below it.
+  if (camera.at.x-camera.forward.x*camera.at.y/camera.forward.y>9. && p.x>=13. && p.x<18.3 && abs(p.y)<=4.) { col=orbitMat(c.at).rgb; }
+  let edge = max(abs(p.x) - hw, abs(p.y) - hd);
+  col += vec3f(.55, .22, .04) * smoothstep(.03, 0., abs(edge)) + vec3f(.08, .03, .005) * smoothstep(.4, 0., abs(edge));
+  // the nova cannon's template / the warp rift's exit reach (row 7)
+  let nv = marks[7];
+  if (nv.w > 2.5) { let d = length(p - nv.xy); let ok = nv.w < 3.5; let tone = select(vec3f(1., .2, .15), vec3f(.55, .82, 1.), ok); col += tone * (1.3 * ring(d, nv.z, .014) + ring(d, .06, .01) + .1 * smoothstep(nv.z, 0., d) * (.7 + .3 * sin(t * 6.))); }
+  // the sunward edge: a warm wash of starlight along it
+  let sun = marks[63];
+  if (sun.w > .5) {
+    let ed = select(hd, hw, abs(sun.x) > .5); let toward = dot(p, sun.xy);
+    let k = smoothstep(ed - 3.5, ed + .3, toward) * (1.-smoothstep(ed,ed+1.,toward)) * select(.35, 1., sun.z > .5);
+    col += vec3f(.22, .13, .03) * k * k + vec3f(.9, .55, .12) * smoothstep(.06, 0., abs(toward - ed)) * select(.3, .9, sun.z > .5);
+  }
+  // A solar compass engraved on the rolled edge, also in outer zones.
+  if(sun.w>.5){
+    let ed45=select(hd,hw,abs(sun.x)>.5);
+    let rel=p-sun.xy*ed45;let radius=length(rel);
+    if(radius<.59){
+      let theta=atan2(rel.y,rel.x);let rays=pow(max(0.,cos(theta*12.)),6.);
+      let halo=(1.-smoothstep(.0,.58,radius));
+      col+=vec3f(1.,.57,.085)*(halo*halo+.7*ring(radius,.215,.016)+1.8*(1.-smoothstep(.135,.15,radius))+rays*smoothstep(.22,.26,radius)*(1.-smoothstep(.36,.43,radius)));
+    }
+  }
+  // celestial phenomena (core s.39)
+  for (var i = 0; i < 62; i += 2) {
+    let A = tmarks[i]; let B = tmarks[i + 1]; if (A.w < .5) { break; }
+    var k = A.w; var ghost = 0.;
+    if (k > 39.5) { k -= 40.; ghost = 2.; } else if (k > 19.5) { k -= 20.; ghost = 1.; }
+    let dv = p - A.xy; let d = length(dv); let cr = cos(B.y); let sr = sin(B.y);
+    let u = dv.x * cr + dv.y * sr; let v = -dv.x * sr + dv.y * cr;
+    let e = length(vec2f(u / max(A.z, .001), v / max(B.x, .001)));
+    let ang = atan2(dv.y, dv.x);
+    var tedge = 0.;
+    if (k < 1.5 || k > 8.5) {
+      // a planet or moon: its gravity well, a dashed ring of high orbit
+      let rw = A.z + B.z; tedge = smoothstep(.02, 0., abs(d - A.z));
+      col += vec3f(.12, .05, .02) * smoothstep(rw, A.z, d) * .6 + vec3f(.3, .13, .04) * ring(d, rw, .013) * step(.5, fract(ang * 8. + t * .05));
+    } else if (k < 2.5) {
+      // an asteroid field: dust between the stones and a broken edge
+      let n = bfbm(p * 3. + A.xy * 7.);
+      col += vec3f(.07, .055, .04) * smoothstep(1.05, .5, e) * (.5 + n) + vec3f(.3, .24, .16) * smoothstep(.05, 0., abs(e - 1.)) * step(.45, fract(ang * 9.));
+      tedge = smoothstep(.06, 0., abs(e - 1.));
+    } else if (k < 5.5) {
+      // a gas/dust cloud: a slow drift of violet-grey haze, thick as a blast marker to anything in it
+      let n = bfbm(p * 2.2 + vec2f(t * .03, -t * .02) + A.xy * 3.); let n2 = bfbm(p * 5. - vec2f(t * .05, 0.));
+      let body = smoothstep(1.1, .35, e + (n - .5) * .55);
+      col += mix(vec3f(.08, .06, .11), vec3f(.2, .12, .17), n2) * body * 1.4 + vec3f(.35, .25, .4) * smoothstep(.04, 0., abs(e - 1.)) * .25;
+      tedge = smoothstep(.06, 0., abs(e - 1.));
+    } else if (k < 6.5) {
+      // a warp rift: a torn wound of purple fire with a sulfur heart
+      let n = bfbm(vec2f(u * 4. / max(A.z, .1), v * 9. / max(B.x, .1)) + vec2f(t * .4, -t * .25));
+      let body = smoothstep(1.05, .2, e + (n - .5) * .5);
+      let core = smoothstep(.5, 0., e + (n - .5) * .4);
+      col = mix(col, vec3f(.02, 0., .04), body * .8) + vec3f(.85, .15, 1.) * body * (.5 + .5 * n) * 1.2 + vec3f(1., .85, .3) * core * (1.2 + .4 * sin(t * 5.));
+      col += vec3f(.6, .1, .8) * smoothstep(.08, 0., abs(e - 1. - .03 * sin(ang * 7. + t * 3.))) * 1.5;
+      tedge = smoothstep(.06, 0., abs(e - 1.));
+    } else {
+      // a ring around a large planet: gas or stones, between its inner and outer radius
+      let inb = smoothstep(B.w - .02, B.w + .02, d) * smoothstep(A.z + .02, A.z - .02, d);
+      let n = bfbm(vec2f(ang * 6., d * 6.) + vec2f(t * .02, 0.));
+      if (k < 7.5) { col += vec3f(.1, .07, .12) * inb * (.6 + n); } else { col += vec3f(.08, .065, .05) * inb * (.4 + n) + vec3f(.25, .2, .14) * inb * step(.8, n); }
+      tedge = smoothstep(.02, 0., abs(d - A.z)) + smoothstep(.02, 0., abs(d - B.w));
+    }
+    if (ghost > .5) { col += select(vec3f(.4, 1., .5), vec3f(1., .15, .1), ghost > 1.5) * (tedge * 1.5 + .06) * (.75 + .25 * sin(t * 6.)); }
+  }
+  // Brass astrolabes. Split orange/violet sectors when both fleets contest.
+  if(tmarks[60].w>.5){
+    for(var ix=60;ix<64;ix++){
+      let o=tmarks[ix];if(o.w<.5){break;}
+      let v=p-o.xy;let d=length(v);if(d>1.54){continue;}
+      let a=atan2(v.y,v.x);let ally=vec3f(1.,.43,.06);let rival=vec3f(.68,.13,1.);
+      var ink=vec3f(.15,.76,.98);
+      if(o.z==1.){ink=ally;}else if(o.z==2.){ink=rival;}else if(o.z>2.5){ink=select(ally,rival,sin(a*6.)<0.);}
+      let facet=abs(v.x)+abs(v.y);
+      let tick=step(.78,cos(24.*a));
+      col+=ink*(.06*smoothstep(1.5,.5,d)+ring(d,1.5,.021)*(.42+tick*.6)+ring(d,1.43,.035)*tick*.7+ring(facet,.21,.045)*1.3+ring(d,.31,.029)*.85+smoothstep(.12,0.,d)*(1.4+.6*cos(3.*t)));
+    }
+  }
+  let sel = marks[0]; let mode = sel.w;
+  if (mode > .5) {
+    let s = sel.xy; let yaw = sel.z; let f = vec2f(-sin(yaw), -cos(yaw)); let r = vec2f(cos(yaw), -sin(yaw));
+    let d = p - s; let along = dot(d, f); let side = dot(d, r); let dist = length(d);
+    if (mode < 1.5) {
+      let mv = marks[1]; let lo = mv.x; let hi = mv.y; let piv = mv.z; let lim = mv.w;
+      let q = s + f * piv; let e = p - q; let L = length(e); let ang = acos(clamp(dot(e / max(L, .0001), f), -1., 1.));
+      var fan = 0.; var edgeK = 0.;
+      let mt = marks[2]; let turns = mt.x; let tm = mt.y; let B = abs(side);
+      if(mt.z>.5){
+        let k=dot(d/max(dist,.0001),sun.xy); let sp=marks[62];let reach=select(select(sp.z,sp.y,k< -.707108),sp.x,k>.707108);
+        if(dist<=reach && (ang<=tm+.0001 || (turns<.5 && abs(side)<.028 && along>=0.))){fan=1.;edgeK=smoothstep(.04,0.,reach-dist);}
+      } else if (turns > 2.5) {
+        // the Fortress: anywhere within its move, in any direction
+        if (dist <= hi) { fan = 1.; edgeK = smoothstep(.025, 0., hi - dist); }
+      } else if (turns < 1.5) {
+        // one turn, anywhere past the pivot distance: a point is reachable if some heading in the turn limit fits
+        if (turns > .5 && B > .0001) {
+          let tl = max(atan2(B, along - piv), 2. * atan((lo - along) / B));
+          let th = min(tm, 2. * atan((hi - along) / B));
+          if (tl <= th) { fan = 1.; edgeK = smoothstep(.05, 0., th - tl); }
+        }
+      } else if (ang <= lim && piv + L >= lo && piv + L <= hi) { fan = 1.; }
+      if (mt.z<.5 && abs(side) < .03 && along >= lo && along <= hi) { fan = 1.; }
+      let yellow = vec3f(1., .78, .12);
+      col += yellow * fan * (.07 + .05 * sin(t * 3. - (piv + L) * 6.));
+      col += yellow * .5 * edgeK;
+      if (turns > 1.5) {
+        col += yellow * .7 * fan * smoothstep(.025, 0., abs(piv + L - hi));
+        col += yellow * .35 * fan * smoothstep(.02, 0., abs(piv + L - lo));
+      }
+      col += yellow * .25 * smoothstep(.012, 0., abs(side)) * step(0., along) * step(along, piv) * step(.5, fract(along * 10.));
+    } else {
+      let rg = marks[2]; let a = arcOf(atan2(side, along)); var reach = rg.x;
+      if (a == 1) { reach = rg.y; } if (a == 2) { reach = rg.z; } if (a == 3) { reach = rg.w; }
+      if (reach > 0. && dist < reach + R) {
+        let tone = select(vec3f(1., .45, .08), vec3f(1., .78, .12), a == 0);
+        col += tone * (.06 + .5 * smoothstep(.025, 0., abs(dist - reach - R)));
+      }
+      let rel = atan2(side, along); let ae = min(abs(abs(rel) - .7854), abs(abs(rel) - 2.3562));
+      col += vec3f(.5, .3, .1) * smoothstep(.006, 0., ae * dist) * step(dist, 4.5) * step(R, dist);
+    }
+  }
+  let hv = marks[3];
+  if (hv.w > .5) {
+    let d = length(p - hv.xy); let ok = hv.z > .5;
+    col += select(vec3f(1., .12, .1), vec3f(1., .85, .25), ok) * ring(d, R, .02);
+  }
+  // deployment zones (tmarks rows 48..59): a rect and its team; a division already filled is dimmer
+  for (var i = 48; i < 60; i += 2) {
+    let zr = tmarks[i]; let zi = tmarks[i + 1]; if (zi.y < .5) { continue; }
+    if (p.x > zr.x && p.x < zr.z && p.y > zr.y && p.y < zr.w) {
+      let tz = select(vec3f(1., .55, .1), vec3f(.7, .15, .85), zi.x > .5);
+      let e2 = min(min(abs(p.y - zr.y), abs(p.y - zr.w)), min(abs(p.x - zr.x), abs(p.x - zr.z)));
+      col += tz * select(1., .45, zi.z > .5) * (.155 + .025 * sin(t * 2. + p.x * 2.) + .78 * (1. - smoothstep(.025, .07, e2)));
+    }
+  }
+  for (var i = 50; i < 56; i++) {
+    let gh = marks[i]; if (gh.w < -.5) { continue; }
+    let d = length(p - gh.xy);
+    col += select(vec3f(1., .12, .1), vec3f(1., .85, .25), gh.w > .5) * (ring(d, gh.z, .02) + .15 * smoothstep(gh.z, 0., d));
+  }
+  for (var i = 8; i < 48; i++) {
+    let b = marks[i]; if (b.z < -.5) { continue; }
+    let d = length(p - b.xy); let R = fract(b.z);
+    var tone = select(vec3f(1., .42, .06), vec3f(.62, .1, .75), b.z > 1.);
+    var k = .6;
+    if (b.w > .5 && b.w < 1.5) { tone = vec3f(1., .85, .2); k = 1.2 + .3 * sin(t * 5.); }
+    if (b.w > 1.5 && b.w < 2.5) { tone = vec3f(1., .25, .15); k = 1. + .5 * sin(t * 7.); }
+    if (b.w > 2.5) { k = .25; }
+    col += tone * k * (ring(d, R, .018) + .12 * smoothstep(R, 0., d));
+  }
+  let ice=vec3f(.07,.82,1.);let ac=marks[5];
+  if(ac.w>0.){
+    let d=p-ac.xy;let r=length(d);let angle=atan2(dot(d,vec2f(cos(ac.z),-sin(ac.z))),dot(d,vec2f(-sin(ac.z),-cos(ac.z))));
+    let reach=marks[6][arcOf(angle)];
+    if(reach>0. && r<=reach+.02){col+=ice*(.1+.85*ring(r,reach,.027)+.6*smoothstep(.035,0.,abs(cos(2.*angle))*r));}
+  }
+  let ln=marks[48];let delta=ln.zw-ln.xy;let l2=dot(delta,delta);
+  if(l2>.00001){let v=p-ln.xy;let k=clamp(dot(v,delta)/l2,0.,1.);col+=ice*(ring(distance(p,ln.zw),.18,.04)+smoothstep(.032,0.,length(v-delta*k)));}
+  let wv=marks[49];if(wv.w>0.){col+=ice*(ring(distance(p,wv.xy),wv.z,.03)+ring(distance(p,wv.xy),.21,.045));}
+  for(var j=56;j<62;j++){let g=marks[j];if(g.w>0.){let v=p-g.xy;let f=vec2f(-sin(g.z),-cos(g.z));let h=dot(v,f);col+=ice*(ring(length(v),g.w,.035)+.72*smoothstep(.09,0.,length(v-f*h)+abs(h-.05)*.28));}}
+  return vec4f(col, 1.);
+}
+`;

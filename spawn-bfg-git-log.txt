@@ -1,0 +1,894 @@
+898b41e 2026-12-13 refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+ae43cfa 2026-12-13 edited online
+9ae80cd 2026-12-13 Open on the Battlefleet title with three mode buttons
+e412bd1 2026-12-13 edited game and online
+f4beac2 2026-12-13 edited design, game, online and signal
+dfd9ea5 2026-12-13 edited gothic108 and curriculum
+510677a 2026-12-13 edited pass107 and validation107
+21a4126 2026-12-13 edited validate107
+8ca4016 2026-12-13 edited pass107
+470b847 2026-12-13 edited admiral C and 500k
+6f003a0 2026-12-13 Duel captains can cycle through individual incoming waves and mines. Saved orders retain the exact marker
+95d7ac3 2026-12-13 End phase shows both clearance rolls. Duel shields now leave blast markers that stay until ships move clear
+a81bc67 2026-12-13 Three shipboard blasts on crippling. Navy plots to intercept the Planet Killer before it charges
+ba82123 2026-12-13 Captains check each leg for blast markers and incoming volleys, including squadron followers
+523e7fd 2026-12-13 edited pass103
+ac78289 2026-12-13 Docks attackers keep pressure on stations before chasing reinforcements
+83b880a 2026-12-13 Record the fleet trial, award checks and remaining work in priority order
+ded50e5 2026-12-13 edited design
+37bcd1f 2026-12-13 Duel gunnery can request the second wave with a squadron priority test
+dd3d757 2026-12-13 Compare fleet evolution with equal-budget random search and the preset
+a849d8c 2026-12-13 Find legal additions for spare points, with undo and no preset replacement
+a531c7a 2026-12-13 Keep Medals clear of the first scenario in landscape
+7044108 2026-12-13 Two scenarios per row in portrait, landscape and desktop
+bf6f72e 2026-12-13 edited war tau tau
+629dd23 2026-12-13 edited war chaos chaos, war hive hive, war marine marine, war mech mech, war tau tau and woops
+562c5a0 2026-12-13 edited 14 files
+94f513a 2026-12-13 Keep trophy retry timing with each player
+7fc4550 2026-12-13 Hold each trophy until its receipt arrives, and recover missing submissions
+b2f768e 2026-12-13 Send trophies one at a time and retry interrupted receipts
+0f84f34 2026-12-13 edited ribbons
+5e166d7 2026-12-13 Match trophy confirmations by permanent medal number even before the trophy name arrives
+bda32c0 2026-12-13 Retry every interrupted trophy batch, even beyond four awards
+59dc1ce 2026-12-13 Give capital ships a wider end-turn target and an exact course toggle
+04912b8 2026-12-13 Keep undo clear of next ship on phones
+a214558 2026-12-13 Hold the last move for review, with a fresh tap to end movement and undo beside it
+c1e308c 2026-12-13 Split the six Impalers into two legal squadrons of three
+5837134 2026-12-13 Add the original six-Impaler Dark Eldar roster beside the four-Impaler variant
+d4615d9 2026-12-13 Straight salvos run without confirmation. LIST opens all 18 owner builds in either seat
+5b6dd44 2026-12-13 Show XR paid reroll caps, free rolls and package cost. Keep Tau officer and reroll selection separate
+6d203a4 2026-12-13 edited architecture
+3d22c54 2026-12-13 Separate admiral and reroll purchases, with faction prices on each
+f618c67 2026-12-13 edited round98
+0736f75 2026-12-13 Separate Waves from flight controls on phones
+7bbc2fd 2026-12-13 Blast markers now check the actual firing line to ordnance
+577e85a 2026-12-13 Target priority and Lock On against waves, and a Waves order in duel
+170f165 2026-12-13 Swipe through larger scenario buttons while mode and fleet controls stay put
+86ffcdc 2026-12-13 edited architecture
+a938021 2026-12-13 edited fleet96 and reconciliation96
+34916f7 2026-12-13 edited reconciliation96
+bce9d0e 2026-12-13 edited curriculum
+a3cf46b 2026-12-13 edited ordnance95
+791491f 2026-12-13 edited online
+4c980a5 2026-12-13 edited design
+547c14d 2026-12-13 edited online
+16938e5 2026-12-13 edited table94
+0ad259d 2026-12-13 Full XR deployment depths for Confrontation, Rescue, tournament Convoy and Ambush attackers
+2e1a926 2026-12-13 edited architecture
+1ef505b 2026-12-13 XR base sizes in battle and duel, plus free Tractor Fields at solo muster
+48fdba5 2026-12-13 edited architecture
+1077632 2026-12-13 Raid opponents now muster from their own faction under the attacker’s points cap
+bbad1f4 2026-12-13 Campaign aftermath shows the new territory count without duplicating the subplot score
+2d094cf 2026-12-13 Last-system victory, persistent enemy territory and optional rotating raider factions in campaign briefing
+7bd8f97 2026-12-13 Set a real-time campaign deadline at muster. No automatic eight-battle victory or reset
+596a874 2026-12-13 Eight-battle renown campaigns, final standings and twelve full-campaign victory trophies
+798d620 2026-12-13 Chaos gets the same first campaign win trophy as every faction. All 144 matchups stay in Medals
+c2fdf1d 2026-12-13 Tap the campaign faction name to cycle all twelve fleets
+77a95c0 2026-12-13 Every faction earns a page trophy for its first campaign win. All 144 matchups are in Medals
+e460543 2026-12-13 All twelve factions get campaign trophies, including previous wins, with faction tabs in Medals
+6ab1a7a 2026-12-13 edited architecture
+4c40e57 2026-12-13 edited online and ribbons
+50d155c 2026-12-13 Two new medals, nine renamed, confirmed award retries and launch protection in Fleet Duel
+ad048f5 2026-12-12 edited architecture
+673ea2e 2026-12-12 edited ai surprise136, kill3, turn1 and virus
+7b45a4c 2026-12-12 edited rank chaos, rank dark, rank mech, war chaos chaos, war chaos dark and war chaos mech
+9f070dd 2026-12-12 edited ai convoy, build1, build2, turn1 and virus
+6d9be49 2026-12-12 edited ai ambush, ai convoy, modder, turn1 and turn2
+ac0343a 2026-12-12 edited ai ambush, ai bait, ai clashline, ai convoy and ai daemon131
+52040a8 2026-12-12 edited 24 files
+0dfe440 2026-12-12 edited build0, build1, build2, conquer, dog, friend, friendly, kill0, kill1, kill2, kill3, kill4, modder, onlinewin, turn0, turn1, turn2, turn3, veteran and virus
+95bf81d 2026-12-12 edited 30 files
+0f3f36b 2026-12-12 edited 24 files
+1157b30 2026-12-12 edited pass85
+56c27d2 2026-12-12 Add five XR battleships to their sector lists, with sensor decks, carrier options and overloaded lances
+bdfc887 2026-12-12 Trial six Gothic fleets at exact spend and compare local reply widths
+006648a 2026-12-12 Medals beside Online shows all 77 trophy conditions, earned stars and progress
+fd2861f 2026-12-12 edited design and game
+94beae8 2026-12-12 Solo fleet refits for Cobra, Murder and Mechanicus, retinue tab and light cruiser bonuses
+9a5d6c0 2026-12-12 edited chat review
+0c902f1 2026-12-12 edited chat review and fleet learning
+a00aa5d 2026-12-12 edited fleet learning
+772d246 2026-12-12 edited architecture
+9db7e8d 2026-12-12 edited findings
+95328cb 2026-12-12 edited factions
+6ca32a9 2026-12-12 edited ships
+877bb77 2026-12-12 edited architecture
+f2abb7c 2026-12-12 edited design
+4e1515a 2026-12-12 Choose the flagship after rolls, including Navy escorts. Ork swaps use natural rolls before boss bonuses
+10f8768 2026-12-12 edited design
+deeaf59 2026-12-12 Fleet builder shows rank cost plus rerolls. Bridge kills score the commander once in solo and Duel
+c3d28aa 2026-12-12 edited chronicle and design
+cb6bb28 2026-12-12 edited admiral plan
+c654d01 2026-12-12 edited game
+64f862d 2026-12-12 edited game, online, storm98 and victory
+3843e0f 2026-12-12 edited game
+ce1bfce 2026-12-12 edited design, game, online, storm98 and victory
+88f4f32 2026-12-12 edited game
+24bcb74 2026-12-12 edited design, firestorm, game and sword
+38fce90 2026-12-12 edited admiral plan
+6e397be 2026-12-12 edited design and game
+ceb67fc 2026-12-12 edited carnage, design and game
+fc61679 2026-12-12 edited admiral plan
+5df5fcc 2026-12-12 edited admiral B
+ad136df 2026-12-12 edited architecture
+a418779 2026-12-12 edited cinematic and game
+38330df 2026-12-12 edited curriculum, design and game
+7e96b85 2026-12-12 edited cobra, desolator, dominator, heraldry, idolator, infidel, lunar, mars, murder and slaughter
+fbb2e45 2026-12-12 edited admiral plan and mega
+f7db859 2026-12-12 edited design, game and world config
+8fd23b6 2026-12-12 edited architecture
+940599e 2026-12-12 edited admiral plan, admiral restart, curriculum, evolve and mega
+256a60a 2026-12-12 edited online
+48b0774 2026-12-12 edited design, game, honours and online
+27b8249 2026-12-12 edited citations, honours, ribbons, build0, build1, build2, kill0, kill1, kill2, kill3, kill4, rank inq, rank trader and world config
+1af3e23 2026-12-12 edited architecture
+2a1afed 2026-12-12 edited design, game, online and signal
+20513ca 2026-12-12 edited citations, online, ribbons and world config
+f4754d5 2026-12-12 edited 204 files
+38b2f1f 2026-12-12 edited architecture
+8be6288 2026-12-12 edited admiral mega and admiral plan
+40fa9e9 2026-12-12 edited curriculum and mega
+76f5b96 2026-12-12 edited game
+3d57a44 2026-12-12 edited architecture
+49a93fb 2026-12-12 changed world config and 1 more
+18fbd12 2026-12-12 edited design and game
+c47b304 2026-12-12 changed world config
+17adda6 2026-12-12 changed world config
+0c578e6 2026-12-12 edited admiral, rival and yards
+da91a52 2026-12-12 cover
+01050da 2026-12-12 edited honours, ribbons and world
+6e2a7a7 2026-12-12 edited admiral plan
+98f777b 2026-12-12 edited design, game, honours, online, admiral, rival, yards and world config
+a65ae86 2026-12-12 edited admiral plan
+3d06127 2026-12-12 edited admiral plan
+c8b3c3f 2026-12-12 edited admiral checkpoint
+6ccdd64 2026-12-12 edited curriculum
+5e40960 2026-12-12 changed board and 1 more
+8761477 2026-12-12 edited admiral checkpoint and admiral plan
+6326a52 2026-12-12 edited admiral plan
+456b52a 2026-12-12 edited curriculum
+b9b0754 2026-12-12 edited admiral checkpoint and admiral plan
+73d6bf9 2026-12-12 edited curriculum and evolve
+8d46095 2026-12-12 edited design
+8938dc0 2026-12-12 changed world config
+9110fa2 2026-12-12 edited architecture
+80147af 2026-12-12 edited design and game
+a7ac5ee 2026-12-12 edited curriculum
+b635159 2026-12-12 edited curriculum
+340ea36 2026-12-12 edited curriculum
+dd903b0 2026-12-12 edited curriculum and evolve
+8a1db41 2026-12-12 edited admiral plan
+35a5108 2026-12-12 edited design and game
+6e6b76d 2026-12-12 edited design and game
+888755b 2026-12-12 edited design and game
+6644d59 2026-12-12 edited design
+1fd70e2 2026-12-12 edited game
+d0b4833 2026-12-12 edited game
+b784b73 2026-12-12 edited design
+de6fd2a 2026-12-12 edited curriculum and game
+b9d5da8 2026-12-12 edited iyanden
+27300bf 2026-12-12 edited game
+806e2d4 2026-12-12 edited design
+c07bf2b 2026-12-12 edited game
+6f4b712 2026-12-12 edited game and missions
+5efa136 2026-12-12 edited game
+b448256 2026-12-12 edited game
+ce5d15c 2026-12-12 edited game and storm98
+be942ce 2026-12-12 edited game
+cbdfee2 2026-12-12 edited game
+976a74f 2026-12-12 edited design
+964921b 2026-12-12 edited game and missions
+3966ef3 2026-12-12 edited storm98
+c74c6fd 2026-12-12 edited admiral plan
+a1db909 2026-12-12 edited curriculum
+3618ac5 2026-12-12 edited curriculum
+51ca525 2026-12-12 edited admiral plan
+7a4d76e 2026-12-12 edited curriculum
+ed59c73 2026-12-12 edited curriculum
+0494799 2026-12-12 edited admiral plan
+7af256d 2026-12-12 edited architecture
+27b57f8 2026-12-12 edited curriculum
+320b2f9 2026-12-12 edited admiral plan
+628c070 2026-12-12 edited architecture
+aa9682e 2026-12-12 Surprise Attack: roll for alert formations, wake standby ships and pick an attack edge
+38bb080 2026-12-12 edited design
+fc88394 2026-12-12 changed game
+b24ffb4 2026-12-12 edited design
+870903d 2026-12-12 changed game and 1 more
+fcae019 2026-12-12 edited design
+d9a2ecc 2026-12-12 changed game
+c9c8e6d 2026-12-12 edited design
+61db146 2026-12-12 changed game
+db8d10a 2026-12-12 changed game
+a3aaadc 2026-12-12 Reply trials can prune moves that cannot beat the best adjusted score
+c73642b 2026-12-12 changed tactics
+5556a94 2026-12-12 changed tactics
+cfc3231 2026-12-12 changed tactics
+f8ece0e 2026-12-12 Alien Intervention: corsairs roll to join the navy against Chaos
+4d1be84 2026-12-12 edited design
+f4a2bb8 2026-12-12 changed game
+82ba45e 2026-12-12 Pelucidar’s navy chooses seven cruisers with four paid fields or eight without
+e4529c9 2026-12-12 changed game
+d32dfaa 2026-12-12 Pelucidar opens in two north-facing ranks, 20cm apart
+8ef66c0 2026-12-12 changed game
+faed406 2026-12-12 Duel’s five fleet lists use their own local hull quotas
+42d9d9b 2026-12-12 changed game and 1 more
+bdf8084 2026-12-12 Trial admirals skip duplicate courses. Campaign resumes keep the saved appeal queue intact
+6762e87 2026-12-12 changed tactics and 1 more
+06d8d73 2026-12-12 edited architecture
+608315b 2026-12-12 edited design and game
+8644342 2026-12-12 edited design and game
+f5c4954 2026-12-12 edited architecture
+a28cf8c 2026-12-12 edited design and game
+e26c2f9 2026-12-12 edited design and game
+afc0132 2026-12-12 edited design and game
+1483504 2026-12-12 edited design and game
+b0fe862 2026-12-12 edited game
+352d602 2026-12-12 edited game
+0edc483 2026-12-12 edited design and game
+f6c60dd 2026-12-12 edited design and game
+0e2b17e 2026-12-12 edited design and game
+7e57f02 2026-12-12 edited design and game
+1562ca7 2026-12-12 edited design and game
+5c5d052 2026-12-12 edited design and online
+941024e 2026-12-12 edited design and online
+c8c75ae 2026-12-12 edited game
+a246a21 2026-12-12 edited chronicle and game
+28924b4 2026-12-12 edited design and game
+75b068a 2026-12-12 edited design and game
+25d95fa 2026-12-12 edited design and game
+706d518 2026-12-12 edited game
+46fbe79 2026-12-12 edited design and game
+9e828fc 2026-12-12 edited design and game
+ec7a301 2026-12-12 edited architecture
+6a76de0 2026-12-12 Macharia shatters into a debris field at End. Local replay restores the planet before the final shot
+d896c85 2026-12-12 The winner banner accepts restart taps only after battle
+6cf10a7 2026-12-12 Tap the winner banner to restart, even when the result card disappears
+9d1b666 2026-12-12 The final turn banner names the winner and explains how to restart.
+e69d4bf 2026-12-12 Fight Again sits inside the result card, above replay
+0d9c00e 2026-12-12 Battle results and Fight Again share a dedicated panel above the table
+0315773 2026-12-12 Phone spectators can change speed beside the turn banner
+04a9c24 2026-12-12 Watch speed stays available through End and movement
+cc28118 2026-12-12 Standard boarding from either side resolves after both fleets fire. Macharia defenders prioritise the Planet Killer
+1c4bf1d 2026-12-12 Standard rounds now hold damage until both fleets have acted, including queued rams and boarding
+f2cb5fd 2026-12-12 Macharia’s Chaos fleet fits 1,500 plus the free 505-point Planet Killer
+ba3738c 2026-12-12 Macharia fields 2,000 Navy points against 1,500 Chaos plus the Planet Killer. Watch labels match the sides
+078678d 2026-12-12 Macharia’s End: defend the planet or charge the Planet Killer through three Chaos turns
+1597cd1 2026-12-12 Space Hulks enter Pelucidar on 15+. Special hulls cannot be joined or duplicated in squadrons
+5035c0c 2026-12-12 The Space Hulk projects a 5cm well and fires separate prow, port and starboard salvos
+f35072a 2026-12-12 The sixteenth Green Tide hull gets a purchase button
+688c1e4 2026-12-12 edited game
+3439eb1 2026-12-12 Green Tide gets a Space Hulk at 1,500 and above, with permanent damage, end pivots and catastrophic terrain
+2d437fb 2026-12-12 changed levi96
+0790a72 2026-12-12 Combined random salvos show their maximum before rolling, with the same weakness penalty as fixed salvos
+ad2f543 2026-12-12 Each Ravager rolls its own D6 before a combined salvo launches
+d929ed1 2026-12-12 Looted cruisers risk a hit after failed priority, disengagement, asteroid and rift tests
+a0977d7 2026-12-12 Green Tide can muster Roks separately from kroozers. Planetary assets no longer count as loot
+ce6d028 2026-12-12 Roks keep full speed through blast markers even when crippled
+05e7e30 2026-12-12 Ork planetary defenders can buy Roks with all-round guns and directional drift
+4434398 2026-12-12 changed rok87
+8db5a41 2026-12-12 Pelucidar fields eight Navy capitals at 1,500. Neither fleet collects salvage
+3710cb5 2026-12-12 edited design and game
+85694de 2026-12-12 edited design and game
+efaea01 2026-12-12 edited design and game
+563017f 2026-12-12 edited design and game
+e8b443a 2026-12-12 edited design and game
+7d725f8 2026-12-12 edited design and game
+9457ff1 2026-12-12 edited game
+b424c18 2026-12-12 edited design and online
+3426782 2026-12-12 edited game
+b778a32 2026-12-12 edited design and game
+745ebd2 2026-12-12 edited design and game
+c13257a 2026-12-12 edited design and game
+6cf2382 2026-12-12 edited design and game
+0ee20c2 2026-12-12 edited design, game and musterRules
+a77ea1a 2026-12-12 edited design and game
+8880fc5 2026-12-12 edited design and game
+b2c37eb 2026-12-12 edited contacts and design
+561b92b 2026-12-12 edited design and game
+95e6131 2026-12-12 edited design and game
+ae0d795 2026-12-12 edited design and game
+4d11978 2026-12-12 edited design and game
+7531502 2026-12-12 edited grunt
+8daf946 2026-12-12 edited architecture
+3030822 2026-12-12 edited design and game
+1ea6cf0 2026-12-12 edited design
+dd2ea2e 2026-12-12 edited game
+f6445a2 2026-12-12 edited game
+9d3e249 2026-12-12 edited game
+1200eec 2026-12-12 edited design and game
+10d2aa0 2026-12-12 edited design and game
+e6e34de 2026-12-12 edited design and game
+1dcb36b 2026-12-12 edited design and game
+9a4113b 2026-12-12 edited design and game
+79e8061 2026-12-12 edited design and game
+be8e9ef 2026-12-12 edited design and game
+a95336f 2026-12-12 edited design and online
+69ae7e5 2026-12-12 edited design and online
+6d38884 2026-12-12 edited design and game
+0522e54 2026-12-12 edited contacts and design
+c331d2f 2026-12-12 edited design and game
+0889598 2026-12-12 edited design
+2a6977a 2026-12-12 edited game
+d1abe12 2026-12-12 changed world config
+98af26c 2026-12-12 edited architecture
+41f740a 2026-12-12 edited design, game and mineFits
+5217507 2026-12-12 edited design, game and hammer74
+3ffea1c 2026-12-12 edited design and game
+777bcc8 2026-12-12 edited design and game
+4173aaf 2026-12-12 edited design and game
+3bda829 2026-12-12 edited design and game
+8fd28e0 2026-12-12 edited design and game
+203e0db 2026-12-12 edited design and game
+6758318 2026-12-12 edited design, game and gorbag
+224e5dd 2026-12-12 edited design, game and slamblasta
+b15a5f7 2026-12-12 edited game
+239afe5 2026-12-12 edited game
+899c1d1 2026-12-12 edited game
+32349db 2026-12-12 edited design and game
+911a96b 2026-12-12 edited design and game
+55b3681 2026-12-12 edited game
+d8e91c4 2026-12-12 edited design and online
+a81a9d6 2026-12-12 edited contacts, design and game
+738854b 2026-12-12 edited design and game
+bc204fb 2026-12-12 Battle dice now appear only when rolled instead of building 40 hidden boxes on entry
+adc02c6 2026-12-12 edited game
+054e73e 2026-12-12 edited game
+906e8a1 2026-12-12 edited design and game
+4cae7ed 2026-12-12 Karriers and looted bays retain port and starboard damage tracking
+3374763 2026-12-12 Ork Assault Karriers trade mixed craft for one extra assault boat
+c458a2e 2026-12-12 Escalation · blocked divisions slide to regroup rather than rolling again in the same blocked spot
+607b644 2026-12-12 Escalation · failed contacts can slide along the edge before their next roll
+9f175c1 2026-12-12 changed game
+21c974e 2026-12-12 Escalating Engagement · five divisions, edge contacts and speed-based reinforcement rolls
+aec78a3 2026-12-12 edited contacts
+469925d 2026-12-12 Campaign appeal eligibility survives resume for allied ships and marine crews
+b5f126b 2026-12-12 Campaign resume restores the selected appeal recipient if still eligible
+3754cac 2026-12-12 changed game
+434aef2 2026-12-12 Ork refits · prow and flank Zzapp Gunz with rear blast risk
+133ae20 2026-12-12 changed online
+96fca00 2026-12-12 Duel · cycle carrier orders to assault boats for 30cm raids resolved at End
+827eb18 2026-12-12 Dynasty · up to two Crypteks with squadron leadership and optional private re-rolls
+c22c4cc 2026-12-12 edited architecture
+a79956d 2026-12-12 edited game
+498489a 2026-12-12 Normal weighs weakest armour and actual combined wave size before committing attack craft
+48a5a13 2026-12-12 edited architecture
+5d616d8 2026-12-12 changed online
+054fb49 2026-12-12 changed online
+dcc447f 2026-12-12 edited design, game and reaper
+53b2bc0 2026-12-12 Tesla splits its firepower against ordnance too. Normal keeps its launch logic
+778483d 2026-12-12 changed game
+c1158bb 2026-12-12 edited architecture
+1861250 2026-12-12 Necron upgrades use a Tesla tab and show how empty arcs spend their share
+14f172a 2026-12-12 Harvest gains Obelisk and Sepulchre. Dynasty gains Overlord and Tesla Pylons, with paid commander retries
+805e066 2026-12-12 Nightmare Field restricted to Dynasty tombships in the current roster. Campaign flags short drone squadrons before deployment
+5d127b4 2026-12-12 Reactive hulls protect Necron wrecks, except against bypassing hits. Corrected save messages
+f212130 2026-12-12 Necrons and Mechanicus can target their own matching hulks after priority. Late Necron reinforcements arrive awake
+0c6c976 2026-12-12 Domination launches with editable 1,000-point lists. Extra battle row fits portrait and wide phones
+629930a 2026-12-12 Fleet Duel rolls one priority test per firing formation, accounts for stationary targets and intervening blast markers, and reports redirects
+3102aeb 2026-12-12 Domination: six deployments, contested rings, objective scoring at End, AI and replay. Short phone cards scroll
+8b2a8e8 2026-12-12 Ship details clear the phone controls. Flag EW and keep the card scrollable on short screens
+3ef5b1b 2026-12-12 Necron escorts show active power. Shroud EW defeats mine tracking and forces priority checks for split fire and Tyranids
+072f069 2026-12-12 Resume tries to bring returning docked crews and legal escorts back into the next fleet without erasing edits or exceeding points
+afa8a98 2026-12-12 Supporting allies cannot spend the Lord Captain’s reroll. Campaign prompts keep each pending gift and avoid assigning incompatible commanders
+4f276a9 2026-12-12 Expedition support fleets: pick a partner in Sector → Reserves, with their profiles, fleet limits and Fortune charges
+deabfe3 2026-12-12 Convoy Monitors and Escort Carriers no longer generate Fortune. Warrant accounting separates cargo from scenario capacity
+c808117 2026-12-12 Ships brought into initiative at shooting keep their activation. Weak daemonship bays halve correctly; no planetary assault points
+6692315 2026-12-12 Fleet Duel resolves drifting and burning wrecks, blast damage and chain explosions at shared End, including in replays
+494df4e 2026-12-12 Daemonships rejoin initiative when solid. Expanding the roster preserves mixed upgrades and a legal flagship
+210fd35 2026-12-12 edited game
+c1d3399 2026-12-12 Chaos campaign initiative rerolls, Daemonship translations and haunting, Ork Mek rebuilds and a 1,500-point double invasion in Fleet Battle
+bc9d2a2 2026-12-12 Damaged Space Assault stations fall toward actual planets; Resume can call registered drone reserves without spending appeals
+b93ded3 2026-12-12 Resume fills repaired squadrons, keeps withdrawals out and checks a legal detachment. Hive docks prioritise drones after starred repairs
+5d192a5 2026-12-12 Space Assault: defend the station or break through for 250 VP, with orbital platform purchases and a choice of edge
+66fbf0b 2026-12-12 Paired Tyranid ducts clear their common stem, and the campaign register remembers custom yard and warrant choices
+627d397 2026-12-12 AI now follows only a surviving new salvo after an immediate collision
+934feda 2026-12-12 Torpedo collisions, launch hazards, friendly boarding craft and shared End fire timing in Duel
+29e248d 2026-12-12 Group the scenario and replay controls into their own screen layers on phone and desktop
+e7d2d0d 2026-12-12 One steady layout for the sideways phone menu, larger open chart during watch, bright selection and no double writes to the mode switch
+02242bb 2026-12-12 Reuse visible upgrade buttons, open the shipyard on demand, and keep the Warp Storm deployment view clear
+d003040 2026-12-12 Fleet Duel resolves the default critical table at End, including lingering fires, crippled engines and damaged command; Ork prizes persist
+5bbfcf1 2026-12-12 Fleet-specific torpedo purchases, Ork launchas and hulk prizes, barrage bomb runs in low orbit, preserve fits on splitting
+bba5022 2026-12-12 Warp Storm opposite-corner battles, grapple teleports and Remastered Dark Eldar saves
+16192a0 2026-12-12 edited architecture
+a9d7225 2026-12-12 edited architecture
+ba0a685 2026-12-12 edited game
+09263f7 2026-12-12 edited game
+16dd369 2026-12-12 edited design
+d7fdd77 2026-12-12 edited game and mineFits
+0bd8423 2026-12-12 edited design
+4b36c3b 2026-12-12 edited design
+bc941ac 2026-12-12 Both Tau divisions can now mix hulls, with hooks, upgrades, rank and squadron checks. Merchant and Defender join the builder
+fcfa4bb 2026-12-12 edited game
+91176de 2026-12-12 Show Overwhelmed for a boarding margin of five or more and use only the strongest crew bonus
+0ead384 2026-12-12 Hive, Vanguard and Gestating fleets can buy eleven biomorphs in Drive and Shell, including one per escort squadron
+c740df7 2026-12-12 edited expedition and game
+d8ec32d 2026-12-12 edited biofit
+1d9cf4f 2026-12-12 edited expedition and game
+0e0ba97 2026-12-12 edited docks and game
+d991391 2026-12-12 Resolve overwhelming boarding correctly, carry surviving grapples into the next round, check fire criticals and let shadowfields save against a fresh board or ram
+5f30114 2026-12-12 edited design
+7c63508 2026-12-12 edited design
+3685d36 2026-12-12 Torpedoes measure from the stem. Turning salvos keep reachable targets, avoid friendly crossings and plot a second leg. Tau choose legal combined distances
+f73d162 2026-12-12 edited chronicle
+fc9fcc1 2026-12-12 Keep occupied ship grants out of duplicate rolls and count the dock even on uninhabited worlds
+77a91d4 2026-12-12 edited chronicle
+f929726 2026-12-12 Keep the flagship retry when reselecting Hold and show active orders on small formation tabs
+92e4990 2026-12-12 Campaign grants now carry Lord marks, Marine flagship, Boss, Kustom picks, prize fields and sector trades through the register
+fd89e96 2026-12-12 edited chronicle
+dd8fe20 2026-12-12 Fleet Duel: escorted bombers, commander retries, All Ahead Full and Burn Retros. Hold now tests leadership
+7997373 2026-12-12 edited docks and game
+0c99ef5 2026-12-12 Docks corner taps place fields just inside the table, with four visible legal sites
+81a7ebe 2026-12-12 Scenario muster shows reserved platform costs and asymmetric limits. Fixed orders no longer silently consume human command checks
+8ead79b 2026-12-12 Gothic Docks attackers can switch between Siege and Classic. Docks reset now restores the scenario roster
+29df5e5 2026-12-12 Scyllas can fit both duct mounts, AI fires both when legal, and defender defaults total exactly 1,000 with the platforms
+0eded0e 2026-12-12 Line Breaker shows the defence budget and protects legal deployment sites. Mixed Tyranid glands keep individual mount damage
+eb19b5f 2026-12-12 Line Breaker mission rules, defence selection, deployment and breakthrough scoring
+9edc6a7 2026-12-12 Tyranid prow and thorax options, three stackable Charybdis flank sets, Scylla pairs, pooled glands and recalculated phage costs
+84e2858 2026-12-12 Replay transfers read in small batches. Fixed defence orders and queued repairs respect Brace. Campaign crew skills stay distinct from purchases
+4d714f9 2026-12-12 Campaign Other appeals for represented Chaos and Ork results. Keep unsupported outcomes visible. Both duel captains can resume from their saved orders
+978f8fc 2026-12-12 Shared End repairs existing effects first, applies queued damage, then repairs again. Brace is an advance order in alternate turns
+7a6b9be 2026-12-12 Fleet Duel orders: Lock On or Brace instead of reloading, with shared End rolls and course restrictions
+8b14267 2026-12-12 Craftworld Ghost Dragon and Ghost Wraith fits, Aspect Warriors, Docks replay models and even Cruiser Clash defaults
+1263024 2026-12-12 Docks attackers intercept reinforcements. Braced stations cannot reload. Shared End resolves fires once
+1e8e036 2026-12-12 edited architecture
+ca51c82 2026-12-12 Ork commanders can save a failed order, withdrawal or priority check with a raid on their own squadron. Only one reroll per check
+26d1c69 2026-12-12 changed game
+8a778be 2026-12-12 changed flights and 1 more
+439db17 2026-12-12 changed game
+3d9af34 2026-12-12 Separate the launch function from the escort editing switch
+70beed6 2026-12-12 changed game
+493a796 2026-12-12 changed flights and 1 more
+691d72d 2026-12-12 Fleet Duel: persistent torpedoes and bomber wings travel, intercept and collide across rounds, including on replay
+871cf87 2026-12-12 changed game
+feb438d 2026-12-12 changed game
+2d491ef 2026-12-12 changed tactics
+75d162a 2026-12-12 changed game
+184815f 2026-12-12 changed flights and 1 more
+1d74829 2026-12-12 AI now fires eligible novas, steers toward the yards, and prioritises undamaged objectives over pending wrecks
+c167f88 2026-12-12 Results now keep Save, Replay and Fight Again separate from battle messages on narrow screens
+85a30e3 2026-12-12 Online and Fleets have separate buttons on small phones. Fight Again stays clear of Replay and appeals. Replay controls fit in two rows
+258f0a9 2026-12-12 Stationary defences clear blasts. Ships moving under 5 cm use the Defences column, even against lightning arcs. Small platforms take escort damage
+488094b 2026-12-12 Clean up stale replay launchers in a running session
+5f168f2 2026-12-12 Keep the archive close button and Room tab clear of the rail even at 320px. Reuse the archive launcher across live updates
+27ba786 2026-12-12 Keep Fleet Duel command and restriction text compact on phones
+156f509 2026-12-12 changed game
+f19adbb 2026-12-12 Lift REPLAYS away from the scenario buttons on narrow screens
+55df5f8 2026-12-12 Immobile defences and locked ships stay in battle. Escort squadrons follow a departing member
+b8f2e3f 2026-12-12 Edit Fleet Duel formations, command and mine fits before joining; validate both sides at exactly 1,000 points and keep existing order books
+7746eb4 2026-12-12 changed game
+17750d4 2026-12-12 Keep replays lighter on phones: reuse unchanged fleet snapshots, check recordings once, and stop scanning the hidden archive during battles
+8c5b53e 2026-12-12 edited architecture
+d61cd84 2026-12-12 Destroy the Docks: assault both flanks, defend the yards and track the seven targets plus reserve losses
+cc0d801 2026-12-12 Destroy the Docks: station criticals, orbital decay and end-phase hull-loss handoff
+0ecd48c 2026-12-12 Split Necron lightning across nearest targets, count successful raids and keep empty escort labels off the board
+e182c1c 2026-12-12 Destroy the Docks: exact 1500/750 defaults, choice of mine positions, preserve reserve arrival flags
+b33ac29 2026-12-12 Duel: show both captains in scoreboard order, record launches before pursuit, and keep rearmed controls tappable
+6624043 2026-12-12 Fleet Duel: five matched mine conversions, real magazines with squadron reload checks, homing mines, CAP, flak and End-phase damage
+310298c 2026-12-12 Destroy the Docks: scenario module, ready for table integration (hidden until wired)
+bc5d557 2026-12-12 Choose synaptic targets, screen hive ships, conserve Necron power and check campaign hangars
+927ac9f 2026-12-12 Increase phone archive touch areas and handle damaged records without stale status
+bafe2e6 2026-12-12 Space Marine Vanguard Cruisers can trade their prow bay for a +5 mine launcher, counting toward the two-ship limit
+8077255 2026-12-12 Add checked snapshot archives, safer room and device handling, and duel result playback
+2c597cd 2026-12-12 Phage strikes hiss and report fires; ordinary mines sound on impact
+02ed73d 2026-12-12 Mine conversions by fleet, mixed Hellebores, shared phage glands, location criticals and ship readouts
+4a08789 2026-12-12 Emissaries spend their mine load until Reload Ordnance succeeds, for player and AI
+d34fa12 2026-12-12 edited architecture
+a49b9c1 2026-12-12 Rotate the sun bearing with the phone, show active solar hazards, and keep fleet audit results with the game
+d30af95 2026-12-12 Correct Tyranid custom hulls, faction commands and owner fleet copies. Add Grand Galleon Carrier and stricter muster checks
+0e9c2ac 2026-12-12 Follow the rolled sun on the table and helm. Flares now sweep craft and mines, and gunnery shares the same sunward shifts
+c8dcbb0 2026-12-12 Fighters rotate behind fresh wingmates after saving, keeping each marker’s save with it
+61b7ac5 2026-12-12 Xenos audit: spore fire, fighter saves by wave, legal carrier mixes, automatic orders, Mob Rule, fleet limits and torpedo corrections
+9bb6e71 2026-12-12 Corsairs and Craftworlders sail in two steps with a sun-shaped range fan. Necrons steer inertialess drives. Orders respect faction restrictions
+e85bb37 2026-12-12 edited architecture
+fd6bf53 2026-12-12 Trial captains compare gun ranges before choosing where to turn. Normal stays separate for comparison
+c9e1fa5 2026-12-12 Captains weigh armour and firing arcs and can turn at the end of a run. Duel ships respect damaged turn limits
+7a9d7f7 2026-12-12 edited architecture
+522aa73 2026-12-12 Dim out-of-range patrol targets and keep the duel controls clear of the score
+6e6b59d 2026-12-12 Pick your 1,000-point online fleet, assign each carrier independently and resume your roster
+ef06271 2026-12-12 Fleet Duel warns before leaving the board and scores disengagement and escort squadrons
+8dcd179 2026-12-12 Online duels gain asteroid cover, crossing warnings and delayed collision damage
+ab15ee8 2026-12-12 Clear setup announcements from the roster, keep speed controls after deployment, and reserve a landscape column for fleet guidance
+6a8e535 2026-12-12 Fit Watch, scenario and terrain controls on sideways phones. Scroll muster independently, space ship actions, trim repeat HUD work and quiet batch battles
+b688cc5 2026-12-12 Stop a surrendered or expired duel offering a false resume. Keep the last locked orders through a dropped signal
+d5fdd16 2026-12-12 Fleet Duel: recover locked orders after signal loss, rejoin your rival and rebuild the battle from both books
+eb7a4dc 2026-12-12 Eldar admirals weigh pulsar chains, holofields, rear approaches and exposed targets instead of chasing every escort in arc
+a3edf87 2026-12-12 Merchant Tau: Messenger-only tracking, squadron limits, Explorer stern armour and consistent facing for gunnery, bombers, torpedoes, rams and mines
+3569144 2026-12-12 Craftworld shipyard: free pulsar and carrier variants, corrected Shadowhunter speed and turrets, fighter support in the 1,000-point default. Merchant Tau get Bor’kan and Hero railgun options
+86b6e13 2026-12-12 Separate fighter cover from gun targets in Fleet Duel, fit the buttons above phone orders and show both assignments
+219c0ca 2026-12-12 Fleet Duel: send Mars fighters to cover a formation or bomb a target. Correct battery columns, massed turret fire, surviving bomber runs and phone controls
+18ba430 2026-12-12 Show the actual winner and victory points at the end of live and saved match replays
+0cd91af 2026-12-12 Separate deployment and the final score from numbered replay turns, including older recordings
+bfa9741 2026-12-12 Clear lingering battle effects at replay entry, turn jumps and exit without losing blast markers
+0dbf2d8 2026-12-12 Teach Tau to line up prow salvos, weigh targets by damage rather than counting nearby drones, and respect tracking in gunnery estimates
+300c598 2026-12-12 Tau tracking now rerolls missed turret shots, including supporting ships, and admirals keep a firing distance
+efd11a6 2026-12-12 Show the pending specialist by name and protect mixed appeal assignments after a reload
+91c4be3 2026-12-12 Enforce campaign point reductions and give assigned Thunderhawks their interception, speed and raid rules
+2100752 2026-12-12 Offer optional Imperial Navy appeals, save allied ships and let admirals assign campaign specialists
+aac067c 2026-12-12 Save each appeal and its result together so reopening cannot grant it twice
+2732d93 2026-12-12 Keep pending campaign appeals across reloads so a granted refit can still be assigned
+a74e771 2026-12-12 Let incomplete legacy fleets fill missing slots before registering their first legal deployment
+7c19d6c 2026-12-12 Recover identifiable missing ships from older campaign logs without changing their original records
+c97b62a 2026-12-12 Keep the starting campaign register separate from the last deployment and check hulls, fits and escort cohorts against it
+8ea7588 2026-12-12 Carry earned crew skills across the escort squadron and include Dark Eldar on the xenos tables
+92de732 2026-12-12 Price earned refits at ten percent per hull in campaign muster and battle, without charging for crew skills
+b4a1a37 2026-12-12 edited architecture
+c48601f 2026-12-12 Keep flagships through squadron edits and convert Necron campaign awards into repair points
+915aaf5 2026-12-12 Remove the actual casualty first and keep the squadron’s service record if its lead escort changes
+d904006 2026-12-12 Keep campaign hull numbers through edits, resume the last roster and replace missing escort classes in repair order
+042cbef 2026-12-12 Clear the battle log during campaign appeals and keep replay separate
+97ca738 2026-12-12 Keep the appeal screen clear of battle text and flag damaged escorts in the campaign register
+b5e7695 2026-12-12 Choose a dockyard priority before sailing and keep escort replacements within the squadron limit
+cbaae18 2026-12-12 Restore missing escort slots as repairs finish and keep damaged register units from appearing twice
+7bbb7a6 2026-12-12 Keep reinforcement grants fleet-specific and clear the phone replay button during appeals
+6ea3dfb 2026-12-12 Claim campaign reinforcements at the sector dock and add registered ships to editable fleets at normal points
+f6a5961 2026-12-12 Declare refits and reinforcement appeals together, with up to four rolls based on renown
+41609e9 2026-12-12 Manage withdrawals at Sector, keep withdrawn hulls out of muster and show missing escorts
+b732b85 2026-12-12 Give campaign escorts repair costs and return withdrawn hulls after one battle
+d5e7217 2026-12-12 Keep fresh campaign damage on record even after in-battle repairs, respecting delayed damage
+f4cf8ed 2026-12-12 Mark world types and count new campaign damage separately from old scars
+720df25 2026-12-12 Show dockyard types on the campaign chart and require fresh damage for crippled victory points
+ab95f99 2026-12-12 Carry unrepaired campaign hull damage forward and calculate dockyard capacity by world and renown
+f0e9789 2026-12-12 Pick connected salvo contributors, preserve ammunition and protect the full base-contact chain
+03f006f 2026-12-12 Keep pilot rerolls on the bombers that earned them in mixed carrier waves
+e997e08 2026-12-12 Keep combined fighter cover attached to its destination and verify contributors still have a launch available
+80fdaa2 2026-12-12 Track each craft’s own carrier for resilient saves, raids, patrols and detachments
+06ecc5f 2026-12-12 Offer combined attack waves from touching squadron carriers, measured from the farthest contributor
+2e17115 2026-12-12 Choose where a Dark Eldar ship pivots within its 15cm approach
+021ec5e 2026-12-12 edited game
+40f8483 2026-12-12 Keep resilient saves with survivors after turret losses, and show the right roll for veteran craft
+2098185 2026-12-12 Keep wave markers paired with their actual craft through turret fire and area damage
+b436780 2026-12-12 Give mimic ships a choice of heading before they advance, and shorten distance selection to four taps
+ffcb676 2026-12-12 Reveal every squadron member that fires at ordnance and move the mimic approach before turn-start effects
+a1efe76 2026-12-12 Measure explosion radius from stems as in the supplied game, and reveal mimics on offensive actions
+d7b6b4a 2026-12-12 Mimic engines screen distant Dark Eldar until they fire, launch or defend; add an optional opening approach
+d2067c9 2026-12-12 Give Dark Eldar capitals a Coven option and make blast reach consistent at both base rims
+7e5c0f5 2026-12-12 Apply Insatiable Greed to retreating Dark Eldar without penalising mission exits
+965e67c 2026-12-12 Dark Eldar choose captives or raids, Impalers pierce armour and Incubi strike twice against crippled targets
+ecedbe9 2026-12-12 Choose Dice Bag, Initiative or Adjusted Bag in Chance Encounter. A charged fortress fires on its shooting activation
+cc0959d 2026-12-12 Resolve Dark Eldar criticals, shadowfield scatter, and Blackstone deaths at shared end
+529dfd8 2026-12-12 Dark Eldar criticals, Raptor saves and shadowfield scatter. Queue Blackstone centre hits in shared rounds and retain attack credit
+79b6e56 2026-12-12 Auto-pass Dark Eldar heading orders, distinguish variants in the picker and clear the phone faction label
+1ef2923 2026-12-12 Apply Dark Eldar tracking marks, shadowfield saves, free movement, Archon leadership and alien sound routing
+8fe12d9 2026-12-12 Add all three Dark Eldar owner rosters, Pain Frenzy, Wych Cult and Impaler craft
+6dd45c7 2026-12-12 Resolve moving Tyranid claw and tendril strikes on contact, including raids and deferred hull loss
+b647c96 2026-12-12 Restore Scylla craft alongside phage mines and let minelayers lay individual markers at shooting close
+b2ff55b 2026-12-12 Muster Hive, Gestating and Protector owner rosters with carrier broods, duct Kraken, Wardens and mine loadouts
+48d079c 2026-12-12 Offer the submitted Vanguard’s three Prowler broods and apply Extra Discharge Vents to just one ship
+5d80ebc 2026-12-12 Correct Nightmare lock duration for first and second player, and check boarding salvo identification
+93231a3 2026-12-12 Let Nemesors project Nightmare Fields at shooting’s end and boost portal raids with nanoscarabs
+41dbf5f 2026-12-12 Add Dynasty muster with both submitted Nemesor fleets, merged Shroud whips and War hulls
+b248b8d 2026-12-12 Add Bakka’s Victory battleship and the owner fleet with two Dauntless light cruisers
+9e19daf 2026-12-12 Distinguish carrier and strike hulls on phone and label the second Explorator preset
+c404dfb 2026-12-12 Field the submitted Chaos carrier fleet and Wings of Fury strike cruisers, and make Mechanicus hull names readable
+f684313 2026-12-12 Bring in the submitted Gothic and both Mechanicus rosters, with editable refits and command re-rolls
+56aa921 2026-12-12 Record the Merchant fleet’s declared 990 points separately from the 1,000-point preset
+0460226 2026-12-12 Show Merchant Tau’s actual submitted 990-point sum, keeping the separate 1,000-point option
+8632931 2026-12-12 Offer submitted Eldar and Merchant Tau fleets beside the Orks, keeping classic and thousand-point fleets editable
+171af14 2026-12-12 Count surviving bays by faction damage and keep recall choices intact on cancel
+05eeedd 2026-12-12 Roll Ork bays on launch, keep Ork torpedoes separate and offer recall when the fleet is full
+975b0b9 2026-12-12 Let the submitted Orks muster with their lone Zzapp escort and give the Big Mek repair rolls
+a4f9a37 2026-12-12 Add Dethdeala, Basha and Zzapp Onslaught profiles, Big Mek and the editable 980-point owner muster
+25afb80 2026-12-12 Match Pack Hunter to Claude’s larger-ship rule: Vanguards need a battleship
+beaf611 2026-12-12 Check every Pack Hunter participant and record remaining audit work
+2ab2501 2026-12-12 Make Pack Hunter a chapter choice rather than a free bonus and steer convoy entries away from terrain
+fcd08f6 2026-12-12 Combine boarding parties at end phase, choose damage recipients and roll each ship’s critical separately
+a0cd61d 2026-12-12 Score treasure recovery from hulks, campaign wins and trader losses against actual fleet limits
+0211f64 2026-12-12 edited architecture
+d50c604 2026-12-12 Keep all four new 1,000-point fleets legal with faction-specific loadouts
+0ab8737 2026-12-12 Add faction subplot rolls and scoring, tighten reserves and round out editable rosters
+c97c7a9 2026-12-12 Block looted battlecruisers and add Merchant Tau, Vanguard, Gestating and Craftworld musters
+03316e7 2026-12-12 edited architecture
+b0a0b1c 2026-12-12 Let the campaign appeals menu open in battles already running
+6a23769 2026-12-12 Campaign-only aftermath appeals, shared cannon rules, boarding crews and Thunderhawk tactics
+4c86cb5 2026-12-12 edited game
+fddfa5e 2026-12-12 edited design and game
+72662e7 2026-12-12 edited game
+7f1e2dd 2026-12-12 edited design and game
+cd1f0c2 2026-12-12 edited game
+73dfba8 2026-12-12 Make Done close the upgrade sheet and keep raid rerolls to a single die
+84911bd 2026-12-12 Group refits and skills by table, show prices and effects on phones, and allow matching squadron Marks
+222933a 2026-12-12 Correct the AI’s refit calculation for enemy ships
+aab798d 2026-12-12 Add missing Imperial and Xenos refits, pilot skills and Mechanicus gifts with Vault rolls
+fd1134e 2026-12-12 edited architecture
+ba4e240 2026-12-12 Keep convoy contacts 30cm apart, show deliveries and replay face-down contacts without giving the ambush away
+d4f73f0 2026-12-12 Run a hidden convoy through contacts, deadfall torpedoes and bomber clusters on a separate short-edge route
+c6be587 2026-12-12 Use actual fleet names in deployment, new replays and victory tallies
+321457f 2026-12-12 Match energy weapons to their profiles and resolve Tyranid haemorrhage at the proper damage step
+3dd0c0d 2026-12-12 Fire Star Pulse across 20cm at shooting close. Correct pulsar rerolls and Corsair orders
+0ec6ebd 2026-12-12 Separate alien weapon and defence sounds, apply Shroud EW, hull saves and Necron immunities
+9b39138 2026-12-12 Hive Fleet checks control by synapse node, then follows instinct priorities on failure
+a70931b 2026-12-12 edited game
+abe5b28 2026-12-12 edited game
+9ac5ebc 2026-12-12 edited game
+96d416b 2026-12-12 edited game
+e0c037f 2026-12-12 edited game
+b3a9a0a 2026-12-12 edited design and game
+00788bd 2026-12-12 edited game
+7ccc640 2026-12-12 edited design and game
+6f7b36c 2026-12-12 edited board and game
+13fc090 2026-12-12 edited architecture
+1454d8b 2026-12-12 Declare shared-round boarding after movement, lock both ships, resolve once at end by initiative
+3c22fca 2026-12-12 Tau carriers can swap Mantas for resilient Tiger Sharks with one-phase missile salvos
+2613059 2026-12-12 Aim torpedo bombers freely across the table, including empty lanes
+1adb69d 2026-12-12 Record online duels for Result, Watch, Save and Share from Replays
+f70e53a 2026-12-12 Anchor patrol interception to ship contact, separate replay markers and defer magazine damage
+a83f2e8 2026-12-12 edited architecture
+cacd2df 2026-12-12 Keep Fight Again and Replay apart on phones, wrap the final score
+0e3d243 2026-12-12 Resolve ordnance already touching before waves move, even on a hold order
+5faae00 2026-12-12 Resolve lead markers in order, split stopped survivors before movement and enforce one save per phase
+6d6e1cd 2026-12-12 Try Adjusted Bag with opening choice and surplus passes. Lock initiative for each round
+e753ce8 2026-12-12 Fit torpedo bombers to Mars, Dictator, Mechanicus Dictator and Devastation. Choose when and where to release their short-lived salvos
+19f8b90 2026-12-12 Plot two salvo lanes and detach fighters or bombers from a wave
+abdcc24 2026-12-12 edited architecture
+3a51e76 2026-12-12 Keep the turn mode switch with the scenario options and identify the orbit table by its camera focus
+b662b79 2026-12-12 Show the gold-rimmed low orbit table through the star mat without covering movement and firing arcs. Fold phone assault points into the turn banner
+e9c870a 2026-12-12 edited architecture
+32a9bbd 2026-12-12 Keep phone course trim steady, fit builder labels, and free the replay corner of battle setup
+f26f860 2026-12-12 Hide the solo activation control during a duel, avoid repeated HUD resets and guard against opponent departure
+461071b 2026-12-12 Resolve freighter and flagship exits even on the last frame of movement, distinguish rescued flagships, and fit the phone mission grid
+a0f4200 2026-12-12 Restore formation labels and orders for both human captains and fit Online on the phone action bar
+bc705ef 2026-12-12 Wire five mission presets, deployment sequence, ship restrictions, AI objectives and victory points
+bf9d9a8 2026-12-12 Add XR tournament Convoy, Confrontation, Rescue, Ambush and Rearguard Attack with role-specific deployment and scoring
+b8c5d77 2026-12-12 Trim movement headings with the wheel or phone helm, and separate mobile orders, roster, orbit and ship cards
+b45aa91 2026-12-12 AI captains use nova templates, plan prow approaches, spread fire off pending casualties and evaluate volleys across the full dice distribution
+418b1f5 2026-12-12 edited game
+c3b6512 2026-12-12 Give Armageddon a Fleet Admiral and two Tyrants to meet 1,000 within its escort restrictions
+ed768db 2026-12-12 Keep archive close and next buttons clear of the phone’s right rail
+288f96e 2026-12-12 Alternate between classic and exact 1,000-point presets on each fleet tab without losing the originals
+aee2f9b 2026-12-12 Route special ordnance fires through the end-phase ledger; add magazine criticals, mine contacts and CAP blast checks
+a45404b 2026-12-12 Move Replays into the scenario header so Standard and Dice Bag remain accessible, and hide setup controls while watching a broadcast
+d66b4ed 2026-12-12 edited game
+8473df3 2026-12-12 edited game
+843d05e 2026-12-12 Connect Online beside the replay archive and isolate the even fleet preset from scenario choices
+32bf983 2026-12-12 edited design
+17c717c 2026-12-12 Keep recorded terrain separate from warp-rift aiming and annotate deferred damage in recordings
+af8dab5 2026-12-12 Tau missile runs and drive losses, D3 special rounds, multi-role patrols and resilient interception, tactical strike weighting
+9e6ccce 2026-12-12 Add same-room 980-point Fleet Duel with paired movement and fire orders and simultaneous end damage
+e14eec7 2026-12-12 Buy Necron pylons, deathseeds, Tyranid spores and orbital mines; cycle admiral ranks and rerolls; load faction defaults in Assault
+b9d9cb8 2026-12-12 Save battle recordings on this device and broadcast one to other players in the room for independent replay
+ab5cecc 2026-12-12 edited game
+c4a7d4a 2026-12-12 Phone chart controls: pinch zoom, fit table, next ship and touch guide, separate orbit switch from launch controls
+f4fb38f 2026-12-12 edited architecture
+593399d 2026-12-12 Watch wave composition, CAP, torpedo strength and homing mines move in battle replays
+ef5a977 2026-12-12 Choose when to mass or hold turret fire and how many surviving fighters suppress turrets. Check defence purchases against faction rules
+28f0507 2026-12-12 Fleet builder: refits, crew skills and Marks of Chaos per capital ship, with costs, effects in play, and a Refits line on the ship card
+75ee3d5 2026-12-12 edited design
+89eeaf5 2026-12-12 edited game
+d46d79a 2026-12-12 XR turret tracking, CAP, ork fighta-bommerz, bomber rolls and moving mines
+6b410bb 2026-12-12 edited game
+72233d8 2026-12-12 edited game
+de4a236 2026-12-12 edited game
+5e132ba 2026-12-12 edited game
+3176bbf 2026-12-12 edited game
+3281a6f 2026-12-12 edited game
+4011d1b 2026-12-12 edited game
+75bf6ef 2026-12-12 edited game
+c52c9bf 2026-12-12 edited game
+102ee36 2026-12-12 edited game
+d631aa4 2026-12-12 edited game
+42e19d8 2026-12-12 edited game
+354ee1a 2026-12-12 edited game and keys
+ed1e1b2 2026-12-12 edited game
+8473cd8 2026-12-12 edited game
+74775f0 2026-12-12 edited game
+9875103 2026-12-12 edited game
+e01bae2 2026-12-12 edited game
+6f6f8a9 2026-12-12 edited game
+4f0be26 2026-12-12 edited abase and game
+5daa068 2026-12-12 edited game
+676ee5c 2026-12-12 edited game, msilo and otorp
+acd50a0 2026-12-12 edited game
+13ddd1c 2026-12-12 edited design and game
+65d9411 2026-12-12 edited game
+127efdc 2026-12-12 edited design
+c2b0dbf 2026-12-12 edited lowtable
+fc19fb7 2026-12-12 edited lowtable
+9390a5f 2026-12-12 edited game
+0cf6c38 2026-12-12 edited game
+356f80c 2026-12-12 edited dmon, lplat, sysesc and wplat
+a81398d 2026-12-12 edited game and keys
+93b01cf 2026-12-12 edited game
+5c33e89 2026-12-12 edited game
+41cd1fe 2026-12-12 Tyranid hive fleet documented: what is exact, what is approximated
+6933d5d 2026-12-12 edited game
+78a34f8 2026-12-12 edited charybdis, edrone and scylla
+8a82dcf 2026-12-12 edited game
+00fd1cb 2026-12-12 edited game
+e9d58ad 2026-12-12 Tyranid Hive Fleet joins the right-hand tab: a Charybdis hive ship, four bio-cruiser strains and drone swarms, with synapse, spore cysts, bio-plasma and pyro-acid
+863e5f9 2026-12-12 edited game
+0049c90 2026-12-12 edited game
+fa127d6 2026-12-12 edited architecture
+5e63717 2026-12-12 Eldar Corsairs are a fleet you can pick: bone-and-jade ships with solar sails, holofields, pulsar lances and the sun-driven move
+36da1fe 2026-12-12 edited eclipse
+552a677 2026-12-12 edited game
+3d46b34 2026-12-12 edited game
+e921e1c 2026-12-12 edited aconite, aurora, eclipse, hellebore, hemlock, nightshade, shadow, solaris, supernova and voidstalker
+b18c380 2026-12-12 edited game
+706d282 2026-12-12 edited game
+99af544 2026-12-12 edited game
+b8a8055 2026-12-12 edited game
+3b3898c 2026-12-12 edited game
+dcea133 2026-12-12 edited game
+5ed004d 2026-12-12 changed inqcruiser
+2c72b25 2026-12-12 edited blackship, game, gkbarge, gkgladius, gkhunter, gknova and gkstrike
+fbcdb9e 2026-12-12 edited game
+0a4f1d5 2026-12-12 edited game and lowtable
+72147b4 2026-12-12 edited game
+55908e1 2026-12-12 edited design
+80f264f 2026-12-12 edited taucustodian and tauescort
+6811198 2026-12-12 edited game
+509878d 2026-12-12 edited game
+cabf73c 2026-12-12 edited game
+7606057 2026-12-12 edited game
+839f188 2026-12-12 edited game
+aa23c30 2026-12-12 edited game
+c9b4940 2026-12-12 edited design
+cae37b6 2026-12-12 edited game
+d0f51f7 2026-12-12 edited rtcaravel, rtcarrier, rtconveyor, rtcutter, rtgalleon, rtgcarrier, rtgrand, rtline, rtmonitor and rtsloop
+094bfd0 2026-12-12 changed rtbrig and 2 more
+ca4b7b1 2026-12-12 edited game
+0a0c0e6 2026-12-12 edited game
+38fd286 2026-12-12 edited castellan, custodian, emissary, protector, taucustodian and tauescort
+b97fc38 2026-12-12 edited game
+0b1e8ab 2026-12-12 edited game
+248a10f 2026-12-12 edited architecture
+129ded7 2026-12-12 edited design, necraider and necscythe
+15072e6 2026-12-12 edited cairn, dirge, jackal, necraider, necscythe, scythe and shroud
+2168446 2026-12-12 edited game
+6dd4aaa 2026-12-12 edited game
+1cf7688 2026-12-12 edited game, mdefiant, mdictator, mendeavour, mendurance, mgothic, mlunar, mretribution and mtyrant
+17dd2d0 2026-12-12 edited game
+9d46937 2026-12-12 edited game
+8230d55 2026-12-12 edited game
+d1fc743 2026-12-12 edited game
+9774cff 2026-12-12 edited game
+8d58d11 2026-12-12 edited game
+c5226da 2026-12-12 edited game
+3af2b6d 2026-12-12 edited game
+3f1fde2 2026-12-12 edited game
+d2716ce 2026-12-12 edited fanatic, game, havoc, heretic, inferno, repulsive and schismatic
+3b5a780 2026-12-12 edited game
+0773ee7 2026-12-12 edited game
+2070282 2026-12-12 edited game
+425b356 2026-12-12 edited brute, killkroozer, kroolboy, onslaught, orkescort, orkkroozer, ravager, savage and terrorship
+eba6f83 2026-12-12 edited design
+84ca45a 2026-12-12 edited game
+159a49e 2026-12-12 edited game
+cedd26b 2026-12-12 edited smbarge and smstrike
+39e5611 2026-12-12 edited game
+75bbc67 2026-12-12 edited game, gladius, hunter, nova and vanguard
+78db52b 2026-12-12 edited game
+20ad0c3 2026-12-12 edited game
+bfe53d2 2026-12-12 edited endeavour and game
+d05bea9 2026-12-12 edited lowtable
+1776b0a 2026-12-12 edited game
+92918fd 2026-12-12 edited acheron, dauntless, firestorm, game, gothic, hades, iconoclast, overlord, sword and tyrant
+299c831 2026-12-12 edited smbarge, smescort and smstrike
+e045f54 2026-12-12 edited game
+b690ec8 2026-12-12 changed game
+ac23bf6 2026-12-12 edited game
+295d4a2 2026-12-12 edited silo and transport
+4660c96 2026-12-12 edited game and keys
+d8dfe24 2026-12-12 edited game
+3bf5612 2026-12-12 edited game and keys
+bee3475 2026-12-12 edited game
+ceadf2c 2026-12-12 edited game
+e08f134 2026-12-12 edited game
+d597fd4 2026-12-12 edited game
+1c8e993 2026-12-12 edited game
+7694e70 2026-12-12 changed keys
+1634afc 2026-12-12 edited design
+4f93a7b 2026-12-12 edited game
+ac04a58 2026-12-12 edited design
+412b910 2026-12-12 edited world config
+a8c4244 2026-12-12 edited game
+fad073b 2026-12-12 edited game
+ac24f17 2026-12-12 edited game
+74a754c 2026-12-12 edited board and game
+d7c53b0 2026-12-12 edited game
+21a77c4 2026-12-12 edited game
+27632f9 2026-12-12 edited game
+bd9249b 2026-12-12 edited game
+76b2510 2026-12-12 edited game
+07f4aae 2026-12-12 edited game
+496561b 2026-12-12 changed blackstone
+635b974 2026-12-12 edited design
+fef62f1 2026-12-12 edited game
+d828f2f 2026-12-12 edited game
+213381a 2026-12-12 edited game
+bd64bfe 2026-12-12 edited game
+59e43cc 2026-12-12 edited game
+0a5b547 2026-12-12 edited design
+7c6d7bb 2026-12-12 edited game
+6dfda58 2026-12-12 edited game
+55d566a 2026-12-12 edited game
+b7c2675 2026-12-12 edited architecture
+d599f25 2026-12-12 edited game
+1df5112 2026-12-12 edited game
+4b850f6 2026-12-12 edited game
+75a4289 2026-12-12 edited game
+b520b75 2026-12-12 edited game
+a8f48cd 2026-12-12 edited design
+df38139 2026-12-12 edited game
+11a3504 2026-12-12 edited game
+578076a 2026-12-12 edited game
+1bfb96a 2026-12-12 edited game
+90262b3 2026-12-12 edited game
+df16ffe 2026-12-12 edited devastation and dictator
+dbc7f7f 2026-12-12 edited design
+686ac5f 2026-12-12 edited game
+f94d82d 2026-12-12 edited game
+b0e58c1 2026-12-12 edited game
+f3fbcbc 2026-12-12 edited game
+9a8147d 2026-12-12 edited board and game
+c0f97c8 2026-12-12 edited game
+291a2b3 2026-12-12 edited game
+6876d42 2026-12-12 edited design
+fdc012d 2026-12-12 edited game
+96545de 2026-12-12 edited game
+8c99c4e 2026-12-12 edited board and game
+de8bfd5 2026-12-12 edited game
+ce33cea 2026-12-12 edited planet
+a3c9017 2026-12-12 edited game
+adcb219 2026-12-12 edited game
+2b909b2 2026-12-12 edited game
+4f4a343 2026-12-12 edited board
+7709250 2026-12-12 edited game
+747d55d 2026-12-12 edited board
+431faa1 2026-12-12 edited board
+df2e3a1 2026-12-12 edited architecture
+63980c3 2026-12-12 edited design
+d73963e 2026-12-12 edited game
+4869746 2026-12-12 edited game
+042c092 2026-12-12 edited game
+2769210 2026-12-12 edited game
+508fdae 2026-12-12 edited game
+5827cfd 2026-12-12 edited architecture
+a2eebc7 2026-12-12 edited board and game
+6095bd7 2026-12-12 edited game
+a9fefc3 2026-12-12 edited architecture
+6b32429 2026-12-12 edited game
+fda5bdd 2026-12-12 edited design
+72f8f21 2026-12-12 edited game
+27d8419 2026-12-12 edited game
+4e27087 2026-12-12 edited game
+66964a9 2026-12-12 changed game
+56da1dc 2026-12-12 edited board
+03409a0 2026-12-12 edited cobra, idolator and infidel
+1064caa 2026-12-12 edited design, game and world config
+a3bdb17 2026-12-12 edited game
+3919b09 2026-12-12 edited game
+30c0f05 2026-12-12 edited carnage, desolator, dominator and slaughter
+fc17d81 2026-12-12 edited design
+ed6e03e 2026-12-12 edited game
+6293a30 2026-12-12 edited board and game
+6c51412 2026-12-12 edited game
+eb89479 2026-12-12 changed mars
+596f165 2026-12-12 edited architecture
+67d5c4d 2026-12-11 edited design
+dde9991 2026-12-11 edited game
+d8939e2 2026-12-11 edited game
+364cf14 2026-12-11 edited game
+3f8eb87 2026-12-11 edited game
+9062a47 2026-12-11 edited game
+d4cedd0 2026-12-11 edited game
+97d6e64 2026-12-11 edited game
+05758af 2026-12-11 edited design
+acee04c 2026-12-11 edited game
+efb95ea 2026-12-11 edited game
+8ef213a 2026-12-11 edited architecture
+11574f5 2026-12-11 edited game
+6aee052 2026-12-11 edited game
+26662b3 2026-12-11 edited game
+521abdd 2026-12-11 edited design, game and world config
+0ad4b4f 2026-12-11 edited game
+be9a287 2026-12-11 edited game
+7830b1d 2026-12-11 edited game
+8c806e4 2026-12-11 edited game
+3f85e82 2026-12-11 changed game and 1 more
+f62f2b0 2026-12-11 changed look and 1 more
+6469d41 2026-12-11 changed lunar and 6 more
+9ef2b7b 2026-12-11 changed board and 2 more
+3a187aa 2026-12-11 deleted eye, follow, scatter, ground, pad, walk and you
+6473954 2026-12-11 born
