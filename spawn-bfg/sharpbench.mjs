@@ -41,7 +41,7 @@ if(!isMainThread){
   parentPort.on('message',async({minds,weights,match,key,varied})=>{try{
     const [L0,L1]=match.split(','),out=[]
     for(const side of [0,1]){
-      Object.assign(a.SHARP,base,weights||{})
+      for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{})
       a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true})
       const r=seed('fleet/'+key),lists=(varied?[build(0,L0,r),build(1,L1,r)]:[a.defaultBuild(0,L0,true),a.defaultBuild(1,L1,true)]).map(copy);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
       Math.random=seed(key)
