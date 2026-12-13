@@ -28,6 +28,8 @@ The person's preferences: open with the answer, say plainly when they are wrong,
 ## Findings to verify (details and line numbers in REVIEW.md; line numbers will have moved)
 Savi confirmed all of these and queued fixes. Check each fix against the rule, not just that the code changed.
 
+Savi has already started: after b1472fd came e268bfd ("Crew choices for Warp Storm, Jink, guidance and materialising. Correct raid renown") and 8ccb399 (`audit/review921.mjs`), 58 lines of game.js. Start there; the raid renown fix is item 8.
+
 1. **Blast markers on the target's side**: a shot crossing blast markers that touch the target's base got no gunnery shift.
 2. **Leadership over 10**: refit Ld bonuses (Ld 11 passing on 11) were added after the cap of 10.
 3. **Disengage distances**: blast markers within 5cm and enemies within 15cm were measured from the base edge, not the stem.
