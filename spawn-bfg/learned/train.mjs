@@ -1,0 +1,114 @@
+// Trains the learned evaluation in TensorFlow.js (learned/DESIGN.md). The network is the one in model.mjs, built
+// here for training; test.mjs checks the two agree. Offline only: `cd learned && npm i` first.
+//   node learned/train.mjs <exportDir> <outDir>
+// Env: D (width, 96), H (heads, 4), L (attention layers, 4; 0 = the no-attention baseline), E (scenario code, 16),
+// EPOCHS (10), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu).
+// Writes <outDir>/net.json (the best epoch on validation, for model.mjs) and <outDir>/report.json.
+import { writeFileSync, mkdirSync } from 'node:fs'
+import { loadAll } from './data.mjs'
+import { pairs as pairRelations, PAIR_N, SCENARIOS } from './features.mjs'
+import { groups, PAIR_HIDDEN } from './model.mjs'
+
+const BACKEND = process.env.BACKEND || 'node'
+const tf = BACKEND === 'node' ? await import('@tensorflow/tfjs-node') : await import('@tensorflow/tfjs')
+if (BACKEND === 'wasm') { await import('@tensorflow/tfjs-backend-wasm'); await tf.setBackend('wasm') } else if (BACKEND === 'cpu') await tf.setBackend('cpu')
+await tf.ready()
+
+export function makeNet(cfg, seed = 1) {
+  const { F, GLOB_N, D, H, L, E, SCEN } = cfg, w = {}
+  let s = seed >>> 0 || 1; const rnd = () => { s = Math.imul(s ^ (s >>> 15), 2246822519) ^ Math.imul(s ^ (s >>> 13), 3266489917); return ((s >>> 0) + .5) / 4294967296 }
+  const normal = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd())
+  const mat = (name, r, c, scale = 1 / Math.sqrt(r)) => { w[name] = tf.variable(tf.tensor2d(Float32Array.from({ length: r * c }, () => normal() * scale), [r, c]), true) }
+  const vec = (name, n, v = 0) => { w[name] = tf.variable(tf.fill([n], v), true) }
+  mat('in_W', F, D); vec('in_b', D); mat('scen_E', SCEN, E, .1); mat('g_W', GLOB_N + E, D); vec('g_b', D)
+  mat('pair_W1', PAIR_N, PAIR_HIDDEN); vec('pair_b1', PAIR_HIDDEN); mat('pair_W2', PAIR_HIDDEN, H, .1); vec('pair_b2', H)
+  for (let l = 0; l < L; l++) {
+    const p = 'l' + l + '_'; vec(p + 'ln1_g', D, 1); vec(p + 'ln1_b', D)
+    for (const k of ['Wq', 'Wk', 'Wv']) mat(p + k, D, D); mat(p + 'Wo', D, D, .5 / Math.sqrt(D))
+    vec(p + 'ln2_g', D, 1); vec(p + 'ln2_b', D); mat(p + 'f1_W', D, 2 * D); vec(p + 'f1_b', 2 * D); mat(p + 'f2_W', 2 * D, D, .5 / Math.sqrt(2 * D)); vec(p + 'f2_b', D)
+  }
+  vec('lnf_g', D, 1); vec('lnf_b', D); mat('h_W', 5 * D, D); vec('h_b', D); mat('m_W', D, 1, .1 / Math.sqrt(D)); vec('m_b', 1); mat('r_W', D, 3, .1 / Math.sqrt(D)); vec('r_b', 3)
+  return { cfg, w }
+}
+
+// a batch of positions as tensors: rows padded to the batch's largest position, with masks
+export function batch(S, idx, cfg) {
+  const B = idx.length, R = idx.map(i => S.rows(i)), N = Math.max(1, ...R.map(r => r.length)), F = cfg.F
+  const x = new Float32Array(B * N * F), real = new Float32Array(B * N), ours = new Float32Array(B * N), theirs = new Float32Array(B * N), pr = new Float32Array(B * N * N * PAIR_N)
+  R.forEach((rows, b) => {
+    const gp = groups(rows), rel = pairRelations(rows), n = rows.length
+    rows.forEach((r, i) => { x.set(r, (b * N + i) * F); real[b * N + i] = 1; ours[b * N + i] = gp[i] === 0 ? 1 : 0; theirs[b * N + i] = gp[i] === 1 ? 1 : 0 })
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) pr.set(rel.subarray((i * n + j) * PAIR_N, (i * n + j + 1) * PAIR_N), ((b * N + i) * N + j) * PAIR_N)
+  })
+  const glob = new Float32Array(B * cfg.GLOB_N); idx.forEach((i, b) => glob.set(S.globRow(i), b * cfg.GLOB_N))
+  return {
+    B, N, x: tf.tensor3d(x, [B, N, F]), real: tf.tensor2d(real, [B, N]), ours: tf.tensor2d(ours, [B, N]), theirs: tf.tensor2d(theirs, [B, N]),
+    pairs: tf.tensor4d(pr, [B, N, N, PAIR_N]), glob: tf.tensor2d(glob, [B, cfg.GLOB_N]), scen: tf.tensor1d(Int32Array.from(idx, i => S.scen[i]), 'int32'),
+    margin: tf.tensor2d(Float32Array.from(idx, i => S.margin[i]), [B, 1]), result: tf.oneHot(tf.tensor1d(Int32Array.from(idx, i => S.result[i]), 'int32'), 3),
+    dispose() { for (const k of ['x', 'real', 'ours', 'theirs', 'pairs', 'glob', 'scen', 'margin', 'result']) this[k].dispose() },
+  }
+}
+
+const norm = (x, g, b) => { const { mean, variance } = tf.moments(x, -1, true); return x.sub(mean).mul(tf.rsqrt(variance.add(1e-5))).mul(g).add(b) }
+const lin = (x, W, b) => { const s = x.shape, o = tf.matMul(x.reshape([-1, s[s.length - 1]]), W); return (b ? o.add(b) : o).reshape([...s.slice(0, -1), W.shape[1]]) }
+
+// the same network as model.mjs evaluate(), for a batch
+export function forward(net, t) {
+  const { D, H, L } = net.cfg, w = net.w, dh = D / H, { B, N } = t
+  const g = tf.relu(lin(tf.concat([t.glob, tf.gather(w.scen_E, t.scen)], 1), w.g_W, w.g_b))
+  let e = tf.relu(lin(t.x, w.in_W, w.in_b)).add(g.expandDims(1))
+  if (L > 0) {
+    const bias = lin(tf.relu(lin(t.pairs, w.pair_W1, w.pair_b1)), w.pair_W2, w.pair_b2).transpose([0, 3, 1, 2])
+    const keyMask = t.real.sub(1).mul(1e9).reshape([B, 1, 1, N]), heads = x => x.reshape([B, N, H, dh]).transpose([0, 2, 1, 3])
+    for (let l = 0; l < L; l++) {
+      const P = k => w['l' + l + '_' + k], h = norm(e, P('ln1_g'), P('ln1_b'))
+      const q = heads(lin(h, P('Wq'))), k = heads(lin(h, P('Wk'))), v = heads(lin(h, P('Wv')))
+      const a = tf.softmax(tf.matMul(q, k, false, true).div(Math.sqrt(dh)).add(bias).add(keyMask))
+      e = e.add(lin(tf.matMul(a, v).transpose([0, 2, 1, 3]).reshape([B, N, D]), P('Wo')))
+      e = e.add(lin(tf.relu(lin(norm(e, P('ln2_g'), P('ln2_b')), P('f1_W'), P('f1_b'))), P('f2_W'), P('f2_b')))
+    }
+  }
+  e = norm(e, w.lnf_g, w.lnf_b)
+  const pool = m => { const m3 = m.expandDims(2), n = m.sum(1, true), mean = e.mul(m3).sum(1).div(n.maximum(1)), mx = e.add(m3.sub(1).mul(1e9)).max(1); return [mean, tf.where(n.greater(0).tile([1, D]), mx, tf.zerosLike(mx))] }
+  const z = tf.relu(lin(tf.concat([...pool(t.ours), ...pool(t.theirs), g], 1), w.h_W, w.h_b))
+  return { margin: lin(z, w.m_W, w.m_b), logits: lin(z, w.r_W, w.r_b) }
+}
+
+export const lossOf = (o, t) => tf.losses.huberLoss(t.margin, o.margin, undefined, .25).add(tf.losses.softmaxCrossEntropy(t.result, o.logits))
+
+export function save(net) { return { cfg: net.cfg, w: Object.fromEntries(Object.entries(net.w).map(([k, v]) => [k, { shape: v.shape, data: Array.from(v.dataSync()) }])) } }
+
+function measure(net, S, size) {
+  let se = 0, ll = 0, ok = 0
+  for (let s = 0; s < S.n; s += size) {
+    const idx = Array.from({ length: Math.min(size, S.n - s) }, (_, i) => s + i), t = batch(S, idx, net.cfg)
+    const [m, lp] = tf.tidy(() => { const o = forward(net, t); return [o.margin.dataSync(), tf.logSoftmax(o.logits).dataSync()] })
+    idx.forEach((i, b) => { se += (m[b] - S.margin[i]) ** 2; ll -= lp[b * 3 + S.result[i]]; const p = lp.slice(b * 3, b * 3 + 3); if (p.indexOf(Math.max(...p)) === S.result[i]) ok++ })
+    t.dispose()
+  }
+  return { rmse: +Math.sqrt(se / S.n).toFixed(4), logloss: +(ll / S.n).toFixed(4), acc: +(ok / S.n).toFixed(3) }
+}
+
+if (import.meta.url === 'file://' + process.argv[1]) {
+  const [root, out] = process.argv.slice(2)
+  if (!root || !out) { console.error('usage: node learned/train.mjs <exportDir> <outDir>'); process.exit(1) }
+  mkdirSync(out, { recursive: true })
+  const Dd = loadAll(root), env = k => process.env[k]
+  const cfg = { F: Dd.meta.ENT_N, GLOB_N: Dd.meta.GLOB_N, D: +(env('D') || 96), H: +(env('H') || 4), L: +(env('L') ?? 4), E: +(env('E') || 16), SCEN: SCENARIOS.length + 1 }
+  const EPOCHS = +(env('EPOCHS') || 10), BATCH = +(env('BATCH') || 64), seed = +(env('SEED') || 1)
+  const net = makeNet(cfg, seed), opt = tf.train.adam(+(env('LR') || 1e-3)), report = { cfg, backend: tf.getBackend(), epochs: [] }
+  let s = seed; const rnd = () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) ^ Math.imul(s ^ (s >>> 13), 3266489917)) >>> 0) / 4294967296
+  let best = Infinity
+  for (let ep = 0; ep < EPOCHS; ep++) {
+    const order = Array.from({ length: Dd.train.n }, (_, i) => i).sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
+    for (let k = 0; k < order.length; k += BATCH) {
+      const t = batch(Dd.train, order.slice(k, k + BATCH), cfg)
+      const l = opt.minimize(() => lossOf(forward(net, t), t), true); sum += l.dataSync()[0]; l.dispose(); t.dispose(); nb++
+    }
+    const val = measure(net, Dd.val, 128), row = { epoch: ep, trainLoss: +(sum / nb).toFixed(4), val, secs: +((Date.now() - t0) / 1000).toFixed(1) }
+    const v = val.rmse ** 2 + val.logloss
+    if (v < best) { best = v; writeFileSync(out + '/net.json', JSON.stringify(save(net))); row.saved = true }
+    report.epochs.push(row); console.log(JSON.stringify(row))
+  }
+  writeFileSync(out + '/report.json', JSON.stringify(report, null, 1))
+}

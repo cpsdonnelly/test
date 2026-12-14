@@ -85,6 +85,9 @@ The document has three parts: the first draft as written, the flaws found when r
 16. **Attacker and defender.** The tuner's scenario offsets are now split by role (`name#scen:a` and `:d`), and the network's global row carries "we are the attacker". The scenario code plus that flag lets it learn each role separately.
 17. **Warm-up games.** Each bench worker plays one throwaway game per scenario before the counted ones. They're excluded from the saved data.
 
+18. **The scenario alone predicts a lot.** On a 480-game test set, the scenario plus "are we the attacker" predicted the winner of the validation games 88% of the time, because some scenarios are nearly always won by one role between these AIs. A network that sees the scenario code beat a linear baseline that didn't, which said nothing about the network. The baselines now include a scenario-and-role table (`scen`) and give the linear model scenario-and-role indicators. Judge the network only against those.
+19. **The game's forward pass is slower than estimated.** model.mjs takes about 30 ms per position at the full size (d=96, 4 layers, 357,000 weights; 24 entities on average) and 6.4 ms at d=64 with 2 layers (96,000 weights), against the 2 to 5 ms estimated in Part 3. At 30 ms the search gets about 33 evaluations a second. Before the search is built: make model.mjs allocation-free with flat Float32Array buffers (expected 2 to 4 times faster), and pick the network size from the speed-strength trade-off on the bench, not from prediction error alone.
+
 ## Training tools: JavaScript, not Python (revised 2026-12-14)
 
 Training is in JavaScript with TensorFlow.js, replacing the PyTorch plan in Part 3, so the trainer, the exporter and the game share one language and one feature extractor, and Savi's Node toolchain runs all of it. TensorFlow.js works out the backward passes, so no hand-written gradients.
@@ -103,11 +106,22 @@ Measured on this machine (4 cores), one training step of the planned network (64
 
 **Prior designs this follows:** AlphaStar (StarCraft II) encoded units as a list with continuous positions through a transformer, plus a coarse spatial map; OpenAI Five (Dota 2) encoded units as rows pooled per side; Leela Chess Zero and KataGo are the open search, self-play and learned-evaluation loop for later; Stockfish's NNUE shows how to keep an evaluation cheap inside a deep search.
 
+## How to run it
+
+```
+cd learned && npm i && cd ..                                  # once: TensorFlow.js for training only (never commit learned/node_modules)
+SNAP=snaps SNAPRATE=1 VARIED=1 SCENS=all MATCHES=random:60 WORKERS=4 node sharpbench.mjs compare sharp heur 4 data1
+node learned/export.mjs snaps arrays                          # PER_GAME=4 by default; HOLD=raid,... for held-out scenarios
+node learned/baselines.mjs arrays                             # what the network must beat
+D=96 L=4 EPOCHS=10 node learned/train.mjs arrays nets/a       # best epoch to nets/a/net.json
+node learned/test.mjs arrays nets/a/net.json                  # the game's forward pass must agree
+```
+
 ## Build order
 
 1. Snapshot contents as above, checked to leave play unchanged. This comes first because data recorded without it can't be fixed later. **Done.**
 2. `learned/features.mjs` and `learned/export.mjs`: snapshots to arrays plus a metadata file. **Done** (checked on 24 games: 385 positions, no non-finite values).
-3. `learned/baselines.mjs`: baselines (a) to (c).
-4. `learned/train.mjs`: the network in TensorFlow.js (tfjs-node), with splits and reports, exporting weights as JSON.
-5. `learned/model.mjs`: the plain JavaScript forward pass for the game, and the parity test against TensorFlow.js.
+3. `learned/baselines.mjs`: baselines (a) to (c). **Done**, plus the scenario-and-role baseline (finding 18). Baseline (c), no attention, is `train.mjs` with `L=0`.
+4. `learned/train.mjs`: the network in TensorFlow.js (tfjs-node), with splits and reports, exporting weights as JSON. **Done** (about 22 s per pass over 5,300 positions on 4 cores at d=64, 2 layers).
+5. `learned/model.mjs`: the plain JavaScript forward pass for the game, and the parity test against TensorFlow.js (`learned/test.mjs`). **Done**: agreement to about 1e-7 on fresh networks and 1.4e-6 on a trained one, over 24 positions of different sizes in one padded batch. Speed: finding 19.
 6. The search, scoring leaves with the network, measured on the bench.

@@ -1,3 +1,4 @@
+671d102 2026-12-14 18:52:47 +0000 Claude Learned evaluation: loader, baselines (with scenario and role), TensorFlow.js trainer, game forward pass and parity test
 fcef515 2026-12-14 18:12:43 +0000 Claude Learned evaluation design: train in JavaScript with TensorFlow.js (tfjs-node measured 2.2 ms/position)
 a3d13d3 2026-12-14 14:42:05 +0000 savi edited check178
 0cd07ae 2026-12-14 14:42:04 +0000 savi edited bridge178
