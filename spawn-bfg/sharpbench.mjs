@@ -35,7 +35,16 @@ const SCENW=(SCEN_LIST.length>1?SCEN_LIST:[]).flatMap(s=>Object.keys(SPACE).map(
 // MATCHES lists fly (the sharp mind sits on both seats of a pair, so both sets are the same). A faction never played
 // gets no offset at all: an offset no game reads would only random-walk under SPSA and leak noise through the centring.
 const LIST_FAC=isMainThread?await new Promise((ok,no)=>{const w=new Worker(fileURLToPath(import.meta.url));w.once('message',m=>{w.terminate();m.error?no(Error(m.error)):ok(m.factions)});w.postMessage({match:'?factions',key:'',minds:[]})}):{}
-const ALL_FACS=[...new Set(Object.values(LIST_FAC))].sort(),FACS=isMainThread?[...new Set(MATCHES.flatMap(m=>m.split(',')).map(id=>LIST_FAC[id]))].sort():[]
+// MATCHES=random:N: each step (each seed tag) draws N matchups afresh: a pair of factions uniformly from all pairings
+// (each faction against each, itself included), then a list of each faction uniformly from the lists that muster a
+// legal fleet on either side. Seeded by the tag, so a step replays exactly. A fixed list trains some factions far more
+// than others and learns "against Necrons" only from the few factions it pits against them; fresh draws cover every
+// pairing evenly over a run at the same cost per step
+const RANDN=/^random:\d+$/.test(MATCHES[0]||'')?+MATCHES[0].split(':')[1]:0
+const POOL=isMainThread&&RANDN?await new Promise((ok,no)=>{const w=new Worker(fileURLToPath(import.meta.url));w.once('message',m=>{w.terminate();m.error?no(Error(m.error)):ok(m.pool)});w.postMessage({match:'?pool',key:'',minds:[]})}):[]
+const ALL_FACS=[...new Set(Object.values(LIST_FAC))].sort(),FACS=isMainThread?(RANDN?[...new Set(POOL.map(id=>LIST_FAC[id]))].sort():[...new Set(MATCHES.flatMap(m=>m.split(',')).map(id=>LIST_FAC[id]))].sort()):[]
+const PAIRINGS=FACS.flatMap((f,i)=>FACS.slice(i).map(g=>[f,g]))
+const drawMatches=tag=>{const r=seed('draw/'+tag),pick=a=>a[Math.floor(r()*a.length)],of=f=>POOL.filter(id=>LIST_FAC[id]===f);return Array.from({length:RANDN},()=>{let [f,g]=pick(PAIRINGS);if(r()<.5)[f,g]=[g,f];return pick(of(f))+','+pick(of(g))})}
 const facParam=(n,k)=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k,lo:-r/2,hi:r/2,scale:r,v0:0}:{k,lo:-1,hi:1,scale:2,v0:0}}
 const FACW=FACS.length>1?FACS.flatMap(f=>Object.keys(SPACE).flatMap(n=>[facParam(n,n+'@'+f),facParam(n,n+'!'+f)])):[]
 if(isMainThread&&process.argv[2]==='tune'&&FACS.length>1){const miss=ALL_FACS.filter(f=>!FACS.includes(f));if(miss.length)console.error('factions with no offsets (no MATCHES list flies them):',miss.join(' '))}
@@ -99,6 +108,9 @@ if(!isMainThread){
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
   async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
+    // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
+    if(match==='?pool'){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});const ok=[];for(const id of Object.keys(a.LISTS)){let good=true
+      for(const t of [0,1]){let d=null;try{d=a.defaultBuild(t,id,true)}catch{}if(!d||a.buildWhy(d)||build(t,id,seed('pool/'+id))===d&&a.buildWhy(d))good=false}if(good)ok.push(id)}return {pool:ok}}
     if(match==='?factions')return {factions:Object.fromEntries(Object.entries(a.LISTS).map(([id,L])=>[id,L.fac||(L.side?'chaos':'imperial')]))}
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
     const [L0,L1]=match.split(','),out=[]
@@ -137,7 +149,7 @@ if(!isMainThread){
     await Promise.all(pool.map(async w=>{while(next<jobs.length){const i=next++;res[i]=await new Promise(ok=>{w.once('message',ok);w.postMessage(jobs[i])});if(res[i].error)throw Error(res[i].error)}}))
     return res}
   const stat=v=>{const m=v.reduce((a,b)=>a+b,0)/v.length,se=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length*(v.length-1)));return {m,se}}
-  const fixtures=(tag,pairs)=>MATCHES.flatMap(match=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+match+'/'+i})))
+  const fixtures=(tag,pairs)=>RANDN?drawMatches(tag).flatMap((match,j)=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+j+'/'+match+'/'+i}))):MATCHES.flatMap(match=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+match+'/'+i})))
   // tuning fitness: VP margin per 100, plus WINW x (score - 1/2) x 2 (set WINW=1 with objective scenarios in SCENS)
   const WINW=+(process.env.WINW||0),fit=x=>x.margin/100+WINW*(x.score-.5)*2
   const evaluate=(minds,weights,fx,opp)=>run(fx.map(f=>({...f,minds,weights,opp,varied:process.env.VARIED==='1'})))
@@ -179,7 +191,7 @@ if(!isMainThread){
     // evaluations a step however many weights. A step moves a weight at most a tenth of its range, so one noisy step
     // can't throw it across the range. The ledger keeps every step; a rerun resumes from its last line.
     const [steps,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
-    if(mega&&(+pairs!==25||MATCHES.length!==20||process.env.VARIED!=='1'))throw Error('fixture count')
+    if(mega&&((RANDN||MATCHES.length)*+pairs!==500||process.env.VARIED!=='1'))throw Error('fixture count: 500 pairs a step (20 matchups x 25, or random:100 x 5)')
     if(mega&&rows.length&&rows.length%10===0&&(!existsSync(ledger+'.checks')||JSON.parse(readFileSync(ledger+'.checks','utf8').trim().split('\n').at(-1)).games<rows.length*2000))await gothic(rows.length,rows.at(-1).weights,ledger)
     // FROM=<older ledger>: start a fresh ledger from that run's last weights (an aborted run's are better than the defaults),
     // matched by name, so weights the older run did not have (faction or new scenario offsets) start at their defaults.
@@ -219,7 +231,7 @@ if(!isMainThread){
     // <pairs> <out.ndjson> [weightsJSON]. Random legal builds race by successive halving (each round the better half
     // plays twice the pairs, fresh seeds, against random builds of the opponents in MATCHES whose first list is <list>),
     // then the winner plays the list's default build on fresh seeds. Report only: never a points change.
-    const [list,cands,pairs,out,w]=args,weights=w?JSON.parse(w):null,opp=MATCHES.filter(m=>m.split(',')[0]===list).map(m=>m.split(',')[1])
+    const [list,cands,pairs,out,w]=args,weights=w?JSON.parse(w):null,opp=RANDN?POOL:MATCHES.filter(m=>m.split(',')[0]===list).map(m=>m.split(',')[1])
     if(!opp.length)throw Error('no MATCHES start with '+list)
     let field=(await run(Array.from({length:+cands},(_,i)=>({gen:list,key:list+'/'+i})))).map((r,i)=>({i,build:r.build,fit:0,n:0}))
     for(let round=0,p=+pairs;field.length>1;round++,p*=2){

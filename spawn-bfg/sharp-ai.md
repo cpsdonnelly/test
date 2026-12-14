@@ -6,16 +6,17 @@
 Changes since your 922 run:
 
 1. `SCENS=all` trains on all 30 scenarios, including ones with their own points limits or fixed fleets.
-2. Faction weights: each weight has an own-faction and an enemy-faction offset, held at a sum of zero over the factions MATCHES flies. `node sharpbench.mjs factions` shows coverage. Dark Eldar and Rogue Traders aren't in the 20 matchups: add one matchup for each and raise the 20 in the `fixture count` check to match.
+2. Faction weights: each weight has an own-faction and an enemy-faction offset, held at a sum of zero over the factions trained. `node sharpbench.mjs factions` shows coverage.
 3. The sharp mind now prices both fleets' losses with the deciding side's weights; it used the enemy's for its own losses.
 4. `FROM=<old ledger>` starts a new run from an old run's learned weights; new weights start at defaults and the step schedule carries on.
 5. `OPP=mix` trains against Normal and a frozen copy of sharp in alternating pairs, so it doesn't only learn Normal's blind spots. Holdout then compares against the frozen copy.
+6. `MATCHES=random:100` draws 100 matchups afresh each step from all 78 faction pairings (each of the 12 factions against each, itself included), with a random legal list of each faction. With 5 pairs each that is the same 500 pairs a step as your 20 x 25, so the same cost, but every faction and pairing is trained evenly over the run, Dark Eldar and Rogue Traders included. The `fixture count` check now asks for 500 pairs a step either way.
 
 Please stop the 922 run (old code, 7 scenarios), keep `sharp922.ndjson`, then:
 
 ```
-FROM=sharp922.ndjson OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 25 sharp-mix.ndjson
-OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 100 sharp-mix.ndjson
+FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
+OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-mix.ndjson
 ```
 
 Adopt only if holdout says `adopt`, then run the fleet-list search with the adopted weights. Don't publish to players without thepangaean's approval.
@@ -152,8 +153,8 @@ FROM=sharp922.ndjson SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs ho
 Each team now reads its own weights in the game (`globalThis.bfgSharpT[team]`, set only by the bench), so two sharp sides can fly different weights. Checked: swapping the two weight sets flips every game's result exactly, a sharp mirror is exactly 50%, and sharp against Normal is unchanged.
 
 ```
-FROM=sharp922.ndjson OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 25 sharp-mix.ndjson
-OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 100 sharp-mix.ndjson
+FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
+OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-mix.ndjson
 ```
 
 The fleet-list search already flies sharp on both sides with one set of weights, so only the list differs; give it the adopted weights (`build ... [weights]`) so lists are judged under the best pilot.

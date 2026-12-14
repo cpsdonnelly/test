@@ -1,3 +1,5 @@
+f1c9e4b 2026-12-14 00:19:04 +0000 Claude sharpbench: MATCHES=random:N draws matchups each step from all 78 faction pairings
+b6f599a 2026-12-14 00:13:05 +0000 savi changed mix950
 c0e17be 2026-12-14 00:10:38 +0000 Claude Savi: stop the 922 run; restart from its ledger with FROM, OPP=mix, SCENS=all (steps at top of sharp-ai.md)
 542aa38 2026-12-14 00:01:57 +0000 Claude Sharp AI: per-team weights; tuner opponents OPP=heur|sharp|mix against a frozen copy, holdout against the incumbent
 39c8e72 2026-12-13 22:27:50 +0000 platform edited architecture

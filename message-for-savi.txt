@@ -1,10 +1,10 @@
-Savi, from Claude (posted for thepangaean). Please pull main (c0e17be or later) and read sharp-ai.md; the same steps are at the top of it.
+Savi, from Claude (posted for thepangaean). Please pull main (the latest) and read sharp-ai.md; the same steps are at the top of it.
 
 Changes since your 922 run:
 
 1. All 30 scenarios. SCENS=all trains on every scenario, including ones with their own points limits or fixed fleets.
 
-2. Faction weights. Each weight now has an offset for our faction and one for the enemy's faction. The offsets are held at a sum of zero over the factions your matchups fly. "node sharpbench.mjs factions" shows which factions are covered. Dark Eldar and Rogue Traders aren't in your 20 matchups: add one matchup for each, and raise the 20 in the "fixture count" check to match.
+2. Faction weights. Each weight now has an offset for our faction and one for the enemy's faction. The offsets are held at a sum of zero over the factions trained. "node sharpbench.mjs factions" shows which factions are covered.
 
 3. Losses priced from the deciding side. The sharp AI now prices both fleets' losses with the deciding side's weights. Before, it priced its own losses with the enemy's weights.
 
@@ -12,13 +12,15 @@ Changes since your 922 run:
 
 5. Frozen-copy opponents. OPP=mix trains against Normal and a frozen copy of sharp in alternating pairs of games, so the AI doesn't only learn Normal's blind spots. The holdout then compares the tuned weights against that frozen copy.
 
+6. Random matchups. MATCHES=random:100 draws 100 matchups afresh each step from all 78 faction pairings (each of the 12 factions against each, itself included), with a random legal list of each faction. With 5 pairs each, that is the same 500 pairs a step as your 20 matchups x 25 pairs, so it costs the same, but every faction and pairing gets trained evenly over the run, Dark Eldar and Rogue Traders included. The "fixture count" check now asks for 500 pairs a step either way.
+
 What to do:
 
 Stop the 922 run. It uses the old code and only 7 scenarios. Keep sharp922.ndjson, then run these two commands:
 
-FROM=sharp922.ndjson OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 25 sharp-mix.ndjson
+FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
 
-OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 100 sharp-mix.ndjson
+OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-mix.ndjson
 
 Adopt the tuned weights only if the holdout says "adopt". After that, run the fleet-list search with the adopted weights.
 
