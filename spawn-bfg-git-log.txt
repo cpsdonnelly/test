@@ -1,3 +1,43 @@
+08723fd 2026-12-14 06:36:17 +0000 Claude Learned evaluation design: flaws found while building
+e3df29b 2026-12-14 06:35:56 +0000 Claude Sharp AI: scenario offsets split by attacker and defender; old offsets copied to both roles as a guess
+12ef726 2026-12-14 06:34:44 +0000 Claude Learned evaluation: design, wider snapshots (ship records, VP, raw fields), feature extractor and exporter
+49fb5b0 2026-12-14 06:33:20 +0000 platform edited architecture
+59f8cdc 2026-12-14 06:32:41 +0000 savi Saved all 211 map checks, original figure links, booklet references and unresolved scale warnings
+73d52dd 2026-12-14 06:30:07 +0000 savi Corrected four blueprint readings against the printed diagrams. Preserved the earlier wording for review
+2ebf6b5 2026-12-14 06:23:42 +0000 savi edited priority992
+4632024 2026-12-14 06:19:17 +0000 savi edited blueprintMaps991 and chart review991
+0118b7a 2026-12-14 06:16:18 +0000 platform edited architecture
+9d38d31 2026-12-14 06:12:40 +0000 savi Save the Cold Passage correction, four citation repairs, 211 page comparisons and fresh OCR
+b529b36 2026-12-14 06:07:42 +0000 savi Keep all 211 blueprints separate from play, with source questions attached
+aebf1a5 2026-12-14 05:48:37 +0000 platform edited architecture
+3e1ccc1 2026-12-14 05:44:08 +0000 savi Link 24 briefs to their own scoring rules and catalogue missing instructions
+21eec92 2026-12-14 05:28:38 +0000 platform edited architecture
+b23e323 2026-12-14 05:24:02 +0000 savi changed queue984
+b95b34b 2026-12-14 05:24:02 +0000 savi edited missionQueue984
+66c91be 2026-12-14 05:23:32 +0000 savi edited missionQueue984
+152636a 2026-12-14 05:17:18 +0000 platform edited architecture
+6f97da9 2026-12-14 05:13:12 +0000 savi edited recovery979
+c5c1d43 2026-12-14 05:12:52 +0000 savi edited voidis979
+06dfe87 2026-12-14 05:12:25 +0000 savi edited transcripts979
+48a258c 2026-12-14 04:57:09 +0000 platform edited architecture
+e1c92e4 2026-12-14 04:52:12 +0000 savi Date the research assumptions and attach the example map notes for review
+e7044ef 2026-12-14 04:52:02 +0000 savi Record the unapproved Invasion rulings for review without changing play
+d8768e5 2026-12-14 04:44:45 +0000 platform edited architecture
+ac98c83 2026-12-14 04:40:03 +0000 savi Track all 134 source PDFs, 211 unmatched catalogue entries and the order for future ports
+0206e1a 2026-12-14 04:39:28 +0000 savi Include both ports in future AI checks; keep new medals local
+b50d863 2026-12-14 04:39:09 +0000 savi Conquest and Head of the Snake: edge selection, orbital scoring, flagship morale and victory medals
+182ea9a 2026-12-14 04:16:14 +0000 savi Tactica scenario desk: combine four source checks, board constraints and six unresolved rulings
+0214a59 2026-12-14 04:15:08 +0000 wisp Record Tactica mission ship dependencies, checked profile pages, edition conflicts and settled review decisions
+9ea5adc 2026-12-14 04:14:38 +0000 wisp Tactica: checked all 13 extraction questions against the pages, separating prior decisions from unresolved port choices
+ff73074 2026-12-14 04:13:41 +0000 wisp Audit Voidis text gaps, BBGM variants, and the uncatalogued Warp rules against source pages
+201691d 2026-12-14 04:13:21 +0000 platform edited architecture
+67fe43a 2026-12-14 04:12:46 +0000 savi edited desk962
+44388d9 2026-12-14 04:12:36 +0000 wisp Document the thirteen shortlist map checks, settled owner errata and remaining Tactica rulings, including the Solblade list source
+0cbe00e 2026-12-14 04:12:11 +0000 savi edited intake962
+dc0d44b 2026-12-14 04:10:16 +0000 savi Save the snapshot study handoff and keep the prior 24k checkpoint separate
+18fc888 2026-12-14 04:10:16 +0000 savi edited charts962, plates962 and summaries962
+2c9cb23 2026-12-14 04:05:02 +0000 savi Scenario porting guide: 14 mission briefs, sources, unresolved rulings and tabletop checks
+abbc3a3 2026-12-14 04:03:50 +0000 savi Cross-reference the scenario catalogue with XR, the 30 battles and the original maps
 7f6e96b 2026-12-14 04:00:05 +0000 Claude sharpbench: SNAP= records positions and results from training games for a learned evaluation
 4e66c3a 2026-12-14 00:27:07 +0000 platform edited architecture
 ce1d754 2026-12-14 00:21:07 +0000 platform edited architecture

@@ -8,7 +8,7 @@ The person's preferences: open with the answer, say plainly when they are wrong,
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
   - A push to `main` reaches the build room only (`@dev`). `spawn publish` puts it in front of players. **Never publish unless asked.** Savi also pushes to main: always `git pull --rebase origin main` before pushing.
 - **This repo (cpsdonnelly/test)** is the workspace/notebook:
-  - `spawn-bfg/`: snapshot of the world at Spawn commit 7f6e96b, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
+  - `spawn-bfg/`: snapshot of the world at Spawn commit 08723fd, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
   - `REVIEW.md`: rules review, phases 1 and 2, plus the owner's decisions. `ML_REVIEW.md`: review of Savi's movement-learning code.
   - `ai-bench/SHARP_AI_HANDOFF.md`: copy of `sharp-ai.md`, the sharp AI handoff for Savi.
   - Refresh the snapshot after each round: `git archive HEAD` of the world into `spawn-bfg/`, plus the log file.
@@ -72,6 +72,7 @@ Then review everything else Savi changed since b1472fd for new rule mistakes. Th
 - **Opponents**: `OPP=mix` tunes against Normal and a frozen copy of sharp (per-team weights via `globalThis.bfgSharpT`); the copy is saved as `<ledger>.opp` and holdout then compares against it. Checked: swapping weights flips results exactly; sharp mirror is 50%; sharp vs Normal unchanged.
 - **Random matchups**: `MATCHES=random:N` draws N matchups per step from all 78 faction pairings (all 12 factions, 23 legal lists), seeded by step. Savi's check now wants 500 pairs a step (random:100 x 5).
 - **Training data**: `SNAP=<dir>` records 1 game in `SNAPRATE` (default 4) as positions after every player turn plus final VP (hook `globalThis.bfgSnap` in afterTurn, read only). For a later learned evaluation; see sharp-ai.md.
+- **Roles**: scenario offsets split by attacker/defender (`name#scen:a`, `:d`; old `name#scen` copied to both by FROM, and used as fallback in W()). **Learned evaluation**: design in spawn-bfg/learned/DESIGN.md; snapshots widened (ship records, VP, raw fields); features.mjs and export.mjs done; trainer, JS forward pass and search not yet built.
 - **Quick health check**: `VARIED=1 WORKERS=4 node sharpbench.mjs compare sharp heur 5 check` should finish with no error. `compare heur heur` must be exactly 50%.
 - **The bench patches two strings in game.js** (`const winName = (team) => {` and `function newGame() {`) and throws if Savi changes them. If it throws, update the patch, not the game.
 - **Savi's state**: Savi was asked to run the batches in `sharp-ai.md` order. Savi's own 2M-game movement-only training run (audit pass103 item 17) can't improve play. Its fleet builder pilot found nothing: too few games, and Normal as the pilot.

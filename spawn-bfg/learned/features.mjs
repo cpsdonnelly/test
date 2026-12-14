@@ -1,0 +1,104 @@
+// Learned evaluation: the one feature extractor (learned/DESIGN.md). Plain JavaScript with no game imports: a saved
+// game record and a position in it go in, arrays come out. The exporter uses it to write training arrays and the game
+// will use the same file for live inference, so training and play read identical inputs. Python never computes
+// entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
+// pairs() here.
+
+export const VERSION = 1
+const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
+export const MAX_ENT = 64
+
+// vocabularies seen in the data; anything else falls in the last slot
+const ORDERS = ['aaf', 'ctnh', 'retros', 'lock', 'reload', 'brace']
+const CRITS = ['prow', 'engine', 'thrusters', 'fire', 'starboard', 'port', 'dorsal', 'bridge', 'shields', 'bulkhead', 'thorax', 'spores', 'link', 'sail', 'strain', 'keel']
+const FACS = ['imperial', 'chaos', 'orks', 'eldar', 'darkeldar', 'tau', 'necrons', 'tyranids', 'marines', 'inquisition', 'mechanicus', 'rogue', 'support']
+const KINDS = ['bb', 'bc', 'gc', 'cr', 'lc', 'cv', 'vc', 'rok', 'rtf', '']
+const ARCS = ['front', 'left', 'right', 'rear']
+const TERRAIN = ['planet', 'moon', 'rocks', 'cloud', 'rift', 'ring']
+export const SCENARIOS = 'iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden'.split(' ')
+export const MINDS = ['sharp', 'heur']
+
+const hot = (list, v) => { const o = Array(list.length + 1).fill(0); const i = list.indexOf(v ?? ''); o[i < 0 ? list.length : i] = 1; return o }
+const many = (list, vs) => { const o = Array(list.length + 1).fill(0); for (const v of vs || []) { const i = list.indexOf(v); o[i < 0 ? list.length : i] = 1 } return o }
+
+// entity types
+export const T_SHIP = 0, T_SALVO = 1, T_WAVE = 2, T_BLAST = 3, T_TERRAIN = 4
+// geometry columns every entity starts with (pairs() and pairs.py read only these): type, ours, x, z, sin, cos,
+// then per arc battery strength and lance strength (ships only), then gun range per arc in cm
+export const GEO = { type: 0, ours: 1, x: 2, z: 3, sin: 4, cos: 5, fp: 6, lance: 10, range: 14 }
+export const GEO_N = 18
+
+// the board from the side about to act: team 1 sees it rotated 180 degrees, so our side always holds the same edge
+function view(p, x, z, yaw) { return p ? [-x, -z, (yaw ?? 0) + Math.PI] : [x, z, yaw ?? 0] }
+
+function guns(st) {                                        // battery and lance strength and range per arc, from the ship's own weapons
+  const fp = [0, 0, 0, 0], ln = [0, 0, 0, 0], rg = [0, 0, 0, 0]
+  for (const w of st.weapons || []) for (const a of w.arcs) {
+    const i = ARCS.indexOf(a); if (i < 0) continue
+    fp[i] += w.fp || 0; ln[i] += w.lance || 0; if ((w.fp || w.lance) && w.range) rg[i] = Math.max(rg[i], w.range)
+  }
+  return { fp, ln, rg }
+}
+
+function shipRow(rec, snap, q, p, totalPts) {
+  const st = rec.fleet[q.id] || {}, [x, z, yaw] = view(p, q.x, q.z, q.yaw), g = guns(st), mates = q.unit >= 0 ? snap.ships.filter(o => o.unit === q.unit && !o.dead && !o.out).length : 1
+  const torp = (st.weapons || []).reduce((n, w) => n + (w.torp || 0), 0), bays = (st.weapons || []).reduce((n, w) => n + (w.bays || 0), 0)
+  const crippled = !q.esc && q.hp <= q.maxHp / 2
+  return [T_SHIP, q.team === p ? 1 : 0, x / HW, z / HD, Math.sin(yaw), Math.cos(yaw), ...g.fp.map(v => v / 20), ...g.ln.map(v => v / 6), ...g.rg.map(v => v / 60),
+    q.hp / Math.max(1, q.maxHp), q.maxHp / 12, crippled ? 1 : 0, q.esc ? 1 : 0, (q.shields ?? 0) / 4, q.down ? 1 : 0, q.braced ? 1 : 0, q.low ? 1 : 0, q.fixed ? 1 : 0, mates / 6,
+    (st.speed ?? 0) / 30, (st.armorFront ?? 0) / 6, (st.armor ?? 0) / 6, (st.armorRear ?? st.armor ?? 0) / 6, (st.turrets ?? 0) / 5, (st.shields ?? 0) / 4, (st.pts ?? 0) / Math.max(1, totalPts) * 10,
+    torp / 12, bays / 8,
+    ...hot(ORDERS, q.order), ...many(CRITS, q.crits), ...hot(FACS, st.fac), ...hot(KINDS, st.kind ?? '')]
+}
+const SHIP_N = GEO_N + 10 + 7 + 2 + ORDERS.length + 1 + CRITS.length + 1 + FACS.length + 1 + KINDS.length + 1
+export const ENT_N = SHIP_N + 4                           // the widest row (ships) plus four slots other types use
+
+function pad(row) { while (row.length < ENT_N) row.push(0); return row }
+function blank(type, ours, x, z, yaw) { const r = [type, ours, x / HW, z / HD, Math.sin(yaw), Math.cos(yaw)]; while (r.length < SHIP_N) r.push(0); return r }
+
+// one position of a saved game, from the side about to act: entity rows (at most MAX_ENT), the global row, and labels
+export function encode(rec, k) {
+  const snap = rec.snaps[k], p = 1 - snap.after, totalPts = Math.max(1, (rec.pts?.[0] || 0) + (rec.pts?.[1] || 0)), ents = []
+  for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
+  for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
+  for (const w of snap.waves) { const [x, z] = view(p, w.x, w.z, 0); const r = blank(T_WAVE, w.team === p ? 1 : 0, x, z, 0); r.push((w.n || 1) / 8, 0, 0, 0); ents.push(pad(r)) }
+  for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
+  for (const t of rec.terrain) {
+    const [x, z, rot] = view(p, t.x, t.z, t.rot ?? 0), r = blank(T_TERRAIN, 0, x, z, rot)
+    const k2 = TERRAIN.indexOf(t.kind); r.push((t.r ?? 0) / 2, (t.a ?? 0) / 2, (t.b ?? 0) / 2, (k2 < 0 ? TERRAIN.length : k2) / TERRAIN.length); ents.push(pad(r))
+  }
+  const ships = ents.filter(r => r[0] === T_SHIP), rest = ents.filter(r => r[0] !== T_SHIP)
+  const kept = ships.concat(rest).slice(0, MAX_ENT)          // ships first: if a position overflows, markers are dropped
+  const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = rec.pts?.[p] ?? 0, ptsThem = rec.pts?.[1 - p] ?? 0
+  const mindUs = rec.minds?.[rec.side === p ? 0 : 1] ?? rec.minds?.[p], mindThem = rec.minds?.[rec.side === p ? 1 : 0] ?? rec.minds?.[1 - p]
+  const glob = [snap.turn / Math.max(1, snap.max), (snap.max - snap.turn) / Math.max(1, snap.max), vpUs / totalPts, vpThem / totalPts, ptsUs / totalPts, ptsThem / totalPts,
+    (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem)]
+  const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))
+  const final = rec.vp || [0, 0], m = /^SEAT([01]) WINS/.exec(rec.result || '')
+  const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1 }   // 0 win, 1 draw, 2 loss
+  return { ents: kept, glob, scen, label, overflow: ents.length - kept.length }
+}
+export const GLOB_N = 7 + (MINDS.length + 1) * 2
+
+// pair relations for the attention bias, from the GEO columns only. pairs.py computes the same in the trainer
+// (storing them would cost 64 x 64 rows per position); test_parity checks the two agree
+export const PAIR_N = 14
+const arcIdx = rel => { const a = Math.abs(rel); return a <= Math.PI / 4 + 1e-4 ? 0 : a >= 3 * Math.PI / 4 - 1e-4 ? 3 : rel < 0 ? 1 : 2 }
+export function pairs(ents) {
+  const n = ents.length, out = new Float32Array(n * n * PAIR_N)
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const a = ents[i], b = ents[j], o = (i * n + j) * PAIR_N
+    const dx = (b[GEO.x] - a[GEO.x]) * HW, dz = (b[GEO.z] - a[GEO.z]) * HD, cm = Math.hypot(dx, dz) / CM
+    // the game's heading convention: forward is (-sin, -cos), right is (cos, -sin)
+    const fa = [-a[GEO.sin], -a[GEO.cos]], ra = [a[GEO.cos], -a[GEO.sin]], fb = [-b[GEO.sin], -b[GEO.cos]], rb = [b[GEO.cos], -b[GEO.sin]]
+    const relA = Math.atan2(dx * ra[0] + dz * ra[1], dx * fa[0] + dz * fa[1]), relB = Math.atan2(-dx * rb[0] - dz * rb[1], -dx * fb[0] - dz * fb[1])
+    out[o] = cm / 60; out[o + 1] = Math.sin(relA); out[o + 2] = Math.cos(relA)
+    if (a[GEO.type] === T_SHIP && b[GEO.type] === T_SHIP) {
+      const ai = arcIdx(relA), bi = arcIdx(relB); out[o + 3 + ai] = 1; out[o + 7 + bi] = 1
+      const inRange = a[GEO.range + ai] * 60 >= cm
+      out[o + 11] = inRange ? a[GEO.fp + ai] : 0; out[o + 12] = inRange ? a[GEO.lance + ai] : 0
+    }
+    out[o + 13] = a[GEO.ours] === b[GEO.ours] ? 1 : 0
+  }
+  return out
+}

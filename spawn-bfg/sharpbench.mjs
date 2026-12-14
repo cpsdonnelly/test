@@ -23,7 +23,7 @@ const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','esp
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
 // every scenario in the game (SCENS=all); a worker checks this against the game's own SCENS and stops if one is missing
-const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden'.split(' ')
+const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden conquest snake'.split(' ')
 const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet').split(' ')
 // one multiplier per weight per scenario (Fleet Battle included: no scenario is the default), weight#scen = x scales the
 // weight by e^x. Only products are ever observed (double a weight, halve its multipliers: the same games), so after
@@ -32,7 +32,10 @@ const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet')
 // geometric mean of what every scenario wants, the common game; x is how far one scenario pulls away from it.
 // signed weights (SHARP_SIGNED in game.js) take an additive scenario offset within +-half their range instead
 const SIGNED=['bold','dfire']
-const SCENW=(SCEN_LIST.length>1?SCEN_LIST:[]).flatMap(s=>Object.keys(SPACE).map(n=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k:n+'#'+s,lo:-r/2,hi:r/2,scale:r,v0:0}:{k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0}}))
+// the scenario factor has one level per scenario and role (attacker :a, defender :d): playing one side of a scenario
+// doesn't teach the other. One scenario in SCENS still splits by role, so attack and defence can differ there too
+const ROLES=['a','d'],SCEN_LEVELS=SCEN_LIST.flatMap(s=>ROLES.map(r=>s+':'+r))
+const SCENW=SCEN_LEVELS.flatMap(s=>Object.keys(SPACE).map(n=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k:n+'#'+s,lo:-r/2,hi:r/2,scale:r,v0:0}:{k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0}}))
 // the faction factors: our faction (@) and the enemy's (!), one offset per weight per faction, for the factions the
 // MATCHES lists fly (the sharp mind sits on both seats of a pair, so both sets are the same). A faction never played
 // gets no offset at all: an offset no game reads would only random-walk under SPSA and leak noise through the centring.
@@ -65,7 +68,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   if(mega){
     if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(BASE).some(k=>BASE[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
@@ -116,9 +119,18 @@ if(!isMainThread){
     shields:s.shields,down:!!s.shieldsGone,esc:!!s.escort,dead:!!s.dead,hulk:!!s.hulk,out:!!(s.escaped||s.gone),braced:!!s.braced,order:s.order??null,low:!!s.low,
     crits:s.crit?Object.keys(s.crit).filter(k=>s.crit[k]):[],pts:s.pts??null,fixed:!!s.fixed})
   const terrainOf=()=>(a.G.terrain||[]).map(p=>({kind:p.kind,size:p.size??null,x:r1(p.x),z:r1(p.z),r:r1(p.r),a:r1(p.a),b:r1(p.b),rot:r1(p.rot)}))
-  const snapshot=team=>({turn:a.G.turn,max:a.maxTurns(),after:team,ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
+  // learned/DESIGN.md: features come from each ship as recorded (its own weapons and stats), not from today's class
+  // table; the current VP; and every plain field of the game state and of each ship as a raw dump, so scenario state
+  // can be chosen later without replaying the games
+  const prim=o=>{const r={};for(const k in o){const v=o[k];if(typeof v==='number'&&Number.isFinite(v))r[k]=r1(v);else if(typeof v==='boolean'||typeof v==='string'&&v.length<=40)r[k]=v}return r}
+  const statics=new Map()
+  const staticRec=s=>({cls:s.cls,team:s.team,fac:s.faction,kind:s.kind??null,esc:!!s.escort,speed:s.speed,pivot:s.pivot??null,armorFront:s.armorFront,armor:s.armor,
+    armorRear:s.armorRear??null,turrets:s.turrets,shields:s.shields,maxHp:s.maxHp,pts:s.pts??null,base:r1(s.base),
+    weapons:(s.weapons||[]).map(w=>({arcs:w.arcs||(w.arc?[w.arc]:[]),range:w.range??null,fp:w.fp??0,lance:w.lance??0,torp:w.torp??0,bays:w.bays??0,mount:w.mount??null,kind:w.kind??null}))})
+  const snapshot=team=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
+   return {turn:a.G.turn,max:a.maxTurns(),after:team,vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
     salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw)})),
-    waves:(a.G.waves||[]).map(w=>({team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?w.sq.map(q=>q.kind??q).join(','):w.sq??null}))})
+    waves:(a.G.waves||[]).map(w=>({team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?w.sq.map(q=>q.kind??q).join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null}))}}
   let weightsTag=null
   async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
@@ -150,7 +162,7 @@ if(!isMainThread){
       // SNAP=<dir>: keep positions for training a learned evaluation later. One game in SNAPRATE (default 4, chosen by
       // the seed's key, so the choice doesn't depend on play) records the position after every player turn; at the
       // end the final VP is attached and the game is appended to <dir>/<worker>.ndjson.gz. Reading only: play is unchanged
-      const snaps=SNAP&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null
+      const snaps=SNAP&&key!=='warm'&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
       globalThis.bfgSnap=snaps?team=>snaps.push(snapshot(team)):null
       const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0]};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
@@ -158,8 +170,8 @@ if(!isMainThread){
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
       if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
-      if(snaps){globalThis.bfgSnap=null;const rec={v:1,code:CODE,key,side,scen:a.G.scen,lists:lists.map(l=>typeof l==='string'?l:l?.list??null),
-        minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],terrain:terrainOf(),snaps}
+      if(snaps){globalThis.bfgSnap=null;const rec={v:2,code:CODE,key,side,scen:a.G.scen,lists:lists.map(l=>typeof l==='string'?l:l?.list??null),
+        minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),snaps}
         appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}
     }
     return {score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
@@ -200,7 +212,7 @@ if(!isMainThread){
   const idx=Object.fromEntries(PARAMS.map((p,i)=>[p.k,i]))
   function centre(u){u=u.slice()
     // one sum-to-zero group per factor: scenarios (#), our faction (@), the enemy's (!); each over the levels trained
-    const groups=[SCENW.length?SCEN_LIST.map(s=>'#'+s):[],FACW.length?FACS.map(f=>'@'+f):[],FACW.length?FACS.map(f=>'!'+f):[]].filter(g=>g.length)
+    const groups=[SCENW.length?SCEN_LEVELS.map(s=>'#'+s):[],FACW.length?FACS.map(f=>'@'+f):[],FACW.length?FACS.map(f=>'!'+f):[]].filter(g=>g.length)
     for(const g of groups)for(const n of Object.keys(SPACE)){const xs=g.map(s=>idx[n+s]).filter(i=>i!=null);if(!xs.length)continue
       const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
       for(const i of xs)u[i]-=m/PARAMS[i].scale
@@ -221,8 +233,10 @@ if(!isMainThread){
     // restarts with large steps that would throw away what it learned
     const from=!rows.length&&process.env.FROM?readFileSync(process.env.FROM,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):null
     const start=rows.length?rows:from||[],K0=rows.length?(rows[0].k0||0):from?(from.at(-1).k0||0)+from.length:0
-    if(from)console.error('starting from',process.env.FROM,'step',K0,':',PARAMS.filter(p=>p.k in from.at(-1).weights).length,'weights carried,',PARAMS.filter(p=>!(p.k in from.at(-1).weights)).length,'new at defaults')
-    let u=PARAMS.map(p=>(start.length&&p.k in start.at(-1).weights?start.at(-1).weights[p.k]:p.v0)/p.scale)
+    if(from)console.error('starting from',process.env.FROM,'step',K0,':',PARAMS.filter(p=>p.k in from.at(-1).weights).length,'weights carried,',PARAMS.filter(p=>!(p.k in from.at(-1).weights)&&/#[^:]+:[ad]$/.test(p.k)&&p.k.replace(/:[ad]$/,'') in from.at(-1).weights).length,'role offsets copied from one scenario offset,',PARAMS.filter(p=>!(p.k in from.at(-1).weights)&&!(p.k.replace(/:[ad]$/,'') in from.at(-1).weights)).length,'new at defaults')
+    // a run from before the role split has name#scen: both roles start from it (name#scen:a and :d), as a guess
+    const was=k=>{const w=start.at(-1)?.weights;if(!w)return undefined;if(k in w)return w[k];const m=/^(.+#[^:]+):[ad]$/.exec(k);return m&&m[1] in w?w[m[1]]:undefined}
+    let u=PARAMS.map(p=>(was(p.k)??p.v0)/p.scale)
     if(mega&&start.length&&start.at(-1).u?.length===u.length)u=start.at(-1).u
     // the frozen opponent is fixed once per ledger (kept beside it), so a resumed run faces the same copy
     let frozen=null;if(OPP!=='heur'){if(existsSync(ledger+'.opp'))frozen=JSON.parse(readFileSync(ledger+'.opp','utf8'));else{frozen=process.env.OPPW?loadW(process.env.OPPW):start.length?start.at(-1).weights:{};writeFileSync(ledger+'.opp',JSON.stringify(frozen))}

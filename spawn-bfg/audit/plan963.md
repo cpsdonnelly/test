@@ -1,0 +1,381 @@
+# Tactica • port plan and coverage · 14 Dec
+
+32 in the build; 30 in the last release and the ongoing study. No player release. [Source desk + maps](/cdn/value.3180c3a5d4aaae29cbae89b1dc16d597dc81ffdb290a75b8a3e4395d443a990d.md).
+
+1. Keep the recording run isolated. First 2,000 verified across 30 scenarios. Keep snapshots. Report Gothic rates separately; only adopt on a positive frozen-opponent holdout and then search fleets.
+2. Compare archive coverage. 134 source PDFs plus a separate reference listing. No source PDF confirmed entirely missed. **One explicitly incomplete page index** (Voidis). The [old scan](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9/review/no_text_pages_2026-12-11.md) describes 448 image pages in 50 PDFs processed with OCR, not 50 unread books. Current tree contains 721 OCR text files across 62 sources. Neither count proves accuracy or how many Claude read fully. The [index](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9/catalogue/content_index.md) and focused source reviews are not page-level signoff. No new standalone mission confirmed by the Voidis pass. Next check untitled material, image-only inserts and alternate editions before claiming completeness.
+3. Invasion pair built, two mirrored games per scenario and phone picker checks, not full validation. Verify edge restrictions and scoring across factions before release. My picks: 8 turns unless overridden, 20 cm from planet rim, attached officer included, equal scores draw. Flagship morale penalty applies to other ships once. Healthily disengaging concedes the 200 but not morale. No new training weights used.
+4. Next conversions: resolve exit versus zone and bonus recipients for Breakthrough, station equivalents and timing for The Trap, detection and line spacing for Cadian Line. Then board-size support for Patrol War, The Siege and Tearing the Flanks. Separate campaign chains, alternate editions and special ship dependencies. For each: source image, map, roster legality, objective AI, scoring boundary tests, play from each side, phone, approval before release.
+
+## Unmatched catalogue records
+
+233 less 19 booklet matches, Parol’s Bait and the two ports = 211 (198 marked no, 13 variants). This is not 211 distinct standalone games: includes linked chapters, rules packages and possible overlaps with other modes. Group labels are the archive’s. IDs refer to the linked research desk.
+
+
+### battle 91 
+
+- The Chart · inv-chart · no
+- Breakthrough · inv-breakthrough · no
+- Retrieval · inv-retrieval · no
+- Defensive Ring · inv-defensive-ring · no
+- Port Maw · inv-port-maw · no
+- Evacuation · m04-evacuation · no
+- Cadian Line · m05-cadian-line · no
+- Rath's Last Stand · m07-rath-last-stand · no
+- Antioc 4: Carrier Clash · m08-antioc-4 · no
+- The Siege · m09-siege · no
+- The Defence of Macragge · m10-macragge · no
+- The Battle of Numitor · m12-numitor · no
+- The Battle of the Cold Passage · m13-cold-passage · no
+- The Gauntlet · m14-gauntlet · variant
+- Battle 1: The Crown Belt · m16-crown-belt · no
+- Battle 2: Bairsten Prime · m16-bairsten-prime · no
+- Battle 3: Laurentix · m16-laurentix · no
+- Battle 4: Belis Corona · m16-belis-corona-battle · no
+- Battle 3: Liberation of Centris (Elaysion) · m18-elaysion-battle-3-centris · no
+- Scenario One: Cruiser Crash at Hydrass · m19-cruiser-crash-hydrass · no
+- Scenario Two: Evacuation of Sy'Lklell · m19-evacuation-sylkell · no
+- Crossfire · dd-crossfire · no
+- Hunter Cadre · dd-hunter-cadre · no
+- Another Day, Another Plan · dd-another-day · no
+- Chapter One, Mission One (When it all Comes Back) · dd-ch1-m1 · no
+- Chapter Two, Mission Two (Awakening in the Labyrinth) · dd-ch1-m2 · no
+- Chapter Seven, Mission Seven · dd-ch1-m7 · no
+- Chapter Eight, Mission Eight (The Art of Command pt.1) · dd-ch1-m8 · no
+- Chapter Nine, Mission Nine (Cruiser Clash) · dd-ch1-m9 · no
+- Chapter Ten, Mission Ten (For the Greater Good) · dd-ch1-m10 · no
+- Chapter One, Into the Claw · dd-ch2-claw · no
+- Chapter Three, Nightmares · dd-ch2-nightmares · no
+- Chapter Four, Spirit Within, Spirit Without · dd-ch2-spirit · no
+- Chapter Five, Rising Shadow · dd-ch2-rising · no
+- Chapter Seven, Ever Dream · dd-ch2-ever · no
+- Scenario Three: Pursuit at Resvar Six · fm01-pursuit-at-resvar-six · no
+- Scenario Four: Assault on Pra'yen · fm01-assault-on-prayen · no
+- Privateer Scenario II: Tau Space, Tau Trade · privateer-s2-tau-space-tau-trade · no
+- Reunion at Daemon Run · fo26-reunion-at-daemon-run · no
+- Surprise at Lachlon II · fo27-surprise-at-lachlon-ii · no
+- The Port Maw Blockade · fo28-port-maw-blockade · no
+- The Fate of the Abhorrence · fo34-fate-of-the-abhorrence · no
+- Chance Encounter (BBGM version) · tv-bbgm-chance-encounter · variant
+- Retrieval (BBGM version) · tv-bbgm-retrieval · no
+- The Bait (BBGM version) · tv-bbgm-the-bait · variant
+- Escalating Engagement (BBGM version) · tv-bbgm-escalating-engagement · variant
+- Exterminatus (BBGM version) · tv-bbgm-exterminatus · variant
+- Fleet Engagement (BBGM version) · tv-bbgm-fleet-engagement · variant
+- Planetary Assault (BBGM version) · tv-bbgm-planetary-assault · variant
+- Points of Interest · tv-points-of-interest · no
+- Star Fort Assault · tv-star-fort-assault · no
+- Patrol War · tv-patrol-war · no
+- Pirate Hulks (Tactica Voidis version, untitled in Tactica) · tv-pirate-hulks-revised · no
+- Forcing the Mobeel Narrows · wr-mobeel-narrows · no
+- Siege of Fularis · wr-siege-fularis · no
+- Assassination · wr-assassination · no
+- Eliarenath's Gift · wr-eliarenaths-gift · no
+- Who Goes There? · wr-who-goes-there · no
+- Fall of Ar'Cianr · wr-fall-of-arcianr · no
+- Unknown Weapons · wr-unknown-weapons · no
+- Fannon's Patrol · wr-fannons-patrol · no
+- Looting the Hulk: Race for the Hulk (Option A) · wr-looting-hulk-race · no
+- Pirate Hulks (Scenario 2, untitled in the text) · wr-pirate-hulks-scenario-2 · no
+- Death and Glory! · wr-death-and-glory · no
+- Death and Glory 2: Rear Guard Action · wr-death-and-glory-2-rear-guard · no
+- Planetary Assault (Third Scenario of the Black Star Express set) · wr-planetary-assault-spreading-war · no
+- Take the Stations! · wr-take-the-stations · no
+- Fleet Engagement Variant · wr-fleet-engagement-variant · variant
+- Contact! · wr-contact · no
+- Diversions · wr-diversions · no
+- The Master Node (Solblades, scenario one) · wr-solblade-master-node · no
+- Let them burn! (Solblades, scenario two) · wr-solblade-let-them-burn · no
+- Kill the Hive (Solblades, scenario three) · wr-solblade-kill-the-hive · no
+- Asteroids? (Solblades, scenario four) · wr-solblade-asteroids · no
+- Ahbtospar's Folly (Solblades, scenario five) · wr-solblade-ahbtospars-folly · no
+- Do not falter! (Solblades, scenario six) · wr-solblade-do-not-falter · no
+- The Trap · wr-the-trap · no
+- The Eisner Incident (Event Horizon) · wr-eisner-incident · no
+- The Engagement at Norduun · wr-engagement-at-norduun · no
+- The Fall of Hydra (Badab Mahlstrom Komplex 2) · wr-fall-of-hyra · no
+- The Shattered Gate · wr-shattered-gate · no
+- Planetary Disease · wr-planetary-disease · no
+- Scavengers Assemble · wr-scavengers-assemble · no
+- The Battle of Callavell · ws-callavell · no
+- Torpedo Run · ws-torpedo-run · no
+- The Race Is On (Space Marine variant of Planetary Assault) · ws-cleanse-race-is-on · no
+- The Blockade (Blockade Run) · pk-corribra-blockade · no
+- The Baiting Violator (The Bait) · pk-corribra-baiting-violator · no
+- The Eldar Enter the War · pk-corribra-eldar-enter · no
+- Escalation · pk-corribra-escalation · no
+- The Liberation of Phillipa II · pk-corribra-liberation · no
+
+### campaign-linked 34 
+
+- Pirates (new scenario, Magazine 1) · m01-pirates · no
+- Corribra: Mission I, First Blood · m01-corribra-1 · no
+- Corribra: Mission II, Running the Gork's Pay to Ground · m01-corribra-2 · no
+- Corribra: Mission III, Saving the Thebes · m01-corribra-3 · no
+- Corribra: Mission IV, Destroy the Gork's Pay! · m01-corribra-4 · no
+- Ahriman's Arrival · m06-ahriman · no
+- Antioc 1: Reconnaissance Run · m08-antioc-1 · no
+- Antioc 2: Desperate Search · m08-antioc-2 · no
+- Antioc 3: Critical Intercept · m08-antioc-3 · no
+- Cerberus Scenario 1: Into the Nebula · m13-cerberus-1-into-the-nebula · no
+- Cerberus Scenario 2: Warp Space · m14-cerberus-2-warp-space · no
+- Cerberus Scenario 3: Hold the Line · m14-cerberus-3-hold-the-line · no
+- Cerberus Scenario 4: Apotheosis · m14-cerberus-4-apotheosis · no
+- The Belis Corona Mini-Campaign · m16-belis-corona-campaign · no
+- The Elaysion Crusade (campaign frame) · m18-elaysion-campaign · no
+- Battle 1: Reconnaissance Run of Antioc (Elaysion) · m18-elaysion-battle-1-reconnaissance · no
+- Battle 2: Evacuation of Guidus Prime (Elaysion) · m18-elaysion-battle-2-evacuation · no
+- Death of the Governor · nem-death-governor · no
+- Guns of Naravona · nem-guns-naravona · no
+- Shadow of the Comet · nem-shadow-comet · no
+- Line of Gehenna · nem-line-gehenna · no
+- Battle Over Kotol (five-battle campaign) · fo53-battle-over-kotol · no
+- Starblade I: Dark Crescent Moon · star-1-dark-crescent · no
+- Starblade II: Veil of Sorrow · star-2-veil-sorrow · no
+- Starblade III: A Path of Shadows · star-3-path-shadows · no
+- Starblade IV: Grace · star-4-grace · no
+- Starblade V: Tragedy Within the Heart · star-5-tragedy · no
+- Starblade VI: Unravelling Visions · star-6-unravelling · no
+- Starblade VII: A Prophecy Untold · star-7-prophecy · no
+- Starblade VIII: Tears in Motion · star-8-tears · no
+- Starblade IX: Starblade · star-9-starblade · no
+- The Asteroids (Eldar Haven, scenario one) · wr-haven-asteroids · no
+- The Haven (Eldar Haven, scenario two) · wr-haven · no
+- Commerce Raiders · wr-commerce-raiders · variant
+
+### narrative 8 
+
+- Scenarios Involving Space Marines (five variant ideas) · ann-sm-scenarios · no
+- Execution Hour · m08-execution-hour · no
+- Incident at Kravertus II · nem-kravertus · no
+- The Fall of Great Armada · nem-great-armada · no
+- The Longest Travel · nem-longest-travel · no
+- Into Darkness · dd-into-darkness · no
+- The Hammer Needs an Anvil · wr-hammer-needs-anvil · no
+- Battle of Srinagar · wr-battle-of-srinagar · no
+
+### raid 40 
+
+- Convoy Run Variants (with Eldar rules and variant convoy ships) · ann-convoy-variants · no
+- Raiders (new scenario, Magazine 1) · m01-raiders · no
+- Treasure Fleet · m04-treasure-fleet · no
+- Pirate Raid scenario table (Wolf Packs) · m07-wolf-packs-raid · no
+- They Come Only to Murder · m13-murder · no
+- Light and Darkness · dd-light-and-darkness · no
+- Stolen Goods · dd-stolen-goods · no
+- Barrage · dd-barrage · no
+- Silent Strike · dd-silent-strike · no
+- Chapter Three, Mission Three (The Truth of Scheming) · dd-ch1-m3 · no
+- Chapter Four, Mission Four (To find the Light) · dd-ch1-m4 · no
+- Chapter Five, Mission Five (No Way Out) · dd-ch1-m5 · no
+- Chapter Six, Mission Six (Distant Darkness) · dd-ch1-m6 · no
+- Chapter Two, Supply and Demand · dd-ch2-supply · no
+- Chapter Six, Abandon All Hope · dd-ch2-abandon · no
+- Privateer Scenario I: The Wolf Packs · privateer-s1-wolf-packs · no
+- Planet Fall · fo69-planet-fall · no
+- Raiders (BBGM version) · tv-bbgm-raiders · variant
+- Defensive Ring (BBGM version) · tv-bbgm-defensive-ring · no
+- Convoy (BBGM version) · tv-bbgm-convoy · variant
+- Blockade Run (BBGM version) · tv-bbgm-blockade-run · variant
+- Choir of a Thousand Voices · wr-thousand-voices · no
+- Space Wolf Scenario I: Wolf Hunt · wr-space-wolf-wolf-hunt · no
+- Space Wolf Scenario II: Hunter Hunted · wr-space-wolf-hunter-hunted · no
+- Cat and Mouse · wr-cat-and-mouse · no
+- The Solar Collectors · wr-solar-collectors · no
+- Convoy Battle · wr-convoy-battle · no
+- Special Surprise Attack Scenario (Limante) · wr-special-surprise-attack-limante · variant
+- Falling Down · wr-falling-down · no
+- Darkening Technology Raid · wr-darkening-technology-raid · no
+- Looting the Hulk: The Perimeter (Option B) · wr-looting-hulk-perimeter · no
+- Raid First Scenario: Ork raiders vs Imperial convoy · wr-spreading-war-raid-1-convoy · no
+- Raid Second Scenario: Ork raiders vs Imperial orbital installation · wr-spreading-war-raid-2-orbital · no
+- Imperial Counter-Strike · wr-spreading-war-raid-3-counter-strike · no
+- Down the 'Slot' (First Scenario of the Black Star Express set) · wr-down-the-slot · no
+- Down the Slot, pt. 2: Through the Wrecking Yard! · wr-down-the-slot-2-wrecking-yard · no
+- Ork Twin Raids One · wr-ork-twin-raids-1 · no
+- Ork Twin Raids Two · wr-ork-twin-raids-2 · no
+- Hunter, Prey · ws-hunter-prey · no
+- Space Hulk Convoy · pk-space-hulk-convoy · no
+
+### small-game 10 
+
+- Boarding Party (BFG half) · inv-boarding-party · no
+- Deadline (BFG half) · inv-deadline · no
+- Ambush (Book of Nemesis version) · nem-ambush · no
+- Gunnery Practice · nem-gunnery-practice · no
+- Hunter-Prey · dd-hunter-prey · no
+- Chapter Seven, Sub-Mission Seven (The Lost Tale) · dd-ch1-sub7 · no
+- Chapter Nine, Sub-Mission Nine (Garit's escape) · dd-ch1-sub9 · no
+- Minor Engagement · wr-minor-engagement · no
+- Nest Raid · wr-nest-raid · no
+- The Corpse · wr-the-corpse · no
+
+### tournament/matched 28 
+
+- The Road to Hell · adv-road-to-hell · no
+- An Unexpected Encounter · adv-unexpected-encounter · no
+- Brace for Impact · adv-brace-for-impact · no
+- Capture the Station · adv-capture-station · no
+- The Black Hole · adv-black-hole · no
+- Wrecks O'Plenty · adv-wrecks-o-plenty · no
+- Recon in Force · nem-recon-force · no
+- Tearing the Flanks · nem-tearing-flanks · no
+- Titan Clash · nem-titan-clash · no
+- Capture the Hulk · nem-capture-hulk · no
+- A1 Manna from the Heaven · tp-a1-manna · no
+- A2 The Road to Hell · tp-a2-road-to-hell · no
+- A3 The Influence of Space Power · tp-a3-space-power · no
+- A4 Battle on the Edge of the Warp · tp-a4-edge-of-warp · no
+- A5 Scavenger Hunt · tp-a5-scavenger-hunt · no
+- A6 The Black Hole · tp-a6-black-hole · no
+- B1 Sink the Bismark · tp-b1-sink-bismark · no
+- B2 Supply Run · tp-b2-supply-run · no
+- B3 An Unexpected Encounter · tp-b3-unexpected-encounter · no
+- B4 Battle in the Derelict Base · tp-b4-derelict-base · no
+- B5 Capture the Research Platform · tp-b5-research-platform · no
+- B6 Retrieve the Salvage · tp-b6-retrieve-salvage · no
+- C1 Protect the Salvage · tp-c1-protect-salvage · no
+- C2 Brace for Impact · tp-c2-brace-for-impact · no
+- C3 Wrecks O' Plenty · tp-c3-wrecks · no
+- C4 Neutron Star · tp-c4-neutron-star · no
+- C5 Shepard Moon · tp-c5-shepard-moon · no
+- C6 Hide n' Seek · tp-c6-hide-seek · no
+
+## Source PDFs · OCR sidecar count, not completeness
+
+Zero does not mean unread: many PDFs have native text.
+
+- Advanced_Tournament_Nemesis_Starblade/BFG Tournament Mission Pack.pdf · 4
+- Advanced_Tournament_Nemesis_Starblade/BFG advanced scenarios .pdf · 2
+- Advanced_Tournament_Nemesis_Starblade/Book of Nemesis.pdf · 7
+- Advanced_Tournament_Nemesis_Starblade/Starblade.pdf · 13
+- Annual_2002_Invasion/Battlefleet Gothic - 2002 Annual.pdf · 3
+- Annual_2002_Invasion/Battlefleet Gothic Invasion.pdf · 1
+- Annual_2002_Invasion/Imperium Tactica Rhamirez.pdf · 0
+- BFG_Magazine/BFG Scenario Listing.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 01.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 02.pdf · 1
+- BFG_Magazine/Battlefleet Gothic Magazine 03.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 04.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 05.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 06.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 07.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 08.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 09.pdf · 1
+- BFG_Magazine/Battlefleet Gothic Magazine 10.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 11.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 12.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 13.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 14.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 15.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 16.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 17.pdf · 0
+- BFG_Magazine/Battlefleet Gothic Magazine 18.pdf · 1
+- BFG_Magazine/Battlefleet Gothic Magazine 19.pdf · 0
+- BFG_Magazine/Old Battlefleet Gothic Magazine 12.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 01 Damocles Gulf Crusade.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 01 Tau tactics.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 02 Privateer.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 03 Doom of the Eldar.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 04 BFG tactics Imperial Navy & Chaos.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 04 Yriels Raiders.pdf · 1
+- Fanatic_Magazine/Fanatic Magazine 05 Ork Fleets Clanz.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 06 Space Marines.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 07 Fabric of the Imperium Rogue Traders.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 07 Powers of Chaos Nurgle.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 07 Privateer.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 07 Q&A.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 08 Tyranid tactics.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 09 Necron tactics.pdf · 0
+- Fanatic_Magazine/Fanatic Magazine 10 FAQ.pdf · 1
+- Fanatic_Online/03bfgqaa FAQ2004 [outdated].pdf · 5
+- Fanatic_Online/04 battlefleet-gothic-privateer-scenarios.pdf · 0
+- Fanatic_Online/07tt Tyranid Tactics.pdf · 0
+- Fanatic_Online/08nt Necron Tactics.pdf · 0
+- Fanatic_Online/11bfgfaq FAQ2004 fleets [outdated].pdf · 0
+- Fanatic_Online/16et Eldar Tactics.pdf · 0
+- Fanatic_Online/20np New Celestial Phenomena.pdf · 0
+- Fanatic_Online/24kvqf Tau Kororvesh SG edition [old-the FW pulled one]].pdf · 0
+- Fanatic_Online/26radr Scenario Reunion at Daemon run.pdf · 0
+- Fanatic_Online/27salii Scenario Suprise at Lachlon II.pdf · 1
+- Fanatic_Online/28pmb Scenario the Port Maw Blockade.pdf · 0
+- Fanatic_Online/32rfgii Random force generator II.pdf · 0
+- Fanatic_Online/34fota Scenario the Fate of the Abhorrence.pdf · 0
+- Fanatic_Online/39kclc Necron Kopesh Class Light Cruiser.pdf · 0
+- Fanatic_Online/42gcgc IN Governor Class Grand Cruiser.pdf · 0
+- Fanatic_Online/43lv Tau Lar_shi variants.pdf · 0
+- Fanatic_Online/53bok Campaign Battle over Kotol.pdf · 0
+- Fanatic_Online/59titf Character Ship Divine Sanction.pdf · 0
+- Fanatic_Online/60fc Character Ship Favoured Concubine.pdf · 0
+- Fanatic_Online/61or Character Ship Orkhram_z Raza.pdf · 0
+- Fanatic_Online/62tlb Character Ship the Light Bringer.pdf · 0
+- Fanatic_Online/63tba Character Ship the Black Avenger.pdf · 0
+- Fanatic_Online/67hclc Chaos Heretic Class Light Cruiser.pdf · 0
+- Fanatic_Online/69pf Scenario Planet Fall.pdf · 0
+- Fanatic_Online/74bc Character Ship Bakhara_s Chariot.pdf · 0
+- Fanatic_Online/75tkov Forgeworld Tau Kororvesh rules [old-archived].pdf · 0
+- Fanatic_Online/76dgk Grey Knights in BFG.pdf · 0
+- Fanatic_Online/78bgm Ork Tactics.pdf · 0
+- Fanatic_Online/81bfw Blackstone Fortress Weapon Rules.pdf · 0
+- Fanatic_Online/82pdd Project Distant Darkness Tau Protector variant.pdf · 0
+- Fanatic_Online/89tt Torpedo tactics.pdf · 0
+- Fanatic_Online/90btf Black Templars fleet.pdf · 0
+- Fanatic_Online/92bfg Vessels of Mars.pdf · 0
+- Fanatic_Online/99bfg Dethroner.pdf · 0
+- Project_Distant_Darkness/Project Distant Darkness Chapter I - the Art of Command.pdf · 3
+- Project_Distant_Darkness/Project Distant Darkness Chapter II - Distant Sun.pdf · 12
+- Project_Distant_Darkness/Project Distant Darkness Main.pdf · 2
+- Tactica_Voidis/Battlefleet Gothic - Tactica Voidis.pdf · 302
+- Warp_Rift/WarpRift34.pdf · 13
+- Warp_Rift/WarpRift35.pdf · 12
+- Warp_Rift/WarpRift36.pdf · 18
+- Warp_Rift/WarpRift37.pdf · 17
+- Warp_Rift/WarpRift38.pdf · 13
+- Warp_Rift/WarpRift39.pdf · 13
+- Warp_Rift/WarpRift40.pdf · 24
+- Warp_Rift/WarpRift41.pdf · 10
+- Warp_Rift/WarpRift42.pdf · 14
+- Warp_Rift/WarpRift43.pdf · 23
+- Warp_Rift/WarpRift44.pdf · 2
+- Warp_Rift/WarpRift45.pdf · 2
+- Warp_Rift/WarpRift46.pdf · 45
+- Warp_Rift/WarpRift47.pdf · 7
+- Warp_Rift/WarpRift48.pdf · 8
+- Warp_Rift/WarpRift49.pdf · 32
+- Warp_Rift/WarpRift50.pdf · 8
+- Warp_Rift/warprift01.pdf · 0
+- Warp_Rift/warprift02.pdf · 0
+- Warp_Rift/warprift03.pdf · 3
+- Warp_Rift/warprift04.pdf · 0
+- Warp_Rift/warprift05.pdf · 2
+- Warp_Rift/warprift06.pdf · 0
+- Warp_Rift/warprift07.pdf · 1
+- Warp_Rift/warprift08.pdf · 1
+- Warp_Rift/warprift09.pdf · 2
+- Warp_Rift/warprift10.pdf · 2
+- Warp_Rift/warprift11.pdf · 0
+- Warp_Rift/warprift12.pdf · 2
+- Warp_Rift/warprift13.pdf · 3
+- Warp_Rift/warprift14.pdf · 0
+- Warp_Rift/warprift15.pdf · 2
+- Warp_Rift/warprift16.pdf · 0
+- Warp_Rift/warprift17.pdf · 2
+- Warp_Rift/warprift18.pdf · 5
+- Warp_Rift/warprift19.pdf · 4
+- Warp_Rift/warprift20.pdf · 2
+- Warp_Rift/warprift21.pdf · 3
+- Warp_Rift/warprift22.pdf · 2
+- Warp_Rift/warprift23.pdf · 10
+- Warp_Rift/warprift24.pdf · 10
+- Warp_Rift/warprift25.pdf · 7
+- Warp_Rift/warprift26.pdf · 8
+- Warp_Rift/warprift27.pdf · 6
+- Warp_Rift/warprift28.pdf · 3
+- Warp_Rift/warprift29.pdf · 5
+- Warp_Rift/warprift30.pdf · 3
+- Warp_Rift/warprift31.pdf · 3
+- Warp_Rift/warprift32.pdf · 2
+- Warp_Rift/warprift33.pdf · 2
+- Warp_Storm_Planet_Killer/Planet Killer - 01.pdf · 0
+- Warp_Storm_Planet_Killer/Warp Storm (part 1 of 2).pdf · 4
+- Warp_Storm_Planet_Killer/Warp Storm (part 2 of 2).pdf · 1

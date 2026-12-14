@@ -29,7 +29,7 @@ export function step(){
   r.pending=false
   for(let i=0;i<citations.length;i++)if(r.flags[i]===1&&!active.has(i)){
    const name=citations[i]
-   if(name.startsWith('war_')||name.startsWith('retired87_')){r.flags[i]=3;continue}
+   if(name==='ai_snake'||name==='ai_conquest'||name.startsWith('war_')||name.startsWith('retired87_')){r.flags[i]=3;continue}
    if(active.size>=1){r.pending=true;break}
    active.add(i)
    spawn({honours:{name,slot:i+1,step:1},player:t.player});r.flags[i]=2;state.watch=time.now+30;state.next=time.now+.6

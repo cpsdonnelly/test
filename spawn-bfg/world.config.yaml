@@ -40,7 +40,7 @@ achievements:
   turn1: {"name": "Dice Bag • Victor", "description": "Beat the machine using Dice Bag turns.", "trophy": "trophies/turn1.json"}
   turn2: {"name": "Initiative • Victor", "description": "Beat the machine using Initiative turns.", "trophy": "trophies/turn2.json"}
   turn3: {"name": "Adjusted Bag • Victor", "description": "Beat the machine using Adjusted Bag turns.", "trophy": "trophies/turn3.json"}
-  conquer: {"name": "Silence the Machine", "description": "Beat the machine in all 30 scenarios.", "trophy": "trophies/conquer.json"}
+  conquer: {"name": "Silence the Machine", "description": "Beat the machine in all 32 scenarios.", "trophy": "trophies/conquer.json"}
   veteran: {"name": "Veteran", "description": "Win 5 battles across any modes.", "trophy": "trophies/veteran.json"}
   virus: {"name": "Heretek's Virus", "description": "Defeat an infected player.", "trophy": "trophies/virus.json"}
   friend: {"name": "Battle Brothers", "description": "Play a multiplayer battle with a Spawn friend.", "trophy": "trophies/friend.json"}

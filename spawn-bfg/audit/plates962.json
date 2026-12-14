@@ -1,0 +1,2122 @@
+{
+ "note": "Tactica planning geometry only. Illustrative unless confirmed by corresponding text. Units cm except sectors; x right, y down. a/b/r x y width height label = zones/terrain bounds; p/o x y label = marker not footprint; c x y radius label = guide; l/v x y length label = horizontal/vertical; h x y x2 y2 = arrow; sector nodes/routes one based; none = campaign/rule selector. A–D BBGM appendix and contacts not XR overrides.",
+ "plates": {
+  "m01-corribra-1": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Blockade Run • Imperial ships run the line; use XR thirds.",
+   "geometry": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m01-corribra-2": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Cruiser Clash • Orks set up their whole fleet first.",
+   "geometry": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m01-corribra-3": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Thebes faces away from Orks. 60 cm minimum is a reading; Navy turn 1.",
+   "geometry": [
+    "v 0 0 120 Orks",
+    "v 180 0 120 Navy",
+    "p 90 60 Thebes",
+    "h 90 60 114 60"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m01-corribra-4": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Imperial edge shown south. Minimum field 30 × 15; hidden ship appears on approach.",
+   "geometry": [
+    "b 0 90 180 30 Navy",
+    "r 75 52.5 30 15 Rocks",
+    "c 90 60 15 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m01-pirates": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Campaign frame • 10–14 systems suggested, secret pirate base. No standalone table.",
+   "geometry": [
+    "none"
+   ],
+   "basis": "parent rules only",
+   "origin": "top left"
+  },
+  "m01-raiders": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun north. Place D3 fields per quarter. Hidden base is one of two planets.",
+   "geometry": [
+    "a 0 0 180 15 Hunt",
+    "b 0 45 180 75 -",
+    "v 90 0 120 -",
+    "l 0 60 180 -",
+    "p 50 83 I",
+    "p 130 83 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m07-rath-last-stand": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Circe 40 cm in. Merge both rings 10 cm off rim. Three moon positions illustrative.",
+   "geometry": [
+    "a 0 0 90 120 Navy",
+    "c 40 60 25 -",
+    "p 40 60 Circe",
+    "v 180 0 120 Hive"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m07-wolf-packs-raid": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Pirate campaign selection. Use the rolled scenario’s deployment, not a new zone.",
+   "geometry": [
+    "none"
+   ],
+   "basis": "parent rules only",
+   "origin": "top left"
+  },
+  "m08-antioc-1": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Surprise Attack backdrop. At least one planet in the Mercurial Zone.",
+   "geometry": [
+    "a 30 30 120 60 -",
+    "p 90 60 World",
+    "c 90 60 25 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m08-antioc-3": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Defender places first. One possible orientation; attacker touches the far short edge.",
+   "geometry": [
+    "a 0 0 30 120 Def",
+    "v 180 0 120 Attack"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m08-antioc-4": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Roll the first division. Contact marker within 30 cm of each short edge.",
+   "geometry": [
+    "a 0 0 30 120 I",
+    "b 150 0 30 120 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "fo26-reunion-at-daemon-run": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun left. Knights add an asteroid field in their half after Chaos sets up.",
+   "geometry": [
+    "a 0 0 30 120 Chaos",
+    "b 150 0 30 120 Knights",
+    "r 120 40 18 14 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "fo27-surprise-at-lachlon-ii": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "180 × 120 minimum. Sun south. Moons SW by dice, station halfway between.",
+   "geometry": [
+    "a 0 0 90 15 Chaos",
+    "b 0 105 90 15 Navy",
+    "r 0 15 20 48 Belt",
+    "p 169 11 World",
+    "o 140 22 -",
+    "o 143 52 -",
+    "p 141 37 Port"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "fo34-fate-of-the-abhorrence": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Low orbit. Relief may enter any of the other three edges on turn 5.",
+   "geometry": [
+    "a 0 0 180 8 Planet",
+    "v 0 12 105 T5",
+    "v 180 12 105 T5",
+    "l 0 120 180 Abhorrence"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "fo53-battle-over-kotol": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Five encounters. Example B1: leave 30 cm at flanks; defenders disperse 15 cm.",
+   "geometry": [
+    "a 30 0 120 30 Defenders",
+    "b 30 90 120 30 Attackers"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "fo69-planet-fall": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "4 ft square. Dust ≥30 cm from planet. Scatter for first-turn entry.",
+   "geometry": [
+    "c 60 60 25 -",
+    "p 60 60 Medusa",
+    "r 6 9 10 10 -"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "m13-cerberus-1-into-the-nebula": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Blockade Run with nebula off Ork edge. Venturer restricts slow neighbours.",
+   "geometry": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m13-murder": {
+   "frame": [
+    220,
+    150
+   ],
+   "caption": "Example only. ≥90 cm from world; no legal spot on 120 × 80. Use a larger map.",
+   "geometry": [
+    "p 110 75 Colony",
+    "c 110 75 60 -",
+    "v 0 0 150 Raiders"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m16-belis-corona-campaign": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Campaign frame • use the geometry of each constituent battle.",
+   "geometry": [
+    "none"
+   ],
+   "basis": "parent rules only",
+   "origin": "top left"
+  },
+  "m16-laurentix": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planetary Assault. Contact divisions at long edges within 15 cm of planet side.",
+   "geometry": [
+    "v 0 0 120 In",
+    "p 145 60 Planet",
+    "c 145 60 25 -",
+    "l 165 0 15 -",
+    "l 165 120 15 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m18-elaysion-campaign": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Elaysion campaign • see the three sector charts. No separate tactical table.",
+   "geometry": [
+    "none"
+   ],
+   "basis": "parent rules only",
+   "origin": "top left"
+  },
+  "m19-cruiser-crash-hydrass": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Cruiser Clash. Outer reaches, D3 maximum phenomena. No planets.",
+   "geometry": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m19-evacuation-sylkell": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planetary Assault. Dock inside defender zone. Merchant transports over world.",
+   "geometry": [
+    "v 0 0 120 In",
+    "p 145 60 Planet",
+    "c 145 60 25 -",
+    "p 152 42 Dock"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "privateer-s2-tau-space-tau-trade": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun left. Defenders ≥45 from long edges; opposing contacts ≥90 from sun edge.",
+   "geometry": [
+    "a 0 45 60 30 Defence",
+    "b 90 0 90 45 Contacts",
+    "b 90 75 90 45 Contacts"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m1": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Illustrative parallel course. Lar’shi chain separated by 25 cm then 30 cm.",
+   "geometry": [
+    "p 24 22 Planet",
+    "o 60 60 Tau",
+    "c 60 60 20 -",
+    "o 60 90 I",
+    "o 35 90 II",
+    "o 5 90 M"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m10": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Tau ships 20–40 cm from Ly’tan. Heroes from astern after Ly’tan moves.",
+   "geometry": [
+    "p 90 60 Ly’tan",
+    "c 90 60 20 -",
+    "c 90 60 40 -",
+    "v 0 0 120 Heroes",
+    "h 100 60 118 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m2": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Example quarter. Ring 5 cm thick at 25 cm; fleet outside it. Necrons enter mid-edge.",
+   "geometry": [
+    "p 40 40 Planet",
+    "c 40 40 35 -",
+    "c 40 40 40 -",
+    "o 76 68 Tau",
+    "h 0 60 18 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m3": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Two orbitals must see the dockyard in the well. Mantis chooses any edge.",
+   "geometry": [
+    "p 60 60 World",
+    "c 60 60 25 -",
+    "o 40 60 Dock",
+    "o 57 40 I",
+    "o 57 80 II"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m4": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Necrons cluster within 10 cm on an edge. Ry’zon enters turn 2.",
+   "geometry": [
+    "r 20 15 20 20 Rocks",
+    "p 60 60 Convoy",
+    "v 120 52 10 -"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m5": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sample dust tail. Comet well 5 cm. Contact in well and tail.",
+   "geometry": [
+    "v 0 0 120 Marauder",
+    "v 180 0 120 Fleet",
+    "c 90 60 5 -",
+    "r 90 56 14 8 -",
+    "o 90 60 Comet"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m6": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planet 20 cm in. Dock 10 cm farther. Protectors face the far edge.",
+   "geometry": [
+    "p 20 60 World",
+    "o 30 60 Dock",
+    "c 30 60 20 -",
+    "h 50 60 73 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m7": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Tau wing faces right. Choose sunward long edge. Necrons stay ≥80 cm away.",
+   "geometry": [
+    "l 0 0 180 Necron_entry",
+    "o 60 60 Wing",
+    "h 62 60 84 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m8": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Roll the Fleet Engagement matrix after choosing formations. A shown only.",
+   "geometry": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-m9": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Cruiser Clash plus corner asteroid zone for Distant Darkness.",
+   "geometry": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72",
+    "r 0 0 30 20 Rocks"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-sub7": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Merchant touches opposite edge; shuttle starts 30 cm away.",
+   "geometry": [
+    "r 0 0 10 120 -",
+    "o 120 60 Ship",
+    "o 90 60 Shuttle",
+    "h 85 60 14 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch1-sub9": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Square table. Designate opposite edge explicitly; “short” is ambiguous.",
+   "geometry": [
+    "r 0 0 10 120 -",
+    "o 90 60 Shuttle",
+    "h 85 60 14 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-abandon": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Fleet Engagement A. Tau take white. Kraken arrive left on Tyranid turn 2.",
+   "geometry": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-claw": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "Station 10 cm in. Tau at centre and corners. Tyranids opposite.",
+   "geometry": [
+    "a 0 0 15 15 I",
+    "a 0 105 15 15 II",
+    "p 10 60 Port",
+    "o 60 60 Tau",
+    "b 105 0 15 120 Hive"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-ever": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Random Tyranids 15–45 cm from Tau vessels, not box centre. ≥15 cm apart.",
+   "geometry": [
+    "a 75 50 30 20 Tau",
+    "v 0 50 20 In",
+    "v 180 50 20 In"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-nightmares": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Hive box bounded 60/80 from short edges. Triangle at right; chase line schematic.",
+   "geometry": [
+    "p 30 30 Planet",
+    "r 55 40 20 10 Rocks",
+    "b 60 30 40 60 Hive",
+    "o 150 60 Tau",
+    "o 43 34 Eldar"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-rising": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Bait arrangement. Random rift within a 45 cm strip. Four distributed clouds.",
+   "geometry": [
+    "a 0 0 45 120 Rift_zone",
+    "o 90 60 Bait",
+    "h 92 60 120 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-spirit": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "D3 + 2 fields per quarter. Two Onslaught squadrons within 30 cm of station.",
+   "geometry": [
+    "v 60 0 120 -",
+    "l 0 60 120 -",
+    "p 60 60 Port",
+    "c 60 60 30 -"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "dd-ch2-supply": {
+   "frame": [
+    120,
+    120
+   ],
+   "caption": "90 × 30 field. Hunters in free strip. Convoy 10–30 cm deep, 20–30 from field.",
+   "geometry": [
+    "r 0 0 90 30 Asteroids",
+    "a 90 0 30 30 Hunt",
+    "b 110 10 10 20 -"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "ann-convoy-variants": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "XR Convoy reference, not tournament Convoy. Roll which short edge.",
+   "geometry": [
+    "a 0 45 180 30 Convoy",
+    "o 5 60 1–3",
+    "o 175 60 4–6"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "ann-sm-scenarios": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Collection of variants, not one deployment. Select the parent scenario first.",
+   "geometry": [
+    "none"
+   ],
+   "basis": "parent rules only",
+   "origin": "top left"
+  },
+  "inv-boarding-party": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Alternate units. One example orientation. Keep the printed 50 cm exclusion.",
+   "geometry": [
+    "a 0 0 180 30 I",
+    "b 0 90 180 30 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-breakthrough": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Role chooser first. Rotate to chosen edge. No printed 50 cm exclusion.",
+   "geometry": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-conquest": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Any edge and opposite. Keep ≥50 cm from enemy. Dashed ring: proposed rim +20.",
+   "geometry": [
+    "a 0 0 180 30 I",
+    "b 0 90 180 30 II",
+    "p 90 60 World",
+    "c 90 60 30 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-deadline": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Scenario Seven reference. Planet in defender’s zone carries the objective.",
+   "geometry": [
+    "v 0 0 120 In",
+    "p 145 60 Planet",
+    "c 145 60 25 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-defensive-ring": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Attackers choose one edge. Station defence within 30 cm.",
+   "geometry": [
+    "a 0 0 180 20 Attack",
+    "p 90 60 Station",
+    "c 90 60 30 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-head-snake": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Alternate terrain then alternate units. Keep ≥50 cm from enemy.",
+   "geometry": [
+    "a 0 0 180 30 I",
+    "b 0 90 180 30 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-port-maw": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Port approx. 2 ft square, with docked defenders. Attackers choose one edge.",
+   "geometry": [
+    "a 0 0 180 10 Attack",
+    "b 60 30 60 60 Port_Maw"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "inv-retrieval": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Blind derelict placement. Leave 20 cm to edges and each other. Ships anywhere.",
+   "geometry": [
+    "o 35 35 ?",
+    "o 90 30 ?",
+    "o 135 45 ?",
+    "o 60 75 ?",
+    "o 110 90 ?",
+    "o 155 80 ?"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "pk-corribra-baiting-violator": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Parent scenario The Bait. Reinforcements ahead.",
+   "geometry": [
+    "v 0 0 120 Hunt",
+    "o 90 60 Ship",
+    "h 92 60 120 60",
+    "v 180 0 120 Relief"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "pk-corribra-blockade": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Parent scenario Blockade Run.",
+   "geometry": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "pk-corribra-eldar-enter": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Parent scenario Cruiser Clash.",
+   "geometry": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "pk-corribra-escalation": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Parent scenario Cruiser Clash.",
+   "geometry": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "pk-corribra-liberation": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Parent Fleet Engagement; choose formation first. Example A only.",
+   "geometry": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "ws-cleanse-race-is-on": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Equal starting distances to the contested world. Example only.",
+   "geometry": [
+    "p 90 60 World",
+    "o 30 60 I",
+    "o 150 60 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "ws-hunter-prey": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun north. D3 fields per quarter, secret base, contacts 30 cm apart.",
+   "geometry": [
+    "a 0 0 180 15 Hunt",
+    "b 0 45 180 75 -",
+    "v 90 0 120 -",
+    "l 0 60 180 -",
+    "p 50 83 I",
+    "p 130 83 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "star-1-dark-crescent": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "D3 fields per cell. Ork contacts ≥60 cm in and ≥50 cm apart.",
+   "geometry": [
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "l 0 60 180 -",
+    "v 0 30 60 Eldar",
+    "b 60 0 120 120 Contacts"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-2-veil-sorrow": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun left. Fleeing vessels face it; Chaos in final 10 cm.",
+   "geometry": [
+    "v 0 30 60 Eldar",
+    "v 120 50 20 Flight",
+    "b 170 0 10 120 -",
+    "h 116 60 94 60"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-3-path-shadows": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun left. One small planet within 30 cm of station. Navy edge south.",
+   "geometry": [
+    "b 60 105 60 15 Navy",
+    "a 0 0 30 15 Eldar",
+    "p 150 60 Port",
+    "o 127 60 World"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-4-grace": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun left, rocks up to 30 deep. Corsairs enter there on turn 4.",
+   "geometry": [
+    "r 0 0 30 120 Belt",
+    "a 160 30 20 60 -",
+    "b 60 90 60 30 Navy"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-5-tragedy": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Fleet Engagement D. Eldar white, Tau dark grey. Read division arrows.",
+   "geometry": [
+    "a 45 0 90 30 -",
+    "b 0 90 180 30 -",
+    "v 60 90 30 -",
+    "v 120 90 30 -",
+    "h 90 5 90 22",
+    "h 90 115 90 98"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-6-unravelling": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun left. City fixed, patrol on long edge. Eldar 30/15 wording unresolved.",
+   "geometry": [
+    "p 60 60 City",
+    "c 60 60 30 -",
+    "h 60 120 60 98",
+    "r 130 45 18 18 Rocks"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-7-prophecy": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "D3 fields per cell. Hunters at long-edge midpoints. Escape right.",
+   "geometry": [
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "l 0 60 180 -",
+    "h 90 0 65 52",
+    "h 90 120 65 68",
+    "o 60 60 Eldar",
+    "v 180 0 120 Exit"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-8-tears": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun north. Rogue planet ≥30 cm from edges. Chaos by Daemonship rules.",
+   "geometry": [
+    "a 60 100 60 20 Eldar",
+    "p 105 44 Rogue"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "star-9-starblade": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "No sun. Fleet centres on opposite long edges up to 10 cm in; width not given.",
+   "geometry": [
+    "o 90 6 Eldar",
+    "o 90 114 Chaos"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-assassination": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Place defender, attackers, then targets; Leadership permits redeployment.",
+   "geometry": [
+    "a 0 0 180 15 Defenders",
+    "b 0 105 180 15 Attackers"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-cat-and-mouse": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Diasporex central group within 10 cm of one another, >60 cm from patrol zone.",
+   "geometry": [
+    "p 90 60 Centre",
+    "v 180 0 120 Patrol"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-darkening-technology-raid": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Moon 40 from centre. Attacker’s 60 cm from rim and midway instructions conflict.",
+   "geometry": [
+    "p 90 60 World",
+    "o 90 20 Moon",
+    "v 0 0 120 Entry"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-death-and-glory": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Renegades choose either or both corners. Imperial 40 × 20 central box.",
+   "geometry": [
+    "a 0 0 20 20 I",
+    "a 160 0 20 20 II",
+    "b 70 100 40 20 Navy"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-eliarenaths-gift": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Contacts ≥40 cm from Gift and ≥50 cm apart. Rock density rises to right.",
+   "geometry": [
+    "a 0 30 30 60 Navy",
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "p 60 60 Gift"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-falling-down": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Ambush after convoy passes the 30 cm field. Illustrative course only.",
+   "geometry": [
+    "p 90 77 World",
+    "r 75 36 30 12 Belt",
+    "h 25 56 150 56"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-fannons-patrol": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sunward short edge left. Field gaps taken as 25 cm. Asteroid edge lethal.",
+   "geometry": [
+    "p 20 20 Gas",
+    "r 30 105 25 15 I",
+    "r 80 105 25 15 II",
+    "r 130 105 25 15 III",
+    "v 0 0 120 Start"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-looting-hulk-perimeter": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Hulk = area 4. Missing numbered area positions; only distance guides drawn.",
+   "geometry": [
+    "p 90 60 Hulk",
+    "c 90 60 20 -",
+    "c 90 60 40 -",
+    "c 90 60 60 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-looting-hulk-race": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Hulk central. Fleets 40 cm away on opposite sides, bearing illustrative.",
+   "geometry": [
+    "o 90 60 Hulk",
+    "o 50 60 I",
+    "o 130 60 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-pirate-hulks-scenario-2": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Each hulk is a base. Shown for two players, 60 cm apart.",
+   "geometry": [
+    "p 60 60 I",
+    "p 120 60 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-siege-fularis": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Attacker within 15 cm of farthest edge. Patrol and planet forces share one cap.",
+   "geometry": [
+    "p 65 60 Planet",
+    "c 65 60 60 -",
+    "b 165 0 15 120 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-solar-collectors": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Sun north. Collector strip nested in the first 10 cm.",
+   "geometry": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II",
+    "l 0 10 180 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-special-surprise-attack-limante": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Six sectors, orientation illustrative. Rocks 6 × 3 in; gas 5 × 4 in.",
+   "geometry": [
+    "v 90 0 120 -",
+    "l 0 40 180 -",
+    "l 0 80 180 -",
+    "r 40 14 15.24 7.62 -",
+    "p 45 60 Planet",
+    "o 135 60 Moon",
+    "r 40 93 12.7 10.16 -"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-spreading-war-raid-1-convoy": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Imperial line 20 cm in. Orks at opposite corners after Imperial turn 1.",
+   "geometry": [
+    "v 20 0 120 Navy",
+    "o 180 0 I",
+    "o 180 120 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-spreading-war-raid-2-orbital": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Terminal 20 cm off rim for example planet. Ork placement not specified.",
+   "geometry": [
+    "p 120 60 World",
+    "o 150 60 Port"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-spreading-war-raid-3-counter-strike": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Imperial entry at near short edge. Orbital cargo 20 cm off large planet.",
+   "geometry": [
+    "p 90 60 World",
+    "v 0 0 120 Navy",
+    "v 60 0 120 Line",
+    "o 90 25 Cargo"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-thousand-voices": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Black Ship on short edge. Four hidden contacts on long edges ≥45 cm away.",
+   "geometry": [
+    "o 0 60 Ship",
+    "l 45 0 135 -",
+    "l 45 120 135 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-contact": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Six sectors of Imego V. Solar flare present. Imperial defence.",
+   "geometry": [
+    "v 90 0 120 -",
+    "l 0 40 180 -",
+    "l 0 80 180 -",
+    "r 40 14 15.24 7.62 -",
+    "p 45 60 Planet",
+    "o 135 60 Moon",
+    "r 40 93 12.7 10.16 -"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-death-and-glory-2-rear-guard": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "No deployment printed. Proposed opposite long edges per standing table policy.",
+   "geometry": [
+    "l 0 0 180 I",
+    "l 0 120 180 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-diversions": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Place six explosion templates ≥5 cm apart, ≥10 cm from ships. Crowe enters here.",
+   "geometry": [
+    "p 90 60 Metis",
+    "h 90 120 90 79"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-down-the-slot-2-wrecking-yard": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Gauntlet terrain; jump point 20 cm inside far edge.",
+   "geometry": [
+    "v 0 0 120 In",
+    "o 160 60 Jump",
+    "h 12 60 145 60"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-down-the-slot": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Four hidden ordnance contacts near entry. Jump point 20 cm inside far edge.",
+   "geometry": [
+    "v 0 0 120 In",
+    "o 160 60 Jump",
+    "h 12 60 145 60"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-hammer-needs-anvil": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Head-on interception is a reading. Lart’s whereabouts stay secret.",
+   "geometry": [
+    "v 0 0 120 I",
+    "v 180 0 120 II"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-haven-asteroids": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Approximately one field per sixth. Each fleet starts on a short edge.",
+   "geometry": [
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "l 0 60 180 -",
+    "v 0 0 120 I",
+    "v 180 0 120 II"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-haven": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Inner clearing to 30 cm. Asteroids extend another 15. Searchers start outside.",
+   "geometry": [
+    "c 90 60 45 -",
+    "c 90 60 30 -",
+    "p 90 60 Haven"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-nest-raid": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Nest diameter 15 cm. Alternating ship placements.",
+   "geometry": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II",
+    "c 90 60 7.5 -",
+    "o 90 60 Nest"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-ork-twin-raids-1": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planet only. Orks begin 30 cm in from far short edge.",
+   "geometry": [
+    "v 30 0 120 Orks",
+    "p 142 60 World",
+    "o 110 60 Port"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-ork-twin-raids-2": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Surprise Attack variant. Imperial fleet enters from one short edge on turn 1.",
+   "geometry": [
+    "v 0 0 120 Navy",
+    "p 110 60 Base"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-planetary-assault-spreading-war": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planet table. Start within 20 cm of rim; choose either short entry for Navy.",
+   "geometry": [
+    "p 90 60 World",
+    "c 90 60 30 -",
+    "v 0 0 120 In",
+    "v 180 0 120 In"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-planetary-disease": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Alternate from short edges. Large world 10 cm off defender zone; rim assumed.",
+   "geometry": [
+    "a 0 0 20 120 -",
+    "b 160 0 20 120 -",
+    "p 135 60 World"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "wr-take-the-stations": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planet 60 from two edges. Stations 15 off rim and by second belt. Curves indicative.",
+   "geometry": [
+    "p 60 60 World",
+    "r 90 0 25 11 I",
+    "r 120 106 35 14 II",
+    "o 85 60 Port",
+    "o 117 102 Dock",
+    "v 0 0 120 Raid",
+    "v 180 0 120 Navy"
+   ],
+   "basis": "source frame",
+   "origin": "top left"
+  },
+  "wr-the-corpse": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Central corpse on 60 mm base. Unexplained planet reference not applied.",
+   "geometry": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II",
+    "o 90 60 Corpse"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "m18-elaysion-battle-1-reconnaissance": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Reconnaissance • sector lanes only, not a tactical map. Use Antioc 1.",
+   "geometry": [
+    "sector"
+   ],
+   "basis": "sector",
+   "origin": "top left",
+   "nodes": [
+    [
+     89,
+     87
+    ],
+    [
+     66,
+     80
+    ],
+    [
+     53,
+     63
+    ],
+    [
+     47,
+     94
+    ],
+    [
+     14,
+     108
+    ],
+    [
+     46,
+     26
+    ],
+    [
+     68,
+     25
+    ],
+    [
+     86,
+     28
+    ],
+    [
+     144,
+     90
+    ],
+    [
+     160,
+     72
+    ],
+    [
+     157,
+     51
+    ],
+    [
+     143,
+     37
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     10,
+     78
+    ]
+   ],
+   "routes": [
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "navy": [
+    2,
+    8,
+    10
+   ],
+   "chaos": [
+    1
+   ]
+  },
+  "m18-elaysion-battle-2-evacuation": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Evacuation • control overlay, not movement orders. Refer to Magazine 4.",
+   "geometry": [
+    "sector"
+   ],
+   "basis": "sector",
+   "origin": "top left",
+   "nodes": [
+    [
+     89,
+     87
+    ],
+    [
+     66,
+     80
+    ],
+    [
+     53,
+     63
+    ],
+    [
+     47,
+     94
+    ],
+    [
+     14,
+     108
+    ],
+    [
+     46,
+     26
+    ],
+    [
+     68,
+     25
+    ],
+    [
+     86,
+     28
+    ],
+    [
+     144,
+     90
+    ],
+    [
+     160,
+     72
+    ],
+    [
+     157,
+     51
+    ],
+    [
+     143,
+     37
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     10,
+     78
+    ]
+   ],
+   "routes": [
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "navy": [
+    2,
+    3,
+    4
+   ],
+   "chaos": [
+    1,
+    9
+   ]
+  },
+  "m18-elaysion-battle-3-centris": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Centris • control overlay. Raid or suggested Cruiser Clash, not a fixed board.",
+   "geometry": [
+    "sector"
+   ],
+   "basis": "sector",
+   "origin": "top left",
+   "nodes": [
+    [
+     89,
+     87
+    ],
+    [
+     66,
+     80
+    ],
+    [
+     53,
+     63
+    ],
+    [
+     47,
+     94
+    ],
+    [
+     14,
+     108
+    ],
+    [
+     46,
+     26
+    ],
+    [
+     68,
+     25
+    ],
+    [
+     86,
+     28
+    ],
+    [
+     144,
+     90
+    ],
+    [
+     160,
+     72
+    ],
+    [
+     157,
+     51
+    ],
+    [
+     143,
+     37
+    ],
+    [
+     10,
+     25
+    ],
+    [
+     10,
+     78
+    ]
+   ],
+   "routes": [
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     14
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "navy": [
+    8,
+    3,
+    4
+   ],
+   "chaos": [
+    7,
+    2,
+    1,
+    9
+   ]
+  },
+  "inv-chart": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Text-first: 15 cm belt along centre. Picture offsets row. 50 cm exclusion.",
+   "geometry": [
+    "r 0 52.5 180 15 Asteroids",
+    "a 0 0 180 52.5 Attack",
+    "b 0 67.5 20 52.5 Def",
+    "h 24 90 125 90"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-blockade-run": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "PDF 81 recheck: 60 cm is measured to the bottom table edge, including the 15 cm strip, not in addition to it.",
+   "geometry": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-chance-encounter": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "A–D choices, not simultaneous. See separate formation key. Colours schematic.",
+   "geometry": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-convoy": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "45 cm above and below convoy entry corridor. Entry side by die.",
+   "geometry": [
+    "a 0 45 180 30 Convoy",
+    "o 5 60 1–3",
+    "o 175 60 4–6"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-escalating-engagement": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Starting contacts ≥30 from edges, ≥60 from enemy. Ships within 10.",
+   "geometry": [
+    "a 30 30 120 60 Starting_forces",
+    "o 4 60 1",
+    "o 90 4 2–3",
+    "o 90 116 4–5",
+    "o 176 60 6"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-exterminatus": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Surface left. Patrol in reserve. Defender faces the attacker; no low-orbit start.",
+   "geometry": [
+    "r 0 0 60 120 Low_orbit",
+    "a 60 30 90 60 Defender",
+    "b 165 0 15 120 -"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-fleet-engagement": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Same A–D plates as Chance Encounter. Follow this mission’s formation matrix.",
+   "geometry": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-planetary-assault": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Planet north. Six 30 × 60 high-orbit cells. Transport strip 15. Contacts in key.",
+   "geometry": [
+    "r 0 0 180 60 Low_orbit",
+    "v 30 60 60 -",
+    "v 60 60 60 -",
+    "v 90 60 60 -",
+    "v 120 60 60 -",
+    "v 150 60 60 -",
+    "b 0 105 180 15 Transport"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-raiders": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Every defender ≥30 from edges, ≥20 between units. Common facing.",
+   "geometry": [
+    "a 30 30 120 60 Defenders"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "tv-bbgm-the-bait": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Fleeing flagship central. Pursuit ≥60 cm behind. Relief ahead.",
+   "geometry": [
+    "v 0 0 120 Hunt",
+    "o 90 60 Ship",
+    "h 92 60 120 60",
+    "v 180 0 120 Relief"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  },
+  "ws-callavell": {
+   "frame": [
+    180,
+    120
+   ],
+   "caption": "Perspective source. Positions approximate. Fastest divisions first.",
+   "geometry": [
+    "p 55 22 World",
+    "o 40 54 Moon",
+    "r 105 15 24 15 Gas",
+    "r 25 94 25 15 Gas",
+    "r 90 63 14 12 -",
+    "r 112 84 35 22 Belt"
+   ],
+   "basis": "illustrative frame",
+   "origin": "top left"
+  }
+ },
+ "appendix": {
+  "A": [
+   "a 60 0 60 30 60",
+   "b 0 0 30 120 -",
+   "b 150 0 30 120 -",
+   "b 30 90 120 30 -",
+   "h 90 30 90 48",
+   "h 90 112 90 94",
+   "h 5 77 23 59",
+   "h 175 77 157 59"
+  ],
+  "B": [
+   "a 0 0 180 30 -",
+   "b 0 90 180 30 -",
+   "v 67.5 0 30 -",
+   "v 112.5 0 30 -",
+   "v 67.5 90 30 -",
+   "v 112.5 90 30 -",
+   "h 80 15 100 15",
+   "h 100 105 80 105"
+  ],
+  "C": [
+   "a 60 0 60 45 -",
+   "b 0 0 30 120 -",
+   "b 150 0 30 120 -",
+   "h 90 8 90 33",
+   "h 15 80 15 55",
+   "h 165 80 165 55"
+  ],
+  "D": [
+   "a 45 0 90 30 -",
+   "b 0 90 180 30 -",
+   "v 60 90 30 -",
+   "v 120 90 30 -",
+   "h 90 5 90 22",
+   "h 90 115 90 98"
+  ],
+  "contacts": [
+   "r 0 0 180 60 Low_orbit",
+   "b 0 105 180 15 Transports",
+   "o 0 85 5",
+   "o 30 85 1",
+   "o 60 85 2",
+   "o 120 85 3",
+   "o 150 85 4",
+   "o 180 85 6"
+  ]
+ }
+}

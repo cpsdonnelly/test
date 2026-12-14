@@ -1,0 +1,95 @@
+# Learned evaluation: design (Claude, 2026-12-14)
+
+The document has three parts: the first draft as written, the flaws found when reviewing it, and the revised design that the code follows. The first draft is kept so the reasoning can be checked.
+
+## Part 1. First draft
+
+**Goal.** A function V(position, scenario) that predicts, for the side about to act, the final VP margin and the chance of winning the scenario. A later search AI uses it to score where candidate plans leave the board. It doesn't replace the rules: dice odds and shooting stay exact in the sharp AI; V judges positions.
+
+**Data.** Positions recorded by the bench with `SNAP` (sharpbench.mjs): the board after every player turn, plus the final result.
+
+**Input as entities, not images.** Each ship, ordnance marker, blast marker and terrain piece is one row of numbers. Coordinates, headings and arcs are continuous, and an image fine enough to show a 15cm cutoff or a broadside arc would be mostly empty.
+
+**Ship features.** Side, position, heading, hull, shields, crippled, braced, special order, crits, escort or capital, class stats (speed, armour, turrets, guns per arc: battery strength, lances, range; torpedoes; launch bays), faction and points.
+
+**Relations between pieces.** For each pair: range, the arc each sits in from the other's point of view, and the guns each can bring to bear on the other at that range.
+
+**Scenario.** A learned code for each scenario, plus turn and turn limit.
+
+**Network.** Entities, then a small MLP each, then 3 to 4 attention layers whose attention scores take a bias from the pair relations, then pooled per side, then two heads: the final VP margin as a fraction of fleet points, and win/draw/loss.
+
+**Training.** PyTorch on exported arrays, 90/10 split, Huber loss on margin, cross-entropy on result.
+
+**Inference.** Weights exported to JSON and a plain-JavaScript forward pass in the game.
+
+**Success.** Lower prediction error than the current VP margin alone, then more wins when the search uses it.
+
+## Part 2. Flaws in the first draft
+
+1. **The labels depend on who played.** The training games are sharp (perturbed) against Normal or a frozen copy. "This position led to a win" means a win between those AIs, and Normal's mistakes make sharp's positions look better than they are against a strong player. The search needs the value under strong play by both sides.
+2. **Positions from one game are near-duplicates.** About 20 positions per game share one result. A random split by position puts the same game in training and test, so the test error looks better than it is.
+3. **Features computed twice drift apart.** If Python computes features from the saved JSON and JavaScript computes them again in the game, any difference makes the live AI use a slightly different input from the one it was trained on, and nothing reports it.
+4. **Class stats come from the code, not the data.** Looking up a ship's guns in today's class table gives wrong features for games recorded before a stats correction, such as Savi's blueprint fixes this week.
+5. **Scenario state is missing from the snapshots.** Without current VP, attacker or defender role, runner and objective flags, and scenario counters like bombardment points, the network can't learn scenario play. The scenario code alone only says which scenario it is.
+6. **Destroyed and escaped ships disappear from the board** but count in VP. Without current VP as an input, a won position and a lost one can look alike.
+7. **When positions are recorded vs when the search evaluates.** Snapshots are taken at the end of a player turn. If the search scores positions mid-turn (after movement, before shooting), it asks the network about a kind of position it never saw.
+8. **Mirror symmetry isn't used.** The table is the same rotated 180 degrees. Without using that, the network has to learn each pattern twice, once per side.
+9. **Margins vary with fleet size.** A 500-point scenario and a 1500-point one give margins on different scales.
+10. **There's no baseline to beat.** A transformer that loses to "current VP margin" or to a linear model on a few features isn't worth its cost, and the draft has no such check.
+11. **Data from different code versions is mixed** without a way to tell which rules a game was played under.
+12. **Prediction error isn't the real test.** A network can predict outcomes well and still guide the search badly, for example if it's accurate on typical positions but wrong on the unusual ones the search tries.
+13. **Speed in the game.** A search may evaluate thousands of positions per decision. Pair relations over 40 pieces with d=128 attention in plain JavaScript could take tens of milliseconds each.
+14. **Generic dumps of game state include noise.** Saving every plain field (needed for flaw 5 without hand-coding each scenario) also saves animation timers, random seeds and counters with no meaning, which the network might latch onto.
+
+## Part 3. Revised design (what the code follows)
+
+**Perspective and symmetry (flaws 8, 9).** Every position is encoded from the side about to act. If that's team 1, the board is rotated 180 degrees (x and z negated, headings turned by pi), so "our" side always deploys at the same edge. The margin target is (our VP − their VP) ÷ (total points of both fleets at the start), which puts every scenario size on one scale. Augmentation: also mirror left to right, swapping each ship's port and starboard features.
+
+**Snapshot contents (flaws 4, 5, 6, 11, 14).** Each saved game now also records:
+- a static record per ship taken at the start of the game: class, side, faction, kind, speed, armour (prow and other), turrets, shields, hull, points, and its weapons as recorded on the ship (arc or arcs, range, battery strength, lance strength, torpedo strength, launch bays). Features come from this record, never from the current class table (flaw 4).
+- the current VP of both sides at each snapshot (flaw 6).
+- every plain number and true/false field of the game state and of each ship, as a raw dump (flaw 5). The trainer doesn't feed the dump straight into the network (flaw 14): `learned/fields.mjs` keeps a list of fields chosen from it after checking that they vary within games and are scenario state, not timers. The dump is kept so fields can be added later without replaying games.
+- the code fingerprint of game.js (flaw 11). Training can then exclude data recorded before a rules change.
+
+**One feature extractor (flaw 3).** `learned/features.mjs` is plain JavaScript with no game imports: snapshot in, arrays out. The exporter uses it to write training arrays, and the game will use the same file for live inference. Python only reads the arrays and never computes features. A parity test checks that the JavaScript forward pass matches PyTorch on the same inputs.
+
+**Entities (cap 64 per position, padded with a mask).**
+- Ships alive and on the table, from the perspective side: ours or theirs; position ÷ half-table; sin and cos of heading; hull fraction; max hull; shields now; shields down; crippled; braced; escort; squadron ships alive; special order (one-hot); crits (multi-hot over a fixed list); low orbit; fixed; class stats from the static record; guns per arc (battery strength, lances, maximum range); torpedoes; bays; points ÷ fleet points; faction (one-hot); kind (one-hot).
+- Torpedo salvos and attack-craft waves: side, position, heading, strength.
+- Blast markers: position.
+- Terrain: kind (one-hot), position, radius or half-lengths and rotation.
+
+**Pair relations (attention bias).** For ship pairs: range ÷ 60cm; sin and cos of the bearing of j from i; the arc j sits in from i (one-hot over front, left, right, rear); the arc i sits in from j; battery strength and lance strength i can bring on j at this range through that arc. Other pairs get range and bearing only. These go through a small MLP to one bias per attention head. This is where BFG's geometry enters, computed exactly.
+
+**Global token.** Scenario (learned code); turn ÷ limit; turns left; our VP and their VP ÷ fleet points; our and their fleet points ÷ total; the chosen scenario fields; the players (flaw 1, below).
+
+**Who played (flaw 1).** The global token includes a learned code for each side's player: sharp, Normal or frozen sharp. At use time both are set to sharp. The network then learns how the result depends on the players and can be asked about strong play, instead of averaging over weak and strong. Self-play data from the search AI, once it exists, replaces this data's role.
+
+**Network.** Entity MLP to d=96, 4 attention layers with 4 heads and the pair bias, pooling per side (mean and max) plus the global token, then two heads: margin (Huber loss) and win/draw/loss (cross-entropy). About 400,000 numbers. Positions per game are sampled, not all used each epoch (flaw 2).
+
+**Splits (flaw 2).** By game, never by position: 90% train, 5% validation, 5% test, chosen by a hash of the seed key. A second test holds out whole scenarios and factions, to see how far it generalises to scenarios it never trained on.
+
+**Baselines (flaw 10).** Report test error for (a) current VP margin only, (b) a linear model on 20 hand features (fleet strength alive per side, crippled counts, turns left, VP), (c) a small MLP without attention, (d) the full network. The network is only worth its cost if it beats (b) and (c) clearly.
+
+**Evaluation timing (flaw 7).** The search scores positions only at the end of a player turn, the same moment the snapshots are taken. Mid-turn positions are not evaluated until data for them exists.
+
+**The real test (flaw 12).** Search with this network against the sharp AI on the bench, paired seeds, sides swapped. Prediction error only decides whether that test is worth running.
+
+**Speed (flaw 13).** Pair relations are computed once per position, attention costs 4 layers × 64² × 96, about 1.6 million multiply-adds, which is about 2 to 5ms in plain JavaScript. That allows a few hundred evaluations per second. If the search needs more, the fallback is a smaller network (d=64, 2 layers) or batched evaluation on WebGPU.
+
+**Training tools.** PyTorch on the exported arrays, run where there is compute (Savi's machine or a person's). Weights are exported as JSON for the JavaScript forward pass.
+
+## Found while building
+
+15. **Stored pair relations would be too big.** 64 × 64 pairs × 14 numbers per position is about 230 KB, and 10 million positions would be terabytes. The exporter stores only the entity rows (half floats, a few positions sampled per game, `PER_GAME`), and the trainer computes pair relations from each row's geometry columns. That brings back flaw 3 for the pair relations alone, so `pairs()` in features.mjs and the trainer's copy get a parity test.
+16. **Attacker and defender.** The tuner's scenario offsets are now split by role (`name#scen:a` and `:d`), and the network's global row carries "we are the attacker". The scenario code plus that flag lets it learn each role separately.
+17. **Warm-up games.** Each bench worker plays one throwaway game per scenario before the counted ones. They're excluded from the saved data.
+
+## Build order
+
+1. Snapshot contents as above, checked to leave play unchanged. This comes first because data recorded without it can't be fixed later. **Done.**
+2. `learned/features.mjs` and `learned/export.mjs`: snapshots to arrays plus a metadata file. **Done** (checked on 24 games: 385 positions, no non-finite values).
+3. `learned/baselines.py`: baselines (a) to (c).
+4. `learned/train.py`: the network, with splits and reports.
+5. `learned/model.mjs`: the JavaScript forward pass and the parity test.
+6. The search, scoring leaves with the network, measured on the bench.
