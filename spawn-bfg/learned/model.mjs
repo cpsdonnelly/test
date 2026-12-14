@@ -17,46 +17,85 @@ export const PAIR_HIDDEN = 16
 // group of each entity for pooling: 0 ours, 1 theirs, -1 neither (blast markers and terrain)
 export function groups(ents) { return ents.map(r => (r[0] === T_SHIP || r[0] === T_SALVO || r[0] === T_WAVE) ? (r[1] ? 0 : 1) : -1) }
 
-const dense = (x, W, b, rows, cols) => { const o = new Float64Array(cols); for (let j = 0; j < cols; j++) o[j] = b ? b[j] : 0; for (let i = 0; i < rows; i++) { const v = x[i]; if (!v) continue; const off = i * cols; for (let j = 0; j < cols; j++) o[j] += v * W[off + j] } return o }
-const relu = a => { for (let i = 0; i < a.length; i++) if (a[i] < 0) a[i] = 0; return a }
-function norm(x, g, b) { const n = x.length; let m = 0; for (const v of x) m += v; m /= n; let s = 0; for (const v of x) s += (v - m) ** 2; s = 1 / Math.sqrt(s / n + 1e-5); const o = new Float64Array(n); for (let i = 0; i < n; i++) o[i] = (x[i] - m) * s * g[i] + b[i]; return o }
+// dense layer over n rows: out[n x b] = X[n x a] W[a x b] (+ bias). Rows of the entity inputs are mostly zeros
+// (one-hot slots), so zero inputs are skipped. Sums run in the same order as a plain row-by-row product
+function matmul(X, n, a, W, b, bias, out) {
+  for (let i = 0; i < n; i++) {
+    const o = i * b; if (bias) for (let j = 0; j < b; j++) out[o + j] = bias[j]; else out.fill(0, o, o + b)
+    for (let k = 0; k < a; k++) { const v = X[i * a + k]; if (v === 0) continue; const r = k * b; for (let j = 0; j < b; j++) out[o + j] += v * W[r + j] }
+  }
+  return out
+}
+// the same product with W given transposed (WT[b x a]), each output summed in one running total: faster for dense
+// inputs. The sum order over k is the same as matmul's, so results match it exactly
+function matmulT(X, n, a, WT, b, bias, out) {
+  for (let i = 0; i < n; i++) {
+    const xo = i * a, o = i * b
+    for (let j = 0; j < b; j++) { const wo = j * a; let acc = bias ? bias[j] : 0; for (let k = 0; k < a; k++) acc += X[xo + k] * WT[wo + k]; out[o + j] = acc }
+  }
+  return out
+}
+const transposed = new WeakMap()
+function T(W, a, b) { let t = transposed.get(W); if (!t) { t = new Float64Array(a * b); for (let k = 0; k < a; k++) for (let j = 0; j < b; j++) t[j * a + k] = W[k * b + j]; transposed.set(W, t) } return t }
+function relu(a, n = a.length) { for (let i = 0; i < n; i++) if (a[i] < 0) a[i] = 0; return a }
+function norm(X, n, D, g, b, out) {
+  for (let i = 0; i < n; i++) {
+    const o = i * D; let m = 0; for (let j = 0; j < D; j++) m += X[o + j]; m /= D
+    let s = 0; for (let j = 0; j < D; j++) s += (X[o + j] - m) ** 2; s = 1 / Math.sqrt(s / D + 1e-5)
+    for (let j = 0; j < D; j++) out[o + j] = (X[o + j] - m) * s * g[j] + b[j]
+  }
+  return out
+}
 
 // net: { cfg: {F, GLOB_N, D, H, L, E, SCEN}, w: { name: Float32Array } } as loaded by load()
 export function evaluate(net, ents, glob, scen, rel = null) {
-  const { F, GLOB_N, D, H, L, E } = net.cfg, w = net.w, n = ents.length, dh = D / H
+  const { F, GLOB_N, D, H, L, E } = net.cfg, w = net.w, n = ents.length, dh = D / H, sq = Math.sqrt(dh)
   const gin = new Float64Array(GLOB_N + E); for (let i = 0; i < GLOB_N; i++) gin[i] = glob[i]; for (let i = 0; i < E; i++) gin[GLOB_N + i] = w.scen_E[scen * E + i]
-  const g = relu(dense(gin, w.g_W, w.g_b, GLOB_N + E, D))
-  let e = ents.map(r => { const o = relu(dense(r, w.in_W, w.in_b, F, D)); for (let j = 0; j < D; j++) o[j] += g[j]; return o })
+  const g = relu(matmul(gin, 1, GLOB_N + E, w.g_W, D, w.g_b, new Float64Array(D)))
+  const X = new Float64Array(n * F); for (let i = 0; i < n; i++) for (let j = 0; j < F; j++) X[i * F + j] = ents[i][j]
+  const e = relu(matmul(X, n, F, w.in_W, D, w.in_b, new Float64Array(n * D)))
+  for (let i = 0; i < n; i++) for (let j = 0; j < D; j++) e[i * D + j] += g[j]
   if (L > 0 && n) {
     rel ??= pairRelations(ents)
-    const bias = new Float64Array(n * n * H)
-    for (let p = 0; p < n * n; p++) { const h1 = relu(dense(rel.subarray(p * PAIR_N, (p + 1) * PAIR_N), w.pair_W1, w.pair_b1, PAIR_N, PAIR_HIDDEN)); const h2 = dense(h1, w.pair_W2, w.pair_b2, PAIR_HIDDEN, H); for (let h = 0; h < H; h++) bias[p * H + h] = h2[h] }
+    const nn = n * n, hid = relu(matmul(rel, nn, PAIR_N, w.pair_W1, PAIR_HIDDEN, w.pair_b1, new Float64Array(nn * PAIR_HIDDEN)))
+    const bias = matmul(hid, nn, PAIR_HIDDEN, w.pair_W2, H, w.pair_b2, new Float64Array(nn * H))
+    const h = new Float64Array(n * D), q = new Float64Array(n * D), k = new Float64Array(n * D), v = new Float64Array(n * D), att = new Float64Array(n * D)
+    const o = new Float64Array(n * D), f1 = new Float64Array(n * 2 * D), s = new Float64Array(n)
+    const qh = new Float64Array(n * dh), kh = new Float64Array(n * dh), vh = new Float64Array(n * dh), oh = new Float64Array(dh)
     for (let l = 0; l < L; l++) {
-      const P = k => w['l' + l + '_' + k], hN = e.map(x => norm(x, P('ln1_g'), P('ln1_b')))
-      const q = hN.map(x => dense(x, P('Wq'), null, D, D)), k = hN.map(x => dense(x, P('Wk'), null, D, D)), v = hN.map(x => dense(x, P('Wv'), null, D, D))
-      const att = Array.from({ length: n }, () => new Float64Array(D))
-      for (let h = 0; h < H; h++) for (let i = 0; i < n; i++) {
-        const s = new Float64Array(n); let mx = -Infinity
-        for (let j = 0; j < n; j++) { let d = 0; for (let c = h * dh; c < (h + 1) * dh; c++) d += q[i][c] * k[j][c]; s[j] = d / Math.sqrt(dh) + bias[(i * n + j) * H + h]; if (s[j] > mx) mx = s[j] }
-        let z = 0; for (let j = 0; j < n; j++) { s[j] = Math.exp(s[j] - mx); z += s[j] }
-        for (let j = 0; j < n; j++) { const a = s[j] / z; for (let c = h * dh; c < (h + 1) * dh; c++) att[i][c] += a * v[j][c] }
+      const P = x => w['l' + l + '_' + x]
+      norm(e, n, D, P('ln1_g'), P('ln1_b'), h); matmulT(h, n, D, T(P('Wq'), D, D), D, null, q); matmulT(h, n, D, T(P('Wk'), D, D), D, null, k); matmulT(h, n, D, T(P('Wv'), D, D), D, null, v)
+      att.fill(0)
+      for (let hd = 0; hd < H; hd++) {
+        const c0 = hd * dh
+        // this head's columns, gathered so the inner loops run over contiguous memory
+        for (let i = 0; i < n; i++) for (let c = 0; c < dh; c++) { qh[i * dh + c] = q[i * D + c0 + c]; kh[i * dh + c] = k[i * D + c0 + c]; vh[i * dh + c] = v[i * D + c0 + c] }
+        for (let i = 0; i < n; i++) {
+          let mx = -Infinity; const qi = i * dh, bi = i * n * H + hd
+          for (let j = 0; j < n; j++) { const kj = j * dh; let d = 0; for (let c = 0; c < dh; c++) d += qh[qi + c] * kh[kj + c]; const z = d / sq + bias[bi + j * H]; s[j] = z; if (z > mx) mx = z }
+          let z = 0; for (let j = 0; j < n; j++) { s[j] = Math.exp(s[j] - mx); z += s[j] }
+          oh.fill(0); for (let j = 0; j < n; j++) { const a = s[j] / z, vj = j * dh; for (let c = 0; c < dh; c++) oh[c] += a * vh[vj + c] }
+          const ai = i * D + c0; for (let c = 0; c < dh; c++) att[ai + c] = oh[c]
+        }
       }
-      e = e.map((x, i) => { const o = dense(att[i], P('Wo'), null, D, D); const y = new Float64Array(D); for (let j = 0; j < D; j++) y[j] = x[j] + o[j]; return y })
-      e = e.map(x => { const h2 = norm(x, P('ln2_g'), P('ln2_b')), f = dense(relu(dense(h2, P('f1_W'), P('f1_b'), D, 2 * D)), P('f2_W'), P('f2_b'), 2 * D, D); const y = new Float64Array(D); for (let j = 0; j < D; j++) y[j] = x[j] + f[j]; return y })
+      matmulT(att, n, D, T(P('Wo'), D, D), D, null, o); for (let i = 0; i < n * D; i++) e[i] += o[i]
+      norm(e, n, D, P('ln2_g'), P('ln2_b'), h); relu(matmulT(h, n, D, T(P('f1_W'), D, 2 * D), 2 * D, P('f1_b'), f1)); matmulT(f1, n, 2 * D, T(P('f2_W'), 2 * D, D), D, P('f2_b'), o)
+      for (let i = 0; i < n * D; i++) e[i] += o[i]
     }
   }
-  e = e.map(x => norm(x, w.lnf_g, w.lnf_b))
+  const eN = norm(e, n, D, w.lnf_g, w.lnf_b, new Float64Array(n * D))
   const grp = groups(ents), pool = new Float64Array(5 * D)
   for (const side of [0, 1]) {
-    const mine = e.filter((_, i) => grp[i] === side), base = side * 2 * D
-    if (!mine.length) continue
-    for (let j = 0; j < D; j++) { let s = 0, m = -Infinity; for (const x of mine) { s += x[j]; if (x[j] > m) m = x[j] } pool[base + j] = s / mine.length; pool[base + D + j] = m }
+    let cnt = 0; const base = side * 2 * D
+    for (let j = 0; j < D; j++) pool[base + D + j] = -Infinity
+    for (let i = 0; i < n; i++) if (grp[i] === side) { cnt++; for (let j = 0; j < D; j++) { const x = eN[i * D + j]; pool[base + j] += x; if (x > pool[base + D + j]) pool[base + D + j] = x } }
+    for (let j = 0; j < D; j++) { pool[base + j] = cnt ? pool[base + j] / cnt : 0; if (!cnt) pool[base + D + j] = 0 }
   }
   for (let j = 0; j < D; j++) pool[4 * D + j] = g[j]
-  const z = relu(dense(pool, w.h_W, w.h_b, 5 * D, D)), margin = dense(z, w.m_W, w.m_b, D, 1)[0], logits = dense(z, w.r_W, w.r_b, D, 3)
+  const z = relu(matmul(pool, 1, 5 * D, w.h_W, D, w.h_b, new Float64Array(D))), margin = matmul(z, 1, D, w.m_W, 1, w.m_b, new Float64Array(1))[0], logits = matmul(z, 1, D, w.r_W, 3, w.r_b, new Float64Array(3))
   const mx = Math.max(...logits), ex = Array.from(logits, v => Math.exp(v - mx)), sum = ex.reduce((a, b) => a + b, 0)
   return { margin, logits: Array.from(logits), probs: ex.map(v => v / sum) }   // probs: win, draw, loss for the side to act
 }
 
 // a saved network (train.mjs writes { cfg, w: { name: { shape, data } } }) ready for evaluate()
-export function load(json) { const o = typeof json === 'string' ? JSON.parse(json) : json; return { cfg: o.cfg, w: Object.fromEntries(Object.entries(o.w).map(([k, v]) => [k, Float32Array.from(v.data)])) } }
+export function load(json) { const o = typeof json === 'string' ? JSON.parse(json) : json; return { cfg: o.cfg, w: Object.fromEntries(Object.entries(o.w).map(([k, v]) => [k, Float64Array.from(v.data)])) } }

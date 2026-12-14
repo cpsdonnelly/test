@@ -23,11 +23,13 @@ Two strands are open. **(1) Rules re-review of Savi's code** (the original task 
 - **Test data**: the scratchpad from my session is gone in a new container. Make fresh data with `SNAP=/tmp/snaps SNAPRATE=1 VARIED=1 SCENS=all MATCHES=random:12 WORKERS=4 node sharpbench.mjs compare sharp heur 1 snp` (about 24 games).
 - **tfjs install**: `npm i @tensorflow/tfjs@4 @tensorflow/tfjs-node@4` (tfjs-node fetches a binary from storage.googleapis.com, allowed here). Install it outside the world repo (or add a package.json only after asking: the world is a Spawn game and the engine reads its files).
 
+- **Forward-pass speed-up done (a38dafd):** model.mjs is allocation-free and bit-identical to before, but only 10 to 20% faster (12.5 to 14 ms at d=96, 4 layers). Plain JavaScript peaks at about 1 billion multiply-adds a second here and the full network needs about 11 million, so this is near the floor. See DESIGN finding 19. Next agreed step: build the search at d=64, 2 layers (6.4 ms), measure strength against evaluations per second, then decide on WebAssembly SIMD. Ask the user before starting the search, as it is a large build.
+
 ## Where things are
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
   - A push to `main` reaches the build room only (`@dev`). `spawn publish` puts it in front of players. **Never publish unless asked.** Savi also pushes to main: always `git pull --rebase origin main` before pushing.
 - **This repo (cpsdonnelly/test)** is the workspace/notebook:
-  - `spawn-bfg/`: snapshot of the world at Spawn commit 671d102, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
+  - `spawn-bfg/`: snapshot of the world at Spawn commit a38dafd, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
   - `REVIEW.md`: rules review, phases 1 and 2, plus the owner's decisions. `ML_REVIEW.md`: review of Savi's movement-learning code.
   - `ai-bench/SHARP_AI_HANDOFF.md`: copy of `sharp-ai.md`, the sharp AI handoff for Savi.
   - Refresh the snapshot after each round: `git archive HEAD` of the world into `spawn-bfg/`, plus the log file.

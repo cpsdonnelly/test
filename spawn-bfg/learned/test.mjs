@@ -13,7 +13,7 @@ const [root, file] = process.argv.slice(2), D = loadAll(root), S = D.val ?? D.tr
 let failed = 0
 for (const L of file ? [null] : [0, 2]) {
   const net = file ? load(readFileSync(file, 'utf8')) : null
-  const tnet = file ? { cfg: net.cfg, w: Object.fromEntries(Object.entries(net.w).map(([k, v]) => [k, tf.tensor(v, JSON.parse(readFileSync(file, 'utf8')).w[k].shape)])) }
+  const tnet = file ? { cfg: net.cfg, w: Object.fromEntries(Object.entries(net.w).map(([k, v]) => [k, tf.tensor(Float32Array.from(v), JSON.parse(readFileSync(file, 'utf8')).w[k].shape)])) }
     : makeNet({ F: D.meta.ENT_N, GLOB_N: D.meta.GLOB_N, D: 32, H: 4, L, E: 8, SCEN: SCENARIOS.length + 1 }, 7)
   const jnet = net ?? load(save(tnet))
   // positions of different sizes in one batch, so padding and masks are exercised
