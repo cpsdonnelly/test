@@ -1,8 +1,24 @@
-# Handoff for the next Claude (2026-12-13)
+# Handoff for the next Claude (updated 2026-12-14)
 
 The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review Savi's code on Spawn** (Savi is Spawn's AI programmer) in the game "Battlefleet: Heretek's Tactica". Check that the problems already found are fixed correctly, and look for new problems. Rules mistakes come first; AI performance is a lower priority.
 
 The person's preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence. Cost matters: you're more expensive than Savi, so do the thinking and leave long batch runs to Savi.
+
+## Current state in one paragraph (read this first)
+
+Two strands are open. **(1) Rules re-review of Savi's code** (the original task below, not yet started by me). **(2) AI work, mine:** the sharp AI and its tuner are finished and handed to Savi; the **learned evaluation** is designed and half built. The person most recently asked to start coding it (I had asked "start with the baselines and the trainer?" and they replied by asking for this handover, so treat that as pending, not approved). Savi has been asked to stop its old "922" tuning run and restart with the commands at the top of `sharp-ai.md`; the full message is `message-for-savi.txt` in this repo, and two short pointers were posted in the build-room chat (chat lines are capped at 200 characters). No reply from Savi seen yet.
+
+## Learned evaluation: where it stands
+
+- **Design**: `spawn-bfg/learned/DESIGN.md` (copy: `LEARNED_EVAL_DESIGN.md` here). Part 1 first draft, Part 2 flaws, Part 3 revised design, "Found while building" (flaws 15 to 17), and "Training tools: JavaScript, not Python". Follow Part 3 plus those later sections.
+- **Decided with the person**: data not images (entity rows plus pair relations as attention bias; a coarse map only as a later supplement); scenarios via a learned scenario code, attacker flag and scenario state, with two outputs (VP margin and win/draw/loss); **train in JavaScript with TensorFlow.js** (`@tensorflow/tfjs-node`, measured 2.2 ms per position on 4 cores; WebAssembly backend fallback 36 ms), not PyTorch, because Savi works in Node and one language removes duplicated feature code. The person pushed back twice ("PyTorch is standard", "slower is worse"); the answer that held was that data generation (days) dominates training (hours). They say "java" for JavaScript. A Stockfish-sized model was discussed: sized to the data instead, about 0.1 to 1 million weights. Slow thinking is acceptable to them.
+- **Built and checked**:
+  - Snapshots (`sharpbench.mjs`, `SNAP=<dir>`, `SNAPRATE`): position after every player turn, each ship's own stats and weapons (`fleet`), current VP, raw dump of plain fields of G and ships, terrain, final VP, code hash. Warm-up games excluded. Play unchanged (identical results with and without). About 14 KB per game gzipped.
+  - `learned/features.mjs`: the one extractor. `encode(rec,k)` gives entity rows (ENT_N=90, max 64, ships first), global row (GLOB_N=13), scenario index, labels, from the side about to act (team 1 rotated 180 degrees). `pairs(ents)` gives 14 relation numbers per pair (range, bearing, arcs both ways, guns bearing). The attacker flag uses `(snap.g.atk ?? 1) === p`, matching the game's `ATK()`.
+  - `learned/export.mjs`: streams `*.ndjson.gz` into per-split arrays (half floats), split by game (90/5/5, optional `HOLD` scenarios), `PER_GAME` sampling. Tested on 24 games: 385 positions, no non-finite values.
+- **Not built (build order in DESIGN.md)**: `baselines.mjs`, `train.mjs` (tfjs-node, export weights JSON), `model.mjs` (plain JS forward pass for the game plus a parity test against TensorFlow.js), then the search (MCTS over candidate moves with sampled dice, end-of-player-turn leaves only). The candidate list must not come only from the sharp AI's scores (the person spotted that circularity): a fixed spread of move types, random samples with progressive widening, plus sharp's top few.
+- **Test data**: the scratchpad from my session is gone in a new container. Make fresh data with `SNAP=/tmp/snaps SNAPRATE=1 VARIED=1 SCENS=all MATCHES=random:12 WORKERS=4 node sharpbench.mjs compare sharp heur 1 snp` (about 24 games).
+- **tfjs install**: `npm i @tensorflow/tfjs@4 @tensorflow/tfjs-node@4` (tfjs-node fetches a binary from storage.googleapis.com, allowed here). Install it outside the world repo (or add a package.json only after asking: the world is a Spawn game and the engine reads its files).
 
 ## Where things are
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
@@ -67,7 +83,7 @@ Then review everything else Savi changed since b1472fd for new rule mistakes. Th
   - Env: `VARIED=1`, `SCENS=...`, `WINW=3`, `WORKERS`.
   - All the details are in `sharp-ai.md`.
 - **Scenarios**: `SCENS=all` trains on all 30 scenarios. Savi had found the bench didn't; fixed in f70dcde, which also made Savi's `SHARP922=1` mode accept scenario-fixed fleets.
-- **Factions**: each weight has own-faction (`@`) and enemy-faction (`!`) offsets, constrained to sum to zero over the factions MATCHES flies (9df007f). Dark Eldar and Rogue Traders are not in the default MATCHES, so they get no offsets until a matchup is added. Same commit: the sharp mind now prices both fleets' losses with the deciding team's weights (`G.sharpBy`).
+- **Factions**: each weight has own-faction (`@`) and enemy-faction (`!`) offsets, constrained to sum to zero over the factions MATCHES flies (9df007f). With `MATCHES=random:N` all 12 factions are covered. Same commit: the sharp mind now prices both fleets' losses with the deciding team's weights (`G.sharpBy`).
 - **Warm start**: `FROM=<old ledger>` starts a new tune from an aborted run's weights by name; new weights start at defaults and the step schedule continues. Correction to an earlier claim of mine: ships do carry faction tags (`game.js` musterUnit sets imperial/chaos by list side); faction for the weights is read from the mustered list.
 - **Opponents**: `OPP=mix` tunes against Normal and a frozen copy of sharp (per-team weights via `globalThis.bfgSharpT`); the copy is saved as `<ledger>.opp` and holdout then compares against it. Checked: swapping weights flips results exactly; sharp mirror is 50%; sharp vs Normal unchanged.
 - **Random matchups**: `MATCHES=random:N` draws N matchups per step from all 78 faction pairings (all 12 factions, 23 legal lists), seeded by step. Savi's check now wants 500 pairs a step (random:100 x 5).
@@ -78,6 +94,7 @@ Then review everything else Savi changed since b1472fd for new rule mistakes. Th
 - **Savi's state**: Savi was asked to run the batches in `sharp-ai.md` order. Savi's own 2M-game movement-only training run (audit pass103 item 17) can't improve play. Its fleet builder pilot found nothing: too few games, and Normal as the pilot.
 
 ## Open items the person may raise
+- **Learned evaluation next steps**: see above. Ask before large builds; the person cares about cost.
 - **Hybrid scenario model**: was offered and not yet built. Amounts are multiplicative and switches additive; currently only `bold` and `dfire` are additive.
 - **Sharp AI not yet planned**: scenario-specific plans, deployment order, boarding re-rolls in the odds.
 - **Publishing**: only on the person's word.
