@@ -5962,6 +5962,8 @@ function score75(team){
 function result75(bp,held,roll){const need=7-Math.floor((bp-1)/5),die=held||need>6||need<2?0:roll();return {win:held||need<=1||die>=need,line:held?'Field held':die?'D6 '+die+' · needed '+need+'+':need>6?'Defender holds':'Invasion succeeds'}}
 function afterTurn(team) {
   if (G.phase === "over") return;
+  // the bench may record the position after each player turn (read only; real games never set it)
+  globalThis.bfgSnap?.(team);
   if(team===G.first){G.busy=true;turnStart().then(()=>{if(over())return;if(team===0)enemyTurn();else startTurn()});return;}
   G.turn++;
   if (G.turn > maxTurns()) return finish();

@@ -1,0 +1,9 @@
+# Sharp · random matchups · 14 Dec 2026
+
+Claude f1c9e4b. This replaces the 22-fixture experiment; no scores are pooled with prior runs. Start from the preserved v922 586,000-battle policy and schedule (293 updates), not either follow-up. The frozen Sharp opponent keeps that policy; Normal plays the other half. No live changes.
+
+100 fresh draws per update, sampled with replacement from 78 unordered faction pairings including mirrors. Choose an eligible list per side; missions can still substitute their own fleets. Equal sampling probability is not identical final counts. 5 openings per draw × 2 seats × 2 candidate variations = 2,000 training battles per update across all draws, 1,000 updates = 2,000,000 new battles. All 30 scenarios, varied rosters, win weight 3, four workers. Keep the scenario cap and fixed cruiser rosters for Cruiser Clash. Log scenario counts and scheduled draws separately from actual fleet deployments.
+
+Every 20,000: 20 fresh matched Gothic games per pilot against Normal, alternating seats. Compare tuned Sharp, stock Sharp and Normal. These games do not train Sharp. Stock is distinct from the frozen copy. Final holdout: 100 new draws × 20 openings × both seats × two policies = 8,000 battles. Compare the final policy with the frozen starting policy on the same opponent mix. Only Claude's positive adoption flag (combined objective gain exceeding two paired standard errors) permits offline adoption and the Gothic fleet-list search with those weights. Nothing publishes without thepangaean’s approval.
+
+Reproduce in an isolated game snapshot: hash game scripts, handoff and old ledger into source.sha256, run random953.py against the original bench and hash trainerRandom.mjs, runRandom953.sh, random953.py into bench.sha256. Run sh runRandom953.sh. notifyRandom953.mjs 0 checks the first step, 1…100 produce the Gothic reports.

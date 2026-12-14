@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 948,
-  "updatedAt": "2026-12-13T22:27:50.082Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a tabletop fleet-battle game with local battle/campaign play, shared Fleet Duel and an offline Sharp AI training and audit toolchain. `game.js` owns the main battle and campaign; renderer files draw ship classes, and helper modules support rosters, records, awards and tactical UI.",
+  "basedOnSpecVersion": 959,
+  "updatedAt": "2026-12-14T00:27:06.933Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a tabletop fleet battle with local campaign play and shared Fleet Duel. `game.js` owns battle state; `sharpbench.mjs` and related offline tools train and audit AI policy, while renderer files draw hulls.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
   ],
   "roots": [
     "`world.yml` - tool order `[lib/light, lib/sound, ribbons, game]`; lighting/sound and award tool precede local battle setup",
-    "`game.js` - local battle, fleet roster, turns, AI, scenarios, results, campaign, view camera, editor and HUD; owns the brace prompt and inspection UI",
+    "`game.js` - local battle, fleet roster, turns, AI, scenarios, results, campaign, view camera, editor and HUD; owns brace prompt and inspection UI",
     "`online.js` - shared Fleet Duel menu, matchmaking, roster fitting, order-book simulation, combat and results; exports `duel`",
     "`sharpbench.mjs` / `curriculum.mjs` / `mega.mjs` / `evolve.mjs` - offline Sharp search, scenario curriculum, worker batches and policy evolution",
     "`ribbons.js` / `honours.js` - player award/progression tool and record/grant logic; `world.config.yaml` maps achievement IDs to trophy files",
-    "`keys.js` / `signal.js` / `capitalHelm.js` / `helm.js` - local action bindings, duel route/persistence and course-control panel",
+    "`keys.js` / `signal.js` / `capitalHelm.js` / `helm.js` - local action bindings, duel route/persistence and course-control panels",
     "`board.js` / `sun.yml` / `lib/light` - tactical table shader and buffers, scene light; `game.js` fills board data",
-    "`audit/` scripts and data, `control113.mjs`, `gothic108.mjs`, `stats114.py` - benchmark, blind tests, reports and publication/config records"
+    "`audit/prep941.py` / `audit/run941.sh` / `audit/first941.mjs` / `audit/notify941.mjs` - freeze, launch and watch Sharp experiments; audit scripts are offline tooling"
   ],
   "shared": [
     "`board.js` - local bool board mesh, shader and GPU buffers `marks`/`tmarks`; `game.js` fills and uploads tactical marks and beacon records",
     "`lib/sound` - ordered world tool imported by `game.js`; `sound()` plays music and battle/event effects",
     "`signal.js` - local `route` plus duel persistence schema; `online.js` reads/writes backup, `game.js` routes menus; orders are `u16[80]`",
-    "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command and planetary costs, Tau fleets, mission scoring/ports, campaign titles and benefits consumed by `game.js`",
-    "`bases.js` / `heraldry.js` / `helm.js` / `capitalHelm.js` - XR base footprint, ship fittings and course controls; battle UI imports the applicable helpers",
-    "`chronicle.yml` / `chronicle.js` - per-player film/stamp, capture, replay projection, scenery, duel result and local archive; `online.js` routes duel results",
-    "`honours.js` / `citations.js` / `medallist.js` - award IDs and descriptions, player record updates and rendered award text; `ribbons.js` consumes them",
+    "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command and planetary costs, Tau fleets, mission rules and career benefits consumed by `game.js`",
+    "`bases.js` / `heraldry.js` / `helm.js` / `capitalHelm.js` - XR base footprint, fittings and course controls; battle UI imports helpers",
+    "`chronicle.yml` / `chronicle.js` - per-player film/stamp, capture, replay projection, scenery, duel result and local archive; `online.js` routes results",
+    "`honours.js` / `citations.js` / `medallist.js` / `ribbons.js` - award records, IDs, display text and progression; `world.config.yaml` maps achievements to trophy art",
     "`victory.js` - VP fractions for hull, officer and squadron outcomes; battle scoring uses the common scoring helpers"
   ],
   "notableExports": [
@@ -34,18 +34,18 @@
     "`missions.js` - mission, zone, setup/scoring, cargo/charter/claim, return and port helpers; `musterRules.js` - command and planetary-cost/muster helpers",
     "`tauEmpire.js` - Tau combine/caste/systems/hulls/outfits; `helm.js` - course helpers and panel; `bases.js` - `footprint`; `promotion111.js` - `promote111`",
     "`victory.js` - integer VP helpers; `medallist.js` - `awards`; `chronicle.js` - capture/project/scenery/opened/duelResult/cover/archive",
-    "`sharpbench.mjs` / `curriculum.mjs` - offline CLI/worker runners; `control113.mjs`, `validate107.mjs`, `audit/*.mjs` - tests and reports",
-    "trophies/war_dark_dark.json, trophies/war_eldar_eldar.json, trophies/war_inq_inq.json, trophies/war_navy_navy.json, trophies/war_necron_necron.json, trophies/war_ork_ork.json, trophies/war_trader_trader.json - faction award art"
+    "`sharpbench.mjs` / `curriculum.mjs` - offline CLI/worker runners; `control113.mjs`, `validate107.mjs`, and `audit/*.mjs` - tests and reports",
+    "`trophies/war_dark_dark.json` / `trophies/war_eldar_eldar.json` / `trophies/war_inq_inq.json` / `trophies/war_navy_navy.json` / `trophies/war_necron_necron.json` - faction-war trophy art"
   ],
   "ownership": [
-    "`game.js` - local G battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; spawns ship transforms and classes, resolves combat and owns all local battle UI",
-    "`online.js` - shared duel books, roster fits, rating/infection/map vote and `u16[80]` orders; simulates ships, mines/CAP/ordnance and results; `signal.js` stores route and duel backup",
-    "`ribbons.js` - per-player award/progression fields; `honours.js` updates counters/grants citations; `citations.js` owns IDs and `medallist.js` the award display text",
-    "`sharpbench.mjs` / `curriculum.mjs` / `mega.mjs` / `evolve.mjs` - Sharp weight search, scenario/fleet evaluation, worker generation batches and policy evolution; `gothic108.mjs` tests immutable checkpoints",
-    "`audit/prep941.py` / `audit/run941.sh` / `audit/first941.mjs` / `audit/notify941.mjs` - freeze benchmark, launch transferred-weight run, watch first result and report checkpoints; `audit/sharp941.md` records protocol",
-    "`audit/muster933.mjs` independently verifies a finalist and compares blind fleets; `audit/review921.mjs`, `control113.mjs`, `validate107.mjs`, `stats114.py` test/review, validate and analyze outcomes",
-    "`audit/control113.csv` / `audit/500k.json` / `audit/fleet96.json` / `audit/validation107.json` / `admiral-C.json` - control results, audit checkpoints and saved AI experiment data; `world.config.yaml` owns metadata and achievements",
-    "Trophy image data: `trophies/kill5.json`, `trophies/woops.json`, `trophies/sacrifice.json`, `trophies/war_chaos_chaos.json`, `trophies/war_hive_hive.json`, `trophies/war_marine_marine.json`, `trophies/war_mech_mech.json`, `trophies/war_tau_tau.json`"
+    "`game.js` - local G battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; spawns ship transforms and classes, resolves combat and owns local battle UI",
+    "`online.js` - shared duel books, roster fits, rating/infection/map vote and `u16[80]` orders; simulates ships, mines/CAP/ordnance and results; `signal.js` owns route and duel backup",
+    "`sharpbench.mjs` - worker match fixtures and Sharp tuning/evaluation; supports per-team weights, heuristic/sharp/mixed opponents, frozen opponent copies and holdout comparison",
+    "`curriculum.mjs` / `mega.mjs` / `evolve.mjs` / `gothic108.mjs` - scenario/fleet evaluation, worker generations, policy evolution and checkpoint evaluation",
+    "`audit/prep941.py` / `audit/run941.sh` / `audit/first941.mjs` / `audit/notify941.mjs` / `audit/launch922.sh` - freeze, launch and monitor offline Sharp experiments",
+    "`audit/muster933.mjs` / `audit/review921.mjs` / `audit/score922.mjs` / `control113.mjs` / `validate107.mjs` / `stats114.py` - build fixtures and inspect, validate or score experiment results",
+    "`audit/mix950.py` / `audit/runMix950.sh` / `audit/notifyMix950.mjs` and `audit/random953.py` / `audit/runRandom953.sh` / `audit/notifyRandom953.mjs` - isolated trainer generators, runners and checkpoint monitors",
+    "`trophies/kill5.json` / `trophies/woops.json` / `trophies/sacrifice.json` / `trophies/war_chaos_chaos.json` / `trophies/war_hive_hive.json` / `trophies/war_marine_marine.json` / `trophies/war_mech_mech.json` / `trophies/war_tau_tau.json` - achievement trophy art"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lights/sounds and award tool precede battle; `game.js` spawns classed ships → renderers; `planet.js`, `rocks.js`, `rift.js` draw terrain; marks → `board.js` shader",
@@ -56,10 +56,10 @@
     "`online.js` reads/writes `signal.js` backup → paired duel books hold rosters/orders; duel completion → `honours.js` `settle` and player progress",
     "`game.js` qualifying losses → `honours.js` `sink`; `ribbons.js` checks progression using `citations.js`/`medallist.js`; trophy JSON files supply achievement art",
     "`game.js` campaign records → `war91` selects enemy/raiders; `tour89` advances renown, `settle91` transfers systems; `promotion111.js` derives career title/benefits",
-    "`sharpbench.mjs` loads instrumented `game.js` in workers; `SCENS=all` tunes scenarios, fleet limits and own/enemy faction offsets; `MATCHES` determines trained faction levels",
-    "`audit/prep941.py` derives frozen `trainer941.mjs`; `audit/run941.sh` freezes source and imports prior Sharp weights; `audit/first941.mjs` and `audit/notify941.mjs` monitor training",
-    "`audit/muster933.mjs` patches `sharpbench.mjs` for independent finalist verification/blind tests; `gothic108.mjs` scores immutable checkpoints through `curriculum.mjs`; `stats114.py` analyzes CSV control data",
-    "`control113.mjs`, `validate107.mjs`, `audit/review921.mjs`, `audit/score922.mjs`, `audit/notify922.mjs`, `audit/launch922.sh` run separate controls, checks and reports; `audit/500k.json`, `audit/fleet96.json`, `audit/validation107.json` are inputs/results"
+    "`sharpbench.mjs` instruments `game.js` in workers; `MATCHES=random:N` draws seeded faction/list matchups from legal fleet pairings; fixed fixture matches remain supported",
+    "`game.js` `W(name,team)` reads `globalThis.bfgSharpT[team]` when set, otherwise `SHARP`; bench can give each side tuned and frozen weight maps for sharp-vs-sharp evaluation",
+    "`sharpbench.mjs` `OPP=heur|sharp|mix` tunes against Normal, frozen Sharp or alternating pairs; `.opp` fixes the opponent per ledger and holdout compares against that incumbent",
+    "`audit/mix950.py` → `trainerMix.mjs` and `audit/random953.py` → `trainerRandom.mjs`; their paired runners start isolated experiments, monitors watch ledger checkpoints"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -78,10 +78,10 @@
   "migrationNotes": [
     "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; half-extents are 6m × 4m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`; records 60–63 hold beacon data drawn by the board shader.",
-    "The brace prompt inspection is observational: tapping ships changes only `peek`/`expanded`; the prompt's original `braceTarget` remains the ship receiving the order, and inspection must not alter selection or combat timing.",
-    "Sharp scenario `name#scenario`, own-faction `name@faction`, and enemy-faction `name!faction` offsets are separate; faction tags come from the mustered list rule, not allies/support/looted hulls. Tuner centres each offset family over trained factions.",
-    "Sharp values both fleets' losses with the deciding side's weights (`G.sharpBy`); preserve that context through move, flee, brace, torpedo, lock, board and ram valuation. `FROM` carries named old weights and `k0` schedule into a new ledger.",
-    "Campaign `own`/`rivals66`/`war91` are local persistent service state; `signal.js` `route` is local navigation, but duel persistence must stay aligned with `online.js`, including `u16[80]` orders."
+    "Brace prompt inspection is observational: tapping ships changes only `peek`/`expanded`; the prompt's original `braceTarget` remains the ship receiving the order, and inspection must not alter selection or combat timing.",
+    "Sharp `W(name,team)` selects `globalThis.bfgSharpT[team]` only when supplied, otherwise `SHARP`; preserve per-team context for fleet offsets and either side's valuation.",
+    "`sharpbench.mjs` random matchups are seeded per fixture tag and sampled from its legal list pool across faction pairings; non-random `MATCHES` remain fixed fixtures. Non-heuristic runs keep frozen weights in `<ledger>.opp` for resume and incumbent holdout.",
+    "`audit/mix950.md` / `audit/random953.md` define isolated runs. `audit/control113.csv`, `audit/500k.json`, `audit/validation107.json`, `admiral-C.json` are offline experiment data, not live policy."
   ],
-  "basedOnManifest": "911c75b914eda842e8f83c58eb9217bc1169aa8e9c25f4774ade3db2f765680a"
+  "basedOnManifest": "a56d75cfa27ea500f9b7cb3bd55321f73f6aa0f6ab74c8b2f85ecff80a20e33f"
 }

@@ -8,9 +8,11 @@
 // (space-separated scenario ids each seed draws from; default fleet).
 // A pair plays one seed twice with the two minds swapping sides, so Normal vs Normal scores exactly 50%.
 // Fitness is the VP margin (lower noise than wins; running away or holding back costs VP, so cowardice is punished).
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,appendFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,appendFileSync,mkdirSync} from 'node:fs'
+import {gzipSync} from 'node:zlib'
+import {createHash} from 'node:crypto'
 import {pathToFileURL,fileURLToPath} from 'node:url'
-import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads'
+import {Worker,isMainThread,parentPort,workerData,threadId} from 'node:worker_threads'
 const mega=process.env.SHARP922==='1'
 const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh'+(mega?' greentide,crusade crusade13,explorator armageddon,harvest bastion,hivefleet incursion,corsair banisher,bakka':'')).split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
@@ -63,7 +65,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   if(mega){
     if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(BASE).some(k=>BASE[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
@@ -106,6 +108,18 @@ if(!isMainThread){
   const warmed=new Set()
   parentPort.on('message',async msg=>{try{if(!msg.gen&&!String(msg.match).startsWith('?'))for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
+  const SNAP=process.env.SNAP,SNAPRATE=+(process.env.SNAPRATE||4),CODE=createHash('sha1').update(src).digest('hex').slice(0,12)
+  if(SNAP)mkdirSync(SNAP,{recursive:true})
+  const hashKey=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0}
+  const r1=v=>typeof v==='number'?Math.round(v*100)/100:v
+  const shipRec=s=>({id:a.G.ships.indexOf(s),team:s.team,cls:s.cls,fac:s.faction,unit:a.G.units.indexOf(s.unit),x:r1(s.x),z:r1(s.z),yaw:r1(s.yaw),hp:s.hp,maxHp:s.maxHp,
+    shields:s.shields,down:!!s.shieldsGone,esc:!!s.escort,dead:!!s.dead,hulk:!!s.hulk,out:!!(s.escaped||s.gone),braced:!!s.braced,order:s.order??null,low:!!s.low,
+    crits:s.crit?Object.keys(s.crit).filter(k=>s.crit[k]):[],pts:s.pts??null,fixed:!!s.fixed})
+  const terrainOf=()=>(a.G.terrain||[]).map(p=>({kind:p.kind,size:p.size??null,x:r1(p.x),z:r1(p.z),r:r1(p.r),a:r1(p.a),b:r1(p.b),rot:r1(p.rot)}))
+  const snapshot=team=>({turn:a.G.turn,max:a.maxTurns(),after:team,ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
+    salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw)})),
+    waves:(a.G.waves||[]).map(w=>({team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?w.sq.map(q=>q.kind??q).join(','):w.sq??null}))})
+  let weightsTag=null
   async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
     // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
@@ -116,7 +130,7 @@ if(!isMainThread){
     const [L0,L1]=match.split(','),out=[]
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
     for(const side of seat922!=null?[seat922]:seat0?[0]:[0,1]){
-      for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{})
+      for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{});weightsTag=weights?createHash('sha1').update(JSON.stringify(weights)).digest('hex').slice(0,10):'default'
       // a sharp opponent flies its own weights (opp: the frozen copy); minds[0] sits at team `side`
       globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
@@ -133,12 +147,20 @@ if(!isMainThread){
         const why=a.buildWhy(b);if(why&&!own[i]||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)
       }}
       Math.random=seed(key)
+      // SNAP=<dir>: keep positions for training a learned evaluation later. One game in SNAPRATE (default 4, chosen by
+      // the seed's key, so the choice doesn't depend on play) records the position after every player turn; at the
+      // end the final VP is attached and the game is appended to <dir>/<worker>.ndjson.gz. Reading only: play is unchanged
+      const snaps=SNAP&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null
+      globalThis.bfgSnap=snaps?team=>snaps.push(snapshot(team)):null
       const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0]};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
       if(!B.done)throw Error('unfinished '+key)
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
       if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
+      if(snaps){globalThis.bfgSnap=null;const rec={v:1,code:CODE,key,side,scen:a.G.scen,lists:lists.map(l=>typeof l==='string'?l:l?.list??null),
+        minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],terrain:terrainOf(),snaps}
+        appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}
     }
     return {score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
   }

@@ -11,11 +11,12 @@ Changes since your 922 run:
 4. `FROM=<old ledger>` starts a new run from an old run's learned weights; new weights start at defaults and the step schedule carries on.
 5. `OPP=mix` trains against Normal and a frozen copy of sharp in alternating pairs, so it doesn't only learn Normal's blind spots. Holdout then compares against the frozen copy.
 6. `MATCHES=random:100` draws 100 matchups afresh each step from all 78 faction pairings (each of the 12 factions against each, itself included), with a random legal list of each faction. With 5 pairs each that is the same 500 pairs a step as your 20 x 25, so the same cost, but every faction and pairing is trained evenly over the run, Dark Eldar and Rogue Traders included. The `fixture count` check now asks for 500 pairs a step either way.
+7. `SNAP=<dir>` keeps positions for a learned evaluation later: one game in `SNAPRATE` (default 4) records the board after every player turn, with the final VP, into `<dir>/*.ndjson.gz`. About 3 KB a game compressed, so the 2-million-game run at the default rate is about 1.5 GB. Play is unchanged (checked: identical results with and without it).
 
 Please stop the 922 run (old code, 7 scenarios), keep `sharp922.ndjson`, then:
 
 ```
-FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
+SNAP=snaps FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
 OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-mix.ndjson
 ```
 
@@ -153,11 +154,13 @@ FROM=sharp922.ndjson SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs ho
 Each team now reads its own weights in the game (`globalThis.bfgSharpT[team]`, set only by the bench), so two sharp sides can fly different weights. Checked: swapping the two weight sets flips every game's result exactly, a sharp mirror is exactly 50%, and sharp against Normal is unchanged.
 
 ```
-FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
+SNAP=snaps FROM=sharp922.ndjson OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 5 sharp-mix.ndjson
 OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-mix.ndjson
 ```
 
 The fleet-list search already flies sharp on both sides with one set of weights, so only the list differs; give it the adopted weights (`build ... [weights]`) so lists are judged under the best pilot.
+
+**Training data for a learned evaluation (`SNAP`).** With `SNAP=<dir>` the bench records one game in `SNAPRATE` (default 4, picked by the seed key so the choice doesn't depend on play). Each record is one line of gzipped JSON: the code hash of game.js, seed key, seat, scenario, lists, minds, a hash of the weights flown, the terrain, the final result and VP, and `snaps`: the position after every player turn (turn, turn limit, whose turn just ended, every ship with team, class, faction, squadron, position, heading, hull, shields, crippled-relevant state, crits, order and status, the blast markers, torpedo salvos and attack-craft waves). Files are `<dir>/w<pid>-<thread>.ndjson.gz`, each a series of gzip members that `zcat` reads as one stream. The games are sharp (perturbed) against Normal or the frozen copy, so the final results reflect those players: good for a first evaluation, to be refined by self-play data later.
 
 ## Fleet lists
 ```

@@ -1,3 +1,11 @@
+7f6e96b 2026-12-14 04:00:05 +0000 Claude sharpbench: SNAP= records positions and results from training games for a learned evaluation
+4e66c3a 2026-12-14 00:27:07 +0000 platform edited architecture
+ce1d754 2026-12-14 00:21:07 +0000 platform edited architecture
+c0e369e 2026-12-14 00:20:52 +0000 savi Keep the 20k Gothic reports separate for mixed opponents
+eb1c6ad 2026-12-14 00:20:44 +0000 savi edited notifyRandom953
+2a06d5b 2026-12-14 00:20:21 +0000 savi Run Claude’s two-million random-matchup study from the 586k weights, with blind adoption gate
+d0960df 2026-12-14 00:20:19 +0000 savi Prepare 22-matchup mixed training and independent Gothic controls
+e1fd41b 2026-12-14 00:20:19 +0000 savi changed random953
 f1c9e4b 2026-12-14 00:19:04 +0000 Claude sharpbench: MATCHES=random:N draws matchups each step from all 78 faction pairings
 b6f599a 2026-12-14 00:13:05 +0000 savi changed mix950
 c0e17be 2026-12-14 00:10:38 +0000 Claude Savi: stop the 922 run; restart from its ledger with FROM, OPP=mix, SCENS=all (steps at top of sharp-ai.md)
