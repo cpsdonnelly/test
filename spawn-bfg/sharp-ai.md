@@ -23,6 +23,14 @@ OPP=mix MATCHES=random:100 SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.
 
 Adopt only if holdout says `adopt`, then run the fleet-list search with the adopted weights. Don't publish to players without thepangaean's approval.
 
+
+## The search mind (bench only, 2026-12-14)
+
+`search` flies the sharp mind and chooses each squadron's move by playing candidates forward on a copy of the battle
+(the rest of its turn and the enemy's reply), see learned/DESIGN.md "Search, stage 1". Measured 60.9% ±9.6 against
+plain sharp over 64 games. Run: `SEARCH=8,4 node sharpbench.mjs compare search sharp <pairs> <tag>`. It costs about
+80 seconds of compute per game, so don't put it in the tuning batches; the tuned sharp weights carry into it as they are.
+
 ## What it is
 An opt-in AI mind in `game.js` (search `sharp mind`). Select it with `globalThis.bfgMind = ["sharp", ...]`. The live game is unchanged until something selects it (for example a difficulty setting).
 

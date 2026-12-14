@@ -70,6 +70,10 @@ if(!isMainThread){
   }
   writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
+  // SEARCH=C,K[,top]: the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
+  // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
+  globalThis.bfgDbg=process.env.DBG?(...a)=>appendFileSync(process.env.DBG,a.join(' ')+'\n'):(...a)=>process.stderr.write(a.join(' ')+'\n');
+  if(process.env.SEARCH){const [C,K,top]=process.env.SEARCH.split(',').map(Number);globalThis.bfgSearch={C,K,top:top||3,log:!!process.env.SEARCHLOG}}
   if(mega){
     if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(BASE).some(k=>BASE[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
   }

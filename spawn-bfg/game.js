@@ -1936,7 +1936,7 @@ const S = {
   nova: "cdn/sfx-nova-cannon-firing-colossal-railgun-crack-and-rolling-thunder.mp3",
   implode: "cdn/sfx-gravitic-implosion-deep-bass-whump-and-shockwave-roar.mp3",
 };
-const play = (n, gain = 1, rate = 1) => { if(n==="klaxon"&&G){if(clock-(G.horn105??-10)<1.85)return;G.horn105=clock;} if(globalThis.bfgBench&&!globalThis.bfgBench.done)return;try { sound(S[n], undefined, { gain, rate }); } catch (e) {} };
+const play = (n, gain = 1, rate = 1) => { if (FORK) return; if(n==="klaxon"&&G){if(clock-(G.horn105??-10)<1.85)return;G.horn105=clock;} if(globalThis.bfgBench&&!globalThis.bfgBench.done)return;try { sound(S[n], undefined, { gain, rate }); } catch (e) {} };
 function voiceOf(group,fallback){
  for(const s of group){const a=s?.from||s,f=a?.faction==='support'?LISTS[G.fleets?.[a.team]?.list]?.fac:a?.faction;
  if(['eldar','tau','tyranids','necrons'].includes(f))return f;
@@ -2022,6 +2022,7 @@ const d6 = () => 1 + Math.floor(Math.random() * 6);
 
 // ---- state
 let G = null;           // the battle
+let FORK = null, COLLECT = null;   // the search's copy of the battle while it plays a candidate forward (searchPick)
 let view = null, hud = null, fx = [], waits = [], clock = 0;
 // which table this device is looking at: the main (high orbit) table, or the low orbit table
 let tbl = "main", lastSel = -1;
@@ -2044,7 +2045,7 @@ function orderHint(s,key){return key==='aaf'&&s.faction==='necrons'?'+D6×10 cm 
 const HALVES = { aaf: 1, ctnh: 1, retros: 1 };
 const ARM = { left: "port", right: "starboard", front: "prow" };
 
-const isAI = (team) => team === 1 || !!G?.auto;
+const isAI = (team) => !!FORK || team === 1 || !!G?.auto;
 const alive = (s) => !s.dead && !s.off;
 const onTable = (s) => !s.off && !s.gone && (!s.dead || s.hulk);
 // a ship out of formation (core s.8) counts as no part of its squadron until it moves back within 15cm
@@ -2319,7 +2320,7 @@ async function buildPhase() {G.iy=G.scen==='iyanden';G.fort138=G.spear138=0;
 const TAG_STYLE = (team, small) => `font: 600 ${small ? 11 : 13}px Georgia, serif; color: ${team ? "#e9b8f2" : "#ffd9a0"}; white-space: pre; text-align: center; letter-spacing: .04em; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none;`;
 
 function say(line, sub) { G.log.unshift({ line, sub, at: clock }); if (G.log.length > 4) G.log.length = 4; recTick(); }
-const sleep = (s) => globalThis.bfgBench ? (clock += Math.max(s, .02), Promise.resolve()) : new Promise((res) => waits.push({ at: clock + s, res }));   // a bench runs at frame speed
+const sleep = (s) => FORK ? (clock += Math.max(s, .02), Promise.resolve()) : globalThis.bfgBench ? (clock += Math.max(s, .02), Promise.resolve()) : new Promise((res) => waits.push({ at: clock + s, res }));   // a bench runs at frame speed
 // a question for the player, two buttons
 const ask = (q) => new Promise((res) => { G.prompt = { ...q, res: (v) => { G.prompt = null; res(v); } }; });
 
@@ -5170,6 +5171,7 @@ function burst(x, z, color, scale, n) {
 }
 function shieldFlash(t) { const k0 = t.escort ? .55 : 1; glow("glowball", t.x, SHIP_Y, t.z, [.5, .3, .7], [.7, .1, 230], 1.2, .4, (k, f) => { const s = (1 - k) * k0; f.t.size.x = .55 * s + .001; f.t.size.z = .75 * s + .001; f.t.size.y = .25 * s + .001; f.t.at.x = t.x; f.t.at.z = t.z; }); }
 function float(t, text, color) {
+  if(FORK)return;
   if(globalThis.bfgBench?.left)return;
   if(canvas.width<700||shallow()){
     for(const f of fx)if(f.callout&&Math.abs(f.t.at.z-t.z)<.65)f.until=clock;
@@ -5363,17 +5365,87 @@ function bestMoves(s) {if(s===G.pk&&s.x>0){const p=pathFor(s,s.x-1,s.z);return {
     for (const T of terr()) if (T.kind === "rift" && pathCross(p.pts, T, s.base)) v -= 40; else if (isRocks(T) && pathCross(p.pts, T, s.base)) v -= 2.5 + (crippled(s) ? 3 : 0) + (s.escort ? 2 : 0);
     if (v > bv) { bv = v; best = p; }
     const straight=!p.pivot && Math.abs(wrap(p.yaw - s.yaw)) < .01;
-    if(trial)trial.candidates.push({p,v,st:straight});
+    if(trial)trial.candidates.push({p,v,st:straight});COLLECT?.push({p,v,st:straight});
     if (straight && v > sv) { sv = v; st = p; }
   }
   best ??= pathFor(s, s.x + f[0], s.z + f[1]);
   return trial?trial.finish({best,bv,st,sv}):{ best, bv, st, sv };
   } finally { think(s.team, t0); }
 }
+// ---- search (bench only for now; learned/DESIGN.md, "Search"): the first stage of the planned search. For one
+// squadron's move it takes a short list of candidates that does not depend only on the sharp mind's opinion (its
+// top few, a fixed spread of the hardest turns, the shortest and the longest move, the straight move with Lock On, and
+// seeded random picks from the rest of the move grid), plays each forward on a copy of the battle (the rest of this
+// turn with the sharp mind for both sides, then the enemy's whole reply turn) with K sampled dice sequences shared by
+// every candidate, and takes the best average leaf. The leaf is globalThis.bfgLeaf(G, team) when the bench supplies one
+// (the learned evaluation), otherwise the VP margin plus partial-hull wear. Real dice are never drawn: the copy
+// rolls from its own seeded generator, so a game stays reproducible from its seed. globalThis.bfgSearch = {C, K, top, z}.
+// common random numbers: inside a copy the dice restart from a stream keyed by (rollout seed, turn, side, what is
+// acting), so the same squadron rolls the same dice whichever candidate is being played; without this a different
+// move changes how many dice are drawn before, and every later roll shifts (measured: no correlation between candidates)
+function forkSeed(tag){if(!FORK)return;let h=FORK.seed^Math.imul(G.turn+1,0x27d4eb2d);for(const ch of String(tag))h=Math.imul(h^ch.charCodeAt(0),0x01000193);Math.random=rng32(h)}
+function rng32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function leafValue(team){
+  const v=globalThis.bfgLeaf?.(G,team);if(v!=null)return v;
+  let m=vp(team)-vp(1-team);const w=W('wear',team);
+  for(const s of G.ships)if(!s.fixed&&alive(s)&&!crippled(s)&&s.maxHp)m+=(s.team===team?-1:1)*w*(s.pts||0)*(1-Math.max(0,s.hp)/s.maxHp);
+  return m;
+}
+async function forkPlay(team,resume,seed){
+  const real=G,realR=Math.random,realC=clock,copy=structuredClone(G);
+  FORK={ended:null,seed};G=copy;forkSeed('start'+team);
+  try{
+    await aiTurn(team,undefined,resume);
+    if(G.phase!=='over'&&!over()){
+      if(team!==G.first){G.turn++;if(G.turn>maxTurns())finish()}
+      if(G.phase!=='over'){forkSeed('ts');await turnStart();if(!over())await aiTurn(1-team);}
+    }
+    return leafValue(team);
+  }finally{G=real;Math.random=realR;clock=realC;FORK=null}
+}
+async function applyPick(lead,ms,old,pick){
+  if(pick.lock&&canOrder(lead)&&await command(lead,"LOCK ON")){for(const m of ms)m.order="lock";G.log[0].sub=`${ms.length>1?"they hold":"it holds"} course and re-roll every miss`}
+  await complete43(lead,pick.p,true);await follow(lead,old,ms);await sleep(.25);
+}
+async function searchPick(team,lead,ms,mv,cands,order){
+  const cfg=globalThis.bfgSearch,C=cfg.C??8,K=cfg.K??3,t0=Date.now();
+  const salt=(G.turn*7919+G.ships.indexOf(lead)*104729+team*15485863+(cfg.salt||0))|0,r=rng32(salt);
+  const key=(p,l)=>p.x.toFixed(3)+','+p.z.toFixed(3)+','+p.yaw.toFixed(2)+(l?'L':'');
+  const pool=[...cands].sort((a,b)=>b.v-a.v),list=[],seen=new Set();
+  const add=(c,lock)=>{if(!c||list.length>=C)return;const k=key(c.p,lock);if(seen.has(k))return;seen.add(k);list.push({p:c.p,v:c.v,lock:!!lock})};
+  // first: what the sharp mind would do here (Lock On on the straight course, or its best move), the baseline
+  const lockBase=canOrder(lead)&&mv.st&&sharpLock(ms,mv);if(lockBase)add({p:mv.st,v:mv.sv},true);else add({p:mv.best,v:mv.bv});
+  for(const c of pool.slice(0,cfg.top??3))add(c);
+  if(canOrder(lead)&&mv.st)add({p:mv.st,v:mv.sv},true);
+  const turnOf=c=>wrap(c.p.yaw-lead.yaw),lenOf=c=>Math.hypot(c.p.x-lead.x,c.p.z-lead.z),arg=(f,sgn)=>pool.reduce((b,c)=>!b||sgn*f(c)>sgn*f(b)?c:b,null);
+  add(arg(turnOf,-1));add(arg(turnOf,1));add(arg(lenOf,-1));add(arg(lenOf,1));
+  const rest=pool.filter(c=>!seen.has(key(c.p)));while(list.length<C&&rest.length)add(rest.splice(Math.floor(r()*rest.length),1)[0]);
+  if(list.length<2)return null;
+  // successive halving on shared dice: every candidate gets K rollouts, the better half twice as many, and so on down
+  // to sharp's own pick and one challenger. The challenger replaces sharp's pick only if
+  // it is ahead by more than Z standard errors of the paired difference: noise alone can't make the search worse
+  const seeds=[],seedAt=k=>{while(seeds.length<=k)seeds.push((salt^Math.imul(seeds.length+1,0x9E3779B1))|0);return seeds[k]};
+  const roll=async(c,n)=>{c.vals??=[];while(c.vals.length<n)c.vals.push(await forkPlay(team,{order,force:{id:G.ships.indexOf(lead),p:c.p,lock:c.lock}},seedAt(c.vals.length)))};
+  const base=list[0],diff=(c,n,from=0)=>{const d=[];for(let i=from;i<n;i++)d.push(c.vals[i]-base.vals[i]);const k=d.length,m=d.reduce((a,b)=>a+b,0)/k;return {m,se:Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/Math.max(1,k-1)/k)}};
+  let alive2=list.slice(),n=K;
+  for(;;){for(const c of alive2)await roll(c,n);
+    const rest=alive2.filter(c=>c!==base).sort((a,b)=>diff(b,n).m-diff(a,n).m);
+    if(rest.length<=1){alive2=[base,...rest];break}
+    alive2=[base,...rest.slice(0,Math.max(1,Math.floor(alive2.length/2)-1))];n*=2}
+  // the verdict uses only the last round's dice: the earlier rounds chose the challenger, so on those it looks better
+  // than it is (winner's curse)
+  const ch=alive2[1],d=ch?diff(ch,n,n>K?n/2:0):null,Z=cfg.z??1;
+  const best=d&&d.m>Z*d.se?ch:base;
+  const S=globalThis.bfgSearchStats??={picks:0,changed:0,rollouts:0,ms:0};S.picks++;S.rollouts+=list.reduce((a,c)=>a+(c.vals?.length||0),0);S.ms+=Date.now()-t0;if(best!==base)S.changed++;
+  if(cfg.log)globalThis.bfgDbg?.('pick turn',G.turn,'ship',G.ships.indexOf(lead),'cands',list.length,'ms',Date.now()-t0,'n',n,'challenger',d?d.m.toFixed(1)+'±'+d.se.toFixed(1):'-',best===base?'keep':'SWITCH');
+  return best;
+}
 // ---- the expected-VP mind, after the repo's ai_player.py ("every AI choice is in expected VP"): a move is worth the
 // victory points its guns are expected to take in the coming shooting phase, less the VP the enemy is expected to take
 // back from that spot before it moves again. Chosen per side: globalThis.bfgMind = ["heur" | "ev", "heur" | "ev"]
-const mindOf = (team) => (globalThis.bfgMind ?? ["heur", "heur"])[team];
+// 'search' flies the sharp mind and chooses its moves by playing candidates forward (searchPick); inside a
+// played-forward copy both sides fly sharp: the search doesn't peek at the opponent's real mind
+const mindOf = (team) => { const m = (globalThis.bfgMind ?? ["heur", "heur"])[team]; return FORK || m === "search" ? "sharp" : m; };
 const think = (team, t0) => { const B = globalThis.bfgThink ??= { ms: [0, 0], n: [0, 0] }; B.ms[team] += Date.now() - t0; B.n[team]++; };
 const pHit = (a) => clamp((7 - a) / 6, 0, 1);
 const expectedHullValue79 = (t, hp) => { const p = shipPts(t); return hp <= 0 ? p : hp <= t.maxHp / 2 ? p / 4 : 0; };
@@ -5870,9 +5942,9 @@ function dockBonus49(m,t){if(t.phase137)return -999;if(G.convoy98&&m.team===ATK(
  if(t===G.intercept52)return G.turn<4?39:62;
  return G.intercept52?Math.min(42,15+t.dockCost*.05+Math.max(0,6-left)*3):0
 }
-async function aiTurn(team,pass) {
+async function aiTurn(team,pass,resume) {
   const foe = 1 - team, NM = winName(team);
-  if(!pass){
+  if(!pass&&!resume){
   G.phase = "enemy"; G.actor = team; G.failed = [false, false]; G.undo = null; G.sel = -1;
   if(G.echo&&team===ATK())await revealEcho(true);
   if (isAI(team)) { await reinforce(team); if (over()) return; await mdsStart(team); if (over()) return; }
@@ -5885,9 +5957,13 @@ async function aiTurn(team,pass) {
   if(pass!=="shoot"){
   const bodies = []; for (const u of G.units) if (u.team === team&&(!pass||u===G.aaUnit)) { const main = u.ships.filter((m) => alive(m) && !m.out); if (main.length) bodies.push(main); for (const m of u.ships) if (alive(m) && m.out) bodies.push([m]); }
   if(mindOf(team)==='sharp'&&!pass)bodies.sort((a,b)=>sharpRank(b)-sharpRank(a));
-  for (const ms0 of bodies) {
+  // a played-forward copy picks up at the squadron being decided, in the real loop's order
+  if(resume){const by=new Map(bodies.map(b=>[G.ships.indexOf(b[0]),b]));bodies.length=0;for(const id of resume.order)if(by.has(id))bodies.push(by.get(id))}
+  const order=bodies.map(b=>G.ships.indexOf(b[0]));
+  for (const [bi,ms0] of bodies.entries()) {
     const ms = ms0.filter((m) => !m.aaLock&&!m.lockWith && !held(m) && !lowHeld(m) && !m.fixed); if (!ms.length) continue;
-    focus52(team);const lead = ms[0]; G.sel = G.ships.indexOf(lead);
+    focus52(team);const lead = ms[0]; G.sel = G.ships.indexOf(lead);forkSeed('m'+team+'/'+G.sel);
+    if(resume?.force&&resume.force.id===G.ships.indexOf(ms0[0])){const old={x:lead.x,z:lead.z,yaw:lead.yaw};await applyPick(lead,ms,old,resume.force);if(over())return;continue}
     const near = Math.min(...G.ships.filter((t) => t.team === foe && alive(t)).map((t) => distCm(lead, t)));
     if(pass&&G.mode&&canOrder(lead)&&order43(lead,'brace')&&near<=35&&(lead.rh||!lead.escort&&lead.hp<=3||lead.escort&&near<=12&&ms.length<=2))await brace54(lead);
     const f = fwd(lead.yaw), far = speedM(lead) + 24 * CM, ex = lead.x + f[0] * far, ez = lead.z + f[1] * far;
@@ -5905,7 +5981,11 @@ async function aiTurn(team,pass) {
     }
     for (const m of ms) { const od = orbitTurn(m); if (Math.abs(od) > .03 && (mindOf(team) === "ev" ? evScore : score)(m, m.x, m.z, m.yaw + od) > (mindOf(team) === "ev" ? evScore : score)(m, m.x, m.z, m.yaw) + .3) { m.yaw = wrap(m.yaw + od); float(m, "ORBIT TURN", "#9fd8ff"); } }
     const old = { x: lead.x, z: lead.z, yaw: lead.yaw };
+    const searching=!FORK&&!pass&&!G.mode&&globalThis.bfgSearch&&(globalThis.bfgMind??[])[team]==='search';
+    if(searching)COLLECT=[];
     const mv = bestMoves(lead);
+    const cands=COLLECT;COLLECT=null;
+    if(searching&&cands?.length>1){const pick=await searchPick(team,lead,ms,mv,cands,order.slice(bi));if(pick){await applyPick(lead,ms,old,pick);if(over())return;continue}}
     if(lead.shadow5&&canOrder(lead)&&order43(lead,'ctnh')){
       const R=moveRules(lead),foes=G.ships.filter(t=>alive(t)&&t.team!==team&&!!t.low===!!lead.low);
       let alt=null,value=mv.bv;
@@ -5926,7 +6006,7 @@ async function aiTurn(team,pass) {
   G.sel = -1;if(G.echo&&team===DEF())await revealEcho(false); await disengageTests(team); if (over()) return;
   if(G.exe76)lowArms(G.actor);else if ((G.iy||G.scen === "assault")) { await assaults(team); lowArms(team); if (over()) return; }
   }
-  if(!pass)await shootGifts(team);
+  forkSeed('g'+team);if(!pass)await shootGifts(team);
   say(`${NM} fires.`, ""); await sleep(.4);
   for (const F of G.ships.filter((q) => q.team === team && (!pass||q.unit===G.aaUnit)&&alive(q) && q.mds === 3)) { G.sel = G.ships.indexOf(F); await mdsFire(F, mdsBest(F)); await sleep(.6); if (over()) return; }
   for (const m of G.ships.filter((q) => q.team === team && (!pass||q.unit===G.aaUnit)&&alive(q) && !grounded(q))) {
@@ -5934,7 +6014,7 @@ async function aiTurn(team,pass) {
     const t = mindOf(team)==='sharp'?canBoard(m).filter(q=>!q.hulk).sort((a,b)=>sharpPortV(b)-sharpPortV(a))[0]:canBoard(m).sort((a, b) => a.hp - b.hp)[0];
     if (t && (mindOf(team)==='sharp'?sharpBoard(m,t):boardStrength([m],t) >= t.hp + t.turrets) && !m.weapons.some((w) => w.fired)) { G.sel = G.ships.indexOf(m); declareBoard(m, t); await sleep(.6); }
   }
-  for (const u of (mindOf(team)==='sharp'?[...G.units].sort((a,b)=>sharpLanceShare(a)-sharpLanceShare(b)):G.units)) if (u.team === team&&(!pass||u===G.aaUnit)) {
+  for (const u of (mindOf(team)==='sharp'?[...G.units].sort((a,b)=>sharpLanceShare(a)-sharpLanceShare(b)):G.units)) if (u.team === team&&(!pass||u===G.aaUnit)) {forkSeed('s'+team+'/'+G.units.indexOf(u));
     for (const m of u.ships.filter(alive)) if (doctrine(team,!!m.low) === "def"&&!(G.pk&&team===DEF()&&!G.pk.unit.reserve&&m.weapons.some(w=>bears(m,w,G.pk)))) {
       const danger = G.waves.find(w => w.team !== team && !w.cap && strikes(w) && G.ships.some(q=>alive(q) && q.team===team && Math.hypot(q.x-w.x,q.z-w.z)<=waveSpeed(w)+q.base) && m.weapons.some(g=>ordReach(m,g,w)));
       if (danger) { G.sel=G.ships.indexOf(m); await fireAtOrd(m,danger); await sleep(.4); }
@@ -5990,8 +6070,8 @@ async function aiTurn(team,pass) {
     }
   }
   if(pass)return;
-  G.sel = -1; await starPulse(team);await ordnancePhase(); if (G.phase === "over" || over()) return;
-  await endPhase(team); if (over()) return;
+  G.sel = -1; forkSeed('o'+team);await starPulse(team);await ordnancePhase(); if (G.phase === "over" || over()) return;
+  forkSeed('e'+team);await endPhase(team); if (over()) return;
   afterTurn(team);
 }
 // the end phase (core s.36): damage control on every ship, then fires burn, then D6 blast markers go
@@ -6114,6 +6194,7 @@ function score75(team){
 }
 function result75(bp,held,roll){const need=7-Math.floor((bp-1)/5),die=held||need>6||need<2?0:roll();return {win:held||need<=1||die>=need,line:held?'Field held':die?'D6 '+die+' · needed '+need+'+':need>6?'Defender holds':'Invasion succeeds'}}
 function afterTurn(team) {
+  if (FORK) { FORK.ended = team; return; }
   if (G.phase === "over") return;
   // the bench may record the position after each player turn (read only; real games never set it)
   globalThis.bfgSnap?.(team);
@@ -6257,6 +6338,7 @@ async function stormReturn921(game){
  }
 }
 function finish(surrender) {
+ if(FORK){G.phase='over';return}
  if(G.returning921)return;
  if(G.contacts71)for(const c of G.contacts71.flat())if(c.tag){destroy(c.tag);c.tag=null}
   if (G.phase === "over") return;
@@ -7657,7 +7739,7 @@ function replayFlight(A,B,k){
 const RP_SPEEDS = [1, 2, 4, 8];
 globalThis.bfgReplay = () => ({ rec: REC && { same: REC.g === G, snaps: REC.snaps.length, meta: REC.meta.filter(Boolean).length, final: REC.final, turns: [...new Set(REC.snaps.map((q) => q.turn))] }, rp: RP && { markers: RP.ord?.map(t=>t.text), i: RP.i, k: RP.k, sp: RP.sp, paused: RP.paused }, start: () => startReplay() });
 function recTick() {
-  if (!G) return;
+  if (!G || FORK) return;
   if (REC?.g !== G) { if (RP) endReplay(); REC = { g: G, meta: [], snaps: [], key: "", logObj: null, lastT: 0, final: false }; }
   if (REC.final || !/deploy|move|shoot|enemy|ordnance|end|over/.test(G.phase)) return;
   const n = G.ships.length; if (!G.ships.some((s) => s.thing)) return;

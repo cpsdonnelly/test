@@ -124,4 +124,54 @@ node learned/test.mjs arrays nets/a/net.json                  # the game's forwa
 3. `learned/baselines.mjs`: baselines (a) to (c). **Done**, plus the scenario-and-role baseline (finding 18). Baseline (c), no attention, is `train.mjs` with `L=0`.
 4. `learned/train.mjs`: the network in TensorFlow.js (tfjs-node), with splits and reports, exporting weights as JSON. **Done** (about 22 s per pass over 5,300 positions on 4 cores at d=64, 2 layers).
 5. `learned/model.mjs`: the plain JavaScript forward pass for the game, and the parity test against TensorFlow.js (`learned/test.mjs`). **Done**: agreement to about 1e-7 on fresh networks and 1.4e-6 on a trained one, over 24 positions of different sizes in one padded batch. Speed: finding 19.
-6. The search, scoring leaves with the network, measured on the bench.
+6. The search, scoring leaves with the network, measured on the bench. **Stage 1 built** (below); the network leaf waits for training data.
+
+## Search, stage 1: rollouts on a copy of the battle (2026-12-14)
+
+The game's own rules code plays the candidates forward, so the search can't disagree with the rules: nothing is
+re-implemented. `game.js`:
+
+- `forkPlay(team, resume, seed)` copies the whole battle (`structuredClone(G)`; checked to work on every field), swaps
+  the copy in, and plays it: the rest of this side's turn from the squadron being decided (`aiTurn` with `resume`), then
+  the enemy's whole reply turn. While a copy plays, `FORK` is set: both sides fly the sharp mind (the search does not
+  peek at the opponent's real mind), every side counts as AI (no questions to a human), sound, floating text and
+  replay recording are off, `afterTurn` and `finish` stop instead of continuing the game, and the dice come from a
+  seeded generator of the copy's own. The real game's dice, clock and state are put back untouched, so a game stays
+  reproducible from its seed (checked: identical results on two runs) and games without the search are unchanged
+  (checked: sharp against Normal gives the same result as before).
+- `searchPick` builds the candidate list from more than the sharp mind's opinion (a list taken only from sharp's scoring
+  would inherit its blind spots): first sharp's actual choice (its best move, or Lock On on the straight course when
+  sharp would lock), then sharp's top 3, the straight move with Lock On, the hardest turn each way, the shortest and
+  longest move, then seeded random picks from the rest of the move grid, up to C.
+- Dice noise is the main problem, so three things fight it. (1) Common random numbers keyed by what is acting: inside a
+  copy the dice restart from a stream keyed by rollout seed, turn, side and the squadron or phase, so the same squadron
+  rolls the same dice whichever candidate is played. Without this a different move changes how many dice are drawn
+  earlier, every later roll shifts, and paired differences were as noisy as raw scores (measured). With it, their
+  standard error roughly halved. (2) Successive halving: every candidate gets K rollouts, the better half twice as many,
+  down to sharp's choice and one challenger. (3) An evidence rule: the challenger replaces sharp's choice only if it is
+  ahead by more than z standard errors (default 1) of the paired difference, measured on the last round's dice only,
+  since the earlier rounds chose it and flatter it.
+- The leaf is `globalThis.bfgLeaf(G, team)` when the bench supplies one (the learned evaluation, once trained), otherwise
+  the VP margin plus partial hull damage valued at the sharp `wear` weight.
+- Only standard turns are searched (not the alternating-activation modes), only movement and Lock On (special orders
+  before the move, shooting, ordnance and boarding stay sharp's), and only the main move grid (Eldar sails and free
+  movers fall back to sharp). Bench only: the live game has no way to pick the sharp or search minds yet.
+
+Bench: `SEARCH=C,K node sharpbench.mjs compare search sharp <pairs> <tag>`, with `SEARCHLOG=1` to log every pick.
+
+Measured (64 games, 8 pairs of 4 matchups, same seeds for both runs, C=8):
+
+| Version | Search against plain sharp | VP margin |
+|---|---|---|
+| K=4 per candidate, plain dice, best average wins | 48.4% ±11.2 | +4 ±74 |
+| keyed dice, successive halving from K=4, evidence rule z=1 | **60.9% ±9.6** | **+105 ±57** |
+
+The second run took 21 minutes on 4 cores, about 80 seconds of compute per game for the searching side (about 3 s per
+squadron decision). 64 games is a small sample: the gain is clear of zero but its size is uncertain. Sharp against
+Normal and Normal against itself are unchanged with the search code in place.
+
+What stage 1 is not: a tree search. Each candidate is judged by one fixed continuation (sharp for both sides), so it
+improves on sharp's choice for one squadron at a time (the rollout algorithm). Stage 2 would search the opponent's reply
+and the later squadrons too (MCTS with progressive widening), and stage 3 replaces the VP leaf with the learned
+evaluation and the random candidates with a learned move ranker.
+

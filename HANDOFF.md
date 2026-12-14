@@ -25,11 +25,14 @@ Two strands are open. **(1) Rules re-review of Savi's code** (the original task 
 
 - **Forward-pass speed-up done (a38dafd):** model.mjs is allocation-free and bit-identical to before, but only 10 to 20% faster (12.5 to 14 ms at d=96, 4 layers). Plain JavaScript peaks at about 1 billion multiply-adds a second here and the full network needs about 11 million, so this is near the floor. See DESIGN finding 19. Next agreed step: build the search at d=64, 2 layers (6.4 ms), measure strength against evaluations per second, then decide on WebAssembly SIMD. Ask the user before starting the search, as it is a large build.
 
+- **Search stage 1 built (a54e9b2), bench only:** the `search` mind plays candidate moves forward on a copy of the battle (rest of its turn plus the enemy's reply, both sides flying sharp), with dice keyed by what is acting (common random numbers), successive halving, and an evidence rule that keeps sharp's choice unless a challenger is ahead by more than one standard error on fresh dice. Measured 60.9% ±9.6 against plain sharp over 64 games (VP +105 ±57); the first version without keyed dice scored 48.4%. About 80 s of compute per game. Details: DESIGN.md "Search, stage 1". Next steps there: stage 2 (search the reply and later squadrons, MCTS) and stage 3 (learned leaf via `globalThis.bfgLeaf`, once Savi's SNAP data is trained). Also open: the live game has no way to choose the sharp or search minds yet.
+- **Engine faults flagged on push, not ours:** game.js lines about 6856 and 6874 (Savi's commit 2d094cf, campaign honours written on a player's device). Tell Savi.
+
 ## Where things are
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
   - A push to `main` reaches the build room only (`@dev`). `spawn publish` puts it in front of players. **Never publish unless asked.** Savi also pushes to main: always `git pull --rebase origin main` before pushing.
 - **This repo (cpsdonnelly/test)** is the workspace/notebook:
-  - `spawn-bfg/`: snapshot of the world at Spawn commit a38dafd, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
+  - `spawn-bfg/`: snapshot of the world at Spawn commit a54e9b2, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
   - `REVIEW.md`: rules review, phases 1 and 2, plus the owner's decisions. `ML_REVIEW.md`: review of Savi's movement-learning code.
   - `ai-bench/SHARP_AI_HANDOFF.md`: copy of `sharp-ai.md`, the sharp AI handoff for Savi.
   - Refresh the snapshot after each round: `git archive HEAD` of the world into `spawn-bfg/`, plus the log file.
