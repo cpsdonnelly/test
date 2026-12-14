@@ -1,3 +1,4 @@
+f17a252 2026-12-14 20:46:34 +0000 Claude Savi: task list from Claude (rule fixes first, tuning run, search settings, learned-eval training); SEARCH takes z
 a54e9b2 2026-12-14 20:30:40 +0000 Claude Search stage 1: rollouts on a copy of the battle with keyed dice, successive halving and an evidence rule (60.9% against sharp over 64 games)
 a38dafd 2026-12-14 19:06:21 +0000 Claude Learned eval: faster allocation-free forward pass (bit-identical), parity test fix, finding 19 updated
 671d102 2026-12-14 18:52:47 +0000 Claude Learned evaluation: loader, baselines (with scenario and role), TensorFlow.js trainer, game forward pass and parity test
