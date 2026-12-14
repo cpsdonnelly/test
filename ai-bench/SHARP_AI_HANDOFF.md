@@ -127,6 +127,17 @@ FROM=sharp922.ndjson SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs ho
 
 `tune N` counts the new run's steps only. The carried values were learned on the older code (before the rule fixes and the faction factor), so they are a starting point, not a result: the holdout check on the new code still decides adoption. Within one stage of the 922 run, the unrounded state carries over when the parameter list is unchanged; across a change like this one the weights carry at four decimals, which is far below a step.
 
+**Opponents: Normal and a frozen copy of sharp.** Tuning only against Normal learns Normal's blind spots, which a human or a better AI won't share. `OPP=mix` alternates pairs between Normal and a frozen copy of sharp; `OPP=sharp` uses the copy alone; the default `OPP=heur` is Normal alone. The copy holds still for the whole run, so the score being climbed doesn't move (sharp against itself with the same weights cancels out and teaches nothing). Its weights are `OPPW=<ledger or JSON>`, else the weights the run started from (with `FROM=`, the older run's), and they are saved beside the ledger as `<ledger>.opp` so a resumed run and its holdout face the same copy. With a frozen copy, `holdout` measures the tuned weights against that copy's weights as well, so "adopt" means better than what we have. After an adopted run, the next run's copy is the newly adopted weights: that is how the opponent gets stronger step by step.
+
+Each team now reads its own weights in the game (`globalThis.bfgSharpT[team]`, set only by the bench), so two sharp sides can fly different weights. Checked: swapping the two weight sets flips every game's result exactly, a sharp mirror is exactly 50%, and sharp against Normal is unchanged.
+
+```
+FROM=sharp922.ndjson OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 25 sharp-mix.ndjson
+OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 100 sharp-mix.ndjson
+```
+
+The fleet-list search already flies sharp on both sides with one set of weights, so only the list differs; give it the adopted weights (`build ... [weights]`) so lists are judged under the best pilot.
+
 ## Fleet lists
 ```
 VARIED=1 node sharpbench.mjs build gothic 32 4 /tmp/gothic-lists.ndjson

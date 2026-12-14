@@ -97,7 +97,7 @@ if(!isMainThread){
   const warmed=new Set()
   parentPort.on('message',async msg=>{try{if(!msg.gen&&!String(msg.match).startsWith('?'))for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
-  async function pair({minds,weights,match,key,varied,gen,fixed,seat0,only,seat922}){
+  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
     if(match==='?factions')return {factions:Object.fromEntries(Object.entries(a.LISTS).map(([id,L])=>[id,L.fac||(L.side?'chaos':'imperial')]))}
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
@@ -105,6 +105,8 @@ if(!isMainThread){
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
     for(const side of seat922!=null?[seat922]:seat0?[0]:[0,1]){
       for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{})
+      // a sharp opponent flies its own weights (opp: the frozen copy); minds[0] sits at team `side`
+      globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
       a.SCENS.fleet.limit=1000;a.SCENS[scen].limit=1000;a.setup({scen,atk:0,auto:true})
       // scenarios with their own limits muster through the game's random builder: seed it too, so a seed is a seed
@@ -138,7 +140,14 @@ if(!isMainThread){
   const fixtures=(tag,pairs)=>MATCHES.flatMap(match=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+match+'/'+i})))
   // tuning fitness: VP margin per 100, plus WINW x (score - 1/2) x 2 (set WINW=1 with objective scenarios in SCENS)
   const WINW=+(process.env.WINW||0),fit=x=>x.margin/100+WINW*(x.score-.5)*2
-  const evaluate=(minds,weights,fx)=>run(fx.map(f=>({...f,minds,weights,varied:process.env.VARIED==='1'})))
+  const evaluate=(minds,weights,fx,opp)=>run(fx.map(f=>({...f,minds,weights,opp,varied:process.env.VARIED==='1'})))
+  // the tuner's opponents: OPP=heur (Normal, the default), sharp (a frozen copy of sharp) or mix (alternate pairs). The
+  // frozen copy holds still for the whole run, so the target doesn't move: OPPW=<ledger or JSON> names its weights, else
+  // the weights the run started from. Against Normal alone the tuner learns Normal's blind spots; the frozen copy makes
+  // it learn play that beats a sharp opponent too
+  const OPP=process.env.OPP||'heur'
+  const loadW=s=>s.trim().startsWith('{')?JSON.parse(s):JSON.parse(readFileSync(s,'utf8').trim().split('\n').at(-1)).weights
+  const versus=(weights,fx,opp)=>OPP==='heur'?evaluate(['sharp','heur'],weights,fx):run(fx.map((f,i)=>({...f,minds:['sharp',OPP==='sharp'||i%2?'sharp':'heur'],weights,opp,varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
   if(mode==='factions'){console.log('trained:',FACS.join(' ')||'(one faction: no faction factor)');console.log('never in MATCHES:',ALL_FACS.filter(f=>!FACS.includes(f)).join(' ')||'none');for(const w of pool)w.terminate();process.exit(0)}
   try{
@@ -150,7 +159,7 @@ if(!isMainThread){
     const res=await run(jobs);const wdl=[0,1,2].map(i=>[1,.5,0].map(score=>res.filter((q,j)=>j%3===i&&q.score===score).length).join('-'))
     const row={games:k*2000,normal:wdl[0],stock:wdl[1],sharp:wdl[2]};appendFileSync(ledger+'.checks',JSON.stringify({...row,res})+'\n');console.log('CHECKPOINT',JSON.stringify(row))
   }
-  if(mode==='compare'){const [A,B,pairs,tag,w]=args,fx=fixtures(tag,+pairs).slice(+(process.env.SKIP||0)),r=await evaluate([A,B],w?JSON.parse(w):null,fx);if(process.env.PER)r.forEach((x,i)=>console.error('PAIR',fx[i].key,x.margin))
+  if(mode==='compare'){const [A,B,pairs,tag,w]=args,fx=fixtures(tag,+pairs).slice(+(process.env.SKIP||0)),r=await evaluate([A,B],w?JSON.parse(w):null,fx,process.env.OPPW?loadW(process.env.OPPW):null);if(process.env.PER)r.forEach((x,i)=>console.error('PAIR',fx[i].key,x.margin))
     const s=stat(r.map(x=>x.score)),v=stat(r.map(x=>x.margin))
     console.log(`${A} vs ${B}: ${r.length*2} games, score ${(100*s.m).toFixed(1)}% ±${(196*s.se).toFixed(1)}, VP margin ${v.m.toFixed(1)} ±${(1.96*v.se).toFixed(1)}`)}
   // the sum-to-zero step above: per weight, the mean of its scenario log-multipliers goes into the weight
@@ -181,10 +190,13 @@ if(!isMainThread){
     if(from)console.error('starting from',process.env.FROM,'step',K0,':',PARAMS.filter(p=>p.k in from.at(-1).weights).length,'weights carried,',PARAMS.filter(p=>!(p.k in from.at(-1).weights)).length,'new at defaults')
     let u=PARAMS.map(p=>(start.length&&p.k in start.at(-1).weights?start.at(-1).weights[p.k]:p.v0)/p.scale)
     if(mega&&start.length&&start.at(-1).u?.length===u.length)u=start.at(-1).u
+    // the frozen opponent is fixed once per ledger (kept beside it), so a resumed run faces the same copy
+    let frozen=null;if(OPP!=='heur'){if(existsSync(ledger+'.opp'))frozen=JSON.parse(readFileSync(ledger+'.opp','utf8'));else{frozen=process.env.OPPW?loadW(process.env.OPPW):start.length?start.at(-1).weights:{};writeFileSync(ledger+'.opp',JSON.stringify(frozen))}
+      console.error('opponents:',OPP==='mix'?'Normal and frozen sharp, alternating pairs':'frozen sharp only')}
     const val=u=>Object.fromEntries(PARAMS.map((p,i)=>[p.k,+Math.min(p.hi,Math.max(p.lo,u[i]*p.scale)).toFixed(4)]))
     for(let k=rows.length;k<+steps;k++){
       const kk=k+K0,rnd=seed('spsa/'+kk),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(kk+1,.101),aK=.03/Math.pow(kk+11,.602)
-      const fx=fixtures('tune'+kk,+pairs),plus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x+c*d[i])),fx),minus=await evaluate(['sharp','heur'],val(u.map((x,i)=>x-c*d[i])),fx)
+      const fx=fixtures('tune'+kk,+pairs),plus=await versus(val(u.map((x,i)=>x+c*d[i])),fx,frozen),minus=await versus(val(u.map((x,i)=>x-c*d[i])),fx,frozen)
       const fp=stat(plus.map(fit)).m,fm=stat(minus.map(fit)).m,diff=stat(plus.map((x,i)=>fit(x)-fit(minus[i])))
       u=u.map((x,i)=>{const p=PARAMS[i],n=x+Math.max(-.1,Math.min(.1,aK*(fp-fm)/(2*c*d[i])));return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
       u=centre(u)
@@ -196,10 +208,12 @@ if(!isMainThread){
   if(mode==='holdout'){
     // the tuned weights against the defaults on seeds no generation used; adopt only if the gain holds here
     const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).weights,fx=fixtures(mega?'blind922':'holdout',+pairs)
-    const [d0,d1]=[await evaluate(['sharp','heur'],null,fx),await evaluate(['sharp','heur'],w,fx)],d=stat(d1.map((x,i)=>100*(fit(x)-fit(d0[i]))))
+    const frozen=OPP==='heur'?null:existsSync(ledger+'.opp')?JSON.parse(readFileSync(ledger+'.opp','utf8')):process.env.OPPW?loadW(process.env.OPPW):{}
+    // with a frozen opponent the bar is that copy (the incumbent), not the defaults: adopt only what beats what we have
+    const [d0,d1]=[await versus(frozen,fx,frozen),await versus(w,fx,frozen)],d=stat(d1.map((x,i)=>100*(fit(x)-fit(d0[i]))))
     if(mega){writeFileSync(ledger+'.blind',JSON.stringify({fx,d0,d1}));console.log('paired score delta',stat(d1.map((x,i)=>x.score-d0[i].score)))}
     const s=k=>stat(k.map(x=>x.score)).m*100
-    console.log(JSON.stringify({weights:w,defaultScore:+s(d0).toFixed(1),tunedScore:+s(d1).toFixed(1),marginGain:+d.m.toFixed(2),se:+d.se.toFixed(2),adopt:d.m>2*d.se}))}
+    console.log(JSON.stringify({weights:w,baseline:frozen?'frozen copy':'defaults',defaultScore:+s(d0).toFixed(1),tunedScore:+s(d1).toFixed(1),marginGain:+d.m.toFixed(2),se:+d.se.toFixed(2),adopt:d.m>2*d.se}))}
   if(mode==='build'){
     // fleet-list search for one list, the sharp mind flying both sides so only the list differs: <list> <candidates>
     // <pairs> <out.ndjson> [weightsJSON]. Random legal builds race by successive halving (each round the better half

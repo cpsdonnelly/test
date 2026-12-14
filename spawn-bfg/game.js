@@ -3246,7 +3246,7 @@ async function command(s, what) {if(s.cls==='rok87'&&/ahead full/i.test(what)){s
     say(`${who} fails its command check: ${a + b} vs Ld ${ld}`, `the ${c.title} has ${c.rerolls} re-roll${c.rerolls > 1 ? "s" : ""} left`);
     let use;const bossChoice51=!!boss51(s);
     if (isAI(s.team)) { use = mindOf(s.team)==="sharp"&&what!=="BRACE FOR IMPACT" ? sharpReroll(s,retryLd,c.rerolls) : what === "BRACE FOR IMPACT" || ld>=6; await sleep(.5); }
-    else use = await ask({ title: `${who}: ${what} fails, ${a + b} vs Ld ${ld}`, body: `use the ${c.title}'s re-roll? ${c.rerolls} left this battle\nthe second roll stands, even if it's worse`, yes: "RE-ROLL", no: "ACCEPT IT",...(bossChoice51?{alt:"DA BOSS"}:{}) });
+    else use = await ask({ braceTarget:what==="BRACE FOR IMPACT"?s:null, title: `${who}: ${what} fails, ${a + b} vs Ld ${ld}`, body: `use the ${c.title}'s re-roll? ${c.rerolls} left this battle\nthe second roll stands, even if it's worse`, yes: "RE-ROLL", no: "ACCEPT IT",...(bossChoice51?{alt:"DA BOSS"}:{}) });
     if (use==='alt'){
       const toss=await bossTry51(s,what,retryLd,uo.three);if(toss){[a,b]=toss;if(!alive(s))return false;ok=a+b<=retryLd;G.dice=toss.map(v=>({v,hit:ok}))}
     }else if (use) {
@@ -3298,7 +3298,7 @@ async function braceChance(t, by, threat, line) {
   else {
     play("clank", .6, 1.3);
     const byName = by?.name ?? "Torpedoes";
-    want = await ask({ title: line ?? `${byName} ${by?.str !== undefined ? "run at" : "opens fire on"} ${unitName(t)}`,
+    want = await ask({ braceTarget:t, title: line ?? `${byName} ${by?.str !== undefined ? "run at" : "opens fire on"} ${unitName(t)}`,
       body: `${line ? "" : `${threat} dice coming · `}brace: pass 2D6 ≤ ${braceLd43(t)} to save each hit on ${t.rh?"2+ (armour drops to 4+)":"4+"},\nbut half guns until the end of your next turn${sq.length > 1 ? "\nthe whole squadron braces together" : ""}`, yes: "BRACE FOR IMPACT", no: "TAKE THE HITS" });
   }
   if (!want) return;
@@ -5304,9 +5304,11 @@ function sharpFleet(team){const c=(G.sharpF??={})[team];if(c)return c;
       lan:ln/((fp+ln)||1),spd:(ships.reduce((a,q)=>a+(q.speed||0),0)/n-20)/10,rng:(ships.reduce((a,q)=>a+Math.max(0,...q.weapons.map(w=>(w.fp||w.lance)?w.range||0:0)),0)/n-45)/30,
       tor:ships.filter(q=>q.weapons.some(w=>w.torp)).reduce((a,q)=>a+shipPts(q),0)/pts,prow:ships.filter(q=>(q.armorFront||q.armor)>q.armor).reduce((a,q)=>a+shipPts(q),0)/pts}};
   const a=own(team),b=own(1-team),f={...a};for(const k in b)f['e'+k]=b[k];return G.sharpF[team]=f}
-function W(name,team){let v=SHARP[name];if(SHARP_F.some(k=>SHARP[name+'_'+k])){const f=sharpFleet(team);for(const k of SHARP_F)v+=(SHARP[name+'_'+k]||0)*f[k]}
+// each team may fly its own weights (globalThis.bfgSharpT[team], set by the bench to pit tuned weights against a frozen
+// copy); otherwise both read SHARP
+function W(name,team){const S=globalThis.bfgSharpT?.[team]??SHARP;let v=S[name];if(SHARP_F.some(k=>S[name+'_'+k])){const f=sharpFleet(team);for(const k of SHARP_F)v+=(S[name+'_'+k]||0)*f[k]}
   // scenario (#), own faction (@) and enemy faction (!) factors, each learned from the id alone; see below
-  const f=SHARP[name+'@'+sharpFac(team)]||0,e=SHARP[name+'!'+sharpFac(1-team)]||0;
+  const f=S[name+'@'+sharpFac(team)]||0,e=S[name+'!'+sharpFac(1-team)]||0;
   // the scenario multiplier: SHARP[name+'#'+scenario] = x scales this weight by e^x (0 = unchanged), learned per
   // scenario from its id alone, without reading the scenario's rules. The tuner keeps each weight's x summing to zero
   // over the scenarios it plays, so the weight itself is the common factor (geometric mean) across them all
@@ -5314,7 +5316,7 @@ function W(name,team){let v=SHARP[name];if(SHARP_F.some(k=>SHARP[name+'_'+k])){c
   // go negative; every other weight is an amount whose sign the rules fix, scaled by e^x and floored at 0
   // The faction factors work the same way: log W = w + x(scenario) + f(our faction) + e(enemy faction), each factor's
   // offsets constrained by the tuner to sum to zero over the levels it trains on, so w is the common factor of them all.
-  const x=(SHARP[name+'#'+G.scen]||0)+f+e;if(SHARP_SIGNED.includes(name))return v+x;if(x)v*=Math.exp(x);return Math.max(0,v)}
+  const x=(S[name+'#'+G.scen]||0)+f+e;if(SHARP_SIGNED.includes(name))return v+x;if(x)v*=Math.exp(x);return Math.max(0,v)}
 // a side's faction for the sharp weights: the faction of the list it mustered, by musterUnit's own rule (the list's fac,
 // else Imperial or Chaos by the list's side), so allies, support ships and looted hulks don't decide it; else by team
 function sharpFac(team){const c=(G.sharpFac??={})[team];if(c)return c;const L=LISTS[G.sharpLists?.[team]??G.build?.lists?.[team]?.list];
@@ -5659,7 +5661,7 @@ async function aaBattle(){
   for(const team of [G.first,1-G.first]){G.actor=team;await reinforce(team);await mdsStart(team);regroup(team);await facTurn(team);
   for(const q of G.ships)if(q.team===team&&alive(q)&&q.fixed&&!q.lockWith&&!q.fortress&&!ambushed(q)){
     if(q.hp<=2&&G.ships.some(t=>alive(t)&&t.team!==team&&distCm(t,q)<30)&&!G.failed[team]){
-      const brace=isAI(team)?q.hp===1:await ask({title:q.name+' · Incoming fire',body:'Brace now? Half firepower until shared End.',yes:'BRACE',no:'DECLINE'});
+      const brace=isAI(team)?q.hp===1:await ask({braceTarget:q,title:q.name+' · Incoming fire',body:'Brace now? Half firepower until shared End.',yes:'BRACE',no:'DECLINE'});
       if(brace){q.moved=false;await brace54(q);q.moved=true;continue}
     }
     if(!isAI(team)&&!G.failed[team]&&needsLoad46(q)&&!await ask({title:q.name+' · Reload?',body:'Failure stops further special orders this round.',yes:'RELOAD',no:'SKIP'}))continue;
@@ -6363,6 +6365,14 @@ function capitalCourse(s,p,raw){
  return {s,sp,path,h:0,locked:true,straight:true,alternate:raw.valid&&Math.hypot(raw.x-x,raw.z-z)>.001?raw:null};
 }
 function click(p) {
+  // This is an inspection, never a selection or an answer. The attack coroutine owns its original target.
+  if (p && G.prompt?.braceTarget) {
+    const pr=G.prompt, q=G.ships[shipAt(p)];
+    if(q && alive(q) && !q.gone && !!q.low===(tbl==='low')){
+      pr.peek=q;pr.expanded=true;play('click',.55);
+    }else {pr.expanded=false;pr.peek=pr.braceTarget}
+    return;
+  }
   if (!p || G.prompt) return;
   if(G.dockTap){G.dockTap(p);return}
   if(navTap(p))return;
@@ -6984,6 +6994,13 @@ function setupPanels(phone){
  if(p==='scenario'||old==='scenario'||old==null)drawScenario(phone);
 }
 function drawHud() {
+  if(!hud.inspect){
+    for(const key of ['inspect','defender','reaction']){
+      hud[key]=spawn({text:'',style:'display:none',...(key==='reaction'?{scroll:{}}:{press:{}})});
+      globalThis.bfgBoxes.push(hud[key]);
+    }
+  }
+  if(!G.prompt?.braceTarget)for(const key of ['inspect','defender','reaction'])put(hud[key],'style','display:none;');
   const phone = canvas.width < 700 || shallow(), R = "env(safe-area-inset-right)";
   const phaseName0 = { end: "END PHASE", scenario: "CHOOSE THE BATTLE", setup: "FORMATIONS", terrain: "THE BATTLEFIELD", build: "MUSTER YOUR FLEET", intro: "THE WARP OPENS", deploy: "DEPLOYMENT", move: "MOVEMENT", shoot: "SHOOTING", enemy: "CHAOS TURN", ordnance: "ORDNANCE · END PHASE", over: G.result||"BATTLE OVER" }[G.phase], phaseName = G.phase === "enemy" ? (winName(G.actor)+" TURN") : phaseName0;
   const dial45=G.sun&&!RP&&!['intro','build','scenario','over','terrain'].includes(G.phase)?sunDial45(G.sun)+(G.rad?' RAD '+G.rad:'')+(G.flareNow?' FLARE':'')+'  ':'';
@@ -7025,9 +7042,11 @@ function drawHud() {
     put(hud.fleet, "text", phone&&G.auto?`${winName(0)} vs ${winName(1)} · ${G.units.filter(q=>q.placed).length}/${G.units.length} deployed`:`${fleetText(0)}\n\n${fleetText(1)}`);
     put(hud.fleet, "style", `${PLATE} position: absolute; left: calc(env(safe-area-inset-left) + 10px); top: ${phone ? 120 : 90}px; padding: 10px 14px; font-size: ${phone ? 10 : 13}px; line-height: 1.5; white-space: pre; pointer-events: none; opacity: .92;`);
   } else put(hud.fleet, "style", "display: none;");
-  // the ship card
+  // Combat selection must not change while consulting someone else's record.
+  const watch=G.prompt?.braceTarget?G.prompt:null;
   const hasCard=!RP&&s && !s.dead && !s.off && G.phase !== "deploy";
-  if (hasCard && (!phone || helm.show&&!G.prompt&&!G.head)) {
+  if (watch || (hasCard && (!phone || helm.show&&!G.prompt&&!G.head))) {
+    const s=watch?.peek||watch?.braceTarget||G.ships[G.sel];
     const pips = "■".repeat(s.hp) + "□".repeat(Math.max(0,s.maxHp - s.hp)), sq = mates(s), c = G.cmd[s.team];
     const CRIT = { ...alienNames,ldLoss:"permanent −Ld", port: "port guns", starboard: "starboard guns", prow: "prow", dorsal: "dorsal guns", engine: "engine room", fire: "FIRE", thrusters: "thrusters" };
     const dmg = Object.keys(CRIT).filter((k) => s.crit[k]).map((k) => CRIT[k] + (s.crit[k] > 1 ? ` ×${s.crit[k]}` : "")).concat(s.instinct?["INSTINCT: "+s.instinct]:s.control?["SYNAPTIC CONTROL"]:[],s.bridge ? ["bridge smashed"] : [], s.shieldsGone ? ["shields collapsed"] : []);
@@ -7048,8 +7067,26 @@ function drawHud() {
       ...(s.note && !phone ? [s.note] : [])];
     if(G.brief)lines.push(G.brief);if(G.pending?.get(s)?.loss)lines.push(`END PHASE · ${G.pending.get(s).loss} pending damage`);
     if(helm.last67!==s){helm.last67=s;if(hud.card.scroll)hud.card.scroll.y=0}
+    if(watch){
+      const t=watch.braceTarget, shown=watch.expanded;
+      const [ax,ay,aw,ah]=canvas.safeArea, wide=aw>=680||shallow();
+      const x=ax+8,y=ay+6,w=Math.min(wide?Math.floor(aw*.42):aw-16,400);
+      const role=s===t?'UNDER FIRE':s.team===t.team?'FRIENDLY':'ENEMY';
+      const color=s.team?'#edb6ff':'#ffda91';
+      const inspect=hud.inspect;
+      const hurt=!s.escort&&crippled(s)?' · CRIPPLED':'';
+      const armour=facingArmour(s,'front')===s.armor?s.armor+'+':facingArmour(s,'front')+'+ / '+s.armor+'+';
+      const pending=G.pending?.get(s)?.loss;
+      const caption=role+'   ·   '+s.name+hurt;
+      put(inspect,'text',caption+'\nHull '+s.hp+'/'+s.maxHp+'   ·   Shields '+shieldsNow(s)+'/'+s.shields+'   ·   Armour '+armour+'\n'+(pending?'−'+pending+' pending   ·   ':'')+(shown?'▴  Close record':'▾  Ship record')+(s!==t?'   ·   Inspecting':''));
+      put(inspect,'style',PLATE+`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:78px;padding:7px 6px;white-space:pre;text-overflow:ellipsis;overflow:hidden;text-align:center;font:bold ${w<310?12:14}px/20px Georgia;color:${color};border-color:${s.team?'#a24bb8':'#c98a2e'};z-index:21;&:active{filter:brightness(1.3);}`);
+      if(inspect.press.pressed){watch.expanded=!shown;if(shown)watch.peek=t;play('click',.55)}
+      put(hud.card,'text',lines.slice(1).join('\n'));
+      put(hud.card,'style',shown?PLATE+`position:absolute;left:${x}px;top:${y+80}px;width:${w}px;max-width:calc(100% - env(safe-area-inset-right) - 16px);max-height:${Math.max(54,Math.min(430,wide?ah-100:Math.min(ah*.39-86,ah-(watch.alt?394:340))))}px;padding:9px 12px;white-space:pre-wrap;overflow-y:auto;font:14px/20px Georgia;color:#f2e5cd;z-index:20;`:'display:none;');
+    }else{
     put(hud.card, "text", lines.join("\n"));
     put(hud.card, "style", `${PLATE} position: absolute; left: calc(env(safe-area-inset-left) + 10px); ${phone ? shallow()?"top:58px;left:30%;width:41%;max-height:calc(100% - 125px);overflow-y:auto;z-index:5;":"top:172px;width:calc(100% - 70px);max-height:calc(100% - 294px);overflow-y:auto;z-index:4;" : "bottom: 12px"}; padding: 10px 14px; font-size: ${phone ? 11 : 14}px; line-height: 1.45; white-space: pre-wrap; pointer-events: ${phone?"auto":"none"}; border-color: ${s.team ? "#a24bb8" : "#c98a2e"};`);
+    }
   } else put(hud.card, "style", "display: none;");
   setupPanels(phone);
   // AI v AI: how fast the battle runs
@@ -7146,6 +7183,26 @@ function drawHud() {
   panel(G,hud,put,PLATE,turnPath,()=>commitCourse(G.head),hasCard,shown.length,RP?0:mine.length);
   // a question: brace, re-roll, deployment, first turn
   const pr = G.prompt;
+  if(pr?.braceTarget){
+    const [ax,ay,aw,ah]=canvas.safeArea, wide=aw>=680||shallow();
+    const room=Math.min(aw,canvas.width-ax-54),w=Math.min(wide?Math.floor(room*.50):room-12,480), x=Math.floor(wide?ax+room-w-6:ax+(room-w)/2);
+    const t=pr.braceTarget,bottom=ay+ah-8, y=bottom-(pr.alt?104:50);
+    const plate=(x,y,w,h)=>PLATE+`position:absolute;z-index:22;left:${x}px;top:${y}px;width:${w}px;height:${h}px;text-align:center;white-space:pre-wrap;display:flex;align-items:center;justify-content:center;`;
+    const btn=(i)=>plate(x+Math.floor((w+6)/2)*i,y,Math.floor((w-6)/2),50)+`font:bold ${w<360?13:15}px Georgia;letter-spacing:.025em;&:active{filter:brightness(1.32);}`;
+    const tip=(!pr.alt&&pr.yes==="BRACE FOR IMPACT"&&pr.title.endsWith(" on "+unitName(t))?pr.title.slice(0,-unitName(t).length-4):pr.title)+"\n"+pr.body;
+    const n=tip.split('\n').reduce((sum,l)=>sum+Math.max(1,Math.ceil(l.length/Math.max(18,Math.floor((w-22)/7.6)))),0);
+    const h=Math.min(Math.max(56,n*18+15),Math.max(48,y-ay-(wide?58:ah<555?205:242)),146);
+    if(hud.watch!==pr){hud.watch=pr;hud.reaction.scroll.y=0;hud.card.scroll.y=0}
+    put(hud.banner,'style','display:none;');put(hud.ask,'style','display:none;');
+    put(hud.defender,'text',(pr.peek&&pr.peek!==t?'↩  ':'')+'Defending  ·  '+t.name+'   '+t.hp+'/'+t.maxHp);
+    put(hud.defender,'style',plate(x,y-h-54,w,48)+`font:bold 15px Georgia;color:#ffda91;&:active{filter:brightness(1.3);}`);
+    if(hud.defender.press.pressed){pr.peek=t;pr.expanded=true;play('click',.6)}
+    put(hud.reaction,'text',tip);
+    put(hud.reaction,'style',plate(x,y-h-5,w,h)+'display:block;overflow-y:auto;font:14px/18px Georgia;padding:5px 8px;');
+    put(hud.yes,'text',pr.yes+kb('Y'));put(hud.yes,'style',btn(0)+'color:#a9e0ff;border-color:#78acc9;');
+    put(hud.no,'text',pr.no+kb('N'));put(hud.no,'style',btn(1)+'color:#ffc482;');
+    put(hud.alt,'text',pr.alt?pr.alt+kb('X'):'');put(hud.alt,'style',pr.alt?plate(x,y+54,w,50)+'font:bold 14px Georgia;color:#edbcff;':'display:none;');
+  }else{
   const msg=pr?`${pr.title}\n${pr.body}`:"";
   const wrapped=phone?msg.split("\n").map(line=>line.split(" ").reduce((a,w)=>{if((a.at(-1)+" "+w).length>Math.floor((canvas.width-100)/6.2))a.push(w);else a[a.length-1]+=(a.at(-1)?" ":"")+w;return a},[""]).join("\n")).join("\n"):msg;
   put(hud.ask, "text", wrapped);
@@ -7155,16 +7212,17 @@ function drawHud() {
   put(hud.yes, "text", pr ? (pr.yes ?? "") + kb("Y") : ""); put(hud.yes, "style", bs("right: calc(50% + 8px)") + " color: #9fd8ff;");
   put(hud.no, "text", pr ? (pr.no ?? "") + kb("N") : ""); put(hud.no, "style", bs("left: calc(50% + 8px)") + " color: #ffb35a;");
   put(hud.alt, "text", pr?.alt ? pr.alt + kb("X") : ""); put(hud.alt, "style", pr?.alt ? bs("left: 50%; transform: translate(-50%, 54px)") + " color: #e9b8f2;" : "display: none;");
+  }
   if (pr && (hud.yes.press.pressed || KP("yes"))) { play("click", .7); pr.res(true); } else if (pr && (hud.no.press.pressed || KP("no"))) { play("click", .7); pr.res(false); } else if (pr?.alt && (hud.alt.press.pressed || KP("alt"))) { play("click", .7); pr.res("alt"); }
   // the keyboard: a key list on H, a small tip
-  const desk = !phone && !pointer.touch;
+  const desk = !phone && !pointer.touch && !watch;
   put(hud.keys, "text", desk && showKeys ? KEYS_TEXT : "");
   put(hud.keys, "style", desk && showKeys ? `${PLATE} position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 22px; font-size: 14px; line-height: 1.6; white-space: pre; pointer-events: none; z-index: 5; &::first-line { color: #ffd23f; font-weight: 700; letter-spacing: .1em; }` : "display: none;");
   put(hud.keyTip, "text", desk && !showKeys ? "H · keys" : "");
   put(hud.keyTip, "style", desk && !showKeys && G.phase !== "intro" ? `position: absolute; left: calc(env(safe-area-inset-left) + 14px); top: 44px; font: 11px Georgia, serif; color: #8f8296; pointer-events: none; letter-spacing: .08em;` : "display: none;");
   // sundial: a stone dial, a shadow creeping round as the turns pass
   const DD = phone ? 70 : 96, top = phone ? 78 : 12, rx = `calc(${R} + ${phone ? 10 : 70}px)`;
-  const noDial = phone;
+  const noDial = phone || !!watch;
   put(hud.dial, "style", noDial ? "display: none;" : `position: absolute; top: ${top}px; right: ${rx}; width: ${DD}px; height: ${DD}px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #b7ab95, #7b705f 60%, #4a4237); border: 3px solid #3a3229; box-shadow: 0 4px 14px rgba(0,0,0,.7), inset 0 0 12px rgba(0,0,0,.5); pointer-events: none;`);
   const TT8 = SC().turns || 8, left = SC().turns ? Math.max(0, TT8 - G.turn + (G.phase === "over" ? 0 : 1)) : G.turn, ang = SC().turns ? -90 + (1 - left / TT8) * 300 + 30 : -90 + ((G.turn % 8) / 8) * 300 + 30;
   put(hud.shadow, "style", noDial ? "display: none;" : `position: absolute; top: ${top + DD / 2 - 3}px; right: calc(${rx} + ${DD / 2}px); width: ${DD * .42}px; height: 6px; background: linear-gradient(90deg, rgba(20,14,10,.85), rgba(20,14,10,0)); transform-origin: 100% 50%; transform: rotate(${ang + 180}deg); border-radius: 3px; pointer-events: none; transition: transform 1.2s;`);
@@ -7173,14 +7231,14 @@ function drawHud() {
   hud.marks.forEach((m, i) => { const TURNS = SC().turns || 8, a = (-90 + 30 + (i / TURNS) * 300) * Math.PI / 180, r = DD / 2 - 9, cx = DD / 2 + Math.cos(a) * r, cy = DD / 2 + Math.sin(a) * r, past = !SC().turns || i < TURNS - left; put(m, "style", noDial || i >= TURNS ? "display: none;" : `position: absolute; top: ${top + cy - 3}px; right: calc(${rx} + ${DD - cx - 3}px); width: 6px; height: 6px; border-radius: 50%; background: ${past ? "#3a3229" : "#ffd23f"}; pointer-events: none;`); });
   // the log
   let logY = (phone ? (!RP&&/^(deploy|move|shoot|enemy|ordnance|end)$/.test(G.phase)?108:70) : 16) + (RP ? (phone ? 92 : 84) : 0);
-  hud.log.forEach((b, i) => { const l = (G.phase==="over"||G.appeals||G.phase==="scenario"||phone&&(G.phase==="build"||G.phase==="terrain"&&["setup","review"].includes(G.ter?.step))||phone&&!G.auto&&(G.prompt||/move|shoot|deploy/.test(G.phase)&&!G.busy))&&!RP?null:(RP ? RP.log : G.log)[i]; if(!l){put(b,"style","display:none;");return;} const bottom = logY; if (l) logY += (Math.ceil((l.line.length + 4) / (phone ? 48 : 90)) + (l.sub ? Math.ceil(l.sub.length / (phone ? 52 : 100)) : 0)) * (i ? 17 : 19) + 8; put(b, "text", l ? `${l.line}${l.sub ? `\n${l.sub}` : ""}` : ""); put(b, "style", `position: absolute; left: ${phone ? "10px" : "50%"}; ${phone ? (RP ? "right: calc(env(safe-area-inset-right) + 56px);" : "right: 10px;") : "transform: translateX(-50%);"} bottom: ${bottom}px; max-width: ${phone ? "none" : "760px"}; width: ${phone ? "auto" : "760px"}; font: ${i ? "13px" : "bold 15px"} Georgia, serif; color: ${i ? "#b8aa98" : "#f6ead2"}; text-align: center; white-space: pre-wrap; text-shadow: 0 1px 3px #000, 0 0 8px #000; pointer-events: none; opacity: ${l ? 1 - i * .3 : 0}; display: ${(phone && i) || i > 1 ? "none" : "block"};`); });
+  hud.log.forEach((b, i) => { const l = (watch||G.phase==="over"||G.appeals||G.phase==="scenario"||phone&&(G.phase==="build"||G.phase==="terrain"&&["setup","review"].includes(G.ter?.step))||phone&&!G.auto&&(G.prompt||/move|shoot|deploy/.test(G.phase)&&!G.busy))&&!RP?null:(RP ? RP.log : G.log)[i]; if(!l){put(b,"style","display:none;");return;} const bottom = logY; if (l) logY += (Math.ceil((l.line.length + 4) / (phone ? 48 : 90)) + (l.sub ? Math.ceil(l.sub.length / (phone ? 52 : 100)) : 0)) * (i ? 17 : 19) + 8; put(b, "text", l ? `${l.line}${l.sub ? `\n${l.sub}` : ""}` : ""); put(b, "style", `position: absolute; left: ${phone ? "10px" : "50%"}; ${phone ? (RP ? "right: calc(env(safe-area-inset-right) + 56px);" : "right: 10px;") : "transform: translateX(-50%);"} bottom: ${bottom}px; max-width: ${phone ? "none" : "760px"}; width: ${phone ? "auto" : "760px"}; font: ${i ? "13px" : "bold 15px"} Georgia, serif; color: ${i ? "#b8aa98" : "#f6ead2"}; text-align: center; white-space: pre-wrap; text-shadow: 0 1px 3px #000, 0 0 8px #000; pointer-events: none; opacity: ${l ? 1 - i * .3 : 0}; display: ${(phone && i) || i > 1 ? "none" : "block"};`); });
   // the dice tray: the last roll, hits in sulfur yellow
   const n = G.dice.length, size = phone ? (n > 14 ? 13 : 18) : (n > 24 ? 18 : 26), age = clock - (G.log[0]?.at ?? 0);
   while(hud.dice.length<Math.min(40,G.dice?.length||0)){
     const die=spawn({text:'',style:'display:none'});hud.dice.push(die);globalThis.bfgBoxes.push(die);
   }
   hud.dice.forEach((b, i) => {
-    const d = G.dice[i]; if (G.phase==="over" || !d || age > 7 || phone&&(!G.busy||G.prompt)) { put(b, "style", "display: none;"); return; }
+    const d = G.dice[i]; if (watch || G.phase==="over" || !d || age > 7 || phone&&(!G.busy||G.prompt)) { put(b, "style", "display: none;"); return; }
     put(b, "text", String(d.v));
     put(b, "style", `position: absolute; bottom: ${(phone ? 112 : 150)}px; left: calc(50% + ${(i - n / 2) * (size + 4)}px); width: ${size}px; height: ${size}px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font: 800 ${size * .6}px Georgia, serif; background: ${d.hit ? "#ffd23f" : "#3b2f42"}; color: ${d.hit ? "#2a1634" : "#a899b0"}; border: 2px solid ${d.lance ? "#ff7a2a" : "#1a1220"}; box-shadow: 0 2px 4px #000; pointer-events: none;`);
   });
@@ -7245,7 +7303,7 @@ function writeMarks() {
   for (let i = 0; i < 40; i++) {
     const q = G.ships[i], o = 32 + i * 4;
     if (!q || !onTable(q) || q.arrive) { marks[o + 2] = -1; continue; }
-    let st = 0; if (i === G.sel) st = 1;
+    let st = 0; if (G.prompt?.braceTarget ? q===G.prompt.braceTarget : i === G.sel) st = 1;
     else if (G.phase === "shoot" && s && s.team === 0 && (q.team === 1||ownWreck67(s,q)) && canHit(s, q)) st = 2;
     else if (q.dead || (G.phase === "move" && q.team === 0 && q.moved)) st = 3;
     marks.set([q.x, q.z, q.team + q.base, st], o);
@@ -7584,7 +7642,7 @@ const frame = (now, dt) => {
     pinchGap=gap;dragged=true;
   }else pinchGap=0;
   if (pointer.down && dragged&&!pinchGap) { const m = view.at.y * 1.0 / canvas.height, rx = Math.cos(yaw), rz = -Math.sin(yaw), ux = Math.sin(yaw), uz = Math.cos(yaw), ddx = pointer.dx || 0, ddy = (pointer.dy || 0) * 1.6; cam.x -= (rx * ddx + ux * ddy) * m; cam.z -= (rz * ddx + uz * ddy) * m; cam.x = Math.max(-TBL_HW(), Math.min(TBL_HW(), cam.x)); cam.z = Math.max(-HD - 1, Math.min(HD + 1, cam.z)); }
-  if (!pointer.down && wasDown && downAt && !dragged && (/deploy|move|shoot|terrain/.test(G.phase) || G.riftPick || G.tbAim || G.nav)) click(p);
+  if (!pointer.down && wasDown && downAt && !dragged && (G.prompt?.braceTarget || /deploy|move|shoot|terrain/.test(G.phase) || G.riftPick || G.tbAim || G.nav)) click(p);
   if (!pointer.down) downAt = null;
   wasDown = pointer.down;
   if(G.head&&!G.busy&&!G.prompt){if(KP("port"))trimHeading(G.head,-5,turnPath);if(KP("star"))trimHeading(G.head,5,turnPath)}
@@ -7608,7 +7666,7 @@ const frame = (now, dt) => {
   }
   if(!RP&&REC?.final&&!REC.film&&G.phase==='over'&&!globalThis.bfgBench?.left)capture(REC,G,SC().name,winName(0)+' vs '+winName(1));
   replayFrame(dt); chartTouch();archive(G,REC,!!RP,watchFilm,put,KP,(canvas.width<700||shallow())&&!G.appeals?hud.speed:null);
-  if(globalThis.bfgTest?.G!==G||globalThis.bfgTest?.fit55!==fit55)globalThis.bfgTest = {addBlast,nextShip,rerollOK,daemonMove66,contest66,initiative66,double66,readyFleet66,port65,portPoints65,clash63,launchHazard63,passes63,stores63,install63,torpCost,salvo63,bombard63,filterField63,return63,divides63,commandMenu,runs61,approach61,status58,torpReady,fitDeck45,fitMines46,profile57,fit55,warp55,petition55,brace54,service54,close54,quiet53,canBoard,grounded,fixedReload,focus52,command,boss51,discipline51,bossTry51,novaPick50,dockBonus49,clearBlasts,column50,gunDice,canLeave50,followExit50,disengageTests,dock,reinforce,finish,raidCrit48,split48,arcs48,free48,eligible34,registry31,barrier47,clouds47,marked47,ordReach,priorityOK,facTurn,nodeLd47,targets47,link47,mineN46,huntMines,needsLoad46,range45,flareOrd45,disengageLd,SUNWARD,sunward,sunDial45,shipPts,cmdOf,fitProfile,ammo,mob44,stage43,complete43,reset43,braceLd43,order43,stepPath43,sailAspect,band42,cover41,bestMoves,evThreat,evShot,thinArmour,facingArmour,tracked,flak,allies34,labels34,stash33,resume33,escortSkill30,premium29,saveService,loadLog,trim27,bind27,ready27,fleetLoss27,registerShip,restore26,appeals25,withdraw24,return24,hullLoss,hurt,docks23,repairs23,scars23,select22,assigned22,origin18,combined18,recallFlight,masked8,approach8,pain7,greed7,raid7,mdsFire,shadowNeed,mark5,voiceOf,maul5,lay5,nightmare,nightLocked,ownerFleet,launchOrder,flightLimit,bayN,prepareCraft,ownerOrks,boardStrength,take4,treasureOwner,mission4,score4,appealStep,raidMod,raidV,crewRoll,troop,loot,flySpeed,reservePool,checkReserve,plotStart,plotEnd,thrustDice,records,fleetOf,aftermath,prototypeRoll,upOrder,output,impaired,battery,speedM,cmdLd,canOrder,scanEcho,revealEcho,batteryVoice,starPulse,voiceOf,pylons,inBlast,raidSaved,instinct,hiveOrders,hivePath,disabled,shieldsNow,ldNow,applyUps,UPS,LISTS,startReplay,recTick,afterDamage,explode,advise,navWait,settleBoards,lockBoard,ageMissiles,redirectWing,recordFlight,flightContacts,shipMeetsWaves,orphanPatrol,dogfight,intercept,trackingKey,separateStopped,roundRanks,activationPass,releaseTB,upWhy, splitFlights, settleAA,aaBattle, defenceOptions,defend,musterUnit,bombing,flak,mineStrike,joinPatrol,torpAttack, setTbl, climbOut, mkPath, LO, landOrBurn, doctrine, baysOf, defenceShop, steerSalvo, moveSalvo, ordnancePhase, teleports, canPort, portTargets, buildWhy, defaultBuild, aiBuild, buildPts, ramHit, boardFight, declareBoard, declareRam, launchCraft, moveWave, attackRun, fireAtOrd, PRESETS, G, pieceOK, addPiece, makePiece, terr, riftTest, rockTest, turnStart, blocked, click, novaFire, novaAim, novaReady, endTurn, endMovement, giveOrder, pathFor, moveShip, fire, catastrophe, critRoll, applyHits, endPhase, drift, vp, moveRules, layout, placeUnit, launch, torpAim, torpGroup, undoMove, canHit, crewFor, mates, unitLd, cmdLd };
+  if(globalThis.bfgTest?.G!==G||globalThis.bfgTest?.fit55!==fit55)globalThis.bfgTest = {braceChance,addBlast,nextShip,rerollOK,daemonMove66,contest66,initiative66,double66,readyFleet66,port65,portPoints65,clash63,launchHazard63,passes63,stores63,install63,torpCost,salvo63,bombard63,filterField63,return63,divides63,commandMenu,runs61,approach61,status58,torpReady,fitDeck45,fitMines46,profile57,fit55,warp55,petition55,brace54,service54,close54,quiet53,canBoard,grounded,fixedReload,focus52,command,boss51,discipline51,bossTry51,novaPick50,dockBonus49,clearBlasts,column50,gunDice,canLeave50,followExit50,disengageTests,dock,reinforce,finish,raidCrit48,split48,arcs48,free48,eligible34,registry31,barrier47,clouds47,marked47,ordReach,priorityOK,facTurn,nodeLd47,targets47,link47,mineN46,huntMines,needsLoad46,range45,flareOrd45,disengageLd,SUNWARD,sunward,sunDial45,shipPts,cmdOf,fitProfile,ammo,mob44,stage43,complete43,reset43,braceLd43,order43,stepPath43,sailAspect,band42,cover41,bestMoves,evThreat,evShot,thinArmour,facingArmour,tracked,flak,allies34,labels34,stash33,resume33,escortSkill30,premium29,saveService,loadLog,trim27,bind27,ready27,fleetLoss27,registerShip,restore26,appeals25,withdraw24,return24,hullLoss,hurt,docks23,repairs23,scars23,select22,assigned22,origin18,combined18,recallFlight,masked8,approach8,pain7,greed7,raid7,mdsFire,shadowNeed,mark5,voiceOf,maul5,lay5,nightmare,nightLocked,ownerFleet,launchOrder,flightLimit,bayN,prepareCraft,ownerOrks,boardStrength,take4,treasureOwner,mission4,score4,appealStep,raidMod,raidV,crewRoll,troop,loot,flySpeed,reservePool,checkReserve,plotStart,plotEnd,thrustDice,records,fleetOf,aftermath,prototypeRoll,upOrder,output,impaired,battery,speedM,cmdLd,canOrder,scanEcho,revealEcho,batteryVoice,starPulse,voiceOf,pylons,inBlast,raidSaved,instinct,hiveOrders,hivePath,disabled,shieldsNow,ldNow,applyUps,UPS,LISTS,startReplay,recTick,afterDamage,explode,advise,navWait,settleBoards,lockBoard,ageMissiles,redirectWing,recordFlight,flightContacts,shipMeetsWaves,orphanPatrol,dogfight,intercept,trackingKey,separateStopped,roundRanks,activationPass,releaseTB,upWhy, splitFlights, settleAA,aaBattle, defenceOptions,defend,musterUnit,bombing,flak,mineStrike,joinPatrol,torpAttack, setTbl, climbOut, mkPath, LO, landOrBurn, doctrine, baysOf, defenceShop, steerSalvo, moveSalvo, ordnancePhase, teleports, canPort, portTargets, buildWhy, defaultBuild, aiBuild, buildPts, ramHit, boardFight, declareBoard, declareRam, launchCraft, moveWave, attackRun, fireAtOrd, PRESETS, G, pieceOK, addPiece, makePiece, terr, riftTest, rockTest, turnStart, blocked, click, novaFire, novaAim, novaReady, endTurn, endMovement, giveOrder, pathFor, moveShip, fire, catastrophe, critRoll, applyHits, endPhase, drift, vp, moveRules, layout, placeUnit, launch, torpAim, torpGroup, undoMove, canHit, crewFor, mates, unitLd, cmdLd };
 };
 globalThis.bfgLive = frame;
 on("frame", frame);
