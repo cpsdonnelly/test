@@ -1,11 +1,11 @@
 // the keyboard: every press of the battle has its own key (game.js reads these on the player's thing)
-export const schema = {port:"button",star:"button",aux0:"button",aux1:"button",aux2:"button",aux3:"button",aux4:"button",
+export const schema = {deck:"button",prior:"button",more:"button",port:"button",star:"button",aux0:"button",aux1:"button",aux2:"button",aux3:"button",aux4:"button",
   go: "button", undo: "button", torp: "button", craft: "button", combine: "button", dis: "button", board: "button", orbit: "button",
   yes: "button", no: "button", alt: "button", menu: "button", speed: "button", next: "button", help: "button", zin: "button", zout: "button",
   o1: "button", o2: "button", o3: "button", o4: "button", o5: "button", o6: "button", pl: "button", pr: "button", pf: "button", pb: "button", tbl: "button", rp: "button",
 };
 export const local = true;
-export const starts = {port:"BracketLeft",star:"BracketRight",aux0:"Digit7",aux1:"Digit8",aux2:"Digit9",aux3:"Digit0",aux4:"KeyI",
+export const starts = {deck:"KeyK",prior:"PageUp",more:"PageDown",port:"BracketLeft",star:"BracketRight",aux0:"Digit7",aux1:"Digit8",aux2:"Digit9",aux3:"Digit0",aux4:"KeyI",
   go: ["Space", "Enter", "NumpadEnter"], undo: ["KeyZ", "Backspace"], torp: "KeyT", craft: "KeyL", combine: "KeyC", dis: "KeyG", board: "KeyB", orbit: "KeyO",
   yes: "KeyY", no: "KeyN", alt: "KeyX", menu: ["Escape", "KeyM"], speed: "KeyF", next: ["KeyR", "Period"], help: ["KeyH", "Slash"], zin: ["KeyE", "Equal", "NumpadAdd"], zout: ["KeyQ", "Minus", "NumpadSubtract"],
   o1: "Digit1", o2: "Digit2", o3: "Digit3", o4: "Digit4", o5: "Digit5", o6: "Digit6",

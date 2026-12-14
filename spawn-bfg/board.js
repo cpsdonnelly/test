@@ -208,12 +208,25 @@ fn fragment(c: VertexOutput) -> vec4f {
   if(ac.w>0.){
     let d=p-ac.xy;let r=length(d);let angle=atan2(dot(d,vec2f(cos(ac.z),-sin(ac.z))),dot(d,vec2f(-sin(ac.z),-cos(ac.z))));
     let reach=marks[6][arcOf(angle)];
-    if(reach>0. && r<=reach+.02){col+=ice*(.1+.85*ring(r,reach,.027)+.6*smoothstep(.035,0.,abs(cos(2.*angle))*r));}
+    if(reach>0. && r<=reach+.02){col+=ice*(.1+.85*ring(r,reach,.027)+.75*smoothstep(.056,0.,abs(cos(2.*angle))*r));}
+    // This compass is attached to the planned prow, even for equal range on all bearings.
+    if(ac.w>1.5){
+      let along=dot(d,vec2f(-sin(ac.z),-cos(ac.z)));
+      let side=abs(dot(d,vec2f(cos(ac.z),-sin(ac.z))));
+      let stem=length(vec2f(side,along-clamp(along,0.,.7)));
+      let arrow=abs(along+.98*side-.73);
+      col+=vec3f(.31,.96,1.)*(.78*ring(r,.29,.035)+1.4*smoothstep(.041,.012,stem)+1.5*smoothstep(.054,.015,arrow)*smoothstep(.21,.16,side));
+    }
   }
   let ln=marks[48];let delta=ln.zw-ln.xy;let l2=dot(delta,delta);
   if(l2>.00001){let v=p-ln.xy;let k=clamp(dot(v,delta)/l2,0.,1.);col+=ice*(ring(distance(p,ln.zw),.18,.04)+smoothstep(.032,0.,length(v-delta*k)));}
   let wv=marks[49];if(wv.w>0.){col+=ice*(ring(distance(p,wv.xy),wv.z,.03)+ring(distance(p,wv.xy),.21,.045));}
-  for(var j=56;j<62;j++){let g=marks[j];if(g.w>0.){let v=p-g.xy;let f=vec2f(-sin(g.z),-cos(g.z));let h=dot(v,f);col+=ice*(ring(length(v),g.w,.035)+.72*smoothstep(.09,0.,length(v-f*h)+abs(h-.05)*.28));}}
+  for(var j=56;j<62;j++){let g=marks[j];if(g.w<0.){
+    let activeLeg=g.w< -9.;let len=-g.w-select(1.,11.,activeLeg);
+    let vec=p-g.xy;let dir=vec2f(-sin(g.z),-cos(g.z));
+    let stroke=length(vec-dir*clamp(dot(vec,dir),0.,len));
+    col+=select(ice,vec3f(1.,.62,.09),activeLeg)*(.93*smoothstep(.036,.009,stroke)+ring(length(vec-dir*len),.117,.029));
+  }else if(g.w>0.){let v=p-g.xy;let f=vec2f(-sin(g.z),-cos(g.z));let h=dot(v,f);col+=ice*(ring(length(v),g.w,.035)+.72*smoothstep(.09,0.,length(v-f*h)+abs(h-.05)*.28));}}
   return vec4f(col, 1.);
 }
 `;

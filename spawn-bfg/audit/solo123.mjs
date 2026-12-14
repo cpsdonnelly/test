@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+const ship=(team,x)=>{const u={team,ships:[],pts:200},s={tag:{},team,x,z:0,unit:u,base:.16,cls:'lunar',pts:200,faction:'imperial',name:'ship',hp:8,maxHp:8,ups:[],upUsed:{},crit:{fire:0,engine:2},bridge:false,ld:9,shields:2,weapons:[]};u.ships.push(s);g.ships.push(s);g.units.push(u);return s}
+const p=ship(0,0),q=ship(1,0);q.z=-.2;p.yaw=0;p.ld=7;g.undiv=[];g.actor=0;const w={arc:'front',lance:1,range:30},shot=[{m:p,w}],t={team:1,x:0,z:-2};for(const [z,team,roll,want] of [[-1,1,.99,0],[-1,1,.01,1],[1,1,.99,1],[-1,0,.99,1],[-2,1,.99,1]]){g.turn++;Math.random=()=>roll;const res=await a.priorityOK(p,t,shot,[t,{team,x:0,z}]);assert.equal(res.length,want)}console.log('5 solo priority cases OK');Object.assign(p,{cls:'cobra',escort:true,pts:30,weapons:a.CLASSES.cobra.weapons.map(w=>({...w}))});a.applyUps(p,['array83']);a.fitProfile(p);assert.equal(p.weapons.length,1);assert.equal(p.weapons[0].torp,2);assert.equal(p.pts,30);assert.equal(a.cmdLd(p),7);q.order='lock';assert.equal(a.cmdLd(p),9);console.log('Cobra sensor fit OK')

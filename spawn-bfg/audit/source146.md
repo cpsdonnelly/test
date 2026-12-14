@@ -1,0 +1,7 @@
+# Two source gaps · 14 December 2026
+
+Rechecked PDF images, adjacent pages and native text. Both problems are present in print, not just lost in extraction. These are blueprint amendments only, no rules adopted.
+
+**33 · Looting the Hulk B** — [Warp Rift 28, PDF 18–19](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf). Checked 17–21 and searched the issue for the numbered areas. There is no colour key map on those pages. The small guarding force within 20 cm includes a ship boarding in contact; the rest occupy 1–3, at least 60 cm from area 4; attackers use 5 at least 40 cm away. No evidence of zone shapes. Next article starts on 20. Keep only the distance study, not a fabricated layout.
+
+**109 · The Longest Travel** — [Book of Nemesis PDF 52–53](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf). Checked 51–54. The passage diagram exists. 45 cm from both long edges constrains Tau entry, not Eldar marker positions. The printed first column continues at top right. The promise of placement instructions runs immediately into voluntary activation. The re-fight page has fleet substitutions, then Recon in Force begins. No printed placement distance or facing here. **Correction:** D6 dummy contacts are optional, not required. One voluntary activation at start of Eldar movement, up to two if any Tau ship uses special orders. No inferred deployment for revealed contacts.

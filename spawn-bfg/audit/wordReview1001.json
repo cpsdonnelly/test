@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-14",
+ "review": "/cdn/value.db3d603912eba0c0119c3e535d6f8701d7fcd717786830b886474615d3cfb8d9.pdf",
+ "priority": "/cdn/value.b79ce1fea5449ddf75eeb05cf30a0c852b51716dba8308cc75378dc8b66b83b1.md",
+ "training": "/cdn/value.147f57664f67cec023660b37a9699f3233d2a9daff8e171617579b808c7ae736.md",
+ "rule": "Review copy only. Preserve original text and old drawings in the source series. For the latest comparisons read words1, words45, words89, words133 and words175 by sheet [finding,alignment,caution], then use the revisions below in preference. Findings count the previous drawings, not new rulings. A gap may be an external dependency. All unprinted placements are examples, never approved by these notes. 90 is a caution about interpreting the ship silhouette, not an additional correction.",
+ "revisions": {
+  "tv-points-of-interest": {
+   "sheet": 38,
+   "status": "gap",
+   "mapAndText": "Both pictures show seven contacts. Four equal 45 cm spans put the SECOND of the three middle-row points halfway across, not the third as the setup summary claims.",
+   "gapOrAssumption": "The 60 cm drop starts below the 15 cm band. Centring that row requires 150 cm total depth, not stated. Upper and lower pairs sit 20 cm off it; their horizontal offset is unspecified.",
+   "revision": "Read the centre as the middle of three, not the rightmost. The 60 cm line starts at the inside of the 15 cm strip. A 150 cm depth would reconcile the vertical labels, not a printed table size.",
+   "priorIssue": null,
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf",
+   "pages": "Tactica Voidis, printed p.74 (PDF p.75), scenario 43",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-points-of-interest.md",
+   "approved": false
+  },
+  "tv-star-fort-assault": {
+   "sheet": 46,
+   "status": "conflict",
+   "mapAndText": "Both panels put the fort centrally and mirror the two 30 cm deep corner zones, facing right in A and left in B.",
+   "gapOrAssumption": "The setup summary says 60 cm between zones. In both print and archive the 60 runs horizontally across zone 1, not vertically between them. No board length follows.",
+   "revision": "Corrected reading: the 60 cm arrow is horizontal across zone 1. The 30 cm arrows measure each zone depth. The space between zones has no printed dimension.",
+   "priorIssue": "Prior extract vs printed arrow",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf",
+   "pages": "Tactica Voidis, printed p.83 (PDF p.84), scenario 50",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-star-fort-assault.md",
+   "approved": false
+  },
+  "wr-battle-of-srinagar": {
+   "sheet": 57,
+   "status": "consistent",
+   "mapAndText": "Top and left are sunward, bottom 1–3 or right 4–6. The redraw’s 30 cm dimension reaches the edge and includes the 15 cm strip. The print label is partly obscured; use the written 30 cm rule.",
+   "gapOrAssumption": "The proof note’s separate 20 cm gap is unsupported. Defenders must be over 30 cm from every edge. Place Cantatum Bellum last between planet and attackers, at least 15 cm from them.",
+   "revision": "Withdraw the separate 20 cm gap from my earlier note. The outer dimension is 30 cm to the table edge; 15 cm marks the attacker strip within it.",
+   "priorIssue": null,
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift48.pdf",
+   "pages": "PDF p. 27 (printed 27); the Campaign article on PDF p.28 is a separate entry (not catalogued here)",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-battle-of-srinagar.md",
+   "approved": false
+  },
+  "fm01-pursuit-at-resvar-six": {
+   "sheet": 90,
+   "status": "conflict",
+   "mapAndText": "Both pictures put the attacker in a 15 cm strip on the left and the Tau edge opposite, as required.",
+   "gapOrAssumption": "The silhouette appears to face left; prose says away. The 60 cm dimension starts at the inner strip line, but the written maximum is from the table edge. The dimension arrow is not a heading.",
+   "revision": null,
+   "priorIssue": "Heading and distance origin",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Magazine/Fanatic%20Magazine%2001%20Damocles%20Gulf%20Crusade.pdf",
+   "pages": "Fanatic Magazine 1, PDF p.1-2",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-pursuit-at-resvar-six.md",
+   "approved": false
+  },
+  "fo27-surprise-at-lachlon-ii": {
+   "sheet": 98,
+   "status": "conflict",
+   "mapAndText": "The two western 15 cm zones and the port between southwest moons fit the deployment and docking story.",
+   "gapOrAssumption": "The sketch belt starts 15 cm below the northwest corner and extends just 48 cm, not at least half the 120 cm depth from the corner. The planet symbol also floats clear of both required edges.",
+   "revision": "The planet now touches north and east. The northwest belt reaches halfway south. Moon locations are illustrative 30 and 60 cm offsets southwest, with the port at their midpoint. Roll actual positions. Example planet diameter 16 cm and belt width 15 cm.",
+   "priorIssue": "Revised drawing • old issue below",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/27salii%20Scenario%20Suprise%20at%20Lachlon%20II.pdf",
+   "pages": "Fanatic Online file 27salii, PDF p.1-3",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo27-surprise-at-lachlon-ii.md",
+   "approved": false
+  },
+  "wr-take-the-stations": {
+   "sheet": 99,
+   "status": "conflict",
+   "mapAndText": "The world sits 60 cm from two edges. Raid and Navy enter from the nearer and farther short edges respectively.",
+   "gapOrAssumption": "The sketch places Dock at (117,102), outside field II (120–155, 106–120), not inside near the middle of its planet-facing edge. The field starts 30 cm from mid-edge, not 40. Curves are missing.",
+   "revision": "Dock now inside the second curved field, near the middle of its inward edge. It starts 40 cm from the long-edge midpoint. The bend, widths, side choices and planet size are examples; field lengths 25 and 35 are labels, not measurable curves.",
+   "priorIssue": "Revised drawing • old issue below",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf",
+   "pages": "PDF p. 23-24",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-take-the-stations.md",
+   "approved": false
+  },
+  "m14-cerberus-3-hold-the-line": {
+   "sheet": 133,
+   "status": "conflict",
+   "mapAndText": "Print and archive agree on the halfway limit for the attacker's 10 cm extensions along both long edges and show a 30 cm gap behind the defenders.",
+   "gapOrAssumption": "The setup extract instead puts a 50 cm block against the edge. That is a disputed image reading, not a printed depth rule. Keep the gap and the 20 cm ship spacing distinct.",
+   "revision": "Use the 30 cm rear gap in the picture. The old reading of a 50 cm deep area flush to the edge is withdrawn. There is no stated numeric depth for the block.",
+   "priorIssue": "Prior extract vs rear clearance",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2014.pdf",
+   "pages": "Magazine 14, printed p.23-26 (PDF p.25-28)",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-3-hold-the-line.md",
+   "approved": false
+  },
+  "m01-corribra-4": {
+   "sheet": 157,
+   "status": "conflict",
+   "mapAndText": "The minimum 30 × 15 cm field, hidden ship and 30 cm Navy strip fit the setup. My previous sketch also showed a dotted circle 15 cm from the field centre.",
+   "gapOrAssumption": "The trigger is within 15 cm of the field at Imperial turn end, not explicitly its centre. The circle misses even the rectangle's corners. Clarify the reference before drawing a trigger boundary.",
+   "revision": "Removed my centre-based circle. The 15 cm check refers to the field. No substitute boundary or starting ship marker assumed. Bottom selected for the Imperial edge; field drawn at minimum size.",
+   "priorIssue": "Revised drawing • old issue below",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf",
+   "pages": "Magazine 1, printed p.40-41 (PDF p.42-43)",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md",
+   "approved": false
+  },
+  "nem-line-gehenna": {
+   "sheet": 164,
+   "status": "conflict",
+   "mapAndText": "Print and archive show 20 cm between defence bands, 15 cm across the first line and 65 cm from the second band's right edge to the attacker.",
+   "gapOrAssumption": "The setup summary makes 20 cm a zone width and 65 cm a gap after the first line. Neither matches the arrows. Locate Planetary Orbit before using the minimum or judging Hulk entry.",
+   "revision": "The 20 cm gap comes before the 15 cm first line. Both lie within the longer 65 cm span. The prose refers to Planetary Orbit; its precise reference is still needed.",
+   "priorIssue": "Prior extract vs three arrows",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf",
+   "pages": "printed p.43 (PDF p.45)",
+   "extract": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-line-gehenna.md",
+   "approved": false
+  }
+ }
+}

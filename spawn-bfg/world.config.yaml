@@ -5,7 +5,6 @@ engine:
 achievements:
   admiral: { name: "Lord of the Line", description: "Command a fleet to victory against the computer.", trophy: trophies/admiral.json }
   yards: { name: "Ashes of Industry", description: "Win Destroy the Docks as the attacking admiral.", trophy: trophies/yards.json }
-  rival: { name: "Crossed Stars", description: "Outscore a rival captain in Fleet Duel.", trophy: trophies/rival.json }
   ai_iyanden: {"name": "Craftworld Assault • Victor", "description": "Beat the machine in Craftworld Assault.", "trophy": "trophies/ai_iyanden.json"}
   ai_clash: {"name": "Cruiser Clash • Victor", "description": "Beat the machine in Cruiser Clash.", "trophy": "trophies/ai_clash.json"}
   ai_fleet: {"name": "Fleet Battle • Victor", "description": "Beat the machine in Fleet Battle · 1000 Pts.", "trophy": "trophies/ai_fleet.json"}
@@ -40,7 +39,7 @@ achievements:
   turn1: {"name": "Dice Bag • Victor", "description": "Beat the machine using Dice Bag turns.", "trophy": "trophies/turn1.json"}
   turn2: {"name": "Initiative • Victor", "description": "Beat the machine using Initiative turns.", "trophy": "trophies/turn2.json"}
   turn3: {"name": "Adjusted Bag • Victor", "description": "Beat the machine using Adjusted Bag turns.", "trophy": "trophies/turn3.json"}
-  conquer: {"name": "Silence the Machine", "description": "Beat the machine in all 32 scenarios.", "trophy": "trophies/conquer.json"}
+  conquer: {"name": "Silence the Machine", "description": "Beat the machine in all 30 scenarios.", "trophy": "trophies/conquer.json"}
   veteran: {"name": "Veteran", "description": "Win 5 battles across any modes.", "trophy": "trophies/veteran.json"}
   virus: {"name": "Heretek's Virus", "description": "Defeat an infected player.", "trophy": "trophies/virus.json"}
   friend: {"name": "Battle Brothers", "description": "Play a multiplayer battle with a Spawn friend.", "trophy": "trophies/friend.json"}

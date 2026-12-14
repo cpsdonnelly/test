@@ -85,11 +85,29 @@ The document has three parts: the first draft as written, the flaws found when r
 16. **Attacker and defender.** The tuner's scenario offsets are now split by role (`name#scen:a` and `:d`), and the network's global row carries "we are the attacker". The scenario code plus that flag lets it learn each role separately.
 17. **Warm-up games.** Each bench worker plays one throwaway game per scenario before the counted ones. They're excluded from the saved data.
 
+## Training tools: JavaScript, not Python (revised 2026-12-14)
+
+Training is in JavaScript with TensorFlow.js, replacing the PyTorch plan in Part 3, so the trainer, the exporter and the game share one language and one feature extractor, and Savi's Node toolchain runs all of it. TensorFlow.js works out the backward passes, so no hand-written gradients.
+
+Measured on this machine (4 cores), one training step of the planned network (64 positions of 40 entities, d=96, 4 attention layers with pair bias, Adam):
+
+| Backend | ms per position | One pass over 2 million positions |
+|---|---|---|
+| `@tensorflow/tfjs-node` (native TensorFlow library, multi-threaded) | 2.2 | about 75 minutes |
+| `@tensorflow/tfjs-backend-wasm` (no native code, one thread) | 36 | about 20 hours |
+| `@tensorflow/tfjs` plain JavaScript | 153 | about 3.5 days |
+
+`tfjs-node` is the trainer's backend; it downloads a prebuilt TensorFlow library on install (Linux and Windows x64, and Macs; check on Savi's machine). The WebAssembly backend is the fallback where that fails. TensorFlow.js is stable but in maintenance mode: fine for this, and the network itself is plain weight arrays, so nothing locks it in.
+
+**In the game,** the network runs as a small hand-written forward pass in plain JavaScript (`learned/model.mjs`) over the exported weights: no TensorFlow in the game's download. Its one parity test is JavaScript against JavaScript: the same positions through TensorFlow.js and through model.mjs must give the same outputs. Pair relations come from `pairs()` in features.mjs for both, so the `pairs.py` copy and its test are gone.
+
+**Prior designs this follows:** AlphaStar (StarCraft II) encoded units as a list with continuous positions through a transformer, plus a coarse spatial map; OpenAI Five (Dota 2) encoded units as rows pooled per side; Leela Chess Zero and KataGo are the open search, self-play and learned-evaluation loop for later; Stockfish's NNUE shows how to keep an evaluation cheap inside a deep search.
+
 ## Build order
 
 1. Snapshot contents as above, checked to leave play unchanged. This comes first because data recorded without it can't be fixed later. **Done.**
 2. `learned/features.mjs` and `learned/export.mjs`: snapshots to arrays plus a metadata file. **Done** (checked on 24 games: 385 positions, no non-finite values).
-3. `learned/baselines.py`: baselines (a) to (c).
-4. `learned/train.py`: the network, with splits and reports.
-5. `learned/model.mjs`: the JavaScript forward pass and the parity test.
+3. `learned/baselines.mjs`: baselines (a) to (c).
+4. `learned/train.mjs`: the network in TensorFlow.js (tfjs-node), with splits and reports, exporting weights as JSON.
+5. `learned/model.mjs`: the plain JavaScript forward pass for the game, and the parity test against TensorFlow.js.
 6. The search, scoring leaves with the network, measured on the bench.

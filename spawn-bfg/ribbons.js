@@ -1,6 +1,6 @@
 import {citations} from './citations.js'
-import {grant,seedCarrier,checkKills} from './honours.js'
-export const schema={next:'time',watch:'time',career87:'bool',admiral:'bool',yards:'bool',rival:'bool',issued:'u8',flags:'u8[256]',pending:'bool',elo:'u32',buildWins:'u32[3]',kills:'u32[5]',rams:'u32',wins:'u32',factions:'u32[12]',last:'u32',foe:'u32'}
+import {grant,seedCarrier,checkKills,separate} from './honours.js'
+export const schema={next:'time',watch:'time',career87:'bool',admiral:'bool',yards:'bool',rival:'bool',issued:'u8',flags:'u8[256]',pending:'bool',elo:'u32',buildWins:'u32[3]',kills:'u32[5]',rams:'u32',wins:'u32',factions:'u32[12]',last:'u32',foe:'u32',soloWins:'u32',duelWins:'u32',splitWins:'bool'}
 // Only add creators verified by Spawn's player mods catalogue.
 const modAuthors=[]
 // 1 earned, 2 submitted, 3 acknowledged. Retry interrupted submissions on entry.
@@ -8,11 +8,11 @@ const checked=new Set()
 
 export function step(){
  for(const t of having('ribbons','player')){
-  const r=t.ribbons
+  const r=t.ribbons;if(t.player===me&&(!r.splitWins||r.wins>r.soloWins&&!r.elo&&!r.duelWins&&!checked.has(t)))separate(r)
   if(t.player===me&&seedCarrier())grant(r,'virus')
   if(t.player===me&&modAuthors.includes(me.name))grant(r,'modder')
   const enter=!checked.has(t);checked.add(t)
-  const state=r; if(enter){checkKills(r);state.next=0;state.watch=0}
+  const state=r; if(enter){if(r.flags[citations.indexOf('retired87_rival')])grant(r,'onlinewin');checkKills(r);state.next=0;state.watch=0}
   const active=new Set()
   for(const a of having('honours','player'))if(a.player===t.player){
    const j=a.honours,i=j.slot?j.slot-1:citations.indexOf(j.name)

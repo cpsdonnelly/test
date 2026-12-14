@@ -1,4 +1,4 @@
-import { killsFor } from './honours.js'
+import { winLine } from './honours.js'
 import {footprint} from "./bases.js"
 import {officer79,squad79,fractionVP,unitVP,scoreHull79} from './victory.js'
 import {campaigns,citations} from './citations.js'
@@ -11,12 +11,12 @@ export const schema={startElo:'u32',infected:'bool',map109:'u32',vote109:'u8',ro
 let seat=null, battle=null, ui={}, localThings=[], turn=0, chosen=0, draft=[], aim107=[], patrol=false, coverPick=[], retreat=false, confirm=false, grace=0
 const hide='display:none;', gold='#ffdb80', ice='#95ddff'
 const drawn=new Set()
-function box(id,text,where,button=false,col=gold){
+function box(id,text,where,button=false,col=gold,trim=""){
  drawn.add(id)
  let b=ui[id]; if(!b) b=ui[id]=spawn(button?{style:hide,press:{}}:{style:hide})
- const style=`position:absolute;z-index:20;${where};font:bold ${canvas.width<650?11:14}px Georgia,serif;line-height:1.4;white-space:pre-line;text-align:center;color:${col};padding:8px 5px;background:linear-gradient(#312939,#120f19);border:1px solid ${button?'#bc9049':'#64506b'};box-shadow:0 3px 12px #0009;border-radius:5px;${button?'&:hover {filter:brightness(1.5);}':'pointer-events:none;'}`
+ const style=`position:absolute;z-index:20;${where};font:bold ${canvas.width<650?11:14}px Georgia,serif;line-height:1.4;white-space:pre-line;text-align:center;color:${col};padding:8px 5px;background:linear-gradient(#312939,#120f19);border:1px solid ${button?'#bc9049':'#64506b'};box-shadow:0 3px 12px #0009;border-radius:5px;${button?'&:hover {filter:brightness(1.5);}':'pointer-events:none;'}${trim}`
  if(b.style!==style)b.style=style;if(b.text!==text)b.text=text
- return button&&b.press.pressed
+ return button&&globalThis.deckPress1046(b)
 }
 function logbook(){for(const q of having('signal'))if(q.player===me)return q.signal}
 function record(B){const r=logbook();if(!r)return;const o=seat.online;r.map109=o.map109;r.vote109=o.vote109;r.startElo=o.startElo;r.infected=o.infected;r.privateMatch=o.privateMatch;r.list=o.list;for(let i=0;i<11;i++)r.fit[i]=o.fit[i];r.salt=o.salt;r.foe=B.books[1-B.side].online.salt;r.side=B.side;r.since=o.since;for(let i=0;i<5*o.count;i++)r.orders[i]=o.orders[i];r.count=o.count}
@@ -49,27 +49,27 @@ function roster(team,id){
 function fleetName(id){const row=options[id-1];return row[0]+(row[5]?' ✦':'')}
 // Unchanged presets (including old signals) leave fit empty. Custom: rank + 1,
 // four capitals then either another or up to six escorts. IDs are append-only.
-const hulls='- mars overlord dictator dominator gothic lunar tyrant dauntless endeavour firestorm sword cobra desolator repulsive styx hades acheron devastation carnage inferno murder slaughter fanatic schismatic heretic idolator infidel havoc iconoclast'.split(' ')
+const hulls='- mars overlord dictator dominator gothic lunar tyrant dauntless endeavour firestorm sword cobra desolator repulsive styx hades acheron devastation carnage inferno murder slaughter fanatic schismatic heretic idolator infidel havoc iconoclast falchion'.split(' ')
 const navy='mars dictator gothic lunar tyrant firestorm sword',chaos='desolator repulsive styx hades acheron devastation carnage murder slaughter idolator infidel iconoclast'
-const pools=Object.fromEntries(Object.entries({gothic:navy+' overlord dominator dauntless cobra',armageddon:navy+' endeavour',bastion:navy+' overlord dauntless endeavour cobra',incursion:chaos,crusade13:chaos+' inferno fanatic schismatic heretic havoc'}).map(([k,v])=>[k,v.split(' ')]))
+const pools=Object.fromEntries(Object.entries({gothic:navy+' overlord dominator dauntless cobra',armageddon:navy+' endeavour falchion',bastion:navy+' overlord dauntless endeavour cobra',incursion:chaos,crusade13:chaos+' inferno fanatic schismatic heretic havoc'}).map(([k,v])=>[k,v.split(' ')]))
 const readFit=o=>Array.from({length:11},(_,i)=>o.fit[i])
 function encode(B){
  const fit=Array(11).fill(0);fit[0]=1+B.rank
  for(const [j,u] of B.units.entries())u.ships.forEach((c,i)=>fit[1+j+i]=hulls.indexOf(c)+(u.up?.length?128:0))
  return fit
 }
-function unpack(h,o,team){
+function unpack(h,o,team,resume=false){
  const B=roster(team,o.list),fit=readFit(o)
  if(!fit[0])return fit.some(Boolean)?null:B
  B.rank=fit[0]-1
  B.units=fit.slice(1,6).map(n=>({ships:[hulls[n&127]],up:n&128?['mineSwap']:[]}))
  for(const n of fit.slice(6))if(n)B.units[4].ships.push(hulls[n])
- if(encode(B).some((n,i)=>n!==fit[i])||inspect(h,B).error)return null
+ if(encode(B).some((n,i)=>n!==fit[i])||inspect(h,B,resume&&!!o.foe).error)return null
  return B
 }
 // Mirror Fleet muster only for this five-formation subset. Flag follows the
 // highest base-cost capital (required for Chaos); conversions never change it.
-function inspect(h,B){
+function inspect(h,B,locked=false){
  const pts=h.points
  let total=50+25*B.rank,top=0
  const invalid={error:'Invalid formation'}
@@ -87,7 +87,7 @@ function inspect(h,B){
    total+=pts[c]+(u.up?.length?fee46(c,u.up,'mineSwap'):0)
   }
  }
- const error=limit46(B)?'Max 2 swaps':h.quota(B)||(total>1000?`Remove ${total-1000} pts`:total<1000?`Add ${1000-total} pts for parity`:'')
+ const error=!locked&&B.units.some(u=>u.ships.length===1&&h.classes[u.ships[0]].escort)?'Need 2–6 escorts':limit46(B)?'Max 2 swaps':h.quota(B)||(total>1000?`Remove ${total-1000} pts`:total<1000?`Add ${1000-total} pts for parity`:'')
  return {total,error}
 }
 let edit=null,wing=false
@@ -102,7 +102,7 @@ function dockyard(h,pos){
   for(let i=0;i<last.ships.length;i++){
    const c=last.ships[i]
    if(tap('e'+i,fmt(c)+' ↻',1+i,ice,1))last.ships[i]=cycle(esc,c)
-   if(last.ships.length>1&&tap('rm'+i,'Remove',1+i,'#ffad97',2)){last.ships.splice(i,1);return null}
+   if(last.ships.length>2&&tap('rm'+i,'Remove',1+i,'#ffad97',2)){last.ships.splice(i,1);return null}
   }
   if(last.ships.length<6&&tap('add','+ Escort',last.ships.length+1))last.ships.push(esc[0])
   if(tap('done','◂ FORMATIONS',7,gold))wing=false
@@ -114,7 +114,7 @@ function dockyard(h,pos){
    const text=isWing?`${u.ships.length} escorts · ${u.ships.reduce((a,c)=>a+h.points[c],0)}`:(B.adm.u===j?'★ ':'')+fmt(c)
    if(tap('h'+j,text+' ↻',2+j,ice,can||isWing?1:0)){
     const next=isWing?caps[0]:cycle(caps,c)
-    B.units[j]=j===4&&!isWing&&next===caps[0]?unit(esc[0]):unit(next)
+    B.units[j]=j===4&&!isWing&&next===caps[0]?{ships:[esc[0],esc[0]],up:[]}:unit(next)
    }
    if(can&&tap('fit'+j,(fit?'✦ Mines +':'Bays → mines +')+fee46(c,[],'mineSwap'),2+j,fit?gold:ice,2))u.up=fit?[]:['mineSwap']
    if(isWing&&tap('esc','Edit escorts',6,gold,2))wing=true
@@ -133,7 +133,7 @@ function make(a,b,h){
  if(friend(a===seat?b.player:a.player))medal('friend');const ids=[a.online.list,b.online.list],modern=ids.every(id=>options[id-1]),names=modern?ids.map(fleetName):['Gothic','Incursion']
  const ships=[],units=[[],[]];let seed=(a.online.salt^b.online.salt)||713
  for(let team=0;team<2;team++){
- const B=modern?unpack(h,[a,b][team].online,team):h.build(team),F=h.fleet(B)
+ const B=modern?unpack(h,[a,b][team].online,team,a.online.foe===b.online.salt&&b.online.foe===a.online.salt):h.build(team),F=h.fleet(B)
  F.units.forEach((u,j)=>{
  const group=[];units[team].push(group)
  u.ships.forEach(([cls,name],k)=>{
@@ -271,7 +271,7 @@ function drawMines(B,dt){
   return true
  })
 }
-// XR Appendix 5. No effect reaches the second captain before the same End.
+// XR Appendix 5. Each locked pair resolves on both devices together.
 const repairs63=['fire','engine','thrusters','prow','port','starboard','dorsal']
 const damage63={fire:'Fire',engine:'Engine',thrusters:'Thrust',prow:'Prow',port:'Port',starboard:'Stbd',dorsal:'Dorsal',bridge:'Bridge',collapse:'Shields'}
 const mount63=w=>w.mount||({left:'port',right:'starboard',front:'prow'})[w.arc]
@@ -498,7 +498,7 @@ function clear106(B){const a=B.dice(),b=B.dice();let left=a+b;B.blasts=(B.blasts
 function resolve(h,B){
  const order=s=>B.books[s.team].online.orders[turn*5+s.j]
  const dice=B.dice;const hits=[0,0],rolls=[[],[]];let launched=0
- for(const s of B.ships){if(s.hp>0&&!(turn%2))s.finish=-1;s.guard=s.hp<=s.max/2?Math.ceil(s.shields/2):s.shields;s.pending=turn%2?(s.crossHit||0)+((s.impact||0)-block106(B,s,s,s.impact||0)):0;s.guard=Math.max(0,s.guard-(s.impact||0));s.track=null;s.cap??=0}
+ for(const s of B.ships){if(s.hp>0&&!(turn%2))s.finish=-1;s.guard=s.hp<=s.max/2?Math.ceil(s.shields/2):s.shields;s.pending=0;s.track=null;s.cap??=0}
  // CAP screens first. Mines and salvos share turret tracking; attacking craft do not.
  let stopped=0,massed=0,passes=0,contacts=0,mineHits=0
  const guns=q=>q.hp<=q.max/2?Math.ceil(q.turrets/2):q.turrets
@@ -532,8 +532,22 @@ function resolve(h,B){
   drift66(B)
   const checks=B.units.map(fleet=>reload(B,fleet,order))
   sweep(h,B,true,contact,null,mineHit)
-  for(const s of B.ships){s.crossHit=s.pending}
-  moveDuel(B,order,checks);if(hits[0]+hits[1])B.log+=` · ${hits[0]+hits[1]} flight hits pending`
+  moveDuel(B,order,checks)
+  // Both movement books are locked. No crossing or asteroid hit carries into the fire orders.
+  const old=B.ships.map(s=>s.hp),fallen=[]
+  for(const s of B.ships){
+   if(!s.hp){s.pending=0;continue}
+   const n=s.impact||0;s.impact=0
+   let loss=s.pending+n-(n?block106(B,s,s,n):0);s.pending=0
+   if(s.brace54){let saves=0;for(let i=0;i<loss;i++)if(dice()>=4)saves++;loss-=saves}
+   let extra=0;if(!s.escort)for(let i=0;i<loss;i++)if(dice()===6)extra+=critical63(s,dice()+dice(),dice)
+   s.hp=Math.max(0,s.hp-loss-extra);if(s.hp)s.finish=-1;else fallen.push(s)
+  }
+  if(fallen.length&&wrecks66(B,fallen))h.play('boom',.65)
+  const lost=[0,0];let hurt=false
+  B.ships.forEach((s,i)=>{if(!s.fled){lost[s.team]+=old[i]-s.hp;if(!s.escort&&s.hp&&s.hp<=s.max/2&&old[i]>s.max/2)hurt=true}})
+  if(lost[0]+lost[1]){B.log+=` · hull lost ${lost.join(' : ')}`;if(seat.online.count===turn+1)h.play(hurt?'klaxon':'hit',.65)}
+  if([0,1].some(team=>!B.ships.some(s=>s.team===team&&s.hp))){scoreDuel1003(B);salvage75(B);verdict1003(B)}
   return
  }
  const old98=[...B.waves,...B.mines],priority67=new Map(),before=B.waves.length,volleys=[]
@@ -615,8 +629,20 @@ function resolve(h,B){
   }
   s.raids70=0
  }
- const healthy105=B.ships.filter(s=>!s.escort&&s.hp>s.max/2);B.score=[0,0];const fallen=[];for(const s of B.ships)if(s.hp){critical+=deckCriticals(B,s);s.hp=Math.max(0,s.hp-s.pending);if(!s.hp)fallen.push(s)}
+ const healthy105=B.ships.filter(s=>!s.escort&&s.hp>s.max/2);B.score=[0,0];const fallen=[];for(const s of B.ships)if(s.hp){critical+=deckCriticals(B,s);s.hp=Math.max(0,s.hp-s.pending);s.pending=0;if(!s.hp)fallen.push(s)}
  const detonated=wrecks66(B,fallen);if(healthy105.some(s=>s.hp>0&&s.hp<=s.max/2)&&seat.online.count===turn+1)h.play("klaxon")
+ scoreDuel1003(B)
+ B.log=`End ${1+(turn>>1)} · hull ${hits.join(' : ')} · CAP ${stopped}${saved?` · saved ${saved}`:''}`+(launched||contacts||B.mines.length?` · mines +${launched} / ${contacts} close / ${mineHits} hits`:` · ${B.waves.length} flying · bombs ${passes}`)+(critical?` · critical +${critical}`:'')
+ B.log+=clear106(B);const salvage=salvage75(B);if(salvage)B.log+=` · salvage +${salvage} VP`
+ if(raids70)B.log+=' · raids '+raids70
+ if(priority67.size)B.log+=' · Priority '+[...priority67.values()].filter(Boolean).length+'/'+priority67.size+' passed';
+ if(detonated){B.log+=' · '+detonated+' drive blast'+(detonated===1?'':'s');h.play('boom',.65)}else if(detonations)h.play('hit',.6)
+ if(turn===15||[0,1].some(i=>!B.ships.some(s=>s.team===i&&s.hp)))verdict1003(B)
+ h.play('gun',.7)
+}
+function verdict1003(B){B.end=B.score[0]===B.score[1]?'Draw':B.score[B.side]>B.score[1-B.side]?'Victory':'Defeat'}
+function scoreDuel1003(B){
+ B.score=[0,0]
  for(const fleet of B.units)for(const group of fleet){
  const lead=group[0],enemy=1-lead.team
  const loss79=s=>s.bridge||(!s.hp&&!s.fled)?s.officerCost79||0:0
@@ -625,13 +651,6 @@ function resolve(h,B){
  B.score[enemy]+=squad79(pts,group.reduce((n,s)=>n+loss79(s),0),group.length,lost,group.every(s=>!s.hp))}
  else for(const s of group){const hp=s.hp||s.fled;B.score[enemy]+=officer79(s.points,loss79(s),!hp,hp<=s.max/2,s.fled)}
  }
- B.log=`End ${1+(turn>>1)} · hull ${hits.join(' : ')} · CAP ${stopped}${saved?` · saved ${saved}`:''}`+(launched||contacts||B.mines.length?` · mines +${launched} / ${contacts} close / ${mineHits} hits`:` · ${B.waves.length} flying · bombs ${passes}`)+(critical?` · critical +${critical}`:'')
- B.log+=clear106(B);const salvage=salvage75(B);if(salvage)B.log+=` · salvage +${salvage} VP`
- if(raids70)B.log+=' · raids '+raids70
- if(priority67.size)B.log+=' · Priority '+[...priority67.values()].filter(Boolean).length+'/'+priority67.size+' passed';
- if(detonated){B.log+=' · '+detonated+' drive blast'+(detonated===1?'':'s');h.play('boom',.65)}else if(detonations)h.play('hit',.6)
- if(turn===15||[0,1].some(i=>!B.ships.some(s=>s.team===i&&s.hp)))B.end=B.score[0]===B.score[1]?'Draw':B.score[B.side]>B.score[1-B.side]?'Victory':'Defeat'
- h.play('gun',.7)
 }
 let held=[]
 const courses=['Ahead','Port','Starboard','Half','Hold']
@@ -651,11 +670,11 @@ function table(h,B,dt){
  if(!firing)for(const s of ships){s.lock54=false;s.boost=0;s.retros=true}
  const m=h.marks;m.fill(0);m.set([6,4,.17,time.now],16);for(let i=0;i<40;i++)m[34+i*4]=-1;for(let i=50;i<56;i++)m[i*4+3]=-1
  const mark=own[chosen].find(s=>s.hp)
- if(mark&&!locked){if(!firing){const p=course(mark,draft[chosen]||0,(held[chosen]&56)===40?14:0,true);m.set([p.x,p.z,.22,1],200)}else{const r={front:0,left:0,right:0,rear:0};for(const w of mark.weapons)if(!w.mine&&!offline63(mark,w))for(const a of h.arcs(w))r[a]=Math.max(r[a],(w.range||w.speed||30)*.1);m.set([mark.x,mark.z,mark.yaw,2]);m.set([r.front,r.left,r.right,r.rear],8)}}
+ if(mark&&!locked){if(!firing){const p=course(mark,draft[chosen]||0,(held[chosen]&56)===40?14:0,true);m.set([p.x,p.z,.22,1],200)}else{const r={front:0,left:0,right:0,rear:0};for(const w of mark.weapons)if(!w.mine&&!w.bays&&!offline63(mark,w))for(const a of h.arcs(w))r[a]=Math.max(r[a],(w.range||w.speed||30)*.1);m.set([mark.x,mark.z,mark.yaw,2]);m.set([r.front,r.left,r.right,r.rear],8)}}
  ships.forEach((s,i)=>{
  if(!s.hp){if(s.hulk){s.t.at.x=s.tag.at.x=s.x;s.t.at.z=s.tag.at.z=s.z;s.t.at.y=.13;s.t.rotation.z=.55;s.tag.at.y=.4;s.tag.text=s.hulk===2?'BURNING HULK':'HULK'}else s.t.at.y=s.tag.at.y=-30;return}
  const k=Math.min(1,dt*6);s.tag.at.x=s.t.at.x+=(s.x-s.t.at.x)*k;s.tag.at.z=s.t.at.z+=(s.z-s.t.at.z)*k;s.t.rotation.y+=(s.yaw-s.t.rotation.y)*k
- const tag=`${s.j+1} · ${s.hp}${s.weapons.some(w=>w.mine)?' ✦':''}${flags63(s)?' !':''}`;if(s.tag.text!==tag)s.tag.text=tag
+ const tag=`${s.j+1} · ${s.hp}/${s.max}${s.weapons.some(w=>w.mine)?' ✦':''}${flags63(s)?' !':''}`;if(s.tag.text!==tag)s.tag.text=tag
  m.set([s.x,s.z,s.team+radius(s),s.team===side?s.j===chosen?1:0:draft[chosen]===s.j+1&&firing?2:0],32+i*4)
  })
  const dust=B.dust66??=[];while(dust.length<(B.blasts?.length||0)){
@@ -691,7 +710,7 @@ function table(h,B,dt){
   if(flag&&chip('retry',heldBit(64)?'★ Retry on fail':'☆ Save reroll',true,true,true))held[chosen]^=64
  }else if(firing){
   if(bay){
-   const name=bay.mine?'Mines':'Bays',ready=bay.loaded&&power>0
+   const name=bay.mine?'Mines':'360° Bays',ready=bay.loaded&&power>0
    const mode=!power?'Damaged':!bay.loaded?'Empty':heldBit(64)?'Hold':bay.mine?'Launch':coverPick[chosen]===7?'A 30cm':coverPick[chosen]===6?'F+B':coverPick[chosen]?'CAP '+coverPick[chosen]:'B 20cm'
    if(chip('cap',`${name} ${power} · ${mode}${ready?' ↻':''}`,ready,torps)){
     if(!bay.mine&&!heldBit(64)&&!coverPick[chosen])coverPick[chosen]=power>=2?6:7
@@ -723,29 +742,11 @@ function table(h,B,dt){
  seat.online.count=turn+1;record(B);h.play('clank',.7)
  }
 }
-import {awards} from './medallist.js'
-let war87=0
-const fleets87=["Chaos", "Imperial Navy", "Adeptus Mechanicus", "Necrons", "Eldar", "Dark Eldar", "Tau", "Tyranids", "Orks", "Space Marines", "Rogue Traders", "Inquisition"]
-let medals84=false,group84=0,sheet84=0
-const sections84=['Career','Fleet builds','Weapons','Factions','Scenarios','Turn systems','Campaigns']
-const bins84=sections84.map((_,i)=>Object.keys(awards).filter(k=>i===(k.startsWith('build')?1:k.startsWith('kill')?2:k.startsWith('rank')?3:k.startsWith('ai_')?4:k.startsWith('turn')?5:k.startsWith('war_')?6:0)))
+import {cabinet,showCabinet} from './cabinet.js'
+let inCase=false
 function medalsMenu84(h){
- if(!medals84){const compact=canvas.width<550,wide=canvas.height<540&&canvas.width>=600
- if(!box('medals','MEDALS',wide?'bottom:calc(env(safe-area-inset-bottom) + 14px);left:calc(env(safe-area-inset-left) + 14px);width:92px;padding:9px;':`bottom:calc(env(safe-area-inset-bottom) + 15px);left:calc(env(safe-area-inset-left) + ${compact?94:292}px);width:${compact?76:105}px;padding:13px 1px;`,true))return false
- medals84=true;h.clear()}
- const r=recordOf(me),won=k=>!!r?.flags[citations.indexOf(k)],all=Object.keys(awards),keys=group84===6?bins84[6].slice(war87*12,war87*12+12):bins84[group84]
- const n=canvas.height<510?2:canvas.height<620?3:4,pages=Math.ceil(keys.length/n);sheet84=Math.min(sheet84,pages-1)
- const W=Math.min(475,canvas.width-54),left=Math.max(5,(canvas.width-W)/2-16),height=Math.min(canvas.height-18,620),top=(canvas.height-height)/2,step=(height-148)/n
- const place=(y,x=0,w=W,h=36)=>`left:${left+x}px;top:${top+y}px;width:${w}px;min-height:${h}px;padding:6px 3px;box-sizing:border-box;`
- box('mHead',`BATTLE HONOURS    ·    ${all.filter(won).length} / ${all.length}`,place(0))
- for(let d of [-1,1])if(box('mDir'+d,d===1?'▶':'◀',place(40,d===1?W-44:0,44),true)){group84=(group84+d+7)%7;sheet84=0;return true}
- if(box(group84===6?'mFaction87':'mGroup',group84===6?fleets87[war87]+' ↻':sections84[group84].toUpperCase(),place(40,48,W-96),group84===6)){war87=(war87+1)%12;sheet84=0;return true}
- keys.slice(sheet84*n,sheet84*n+n).forEach((k,j)=>{const [title,desc]=awards[k],i=bins84[group84].indexOf(k),progress=group84===1?(r?.buildWins[i]||0)+'/5':group84===2?Math.min(10,killsFor(r,Number(k.slice(4))))+'/10':group84===3?(r?.factions[i]||0)+'/100':k==='veteran'?(r?.wins||0)+'/5':k==='modder'?'manual verification':''
- box('mLine'+j,(won(k)?'★  ':'◇  ')+title+(progress?'   ·   '+progress:'')+'\n'+desc,place(81+j*step,0,W,step-4),false,won(k)?gold:ice)})
- if(pages>1){if(box('mPrev','◀',place(height-65,0,48),true))sheet84=(sheet84+pages-1)%pages
- if(box('mNext','▶',place(height-65,W-48,48),true))sheet84=(sheet84+1)%pages}
- if(box('mClose','BACK    ·    '+(sheet84+1)+' / '+pages,place(height-65,52,W-104),true))medals84=false
- return true
+ if(!box('medals','MEDALS',canvas.height<540&&canvas.width>=600?'bottom:14px;left:14px;width:92px;':`bottom:calc(env(safe-area-inset-bottom) + 15px);left:${canvas.width<550?94:292}px;width:${canvas.width<550?76:105}px;`,true))return false
+ h.clear();showCabinet(1);inCase=true;return true
 }
 let shelf109={maps:[],fleets:[],duels:[]},loaded109=false,writing109=false,page109='',notice109='',mask109=0,role109=0,proposal109=0,at109=0,custom109=true,defaults109=true,tab109=0
 const clone109=x=>JSON.parse(JSON.stringify(x)),key109='tactica-workshop-109'
@@ -754,11 +755,11 @@ if(typeof storage!=='undefined')read109()
 async function save109(k,v){if(!loaded109||writing109)return;writing109=true;const next=clone109(shelf109);next[k].unshift(clone109(v));try{await storage.write(key109,JSON.stringify(next));shelf109=next;notice109='Saved on this device';at109=0}catch{notice109='Save failed'}writing109=false}
 function agreed109(a,b){return a.online.vote109===1&&b.online.vote109===1?(a.online.map109||b.online.map109):0}
 function grid109(mask,pos,edit){for(let i=0;i<24;i++)if(box('cell'+i,mask&(1<<i)?'◆':'·',pos(2+Math.floor(i/8))+`left:${8+i%8*10}%;width:9%;padding:6px 0;`,edit,mask&(1<<i)?gold:ice)&&edit)mask109^=1<<i}
-function library109(h){const g=h.g,bb=g.build,short=canvas.height<490,gap=Math.min(54,(canvas.height-14)/9),y=(canvas.height-9*gap)/2,w=Math.min(canvas.width*.87,510),x=(canvas.width-w)/2-7
+function library109(h){const g=h.g,bb=g.build,short=canvas.height<490,gap=Math.min(54,(canvas.height-14)/9),y=(canvas.height-9*gap)/2,w=Math.min(canvas.width-66,510),x=Math.max(9,(canvas.width-w-46)/2)
  const pos=(i,t=0)=>`top:${y+i*gap}px;left:${x+(t===2?w*.51:0)}px;width:${t?w*.49:w}px;max-height:${gap-2}px;overflow:hidden;padding:${short?4:9}px 1px;`,tap=(k,l,i,t=0,c=ice)=>box('lib'+k,l,pos(i,t),true,c)
  h.clear();h.refresh109();box('libbg','','inset:0;background:#080713ee;')
  if(page109==='editor'){
- box('libhead','✦   EDITOR   /   DEVICE LIBRARY',pos(0));if(tap('fleet','EDIT FLEETS   ·   GITHUB + CUSTOM',2)){page109='';g.library109=true;h.editor()}
+ box('libhead','✦   EDITOR   /   DEVICE LIBRARY',pos(0));if(tap('fleet','EDIT FLEETS   ·   FLEET LIBRARY',2)){page109='';g.library109=true;h.editor()}
  if(tap('maps','CREATE MAP   ·   ASTEROID FIELDS',3)){mask109=0;page109='map'}
  if(tap('duels','EDIT DUEL FLEETS   ·   1,000 PTS',4)){page109='';selecting=true;logbook().route=4}
  if(tap('load','FLEET BATTLE MAP   ·   '+(g.map109?'CUSTOM':'RANDOM'),6))page109='maps'
@@ -768,13 +769,40 @@ function library109(h){const g=h.g,bb=g.build,short=canvas.height<490,gap=Math.m
  if(editing){if(tap('save','SAVE AS NEW',6,1,gold)&&mask109&&!maps.includes(mask109))save109('maps',mask109);if(tap('clear','CLEAR',6,2))mask109=0}
  else{if(tap('next','NEXT MAP ↻',5,1))mask109=maps[maps.indexOf(mask109)+1]||0;if(tap('use','USE IN SOLO',5,2,gold)){g.map109=mask109;page109=''}if(tap('revise','EDIT COPY',6))page109='map'}
  box('notice',notice109||maps.length+' saved maps',pos(7));if(tap('back','◂ EDITOR',8))page109='editor';return true}
- const b=bb.lists[bb.side];if(tap('c',(custom109?'☑':'☐')+' Custom',0,1,custom109?gold:ice)){custom109=!custom109;at109=0}if(tap('d',(defaults109?'☑':'☐')+' Defaults',0,2,defaults109?gold:ice)){defaults109=!defaults109;at109=0}
- const rows=[];if(custom109)shelf109.fleets.forEach((f,i)=>rows.push(['Saved '+(shelf109.fleets.length-i)+' · '+f.list,()=>clone109(f)]));for(const [id,name,n=1] of h.owners)rows.push(['GitHub · '+name,()=>h.ownerFleet(bb.side,id,n)]);if(defaults109)for(const id in h.lists)rows.push(['Default · '+h.lists[id].name,()=>h.defaults(id)])
- const pages=Math.ceil(rows.length/4);at109%=pages;for(let i=0;i<4;i++){const row=rows[at109*4+i];if(!row)continue;const f=row[1]();f.team=bb.side;if(tap('r'+i,row[0]+'  /  '+h.buildPts(f),i+1)){bb.lists[bb.side]=f;g.library109=false;bb.pick=null;notice109='';return true}}
- if(tap('pr','◂   '+(at109+1)+' / '+pages,5,1))at109=(at109+pages-1)%pages;if(tap('ne','NEXT ▸',5,2))at109=(at109+1)%pages
- if(tap('save','SAVE NEW   ·   '+b.list+'   /   '+h.buildPts(b),6,0,gold)){if(b.service)notice109='Select a non-campaign fleet';else save109('fleets',b)}
+ const b=bb.lists[bb.side],label=id=>fleetNames1002[id]?.[1]||h.lists[id]?.name||'Fleet'
+ const toggle=(k,name,on,t)=>tap(k,(on?'☑  ':'☐  ')+name,0,t,on?gold:ice)
+ if(toggle('c','Custom',custom109,1)){custom109=!custom109;at109=0;notice109=''}
+ if(toggle('d','Defaults',defaults109,2)){defaults109=!defaults109;at109=0;notice109=''}
+ const rows=[]
+ if(custom109)shelf109.fleets.forEach((f,i)=>rows.push([f.fleetTitle1002||fleetNames1002[f.list]?.[0]||label(f.list),f.list,()=>clone109(f),'Copy '+(shelf109.fleets.length-i)]))
+ if(defaults109){
+  const groups=new Map();
+  for(const id in h.lists){const branch=h.treeOf(id).join('/');if(!groups.has(branch))groups.set(branch,[]);groups.get(branch).push(id)}
+  for(const lists of groups.values())for(const id of lists){
+   rows.push([fleetNames1002[id]?.[0]||label(id),id,()=>h.defaults(id),''])
+   for(const [k,name,n=1] of h.owners)if(k===id)rows.push([name,id,()=>h.ownerFleet(bb.side,id,n),'★'])
+  }
+ }
+ const pages=Math.ceil(rows.length/4);if(!pages||!Number.isFinite(at109))at109=0;else at109%=pages
+ for(let i=0;i<4;i++){
+  const r=rows[at109*4+i];if(!r)continue
+  const [name,id,get,origin]=r,f=get();f.team=bb.side
+  const sub=label(id)+'   ·   '+h.buildPts(f)+' pts'+(origin&&origin!=='★'?'   ·   '+origin:'')
+  const look=`height:${gap-4}px;padding:0 4px;display:flex;align-items:center;justify-content:center;line-height:1.32;font-size:${Math.min(15,Math.floor((gap-5)/2.8),Math.max(11,Math.floor(w/23)))}px;background:linear-gradient(105deg,#211927,#312334,#191622);color:#ffe4ad;`
+  if(box('libfleetrow'+i,(origin==='★'?'★  ':'')+name+'\n'+sub,pos(i+1),true,gold,look)){
+   f.fleetTitle1002=name;bb.lists[bb.side]=f;g.library109=false;bb.pick=null;bb.inspect1002=null;bb.resetScroll1002=true;notice109='';h.play('clank',.55);return true
+  }
+ }
+ if(!pages)box('none109',custom109?'No custom fleets saved yet.\nTick Defaults to start from a fleet.':'Tick Custom or Defaults to show fleets.',pos(2)+'max-height:none;')
+ if(pages>1){if(tap('pr','◂   '+(at109+1)+' / '+pages,5,1))at109=(at109+pages-1)%pages;if(tap('ne','NEXT ▸',5,2))at109=(at109+1)%pages}
+ if(tap('save','SAVE NEW   ·   '+label(b.list)+'   /   '+h.buildPts(b),6,0,gold)){if(b.service)notice109='Select a non-campaign fleet';else{custom109=true;save109('fleets',b)}}
  if(tap('back','◂ KEEP EDITING',8,1))g.library109=false;if(tap('out',g.edit109?'EDITOR':'LIST RULES',8,2)){g.library109=false;if(g.edit109){g.edit109=false;g.phase='scenario';g.scen=g.old109;g.build=null;page109='editor'}else bb.pick={exp:'IMPERIUM'}}
- box('notice',notice109||'19 owner rosters  ·  '+shelf109.fleets.length+' saved',pos(7));return true}
+ box('notice',notice109||((defaults109?'★  '+h.owners.length+' by @thepangaean    ·    ':'')+shelf109.fleets.length+' saved'),pos(7));return true}
+// Display names only: old device copies still use their original list keys.
+const fleetNames1002={
+ gothic:['Battlefleet Gothic','Gothic Sector'],armageddon:['The Steel Vigil','Armageddon Sector'],bastion:['Wardens of the Gate','Bastion Fleets'],bakka:['The Bakka Shield','Bakka Sector'],
+ explorator:['Quest for the Omnissiah','Mechanicus'],crusade:['Sons of the Void','Space Marines'],expedition:['The Gilded Warrant','Rogue Traders'],banisher:['The Final Sanction','Ordo Malleus'],banishergk:['The Silver Host','Grey Knights'],greentide:['The Green Tide','Orks'],harvest:['The Silent Harvest','Necrons'],corsair:['The Star Reavers','Eldar Corsairs'],hivefleet:['Hunger Beyond Stars','Tyranid Hive Fleet'],crusade13:['The Despoiler’s Host','13th Black Crusade'],kororvesh:['Guardians of the Sphere','Tau · Protector'],renegades:['The Oathbreakers','Chaos Renegades'],incursion:['Scourge of the Warp','Chaos Incursion'],kabal5:['The Black Thorn','Dark Eldar Raiders'],dynasty:['The Undying Court','Necron Dynasty'],merchantfleet:['The Jade Caravan','Tau · Merchant'],craftworld:['The Wraith Host','Craftworld Eldar'],vanguard4:['Before the Swarm','Tyranid Vanguard'],gestating:['The Brood Awakens','Gestating Fleet']
+}
 let home110=true
 function front110(h){
  h.clear();h.refresh109()
@@ -782,7 +810,7 @@ function front110(h){
  function element(key,txt,st,btn=false){
   drawn.add(key);let el=ui[key];if(!el)el=ui[key]=spawn(btn?{style:hide,press:{}}:{style:hide})
   const css='position:absolute;z-index:42;text-align:center;white-space:nowrap;font-family:Georgia,serif;'+st
-  if(el.style!==css)el.style=css;if(el.text!==txt)el.text=txt;return btn&&el.press.pressed
+  if(el.style!==css)el.style=css;if(el.text!==txt)el.text=txt;return btn&&globalThis.deckPress1046(el)
  }
  element('void110','','inset:0;background:#060510 url("cdn/value.1e5c52e12acaaa6e09188671d899c28fb03c7d6837d895f205e6c51742d4eb26.png") '+(tall?'84% top / auto 60%':'center / cover')+' no-repeat;pointer-events:none;')
  element('shade110','','inset:0;pointer-events:none;background:linear-gradient('+(tall?'transparent 26%, #060510dd 48%, #060510 63%':'90deg,#05040cdb,#06051088 39%,transparent 70%')+');')
@@ -790,7 +818,7 @@ function front110(h){
  element('bf110','BATTLEFLEET',row(0,.118)+'font-weight:bold;letter-spacing:.018em;color:#fff0cb;')
  element('ht110','HERETEK’S TACTICA',row(.152,.052)+'letter-spacing:.17em;')
  element('tag110','Void warfare in the grimdark future',row(.245,.04)+'color:#ebddd1;font-style:italic;')
- const step=Math.min(78,H*.16,Math.max(46,w*.161)),base=y+w*.36
+ const step=Math.min(78,H*.16,(H-(y+w*.36)-6)/4,Math.max(46,w*.161)),base=y+w*.36
  for(let i=0;i<3;i++){
   const bw=w*.74,bh=step*.83
   if(element('gate110'+i,['SINGLE PLAYER','MULTIPLAYER','EDITOR'][i],`left:${x+(w-bw)/2}px;top:${base+i*step}px;width:${bw}px;height:${bh}px;font-size:${Math.max(13,bh*.32)}px;line-height:${bh-2}px;letter-spacing:.12em;font-weight:bold;color:#ffebbe;border:1px solid #c49551;background:linear-gradient(90deg,#15121c,#392632,#15121c);box-shadow:0 3px 14px #000a,inset 0 0 0 3px #100c17,inset 0 0 0 4px #896437;text-shadow:0 2px 4px black;&:hover{filter:brightness(1.45);}&:active{transform:scale(.97);}`,true)){
@@ -799,10 +827,12 @@ function front110(h){
    if(i===2){page109='editor';notice109=''}
   }
  }
+ for(let i=0;i<2;i++)if(element('honour'+i,i?'MEDALS':'TROPHIES',`left:${x+w*(.13+.38*i)}px;top:${base+3*step}px;width:${w*.36}px;height:${step*.86}px;line-height:${step*.86}px;font-size:13px;font-weight:bold;color:${i?'#9ae4ff':'#ffdb90'};border:1px solid #866848;background:#181420eb;`,true)){showCabinet(i);inCase=true}
  return true
 }
 export function duel(h,dt){
- drawn.clear();const playing=home110&&h.menu&&!seat&&!selecting&&!page109&&!globalThis.bfgBench?front110(h):(page109||h.g.library109)?library109(h):connect(h,dt)
+ drawn.clear();if(inCase){if(cabinet(box))inCase=false}
+ const playing=drawn.size?true:home110&&h.menu&&!seat&&!selecting&&!page109&&!globalThis.bfgBench?front110(h):(page109||h.g.library109)?library109(h):connect(h,dt)
  for(const id in ui)if(!drawn.has(id)&&ui[id].style!==hide)ui[id].style=hide
  return playing
 }
@@ -816,10 +846,10 @@ function connect(h,dt){
  // Both clients may have disconnected: each player's own order log survives the live seat.
  const otherLog=!rival&&r?.foe&&[...having('signal')].find(q=>q.player&&q.player!==me&&q.signal.salt===r.foe&&q.signal.foe===r.salt&&q.signal.side!==r.side);
  if(!selecting&&!box('open',rival||otherLog?'RESUME':canvas.height<540||canvas.width<550?'MULTI':'MULTIPLAYER',canvas.height<540&&canvas.width>=600?'top:49px;right:calc(env(safe-area-inset-right) + 122px);padding:7px;width:78px;font-size:11px;':`bottom:calc(env(safe-area-inset-bottom) + 15px);left:calc(env(safe-area-inset-left) + ${canvas.width<550?12:110}px);width:${canvas.width<550?78:176}px;padding:13px 1px`,true,ice))return false
- if(otherLog&&options[r.list-1]&&unpack(h,r,0)&&options[otherLog.signal.list-1]&&unpack(h,otherLog.signal,1)){
+ if(otherLog&&options[r.list-1]&&unpack(h,r,0,true)&&options[otherLog.signal.list-1]&&unpack(h,otherLog.signal,1,true)){
   seat=spawn({player:me,online:{map109:r.map109,vote109:r.vote109,startElo:r.startElo,infected:r.infected,privateMatch:r.privateMatch,list:r.list,fit:readFit(r),since:r.since,salt:r.salt,foe:r.foe,count:r.count,orders:Array.from({length:80},(_,i)=>r.orders[i])}});selecting=false;edit=null;wing=false;h.clear();return true
  }
- if(rival&&(!r.list||options[r.list-1]&&unpack(h,r,0))&&(!rival.online.list||options[rival.online.list-1]&&unpack(h,rival.online,1))){selecting=false;edit=null;wing=false;
+ if(rival&&(!r.list||options[r.list-1]&&unpack(h,r,0,true))&&(!rival.online.list||options[rival.online.list-1]&&unpack(h,rival.online,1,true))){selecting=false;edit=null;wing=false;
  seat=spawn({player:me,online:{map109:r.map109,vote109:r.vote109,startElo:r.startElo,infected:r.infected,privateMatch:r.privateMatch,list:r.list,fit:readFit(r),since:r.since,salt:r.salt,foe:r.foe,peer:rival,count:r.count,orders:Array.from({length:80},(_,i)=>r.orders[i])}})
  h.clear();battle=r.side?make(rival,seat,h):make(seat,rival,h);return true
  }
@@ -838,11 +868,11 @@ function connect(h,dt){
  }
  if(!logbook().route){
  const party=me.party?.id, stats=recordOf(me)
- box('title',`FLEET DUEL   /   ELO ${rating()}\n${stats?.wins||0} wins  ·  ${carrier()?"Heretek’s Virus":"No infection"}`,pos(0))
+ box('title',`FLEET DUEL   /   ELO ${rating()}\n${winLine(stats)}`,pos(0),false,gold,"padding:2px;line-height:1.15;")
  for(let i=0;i<4;i++)if(box('role'+i,['Host public','Join public','Host private','Join private'][i],pos(1+Math.floor(i/2),1+i%2),true,ice)){if(i>=2&&!party)open('spawn:invite');else{role109=1+i%2;logbook().route=i>=2?2:1}}
  if(box('quick','QUICK PLAY   ·   Gothic',pos(3),true,gold)){role109=0;proposal109=0;logbook().route=1;choice={list:1,fit:Array(11).fill(0)}}
  if(box('proposal',proposal109?'Propose map '+(shelf109.maps.length-shelf109.maps.indexOf(proposal109))+' ↻':'Map · Random ↻',pos(4),true))proposal109=shelf109.maps[shelf109.maps.indexOf(proposal109)+1]||0
- box('how','Same room · private needs a party · Quick rolls random',pos(5))
+ box('how',(carrier()?'Heretek’s Virus':'No infection')+' · Private needs a party',pos(5))
  if(box('book','CAMPAIGN HONOURS',pos(6),true))logbook().route=3
  if(box('cancel','◂ TITLE',pos(7),true)){selecting=false;home110=true}
  }else if(edit)choice=dockyard(h,pos)
@@ -860,7 +890,7 @@ function connect(h,dt){
  }
  if(!choice)return true
  selecting=false
- seat=spawn({player:me,online:{...choice,role109,map109:proposal109,startElo:rating(),infected:carrier(),privateMatch:logbook().route===2,since:time.now,salt:1+Math.floor(Math.random()*1000000000)}});h.clear();ui.open.style=hide
+ seat=spawn({player:me,online:{...choice,role109,map109:proposal109,startElo:rating(),infected:carrier(),privateMatch:logbook().route===2,since:time.now,salt:1+Math.floor(Math.random()*1000000000)}});h.clear();if(ui.open)ui.open.style=hide
  }
 
  if(battle){table(h,battle,dt);return true}

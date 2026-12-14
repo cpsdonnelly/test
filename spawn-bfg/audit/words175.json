@@ -1,0 +1,187 @@
+{
+ "175": [
+  "example",
+  "Six 60 cm squares on 180 × 120. The Eldar mark is 60 cm in, hunters start at the two long-edge midpoints (90 cm).",
+  "Right is the chosen exit. Centre means the midline here, not 90 cm in. Both Eldar face right. No D3 asteroid fields per square or individual bearings drawn."
+ ],
+ "176": [
+  "example",
+  "Bottom-centre box fits the 20 cm depth and 60 cm short-edge setbacks. The illustrated rogue planet clears the 30 cm minimum.",
+  "Sun at top and planet position are choices. Clouds, fields, rifts and bursts still apply. Chaos uses Daemonship arrivals, not an opposite box."
+ ],
+ "177": [
+  "example",
+  "Sixths reflect roughly one asteroid field per sixth, and I and II mark the two short starting edges.",
+  "Grid cells are not field boundaries. Size, field shapes and which long edge faces the sun are open. Search the fields, not the cells."
+ ],
+ "178": [
+  "gap",
+  "A centred prey ship with pursuit behind and relief ahead fits The Bait. The campaign entry refers to a parent; it prints no setup.",
+  "The rightward chase is mine. XR comparison: pursuers more than 60 cm behind. Do not import BBGM’s attacker labels or its inclusive minimum into this version."
+ ],
+ "179": [
+  "gap",
+  "The campaign refers to Blockade Run. The sketched thirds and runner strip agree with XR’s version of that parent.",
+  "No local dimensions. Verify the parent edition before using a 15 cm runner strip or 60 cm defender exclusion; the two distances share an origin in XR."
+ ],
+ "180": [
+  "gap",
+  "The opposite facing arrows fit the XR Cruiser Clash parent. The scenario itself gives no deployment dimensions.",
+  "The 30 cm boxes come from a parent study, not this article. Confirm the edition, side roll and lateral bounds before use."
+ ],
+ "181": [
+  "example",
+  "A central Haven clearing and a 15 cm ring beyond 30 cm match the two zones. Searchers outside; surviving Eldar inside.",
+  "The radii use the symbol centre as reference, not an approved base-edge rule. Searchers’ first move into the field and collision tests are not pictured."
+ ],
+ "182": [
+  "gap",
+  "Only formation A is illustrated. The campaign specifies a Fleet Engagement, not an automatic encirclement.",
+  "Choose the parent edition and apply its secret formation matrix before selecting any layout. Other formations and division assignments are missing here."
+ ],
+ "183": [
+  "consistent",
+  "Solblade can enter from either short edge. The inner ring starts 30 cm from the planet rim; the band is 15 cm thick, reaching 45 cm.",
+  "Face Tyranids abeam. Do not infer planet radius, cloud positions or field counts by measuring the picture."
+ ],
+ "184": [
+  "gap",
+  "Two consecutive 30 cm convoy zones and a right-side escape corridor with 30 cm clearance at both ends fit the setup.",
+  "The 15 cm tag has no endpoints. Successive turn strips indicate increasing reach, not exclusive slots. Turn 1 also allows the escape edge; rearguard enters left on turn 2."
+ ],
+ "185": [
+  "consistent",
+  "Each defender rolls for a third. Both distances start at the attacker’s edge: defenders excluded within 60 cm, attacker within 15 cm.",
+  "Do not add the strips. The nearest marked boundaries are 45 cm apart. The attacker scores for exiting opposite, not at the sides."
+ ],
+ "186": [
+  "consistent",
+  "A–D correspond to the four matrix outcomes: encirclement, lateral lines, flank strips and opposed lines. B has a 45 cm middle and 60 cm gap.",
+  "There are three choices per side but four map outcomes. Apply the Chance matrix, one unit per available division and the subplot win condition. Do not scale unlabeled widths."
+ ],
+ "187": [
+  "consistent",
+  "The D6 selects a short entry edge (1–3 left, 4–6 right); entry avoids the first 45 cm from each long edge. Exit opposite.",
+  "The band limits convoy entry, not the route or attacker placement. Attacker contacts have separate 30 cm spacing and edge limits, with doubling if needed."
+ ],
+ "188": [
+  "consistent",
+  "The inset is for starting contacts, 30 cm clear of all edges. Left 1, top 2–3, bottom 4–5, right 6 match the numbered frame.",
+  "The frame alone cannot check 60 cm between enemies. Place ships within 10 cm of the marker, not independently anywhere inside the frame."
+ ],
+ "189": [
+  "consistent",
+  "Left short edge is the planet; 60 cm Low Orbit. Attackers deploy within 15 cm opposite. The inset is in high orbit, outside Low Orbit.",
+  "The 30 cm exclusion applies at every table edge, not from the Low Orbit boundary. Patrols start off table; defences can use separate placement rules."
+ ],
+ "190": [
+  "consistent",
+  "A–D carry the same arcs of approach and labelled clearances as the Fleet Engagement setup. For D, the two 45 cm margins flank the top zone.",
+  "Choose with this mission’s matrix and fill each available division. These are not four simultaneous deployments; victory here is by VP, not subplots."
+ ],
+ "191": [
+  "gap",
+  "This depicts Picket only: 15 cm escort band, 15 cm gap, 30 cm lateral margins around capitals. It is not the Convoy layout.",
+  "The capital-zone depth is unstated. Do not place escorts against the rear edge just because the prose says ‘at the player’s end’. Stealth, Convoy and Guard Down need separate setups."
+ ],
+ "192": [
+  "consistent",
+  "A: six 30 × 60 cm terrain cells in High Orbit. B: 15 cm transport strip opposite the planet, markers 1–4 and edge entries 5–6.",
+  "No printed span between 2 and 3. Do not space all six equally. Turn 2 uses 180° arcs at the four markers, 90° at 5–6, not drawn. AP grading needs separate review."
+ ],
+ "193": [
+  "consistent",
+  "The defender rectangle agrees with a 30 cm inset at every edge. Top is the only printed dimension.",
+  "Require common facing and 20 cm between separate transports, capital ships or escort squadrons. The box does not assign convoy slots."
+ ],
+ "194": [
+  "gap",
+  "Six cells match rocks upper left, planet middle left, satellite middle right and gas lower left. Sizes convert from inches.",
+  "I left out the dock and attached transports at the moon. Entry ‘behind’ upper-right asteroids is unclear because rocks are upper left. No fixed route or victory rule inferred."
+ ],
+ "195": [
+  "consistent",
+  "The centred flagship flees toward the right; defenders pursue from behind. Two leftward arrows show the rest of the attacker’s fleet arriving from ahead.",
+  "60 cm is a minimum, not an exact start. In this BBGM version the attacker is fleeing, unlike the XR parent used for comparison on 178."
+ ],
+ "196": [
+  "consistent",
+  "The convoy and escorts face left within 45 cm of the right short edge. Orks enter from either long edge on turn 1.",
+  "45 cm is a maximum. Ork bands denote entry, not placement depth. Running Battles instead starts within 30 cm of centre facing either short edge."
+ ],
+ "197": [
+  "gap",
+  "Grey areas match the two 30 cm long-edge strips. Only the lower depth is labelled on the map.",
+  "The central rift and mandatory 50 cm setup exclusion are absent. A strip alone can suggest illegal positions. End scoring uses 20 cm, not 50. No placement for the planet secondary."
+ ],
+ "198": [
+  "gap",
+  "The two 30 cm strips fit the tournament setup, unlike the 20 cm strips on C2 and C3.",
+  "A central warp rift is required but missing. The organiser declares which short edge is the Black Hole. No fixed direction is supported."
+ ],
+ "199": [
+  "gap",
+  "The diagram gives six 2 ft squares. Randomly assign one detachment per side to different cells. First cell dimensions are feet.",
+  "No internal facing or deployment depth. Do not add a rift just because a secondary mentions it. Later entry through a corner cell has no unique edge."
+ ],
+ "200": [
+  "gap",
+  "The two 20 cm long-edge zones match. This is a deployment template only.",
+  "Missing 11 origins numbered 2–12 on the left, five fields, four clouds and both worlds. Organiser positions and origin spacing are not supplied. Asteroids enter from the short edge."
+ ],
+ "201": [
+  "gap",
+  "The two 20 cm strips match the deployment clause but say nothing about where to salvage the seven wrecks.",
+  "Missing central ringed giant and seven evenly spaced wrecks 10 cm from its edge, plus organiser terrain. The 2–12 marker line has no stated function here; do not import C2 hazards."
+ ],
+ "202": [
+  "consistent",
+  "The centre and six numbered contacts form a hexagon. Each neighbour and centre distance is 60 cm. Contact 1 left, 4 right.",
+  "The centre is the dock or station rolled for, not a seventh contact. Defence rolls and celestial-phenomenon proximity are separate. Use labels, not pixels."
+ ],
+ "203": [
+  "example",
+  "The 15 cm hunter strip and 45 cm raider cutoff use the same sunward edge. One planet per far quarter; symbol centres more than 30 cm from all edges.",
+  "Top as sun, planet centres and sizes are examples. I and II mark planets, not the two forces. Choose the base secretly. Roll D3 fields per quarter. Separate guard counters by 30 cm unless doubled."
+ ],
+ "204": [
+  "gap",
+  "Two base symbols and a 60 cm separation agree with the two-hulk example. More players and hulks are allowed.",
+  "No board size or precise measurement reference given. The gap drawn is not evidence for rim versus centre. Combat also depends on Warp Rift 27."
+ ],
+ "205": [
+  "consistent",
+  "The 30 cm inset is for derelicts, not the fleets. It agrees with the edge minimum on each side.",
+  "Six blind derelicts must also be 30 cm apart. Fleets deploy anywhere, with separate 60 cm enemy exclusion and 30 cm maximum squadron spread. Search range is 5 cm."
+ ],
+ "206": [
+  "example",
+  "The two example marks are equally distant from the contested world, the only local positioning test supplied.",
+  "Opposite, collinear starts, central world, 60 cm and table size are my choices. No specific distance, edge, assault total or time limit follows from the sketch."
+ ],
+ "207": [
+  "gap",
+  "The article changes Convoy forces and victory, but gives no placement. The corridor is a parent-rule illustration only.",
+  "Check the named rulebook Scenario 6, p.74 before applying XR’s entry roll and 45 cm exclusions. The central strip is not a compulsory travel lane."
+ ],
+ "208": [
+  "consistent",
+  "The reference tree separates a secret pirate base from a public Imperial start. The suggested 10–14 are planets.",
+  "No tactical map is given. Use the selected campaign battle. The boxes are decisions, not a movement path or specific systems."
+ ],
+ "209": [
+  "gap",
+  "Four boxes group five ideas; the Planetary Assault box includes two variants. Only the parent links are represented.",
+  "Equal distances in idea 2 do not set edges. Idea 4 begins in low orbit within assault distance. Each idea needs its own parent setup, not a sequence of four battles."
+ ],
+ "210": [
+  "consistent",
+  "The four links identify Crown Belt, Bairsten Prime, Laurentix and Belis Corona, corresponding to the four battle records.",
+  "This is a campaign index, not a star chart. Use each child’s setup. The parent gives no battle deployment and leaves starting repairs uncertain."
+ ],
+ "211": [
+  "gap",
+  "The three boxes identify the linked reconnaissance, evacuation and liberation battles, not three deployment zones.",
+  "The named starting systems are not enough to reconstruct routes. Campaign map and Vagaries of War rules are absent. Do not infer geography from link order."
+ ]
+}

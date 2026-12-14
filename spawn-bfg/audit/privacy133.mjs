@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+const s=fs.readFileSync('online.js','utf8'),line=s.slice(s.indexOf(" const active=[...having('online')]" )).split('\n')[0];const active=Function('seat','me','having','options','unpack','h',line+';return active');let n=0
+for(const a of [true,false])for(const b of [true,false])for(const mine of ['one','two',null])for(const other of ['one','two',null])for(const quit of [true,false])for(const foe of [0,100]){const me={party:mine?{id:mine}:null},seat={player:me,online:{privateMatch:a,list:1,since:0,salt:20}},peer={player:{party:other?{id:other}:null},online:{privateMatch:b,list:1,since:1,salt:21,quit,foe}};const got=active(seat,me,()=>[seat,peer],[{}],()=>true,{});assert.equal(got.includes(peer),!quit&&!foe&&a===b&&(!a||!!mine&&mine===other));n++}console.log(n,'queue filters')

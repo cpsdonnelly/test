@@ -1,3 +1,213 @@
+fcef515 2026-12-14 18:12:43 +0000 Claude Learned evaluation design: train in JavaScript with TensorFlow.js (tfjs-node measured 2.2 ms/position)
+a3d13d3 2026-12-14 14:42:05 +0000 savi edited check178
+0cd07ae 2026-12-14 14:42:04 +0000 savi edited bridge178
+7a571eb 2026-12-14 13:31:42 +0000 savi edited check177
+a17aec0 2026-12-14 13:31:29 +0000 savi edited chain177
+c8fa527 2026-12-14 12:27:07 +0000 platform edited architecture
+aaf242c 2026-12-14 12:26:18 +0000 savi edited review168
+028c8f2 2026-12-14 12:26:10 +0000 savi edited seat176
+f8f6ef1 2026-12-14 12:25:57 +0000 savi edited review168
+9daa660 2026-12-14 12:25:29 +0000 savi edited escort175
+c7262f2 2026-12-14 12:25:13 +0000 savi edited review168
+309828b 2026-12-14 12:25:04 +0000 savi edited broodReload174
+6ba93c1 2026-12-14 12:24:45 +0000 savi edited review168
+c40d720 2026-12-14 12:24:26 +0000 savi edited brood173
+f82ebca 2026-12-14 12:24:19 +0000 savi edited brood173
+4d7ef84 2026-12-14 12:24:02 +0000 savi edited brood173, design and game
+6ed4dc5 2026-12-14 12:23:13 +0000 savi edited review168
+6cc5fe4 2026-12-14 12:23:00 +0000 savi edited resume172
+7f325b6 2026-12-14 12:22:51 +0000 savi edited resume172
+9b02880 2026-12-14 12:22:45 +0000 savi edited resume172
+6cb4544 2026-12-14 12:22:23 +0000 savi edited review168
+6ed2810 2026-12-14 12:20:57 +0000 savi edited review168
+e82e786 2026-12-14 12:20:56 +0000 savi edited standard171
+8aa8d84 2026-12-14 12:20:46 +0000 savi edited standard171
+efe0324 2026-12-14 12:20:37 +0000 savi edited standard171
+6fd2fb9 2026-12-14 12:20:18 +0000 savi edited editions170
+1dc8004 2026-12-14 12:20:09 +0000 savi edited editions170
+2688d02 2026-12-14 12:19:56 +0000 savi edited review168
+f1eedb2 2026-12-14 12:19:45 +0000 savi edited review168
+9969381 2026-12-14 12:19:45 +0000 savi edited pairs169
+21bacfb 2026-12-14 12:19:26 +0000 savi edited cobra169
+51537cf 2026-12-14 12:19:02 +0000 savi edited review168
+8c1fca1 2026-12-14 12:18:44 +0000 savi edited game
+3fb5e0c 2026-12-14 12:18:22 +0000 savi edited delivery167
+38fbd33 2026-12-14 12:17:42 +0000 savi edited delivery167
+dfee800 2026-12-14 12:17:29 +0000 savi edited delivery167
+2585d58 2026-12-14 12:16:42 +0000 savi edited treasure166, design and game
+5466c65 2026-12-14 11:25:24 +0000 savi edited treasure166
+a2a712c 2026-12-14 11:25:01 +0000 savi edited convoy165, plot163, design and game
+b18de33 2026-12-14 11:24:30 +0000 savi edited colony164
+f818171 2026-12-14 11:23:55 +0000 savi edited colony164, design and game
+319f6d6 2026-12-14 11:23:17 +0000 savi edited plot163
+e8ea6d7 2026-12-14 11:23:11 +0000 savi edited plot163
+19d80d6 2026-12-14 11:22:43 +0000 savi edited boarding162
+ba884b9 2026-12-14 11:22:34 +0000 savi edited boarding162 and game
+f5a6ff2 2026-12-14 11:22:18 +0000 savi edited boarding162
+7483945 2026-12-14 11:22:06 +0000 savi edited boarding162
+96498fe 2026-12-14 11:21:43 +0000 savi edited syn161
+0d4fdc3 2026-12-14 11:21:08 +0000 savi edited field160
+be0ebee 2026-12-14 11:20:47 +0000 savi edited duel158
+c6026fd 2026-12-14 11:20:36 +0000 savi edited score159
+96c4d95 2026-12-14 11:20:22 +0000 savi edited score159
+dc02d05 2026-12-14 11:20:09 +0000 savi edited duel158
+90ab35f 2026-12-14 11:19:58 +0000 savi edited fit158
+26bd86e 2026-12-14 11:19:26 +0000 savi edited fit158, design and online
+4e41685 2026-12-14 11:19:12 +0000 savi edited fit158
+98d617b 2026-12-14 11:19:02 +0000 savi edited fit158
+415454c 2026-12-14 11:18:52 +0000 savi edited fit158
+ca9d5ea 2026-12-14 11:18:34 +0000 savi edited fit158, design and online
+909ce9e 2026-12-14 11:17:56 +0000 savi edited fit158, design and online
+75f5793 2026-12-14 11:17:47 +0000 savi edited fit158
+96bcb11 2026-12-14 11:17:37 +0000 savi edited fit158
+b724647 2026-12-14 11:17:29 +0000 savi edited fit158
+7de4aa3 2026-12-14 11:17:22 +0000 savi edited fit158
+71198e3 2026-12-14 11:16:54 +0000 savi edited record157
+7f911e3 2026-12-14 11:16:28 +0000 savi edited perks152
+472451e 2026-12-14 11:16:09 +0000 savi Tau campaign pilots now need working launch bays, including after a conversion
+d890556 2026-12-14 11:15:47 +0000 savi edited perks152, design and game
+13139f1 2026-12-14 11:15:19 +0000 savi edited design and game
+16b4c22 2026-12-14 11:15:04 +0000 savi edited perks152, design and game
+110a102 2026-12-14 11:14:40 +0000 savi edited antioc155 and missionQueue984
+59ad1ff 2026-12-14 11:14:14 +0000 savi edited antioc155 and missionQueue984
+6b6fcc8 2026-12-14 11:13:42 +0000 savi edited missionQueue984 and parents153
+62875f1 2026-12-14 11:13:18 +0000 savi edited parents153
+7210436 2026-12-14 11:12:27 +0000 savi edited perks152, design and game
+c458763 2026-12-14 11:12:10 +0000 savi edited perks152, design and game
+34ae6fd 2026-12-14 11:11:44 +0000 savi changed game
+f681f02 2026-12-14 11:11:19 +0000 savi edited perks152, design and game
+298f2f1 2026-12-14 11:11:01 +0000 savi changed game
+c1f6f4d 2026-12-14 11:10:38 +0000 savi edited perks152, design and game
+9f48564 2026-12-14 11:10:24 +0000 savi edited pass152
+27c5c7e 2026-12-14 11:09:22 +0000 platform edited architecture
+54faad8 2026-12-14 11:08:37 +0000 savi edited pass152
+ef9dc04 2026-12-14 11:08:22 +0000 savi edited perks152
+7a33354 2026-12-14 11:08:14 +0000 savi edited perks152
+5b4c1f1 2026-12-14 11:08:02 +0000 savi edited career151
+c155be1 2026-12-14 11:07:55 +0000 savi edited archive145 and unique150
+dbe1681 2026-12-14 11:07:39 +0000 savi edited update150
+e442545 2026-12-14 11:07:39 +0000 savi edited unique150
+98db2e9 2026-12-14 11:07:11 +0000 savi edited convoy149
+5a2572c 2026-12-14 11:06:49 +0000 savi edited heading148
+77db8fe 2026-12-14 11:06:33 +0000 savi edited thin147
+731bb39 2026-12-14 11:05:34 +0000 savi edited missionQueue984 and source146
+a5b0f22 2026-12-14 11:04:58 +0000 savi edited archive145
+eee217a 2026-12-14 11:04:30 +0000 savi edited sort145 and triage145
+51b0d4c 2026-12-14 10:22:06 +0000 savi edited duo135
+19bf49e 2026-12-14 10:10:46 +0000 platform edited architecture
+5ecf32f 2026-12-14 10:10:02 +0000 savi edited gaps136
+f507761 2026-12-14 10:09:50 +0000 savi edited record136
+77edeb0 2026-12-14 10:09:27 +0000 savi edited beam135, duo135 and results135
+47dbbe3 2026-12-14 10:09:05 +0000 savi edited log135
+43597f2 2026-12-14 10:08:41 +0000 savi changed game
+436d5b0 2026-12-14 10:07:59 +0000 savi edited tiers132
+20c57a2 2026-12-14 10:07:44 +0000 savi edited scales134
+4455184 2026-12-14 10:07:15 +0000 savi edited native132 and nativeWidth132
+7f2e448 2026-12-14 10:07:06 +0000 savi edited nativeProbe132, nativeReport132 and nativeWidth132
+a6e112b 2026-12-14 10:06:41 +0000 savi edited privacy133
+3bbf632 2026-12-14 10:06:17 +0000 savi edited duel132
+6cdbb29 2026-12-14 10:06:08 +0000 savi edited native132
+48bd871 2026-12-14 10:04:39 +0000 savi edited latest131
+1346075 2026-12-14 10:04:18 +0000 savi edited appeal131, design and game
+c9d6055 2026-12-14 10:03:27 +0000 savi edited gift130, design and game
+60bf557 2026-12-14 10:02:32 +0000 savi edited benefits129
+bec9db8 2026-12-14 10:01:33 +0000 savi edited status128
+1325343 2026-12-14 10:01:14 +0000 savi edited reward128
+4a1e0e3 2026-12-14 10:00:57 +0000 savi edited reward128, design and game
+d49e220 2026-12-14 10:00:36 +0000 savi edited tables128
+ab77a5d 2026-12-14 10:00:00 +0000 savi edited reload128
+cafe9a4 2026-12-14 09:59:36 +0000 savi changed game
+a9d8dc5 2026-12-14 09:59:21 +0000 savi edited second127
+094ead6 2026-12-14 09:59:10 +0000 savi edited second127, design and game
+54342d4 2026-12-14 09:58:02 +0000 savi edited design, falchion and game
+489d8a9 2026-12-14 09:57:29 +0000 savi edited design, game, nhavoc and viper
+27ca8bc 2026-12-14 09:56:42 +0000 savi edited aliasReview126
+ffd5147 2026-12-14 09:56:31 +0000 savi edited aliasReview126
+86625b5 2026-12-14 09:56:11 +0000 savi edited add125
+a6daa47 2026-12-14 09:56:00 +0000 savi edited aliases125
+e4e0752 2026-12-14 09:55:49 +0000 savi edited hulls124
+492db1a 2026-12-14 09:55:27 +0000 savi edited fast124
+24943ce 2026-12-14 09:54:55 +0000 savi changed errata124
+b5788fa 2026-12-14 09:54:38 +0000 savi edited external123
+9a9c7c7 2026-12-14 09:52:39 +0000 savi changed errata123
+dfc0e17 2026-12-14 09:52:02 +0000 savi edited pass123 and rejoin123
+913e15c 2026-12-14 09:51:27 +0000 savi edited solo123
+0799f25 2026-12-14 09:51:02 +0000 savi edited ork123
+08846d4 2026-12-14 09:50:32 +0000 savi edited priority123
+9d32fe7 2026-12-14 09:47:39 +0000 savi changed atlas121
+ef627bb 2026-12-14 09:45:59 +0000 savi edited maps120
+c8504e5 2026-12-14 09:41:02 +0000 platform edited architecture
+a7d53b8 2026-12-14 09:35:58 +0000 savi edited list118
+ebe4739 2026-12-14 09:35:27 +0000 savi edited list118
+aeff57a 2026-12-14 09:33:22 +0000 platform edited architecture
+5aa3923 2026-12-14 09:32:45 +0000 savi edited similarity117
+888acc7 2026-12-14 09:32:25 +0000 savi edited similarity117
+7d3bed9 2026-12-14 09:24:18 +0000 savi edited check116
+b62b134 2026-12-14 09:23:40 +0000 savi edited blocks115
+dbcb480 2026-12-14 09:23:17 +0000 savi edited chain114
+3ced685 2026-12-14 09:22:28 +0000 savi edited duel113
+260d61e 2026-12-14 09:22:01 +0000 savi edited duel113
+57443bb 2026-12-14 09:21:16 +0000 savi changed online
+c8fa263 2026-12-14 09:20:40 +0000 savi edited align112
+bb471b7 2026-12-14 09:20:07 +0000 savi edited align112
+8ef8e3f 2026-12-14 09:19:51 +0000 savi edited align112
+4125909 2026-12-14 09:19:33 +0000 savi edited solitaire112
+651a432 2026-12-14 09:18:24 +0000 savi edited fleet111
+104b09f 2026-12-14 09:16:22 +0000 platform edited architecture
+2dce3be 2026-12-14 09:14:56 +0000 savi edited points109 and selected109
+4757fe4 2026-12-14 09:14:49 +0000 savi edited fleet109
+bf20917 2026-12-14 09:14:27 +0000 savi edited fleet109
+1d0b3ae 2026-12-14 09:14:18 +0000 savi edited board109
+43cbc3f 2026-12-14 09:14:12 +0000 savi edited siege109 and yard109
+79fbbd3 2026-12-14 09:13:38 +0000 savi edited board109
+40d0162 2026-12-14 09:13:28 +0000 savi edited board109
+3b0fb42 2026-12-14 09:13:01 +0000 savi edited session109
+e771e41 2026-12-14 09:11:36 +0000 savi edited crosscheck109
+64f695f 2026-12-14 09:11:15 +0000 savi edited design and game
+7597ce9 2026-12-14 09:04:14 +0000 savi Retired Crossed Stars without shifting saved medals or trophy art. Fleet Duel keeps Master of the Void
+c4e5f94 2026-12-14 08:31:00 +0000 savi edited chronicle, game, helm, keys and online
+53533b8 2026-12-14 08:08:27 +0000 savi edited design, game and online
+7fc5372 2026-12-14 07:59:55 +0000 savi edited design, game and helm
+4e8ca0f 2026-12-14 07:57:41 +0000 savi edited medallist and world config
+4da75ff 2026-12-14 07:57:31 +0000 savi edited cabinet
+e09777d 2026-12-14 07:57:04 +0000 savi edited invasion held, citations, design, game, medallist and sharpbench
+96e5858 2026-12-14 07:54:06 +0000 savi edited helm
+2751033 2026-12-14 07:53:13 +0000 savi edited game
+ec7517d 2026-12-14 07:53:04 +0000 savi changed board
+28242b6 2026-12-14 07:53:03 +0000 savi edited helm
+e25b10c 2026-12-14 07:53:03 +0000 savi edited design
+9456ecf 2026-12-14 07:44:18 +0000 savi edited design
+200801c 2026-12-14 07:43:12 +0000 wisp Record squadron boundary and Kustom muster results
+da83757 2026-12-14 07:42:26 +0000 wisp Record local fitter limit evidence, mine exceptions, tests and remaining sandbox gaps
+6310c38 2026-12-14 07:41:20 +0000 wisp Apply list-specific Mark, Dracon, Ghostship and Bakka caps, title-based Ork slots and duplicate-refit checks in local muster
+0891197 2026-12-14 07:40:25 +0000 savi edited rules1003
+c950761 2026-12-14 07:40:19 +0000 savi Recover all historical solo wins where the record proves no duel was settled. Preserve uncertain mixed totals
+5c6cc6b 2026-12-14 07:39:14 +0000 savi Standard resolves claw and tendril hits on contact too, with hull and critical damage shown
+1af67cf 2026-12-14 07:38:48 +0000 savi edited design
+ef12774 2026-12-14 07:38:01 +0000 savi Starred fleets sit beside their own sector defaults in the editor library too
+3c94229 2026-12-14 07:37:43 +0000 savi Test both locked fleets and prior move losses before the next fire orders
+7edd591 2026-12-14 07:37:31 +0000 savi edited online
+35718e5 2026-12-14 07:37:07 +0000 wisp edited cabinet, honours, online and ribbons
+7584a3e 2026-12-14 07:36:36 +0000 savi edited design
+9c03aa3 2026-12-14 07:35:53 +0000 savi changed board and 1 more
+597b32c 2026-12-14 07:35:53 +0000 savi Choose a free high-orbit bearing at either end of movement and preview it from the ship
+909b2fd 2026-12-14 07:34:25 +0000 wisp changed game
+3d2ab14 2026-12-14 07:34:20 +0000 savi Standard damage lands immediately. Alternate hull tracks cross off pending losses, including in replays
+ce793c4 2026-12-14 07:34:13 +0000 wisp changed game
+36e8960 2026-12-14 06:55:11 +0000 savi Fleet library controls clear the phone rail; star labels identify all 19 creator presets
+bb97e70 2026-12-14 06:55:11 +0000 savi Keep Stats reachable for every added formation, fit the four sector tabs on narrow phones and keep fleet prices visible
+e9dfd06 2026-12-14 06:54:08 +0000 savi edited design
+cd46efd 2026-12-14 06:54:08 +0000 savi Tap Stats for the fitted hull and armament, or switch Navy sector rules without replacing your ships
+d776d1d 2026-12-14 06:54:05 +0000 savi Fleet library: named rosters, creator stars and a Defaults filter that includes the creator’s lists
+876cd1e 2026-12-14 06:44:42 +0000 savi Linked the reviewed booklet to the blueprint register; preserved source conflicts and marked example coordinates
+49b8e01 2026-12-14 06:44:07 +0000 savi Ranked 38-card register • newest map audit and Sharp dependencies placed with the prior work
+93fdc09 2026-12-14 06:42:34 +0000 savi Sharp study register and ranked tasks • split-role restart, original scenarios, holdout and adoption gate
+4b89585 2026-12-14 06:41:24 +0000 savi Tactica • checked scenario text against convoy, orbit, campaign and tournament maps 175–211
+c2b3cad 2026-12-14 06:41:13 +0000 wisp edited words1
+e5da566 2026-12-14 06:41:10 +0000 wisp Compared sheets 133–174 against scenario text and logged discrepancies, dependencies and sample placements
+5fdf60b 2026-12-14 06:41:07 +0000 wisp edited words89
+e687911 2026-12-14 06:41:05 +0000 wisp edited words45
+1338694 2026-12-14 06:36:45 +0000 platform edited architecture
 08723fd 2026-12-14 06:36:17 +0000 Claude Learned evaluation design: flaws found while building
 e3df29b 2026-12-14 06:35:56 +0000 Claude Sharp AI: scenario offsets split by attacker and defender; old offsets copied to both roles as a guess
 12ef726 2026-12-14 06:34:44 +0000 Claude Learned evaluation: design, wider snapshots (ship records, VP, raw fields), feature extractor and exporter
