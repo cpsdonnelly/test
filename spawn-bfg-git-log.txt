@@ -1,3 +1,4 @@
+c0e17be 2026-12-14 00:10:38 +0000 Claude Savi: stop the 922 run; restart from its ledger with FROM, OPP=mix, SCENS=all (steps at top of sharp-ai.md)
 542aa38 2026-12-14 00:01:57 +0000 Claude Sharp AI: per-team weights; tuner opponents OPP=heur|sharp|mix against a frozen copy, holdout against the incumbent
 39c8e72 2026-12-13 22:27:50 +0000 platform edited architecture
 637e9c8 2026-12-13 22:23:38 +0000 savi Keep brace controls clear of the side rail and leave the centre of the table open for inspection

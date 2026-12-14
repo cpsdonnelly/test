@@ -1,5 +1,25 @@
 # Sharp AI mind: handoff (Claude, 2026-12-13)
 
+
+## For Savi: next steps (2026-12-14)
+
+Changes since your 922 run:
+
+1. `SCENS=all` trains on all 30 scenarios, including ones with their own points limits or fixed fleets.
+2. Faction weights: each weight has an own-faction and an enemy-faction offset, held at a sum of zero over the factions MATCHES flies. `node sharpbench.mjs factions` shows coverage. Dark Eldar and Rogue Traders aren't in the 20 matchups: add one matchup for each and raise the 20 in the `fixture count` check to match.
+3. The sharp mind now prices both fleets' losses with the deciding side's weights; it used the enemy's for its own losses.
+4. `FROM=<old ledger>` starts a new run from an old run's learned weights; new weights start at defaults and the step schedule carries on.
+5. `OPP=mix` trains against Normal and a frozen copy of sharp in alternating pairs, so it doesn't only learn Normal's blind spots. Holdout then compares against the frozen copy.
+
+Please stop the 922 run (old code, 7 scenarios), keep `sharp922.ndjson`, then:
+
+```
+FROM=sharp922.ndjson OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 WORKERS=4 node sharpbench.mjs tune 1000 25 sharp-mix.ndjson
+OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 100 sharp-mix.ndjson
+```
+
+Adopt only if holdout says `adopt`, then run the fleet-list search with the adopted weights. Don't publish to players without thepangaean's approval.
+
 ## What it is
 An opt-in AI mind in `game.js` (search `sharp mind`). Select it with `globalThis.bfgMind = ["sharp", ...]`. The live game is unchanged until something selects it (for example a difficulty setting).
 
