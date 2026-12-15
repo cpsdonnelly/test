@@ -1,0 +1,119 @@
+# Blueprint supply leads · 15 Dec
+211 catalogue entries, forces, special rules, notes, dependencies, summary and conflicts only. A hit is not permission to purchase. No scenario activated.
+- 1 The Trap · defences, mines, station
+- 2 The Siege · defence, defences
+- 3 Cadian Line · defence, defences, platform
+- 5 Breakthrough · defence, convoy, transport, transports
+- 7 Treasure Fleet · defences, convoy, transport, transports
+- 9 They Come Only to Murder · defence, defences
+- 10 A1 Manna from the Heaven · defence, defences
+- 11 A3 The Influence of Space Power · defence
+- 12 A4 Battle on the Edge of the Warp · defence
+- 13 A5 Scavenger Hunt · defence
+- 16 B1 Sink the Bismark · defence, defences
+- 17 B2 Supply Run · defence
+- 18 B4 Battle in the Derelict Base · defence, defense
+- 19 B5 Capture the Research Platform · defence, platform, station, transports
+- 20 B6 Retrieve the Salvage · defence, transports
+- 22 C1 Protect the Salvage · defence, transport, transports
+- 23 C4 Neutron Star · defence, defense
+- 24 C5 Shepard Moon · defence
+- 25 C6 Hide n' Seek · defence
+- 26 Capture the Hulk · defences
+- 27 Capture the Station · defence, defences, platform, station
+- 28 Darkening Technology Raid · airfields, station, cargo, transports
+- 29 Defensive Ring · defence, defences, defenses, station, capacity
+- 30 Evacuation · capacity, convoy, freighter, transport, transports
+- 36 Pirate Raid scenario table (Wolf Packs) · convoy, transports
+- 38 Points of Interest · convoy
+- 39 Port Maw · defence, defences, station
+- 40 Privateer Scenario I: The Wolf Packs · cargo, convoy, transport, transports
+- 42 Raiders (new scenario, Magazine 1) · defence, defences
+- 45 Scavengers Assemble · station
+- 46 Star Fort Assault · defence
+- 48 The Chart · defence, station
+- 53 The Eisner Incident (Event Horizon) · station
+- 55 Assassination · defences
+- 56 Barrage · defence, defences, minefield, platform, platforms
+- 57 Battle of Srinagar · station
+- 58 Boarding Party (BFG half) · defence, station
+- 61 Contact! · defences, defenses, stations, transport, transports
+- 62 Convoy Battle · capacity, convoy, freighters, transport, transports
+- 64 Deadline (BFG half) · defence, station
+- 65 Death and Glory 2: Rear Guard Action · capacity
+- 68 Down the 'Slot' (First Scenario of the Black Star Express set) · transport
+- 69 Down the Slot, pt. 2: Through the Wrecking Yard! · convoy
+- 71 Execution Hour · defence, platform, platforms, silo, silos, station, stations, transports
+- 72 Fall of Ar'Cianr · defence, defences, station, convoy, transports
+- 73 Falling Down · cargo, convoy, transport, transports
+- 75 Forcing the Mobeel Narrows · defence, mine, minefield, minefields, mines, platform, stations
+- 78 Incident at Kravertus II · station
+- 79 Into Darkness · defence
+- 80 Light and Darkness · cargo, convoy, freighter, freighters, transports
+- 81 Ork Twin Raids One · defence, defences, platform, platforms, silo, silos, transports
+- 82 Ork Twin Raids Two · defences, platforms, silos
+- 84 Planet Fall · defences
+- 85 Planetary Assault (Third Scenario of the Black Star Express set) · airfields, defences, stations, capacity, cargo, transports
+- 86 Rath's Last Stand · defence
+- 88 Scenario Four: Assault on Pra'yen · defences, platform, platforms, station, transport, transports
+- 91 Scenario Two: Evacuation of Sy'Lklell · defences, transport, transports
+- 92 Siege of Fularis · defence, defences, platform
+- 93 Silent Strike · defences, stations
+- 94 Space Hulk Convoy · capacity
+- 95 Space Wolf Scenario I: Wolf Hunt · station, convoy, transports
+- 96 Space Wolf Scenario II: Hunter Hunted · minefields
+- 97 Stolen Goods · cargo, transport, transports
+- 98 Surprise at Lachlon II · station
+- 99 Take the Stations! · defence, platform, station, stations
+- 103 The Defence of Macragge · defence
+- 104 The Engagement at Norduun · convoy, transport, transports
+- 106 The Fall of Hydra (Badab Mahlstrom Komplex 2) · defences
+- 108 The Hammer Needs an Anvil · cargo, freighters, transports
+- 109 The Longest Travel · convoy
+- 110 The Port Maw Blockade · defences, mine, mines, platforms
+- 112 Torpedo Run · convoy
+- 117 Ahriman's Arrival · defence
+- 122 Asteroids? (Solblades, scenario four) · defence, defences
+- 124 Battle 1: The Crown Belt · defences, station
+- 125 Battle 2: Bairsten Prime · defences, convoy, transport
+- 126 Battle 2: Evacuation of Guidus Prime (Elaysion) · freighters, transport, transports
+- 127 Battle 3: Laurentix · defences, transports
+- 129 Battle 4: Belis Corona · defences
+- 130 Battle Over Kotol (five-battle campaign) · defence, defences, platforms, stations
+- 134 Cerberus Scenario 4: Apotheosis · defence, defences, station, stations, transport, transports
+- 138 Chapter Four, Mission Four (To find the Light) · transports
+- 139 Chapter Four, Spirit Within, Spirit Without · defences, station, stations
+- 147 Chapter Six, Abandon All Hope · mine, mines
+- 150 Chapter Three, Mission Three (The Truth of Scheming) · defence, defences
+- 153 Chapter Two, Supply and Demand · cargo, convoy, transport, transports
+- 154 Corribra: Mission I, First Blood · transport
+- 158 Death of the Governor · airfield, defence, defences
+- 159 Do not falter! (Solblades, scenario six) · defences, transport
+- 161 Guns of Naravona · defence, defences
+- 162 Imperial Counter-Strike · cargo
+- 164 Line of Gehenna · defence, defences, platform
+- 165 Raid First Scenario: Ork raiders vs Imperial convoy · cargo, convoy
+- 166 Raid Second Scenario: Ork raiders vs Imperial orbital installation · defence, station, capacity, cargo
+- 167 Shadow of the Comet · defence, platform, platforms
+- 168 Starblade I: Dark Crescent Moon · convoy
+- 170 Starblade III: A Path of Shadows · station
+- 174 Starblade VI: Unravelling Visions · defence, defences
+- 184 Commerce Raiders · capacity, cargo, convoy, transport, transports
+- 187 Convoy (BBGM version) · convoy, transports
+- 189 Exterminatus (BBGM version) · defences, stations
+- 191 Fleet Engagement Variant · stations, convoy
+- 192 Planetary Assault (BBGM version) · defences, transport, transports
+- 193 Raiders (BBGM version) · capacity, freighter, transport, transports
+- 194 Special Surprise Attack Scenario (Limante) · defence, stations, transports
+- 196 The Gauntlet · convoy
+- 197 A2 The Road to Hell · defence
+- 198 A6 The Black Hole · defence
+- 199 B3 An Unexpected Encounter · defence
+- 200 C2 Brace for Impact · defence
+- 201 C3 Wrecks O' Plenty · defence
+- 202 Defensive Ring (BBGM version) · defence, defences, minefield, minefields, platform, platforms, station, stations, convoy
+- 203 Hunter, Prey · defences
+- 206 The Race Is On (Space Marine variant of Planetary Assault) · transports
+- 207 Convoy Run Variants (with Eldar rules and variant convoy ships) · mine, minefield, mines, capacity, convoy, freighter, transport, transports
+- 208 Pirates (new scenario, Magazine 1) · defences
+- 209 Scenarios Involving Space Marines (five variant ideas) · defences, convoy

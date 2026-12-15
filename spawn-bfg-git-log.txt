@@ -1,3 +1,10 @@
+2f310f0f 2026-12-15 21:45:25 +0000 Claude Rules: table refits only where XR lists allow them, Chaos hulk ram rules, hero Ld cap; rules epoch 2
+c7187538 2026-12-15 21:45:14 +0000 savi Choose zero to four fields at Pelucidar, keep minefields apart from planet records and protect each fleet’s allowance
+1b649eb3 2026-12-15 21:44:38 +0000 savi edited defences504 and design
+af7b0849 2026-12-15 21:44:16 +0000 savi Check support and transport references on all 211 blueprint records against XR exceptions
+7455cd46 2026-12-15 21:42:45 +0000 savi Separate each planet’s bonus, share one fleet allowance and account for paid convoy upgrades
+3bf99d17 2026-12-15 21:17:35 +0000 savi changed defences504
+06a153dc 2026-12-15 21:14:45 +0000 platform edited architecture
 bc3096d6 2026-12-15 21:11:41 +0000 Claude Savi task G: delete pre-fix training data, bump RULES_EPOCH with each rules fix
 19eebe34 2026-12-15 21:10:29 +0000 Claude Savi task F: pirate list, courier, Planet Killer purchase, hulk ram, missing support assets, transport checks, ground-bases answer; correct the missing-unit list
 ddbf7909 2026-12-15 21:09:24 +0000 Claude Proteus counts 12 required drones in the campaign check and leads the hive fleet; bench LIMIT option and a build-check probe

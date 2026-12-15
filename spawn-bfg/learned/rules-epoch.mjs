@@ -3,4 +3,5 @@
 // network the wrong game. BUMP THIS NUMBER IN THE SAME COMMIT AS ANY RULES FIX (damage, orders, scoring, ship stats,
 // points, scenario rules). AI-only changes don't need a bump: the game is the same, only the players differ.
 // 1: 15 Dec 2026, after the review fixes 1.1-1.13, the Space Hulk critical fix and the added XR units.
-export const RULES_EPOCH = 1
+// 4: 15 Dec, Claude: table refits limited to the lists XR allows, Chaos hulk ram rules, hero Ld cap.
+export const RULES_EPOCH = 4

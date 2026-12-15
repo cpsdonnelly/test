@@ -54,7 +54,7 @@ F3. **Planet Killer** in the 13th Black Crusade list (0-1, fleet 1000+, counts a
     its scenario. Its Armageddon Gun must follow XR 07 outside that scenario: reload with Reload Ordnance, double 6 =
     malfunction (a critical and the gun is lost), any other double = one more shot then it shuts down. Check your
     scenario's charge mechanic against the same text.
-F4. **Chaos Space Hulk ram** (XR 07): All Ahead Full only to start a ram, 3D6 for the Ld check to ram a non-defence unit.
+F4. Done by Claude (3D6 ram check against non-defences; All Ahead Full only with a ram target).
 F5. **Support assets your defences504 table misses** (XR 14 Forces paragraphs):
     The Bait / Parol's Bait: up to six orbital mines, paid from the 500 points of reinforcements, start on the table.
     Defence of Pelucidar: up to four minefields at normal cost. Daemon Blockade: ten daemon mines free, fleet limit -100.
@@ -77,7 +77,13 @@ F7. **Your open question, Fall of Ar'Cianr "ground bases"** (blueprint-questions
     points, random leadership = roll on the faction's Ld table, transports exit by their own table edge unless stated),
     apply XR's definition and note "XR default" in the question. Leave a question open only where XR has no answer.
 
-## G. Old training data is void (15 Dec)
+## G. Old training data is void (15 Dec; RULES_EPOCH is now 4)
+
+Claude's 15 Dec rules pass: fixes 1.1-1.9 and 1.11 checked against XR and correct, plus three new fixes in epoch 4:
+table refits (Imperial/Xenos Refits tables) can no longer be bought in standard games except by Rogue Trader
+expedition fleets and one Xenos refit on an Ordo Xenos Inquisitor's ship (XR appendix 2, "Refits are not freely
+available"); the Chaos Space Hulk ram rules; and a scenario hero ship's random Ld boon now caps at 10.
+
 
 Every game saved before the rule fixes was played under wrong rules. Delete your `snaps/`, exported arrays and trained
 `nets/`. Saved games now carry `rules: RULES_EPOCH` (learned/rules-epoch.mjs, now 1) and `learned/export.mjs` refuses any

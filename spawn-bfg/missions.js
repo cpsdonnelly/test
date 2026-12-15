@@ -36,7 +36,7 @@ export function missionZones(key,team,def){
  if(key==='ambush'&&team!==def)return [...edge(0,3),...edge(5,8).map(z=>({...z,yaw:team?0:Math.PI})),lateral(true,0,3),lateral(false,0,3)];
 }
 export function prepMission(G,def,place){
- const line=G.units.filter(u=>u.team===def);
+ const line=G.units.filter(u=>u.team===def&&!u.orbit507);
  if(G.scen==='rear'){
    let outstanding=line.reduce((n,u)=>n+u.pts,0)/4;
    for(const u of line.reverse()){if(outstanding<=0)break;u.reserve=true; outstanding-=u.pts;}

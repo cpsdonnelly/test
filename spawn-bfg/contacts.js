@@ -2,7 +2,7 @@
 export async function divide71(g,{ask,isAI}){
  g.contacts71=[[],[]];g.roll71=[0,0];
  for(let team of [0,1]){
-  const units=g.units.filter(u=>u.team===team),groups=Array.from({length:5},()=>[]);
+  const units=g.units.filter(u=>u.team===team&&!u.orbit507),groups=Array.from({length:5},()=>[]);
   units.forEach((u,i)=>groups[i%5].push(u));
   if(units.length>5&&!isAI(team)&&await ask({title:'Five divisions',body:'Each contact needs a unit. Assign your units one by one or use roster order.',yes:'ASSIGN',no:'AUTO'})){
    groups.forEach(a=>a.length=0);
