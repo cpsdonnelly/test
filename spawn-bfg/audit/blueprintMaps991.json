@@ -1749,7 +1749,6 @@
    "review": "Circe 40 cm in. Merge both rings 10 cm off rim. Three moon positions illustrative.",
    "drawing": [
     "a 0 0 90 120 Navy",
-    "c 40 60 25 -",
     "p 40 60 Circe",
     "v 180 0 120 Hive"
    ],
@@ -1849,7 +1848,6 @@
    "drawing": [
     "v 0 0 120 In",
     "p 145 60 Planet",
-    "c 145 60 25 -",
     "p 152 42 Dock"
    ],
    "frame": [
@@ -2428,8 +2426,7 @@
    "review": "Surprise Attack backdrop. At least one planet in the Mercurial Zone.",
    "drawing": [
     "a 30 30 120 60 -",
-    "p 90 60 World",
-    "c 90 60 25 -"
+    "p 90 60 World"
    ],
    "frame": [
     180,
@@ -2594,7 +2591,6 @@
    "drawing": [
     "v 0 0 120 In",
     "p 145 60 Planet",
-    "c 145 60 25 -",
     "l 165 0 15 -",
     "l 165 120 15 -"
    ],
@@ -3065,7 +3061,6 @@
    "review": "Two orbitals must see the dockyard in the well. Mantis chooses any edge.",
    "drawing": [
     "p 60 60 World",
-    "c 60 60 25 -",
     "o 40 60 Dock",
     "o 57 40 I",
     "o 57 80 II"
@@ -3107,9 +3102,9 @@
    "review": "Example quarter. Ring 5 cm thick at 25 cm; fleet outside it. Necrons enter mid-edge.",
    "drawing": [
     "p 40 40 Planet",
-    "c 40 40 35 -",
-    "c 40 40 40 -",
-    "o 76 68 Tau",
+    "c 40 40 25 -",
+    "c 40 40 30 -",
+    "o 62 62 Tau",
     "h 0 60 18 60"
    ],
    "frame": [

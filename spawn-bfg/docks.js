@@ -243,7 +243,7 @@ async function reinforce(G,team,a){
  if(team===G.atk||G.dockRolled===G.turn)return;
  G.dockRolled=G.turn;
  const rolls=[];
- for(const s of G.ships)if(s.dockStation&&!s.dead&&!s.off&&s.crit.orbit48){
+ for(const s of G.ships)if((s.dockStation||s.cls==='security489'||s.cls==='dormant490')&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
   const planets=G.dockPlanet?[G.dockPlanet]:a.planets||[];
   const range=p=>Math.hypot(s.x-(p.x??0),s.z-(p.z??0));
   const p=planets.reduce((t,q)=>!t||range(q)<range(t)?q:t,null);
@@ -255,7 +255,7 @@ async function reinforce(G,team,a){
   a.say(s.name+' · orbit lost',crash?'Planet impact · orbit lost':`Falls ${drift}cm toward the planet`);
   await a.sleep(.8);
  }
- if(G.scen==='spaceport')return;
+ if(G.scen!=='docks')return;
  for(const u of G.units)if(u.reserve&&u.dockRole==='reserve'){
   const n=need(u),v=a.arrival426?await a.arrival426([u],n,team):a.d6();
   if(v<n){u.dockFails=(u.dockFails||0)+1;rolls.push(`${u.name} ${v}/${n}+`);continue;}

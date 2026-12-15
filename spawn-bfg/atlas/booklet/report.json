@@ -1,0 +1,1433 @@
+[
+ {
+  "sheet": 5,
+  "id": "inv-breakthrough",
+  "title": "Breakthrough",
+  "text": true,
+  "stated": [
+   20
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 28,
+  "id": "wr-darkening-technology-raid",
+  "title": "Darkening Technology Raid",
+  "text": true,
+  "stated": [
+   5,
+   5.08,
+   7,
+   10,
+   15,
+   20,
+   20.32,
+   30,
+   40,
+   60,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 29,
+  "id": "inv-defensive-ring",
+  "title": "Defensive Ring",
+  "text": true,
+  "stated": [
+   20,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 35,
+  "id": "wr-nest-raid",
+  "title": "Nest Raid",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   20
+  ],
+  "flags": [
+   "ring radius 7.5cm"
+  ]
+ },
+ {
+  "sheet": 39,
+  "id": "inv-port-maw",
+  "title": "Port Maw",
+  "text": true,
+  "stated": [
+   5,
+   10,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 41,
+  "id": "privateer-s2-tau-space-tau-trade",
+  "title": "Privateer Scenario II: Tau Space, Tau Trade",
+  "text": true,
+  "stated": [
+   30,
+   45,
+   60,
+   90
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 42,
+  "id": "m01-raiders",
+  "title": "Raiders (new scenario, Magazine 1)",
+  "text": true,
+  "stated": [
+   15,
+   30,
+   45
+  ],
+  "flags": [
+   "marker offset 50cm (I)",
+   "marker offset 37cm (I)",
+   "marker offset 50cm (II)",
+   "marker offset 37cm (II)"
+  ]
+ },
+ {
+  "sheet": 44,
+  "id": "inv-retrieval",
+  "title": "Retrieval",
+  "text": true,
+  "stated": [
+   5,
+   20,
+   50
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 48,
+  "id": "inv-chart",
+  "title": "The Chart",
+  "text": true,
+  "stated": [
+   15,
+   20,
+   50
+  ],
+  "flags": [
+   "zone offset 52.5cm (Asteroids)",
+   "zone depth 52.5cm (Attack)",
+   "zone size 52.5cm (Def)",
+   "zone offset 67.5cm (Def)"
+  ]
+ },
+ {
+  "sheet": 49,
+  "id": "wr-the-corpse",
+  "title": "The Corpse",
+  "text": true,
+  "stated": [
+   10,
+   20
+  ],
+  "flags": [
+   "ring radius 3cm"
+  ]
+ },
+ {
+  "sheet": 55,
+  "id": "wr-assassination",
+  "title": "Assassination",
+  "text": true,
+  "stated": [
+   6,
+   10,
+   15,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 58,
+  "id": "inv-boarding-party",
+  "title": "Boarding Party (BFG half)",
+  "text": true,
+  "stated": [
+   30,
+   50
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 59,
+  "id": "wr-cat-and-mouse",
+  "title": "Cat and Mouse",
+  "text": true,
+  "stated": [
+   10,
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 60,
+  "id": "wr-thousand-voices",
+  "title": "Choir of a Thousand Voices",
+  "text": true,
+  "stated": [
+   15,
+   45
+  ],
+  "flags": [
+   "marker offset 0cm (Ship)"
+  ]
+ },
+ {
+  "sheet": 61,
+  "id": "wr-contact",
+  "title": "Contact!",
+  "text": true,
+  "stated": [
+   5,
+   7.62,
+   10,
+   10.16,
+   12.7,
+   15.24,
+   5105.4
+  ],
+  "flags": [
+   "line offset 40cm",
+   "line offset 40cm",
+   "marker offset 45cm (Planet)",
+   "marker offset 45cm (Moon)"
+  ]
+ },
+ {
+  "sheet": 65,
+  "id": "wr-death-and-glory-2-rear-guard",
+  "title": "Death and Glory 2: Rear Guard Action",
+  "text": true,
+  "stated": [
+   5.08,
+   27.94,
+   30.48
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 66,
+  "id": "wr-death-and-glory",
+  "title": "Death and Glory!",
+  "text": true,
+  "stated": [
+   20,
+   40
+  ],
+  "flags": [
+   "zone offset 70cm (Navy)",
+   "zone offset 70cm (Navy)"
+  ]
+ },
+ {
+  "sheet": 67,
+  "id": "wr-diversions",
+  "title": "Diversions",
+  "text": true,
+  "stated": [
+   5,
+   10,
+   15,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 68,
+  "id": "wr-down-the-slot",
+  "title": "Down the 'Slot' (First Scenario of the Black Star Express set)",
+  "text": true,
+  "stated": [
+   10,
+   20
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 69,
+  "id": "wr-down-the-slot-2-wrecking-yard",
+  "title": "Down the Slot, pt. 2: Through the Wrecking Yard!",
+  "text": true,
+  "stated": [
+   20
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 70,
+  "id": "wr-eliarenaths-gift",
+  "title": "Eliarenath's Gift",
+  "text": true,
+  "stated": [
+   15,
+   30,
+   40,
+   50,
+   60,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 73,
+  "id": "wr-falling-down",
+  "title": "Falling Down",
+  "text": true,
+  "stated": [
+   15.24,
+   30,
+   40
+  ],
+  "flags": [
+   "marker offset 43cm (World)"
+  ]
+ },
+ {
+  "sheet": 74,
+  "id": "wr-fannons-patrol",
+  "title": "Fannon's Patrol",
+  "text": true,
+  "stated": [
+   5,
+   15,
+   25,
+   30,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 81,
+  "id": "wr-ork-twin-raids-1",
+  "title": "Ork Twin Raids One",
+  "text": true,
+  "stated": [
+   30,
+   60
+  ],
+  "flags": [
+   "marker offset 38cm (World)",
+   "marker offset 70cm (Port)"
+  ]
+ },
+ {
+  "sheet": 82,
+  "id": "wr-ork-twin-raids-2",
+  "title": "Ork Twin Raids Two",
+  "text": true,
+  "stated": [
+   45
+  ],
+  "flags": [
+   "marker offset 70cm (Base)"
+  ]
+ },
+ {
+  "sheet": 84,
+  "id": "fo69-planet-fall",
+  "title": "Planet Fall",
+  "text": true,
+  "stated": [
+   2,
+   10,
+   25,
+   30,
+   120
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 85,
+  "id": "wr-planetary-assault-spreading-war",
+  "title": "Planetary Assault (Third Scenario of the Black Star Express set)",
+  "text": true,
+  "stated": [
+   5.08,
+   15.24,
+   20,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 86,
+  "id": "m07-rath-last-stand",
+  "title": "Rath's Last Stand",
+  "text": true,
+  "stated": [
+   10,
+   30,
+   40
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 87,
+  "id": "fo26-reunion-at-daemon-run",
+  "title": "Reunion at Daemon Run",
+  "text": true,
+  "stated": [
+   30,
+   40.64
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 89,
+  "id": "m19-cruiser-crash-hydrass",
+  "title": "Scenario One: Cruiser Crash at Hydrass",
+  "text": true,
+  "stated": [
+   167.64000000000001
+  ],
+  "flags": [
+   "zone size 30cm (I)",
+   "zone offset 45cm (I)",
+   "zone offset 45cm (I)",
+   "zone size 30cm (II)",
+   "zone offset 45cm (II)",
+   "zone offset 45cm (II)"
+  ]
+ },
+ {
+  "sheet": 91,
+  "id": "m19-evacuation-sylkell",
+  "title": "Scenario Two: Evacuation of Sy'Lklell",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "marker offset 35cm (Planet)",
+   "marker offset 28cm (Dock)",
+   "marker offset 42cm (Dock)"
+  ]
+ },
+ {
+  "sheet": 92,
+  "id": "wr-siege-fularis",
+  "title": "Siege of Fularis",
+  "text": true,
+  "stated": [
+   15,
+   20,
+   25,
+   30,
+   45,
+   60,
+   75,
+   100
+  ],
+  "flags": [
+   "marker offset 65cm (Planet)"
+  ]
+ },
+ {
+  "sheet": 98,
+  "id": "fo27-surprise-at-lachlon-ii",
+  "title": "Surprise at Lachlon II",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   30,
+   30.48,
+   60,
+   120,
+   180
+  ],
+  "flags": [
+   "marker offset 11cm (World)",
+   "marker offset 11cm (World)",
+   "marker offset 40cm",
+   "marker offset 22cm",
+   "marker offset 37cm",
+   "marker offset 52cm",
+   "marker offset 39cm (Port)",
+   "marker offset 37cm (Port)"
+  ]
+ },
+ {
+  "sheet": 99,
+  "id": "wr-take-the-stations",
+  "title": "Take the Stations!",
+  "text": true,
+  "stated": [
+   5.08,
+   10,
+   12,
+   15,
+   25,
+   30,
+   35,
+   40,
+   60
+  ],
+  "flags": [
+   "marker offset 63cm (Dock)",
+   "marker offset 18cm (Dock)"
+  ]
+ },
+ {
+  "sheet": 100,
+  "id": "ws-callavell",
+  "title": "The Battle of Callavell",
+  "text": true,
+  "stated": [
+   10,
+   20,
+   60
+  ],
+  "flags": [
+   "marker offset 55cm (World)",
+   "marker offset 22cm (World)",
+   "marker offset 40cm (Moon)",
+   "marker offset 54cm (Moon)"
+  ]
+ },
+ {
+  "sheet": 107,
+  "id": "fo34-fate-of-the-abhorrence",
+  "title": "The Fate of the Abhorrence",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone depth 8cm (Planet)"
+  ]
+ },
+ {
+  "sheet": 108,
+  "id": "wr-hammer-needs-anvil",
+  "title": "The Hammer Needs an Anvil",
+  "text": true,
+  "stated": [
+   15,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 111,
+  "id": "wr-solar-collectors",
+  "title": "The Solar Collectors",
+  "text": true,
+  "stated": [
+   10,
+   20
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 118,
+  "id": "m08-antioc-1",
+  "title": "Antioc 1: Reconnaissance Run",
+  "text": true,
+  "stated": [
+   15,
+   30,
+   45
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 120,
+  "id": "m08-antioc-3",
+  "title": "Antioc 3: Critical Intercept",
+  "text": true,
+  "stated": [
+   10,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 121,
+  "id": "m08-antioc-4",
+  "title": "Antioc 4: Carrier Clash",
+  "text": true,
+  "stated": [
+   15,
+   17.78,
+   20,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 127,
+  "id": "m16-laurentix",
+  "title": "Battle 3: Laurentix",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   30
+  ],
+  "flags": [
+   "marker offset 35cm (Planet)"
+  ]
+ },
+ {
+  "sheet": 130,
+  "id": "fo53-battle-over-kotol",
+  "title": "Battle Over Kotol (five-battle campaign)",
+  "text": true,
+  "stated": [
+   5.08,
+   7.62,
+   10.16,
+   12.7,
+   15,
+   20,
+   30,
+   45,
+   60,
+   90
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 131,
+  "id": "m13-cerberus-1-into-the-nebula",
+  "title": "Cerberus Scenario 1: Into the Nebula",
+  "text": true,
+  "stated": [
+   6,
+   20,
+   25,
+   45
+  ],
+  "flags": [
+   "zone depth 15cm (Runner)"
+  ]
+ },
+ {
+  "sheet": 135,
+  "id": "dd-ch1-m8",
+  "title": "Chapter Eight, Mission Eight (The Art of Command pt.1)",
+  "text": true,
+  "stated": [
+   120,
+   180
+  ],
+  "flags": [
+   "zone size 30cm (60)",
+   "zone width 30cm",
+   "zone width 30cm",
+   "zone size 30cm",
+   "zone offset 30cm",
+   "zone offset 30cm"
+  ]
+ },
+ {
+  "sheet": 136,
+  "id": "dd-ch1-m5",
+  "title": "Chapter Five, Mission Five (No Way Out)",
+  "text": true,
+  "stated": [
+   5,
+   10,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 137,
+  "id": "dd-ch2-rising",
+  "title": "Chapter Five, Rising Shadow",
+  "text": true,
+  "stated": [
+   20,
+   35,
+   45,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 138,
+  "id": "dd-ch1-m4",
+  "title": "Chapter Four, Mission Four (To find the Light)",
+  "text": true,
+  "stated": [
+   10,
+   20,
+   120
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 139,
+  "id": "dd-ch2-spirit",
+  "title": "Chapter Four, Spirit Within, Spirit Without",
+  "text": true,
+  "stated": [
+   30,
+   120
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 140,
+  "id": "dd-ch1-m9",
+  "title": "Chapter Nine, Mission Nine (Cruiser Clash)",
+  "text": true,
+  "stated": [
+   20,
+   30,
+   120,
+   180
+  ],
+  "flags": [
+   "zone offset 45cm (I)",
+   "zone offset 45cm (I)",
+   "zone offset 45cm (II)",
+   "zone offset 45cm (II)"
+  ]
+ },
+ {
+  "sheet": 141,
+  "id": "dd-ch1-sub9",
+  "title": "Chapter Nine, Sub-Mission Nine (Garit's escape)",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   20,
+   25,
+   30,
+   120
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 142,
+  "id": "dd-ch2-claw",
+  "title": "Chapter One, Into the Claw",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   120
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 143,
+  "id": "dd-ch1-m1",
+  "title": "Chapter One, Mission One (When it all Comes Back)",
+  "text": true,
+  "stated": [
+   5,
+   20,
+   25,
+   30,
+   120
+  ],
+  "flags": [
+   "marker offset 24cm (Planet)",
+   "marker offset 22cm (Planet)",
+   "marker offset 35cm (II)"
+  ]
+ },
+ {
+  "sheet": 144,
+  "id": "dd-ch2-ever",
+  "title": "Chapter Seven, Ever Dream",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   15.24,
+   20,
+   30,
+   45,
+   120,
+   180
+  ],
+  "flags": [
+   "zone offset 50cm (Tau)",
+   "zone offset 50cm (Tau)"
+  ]
+ },
+ {
+  "sheet": 145,
+  "id": "dd-ch1-m7",
+  "title": "Chapter Seven, Mission Seven",
+  "text": true,
+  "stated": [
+   60,
+   80,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 146,
+  "id": "dd-ch1-sub7",
+  "title": "Chapter Seven, Sub-Mission Seven (The Lost Tale)",
+  "text": true,
+  "stated": [
+   10,
+   15,
+   30,
+   120
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 147,
+  "id": "dd-ch2-abandon",
+  "title": "Chapter Six, Abandon All Hope",
+  "text": true,
+  "stated": [
+   5.08,
+   10,
+   15,
+   120,
+   180
+  ],
+  "flags": [
+   "zone size 30cm (60)",
+   "zone width 30cm",
+   "zone width 30cm",
+   "zone size 30cm",
+   "zone offset 30cm",
+   "zone offset 30cm"
+  ]
+ },
+ {
+  "sheet": 148,
+  "id": "dd-ch1-m6",
+  "title": "Chapter Six, Mission Six (Distant Darkness)",
+  "text": true,
+  "stated": [
+   10,
+   15.24,
+   20,
+   30,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 149,
+  "id": "dd-ch1-m10",
+  "title": "Chapter Ten, Mission Ten (For the Greater Good)",
+  "text": true,
+  "stated": [
+   20,
+   40,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 150,
+  "id": "dd-ch1-m3",
+  "title": "Chapter Three, Mission Three (The Truth of Scheming)",
+  "text": true,
+  "stated": [
+   30,
+   60,
+   120
+  ],
+  "flags": [
+   "marker offset 40cm (Dock)",
+   "marker offset 57cm (I)",
+   "marker offset 40cm (I)",
+   "marker offset 57cm (II)",
+   "marker offset 40cm (II)"
+  ]
+ },
+ {
+  "sheet": 151,
+  "id": "dd-ch2-nightmares",
+  "title": "Chapter Three, Nightmares",
+  "text": true,
+  "stated": [
+   10,
+   20,
+   30,
+   40,
+   45,
+   60,
+   80,
+   120,
+   180
+  ],
+  "flags": [
+   "marker offset 43cm (Eldar)",
+   "marker offset 34cm (Eldar)"
+  ]
+ },
+ {
+  "sheet": 152,
+  "id": "dd-ch1-m2",
+  "title": "Chapter Two, Mission Two (Awakening in the Labyrinth)",
+  "text": true,
+  "stated": [
+   5,
+   25,
+   120
+  ],
+  "flags": [
+   "marker offset 40cm (Planet)",
+   "marker offset 40cm (Planet)",
+   "ring radius 30cm",
+   "marker offset 58cm (Tau)",
+   "marker offset 58cm (Tau)"
+  ]
+ },
+ {
+  "sheet": 153,
+  "id": "dd-ch2-supply",
+  "title": "Chapter Two, Supply and Demand",
+  "text": true,
+  "stated": [
+   10,
+   30,
+   90,
+   120
+  ],
+  "flags": [
+   "zone size 20cm"
+  ]
+ },
+ {
+  "sheet": 154,
+  "id": "m01-corribra-1",
+  "title": "Corribra: Mission I, First Blood",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone depth 15cm (Runner)"
+  ]
+ },
+ {
+  "sheet": 155,
+  "id": "m01-corribra-2",
+  "title": "Corribra: Mission II, Running the Gork's Pay to Ground",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone size 30cm (I)",
+   "zone offset 45cm (I)",
+   "zone offset 45cm (I)",
+   "zone size 30cm (II)",
+   "zone offset 45cm (II)",
+   "zone offset 45cm (II)"
+  ]
+ },
+ {
+  "sheet": 156,
+  "id": "m01-corribra-3",
+  "title": "Corribra: Mission III, Saving the Thebes",
+  "text": true,
+  "stated": [
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 157,
+  "id": "m01-corribra-4",
+  "title": "Corribra: Mission IV, Destroy the Gork's Pay!",
+  "text": true,
+  "stated": [
+   15,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 160,
+  "id": "pk-corribra-escalation",
+  "title": "Escalation",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone size 30cm (I)",
+   "zone offset 45cm (I)",
+   "zone offset 45cm (I)",
+   "zone size 30cm (II)",
+   "zone offset 45cm (II)",
+   "zone offset 45cm (II)"
+  ]
+ },
+ {
+  "sheet": 162,
+  "id": "wr-spreading-war-raid-3-counter-strike",
+  "title": "Imperial Counter-Strike",
+  "text": true,
+  "stated": [
+   2.54,
+   5.08,
+   7.62,
+   15.24,
+   20,
+   60,
+   180
+  ],
+  "flags": [
+   "marker offset 25cm (Cargo)"
+  ]
+ },
+ {
+  "sheet": 165,
+  "id": "wr-spreading-war-raid-1-convoy",
+  "title": "Raid First Scenario: Ork raiders vs Imperial convoy",
+  "text": true,
+  "stated": [
+   20
+  ],
+  "flags": [
+   "marker offset 0cm (I)",
+   "marker offset 0cm (I)",
+   "marker offset 0cm (II)",
+   "marker offset 0cm (II)"
+  ]
+ },
+ {
+  "sheet": 166,
+  "id": "wr-spreading-war-raid-2-orbital",
+  "title": "Raid Second Scenario: Ork raiders vs Imperial orbital installation",
+  "text": true,
+  "stated": [
+   20,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 168,
+  "id": "star-1-dark-crescent",
+  "title": "Starblade I: Dark Crescent Moon",
+  "text": true,
+  "stated": [
+   30,
+   50,
+   60,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 169,
+  "id": "star-2-veil-sorrow",
+  "title": "Starblade II: Veil of Sorrow",
+  "text": true,
+  "stated": [
+   10,
+   30,
+   50,
+   60,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 170,
+  "id": "star-3-path-shadows",
+  "title": "Starblade III: A Path of Shadows",
+  "text": true,
+  "stated": [
+   15,
+   30,
+   60,
+   120,
+   150,
+   180
+  ],
+  "flags": [
+   "marker offset 53cm (World)"
+  ]
+ },
+ {
+  "sheet": 171,
+  "id": "star-4-grace",
+  "title": "Starblade IV: Grace",
+  "text": true,
+  "stated": [
+   20,
+   30,
+   60,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 172,
+  "id": "star-9-starblade",
+  "title": "Starblade IX: Starblade",
+  "text": true,
+  "stated": [
+   10,
+   120,
+   180
+  ],
+  "flags": [
+   "marker offset 6cm (Eldar)",
+   "marker offset 6cm (Chaos)"
+  ]
+ },
+ {
+  "sheet": 173,
+  "id": "star-5-tragedy",
+  "title": "Starblade V: Tragedy Within the Heart",
+  "text": true,
+  "stated": [
+   120,
+   180
+  ],
+  "flags": [
+   "zone size 30cm",
+   "zone offset 45cm",
+   "zone offset 45cm",
+   "zone depth 30cm"
+  ]
+ },
+ {
+  "sheet": 174,
+  "id": "star-6-unravelling",
+  "title": "Starblade VI: Unravelling Visions",
+  "text": true,
+  "stated": [
+   15,
+   20,
+   30,
+   60,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 175,
+  "id": "star-7-prophecy",
+  "title": "Starblade VII: A Prophecy Untold",
+  "text": true,
+  "stated": [
+   2.54,
+   20,
+   60,
+   90,
+   120,
+   180
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 176,
+  "id": "star-8-tears",
+  "title": "Starblade VIII: Tears in Motion",
+  "text": true,
+  "stated": [
+   20,
+   30,
+   60,
+   120,
+   180
+  ],
+  "flags": [
+   "marker offset 75cm (Rogue)",
+   "marker offset 44cm (Rogue)"
+  ]
+ },
+ {
+  "sheet": 177,
+  "id": "wr-haven-asteroids",
+  "title": "The Asteroids (Eldar Haven, scenario one)",
+  "text": true,
+  "stated": [],
+  "flags": []
+ },
+ {
+  "sheet": 178,
+  "id": "pk-corribra-baiting-violator",
+  "title": "The Baiting Violator (The Bait)",
+  "text": true,
+  "stated": [],
+  "flags": []
+ },
+ {
+  "sheet": 179,
+  "id": "pk-corribra-blockade",
+  "title": "The Blockade (Blockade Run)",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone depth 15cm (Runner)"
+  ]
+ },
+ {
+  "sheet": 180,
+  "id": "pk-corribra-eldar-enter",
+  "title": "The Eldar Enter the War",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone size 30cm (I)",
+   "zone offset 45cm (I)",
+   "zone offset 45cm (I)",
+   "zone size 30cm (II)",
+   "zone offset 45cm (II)",
+   "zone offset 45cm (II)"
+  ]
+ },
+ {
+  "sheet": 181,
+  "id": "wr-haven",
+  "title": "The Haven (Eldar Haven, scenario two)",
+  "text": true,
+  "stated": [
+   5,
+   15,
+   30
+  ],
+  "flags": [
+   "ring radius 45cm"
+  ]
+ },
+ {
+  "sheet": 182,
+  "id": "pk-corribra-liberation",
+  "title": "The Liberation of Phillipa II",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "zone size 30cm (60)",
+   "zone width 30cm",
+   "zone width 30cm",
+   "zone size 30cm",
+   "zone offset 30cm",
+   "zone offset 30cm"
+  ]
+ },
+ {
+  "sheet": 185,
+  "id": "tv-bbgm-blockade-run",
+  "title": "Blockade Run (BBGM version)",
+  "text": true,
+  "stated": [
+   5.08,
+   10.16,
+   15,
+   15.24,
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 186,
+  "id": "tv-bbgm-chance-encounter",
+  "title": "Chance Encounter (BBGM version)",
+  "text": true,
+  "stated": [
+   30,
+   45,
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 187,
+  "id": "tv-bbgm-convoy",
+  "title": "Convoy (BBGM version)",
+  "text": true,
+  "stated": [
+   7.62,
+   15.24,
+   30,
+   45
+  ],
+  "flags": [
+   "marker offset 5cm (1–3)",
+   "marker offset 5cm (4–6)"
+  ]
+ },
+ {
+  "sheet": 188,
+  "id": "tv-bbgm-escalating-engagement",
+  "title": "Escalating Engagement (BBGM version)",
+  "text": true,
+  "stated": [
+   2.54,
+   7.62,
+   10,
+   12.7,
+   15.24,
+   30,
+   60
+  ],
+  "flags": [
+   "marker offset 4cm (1)",
+   "marker offset 4cm (2–3)",
+   "marker offset 4cm (4–5)",
+   "marker offset 4cm (6)"
+  ]
+ },
+ {
+  "sheet": 189,
+  "id": "tv-bbgm-exterminatus",
+  "title": "Exterminatus (BBGM version)",
+  "text": true,
+  "stated": [
+   15,
+   20,
+   22,
+   25,
+   30,
+   45,
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 190,
+  "id": "tv-bbgm-fleet-engagement",
+  "title": "Fleet Engagement (BBGM version)",
+  "text": true,
+  "stated": [
+   30,
+   45,
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 192,
+  "id": "tv-bbgm-planetary-assault",
+  "title": "Planetary Assault (BBGM version)",
+  "text": true,
+  "stated": [
+   2.54,
+   5.08,
+   7.62,
+   10.16,
+   12.7,
+   15,
+   15.24,
+   25.4,
+   30,
+   45,
+   60
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 193,
+  "id": "tv-bbgm-raiders",
+  "title": "Raiders (BBGM version)",
+  "text": true,
+  "stated": [
+   15,
+   20,
+   30
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 194,
+  "id": "wr-special-surprise-attack-limante",
+  "title": "Special Surprise Attack Scenario (Limante)",
+  "text": true,
+  "stated": [
+   5,
+   7.62,
+   10,
+   10.16,
+   12.7,
+   15.24,
+   120
+  ],
+  "flags": [
+   "line offset 40cm",
+   "line offset 40cm",
+   "marker offset 45cm (Planet)",
+   "marker offset 45cm (Moon)"
+  ]
+ },
+ {
+  "sheet": 195,
+  "id": "tv-bbgm-the-bait",
+  "title": "The Bait (BBGM version)",
+  "text": true,
+  "stated": [
+   30,
+   60,
+   90
+  ],
+  "flags": []
+ },
+ {
+  "sheet": 203,
+  "id": "ws-hunter-prey",
+  "title": "Hunter, Prey",
+  "text": true,
+  "stated": [
+   15,
+   30,
+   45
+  ],
+  "flags": [
+   "marker offset 50cm (I)",
+   "marker offset 37cm (I)",
+   "marker offset 50cm (II)",
+   "marker offset 37cm (II)"
+  ]
+ },
+ {
+  "sheet": 206,
+  "id": "ws-cleanse-race-is-on",
+  "title": "The Race Is On (Space Marine variant of Planetary Assault)",
+  "text": true,
+  "stated": [],
+  "flags": [
+   "marker offset 30cm (I)",
+   "marker offset 30cm (II)"
+  ]
+ },
+ {
+  "sheet": 207,
+  "id": "ann-convoy-variants",
+  "title": "Convoy Run Variants (with Eldar rules and variant convoy ships)",
+  "text": true,
+  "stated": [
+   2.54,
+   15,
+   20,
+   30,
+   38.1
+  ],
+  "flags": [
+   "zone offset 45cm (Convoy)",
+   "marker offset 5cm (1–3)",
+   "marker offset 5cm (4–6)"
+  ]
+ }
+]

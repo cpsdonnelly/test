@@ -11,6 +11,9 @@ const fits={
  nephilim:["", "MMB", "", 310, 0.42],
  retaliatorFish280:["T", "MLB", "", 350, 0.42],
  retaliator:["", "MLB", "", 350, 0.42],
+ slav486:['T','MMLM','M',27,.48],
+ est485:['B','MMMB','L',112,.44],
+ scion484:['B','MMBB','L',252,.39],
  wage482:['T','LBLB','M',318,.41],
  relictor:["T", "MLMM", "M", 16, 0.45],
  desecrator:["T", "LLBB", "M", 325, 0.45],
@@ -25,7 +28,7 @@ const fits={
 }
 export function ruin249(m,lod,key){build(m,g=>{
  const murder=key==='murderLance249',fish=key==='despoilerFish249',kind=murder?'murder':fish?'despoiler':key
- const [prow,base,top,hue,flare]=fits[kind],banks=murder?'LM':base,small=!banks,pk=prow==='A',carrier=prow==='B',big=carrier||pk||['desolator','desecrator','relictor','wage482'].includes(kind),fast=flare>.45
+ const [prow,base,top,hue,flare]=fits[kind],banks=murder?'LM':base,small=!banks,pk=prow==='A',carrier=prow==='B',big=carrier||pk||['desolator','desecrator','relictor','slav486','wage482'].includes(kind),fast=flare>.45
  const shell=[.52,.14,hue],violet=[.385,.093,318],ink=[.235,.041,306],voidC=[.135,.025,293],gold=[.785,.116,74],ivory=[.84,.03,83],iron=[.585,.035,265],pink=[.81,.138,346]
  g.metalness(.34);g.roughness(.46)
  const box=(c,x,y,z,w,h,d,b=0)=>{g.color(...c);g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],b)}
@@ -93,18 +96,18 @@ export function ruin249(m,lod,key){build(m,g=>{
  }
  if(carrier){
   box(iron,0,-.044,-.357,.61,.279,.131,.016)
-  for(const s of flanks)for(const y of fish?[.012]:[.016,-.101]){
+  for(const s of flanks)for(const y of fish||kind==='scion484'?[.012]:[.016,-.101]){
    box(voidC,s*.143,y,-.421,.251,.095,.019);glow(()=>box(pink,s*.143,y-.04,-.435,.21,.012,.012))
   }
  }
- if(prow==='T'||pk||fish){
+ if(prow==='T'||pk||fish||kind==='scion484'){
   const y=pk?-.321:fish?-.141:-.091
   box(iron,0,y,-.362,.4,.167,.153,.022)
   for(const x of small?[-.088,.088]:[-.12,0,.12]){
    tube(gold,x,y,-.47,.044,.055);tube(voidC,x,y,-.474,.009,.039)
   }
  }
- if(prow==='L')for(const x of small?[0]:[-.098,.098]){
+ if(prow==='L'||kind==='est485')for(const x of kind==='est485'?[-.15,0,.15]:small?[0]:[-.098,.098]){
   tube(iron,x,-.047,-.459,.185,.05,.075);tube(gold,x,-.047,-.493,.036,.047);glow(()=>tube(pink,x,-.047,-.499,.008,.028))
  }
  if(prow==='F')for(const x of [-.065,.065])tube(iron,x,-.056,-.475,.203,.032,.048)

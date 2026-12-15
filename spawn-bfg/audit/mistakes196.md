@@ -139,3 +139,6 @@ XR02:115 Explorator secondary officers and compulsory Ark command absent. Check 
 XR03:70–71 Ultima missing, both barge patterns lacked the boarding replacement choice. Do not use Navy per-strength pricing here.
 Escalation prompt omitted Tyranid +1, although the arrival calculation included it. Compare breakdown to effective roll.
 Missing six printed venerable Crusade barges; Navy namesakes are not Marine profiles. Vanguard also missing improved thrusters.
+15 Dec · Claude map review checked against extracted source: #86 omitted merged ring and used 25 instead of the 30 cm well, #91/118/127/150 showed unsupported 25 cm rings. #152 had 35–40 instead of a 25 cm offset with width 5. Corrected; centre vs rim remains an illustration, not a ruling. Restored #84's unrelated dimension caught on regeneration. Long booklet titles now shrink to fit.
+15 December · XR07 Terminus Est satisfied the flagship filter by hits, changing the auto-select for Chance without supplying its cruiser prerequisites. Regression caught by chance255 after roster expansion. Run this for each newly eligible flagship.
+Hidden Convoy missed the faction transport conversion because its scenario key was absent from the list of capacity missions. Added to the same fixture as assault, strike and tournament Convoy.

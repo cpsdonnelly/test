@@ -13,6 +13,7 @@ import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {Worker,isMainThread,parentPort,workerData,threadId} from 'node:worker_threads'
+import {SCEN_FAM} from './scenfam.js'
 const mega=process.env.SHARP922==='1'
 const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh'+(mega?' greentide,crusade crusade13,explorator armageddon,harvest bastion,hivefleet incursion,corsair banisher,bakka':'')).split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
@@ -35,7 +36,12 @@ const SIGNED=['bold','dfire']
 // the scenario factor has one level per scenario and role (attacker :a, defender :d): playing one side of a scenario
 // doesn't teach the other. One scenario in SCENS still splits by role, so attack and defence can differ there too
 const ROLES=['a','d'],SCEN_LEVELS=SCEN_LIST.flatMap(s=>ROLES.map(r=>s+':'+r))
-const SCENW=SCEN_LEVELS.flatMap(s=>Object.keys(SPACE).map(n=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k:n+'#'+s,lo:-r/2,hi:r/2,scale:r,v0:0}:{k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0}}))
+// the scenario factor is hierarchical: family (#F) + sub-family (#S) + scenario, by the scenario code (scenfam.js).
+// Each scenario's offsets sum to zero within its sub-family, each sub-family's within its family, and the families' over
+// all, with every mean moved one level up; so a level's value is how far it pulls from its parent
+const FAM_LEVELS=[...new Set(SCEN_LIST.filter(s=>SCEN_FAM[s]).flatMap(s=>ROLES.map(r=>'F'+SCEN_FAM[s].slice(0,2)+':'+r)))]
+const SUB_LEVELS=[...new Set(SCEN_LIST.filter(s=>SCEN_FAM[s]).flatMap(s=>ROLES.map(r=>'S'+SCEN_FAM[s]+':'+r)))]
+const SCENW=[...SCEN_LEVELS,...SUB_LEVELS,...FAM_LEVELS].flatMap(s=>Object.keys(SPACE).map(n=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k:n+'#'+s,lo:-r/2,hi:r/2,scale:r,v0:0}:{k:n+'#'+s,lo:-1,hi:1,scale:2,v0:0}}))
 // the faction factors: our faction (@) and the enemy's (!), one offset per weight per faction, for the factions the
 // MATCHES lists fly (the sharp mind sits on both seats of a pair, so both sets are the same). A faction never played
 // gets no offset at all: an offset no game reads would only random-walk under SPSA and leak noise through the centring.
@@ -146,7 +152,7 @@ if(!isMainThread){
     const [L0,L1]=match.split(','),out=[]
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
     for(const side of seat922!=null?[seat922]:seat0?[0]:[0,1]){
-      for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{});weightsTag=weights?createHash('sha1').update(JSON.stringify(weights)).digest('hex').slice(0,10):'default'
+globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{});globalThis.bfgWEpoch=(globalThis.bfgWEpoch|0)+1;weightsTag=weights?createHash('sha1').update(JSON.stringify(weights)).digest('hex').slice(0,10):'default'
       // a sharp opponent flies its own weights (opp: the frozen copy); minds[0] sits at team `side`
       globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
@@ -216,10 +222,19 @@ if(!isMainThread){
   const idx=Object.fromEntries(PARAMS.map((p,i)=>[p.k,i]))
   function centre(u){u=u.slice()
     // one sum-to-zero group per factor: scenarios (#), our faction (@), the enemy's (!); each over the levels trained
-    const groups=[SCENW.length?SCEN_LEVELS.map(s=>'#'+s):[],FACW.length?FACS.map(f=>'@'+f):[],FACW.length?FACS.map(f=>'!'+f):[]].filter(g=>g.length)
-    for(const g of groups)for(const n of Object.keys(SPACE)){const xs=g.map(s=>idx[n+s]).filter(i=>i!=null);if(!xs.length)continue
+    // scenario levels: within each sub-family (mean to the sub-family), unless the scenario has no code (mean to the weight);
+    // then sub-families within each family, then families over all. Leaves first, so each mean climbs one level at a time
+    const groups=[],lev=s=>s.split(':')[0],role=s=>':'+s.split(':')[1]
+    if(SCENW.length){const coded=SCEN_LEVELS.filter(s=>SCEN_FAM[lev(s)]),loose=SCEN_LEVELS.filter(s=>!SCEN_FAM[lev(s)])
+      const by=(xs,key)=>{const m=new Map();for(const s of xs){const k=key(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)}return m}
+      for(const [p,xs] of by(coded,s=>'#S'+SCEN_FAM[lev(s)]+role(s)))groups.push({m:xs.map(s=>'#'+s),p})
+      for(const [p,xs] of by(SUB_LEVELS,s=>'#F'+s.slice(1,3)+role(s)))groups.push({m:xs.map(s=>'#'+s),p})
+      groups.push({m:[...FAM_LEVELS.map(s=>'#'+s),...loose.map(s=>'#'+s)],p:null})}
+    if(FACW.length){groups.push({m:FACS.map(f=>'@'+f),p:null});groups.push({m:FACS.map(f=>'!'+f),p:null})}
+    for(const {m:g,p:par} of groups)for(const n of Object.keys(SPACE)){const xs=g.map(s=>idx[n+s]).filter(i=>i!=null);if(!xs.length)continue
       const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
       for(const i of xs)u[i]-=m/PARAMS[i].scale
+      if(par){const i=idx[n+par];if(i!=null){const q=PARAMS[i];u[i]=Math.min(q.hi/q.scale,Math.max(q.lo/q.scale,u[i]+m/q.scale))}continue}
       if(SIGNED.includes(n)){const i=idx[n],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]+m/p.scale));continue}   // additive: the mean moves into the base
       for(const k of [n,...FEAT.map(f=>n+'_'+f)])if(k in idx){const i=idx[k],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]*Math.exp(m)))}}
     return u}

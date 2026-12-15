@@ -1,0 +1,4 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame(['G','newGame','musterUnit','capacity75']);a.newGame();let n=0
+for(const scen of ['convoy','hidden','strike','assault'])for(const team of [0,1])for(const list of ['kororvesh','merchantfleet','craftworld','corsair','kabal5']){a.G.scen=scen;const s=a.musterUnit({list},team,{ships:[['transport','Test']]}).ships[0],w=s.weapons[0],tau=list==='kororvesh'||list==='merchantfleet',dark=list==='kabal5';assert.deepEqual([s.hp,a.capacity75(s),s.speed,s.turn,s.armor,s.turrets,w.range,w.fp],[1,1,tau?20:dark?25:15,tau?45:90,dark?4:5,tau?1:dark?0:2,30,tau?1:2]);if(tau)assert.equal(w.arcs.length,3);else if(!dark)assert.deepEqual(s.spd,[10,15,15]);n++}console.log(n,'transport configurations')

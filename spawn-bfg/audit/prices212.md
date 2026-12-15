@@ -193,6 +193,9 @@ hivefleet | duct5 | 40 | 40 | 40 |
 hivefleet | kraken | 45 | 45 | 45 | 
 hivefleet | vdrone | 30 | 30 | 30 | 
 hivefleet | edrone | 20 | 20 | 20 | 
+crusade13 | slav486 | 400 | 400 | 400 | 
+crusade13 | est485 | 420 | 420 | 420 | 
+crusade13 | scion484 | 450 | 450 | 450 | 
 crusade13 | wage482 | 420 | 420 | 420 | 
 crusade13 | despoiler | 390 | 390 | 390 | 
 crusade13 | desolator | 300 | 300 | 300 | 
@@ -229,6 +232,7 @@ kororvesh | trader62 | 105 | 105 | 105 | 2 gravitic hooks · 1 Orca each
 kororvesh | defender62 | 50 | 50 | 50 | 
 kororvesh | messenger4 | 50 | 50 | 50 | 
 kororvesh | orca4 | 25 | 25 | 25 | 
+kororvesh | dhow488 | 45 | 45 | 45 | 
 renegades | despoiler | 390 | 390 | 390 | 
 renegades | desolator | 300 | 300 | 300 | 
 renegades | repulsive | 230 | 230 | 230 | 
@@ -304,6 +308,7 @@ merchantfleet | protector | 180 | 180 | 180 |
 merchantfleet | emissary | 110 | 110 | 110 | 2 gravitic hooks · 1 Warden each
 merchantfleet | castellan | 45 | 45 | 45 | 
 merchantfleet | warden5 | 30 | 30 | 30 | 
+merchantfleet | dhow488 | 45 | 45 | 45 | 
 craftworld | dragon4 | 270 | 270 | 270 | 
 craftworld | wraith4 | 180 | 180 | 180 | 
 craftworld | hunt4 | 45 | 45 | 45 | 

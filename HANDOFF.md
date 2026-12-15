@@ -1,8 +1,30 @@
-# Handoff for the next Claude (updated 2026-12-14)
+# Handoff for the next Claude (updated 2026-12-15)
 
 The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review Savi's code on Spawn** (Savi is Spawn's AI programmer) in the game "Battlefleet: Heretek's Tactica". Check that the problems already found are fixed correctly, and look for new problems. Rules mistakes come first; AI performance is a lower priority.
 
 The person's preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence. Cost matters: you're more expensive than Savi, so do the thinking and leave long batch runs to Savi.
+
+## 15 Dec session (newest; read before the older sections)
+
+Done this session, all on Spawn main and in `spawn-bfg/` here:
+- **Maps:** `atlas/MAP_REVIEW.md`. Savi's grid sketches aren't to scale and mix illustration with rules; sheet 152's ring
+  is drawn at 35-40cm (text 25cm); invented 25cm rings on 86, 91, 118, 127, 150; 86 lacks its 10cm rings. 99 booklet-style
+  redraws by `atlas/draw.mjs` (SVG on Spawn, PNG here only: Spawn refuses binary files).
+- **Scenario codes:** `scenarios/codes.mjs|json|CODES.md`, 5 digits FFSVV (family, sub-family, variant spaced for
+  insertion). The keyword pass is a draft; Savi reads it through (task A4). `scenfam.js` maps core scenarios to FFS.
+- **Hierarchical scenario weights:** log W = w + family + sub-family + scenario + factions, by role; centring is level by
+  level. Tested: offsets sum to zero, Normal vs Normal exactly 50%.
+- **Speed:** search 103s -> 41s a game, sharp ~1.3x; games identical. The profile is now flat: 10x isn't available
+  from tuning the code. The W cache is bench-only (the engine objected to device-local state in the live game).
+- **Audit:** `audit/SHIP_AUDIT.md`. 167 classes and all hand-checked variants/upgrades match XR; only crew skills
+  (no XR price) differ, now campaign-only by Savi's 1.11. Faction crit/catastrophic tables match. Not re-checked:
+  Space Marine, Chaos, star fort and campaign tables.
+- **Tutorial draft:** `docs/TUTORIAL.md`, awaiting the person's two questions.
+- **Scenario spec:** `scenarios/SPEC.md`, one JSON record per scenario read by one interpreter. Savi builds it (task A).
+- **SAVI-TASKS.md** rewritten (copy: `message-for-savi.txt`): A scenarios, B clerical, C tuning restart, D search, E
+  learned eval with BACKEND=wasm and family holdouts. Savi did 1.1-1.13; I spot-checked 1.5 and 1.10 as correct.
+- **Still mine:** check Savi's rule fixes 1.1-1.9 against the rulebook properly; scenario-family input to the learned
+  network; search stage 2 with temperature/exploration for self-play data; check Savi's scenario records as they land.
 
 ## Current state in one paragraph (read this first)
 

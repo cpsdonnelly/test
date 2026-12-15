@@ -34,6 +34,9 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
  function ion(x,y,z){disc(tin,x,y-.095,z,.085,.123);disc(shell,x,y+.026,z,.083,.055,.05);pipe(night,x,y+.032,z-.162,.048,.154,.055);pipe(gold,x,y+.032,z-.168,.049,.032);lit(()=>pipe(cyan,x,y+.032,z-.175,.032,.011))}
  function hook(x,z){b(night,x,.166,z,.101,.119,.12,.021);for(const s of sides)b(accent,x+s*.038,.235,z,.029,.083,.125);b(jade,x,.22,z,.049,.023,.064)}
  function deck(x,y,z,w,side){g.save();g.translate(x,y,z);if(side)g.rotate(0,-side*Math.PI/2,0);b(tin,0,0,.015,w,.172,.158,.014);b(night,0,.004,-.066,w*.87,.111,.021);b(accent,0,-.062,-.079,w,.024,.088);if(fit.includes('Mine')){for(const s of sides)egg(rust,s*w*.202,0,-.067,.033,.04,.038)}else lit(()=>b(cyan,0,-.041,-.081,w*.73,.009,.012,.002));g.restore()}
+ if(fit==='Security'){disc(night,0,-.13,0,.35,.18,.39);disc(gold,0,.05,0,.38,.06,.32);disc(tin,0,.11,0,.215,.09,.15);ion(0,.25,0);for(let i=0;i<4;i++){g.save();g.rotate(0,Math.PI*i/2,0);egg(ivory,0,.014,-.312,.107,.102,.137);rail(0,.108,-.29,1);lit(()=>b(cyan,0,-.016,-.448,.102,.018,.012));g.restore()}return}
+ if(fit==='Dhow'){egg(jade,0,0,0,.128,.122,.43);drive(0,.424,.075);for(const s of sides){egg(tin,s*.195,0,.03,.202,.061,.264);egg(ivory,s*.296,.04,-.057,.092,.094,.364);g.save();g.translate(s*.321,.027,-.04);g.rotate(0,-s*Math.PI/2,0);rail(0,.083,0,3);g.restore();drive(s*.30,.312,.065)}return}
+ if(fit==='Courier'){egg(night,0,0,0,.153,.154,.445);egg(gold,0,.046,-.21,.145,.144,.257);drive(0,.418,.112);for(const s of sides){b(tin,s*.205,0,0,.38,.115,.38,.036);for(const z of [-.22,.02,.26]){b(gold,s*.284,.031,z,.221,.208,.205,.036);b(ivory,s*.284,.14,z,.162,.025,.041)}drive(.282*s,.355,.079)}rail(0,.196,-.19,1);return}
  const span=small?.171:X?.205:E?.145:.177
  egg(night,0,-.018,-.01,span,.21,.455);egg(shell,0,.066,-.052,span*.969,.172,.413)
  drive(0,.437,small?.127:.139)
