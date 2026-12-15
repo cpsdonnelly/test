@@ -5,4 +5,5 @@
 // 1: 15 Dec 2026, after the review fixes 1.1-1.13, the Space Hulk critical fix and the added XR units.
 // 4: 15 Dec, Claude: table refits limited to the lists XR allows, Chaos hulk ram rules, hero Ld cap.
 // 12: Claude, Planetary and Craftworld Assault convoy = 2 per started 500, squadrons of at most 6.
-export const RULES_EPOCH = 12
+// 15: Claude, Wolf-Pack escorts follow convoy rules unless exempted; table refits for Wolf-Pack Men O' War and strike cruiser only.
+export const RULES_EPOCH = 15

@@ -95,6 +95,23 @@ H3. **Armageddon Convoy** (XR 14 line ~430: agreed requirement min 2, defender l
     squadrons of 2+ ships or 2+ capacity, attacker rolls on the random-forces table) - check whether the game has it
     distinct from the Gothic Convoy; if not, add it.
 
+## I. Claude's check of the Wolf-Pack list (15 Dec)
+
+Correct against XR 05: list contents and points, Fra'al (profile, ponderous, forced disengage when crippled with +1 Ld,
+closing targets and no long-range shift, ether cannon against starting shields), Stryxis (Rok movement, ghost-light
+never crits, 0-4), infamous ships per started 1000, cruisers per started 500, one squadron of 2-6 per capital, Fortune
+costs, A Problem with Authority (-1 Ld on re-rolls), one captain re-roll per turn, captain on the dearest native capital.
+Fixed by Claude: pirate escort squadrons now follow the convoy-ship rules (Ld 7, All Ahead Full +3D6) unless exempted
+for 1 Fortune (`free509` upgrade); Wolf-Pack Men O' War can buy their refits (they were blocked); the strike cruiser
+can buy one Imperial and one Xenos refit; other Wolf-Pack and Expedition capitals can't buy table refits.
+I1. **0-3 Pirate Captains**, one per started 500 pts, one must lead at 750+, each on the dearest remaining native
+    capital. The game allows only one. Each extra captain has its own re-rolls (one free, up to two more at 25/50).
+I2. **Xenos escort squadrons:** one squadron of 2-6 per capital ship, 1 Fortune each plus points, from Corsair Eldar
+    raiders, Dark Eldar raiders, Ork Freebooters or Tau scouts (any mix from one faction's list, not towed Tau or
+    Craftworld Eldar), allies of convenience. Only the Xenos Cutter is offered now.
+I3. Check refitted torpedoes (+20) are offered to every torpedo-armed Wolf-Pack capital ship, and pirate escort
+    deployment follows the convoy rules where a scenario places convoy ships separately.
+
 ## G. Old training data is void (15 Dec; RULES_EPOCH is now 4)
 
 Claude's 15 Dec rules pass: fixes 1.1-1.9 and 1.11 checked against XR and correct, plus three new fixes in epoch 4:

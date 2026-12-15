@@ -621,7 +621,7 @@ const LISTS = {
  if(count('fra509')>2||rare>Math.ceil(pts/1000))return 'One infamous ship per started 1,000';
  if(count('stry509')>4||count('smstrike')>1||cr>Math.ceil(pts/500))return 'Four caravans · one strike cruiser · one cruiser per started 500';
  if(esc.length<cr+rare||esc.some(u=>u.ships.length<2||u.ships.length>6||u.ships.filter(c=>CLASSES[c].hp===2).length>4))return 'One squadron of 2–6 per capital · max four two-hit escorts';
- const ld=ledger111(B,UPS),spent=ld.spent+count('slaughter')+2*count('smstrike')+esc.filter(u=>u.ships.includes('rtcutter')).length;if(ld.error||spent>ld.rating)return ld.error||'Fortune '+spent+'/'+ld.rating;
+ const ld=ledger111(B,UPS),spent=ld.spent+count('slaughter')+2*count('smstrike')+esc.filter(u=>u.ships.includes('rtcutter')).length+B.units.filter(u=>u.up?.includes('free509')).length;if(ld.error||spent>ld.rating)return ld.error||'Fortune '+spent+'/'+ld.rating;
  if(B.cmd&&B.adm?.u!==pirate509(B))return 'Captain aboard most expensive native capital';return ''}},
   expedition: { side: 0, fac: "rogue", faction: "ROGUE TRADERS", name: "EXPEDITION FLEET", note: "⚙ Warrant · Fortune + transport capacity pays for men o' war, monitors, escort carriers and recommissioned cruisers · 0-6 expedition cruisers · flagship at 1000+ · at least one convoy escort squadron",
     ships: ["rtline", "rtgrand", "rtgrandbay", "rtgalleon", "rtgcarrier", "rtbrig", "dauntless", "endeavour", "siluria", "lunar", "tyrant", "carnage", "murder", "rtconveyor", "rtcarrack", "rtcarrier", "rtmonitor", "rtsloop", "rtcaravel", "rtcutter"],
@@ -1313,6 +1313,7 @@ const UPS = {
   cad393:{cat:'officer',pts:15,name:'Cadia · Veteran',tip:'Squadron only · +1 Ld, max 10'},
   cadRoll393:{cat:'officer',pts:30,name:'Cadia · Veteran + re-roll',tip:'Squadron only · +1 Ld and one local re-roll'},
   vetRoll352:{cat:'officer',pts:45,name:'Veteran Captain + re-roll',tip:'Bakka · +1 Ld (max 10) · one local re-roll'},
+  ...Object.fromEntries([1,2,3].map(n=>['pir516_'+n,{cat:'officer',pts:25+25*n,name:'Pirate Captain · '+n+' re-roll'+(n>1?'s':''),tip:'Ld8 · one re-roll per turn · next most expensive capital'}])),
   bond336:{cat:'officer',pts:50,name:'Veteran Bond-Captain',tip:'Ld8 · one re-roll here or for a convoy escort squadron'},
   knight367:{cat:'officer',pts:25,name:'Gryphon Knight',tip:'May test an order after fleet command fails · three Knights maximum'},
   council437:{cat:'retinue',pts:50,name:'Seer Council',tip:'Once per battle · automatic brace after hits, reroll criticals'},
@@ -1396,6 +1397,10 @@ Object.assign(UPS,options46,choices57,morph62);
 const clans73={moon73:'Bad Moons · higher roll',skull73:'Deathskulls · ±1 raids and hits',axe73:'Blood Axes · +2 Ld retries',goff73:'Goffs · ram and board',sun73:'Evil Sunz · +2D6 burn',snake73:'Snakebites · +1 assault'};
 for(const [k,name] of Object.entries(clans73))UPS[k]={cat:'clan',name,pts:0,tip:name};
 function clanPrice73(B,j,k){return clans73[k]&&k!=='snake73'&&B.cmd&&B.adm?.u===j?cmdOf(B).pts/2:0}
+// Wolf-Pack (XR 05): pirate escort squadrons follow the convoy-ship rules (Ld 7, All Ahead Full +3D6, XR 06) unless
+// exempted for 1 Fortune, which lets every member act as a normal escort.
+const PIRATE_ESC509=['rtcarrier','rtmonitor','infidel','havoc','iconoclast','rtsloop','rtcaravel'];
+UPS.free509={name:'Normal escorts · 1 Fortune',cat:'fleet509',pts:0,tip:'Exempt this pirate squadron from the convoy-ship rules (Ld 7, +3D6 on All Ahead Full)'}
 UPS.karrier72={cat:'bay',name:'Assault Karrier · +1 boat',pts:0,tip:'Only assault boats. No minelayer conversion.'};
 UPS.cryp70={name:'Cryptek · +1 Ld',cat:'cryp',pts:30,tip:'One ship or squadron. Two per Dynasty.'};
 UPS.crypRoll70={name:'Cryptek · +1 Ld + re-roll',cat:'cryp',pts:45,tip:'One private re-roll for this ship or squadron.'};
@@ -1413,7 +1418,7 @@ Object.assign(UPS,{
 });
 const cap409=k=>k==='cap409'||k==='capRoll409';
 const officer410=k=>k==='magos475'?'magos':visitor411(k)?'attached':cap409(k)?'elite':cad393(k)?'cadia':veteran352(k)?'bakka':k==='bond336'?'bond':'banisher';
-const elite333=k=>k==='magos475'||visitor411(k)||cap409(k)||veteran352(k)||k==='bond336'||k==='brother333'||k==='ord333';
+const elite333=k=>k.startsWith('pir516_')||k==='magos475'||visitor411(k)||cap409(k)||veteran352(k)||k==='bond336'||k==='brother333'||k==='ord333';
 const cryp70=k=>k==='cryp70'||k==='crypRoll70';
 UPS.ghost53={types:['dragon4','wraith4'],name:'Ghostship · keel batteries',cat:'bay',pts:0,tip:'No boarding or teleport. Failed order: move only next turn.'};
 UPS.aspect53={types:['dragon4','wraith4','wyrm4','voidDragon4','ulthwe4'],name:'Aspect Warriors',cat:'crew',pts:20,tip:'+1 boarding and hit-and-run. Living crews only.'};
@@ -1884,6 +1889,7 @@ function fitLimit1003(B,j,k,U,u){
 }
 // can unit j of list B take upgrade k: "" if so, else why not
 function upWhy(B, j, k, earned184=false) {
+ if(k==='free509')return B.list==='wolf509'&&B.units[j]?.ships.every(c=>PIRATE_ESC509.includes(c))?'':'Wolf-Pack pirate escorts only';
  if(B.units[j]?.ships.some(c=>commerce499[c])&&!(k==='mineSwap'&&B.units[j].ships.every(c=>c==='bast499')))return 'Demiurg · no Tau refits';
  const ku=B.units[j];if(ku?.ships.includes('kroot2530')){
  if(!sphere498[k])return 'Warsphere upgrades only';const fits=[...new Set([...(ku.up||[]),k])],sizes=fits.filter(h=>h.startsWith('krootHP'));
@@ -1996,6 +2002,13 @@ function upWhy(B, j, k, earned184=false) {
   if(u.ships.includes('scion484')&&U.cat==='mark')return 'Scion · Tzeentch included';
   if(u.ships.includes('chulk96')&&U.cat==='mark')return 'Space Hulk · no Marks of Chaos';
   if(u.ships.includes('wage482')&&(U.cat==='mark'||k==='csm265'||k==='warpBB283'))return 'Wage of Sin · Slaanesh and Marine crew included';
+  if(k.startsWith('pir516_')){
+   if(B.list!=='wolf509'||!B.cmd||u.ships.length!==1||isEsc(u.ships[0])||['fra509','stry509'].includes(u.ships[0]))return 'Native pirate capital only';
+   if(B.adm?.u===j||u.up?.some(x=>x!==k&&elite333(x)))return 'One captain per capital';
+   const captains=B.units.filter((q,i)=>i===j||q.up?.some(x=>x.startsWith('pir516_')));
+   if(captains.length>=Math.min(3,Math.ceil(buildPts(B)/500)))return 'One pirate captain per started 500 points, max three';
+   if(B.units.some((q,i)=>i!==B.adm?.u&&!captains.includes(q)&&q.ships.some(c=>!isEsc(c)&&!['fra509','stry509'].includes(c)&&costOf(B,c)>costOf(B,u.ships[0]))))return 'Assign the next most expensive capital first';return ''
+  }
   if(k==='magos475'){
    if(B.list!=='explorator'||u.ships.some(x=>isEsc(x)||isFort(x)||!LISTS.explorator.ships.includes(x)))return 'Explorator capitals only';
    if(B.cmd&&B.adm?.u===j||u.up?.some(x=>x!==k&&elite333(x)))return 'One officer per ship';
@@ -2010,11 +2023,14 @@ function upWhy(B, j, k, earned184=false) {
   }
   const fitError=fitLimit1003(B,j,k,U,u);if(fitError)return fitError;
   if(k==="tractor93")return G.scen!=="clash"&&u.ships.every(id=>{const h=CLASSES[id];return h&&!h.defence&&!h.transport&&!h.escort&&footprint(h)===BASE})?"":"Small-base capitals only";
-  if(B.list==='expedition'){
+  if(B.list==='expedition'||B.list==='wolf509'){
    if((u.yard||!u.up?.includes(k))&&['rtfish','rtguns','rtbay'].includes(k))return 'Use the yard';
    if(k==='mineSwap'&&u.yard&&man(c))return trade(c,u.up,u.yard).bays?'':'No launch bays';
    const msg=refRule(B,u,k,U);if(msg!==null)return msg;
   }
+  // Wolf-Pack (XR 05): the Space Marine strike cruiser "may buy one upgrade each from the Imperial and/or Xenos Refits tables"
+  if(B.list==='wolf509'&&u.ships.every(c=>c==='smstrike')&&['engine','ship','weapon'].includes(U.cat)&&!U.types&&k!=='tractor93'){
+   const t=x=>UPS[x].t==='all'?'imp':UPS[x].t;return u.up?.some(x=>x!==k&&['engine','ship','weapon'].includes(UPS[x]?.cat)&&!UPS[x].types&&t(x)===t(k))?'Strike cruiser · one refit from each table':''}
   if(k==='array83')return G.scen!=='clash'&&u.ships.every(x=>x==='cobra')?'':'All Cobras must match';
   if(k==='dorsal83'&&u.tk)return 'Clear special torpedoes first';
   if(mob78[k])return B.list==='greentide'&&G.scen!=='clash'&&u.ships.every(x=>U.types.includes(x))?'':'Requires a matching Ork mob';
@@ -2068,7 +2084,10 @@ function upWhy(B, j, k, earned184=false) {
   // XR app. 2: "Standard games. Refits are not freely available. You may only buy them where your faction rules and fleet
   // list direct". Lists that direct it: Rogue Trader Men O' War and convoy cruisers (Fortune), and one Xenos refit on the
   // ship carrying an Ordo Xenos Inquisitor (04). Campaign refits come by appeal and arrive through s.earned, not here.
-  if(['engine','ship','weapon'].includes(U.cat)&&!U.types&&k!=='tractor93'&&!earned184&&B.list!=='expedition'){
+  // Men O' War and Carracks never reach here (refRule above). Wolf-Pack (05): the Space Marine strike cruiser "may buy one
+  // upgrade each from the Imperial and/or Xenos Refits tables". Recommissioned cruisers in either Rogue Trader list take none.
+  const tableRef=x=>['engine','ship','weapon'].includes(UPS[x]?.cat)&&!UPS[x].types&&x!=='tractor93';
+  if(tableRef(k)&&!earned184){
    const g=guest411(u);
    if(!(g?.ordo411==='Xenos'||B.inq?.ord==='Xenos'&&B.cmd&&B.adm?.u===j))return 'Refits only where the fleet list allows (XR appendix 2)';
    if(U.t==='imp')return 'Ordo Xenos · Xenos Refits table only';
@@ -2127,7 +2146,7 @@ const slaNear = (s) => G.ships.some((q) => q.team !== s.team && alive(q) && mark
 // Chaos Undivided: the fleet uses the marked ship's Ld this turn
 const undivLd = (s) => { const U = G.undiv?.[s.team]; return U && U.turn === G.turn && (G.mode||U.actor===G.actor) && G.ships.includes(U.ship) && alive(U.ship)&&!protected428(U.ship)&&!protected428(s) ? U.ship.ld : 0; };
 // Ld bonuses for one order, and the dice: crew skills roll 3D6 and drop the highest
-function thrustDice(s,ms){if(s.cls==='proteus506')return [d6(),d6()];if(ms.length&&ms.every(m=>m.cls==='clip500'))return [d6(),d6(),d6(),d6(),d6()];if((s.cls==='rok87'||s.cls==='kroot2530'||s.cls==='stry509')||hulk96(s))return [d6(),d6()];if(s.system)return [d6(),d6(),d6()];const n=(ms.length&&ms.every(m=>hasUp(m,'drive280')||['slav486','gkbarge','gkstrike','vf480','vanguard','relictor','siluria','dauntless','fanatic','heretic','schismatic','slaughter'].includes(m.cls))?1:0)+(hasUp(s,'sun73')?2:0)+(s.faction==='necrons'?1:(s.spd?5:s.faction==='support'?3:s.faction==='orks'?(ms.every(m=>['dethdeala','kroolboy','savage'].includes(m.cls)||hasUp(m,'boost78')||hasUp(m,'fast78')||hasUp(m,'rush78'))?4:3):4)+(ms.some(m=>hasUp(m,'secr')||hasUp(m,'sacs62'))?2:0));return Array.from({length:n},()=>d6())}
+function thrustDice(s,ms){if(s.cls==='proteus506')return [d6(),d6()];if(ms.length&&ms.every(m=>m.cls==='clip500'))return [d6(),d6(),d6(),d6(),d6()];if((s.cls==='rok87'||s.cls==='kroot2530'||s.cls==='stry509')||hulk96(s))return [d6(),d6()];if(s.system)return [d6(),d6(),d6()];const n=(ms.length&&ms.every(m=>hasUp(m,'drive280')||['slav486','gkbarge','gkstrike','vf480','vanguard','relictor','siluria','dauntless','fanatic','heretic','schismatic','slaughter'].includes(m.cls))?1:0)+(hasUp(s,'sun73')?2:0)+(s.faction==='necrons'?1:(s.spd?5:s.faction==='support'||s.convoy509?3:s.faction==='orks'?(ms.every(m=>['dethdeala','kroolboy','savage'].includes(m.cls)||hasUp(m,'boost78')||hasUp(m,'fast78')||hasUp(m,'rush78'))?4:3):4)+(ms.some(m=>hasUp(m,'secr')||hasUp(m,'sacs62'))?2:0));return Array.from({length:n},()=>d6())}
 function upOrder(s, what) {
   const sq = mates(s), any = (k) => sq.some((m) => hasUp(m, k));
   let ld = (what==="LOCK ON"&&s.practice?1:0)-(s.duty&&["LOCK ON","RELOAD ORDNANCE"].includes(what)?1:0); const aafR = what === "ALL AHEAD FULL" || what === "BURN RETROS";
@@ -2891,7 +2910,7 @@ function lose79(s){
 }
 const fallen79=s=>(s.dead||s.commandLost79||s.bridge)?(s.cmd?.pts||0)+(s.elite333?.pts||0)+(s.dracon337||0):0;
 // the fleet commander's re-roll: gone with a smashed bridge or the ship
-const live333=q=>q?.elite333?.rerolls&&alive(q)&&!q.bridge&&!q.commandLost79?q.elite333:null;
+const live333=q=>q?.elite333?.rerolls&&(!q.elite333.pirate516||q.elite333.lastPirate511!==turnKey())&&alive(q)&&!q.bridge&&!q.commandLost79?q.elite333:null;
 function bond336(s){if(!s?.unit||!alive(s))return null;
  const convoy=s.escort&&s.unit.ships.some(m=>alive(m)&&CLASSES[m.cls]?.convoy);
  for(const m of convoy?G.ships:s.unit.ships)if(m.team===s.team&&m.elite333?.bond&&live333(m))return m.elite333;
@@ -2902,7 +2921,7 @@ const local263=s=>s?.mind457?.rerolls&&alive(s)&&!s.commandLost79&&!s.bridge&&!s
 function share411(s){if(!s||s.wing255||s.ally66)return null;
  for(const q of G.ships)if(q.team===s.team&&q.elite333?.fleet411&&live333(q)&&!q.crit?.monument&&!(G.subQuest===7&&!s.team&&distCm(s,q)>30)&&(!G.rad||s===q||mates(s).includes(q)))return q.elite333;
  return null}
-function spend511(c){c.rerolls--;if(c.ship?.pirate509)c.lastPirate511=turnKey()}
+function spend511(c){c.rerolls--;if(c.pirate516||c.ship?.pirate509)c.lastPirate511=turnKey()}
 const rerollOK = (team, s) => {if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
 
 function home225(){newGame();G.home225=true;G.introT=2;hud.sheetKeyC=null}
@@ -2956,7 +2975,7 @@ function musterUnit(F, team, U) {
         if(chaosLists285.includes(F.list)&&['smstrike','smbarge'].includes(cls)){s.faction='marines';s.ld=[8,8,9,9,10,10][d6()-1];s.renegade274=true;s.pts=LISTS.renegades.pts[cls]}
         if(F.list==='armageddon'&&marine127(cls)){s.faction='marines';s.ally66='crusade';s.boardTorp=true}
         if(cls==='dormant490'){s.faction='support';s.dockRole='station';s.ld=7;Object.defineProperties(s,{shields:{enumerable:true,configurable:true,get(){return this.crit.reactor48?3:6}},turrets:{enumerable:true,configurable:true,get(){return this.crit.reactor48?3:6}}})}if(cls==='nest494'){s.faction='support';s.dockRole='station';s.ld=7;Object.defineProperties(s,{shields:{enumerable:true,configurable:true,get(){return this.crit.reactor48?1:2}},turrets:{enumerable:true,configurable:true,get(){return this.crit.reactor48?2:4}}})}if(cls==='city496'){s.dockRole='dock';Object.defineProperties(s,{shields:{enumerable:true,configurable:true,get(){return this.crit.reactor48?2:3}},turrets:{enumerable:true,configurable:true,get(){return this.crit.reactor48?2:4}}})}if(cls==='security489'){s.dockRole='station';s.ld=7;Object.defineProperties(s,{shields:{enumerable:true,configurable:true,get(){return 1}},turrets:{enumerable:true,configurable:true,get(){return this.crit.reactor48?2:4}}})}if(cls==='dhow488'||cls==='rig495'||cls==='caravan497'){s.ld=Math.min(10,s.ld+1);s.ally66=true}if(U.ally34){s.faction='marines';s.boardTorp=true;s.ld=[8,8,9,9,10,10][d6()-1]}s.merchant4=s.faction==='tau'&&merchant62(cls);(G.sharpLists??={})[team]??=F.list;s.vanguard4=F.list==='vanguard4';s.hiveLead45=F.list==='hivefleet'&&['charybdis','proteus506'].includes(cls)&&U===F.units.find(u=>['charybdis','proteus506'].includes(u.ships[0][0]));if(F.list==='gestating'&&cls==='scylla')s.ld=8;s.pack=!!F.pack;s.wings=!!F.wings&&s.faction==="marines";enlist(s,F,U);if(s.register&&!s.escort)s.pts+=refitPrice29(LL?.pts?.[cls]??POINTS[cls],s.earned);const rankGifts130=(U.rankFits111||[]).filter(a=>a.i===u.ships.length&&UPS[a.k]?.cat==='gift');if(F.cmd?.mesme356&&name===F.cmd.aboard)s.earned=[...new Set([...(s.earned||[]),'logic','ace'])];if(F.cmd?.rath354&&name===F.cmd.aboard)s.pride354=pride354(s,U.up||[]);applyUps(s,[...(s.pride354||[]),...(U.up||[]),...(U.rankFits111||[]).filter(a=>a.i===u.ships.length).map(a=>a.k)].filter(k=>!cryp70(k)&&!elite333(k)&&(k!=='dracon5'||!s.escort||!u.ships.length)).filter(k=>k!=='vents4'||s.name===U.ships[U.ships.length-1][1]),U.yard);for(const k of s.pride354||[])s.pts-=UPS[k].pts;if(U.up?.includes('wingDeck'))s.pts-=flex256(F);for(const a of rankGifts130)s.pts-=UPS[a.k].pts;if(hasUp(s,'vents4'))s.pivot=Math.max(0,s.pivot-5);fitProfile(s);profile57(s);if(s.faction==='tyranids'){fit62(s,U.ships.map(x=>x[0]),u.ships.length);if(hasUp(s,'scream62'))G.scream62=true;}if(F.list==='greentide'&&!LL.ships.includes(cls)&&s.faction!=='support')loot(s);if(hasUp(s,"trial"))prototypeRoll(s);
-        if(s.faction==='support'&&!s.ldFix)s.ld=7;if(s.defence&&s.maxHp<3)s.escort=true;fitDeck45(s);fitMines46(s);s.slot80=U.slot80;if(hasUp(s,'bare468')){s.syn=0;s.title='Scylla Bio-Cruiser'}if(hasUp(s,'alpha456'))s.ld=9;s.crew80=s.ld;if (F.cmd && name === F.cmd.aboard) { s.cmd = F.cmd;s.pts+=F.cmd.clanFee73||0; if(F.pack||F.wings)s.pts+=15;
+        if(s.faction==='support'&&!s.ldFix)s.ld=7;if(F.list==='wolf509'&&PIRATE_ESC509.includes(cls)&&!U.up?.includes('free509')){s.ld=7;s.convoy509=true}if(s.defence&&s.maxHp<3)s.escort=true;fitDeck45(s);fitMines46(s);s.slot80=U.slot80;if(hasUp(s,'bare468')){s.syn=0;s.title='Scylla Bio-Cruiser'}if(hasUp(s,'alpha456'))s.ld=9;s.crew80=s.ld;if (F.cmd && name === F.cmd.aboard) { s.cmd = F.cmd;s.pts+=F.cmd.clanFee73||0; if(F.pack||F.wings)s.pts+=15;
           if(s.cls==='proteus506')s.cmd.ld=10;if(hasUp(s,'alpha456')&&!s.cmd.career)s.cmd.ld=9;if(s.cmd.free79)s.ld=Math.min(10,s.ld+1);if(s.faction==='orks'||s.cmd.title==='Obelisk')s.cmd.ld=s.ld;if(s.cmd.title==='Sepulchre'&&!hasUp(s,'nightField'))s.ups.push('nightField');
           if(s.cmd.career){if(!s.cmd.ld)s.cmd.ld=Math.min(10,s.ld+s.cmd.add);if(s.cmd.syn)s.syn=s.cmd.syn;if(s.cmd.benefits.includes('Nightmare Field')&&!hasUp(s,'nightField'))s.ups.push('nightField');if(s.cmd.benefits.includes('Honour Guard')){s.honour=true;s.guard111=s.cmd.tier===5?3:2}}else if(s.shadow5)s.cmd.ld=Math.min(10,s.ld+2);if(hasUp(s,'csm265')&&!s.cmd.career)s.cmd.ld=Math.min(10,s.cmd.ld+1);s.ld=F.cmd.ld;
           if (s.cmd.ord) {
@@ -2986,7 +3005,7 @@ function musterUnit(F, team, U) {
           const guard=UPS[U.up.find(k=>UPS[k]?.ord415)];
           if(guard){s.guard415=guard.ord415;s.heavy415=!!guard.heavy415;s.sisters=guard.ord415==='Hereticus';s.honour=!s.sisters}
           s.elite333={fleet411:true,pts:v.pts+25*rr,title:v.name,rerolls:rr};
-        }else if(officer333==='magos475'&&F.list==='explorator'){s.pts+=25;s.ld=8;s.elite333={title:'Magos Explorator',pts:25,rerolls:0};s.ups.push(officer333)}else if(officer333&&(cap409(officer333)?!!F.cmd?.ord:cad393(officer333)?F.cadia393:veteran352(officer333)?F.list==='bakka':officer333==='bond336'?F.list==='expedition':['banisher','banishergk'].includes(F.list))&&(!s.escort||!u.ships.length)){
+        }else if(officer333?.startsWith('pir516_')&&F.list==='wolf509'){const fee=UPS[officer333].pts;s.pts+=fee;s.ld=8;s.elite333={title:'Pirate Captain',pts:fee,rerolls:Number(officer333.slice(-1)),pirate516:true,fleet411:true};s.ups.push(officer333)}else if(officer333==='magos475'&&F.list==='explorator'){s.pts+=25;s.ld=8;s.elite333={title:'Magos Explorator',pts:25,rerolls:0};s.ups.push(officer333)}else if(officer333&&(cap409(officer333)?!!F.cmd?.ord:cad393(officer333)?F.cadia393:veteran352(officer333)?F.list==='bakka':officer333==='bond336'?F.list==='expedition':['banisher','banishergk'].includes(F.list))&&(!s.escort||!u.ships.length)){
           s.pts+=UPS[officer333].pts;s.ld=cap409(officer333)||veteran352(officer333)?s.ld:officer333==='bond336'?8:9;s.elite333={cap409:cap409(officer333),vet:veteran352(officer333),bond:officer333==='bond336',pts:UPS[officer333].pts,title:UPS[officer333].name,rerolls:Number(officer333!=='cap409'&&officer333!=='vet352'&&officer333!=='cad393')};s.ups.push(officer333)
         }
         if(U.up?.some(cryp70)&&F.list==='dynasty'){
@@ -3520,10 +3539,19 @@ async function allies135(){const u=G.alien135;if(!u?.reserve||G.turn<2||G.roll13
  const used=G.ships.filter(alive),group=G.wingUnits255||[u];let x=-group.reduce((n,q)=>n+q.ships.length*.49+.28,0)/2;
  for(const q of group){const spots=q.ships.map(s=>{x+=.49;return {s,...safeEntry(x,north?-3.7:3.7,s.base,used)}});q.reserve=false;placeUnit(q,{yaw:north?Math.PI:0,spots});x+=.28}await sleep(.65)
 }
+async function pelFleet515(team,choose=ask,auto=isAI(team)){
+ const ships=auto?['dictator','dominator','gothic','lunar','dictator','dominator','gothic']:[],catalog=['lunar','gothic','dominator','tyrant','dictator','overlord','mars','retribution','emperor','mines'];
+ let fields=auto?4:0,i=0;const stack=[];
+ while(!auto){const k=catalog[i],cost=POINTS[k],spent=ships.reduce((v,c)=>v+POINTS[c],40*fields),can=spent+cost<=1500&&(k!=='mines'||fields<4),name=k==='mines'?'Minefield':short(k);
+ const ans=await choose({title:`Pelucidar · ${spent} / 1500`,body:`${name} · ${cost} pts${can?'':' · unavailable'}\n${ships.length} Navy ships · ${fields}/4 fields\n${ships.map(short).join(', ')||'Choose your first cruiser'}`,yes:can?'ADD '+cost:'SKIP',no:'NEXT ▸',alt:'REVIEW'});
+ if(ans==='alt'){if(!stack.length)continue;const ok=await choose({title:'Defence · '+spent+' pts',body:(ships.map(short).join(', ')||'A ship is required')+'\n'+fields+' minefields · '+fields*40+' pts',yes:ships.length?'DEPLOY':'CONTINUE',no:'UNDO LAST',alt:'BACK'});if(ok===true&&ships.length)break;if(ok===false){if(stack.pop()==='mines')fields--;else ships.pop()}continue}
+ if(ans===true&&can){stack.push(k);if(k==='mines')fields++;else ships.push(k);play('clank',.45)}else i=(i+1)%catalog.length
+ }
+ return {fields,units:ships.map((c,i)=>({name:'Guard '+(i+1),ships:[[c,NAMES[c][0]+' '+(i+1)]]}))}
+}
 async function pel83(){
- let fields=4;
- while(fields&&!isAI(DEF())){const ans=await ask({title:'Pelucidar · '+fields+' minefield'+(fields===1?'':'s'),body:`Seven cruisers · 1,340 pts\n${fields} × 40 = ${fields*40} pts · total ${1340+40*fields} / 1,500\nOr eight cruisers without mines · 1,500 pts`,yes:'BUY '+fields*40,no:'ONE LESS',alt:'NO MINES'});if(ans==='alt'){fields=0;break}if(ans)break;fields--}
- const fleet=[];fleet[ATK()]={side:'ORKS',list:'greentide',units:[]};fleet[DEF()]={side:'IMPERIAL NAVY',list:'gothic',units:(fields?['dictator','dominator','gothic','lunar','dictator','dominator','gothic']:['dictator','gothic','lunar','gothic','dictator','lunar','gothic','lunar']).map((c,i)=>({name:'Guard '+(i+1),ships:[[c,NAMES[c][0]+' '+(i+1)]]}))};
+ G.phase='enemy';const {fields,units}=await pelFleet515(DEF());
+ const fleet=[];fleet[ATK()]={side:'ORKS',list:'greentide',units:[]};fleet[DEF()]={side:'IMPERIAL NAVY',list:'gothic',units};
  muster(fleet);G.phase='enemy';G.first=ATK();G.riftShut=clock;G.terrain=[];addPiece(makePiece('planet','medium'),0,0);
  for(let i=0;i<fields;i++)layMinefield(DEF(),i,fields);
  G.units.forEach((u,i)=>{placeUnit(u,{yaw:0,spots:[{s:u.ships[0],x:i%4*2-3,z:i<4?-1:1}]})});
@@ -9658,7 +9686,7 @@ const frame = (now, dt) => {
   writeMarks();
   if(!RP&&REC?.final&&!REC.film&&G.phase==='over'&&!globalThis.bfgBench?.left)capture(REC,G,SC().name,winName(0)+' vs '+winName(1));
   replayFrame(dt); chartTouch();archive(G,REC,!!RP,watchFilm,put,KP,(canvas.width<700||shallow())&&!G.appeals?hud.speed:null);
-  if(globalThis.bfgTest?.G!==G||globalThis.bfgTest?.fit55!==fit55)globalThis.bfgTest = {pair307,fill307,start304,damage304,sync304,dock297,assaultFleets,defenceShop,portal294,stationEnd295,assets295,choices294,choose207,blastAt,braceChance,addBlast,nextShip,rerollOK,daemonMove66,contest66,initiative66,double66,readyFleet66,port65,portPoints65,clash63,launchHazard63,passes63,stores63,install63,torpCost,salvo63,bombard63,filterField63,return63,divides63,commandMenu,runs61,approach61,status58,torpReady,fitDeck45,fitMines46,profile57,fit55,warp55,petition55,brace54,service54,close54,quiet53,canBoard,grounded,fixedReload,focus52,command,boss51,discipline51,bossTry51,novaPick50,dockBonus49,clearBlasts,column50,gunDice,canLeave50,followExit50,disengageTests,dock,reinforce,finish,raidCrit48,split48,arcs48,free48,eligible34,registry31,barrier47,clouds47,marked47,ordReach,priorityOK,facTurn,nodeLd47,targets47,link47,mineN46,huntMines,needsLoad46,range45,flareOrd45,disengageLd,SUNWARD,sunward,sunDial45,shipPts,cmdOf,fitProfile,ammo,mob44,stage43,complete43,reset43,braceLd43,order43,stepPath43,sailAspect,band42,cover41,bestMoves,evThreat,evShot,thinArmour,facingArmour,tracked,flak,allies34,labels34,stash33,resume33,escortSkill30,premium29,saveService,loadLog,trim27,bind27,ready27,fleetLoss27,registerShip,restore26,appeals25,withdraw24,return24,hullLoss,hurt,docks23,repairs23,scars23,select22,assigned22,origin18,combined18,recallFlight,masked8,approach8,pain7,greed7,raid7,mdsFire,shadowNeed,mark5,voiceOf,maul5,lay5,nightmare,nightLocked,ownerFleet,launchOrder,flightLimit,bayN,prepareCraft,ownerOrks,boardStrength,take4,treasureOwner,mission4,score4,appealStep,raidMod,raidV,crewRoll,troop,loot,flySpeed,reservePool,checkReserve,plotStart,plotEnd,thrustDice,records,fleetOf,aftermath,prototypeRoll,upOrder,output,impaired,battery,speedM,cmdLd,canOrder,scanEcho,revealEcho,batteryVoice,starPulse,voiceOf,pylons,inBlast,raidSaved,instinct,hiveOrders,hivePath,disabled,shieldsNow,ldNow,applyUps,UPS,LISTS,startReplay,recTick,afterDamage,explode,advise,navWait,settleBoards,lockBoard,ageMissiles,redirectWing,recordFlight,flightContacts,shipMeetsWaves,orphanPatrol,dogfight,intercept,trackingKey,separateStopped,roundRanks,activationPass,releaseTB,upWhy, splitFlights, settleAA,aaBattle, defenceOptions,defend,musterUnit,bombing,flak,mineStrike,joinPatrol,torpAttack, setTbl, climbOut, mkPath, LO, landOrBurn, doctrine, baysOf, defenceShop, steerSalvo, moveSalvo, ordnancePhase, teleports, canPort, portTargets, buildWhy, defaultBuild, aiBuild, buildPts, ramHit, boardFight, declareBoard, declareRam, launchCraft, moveWave, attackRun, fireAtOrd, PRESETS, G, pieceOK, addPiece, makePiece, terr, riftTest, rockTest, turnStart, blocked, click, novaFire, novaAim, novaReady, endTurn, endMovement, giveOrder, pathFor, moveShip, fire, catastrophe, critRoll, applyHits, endPhase, drift, vp, moveRules, layout, placeUnit, launch, torpAim, torpGroup, undoMove, canHit, crewFor, mates, unitLd, cmdLd };
+  if(globalThis.bfgTest?.G!==G||globalThis.bfgTest?.fit55!==fit55)globalThis.bfgTest = {pelFleet515,pair307,fill307,start304,damage304,sync304,dock297,assaultFleets,defenceShop,portal294,stationEnd295,assets295,choices294,choose207,blastAt,braceChance,addBlast,nextShip,rerollOK,daemonMove66,contest66,initiative66,double66,readyFleet66,port65,portPoints65,clash63,launchHazard63,passes63,stores63,install63,torpCost,salvo63,bombard63,filterField63,return63,divides63,commandMenu,runs61,approach61,status58,torpReady,fitDeck45,fitMines46,profile57,fit55,warp55,petition55,brace54,service54,close54,quiet53,canBoard,grounded,fixedReload,focus52,command,boss51,discipline51,bossTry51,novaPick50,dockBonus49,clearBlasts,column50,gunDice,canLeave50,followExit50,disengageTests,dock,reinforce,finish,raidCrit48,split48,arcs48,free48,eligible34,registry31,barrier47,clouds47,marked47,ordReach,priorityOK,facTurn,nodeLd47,targets47,link47,mineN46,huntMines,needsLoad46,range45,flareOrd45,disengageLd,SUNWARD,sunward,sunDial45,shipPts,cmdOf,fitProfile,ammo,mob44,stage43,complete43,reset43,braceLd43,order43,stepPath43,sailAspect,band42,cover41,bestMoves,evThreat,evShot,thinArmour,facingArmour,tracked,flak,allies34,labels34,stash33,resume33,escortSkill30,premium29,saveService,loadLog,trim27,bind27,ready27,fleetLoss27,registerShip,restore26,appeals25,withdraw24,return24,hullLoss,hurt,docks23,repairs23,scars23,select22,assigned22,origin18,combined18,recallFlight,masked8,approach8,pain7,greed7,raid7,mdsFire,shadowNeed,mark5,voiceOf,maul5,lay5,nightmare,nightLocked,ownerFleet,launchOrder,flightLimit,bayN,prepareCraft,ownerOrks,boardStrength,take4,treasureOwner,mission4,score4,appealStep,raidMod,raidV,crewRoll,troop,loot,flySpeed,reservePool,checkReserve,plotStart,plotEnd,thrustDice,records,fleetOf,aftermath,prototypeRoll,upOrder,output,impaired,battery,speedM,cmdLd,canOrder,scanEcho,revealEcho,batteryVoice,starPulse,voiceOf,pylons,inBlast,raidSaved,instinct,hiveOrders,hivePath,disabled,shieldsNow,ldNow,applyUps,UPS,LISTS,startReplay,recTick,afterDamage,explode,advise,navWait,settleBoards,lockBoard,ageMissiles,redirectWing,recordFlight,flightContacts,shipMeetsWaves,orphanPatrol,dogfight,intercept,trackingKey,separateStopped,roundRanks,activationPass,releaseTB,upWhy, splitFlights, settleAA,aaBattle, defenceOptions,defend,musterUnit,bombing,flak,mineStrike,joinPatrol,torpAttack, setTbl, climbOut, mkPath, LO, landOrBurn, doctrine, baysOf, defenceShop, steerSalvo, moveSalvo, ordnancePhase, teleports, canPort, portTargets, buildWhy, defaultBuild, aiBuild, buildPts, ramHit, boardFight, declareBoard, declareRam, launchCraft, moveWave, attackRun, fireAtOrd, PRESETS, G, pieceOK, addPiece, makePiece, terr, riftTest, rockTest, turnStart, blocked, click, novaFire, novaAim, novaReady, endTurn, endMovement, giveOrder, pathFor, moveShip, fire, catastrophe, critRoll, applyHits, endPhase, drift, vp, moveRules, layout, placeUnit, launch, torpAim, torpGroup, undoMove, canHit, crewFor, mates, unitLd, cmdLd };
 };
 globalThis.bfgLive = frame;
 on("frame", frame);

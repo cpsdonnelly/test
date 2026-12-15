@@ -1,3 +1,7 @@
+ef6ed9a8 2026-12-15 22:03:14 +0000 Claude Wolf-Pack: pirate escorts follow convoy rules unless exempted for 1 Fortune; refits for Men O' War and the strike cruiser only; Savi task I
+70614e66 2026-12-15 22:01:03 +0000 savi Add extra pirate captains on the next most expensive native capital ships with their own rerolls
+0265f089 2026-12-15 22:00:24 +0000 savi Build Pelucidar’s fleet before deployment with ships and up to four minefields sharing one 1,500 point budget
+1d4773fb 2026-12-15 21:59:30 +0000 savi edited progress510
 d9daad77 2026-12-15 21:58:13 +0000 Claude Assault scenarios: 2 convoy capacity per started 500 at any size, squadrons of 1-6; Savi task H from the support-asset and transport check
 b32a5cb5 2026-12-15 21:57:51 +0000 savi edited worlds507, design, game and rules epoch
 3310c888 2026-12-15 21:56:59 +0000 savi Credit lost mines to the opposing fleet, and prevent duplicate campaign garrisons across planets

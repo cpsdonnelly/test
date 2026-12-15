@@ -845,3 +845,5 @@ Dynasty costs 25 more in command. Replace one Jackal with a Dirge to fit 1000; H
 2026-12-15 · XR05:35 Business as Usual on player Wolf-Pack sloops and caravels, excluding mission transport roles. Automated opponent subplot symmetry remains open.
 2026-12-15 · XR06:119 Removed mine VP go to the side opposite the actual purchaser. Campaign garrison posts cannot be duplicated on a second planet.
 2026-12-15 · Per-world affordability is not a fleet limit. Repeated defence purchases still share campaign posts, minefield, fire ship and Blackstone caps.
+2026-12-15 · XR14:848 Pelucidar defender can pick from Gothic cruisers, battlecruisers, battleships, and up to four minefields inside 1500. Review allows undo. AI retains seven cruisers and four fields.
+2026-12-15 · XR05:295–299 additional pirate captains as officer upgrades; one per started 500, max three, native capitals ranked by base price. Each has separate once-per-turn rerolls. Fitted-value ranking still to check.

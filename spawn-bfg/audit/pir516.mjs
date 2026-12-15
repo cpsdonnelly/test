@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('newGame G defaultBuild buildWhy buildPts upWhy musterUnit fleetOf live333 spend511'.split(' '));a.newGame();const g=a.G;Object.assign(g,{scen:'fleet',turn:1,auto:true,units:[],ships:[]});for(let team of [0,1]){let b=a.defaultBuild(team,'wolf509',true);b.units.splice(3,1);b.units[2].up=['pir516_2'];console.log(a.buildPts(b),a.buildWhy(b),a.upWhy(b,2,'pir516_2'));assert(!a.buildWhy(b));const f=a.fleetOf(b),s=a.musterUnit(f,team,f.units[2]).ships[0];s.off=false;assert.equal(a.live333(s).rerolls,2);a.spend511(s.elite333);assert(!a.live333(s));g.turn++;assert.equal(a.live333(s).rerolls,1)}
