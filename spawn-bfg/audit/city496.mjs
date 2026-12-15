@@ -1,0 +1,5 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame defenceShop city496 cityFit496 CLASSES POINTS tiger tracked bayN thrustDice'.split(' '));a.newGame();let n=0
+for(const list of ['kororvesh','merchantfleet'])for(const team of [0,1])for(const c of ['orca4','warden5','dhow488'])for(const tiger of [true,false]){Object.assign(a.G,{scen:'assault',atk:1-team,defPts:150,ships:[],units:[],auto:true,fleets:[{list},{list}]});await a.defenceShop();assert.equal(a.G.ships[0].cls,'city496');const fit=await a.cityFit496(110,q=>q.title.includes('bays')?tiger:q.title.endsWith(a.CLASSES[c].title));assert.equal(fit.cost,(tiger?20:0)+2*a.POINTS[c]);const s=a.city496({list},team,1,fit);s.off=false;s.x=s.z=0;const e=a.G.ships.at(-1);e.off=false;e.x=1.99;e.z=0;assert.equal(e.cls,c);assert.equal(a.thrustDice(e,[e]).length,3);assert.equal(!!a.tiger(s),tiger);assert(a.tracked(e));assert.equal(a.bayN(s),4);s.crit.bay48=1;assert.equal(a.bayN(s),0);n++}console.log(n)
+assert.equal(a.thrustDice({cls:'rok87',system:true},[]).length,2)

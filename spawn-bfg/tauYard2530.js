@@ -12,6 +12,14 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
  function disc(c,x,y,z,r,h,t=r){g.color(...c);g.cylinder([x,y,z],[x,y+h,z],r,t,lod?10:18)}
  function lit(fn){g.save();g.emissive(...cyan,1.65);fn();g.restore()}
  const sides=[-1,1]
+ if(fit==='City'){
+  disc(tin,0,-.21,0,.18,.19,.34);disc(night,0,-.02,0,.36,.076);disc(ivory,0,.056,0,.354,.066,.275);disc(jade,0,.122,0,.18,.233,.065);lit(()=>disc(cyan,0,.355,0,.066,.028))
+  for(let i=0;i<4;i++){g.save();g.rotate(0,i*Math.PI/2,0);deck(0,0,-.369,.197);g.rotate(0,Math.PI/4,0);egg(gold,0,.009,-.318,.129,.084,.146);rail(0,.132,-.3,3);if(i%2===0)hook(0,-.192);g.restore()}return
+ }
+ if(fit==='Rig'){
+  disc(night,0,-.18,0,.22,.26,.18);disc(jade,0,.08,0,.197,.14,.125);egg(ivory,0,.22,0,.124,.083,.124)
+  for(let i=0;i<4;i++){g.save();g.rotate(0,i*Math.PI/2,0);b(tin,0,-.03,-.268,.109,.108,.3,.024);egg(jade,0,.023,-.335,.099,.083,.122);hook(0,-.331);lit(()=>b(cyan,0,.124,-.331,.068,.02,.103));g.restore()}return
+ }
  if(id==='kroot2530'){
   egg(tin,0,0,0,.397,.414,.397);for(const side of sides){disc(night,0,side*.327-.055,0,.254,.11);disc(gold,0,side*.38-.022,0,.22,.044);disc(rust,0,side*.428-.045,0,.156,.09);disc(night,0,side*.461-.028,0,.081,.056)}
   for(let i=0;i<12;i++){g.save();g.rotate(0,i*Math.PI/6,0);b(night,0,0,-.402,.19,.18,.11,.02);pipe(gold,0,0,-.487,.052,.057,.067);pipe(night,0,0,-.491,.033,.009);for(const s of sides){g.save();g.rotate(s*.56,0,0);b(i%3?jade:gold,0,0,-.386,.149,.246,.075,.022);b(ivory,0,0,-.423,.035,.158,.015);g.restore()}g.restore()}return

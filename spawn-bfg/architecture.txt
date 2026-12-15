@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2232,
-  "updatedAt": "2026-12-15T20:02:24.029Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play and a separate shared Fleet Duel. `game.js` owns local fleets, combat, campaign and interface; hull profiles/renderers, fittings, rules helpers, records and replays support it.",
+  "basedOnSpecVersion": 2295,
+  "updatedAt": "2026-12-15T20:43:16.803Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play and a separate shared Fleet Duel. `game.js` owns local fleets, combat, campaign and interface; hull profiles/renderers, fittings, scenario and campaign helpers, records and replays support it.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -25,7 +25,7 @@
     "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command/muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`",
     "`bases.js` / `heraldry.js` / `helm.js` / `capitalHelm.js` - base footprints, fittings and course controls used by battle UI; `bases.js` gives Haven/holo spires 30cm footprints",
     "`station272.js` - Ramilies/Fortress-monastery quadrant profile, turn, damage, control, docking and catastrophe helpers; `game.js` applies them to Planetary Assault forts",
-    "`orders465.js` - exports `dispatch465`, war-order choice and mission-table roll helper imported by `game.js`"
+    "`orders465.js` exports `dispatch465`, war-order choice and mission-table roll helper to `game.js`; `scenfam.js` exports `SCEN_FAM` to `game.js` and offline `sharpbench.mjs` for hierarchical scenario weights"
   ],
   "notableExports": [
     "`online.js` - `schema`, `duel`; shared order book includes `rules391`, `steps391`, `orders`, `sweep208`, `air276`",
@@ -33,17 +33,17 @@
     "`controls181.js` - `binding`, `hint181`, `apply181`, `help181`, `settings181`, `select380`, `toggle380`, `assist385`; persisted volley selection and solo AI-assist setting",
     "`board.js` - `schema`, `local`, `marks`, `tmarks`, `buffers`, `mesh`, `shader`; `ribbons.js` - award schema/tool",
     "`fittings253.js` - `base253`, `yard253`, `genes253`, `draw253`, `fit255`, `valid255`, `broods253`; `eligibility249.js` - `role249`, `pick249`, `warning256`, `hand256`",
-    "`honours.js` - record/grant/medal/rating, `count269`, `check269`, solo/friend/settle/profile/sink/kill helpers; `citations.js` - citation/scenario/campaign tables",
-    "`cabinet.js` - `showCabinet`, `cabinet`; `medallist.js` - `awards`; `missions.js` - mission, zone, setup/scoring, cargo/charter/claim, return and port helpers",
+    "`honours.js` - record/grant/medal/rating and solo/friend/settle/profile/sink/kill helpers; `citations.js` - citation/scenario/campaign tables; `cabinet.js`/`medallist.js` - cabinet and awards",
+    "`missions.js` - mission, zone, setup/scoring, cargo/charter/claim, return and port helpers; `scenfam.js` - `SCEN_FAM` family/sub-family map",
     "`relics480.js` - Marine relic profiles `relics480`; `ark473.js`, `memperor472.js`, `moberon472.js`, `ultima476.js`, `wage482.js`, `va480.js`–`vf480.js` - named mesh/schema properties"
   ],
   "ownership": [
-    "`game.js` - local G battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state and `CLASSES` ship profiles, including `ark473`, `wage482`, `ultima476`, `relics480` and Mechanicus variants; spawns classed ships and resolves combat/UI",
+    "`game.js` - local G battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state and `CLASSES` ship profiles, including `ark473`, `wage482`, `ultima476`, `relics480` and Mechanicus variants; spawns classed ships and resolves combat/rendered scene state",
     "`game.js` - Conquest scores intact ships orbiting the planet; Head of the Snake assigns flagship, command shock and opposing flagship VP bonus; Haven/Tormentor ships carry installation, damage and mooring state",
     "`game.js` - campaign service/refit records and Tyranid adaptation/squadron state; `G.campaignReport181` and `brood173` stay attached to campaign hull records",
     "`game.js` - convoy cargo scoring and treasure reveal/haul (`G.treasure`, `G.revealed167`); `G.hard193` selects opponent-only Hard AI; `G.opening363` snapshots starting fleet material; Aspect ships store `legend443` reroll state",
     "`game.js` - solo fleet-builder validation/copy and table editor terrain (`G.map109`); `G.clear207` holds local interactive free-blast selection until resolved or cancelled",
-    "`game.js` - campaign base books (`bases295`), siege target/orders and station hunt (`G.target278`, `G.hunt314`); `s.f304` holds fortress quadrants, facing, blasts and station combat state",
+    "`game.js` - campaign base books (`bases295`), siege target/orders and station hunt (`G.target278`, `G.hunt314`); `s.f304` owns fortress quadrants; `docks.js` owns docking scenario deployment, station criticals, orbit/repair and reinforcement procedures",
     "`game.js` - Inquisitor detachments/Ordos, rerolls, unit guard state and Grey Knights composition; Craftworld Seer Council `used437` and Shadow Point per-turn `vision442` rerolls stay on ship state",
     "`online.js` - shared duel books, roster fits, rating/infection/map vote, `rules391`/`steps391`, `orders`/`sweep208`/`air276`; simulates combat/results and owns duel controls/library UI"
   ],
@@ -52,24 +52,24 @@
     "`game.js` uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, and `cinematic.cinematic` gates updates",
     "`game.js` brace/re-roll prompts set `G.prompt.braceTarget`; `click(p)` can set `peek`/`expanded` for inspection without changing selection or brace target",
     "Fleet-builder UI/records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js` validation/instantiation; service records feed refits and earned upgrades",
-    "`game.js` imports `capitals85.js` profiles → `CLASSES`; Craftworld rosters include `ulthwe4`, `eldanesh4`, `wyrm4`, `biel4`, `wild4`, `flame4`, `dragon4` and `voidDragon4`; `limit443` checks Wraithship ratios and Aspect flagship exceptions",
-    "`game.js` class profiles for `haven292`/`tormentor290` → spire combat rules; `station272.js` owns quadrant mechanics; `citadel304`/`cloister304` spawn `s.f304`, whose quadrant damage/control syncs hull/weapons/shields",
+    "`game.js` imports `capitals85.js` profiles → `CLASSES`; Chaos profiles include `slav486`, `est485`, `scion484`; Craftworld rosters include `ulthwe4`, `eldanesh4`, `wyrm4`, `biel4`, `wild4`, `flame4`, `dragon4` and `voidDragon4`; `limit443` checks Wraithship ratios and Aspect flagship exceptions",
+    "`game.js` profiles for `haven292`/`tormentor290` and orbital stations → combat; `station272.js` owns fortress quadrant mechanics, while `docks.js` supplies docking scenario setup/placement, station critical and reinforcement handling",
     "`game.js`/`online.js` equipped hull records → `fittings253.js` `yard253`/`genes253`/`draw253` → fitted variant skins or `broodFit253`; replay aliases resolve displays to base hulls",
     "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` reads it for combined-wave ace status; `va480` is excluded from the Marine native-flight/hawk treatment",
     "`online.js` stores fitted duel ships in `signal.js`/duel books; snapshot metadata carries `skin79` and validated `fit255` → `chronicle.js` recreates fitted replay geometry",
     "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`",
-    "`game.js` imports `contact357.js` for Hidden Convoy contact placement/attacker lines; `contacts.js` adds +1 to Tyranid shoal arrival checks and reports it in the prompt; arrival callbacks connect `docks.js`; `eligibility249.js` builds raider hands",
-    "`biofit.js` validates/applies Tyranid fits → `game.js` weapon profiles and `thoraxFeed467`/tendril state; `relics480.js` profiles and `game.js` ship classes → named Marine renderers, with `va480`–`vf480` reusing `reliquary2532.js` chapter geometry"
+    "`game.js` imports `contact357.js` for Hidden Convoy contact placement/attacker lines; `contacts.js` adds +1 to Tyranid shoal arrival checks and reports it in the prompt; arrival callbacks connect `docks.js`; `eligibility249.js` builds raid/raider selections",
+    "`scenfam.js` maps scenario IDs to family/sub-family codes → `game.js` applies shared Sharp AI feature offsets; offline `sharpbench.mjs` groups scenario weights by those levels"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
     "`capitals85.js` supplies Emperor, Oberon, Retribution, Apocalypse and Despoiler profiles; `astra354` reuses Emperor geometry, while `memperor472.js`/`moberon472.js` profile Mechanicus aliases and `ark473.js` renders Omnissiah's Victory",
     "`arm396.js` and `arm396Nova244.js` - Armageddon Battlecruiser variants; `exorcist396.js`, `vengeance396.js`, `avenger396.js` - Grand Cruiser hulls with `*Fish280.js` prow skins; `dominator.js` `navy244` builds shared geometry",
-    "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` and Mechanicus aliases reuse hulls; combat profiles stay in `game.js`",
-    "`ruin249.js` builds Chaos hulls; `desecrator.js`, `relictor.js`, `retaliator.js`, `nephilim.js`, `executor.js`, `hecate.js`, `wage482.js` and `*Fish280.js` select hull/variant forms",
+    "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` and Mechanicus aliases reuse hulls; combat profiles stay in `game.js`; Tau variants share `tauYard2530.js` geometry",
+    "`ruin249.js` builds Chaos hulls; `desecrator.js`, `relictor.js`, `retaliator.js`, `nephilim.js`, `executor.js`, `hecate.js`, `wage482.js`, `slav486.js`, `est485.js`, `scion484.js` and `*Fish280.js` select hull/variant forms; profiles live in `game.js`",
     "`sunweave253.js` - shared detailed Eldar/Craftworld, Dark Eldar and fitted cargo geometry; faction renderers select rigs; `wyrmKeel440.js`, `hunter430.js` and `tube446.js` provide fit variants",
     "`relics480.js` profiles Marine relic battle barges; `ultima476` and `va480`–`vf480` are Chapter-specific ship types/renderers using shared `reliquary2532.js` geometry",
-    "`brood2531.js` - shared Tyranid creature mesh used by local bool properties `duct5.js`, `edrone.js`, `kraken.js`, `scylla.js` and `vdrone.js`; hull key and fitted anatomy select limbs, organs, plates and dorsal details; `biofit.js` adds Carnivore/Guardian thorax and flank choices"
+    "`brood2531.js` - shared Tyranid creature mesh used by local bool properties `duct5.js`, `edrone.js`, `kraken.js`, `scylla.js` and `vdrone.js`; hull key and fitted anatomy select limbs, organs, plates and dorsal details; `biofit.js` adds Ca…"
   ],
   "probableOrphans": [
     "`admiral.js` - exports dice-distribution scoring and nova-template helpers, but no import or other use in the current tree was found",
@@ -78,10 +78,10 @@
   "migrationNotes": [
     "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; half-extents are 6m × 4m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`; records 60–63 hold beacon data, with record 63 also drawing Conquest's gold orbit ring.",
-    "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`. Combined ordnance can carry per-wave state.",
+    "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`. Combined ordnance can carry per-wave ace state.",
     "Fortress `s.f304` quadrants are authoritative via `station272.js`; `sync304` mirrors quadrant health and weapons/bays. Alternate activation stages per-quadrant damage until settlement; standard activation resolves immediately.",
-    "Inquisitor detachments attach to individual capital hulls: one Lord maximum, three Inquisitors maximum; assigned rerolls are lost with their officer, and the Inquisitor Cruiser quota is one per three native cruisers (max three). Fitted Inquisitor hulls retain their original display identity.",
-    "`va480` is the Marine relic torpedo-barge exception: `flights.js` excludes it from Marine native-fighter/hawk speed, rank and interception defaults. Tyranid arrival `+1` is in addition to nearby support in `contacts.js`."
+    "Inquisitor detachments attach to individual capital hulls: one Lord maximum, three Inquisitors maximum; assigned rerolls are lost with their officer, and the Inquisitor Cruiser quota is one per three native cruisers (max three). Fitted Inquisitor variants use `fittings253.js` aliases.",
+    "`docks.js` station criticals update live `crit` keys used by `game.js` shield/turret getters; `dormant490`, `nest494` and `security489` route critical rolls through it. `SCEN_FAM` codes are shared by runtime AI and offline Sharp weight training; keep both readers aligned."
   ],
-  "basedOnManifest": "b5c1796d040ec3eaa8f05bd6db0feb8d4ba4b3e37236a5ef1b8b7e3029b03d3c"
+  "basedOnManifest": "fc399af9bc27250d9b1746e90066bd9bbd76c5ce6486dcff96275ff276522d03"
 }

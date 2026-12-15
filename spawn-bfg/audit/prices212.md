@@ -226,13 +226,14 @@ kororvesh | protector | 180 | 180 | 180 |
 kororvesh | emissary | 110 | 110 | 110 | 2 gravitic hooks · 1 Warden each
 kororvesh | castellan | 45 | 45 | 45 | 
 kororvesh | warden5 | 30 | 30 | 30 | 
-kororvesh | explorer4 | 230 | 230 | 230 | 3 gravitic hooks · 3 Orcas
+kororvesh | explorer4 | 230 | 230 | 230 | 3 gravitic hooks · Orcas or Dhows
 kororvesh | hero4 | 180 | 180 | 180 | 
-kororvesh | trader62 | 105 | 105 | 105 | 2 gravitic hooks · 1 Orca each
+kororvesh | trader62 | 105 | 105 | 105 | 2 gravitic hooks · Orcas or Dhows
 kororvesh | defender62 | 50 | 50 | 50 | 
 kororvesh | messenger4 | 50 | 50 | 50 | 
 kororvesh | orca4 | 25 | 25 | 25 | 
 kororvesh | dhow488 | 45 | 45 | 45 | 
+kororvesh | rig495 | 20 | 20 | 20 | 4 gravitic hooks · requires four Dhows
 renegades | despoiler | 390 | 390 | 390 | 
 renegades | desolator | 300 | 300 | 300 | 
 renegades | repulsive | 230 | 230 | 230 | 
@@ -297,9 +298,9 @@ dynasty | shroud | 155 | 155 | 155 |
 dynasty | jackal | 60 | 60 | 60 | 
 dynasty | dirge | 40 | 40 | 40 | 
 dynasty | reaper | 355 | 355 | 355 | 
-merchantfleet | explorer4 | 230 | 230 | 230 | 3 gravitic hooks · 3 Orcas
+merchantfleet | explorer4 | 230 | 230 | 230 | 3 gravitic hooks · Orcas or Dhows
 merchantfleet | hero4 | 180 | 180 | 180 | 
-merchantfleet | trader62 | 105 | 105 | 105 | 2 gravitic hooks · 1 Orca each
+merchantfleet | trader62 | 105 | 105 | 105 | 2 gravitic hooks · Orcas or Dhows
 merchantfleet | defender62 | 50 | 50 | 50 | 
 merchantfleet | messenger4 | 50 | 50 | 50 | 
 merchantfleet | orca4 | 25 | 25 | 25 | 
@@ -309,6 +310,7 @@ merchantfleet | emissary | 110 | 110 | 110 | 2 gravitic hooks · 1 Warden each
 merchantfleet | castellan | 45 | 45 | 45 | 
 merchantfleet | warden5 | 30 | 30 | 30 | 
 merchantfleet | dhow488 | 45 | 45 | 45 | 
+merchantfleet | rig495 | 20 | 20 | 20 | 4 gravitic hooks · requires four Dhows
 craftworld | dragon4 | 270 | 270 | 270 | 
 craftworld | wraith4 | 180 | 180 | 180 | 
 craftworld | hunt4 | 45 | 45 | 45 | 

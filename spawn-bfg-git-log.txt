@@ -1,3 +1,23 @@
+390e53cb 2026-12-15 Claude Space Hulk weapons-cluster critical only hits weapons facing the attacker (XR 18); audit Marine, Chaos and star fort tables
+fa64e432 2026-12-15 savi edited city496, hulls471 and game
+02535015 2026-12-15 savi edited mistakes196, queue491 and design
+54f016d6 2026-12-15 savi edited city496, game and tauYard2530
+2882a622 2026-12-15 savi edited prices212 and game
+5f1e805d 2026-12-15 savi Nicassar Rigs take four Dhows each, separate from Tau hooks
+ec251df9 2026-12-15 platform edited architecture
+d0cac155 2026-12-15 savi edited progress484
+1ad27a25 2026-12-15 savi edited design
+42ec5f9c 2026-12-15 savi edited hulls471, nest494, docks, game and yards
+c173f500 2026-12-15 savi edited progress484
+ed32efbe 2026-12-15 savi edited cross493 and queue491
+eb6e755e 2026-12-15 savi edited queue491
+57500794 2026-12-15 savi edited cross493
+024519ff 2026-12-15 savi edited cutter492, cutterFish492, fittings253, game and warrant2535
+47a2a535 2026-12-15 savi edited progress484
+0aaa9f42 2026-12-15 savi edited design
+7163233f 2026-12-15 savi edited cutter492 and game
+571e7fe5 2026-12-15 savi edited queue491
+b8092ce8 2026-12-15 savi edited progress484
 c5ea0f50 2026-12-15 savi edited courier487, mistakes196, design and game
 7f9720b5 2026-12-15 Claude Keep the weight cache bench-only so the live game holds no device-local state; games unchanged
 92d18adc 2026-12-15 savi edited queue491

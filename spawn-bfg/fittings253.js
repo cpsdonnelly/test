@@ -1,5 +1,5 @@
 // Only recognized display identities. The replay loader checks the base class in both paths.
-const aliases253={courier487:'transport',tube446:'hellebore',wyrmKeel440:'wyrm4',hunter430:'hunt4',inqOne413:'inqcruiser',inqTwo413:'inqcruiser',inqBoth413:'inqcruiser',arm396Nova244:"arm396",exorcist396Fish280:"exorcist396",vengeance396Fish280:"vengeance396",avenger396Fish280:"avenger396",executorFish280:'executor',nephilimFish280:'nephilim',retaliatorFish280:'retaliator',mercuryFish257:'mercury',smWing2532:'smstrike',murderLance249:'murder',despoilerFish249:'despoiler',scope251:'cobra',forgeNova250:'mretribution',victoryHull247:'victory',victoryFish250:'victory',dauntfish235:'dauntless',sunCargo253:'hellebore',thornCargo253:'hook5',trader62Ion2530:'trader62',hero4Mine2530:'hero4',protectorMine2530:'protector'}
+const aliases253={cutterFish492:'rtcutter',courier487:'transport',tube446:'hellebore',wyrmKeel440:'wyrm4',hunter430:'hunt4',inqOne413:'inqcruiser',inqTwo413:'inqcruiser',inqBoth413:'inqcruiser',arm396Nova244:"arm396",exorcist396Fish280:"exorcist396",vengeance396Fish280:"vengeance396",avenger396Fish280:"avenger396",executorFish280:'executor',nephilimFish280:'nephilim',retaliatorFish280:'retaliator',mercuryFish257:'mercury',smWing2532:'smstrike',murderLance249:'murder',despoilerFish249:'despoiler',scope251:'cobra',forgeNova250:'mretribution',victoryHull247:'victory',victoryFish250:'victory',dauntfish235:'dauntless',sunCargo253:'hellebore',thornCargo253:'hook5',trader62Ion2530:'trader62',hero4Mine2530:'hero4',protectorMine2530:'protector'}
 Object.assign(aliases253,{heroRails257:'hero4',heroRailsMine257:'hero4',borKan257:'explorer4'})
 for(const key of ['lunar','tyrant','mgothic','mlunar','mtyrant','mdictator'])aliases253[key+'Nova244']=key
 for(const key of ['mendeavour','mendurance','mdefiant'])aliases253[key+'Step251']=key
@@ -8,6 +8,7 @@ for(const suffix of ['Ion','Mine','MineIon','Grav','GravIon'])aliases253['emissa
 for(let i=1;i<=7;i++)aliases253['shroud'+i+'Fit255']='shroud'
 export function base253(k){return Object.hasOwn(aliases253,k)?aliases253[k]:k}
 export function yard253(s){
+ if(s.cls==='rtcutter'&&s.ups?.includes('fish492'))return 'cutterFish492'
  const k=s.cls,has=a=>s.ups?.includes(a)
  if(k==='wyrm4'&&has('keel440'))return 'wyrmKeel440'
  if(k==='hellebore'&&has('tube446'))return 'tube446'

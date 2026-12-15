@@ -3,7 +3,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const shader=material(),detailRange=[.25,1]
 const stock={brig:[1,0,2],galleon:[3,2,6,9],gcarrier:[3,2,4,10],grand:[2,0,9,7,7],grandbay:[2,0,4,10],line:[2,2,9,6,7],conveyor:[2,1,5],carrack:[2,0,1],carrier:[0,1,4],monitor:[2,0],sloop:[2,0],caravel:[2,0],cutter:[2,0],transport:[2,0]}
-export function warrant(m,lod,k,yard){build(m,g=>{
+export function warrant(m,lod,k,yard,fish492=false){build(m,g=>{
  const [prow,dors,...sides]=yard?[yard[4],yard[3],...yard.slice(5).filter(Boolean)]:stock[k]
  const alien=k==='cutter',tank=k==='monitor',bulk=k==='conveyor',hauler=k==='transport',cargo=bulk||k==='carrack'||hauler||k==='caravel'||k==='sloop',small=!sides.length||k==='carrier',big=k==='line'||k.startsWith('grand'),fine=!(lod>1),n=fine?12:7
  const ink=[.21,.022,258],slate=[.38,.039,248],gold=[.81,.127,81],brass=[.59,.108,65],ivory=[.85,.037,80],sea=[.51,.083,186],ruby=alien?sea:hauler?[.64,.128,57]:[.48,.152,21],roof=big?[.35,.068,185]:ruby
@@ -31,7 +31,7 @@ export function warrant(m,lod,k,yard){build(m,g=>{
  }
  box(gold,0,.158,-.359,.049,.035,.221,.009)
  if(prow===3){box(slate,0,-.189,-.387,.424,.19,.176,.019);for(const x of [-.135,0,.135])for(const y of [-.235,-.142]){tube(gold,x,y,-.49,.054,.043);tube(ink,x,y,-.496,.01,.031)}}
- if(prow===1||alien||tank)for(const x of prow===1?[-.112,0,.112]:[0]){
+ if(fish492){for(const x of [-.062,.062]){tube(brass,x,-.048,-.47,.098,.052,.06);tube(ink,x,-.048,-.478,.013,.039)}}else if(prow===1||alien||tank)for(const x of prow===1?[-.112,0,.112]:[0]){
  const z=x?-.484:-.512;tube(slate,x,-.048,z,.174,.041,.079);tube(gold,x,-.048,z,.027,.047);light(()=>tube(ivory,x,-.048,z-.007,.009,.03),true)}
  for(const s of [-1,1]){
   for(let j=0;j<4;j++)box(brass,s*w*.8,.177,-.16+.098*j,.054,.032,.017,.005)

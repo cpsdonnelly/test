@@ -199,7 +199,7 @@ XR | Name | Build | Compared | XR→build
 11:154 | Brute Ramship *Escort* | brute | 6 | 
 11:160 | Ork Space Hulk *Defence* | levi96 | 5 | 
 11:161 | Ork Rok *Defence* | rok87 | 5 | 
-12:100 | Nicassar Rig *Defence* | - | 0 | 
+12:100 | Nicassar Rig *Defence* | rig495 | 4 | 
 12:106 | Kroot Warsphere *Defence* | - | 0 | 
 12:43 | Explorer Starship *Battleship* | explorer4 | 6 | 
 12:44 | Hero Starship *Cruiser* | hero4 | 6 | 
@@ -213,7 +213,7 @@ XR | Name | Build | Compared | XR→build
 12:57 | Castellan Escort | castellan | 6 | 
 12:58 | Warden Gunship *towed escort* | warden5 | 6 | 
 12:59 | Courier Transport *Escort* | - | 0 | 
-12:65 | Tau Orbital City *Defence* | - | 0 | 
+12:65 | Tau Orbital City *Defence* | city496 | 4 | 
 12:66 | Tau Security Orbital *Defence* | security489 | 4 | 
 12:86 | Stronghold Commerce Vessel *Battleship* | - | 0 | 
 12:87 | Bastion Commerce Vessel *Cruiser* | - | 0 | 
@@ -226,7 +226,7 @@ XR | Name | Build | Compared | XR→build
 13:176 | Kraken *Escort* | kraken | 4 | price 30→45
 13:177 | Vanguard Drone *Escort* | vdrone | 5 | 
 13:178 | Escort Drone *Escort* | edrone | 5 | 
-13:184 | Infested Space Station *Defence* | - | 0 | 
+13:184 | Infested Space Station *Defence* | nest494 | 4 | 
 08:97 | configuration check | iron5 dying5 moon5 rose5 | HP, movement | not a stock price match
 08:98 | configuration check | fiend5 bleak5 claw5 flayed5 | HP, movement | not a stock price match
 08:99 | configuration check | burn5 scale349 gaze5 lotus5 mirror5 | HP, movement | not a stock price match

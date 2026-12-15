@@ -35,6 +35,8 @@ Nothing goes live: no `spawn publish` until thepangaean has played them.
 
 B1. audit/SHIP_AUDIT.md lists 120 upgrade names in game shorthand. Add each one's XR rule name and page to the
     audit's table, so the next audit can match them by machine.
+B3. audit/SHIP_AUDIT.md ends with 22 XR units that have no game class. For each: say whether it exists under
+    another name; if not, add it from XR (Chaos Space Hulk first: it uses the Space Hulk critical table already in critRoll).
 B2. docs/TUTORIAL.md is the new-player tutorial plan. Build it only after thepangaean answers its two questions.
 
 ## C. Sharp tuning run (after A0)

@@ -4,12 +4,13 @@ const protectors=['custodian','protector','emissary','castellan','warden5'];
 export const merchant62=c=>merchants.includes(c);
 export function combine62(lists,cmd,cap){
  for(const k of ['kororvesh','merchantfleet'])Object.assign(lists[k],{
-  ships:(k==='kororvesh'?protectors.concat(merchants):merchants.concat(protectors)).concat('dhow488'),cmdAt:751,esc:[1,6],
+  ships:(k==='kororvesh'?protectors.concat(merchants):merchants.concat(protectors)).concat('dhow488','rig495'),cmdAt:751,esc:[1,6],
   note:'Both Tau divisions · Kor’vattra hulls halve troops · no teleport · Messenger 10cm / Custodian 20cm tracking',
   rule(n,p,b){
    const num=k=>n.cls[k]||0;let ward=3*num('custodian'),orca=3*num('explorer4');
    for(const u of b.units){
     const has=k=>u.up?.includes(k),a=u.ships;
+    if(a.includes('rig495')){if(a.length!==1)return 'Nicassar · each Rig deploys separately';continue}
     if(a.includes('dhow488')){if(a.length<2||a.length>6||a.some(c=>c!=='dhow488'))return 'Nicassar · 2–6 Dhows alone';continue}
     if(a.some(c=>!protectors.includes(c)&&!merchants.includes(c)))return 'Tau hulls only';
     if(a.includes('warden5')&&a.some(merchant62)||a.includes('orca4')&&a.some(c=>!merchant62(c)))return 'Towed escorts stay with their own division';
@@ -22,13 +23,14 @@ export function combine62(lists,cmd,cap){
     if(has('grav62')&&['mineSwap','ace','pilots'].some(has))return 'Gravitic launcher replaces all bays';
     if(u.tk)return 'Gravitic launchers only fire Tau missiles';
    }
-   if(num('dhow488')+num('orca4')>orca&&num('dhow488'))return orca+' shared hooks · Dhows and Orcas';
+   const towed=4*num('rig495');if(num('dhow488')<towed)return 'Nicassar · four Dhows per Rig ('+towed+' required)';
+   if(num('dhow488')-towed+num('orca4')>orca&&num('dhow488'))return orca+' shared hooks · Dhows and Orcas';
    if(num('orca4')>orca)return orca+' Orca hooks available';
    if(num('warden5')>ward)return ward+' Warden hooks available';
    if(num('messenger4')>Math.ceil(cap(b.team)/500))return 'One Messenger per 500 pts or part';
    if(num('custodian')){
     if(!b.cmd||(cmd(b).career?cmd(b).ld<9:cmd(b).ld!==9))return 'Custodian requires a Kor’O';
-    if(num('custodian')*750>p-cmd(b).pts-45*num('dhow488'))return 'Each Custodian needs 750 pts of Tau ships';
+    if(num('custodian')*750>p-cmd(b).pts-45*num('dhow488')-20*num('rig495'))return 'Each Custodian needs 750 pts of Tau ships';
     if(b.units[b.adm?.u]?.ships[b.adm?.s]!=='custodian')return 'Seat the Kor’O on the Custodian';
    }
    return '';
