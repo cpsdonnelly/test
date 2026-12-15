@@ -80,8 +80,8 @@ XR | Name | Build | Compared | XR→build
 04:56 | Grey Knights Nova Frigate *Escort* | gknova | 6 | 
 04:57 | Grey Knights Gladius Frigate *Escort* | gkgladius | 6 | 
 04:58 | Grey Knights Hunter Destroyer *Escort* | gkhunter | 6 | 
-05:230 | Fra'al Battlecruiser | - | 0 | 
-05:231 | Stryxis Caravan Vessel *Defence* | - | 0 | 
+05:230 | Fra'al Battlecruiser | fra509 | 6 | 
+05:231 | Stryxis Caravan Vessel *Defence* | stry509 | 5 | 
 05:232 | Xenos Cutter *Escort* | rtcutter | 6 | 
 05:233 | Pthuxutl War Cruiser (Notable Xenos) *Escort* | - | 0 | 
 05:234 | Fra'al Raider (Notable Xenos) *Escort* | - | 0 | 

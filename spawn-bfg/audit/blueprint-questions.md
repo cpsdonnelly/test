@@ -1001,7 +1001,7 @@ Open questions are carried from the archive, not requests for immediate decision
 - "Place the planet in the centre of one short table edge 150 cm from the other short edge": reading: table length 150cm; table width not given.
 - The Force 1 text is split by the three-column layout; the reading above (two hive ships, 100 and 120 points of weapons, 2 escort drones each) is from the page image.
 - "Facing away from the far short edge by at least 135 degrees": reading: the heading must point at least 135 degrees away from the far edge.
-- "Ground bases only count once the game has ended" for assault points: the planetary assault point rules (landing troops) are not defined here.
+- XR default · Planetary Assault: within 30cm of the rim; landed escort transports score on landing. Each surviving Tau ground defence (up to three) adds one point only after another condition ends play, never toward the early ending threshold.
 - "ECF and CPF" are not explained in the text (reading: Tau fleet lists).
 - "Alternative forces" for Tau do not give the Tau defenders' points.
 - The Tyranid Escape Edge versus "Tyranid ships may only disengage off the far board edge": agrees (the far short edge).

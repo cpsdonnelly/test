@@ -19,7 +19,7 @@ try{
 }finally{fs.rmSync(dir,{recursive:true})}
 a.newGame()
 const g=a.G,lists=Object.keys(a.LISTS),fac=l=>a.LISTS[l].fac||(a.LISTS[l].side?'chaos':'imperial')
-assert.equal(lists.length,23)
+assert.equal(lists.length,24)
 let failures=0
 function defect(label,yes){console.log(yes?'GAP':'clear',label);if(yes)failures++}
 for(g.atk of [0,1]){

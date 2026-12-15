@@ -12,7 +12,7 @@ try{
 }finally{fs.rmSync(dir,{recursive:true})}
 a.newGame()
 const g=a.G,lists=Object.keys(a.LISTS),fac=l=>a.LISTS[l].fac||(a.LISTS[l].side?'chaos':'imperial')
-assert.equal(lists.length,23)
+assert.equal(lists.length,24)
 g.scen='chance'
 for(g.atk of [0,1]){
  let pass=0,warn=0,lower=0

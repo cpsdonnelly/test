@@ -77,6 +77,24 @@ F7. **Your open question, Fall of Ar'Cianr "ground bases"** (blueprint-questions
     points, random leadership = roll on the faction's Ld table, transports exit by their own table edge unless stated),
     apply XR's definition and note "XR default" in the question. Leave a question open only where XR has no answer.
 
+## H. Claude's check of your support-asset and transport work (15 Dec)
+
+Correct against XR: Parol's Bait mines (5 pts each from the 500 reinforcements, Orks score them), The Bait has no mine
+purchase (you were right, I was wrong), Daemon Blockade (Chaos limit -100, ten free daemon mines), the Activated
+Blackstone needing 750 points of other ships, Pelucidar fields at 40 pts, Navigate the Storm (exactly 10 capacity,
+paid ships from the remaining points), Gothic Convoy (1 per started 100), Planet Strike (1 per started 100).
+Fixed by Claude (epoch 12): Planetary and Craftworld Assault gave 2 transports per *full* 500 and at most 6 (the name
+list ran out); XR says per 500 "or portion thereof". Now ceil, any size, squadrons of 1-6.
+H1. **Pelucidar fleet is a preset.** XR 14: the Imperial player "may spend up to 1500 points ... only cruisers,
+    battlecruisers and battleships (no grand cruisers, light cruisers or escorts), as well as up to four minefields".
+    The game hands out seven or eight fixed cruisers. Let the defender build their own 1500 with those limits (minefields
+    count inside the 1500); keep the preset only for the AI.
+H2. **Gauntlet** (Convoy variant, XR 14 p.~488) isn't in the game: Imperial min 3 capacity, escorts/light cruisers/one
+    cruiser only; Orks up to half the capacity (round up) x100. Add when you reach the Armageddon campaign scenarios.
+H3. **Armageddon Convoy** (XR 14 line ~430: agreed requirement min 2, defender limit = half of it x100, convoy
+    squadrons of 2+ ships or 2+ capacity, attacker rolls on the random-forces table) - check whether the game has it
+    distinct from the Gothic Convoy; if not, add it.
+
 ## G. Old training data is void (15 Dec; RULES_EPOCH is now 4)
 
 Claude's 15 Dec rules pass: fixes 1.1-1.9 and 1.11 checked against XR and correct, plus three new fixes in epoch 4:

@@ -1,3 +1,20 @@
+d9daad77 2026-12-15 21:58:13 +0000 Claude Assault scenarios: 2 convoy capacity per started 500 at any size, squadrons of 1-6; Savi task H from the support-asset and transport check
+b32a5cb5 2026-12-15 21:57:51 +0000 savi edited worlds507, design, game and rules epoch
+3310c888 2026-12-15 21:56:59 +0000 savi Credit lost mines to the opposing fleet, and prevent duplicate campaign garrisons across planets
+c16ee63a 2026-12-15 21:56:15 +0000 savi Roll Business as Usual for solo Wolf-Pack cargo and skip it when the mission already requires transports
+855c33e1 2026-12-15 21:55:22 +0000 savi edited progress510
+85fb371e 2026-12-15 21:54:44 +0000 savi edited limits253 and proteus512
+ca9c24d5 2026-12-15 21:54:26 +0000 savi Check complete 2,000 point Proteus forces and escort requirements in both seats
+615c9368 2026-12-15 21:53:54 +0000 savi Check all 99 grids for out-of-bounds marks and compare the orbital dock sightlines with the smallest and largest legal planet
+be60ec12 2026-12-15 21:53:04 +0000 savi Limit each pirate captain to one command reroll per turn. Verify fresh turns restore access, not spent dice
+99a88e79 2026-12-15 21:52:40 +0000 savi edited progress510
+9721bfe4 2026-12-15 21:51:40 +0000 savi edited mistakes196 and progress510
+c44e33ba 2026-12-15 21:51:09 +0000 savi Offer paid transport choices before deployment in Hidden Convoy and Navigate the Storm. Apply pirate reroll penalties
+712f3d75 2026-12-15 21:49:36 +0000 savi Use a Grand Galleon for the pirate patrol and a Blackstone for the invasion. Check both seats
+46920b6e 2026-12-15 21:48:44 +0000 savi Lead the Wolf-Pack from Murder, not the allied Fra’al. Keep Chance patrol warnings
+88534c55 2026-12-15 21:47:55 +0000 savi edited hulls471
+250efa78 2026-12-15 21:47:36 +0000 savi Muster a Wolf-Pack pirate patrol with Fra’al and Stryxis allies, ether overload and ghost-light fire
+4f710d84 2026-12-15 21:45:44 +0000 savi Demiurg hired reserves count against cruiser quotas. Retreating mercenaries steer for the nearest edge after a failed test
 2f310f0f 2026-12-15 21:45:25 +0000 Claude Rules: table refits only where XR lists allow them, Chaos hulk ram rules, hero Ld cap; rules epoch 2
 c7187538 2026-12-15 21:45:14 +0000 savi Choose zero to four fields at Pelucidar, keep minefields apart from planet records and protect each fleet’s allowance
 1b649eb3 2026-12-15 21:44:38 +0000 savi edited defences504 and design

@@ -54,7 +54,7 @@ Two strands are open. **(1) Rules re-review of Savi's code** (the original task 
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
   - A push to `main` reaches the build room only (`@dev`). `spawn publish` puts it in front of players. **Never publish unless asked.** Savi also pushes to main: always `git pull --rebase origin main` before pushing.
 - **This repo (cpsdonnelly/test)** is the workspace/notebook:
-  - `spawn-bfg/`: snapshot of the world at Spawn commit 2f310f0f, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
+  - `spawn-bfg/`: snapshot of the world at Spawn commit d9daad77, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
   - `REVIEW.md`: rules review, phases 1 and 2, plus the owner's decisions. `ML_REVIEW.md`: review of Savi's movement-learning code.
   - `ai-bench/SHARP_AI_HANDOFF.md`: copy of `sharp-ai.md`, the sharp AI handoff for Savi.
   - Refresh the snapshot after each round: `git archive HEAD` of the world into `spawn-bfg/`, plus the log file.
@@ -141,3 +141,4 @@ Savi is cheaper, Claude is smarter: Claude plans and reviews, Savi does the fixe
 - Still Claude's: rules-check Savi's fixes 1.3-1.13 against XR (1.1/1.2 done), search stage 2, live-game AI plan.
 - 15 Dec, later: rules check of Savi's fixes 1.1-1.11 done (all correct). New fixes: table refits limited to the lists
   XR allows (app. 2), Chaos hulk ram rules, hero Ld cap. RULES_EPOCH 4 (Savi had bumped to 3 meanwhile).
+- 15 Dec, later: checked Savi's support-asset/transport work (task H); assault convoy fix; RULES_EPOCH 12.
