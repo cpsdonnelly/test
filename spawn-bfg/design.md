@@ -847,3 +847,8 @@ Dynasty costs 25 more in command. Replace one Jackal with a Dirge to fit 1000; H
 2026-12-15 · Per-world affordability is not a fleet limit. Repeated defence purchases still share campaign posts, minefield, fire ship and Blackstone caps.
 2026-12-15 · XR14:848 Pelucidar defender can pick from Gothic cruisers, battlecruisers, battleships, and up to four minefields inside 1500. Review allows undo. AI retains seven cruisers and four fields.
 2026-12-15 · XR05:295–299 additional pirate captains as officer upgrades; one per started 500, max three, native capitals ranked by base price. Each has separate once-per-turn rerolls. Fitted-value ranking still to check.
+2026-12-15 · XR14:430 Hidden Convoy capacity chosen before lists. My menu range 2–10; watch defaults to 6. One full pair yields 100 points and one extra die. Victory threshold unchanged. No change to clearance decision.
+2026-12-15 · XR05:307 Wolf-Pack xenos escorts: one faction per squadron, one Fortune, maximum one per capital; no towed Tau or Craftworld. Allied command restrictions apply.
+2026-12-15 · XR05 pirate capital refitted torpedoes; unexempted pirate escort groups deploy with freight, not as scoring holds. Apply faction transport profiles to Navigate and Craftworld Assault too.
+2026-12-15 · Creator adopted Claude priority order: current rules with concurrent tuning, fresh data after priority 1. XR07:260 Planet Killer counts as battleship; 505, unique, 1000+, normal shot not Macharia charge.
+2026-12-15 · XR14:486–494 Gauntlet variant. Navy minimum three holds, Ork escorts enter from long edges on turn one. My preset sizes Navy pairs and Ork trios, menu 3–10. Separate trophy; no fan records activated.

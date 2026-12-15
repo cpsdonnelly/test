@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};let a=await loadGame('newGame G defaultBuild buildWhy musterUnit fleetOf xenos518'.split(' '));a.newGame();Object.assign(a.G,{scen:'fleet',auto:true,ships:[],units:[]});for(let [k,v] of Object.entries(a.xenos518)){let b=a.defaultBuild(0,'wolf509',true);b.units.splice(3,1);b.units[3].ships=Array(2).fill(v.split(' ')[0]);console.log(k,a.buildWhy(b));assert(!a.buildWhy(b));let f=a.fleetOf(b),s=a.musterUnit(f,0,f.units[3]).ships[0];assert(s.ally66);b.units[3].ships[1]='iconoclast';assert(a.buildWhy(b))}

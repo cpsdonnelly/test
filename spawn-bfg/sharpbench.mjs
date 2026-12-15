@@ -2,6 +2,8 @@
 //   node sharpbench.mjs compare <mindA> <mindB> <pairs> <seedTag> [weightsJSON]   pooled result over MATCHES
 //   node sharpbench.mjs tune <steps> <pairsPerMatch> <ledger.ndjson>                tune the SHARP weights by SPSA (resumes)
 //   node sharpbench.mjs holdout <pairs> <ledger.ndjson>                            final weights vs defaults on fresh seeds
+//   node sharpbench.mjs converge <ledger.ndjson>                                   has the run settled? (ledger only, no games)
+//   node sharpbench.mjs progress <pairs> <ledger.ndjson> [back]                    latest weights vs those [back] steps ago
 //   node sharpbench.mjs build <list> <candidates> <pairs> <out.ndjson> [weights]   fleet-list search, sharp flying both sides
 // Env: WORKERS (default 4), MATCHES (space-separated "listA,listB" pairs; default below), VARIED=1 (each seed musters
 // a random legal 1000-pt build of each list instead of its default fleet: needed to learn fleet makeup), SCENS
@@ -25,7 +27,7 @@ const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','esp
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
 // every scenario in the game (SCENS=all); a worker checks this against the game's own SCENS and stops if one is missing
-const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden'.split(' ')
+const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
 const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet').split(' ')
 // one multiplier per weight per scenario (Fleet Battle included: no scenario is the default), weight#scen = x scales the
 // weight by e^x. Only products are ever observed (double a weight, halve its multipliers: the same games), so after
@@ -274,6 +276,34 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE,scores:row.scores}))
       if(mega&&(k+1)%10===0)await gothic(k+1,row.weights,ledger)}
     console.log('weights',JSON.stringify(val(u)))}
+  if(mode==='converge'){
+    // has the run settled? Reads the ledger only (no games). SPSA's step sizes shrink by design, so small steps alone prove
+    // nothing. Per window of WIN steps (default 50) it reports, over the weights the run tunes (u, each over its range):
+    //  path: mean distance each weight travelled; net: mean start-to-end distance; dir = net/path (1 = still drifting one way,
+    //  near 0 = jittering in place); moving: share of weights whose net move beats 2% of range and half their path;
+    //  signal: share of steps where the +/- versions differed by more than 2 SE (~5% by chance alone at an optimum).
+    // "settled" needs two windows in a row with dir < .3, moving < 5% and signal < 10%; then confirm with `progress`.
+    const [ledger]=args,W=+(process.env.WIN||50),rows=readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse).filter(r=>r.u?.length===PARAMS.length)
+    if(rows.length<W+1)throw Error('need '+(W+1)+' steps of the current weight set, have '+rows.length)
+    const R=PARAMS.map(p=>(p.hi-p.lo)/p.scale||1),out=[]
+    for(let e=rows.length-1;e-W>=0&&out.length<6;e-=W){const b=e-W,win=rows.slice(b,e+1)
+      const path=R.map((r,i)=>win.slice(1).reduce((a,x,j)=>a+Math.abs(x.u[i]-win[j].u[i]),0)/r),net=R.map((r,i)=>Math.abs(win.at(-1).u[i]-win[0].u[i])/r)
+      const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,pm=mean(path),nm=mean(net)
+      const moving=net.filter((n,i)=>n>.02&&n>path[i]/2).length/net.length,signal=win.slice(1).filter(x=>Math.abs(x.fPlus-x.fMinus)>2*x.diffSE).length/(win.length-1)
+      out.unshift({steps:(win[0].k+win[0].k0)+'-'+(win.at(-1).k+win.at(-1).k0),path:+pm.toFixed(4),net:+nm.toFixed(4),dir:+(nm/(pm||1)).toFixed(2),moving:+moving.toFixed(3),signal:+signal.toFixed(2)})}
+    for(const o of out)console.log(JSON.stringify(o))
+    const ok=o=>o.dir<.3&&o.moving<.05&&o.signal<.1,settled=out.length>=2&&ok(out.at(-1))&&ok(out.at(-2))
+    const top=PARAMS.map((p,i)=>({k:p.k,net:Math.abs(rows.at(-1).u[i]-rows.at(-1-W).u[i])/R[i]})).sort((a,b)=>b.net-a.net).slice(0,8)
+    console.log('still moving most:',top.map(t=>t.k+' '+(100*t.net).toFixed(1)+'%').join(', '))
+    console.log(settled?'SETTLED: confirm with `progress` (latest vs '+(2*W)+' steps ago); stop if it shows no gain':'NOT SETTLED: keep tuning')}
+  if(mode==='progress'){
+    // is the run still improving? The latest weights against the ledger's weights BACK steps earlier (default 100), on fresh
+    // paired seeds, against the same opponents as tuning. No gain beyond 2 SE plus a settled `converge` = the run is done.
+    const [pairs,ledger,back]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse),b=+(back||100)
+    if(rows.length<=b)throw Error('ledger has '+rows.length+' steps, need more than '+b)
+    const frozen=OPP==='heur'?null:existsSync(ledger+'.opp')?JSON.parse(readFileSync(ledger+'.opp','utf8')):{},fx=fixtures('progress'+rows.length,+pairs)
+    const [old,now]=[await versus(rows.at(-1-b).weights,fx,frozen),await versus(rows.at(-1).weights,fx,frozen)],d=stat(now.map((x,i)=>100*(fit(x)-fit(old[i]))))
+    console.log(JSON.stringify({from:rows.at(-1-b).k,to:rows.at(-1).k,marginGain:+d.m.toFixed(2),se:+d.se.toFixed(2),improving:d.m>2*d.se}))}
   if(mode==='holdout'){
     // the tuned weights against the defaults on seeds no generation used; adopt only if the gain holds here
     const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).weights,fx=fixtures(mega?'blind922':'holdout',+pairs)

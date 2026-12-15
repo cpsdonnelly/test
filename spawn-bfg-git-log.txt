@@ -1,3 +1,11 @@
+02cc5d83 2026-12-15 22:24:27 +0000 Claude Tuner: converge (ledger-only settling check) and progress (latest vs earlier weights) modes; Claude's scenario sweep gate before data
+bd7a2aed 2026-12-15 22:21:26 +0000 savi Run the Gauntlet as Navy or Orks. Choose capacity, squadrons and entry edges; deliver three holds. Added its victory trophy
+3d7ce197 2026-12-15 22:17:26 +0000 savi Add the 505-point Planet Killer to the 13th Black Crusade with normal recharge, separate from Macharia’s overcharge
+a849df2a 2026-12-15 22:13:20 +0000 savi edited game, yard519, design and rules epoch
+24aebad0 2026-12-15 22:10:28 +0000 savi edited progress510
+57a0ac03 2026-12-15 22:09:26 +0000 savi Allow single-faction xenos escort squadrons in the Wolf-Pack and charge one Fortune per squadron
+e7cba149 2026-12-15 22:08:51 +0000 savi edited progress510
+5cc0397e 2026-12-15 22:08:07 +0000 savi Choose 2–10 cargo capacity before Hidden Convoy. Patrol budget, raider dice and delivered totals follow the choice
 9f2c29cb 2026-12-15 22:06:30 +0000 Claude Savi task list: priority order (rules before training data); rules epoch only for changes to existing games
 ef28a4c1 2026-12-15 22:03:38 +0000 savi edited progress510
 ef6ed9a8 2026-12-15 22:03:14 +0000 Claude Wolf-Pack: pirate escorts follow convoy rules unless exempted for 1 Fortune; refits for Men O' War and the strike cruiser only; Savi task I

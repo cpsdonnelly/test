@@ -23,6 +23,7 @@ achievements:
   ai_escalation: {"name": "Escalation • Victor", "description": "Beat the machine in Escalation.", "trophy": "trophies/ai_escalation.json"}
   ai_mach: {"name": "Macharia’S End • Victor", "description": "Beat the machine in Macharia’S End.", "trophy": "trophies/ai_mach.json"}
   ai_pelu: {"name": "Pelucidar • Victor", "description": "Beat the machine in Pelucidar.", "trophy": "trophies/ai_pelu.json"}
+  ai_gauntlet: {"name":"Gauntlet Runner", "description":"Beat the machine in The Gauntlet.","trophy":"trophies/ai_gauntlet.json"}
   ai_hidden: {"name": "Hidden Convoy • Victor", "description": "Beat the machine in Hidden Convoy.", "trophy": "trophies/ai_hidden.json"}
   ai_navigate: {"name": "Navigate The Storm • Victor", "description": "Beat the machine in Navigate The Storm.", "trophy": "trophies/ai_navigate.json"}
   ai_domination: {"name": "Domination • Victor", "description": "Beat the machine in Domination.", "trophy": "trophies/ai_domination.json"}

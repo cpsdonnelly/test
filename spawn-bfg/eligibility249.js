@@ -48,11 +48,11 @@ export function hand256(list,pools,faces){
  return fill(0)?out:null
 }
 // It suffices to check 21 unordered five-ship hands: faces 1–3 consume no hulls.
-export function warning256(list,pools){
- for(let a=5;a>=0;a--)for(let b=5-a;b>=0;b--){const faces=[...Array(a).fill(4),...Array(b).fill(5),...Array(5-a-b).fill(6)];if(!hand256(list,pools,faces)){
+export function warning256(list,pools,size=5){
+ for(let a=size;a>=0;a--)for(let b=size-a;b>=0;b--){const faces=[...Array(a).fill(4),...Array(b).fill(5),...Array(size-a-b).fill(6)];if(!hand256(list,pools,faces)){
  if(list==='vanguard4'&&a)return 'D6 4 · 100 pts cannot buy six escort slots. Even three tendril Kraken cost 105.'
- if(list==='harvest'&&5-a-b>3)return 'Four or five capital rolls need more than the three Shrouds allowed.'
- if(['banisher','banishergk'].includes(list)&&5-a-b>3)return 'No eligible Brother-Captain fits this Strike Cruiser hand.'
+ if(list==='harvest'&&size-a-b>3)return 'Four or more capital rolls need more than the three Shrouds allowed.'
+ if(['banisher','banishergk'].includes(list)&&size-a-b>3)return 'No eligible Brother-Captain fits this Strike Cruiser hand.'
  return 'No supported roster for rolls '+faces.join(' · ')+' under current limits. Choose another raider list.'}}
  return ''
 }
