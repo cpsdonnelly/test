@@ -1,0 +1,2 @@
+# Emissary · 15 Dec 2026
+[XR profile](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/bfgxr/rules/12_tau-allies.md#L56) and [database](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/data/ship_database.json#L971-L1044) agree on 110, two hooks, deflector +10, free swaps. XR says S2 bay / S3 launcher. Creator reconfirmed XR at 04:06. S2 fighter-only or S3 missiles. Mines +5 per bay per line 154, giving 130 with ions and deflector. Earlier S1 and S2 torpedo notes superseded.

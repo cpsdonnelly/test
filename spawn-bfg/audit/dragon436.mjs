@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {prepareCraft,loadChoices,share411,fallen79,unitLd,local263,commandMenu,cmdOf,rollPackages100,thrustDice,PRESETS,catastrophe257,stores63,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+import {yard253,base253} from '../fittings253.js'
+for(const team of [0,1])for(const bays of [false,true])for(const bought of [false,true]){g.ships=[];g.units=[];const b={list:'craftworld',team,cmd:false,units:[{ships:['dragon4'],up:bays?['cwB']:[]}]};const k=bays?'vamp436':'board436';assert(!a.upWhy(b,0,k));assert(a.upWhy(b,0,bays?'board436':'vamp436'));if(bought)b.units[0].up.push(k);assert.equal(a.buildPts(b),270+10*bought);const f=a.fleetOf(b);a.musterUnit(f,team,f.units[0]);const s=g.ships[0];a.placeUnit(s.unit,{spots:[{s,x:0,z:2}],yaw:0});if(bays){assert.equal(a.PRESETS(4,s).flat().includes('A'),bought);assert.equal(a.prepareCraft(s,['A']).length,+bought)}else assert.equal(a.loadChoices(s).includes('boarding'),bought)}console.log('8 dragonship packages')

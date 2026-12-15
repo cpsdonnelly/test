@@ -1,5 +1,4 @@
-// A Rogue Trader Man O' War of a bigger chassis: the brig's hull at its own box.
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./rtbrig.js";
-export const schema = "bool";
-export const local = true;
+import {warrant} from './warrant2535.js'
+export {shader,attributes,detailRange} from './warrant2535.js'
+export const schema='bool',local=true
+export function mesh(m,lod){warrant(m,lod,'grand')}

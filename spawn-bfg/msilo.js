@@ -1,5 +1,4 @@
-// A Missile Silo: the defence silo's bunker on the planet edge (its hull reused).
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./silo.js";
-export const schema = "bool";
-export const local = true;
+import {support} from './supportYard255.js'
+export {attributes,shader,detailRange} from './supportYard255.js'
+export const schema='bool',local=true
+export function mesh(m,lod){support(m,lod,'msilo')}

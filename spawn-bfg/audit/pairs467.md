@@ -1,0 +1,1 @@
+15 Dec · #18 XR13:226–236. Carnivore starting claws S2, one prow choice, two distinct thorax choices from four. Relative thorax cost over stock acid/plasma = 0, +5 (ducts in place of acid or plasma), −5 (tendrils in place of acid or plasma), 0 (ducts+tendrils). Three prow choices × six pairs = 18. Guardian thorax acid, plasma or ducts, each with one flank set.

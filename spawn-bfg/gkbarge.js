@@ -1,5 +1,5 @@
-// A Grey Knights ship: the Astartes hull (smbarge).
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./smbarge.js";
-export const schema = "bool";
-export const local = true;
+import {chapter} from './reliquary2532.js'
+export {shader,detailRange} from './reliquary2532.js'
+export {attributes} from 'lib/mesh'
+export const schema='bool', local=true
+export function mesh(m,lod){chapter(m,lod,'barge',true)}

@@ -1,1 +1,4 @@
-export {attributes,mesh,shader} from "./lunar.js";export const schema="bool";export const local=true;
+import {navy244} from './dominator.js'
+export {attributes,shader,detailRange} from './dominator.js'
+export const local=true,schema='bool'
+export function mesh(m,lod){navy244(m,lod,'retribution',false)}

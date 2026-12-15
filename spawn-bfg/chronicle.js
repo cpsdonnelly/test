@@ -1,3 +1,4 @@
+import {base253,broods253,valid255} from './fittings253.js'
 // One explicitly published film per admiral, visible to companions in this room.
 export const schema={film:'u8[]',stamp:'u32'}
 const key='heretek-film-1', off='display:none;', ink='#efdfc0',blue='#94dcf7',gold='#ffd071';
@@ -21,8 +22,10 @@ function problem(f,classes){
  if(f.layout67!=null&&(!Number.isInteger(f.layout67)||f.layout67<1||f.layout67>6))return 'Invalid beacon chart';
  if(!list(f.meta,256)||!f.meta.length||!list(f.terrain,128))return 'Invalid fleet or terrain';
  for(const m of f.meta)if(m!=null){
+  if(m.fit255!=null&&!valid255(m.cls,m.fit255))return 'Invalid shipyard fit';
+  if(m.genes253!=null&&(!broods253.includes(m.cls)||!Number.isInteger(m.genes253)||m.genes253<4194304||m.genes253>8388607))return 'Invalid biomorph';
   if(!text(m.cls,80)||!text(m.name)||!safe(m.maxHp)||![0,1].includes(m.team)||!list(m.size,3)||m.size.length!==3||!m.size.every(x=>coord(x)&&x>0)||m.base!=null&&!coord(m.base))return 'Invalid hull data';
-  if(classes&&!Object.hasOwn(classes,m.cls))return 'Unknown hull class';
+  if(classes&&!Object.hasOwn(classes,base253(m.cls)))return 'Unknown hull class';
  }
  for(const t of f.terrain){if(!t||!text(t.kind,50)||!coord(t.x)||!coord(t.z))return 'Invalid scenery';
   for(const k of ['r','a','b','rot','rin','rout','hue'])if(t[k]!=null&&!coord(t[k]))return 'Invalid scenery';
@@ -59,7 +62,7 @@ export function capture(r,g,title,match){
 }
 export function project(film,g,classes){
  const err=status(film);if(err)throw Error(err);
- if(classes)for(const m of film.meta)if(m&&!Object.hasOwn(classes,m.cls))throw Error("Unknown hull class");
+ if(classes)for(const m of film.meta)if(m&&!Object.hasOwn(classes,base253(m.cls)))throw Error("Unknown hull class");
  // Playback only reads positions. Log-only and ordnance frames can share the last pose.
  let prior=new Float32Array(0);
  const snaps=film.frames.map(({n,diff,...q})=>{if(!diff.length&&n===prior.length)return {...q,ships:prior};const ships=new Float32Array(n);ships.set(prior);for(let j=0;j<diff.length;j+=2)ships[diff[j]]=diff[j+1];prior=ships;return {...q,ships};});
@@ -68,13 +71,15 @@ export function project(film,g,classes){
   const final=snaps[snaps.length-1];
   if(final.who!=='THE END')snaps.push({...final,who:'THE END'});
  }
- return {g,meta:film.meta,snaps,film,final:true};
+ return {g,meta:film.meta.map(m=>m?.cls==='victory'?{...m,cls:'victoryHull247'}:m),snaps,film,final:true};
 }
 export function scenery(f,add,lo,hd){const objects=[];for(const p of f.terrain){const t={...p};add(t);objects.push(...t.things);if(t.mines!=null)objects.push(spawn({label:true,text:'MINEFIELD',style:'color:#ffa584;font:bold 12px Georgia;',at:[1,t.x,.25,t.z]}));}
  if(f.low)objects.push(spawn({lowtable:true,label:true,at:[1,(lo.x0+lo.x1+.8)/2,-.02,0],size:[lo.x1-lo.x0+.8,.01,hd*2]}));return objects;}
+let category188=''
+export function browse188(category){category188=category;active=true;tab=1;index=0;note='';cover.len=0}
 export function opened(){return active}
 let started=false,latestDuel=null;
-export function duelResult(f,show=false){latestDuel=f;if(show){active=true;tab=0;index=0;note='';cover.len=0;}}
+export function duelResult(f,show=false){latestDuel=f;if(show){category188="";active=true;tab=0;index=0;note='';cover.len=0;}}
 export function cover(hud,put,rp){
  if(hud.aa)put(hud.aa,'style',off);
  if(!active)return;
@@ -171,7 +176,7 @@ export function archive(g,r,playing,play,put,kp,launch){
  const allowed=!g.prompt&&(g.phase==='scenario'||g.phase==='over');if(!allowed)active=false;
  if(!cleanedLaunchers||boxList!==globalThis.bfgBoxes){cleanedLaunchers=true;boxList=globalThis.bfgBoxes;boxes={};visible.clear();
   for(const b of boxList)if(b.text==='REPLAYS'||b.text==='SAVE / SHARE'){put(b,'style',off);if(b.press)boxes.open=b;}}
- if(!active)cover.len=0;
+ if(!active){category188='';cover.len=0;}
  const returning=previousPlay&&!playing;previousPlay=playing;
  if(playing)phoneFilm(put);else lastPanel=null;
  if(playing||!allowed){for(const id of visible)put(boxes[id],'style',off);visible.clear();return;}
@@ -189,17 +194,17 @@ export function archive(g,r,playing,play,put,kp,launch){
  box('veil','','inset:0;background:#070611ca;',true);
  function part(id,text,x,y,w,height,css='',button=false){return box(id,text,`left:${canvas.safeArea[0]+(canvas.safeArea[2]-rail)/2+(x-.5)*W}px;top:${canvas.safeArea[1]+canvas.safeArea[3]/2+(y-200)*unit}px;width:${w*W}px;height:${height*unit}px;display:flex;align-items:center;justify-content:center;overflow:hidden;${button?btn:''}${css}`,button);}
  part('paper','',0,0,1,400,'background:linear-gradient(150deg,#271c31,#10121c 62%);border:1px solid #aa854c;box-shadow:0 14px 40px black;pointer-events:none;');
- part('head','✦   BATTLE ARCHIVE',.04,6,.78,46,`letter-spacing:.1em;color:${gold};font-size:${W<280?12:rail?14:17}px;`);
+ part('head',category188&&tab===1?category188+' REPLAYS':'✦   BATTLE ARCHIVE',.04,6,.78,46,`letter-spacing:.1em;color:${gold};font-size:${W<280?12:rail?14:17}px;`);
  if(part('exit','✕',.82,5,.17,49,'',true)||wasOpen&&!returning&&kp('rp'))active=false;
  ['RESULT','DEVICE','ROOM'].forEach((label,i)=>{if(part('tab'+i,label,.035+i*.315,58,.30,48,(W<280?'font-size:12px;':'')+(i===tab?`color:${gold};border-color:${gold};`:''),true)){tab=i;index=0;note='';}});
- const list=tab===2?room:tab===1?shelf.map(f=>({f})):current?[{f:current}]:[];if(index>=list.length)index=0;
+ const list=tab===2?room:tab===1?shelf.map(f=>({f})).filter(({f})=>!category188||(f.title==='FLEET DUEL')===(category188==='MULTIPLAYER')):current?[{f:current}]:[];if(index>=list.length)index=0;
  const item=list[index],raw=item?.t?read(item.t):item?.f,err=raw===copying?'Reading broadcast…':raw===oversize?'Too large to share':item?status(raw):'',f=err?null:raw;
  part('by',raw===copying?'ROOM BROADCAST':err?`${index+1} / ${list.length}   ·   UNAVAILABLE`:f?`${index+1} / ${list.length}   ·   ${item.t?item.t.player.name:f.date+' UTC'}`:['No finished battle','No saved battles','No broadcasts yet'][tab],.04,108,.92,30,`color:${blue}`);
  part('record',f?`${f.title}\n${f.match}\n${f.result}\n${f.frames.length} moments` : raw===copying?'Reading broadcast…':err?'RECORDING ERROR\n'+err:['Finish a battle to save or share it.','Save from RESULT or ROOM.','Share from RESULT or DEVICE.'][tab],list.length>1?.17:.035,140,list.length>1?.66:.93,108,`line-height:1.2;overflow-wrap:anywhere;font-size:${unit<.9||W<330?12:14}px;`);
  if(list.length>1)for(const d of [-1,1])if(part('turn'+d,d===1?'▶':'◀',d===1?.835:.005,168,.16,60,'',true)){index=(index+d+list.length)%list.length;note='';}
  part('tip',note||(raw===copying?'':err?'Playback unavailable':f?(f.v===2?'Snapshot checksums OK':'Legacy · structure checked'):['Share replaces your room broadcast.','Five device slots · newest first','Visible while together in this room'][tab]),.025,246,.95,38,`color:${blue};font-size:13px;`);
  if(item){if(f&&part('watch','▶   WATCH',.04,286,.92,48,`color:${gold};`,true)){try{play(f);}catch{note='This recording is incompatible';}}
- if((f||tab===1)&&part('save',tab===1?'DELETE':'SAVE',.04,340,.45,48,'',true)&&loaded&&!busy){if(tab===1){if(note==='Delete? Press again')store(shelf.filter((x,i)=>i!==index));else note='Delete? Press again';}else if(shelf.length>=5)note='Delete a device replay to make space';else store([f,...shelf]);}
+ if((f||tab===1)&&part('save',tab===1?'DELETE':'SAVE',.04,340,.45,48,'',true)&&loaded&&!busy){if(tab===1){if(note==='Delete? Press again')store(shelf.filter(x=>x!==item.f));else note='Delete? Press again';}else if(shelf.length>=5)note='Delete a device replay to make space';else store([f,...shelf]);}
  if(tab!==2?!!f:item.t===own){if(part('share',tab===2?'UNSHARE':'SHARE HERE',.51,340,.45,48,`color:${blue};font-size:${W<280?12:14}px;`,true)){const bytes=tab===2?[]:new TextEncoder().encode(JSON.stringify(f));if(!own)note='Waiting for player';else if(bytes.length>900000)note='Too large to share · save locally';else{own.chronicle.film=tab===2?[]:bytes;own.chronicle.stamp=tab===2?0:(Date.now()>>>0)||1;own.filmStamp=null;note=tab===2?'Broadcast removed':'Shared in this room';}}}}
  finish();
 }

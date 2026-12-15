@@ -1,0 +1,4 @@
+import {control282,catastrophe282,station272,damage272,dock282,spire272,strike272,strain282} from '../station272.js'
+import assert from 'node:assert/strict'
+let n=0;for(let marine of [false,true])for(let spin of [-1,0,1])for(let i of [0,1,2,3])for(let d=1;d<=6;d++){
+const f=station272(marine,spin,9);f.blasts=[{x:0,z:-1}];const q=f.q[i];q.faults={gun:2,collapse:1,fire:1};q.hp=7;const r=control282(f,i,['collapse','fire','gun'],()=>d);assert.equal(r.dice,i===2?7:4);assert.equal(q.faults.collapse,1);assert.equal(q.hp,d===6?7:6);assert.equal(q.faults.gun,d===6?0:2);assert.equal(dock282(f,2,false).reload,!spin);for(let j=0;j<4;j++)damage272(f,j,12,0,()=>d);const e=catastrophe282(f,()=>d);assert.equal(e,catastrophe282(f,()=>{throw Error()}));if(d>=4)assert.equal(e.range,4*d);if(d===6)assert.equal(e.pull,15);const s=spire272(marine);strike272(s,7,()=>d);assert.equal(strain282(s,()=>d),d===1?8:9);n++}console.log(n,'station end cases')

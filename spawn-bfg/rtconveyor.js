@@ -1,5 +1,4 @@
-// A Universe-class mass conveyor: the carrack's cargo hull at a battleship's box.
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./rtcarrack.js";
-export const schema = "bool";
-export const local = true;
+import {warrant} from './warrant2535.js'
+export {shader,attributes,detailRange} from './warrant2535.js'
+export const schema='bool',local=true
+export function mesh(m,lod){warrant(m,lod,'conveyor')}

@@ -1,5 +1,4 @@
-// Chaos schismatic: drawn on the slaughter hull.
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./slaughter.js";
-export const schema = "bool";
-export const local = true;
+import {ruin249} from './ruin249.js'
+export {shader,attributes,detailRange} from './ruin249.js'
+export const schema='bool',local=true
+export function mesh(m,lod){ruin249(m,lod,'schismatic')}

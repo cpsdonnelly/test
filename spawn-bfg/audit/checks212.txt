@@ -1,0 +1,56 @@
+0 audit/appeal131.mjs 12 appeal rolls, 72 repair checks
+0 audit/arcs195.mjs Infidel LFR match
+0 audit/benefits129.mjs tyranids 51 10 60 [] undefined
+0 audit/blasts207.mjs 54 clearance rolls passed
+0 audit/boarding162.mjs Other bombers roll D6 − 3
+0 audit/brood173.mjs charybdis 1 earned speed and cap
+0 audit/broodReload174.mjs 3 3
+0 audit/brothers200.mjs Both seats passed
+0 audit/camp206.mjs kabal5 dark
+0 audit/career151.mjs 720 rank transitions and numerical fields
+0 audit/champion201.mjs Both seats passed
+0 audit/check116.mjs 80 Blockade combinations, 72 promotion checks
+0 audit/cobra169.mjs 80 Cobra fittings and leadership
+0 audit/colony164.mjs 8 mixed End cases
+0 audit/convoy165.mjs 50 score and renown checks
+0 audit/copy196.mjs cap and squadron passed
+0 audit/crew184.mjs 9 crew awards and Aspect Warriors
+0 audit/custodian197.mjs 16 Custodian comparisons passed
+0 audit/delivery167.mjs 75 configured awards; fake acknowledgement, failure and orphan retry
+0 audit/dock210.mjs 512 dock quota boundaries passed
+0 audit/duel132.mjs 72 duplicate settlement cases
+0 audit/duel183.mjs 168 mixed reload order checks
+0 audit/duel208.mjs 14 duel end phases
+0 audit/escort175.mjs cobra [ "gothic", "bastion" ]
+0 audit/factions203.mjs 12 factions: 19 locked, 20 unlocked, saved 20 credited
+0 audit/fast124.mjs 432 contact cases
+0 audit/field160.mjs 144 thresholds, injected tracking state
+0 audit/fit158.mjs mixed pairs total 332
+0 audit/gift130.mjs 1 [ "energy" ]
+0 audit/hard193.mjs pilot and weight checks 1560
+0 audit/keys194.mjs fresh modules, simulated device storage: J then K
+0 audit/kills202.mjs Six kill thresholds, saved counts, legacy award and boarding torpedoes passed
+0 audit/library187.mjs gestating 30
+0 audit/limits184.mjs 600 limit calculations
+0 audit/load181.mjs phage mine shares bay
+0 audit/magician198.mjs 60 award checks passed 238
+0 audit/ork123.mjs decline, failed reroll, first success OK
+0 audit/perks152.mjs second mark rejection 
+0 audit/plot163.mjs 24 payouts + 2 exploded overrides
+0 audit/prices212.mjs 248 0
+0 audit/priority123.mjs 432 wave priority outcomes
+0 audit/privacy133.mjs 144 queue filters
+0 audit/rejoin123.mjs both logs restored
+0 audit/reload128.mjs session 3 23 presets
+0 audit/renown185.mjs 72 staged raid renown checks
+0 audit/resume172.mjs 3 23
+0 audit/reward128.mjs 72 raid results
+0 audit/score159.mjs 96 salvage distribution checks, excludes commander as implemented
+0 audit/seat176.mjs 3600 matched dice order checks per seat
+0 audit/second127.mjs gladius 9
+0 audit/session109.mjs session 3 23 presets
+0 audit/solo123.mjs Cobra sensor fit OK
+0 audit/syn161.mjs 24 two-node cases with forced rolls and neutral command modifiers
+0 audit/tau205.mjs ]
+0 audit/timing1003.mjs Duel: movement loss, both shots, no repeat damage, early defeat, score agreement
+0 audit/treasure166.mjs 24 treasure chains

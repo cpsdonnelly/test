@@ -1,5 +1,4 @@
-// A Rogue Trader escort: the clipper hull.
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./rtescort.js";
-export const schema = "bool";
-export const local = true;
+import {warrant} from './warrant2535.js'
+export {shader,attributes,detailRange} from './warrant2535.js'
+export const schema='bool',local=true
+export function mesh(m,lod){warrant(m,lod,'carrier')}

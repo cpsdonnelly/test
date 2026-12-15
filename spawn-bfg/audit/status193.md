@@ -1,0 +1,73 @@
+# 15 Dec · 63 entries · 27 finished, 36 open
+
+Build checks are not creator acceptance or release. Sharp paused at 304k. Search paused separately. [Release plan and evidence](/cdn/value.5152dfe9ddeff96aa74c0f62a40e40a36e6fa89b01673e51838152acdb062f0c.md).
+
+
+## Open
+- [ ] Use one library in both modes, copy enemy fleets, save and browse replays, offer Spawn friendship after duels · 6c65132e
+- [ ] Reconcile Claude 1.1–1.13 against the current build, then campaign tables and restart decision · 1bd8778d
+- [ ] Campaign: play through successive sessions and check faction appeals · cfa7c4ca
+- [ ] Check ordnance-only target priority in solo and add direct fire at ordnance in duel · e2eb207a
+- [ ] Online: editable fleets, full ordnance movement and orders, reconnect after an actual drop · 7f82050b
+- [ ] Test human alternate turns, end damage and faction exceptions, including Ork withdrawals · cb54eb3f
+- [ ] Track down phone stalls and intermittent split replay view · a6f6b399
+- [ ] Verify friend duels, party privacy, Quick Match and Elo through results; verify Virus on release. Check Double Tech Heresy against actual mod creators. · 1c15f316
+- [ ] Destroy the Docks · clear all seven targets and the reserve quota without changing the rules · 2dcaeb02
+- [ ] Complete faction exceptions, custom hulls, ordnance and outstanding XR scenarios · 80c85eb3
+- [ ] Audit every faction’s special rules against XR, including exceptions and actual behaviour · 8c4a63e9
+- [ ] Audit every ship, special rule, upgrade and variant against XR · e1a3588c
+- [ ] Reconcile Claude review notes with XR and creator rulings · f8ed31e8
+- [ ] P0 · 01 · Keep both Invasion drafts out of any release until their assumptions are reviewed · cc001d61
+- [ ] P1 · 03 · Resolve missing blueprint instructions against source pages · 73ae32a9
+- [ ] P1 · 04 · Identify incomplete PDF coverage and overlooked scenarios · a6b91a47
+- [ ] P1 · 05 · Separate unique missions, alternate editions and linked campaigns · c1b528af
+- [ ] P1 · 06 · Resolve map scale conflicts without inventing coordinates · 52e4a27d
+- [ ] P1 · 03a · Check every map against deployment, entry and objective text · 56c0f717
+- [ ] P0 · 02 · Keep the recording run and its snapshots intact; report its own checks · 5cf76d37
+- [ ] Five matched search settings, then learned evaluation, baselines and parity · 8ee204c1
+- [ ] P0 · 02b · Check richer ship, weapon and victory point recordings and retain both archives · 1d84c617
+- [ ] Train decisions beyond movement, starting with target selection and splitting fire between ships and ordnance · 35669e25
+- [ ] Train a fleet builder separately from the tactician. Compare equal points, same pilot, both seats, unseen opponents and all eligible missions. · 27b2ac41
+- [ ] AI trial 3 · Try flanking, screening, closing and kiting over several turns · db694d29
+- [ ] AI trial 4 · Does thinking through enemy replies earn a hard mode? · 57172e8d
+- [ ] AI · compare Claude’s actual difficulty tiers and search depth fairly against Normal · 1e664c3e
+- [ ] AI · test search width separately from depth: more opening moves or more replies? · eb211520
+- [ ] AI · last priority · train a stronger admiral in resumable 200-game batches. Learn position values and evolve weights to prune weak moves faster. · e19dea91
+- [ ] "P1 · Separate solo wins from duel wins and browse trophies" · e43f1651
+- [ ] "P1 · Sort creator fleets by faction and check upgrade limits against sources" · 6c39ee64
+- [ ] P2 · 14 · Test the final Sharp policy against the frozen opponent · cdf4ee24
+- [ ] P2 · 15 · Stage the new weights only if the final comparison says adopt · c2180afd
+- [ ] P2 · 16 · Search fleets with the adopted weights only · 965a983f
+- [ ] "P0 · Recheck any successful Sharp pilot on immediate Standard damage before using it in play" · 1b9a3796
+- [ ] Release only once non-training work is complete; restart tuning and recording afterwards, search paused · 29338f90
+
+## Finished in ledger
+- [x] P1 · Fleet editor · name the fleets, include mine in Defaults, show ship stats and switch Imperial sectors easily · 779835e9 — Names, default fleets and ship stats checked in build
+- [x] Warn and select an unused ship before ending movement, shooting or activation · 181cfc30 — Staged phone movement, shooting and alternate warnings passed
+- [x] Reload · tubes, bays and mines; one order restores all · 4c727bf3 — Solo and duel reload checks passed
+- [x] Claude review: verify and fix battery blast shifts, refit leadership and disengagement distances · 00030389 — Blast, cap and stem tests passed
+- [x] Test fast playback for missed blast, mine and patrol contacts · 99d1fff4 — 432 simulated contacts passed
+- [x] Review 2: leadership tests, Chaos mark choices and crippled Ork boarding gear · 7fc22d0a — Leadership, Mark choice and Ork gear tests passed
+- [x] Review 2: Blockade Run squadron scoring, raid renown and campaign commander promotions · 7af65900 — 80 Blockade, 72 raid and 72 promotion checks passed
+- [x] P0 · Come to New Heading gives the second turn on the phone helm · 561b6875 — Two turns checked on simulated phone
+- [x] Map remaining blueprint gaps and mark illustrative placements · 53427953 — Gap illustrations labelled, not rulings
+- [x] Minimalist XR booklet style throughout the scenario atlas · 58719dfe — Minimalist atlas and supplements delivered
+- [x] Match missions by objectives before choosing initial Sharp weights · ed07ef4f — Similarity notes delivered, no weights transferred
+- [x] Pilot labels · match the next captain to the recorded seat · 7c7f792f — Exporter fixed, 6932 sampled positions matched
+- [x] P0 · 02a · Restart Sharp from 922 with separate attacker and defender learning · dd1196e8 — Separate role restart verified, training still tracked separately
+- [x] AI trial 1 · Turn for a better firing angle · 59ffa10a — 120 swapped games, no clear lead
+- [x] AI trial 2 · Find the range where our guns have the advantage · 402111d6 — 160 games, no clear lead
+- [x] RECORD · 34 · Live brace update and earlier Sharp answers · 327ca644 — Historical report delivered
+- [x] RECORD · 35 · Scenario plan, catalogue, source links and blueprint handoff · f3a66503 — Blueprint handoff delivered, not approved for play
+- [x] P0 · Damage lands immediately in normal play, crossed hull boxes show alternate losses · 6931d574
+- [x] No firing arc for launch bays · fd7b345c
+- [x] Necron All Ahead Full gets every legal turn · 42d1a470
+- [x] P1 · Choose the orbital turn angle and see firing arcs follow the helm · 1b81f3ca
+- [x] Main screen: quieter, more deliberate ship illustrations without the excess surface detail · 6c055b5f
+- [x] Optional Hard · checkpoint and desktop/phone selection tested · 314ee1a8
+- [x] Editor: group fleets by faction, explain duel fitting, place terrain on the normal map · 55a1ca3d
+- [x] Unified fleet library: points, eligibility by mission and side, individual and bulk deletion · e1e74c0a
+- [x] P1 · Colony Settlement: credit the lethal boarding or raid, penalise other destruction by initiator · ffa8dc9c
+
+15 Dec: 48 Colony lethal causes and 8 mixed ends passed; faction filtering, safe copy deletion and custom planet/cloud deployment checked. Opponent save and profile handoff need a human duel. No release or resumed training.
+- [x] Settings · personal keyboard bindings from the start menu · 4d1d0dfd · phone menu and simulated storage across three fresh loads

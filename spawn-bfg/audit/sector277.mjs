@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict'
+import {assetTypes267,findBase277 as find,orderBase277 as order,endBase277 as end,moveBase277 as move} from '../sectorAssets267.js'
+let n=0
+for(const kind of assetTypes267)for(const scen of ['assault','purge'])for(const d of [1,2,3,4,5,6])for(const won of [false,true]){
+ let w={outposts:[{kind,owner:'A',system:2,renown:31}]},calls=0;const roll=()=>{calls++;return 3};assert.equal(find(w,0,'A',31,1,null,roll),null);assert.equal(find(w,0,'B',20,1,null,roll),null);assert.deepEqual(find(w,0,'B',21,1,'C',roll),[]);assert(!order(w,0,1,scen));w=JSON.parse(JSON.stringify(w));assert.deepEqual(find(w,0,'B',21,2,null,roll),['assault','purge']);assert.equal(calls,1);assert(!order(w,0,2,'fleet'));assert(order(w,0,2,scen));w=JSON.parse(JSON.stringify(w));assert(!end(w,1,scen,won));assert(end(w,2,scen,won));assert(!end(w,2,scen,won));assert.equal(move(w,0,3,()=>d),won?null:d===1?'lost':'hidden');assert.equal(!!w.outposts[0].lost,won||d===1);n++}console.log(n,'base decisions, reload, attack, survival and relocation')

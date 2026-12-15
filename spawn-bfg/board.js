@@ -37,7 +37,7 @@ fn stars(p: vec2f, scale: f32) -> f32 {
 }
 fn arcOf(rel: f32) -> i32 {
   let a = abs(rel);
-  if (a <= .7854) { return 0; } if (a >= 2.3562) { return 3; }
+  if (a <= .7854982) { return 0; } if (a >= 2.3560945) { return 3; }
   if (rel < 0.) { return 1; } return 2;
 }
 fn ring(d: f32, r: f32, w: f32) -> f32 { return smoothstep(w, 0., abs(d - r)); }
@@ -167,9 +167,9 @@ fn fragment(c: VertexOutput) -> vec4f {
     } else {
       let rg = marks[2]; let a = arcOf(atan2(side, along)); var reach = rg.x;
       if (a == 1) { reach = rg.y; } if (a == 2) { reach = rg.z; } if (a == 3) { reach = rg.w; }
-      if (reach > 0. && dist < reach + R) {
+      if (reach > 0. && dist < reach + .025) {
         let tone = select(vec3f(1., .45, .08), vec3f(1., .78, .12), a == 0);
-        col += tone * (.06 + .5 * smoothstep(.025, 0., abs(dist - reach - R)));
+        col += tone * (.06 + .5 * smoothstep(.025, 0., abs(dist - reach)));
       }
       let rel = atan2(side, along); let ae = min(abs(abs(rel) - .7854), abs(abs(rel) - 2.3562));
       col += vec3f(.5, .3, .1) * smoothstep(.006, 0., ae * dist) * step(dist, 4.5) * step(R, dist);
@@ -190,7 +190,7 @@ fn fragment(c: VertexOutput) -> vec4f {
     }
   }
   for (var i = 50; i < 56; i++) {
-    let gh = marks[i]; if (gh.w < -.5) { continue; }
+    if(i==50 && marks[51].w == -227.){continue;} let gh = marks[i]; if (gh.w < -.5) { continue; }
     let d = length(p - gh.xy);
     col += select(vec3f(1., .12, .1), vec3f(1., .85, .25), gh.w > .5) * (ring(d, gh.z, .02) + .15 * smoothstep(gh.z, 0., d));
   }
@@ -217,6 +217,11 @@ fn fragment(c: VertexOutput) -> vec4f {
       let arrow=abs(along+.98*side-.73);
       col+=vec3f(.31,.96,1.)*(.78*ring(r,.29,.035)+1.4*smoothstep(.041,.012,stem)+1.5*smoothstep(.054,.015,arrow)*smoothstep(.21,.16,side));
     }
+  }
+  let pk227=marks[50];let dv227=pk227.zw-pk227.xy;
+  if(marks[51].w == -227. && dot(dv227,dv227)>.00001 && (ac.w>0. || mode==2.)){
+    let v=p-pk227.xy;let q=dot(v,dv227)/dot(dv227,dv227);let r=length(v-dv227*clamp(q,0.,1.));
+    col+=vec3f(1.5,.24,.04)*(1.-smoothstep(.02,.054,r)+ring(length(p-pk227.zw),.15,.03));
   }
   let ln=marks[48];let delta=ln.zw-ln.xy;let l2=dot(delta,delta);
   if(l2>.00001){let v=p-ln.xy;let k=clamp(dot(v,delta)/l2,0.,1.);col+=ice*(ring(distance(p,ln.zw),.18,.04)+smoothstep(.032,0.,length(v-delta*k)));}

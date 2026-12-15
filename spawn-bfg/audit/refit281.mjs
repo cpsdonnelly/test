@@ -1,0 +1,20 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {stores63,torpCost,critRoll,launch,launchCraft,PRESETS,bayN,releaseTB,torpReady,thrustDice,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+const {capture,project}=await import('../chronicle.js');let n=0
+function muster(cls,up=[],team=0){const U={ships:[[cls,cls]],up};a.musterUnit({team,list:'renegades',units:[U]},team,U);const s=g.ships.at(-1);a.placeUnit(s.unit,{spots:[{s,x:0,z:team?-1:1}],yaw:0});return s}
+for(const cls of ['executor','nephilim','retaliator'])for(const key of ['link280','drive280','fish280','']){
+ g.ships=[];g.units=[];g.salvos=[];const s=muster(cls,key?[key]:[]);assert.equal(a.thrustDice(s,[s]).length,key==='drive280'?5:4);if(key==='fish280'){assert.ok(a.launch(s,[0,-1],false));assert.equal(g.salvos.at(-1).str,6);assert(!a.torpReady(s));s.weapons.find(w=>w.torp).loaded=true;a.critRoll(s,5);assert.equal(s.crit.prow,1);assert(!a.torpReady(s))}else assert.match(a.critRoll(s,5).name,/ABLATIVE/);n++}
+assert.equal(a.thrustDice(g.ships[0],[muster('relictor')]).length,5)
+for(const [cls,size] of Object.entries({nephilim:4,retaliator:6,styx:6,desecrator:4,hecate:4})){
+Object.assign(g,{ships:[],units:[],salvos:[],waves:[],flakPhase:1});const s=muster(cls,[size===6?'tb60x280':'tb40x280']);const t=muster('murder',[],1);assert.equal(a.bayN(s),size);const sq=a.PRESETS(size,s).find(x=>x.every(k=>k==='T'));assert(sq);const w=a.launchCraft(s,sq,{ship:t});assert.ok(w);assert.equal(w.sq.length,size);w.z=0;g.flakPhase++;await a.releaseTB(w);assert(!g.salvos.length);g.flakPhase++;await a.releaseTB(w);assert.equal(g.salvos.at(-1)?.str,size*2,cls);n++}console.log(n,'refit cases')
+
+for(const list of ['renegades','crusade13'])for(const cls of ['retaliator','nephilim','executor']){
+ const u={ships:[cls],up:[]},B={list,units:[u]};assert.deepEqual(a.stores63(B,u),[]);u.up=['fish280'];assert.deepEqual(a.stores63(B,u),['sb','barrage','guided','rare']);for(const tk of a.stores63(B,u)){u.tk=tk;assert.equal(a.torpCost(u),tk==='rare'?50:30);g.units=[];g.ships=[];g.salvos=[];const U={...u,ships:[[cls,cls]]};a.musterUnit({list,units:[U]},0,U);const s=g.ships.at(-1);a.placeUnit(s.unit,{spots:[{s,x:0,z:1}],yaw:0});assert(a.launch(s,[0,-1],false));assert.equal(g.salvos.at(-1).str,6);assert(tk==='rare'?['vortex','seeking','melta'].includes(g.salvos.at(-1).kind):g.salvos.at(-1).kind===tk)}}console.log('24 equipped salvoes')
+import {fee46,limit46} from '../mineFits.js'
+for(const list of ['renegades','crusade13']){const u={ships:['hecate'],up:[]},B={list,team:0,units:[u]};assert(!a.upWhy(B,0,'mineSwap'),a.upWhy(B,0,'mineSwap'));u.up.push('mineSwap');assert(a.upWhy(B,0,'tb40x280'));assert.equal(fee46('hecate',u.up,'mineSwap'),20);assert(limit46({units:[u,u,u],list}));const s=muster('hecate',['mineSwap']);assert.equal(a.bayN(s),0);assert(s.mineDeck46);console.log(list,s.mineDeck46)}

@@ -1,0 +1,3 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const s=fs.readFileSync('online.js','utf8');const f=Function('launchWave',`let turn=0;${s.slice(s.indexOf('function detach271'),s.indexOf('function direct259'))};return detach271`)((B,s,a)=>B.waves.push({target:a}))
+for(let team of [0,1])for(let d of [6,8,9,10,11,12]){const B={waves:[],books:[0,1].map(()=>({online:{orders:[0]}})),wing259:[[[2]],[[1]]],units:[0,1].map(()=>Array.from({length:5},()=>[{hp:5,cap:3}]))};B.books[team].online.orders[0]=(32+d)<<8;f(B);assert.equal(B.units[team][0][0].cap,d===8?3:2);assert.equal(B.waves.length,+(d>=9));if(d>=9)assert.equal(B.waves[0].target,B.units[team][d-8][0])}console.log('12 patrol orders')

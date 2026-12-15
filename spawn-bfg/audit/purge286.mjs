@@ -1,0 +1,12 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {purge76,ATK,haunting284,receive76,slaNear,canOrder,fire,daemonMove66,aura66,limit282,checkReserve,stores63,torpCost,critRoll,launch,launchCraft,PRESETS,bayN,releaseTB,torpReady,thrustDice,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+const {capture,project}=await import('../chronicle.js');let n=0
+function muster(cls,up=[],team=0){const U={ships:[[cls,cls]],up};a.musterUnit({team,list:'renegades',units:[U]},team,U);const s=g.ships.at(-1);a.placeUnit(s.unit,{spots:[{s,x:0,z:team?-1:1}],yaw:0});return s}
+g.scen='purge';g.defRolls=[3];for(g.atk of [0,1]){g.units=[];g.ships=[];const x=muster('desolator',[],a.ATK()),y=muster('murder',[],a.ATK());x.daemon66=true;await a.purge76();assert.equal(g.exe76,y)}console.log('both exterminators eligible')
+g.auto=false;g.atk=1;g.defRolls=[];for(const preset of [true,false]){g.units=[];g.ships=[];muster('murder',[],1);g.apZone=preset?'Primary Biosphere':null;let done=false;const run=a.purge76().then(()=>done=true);await new Promise(r=>setImmediate(r));if(!preset){assert.match(g.prompt.title,/biosphere/);g.prompt.res(false)}await run;assert.equal(g.apZone,preset?'Primary Biosphere':'Inner Biosphere')}console.log('fixed biosphere and player choice passed')

@@ -73,3 +73,84 @@ Checking your rule fixes against the rulebook, search stage 2, wiring the learne
 the design of putting the sharp or search AI into the live game.
 
 ## Done
+
+14 Dec 2026 · Build audit 181 (no commit hash reported here):
+- 1.12: fast124 rerun passed 432 simulated contacts. 1.13: renamed local campaign report distinct from honours job; retained old pending save field; 23-list simulated restore and three-list brood checks passed. No changes to trophy authority. 1.10 conflict: keep creator’s alternate 5 vs Standard 10, custom or disabled. Invasion exception unresolved.
+- 2: run still active at 141 complete updates; 280k reported. Retain distinct archives. Holdout, fleet adoption and Standard gates unchanged. Review before migrating to changed simulator.
+- 3: five sequential settings started separately in search181-N3tN; no result claimed.
+- 4 prerequisite: team-order v2 pilot labels matched on 6,932 sampled positions (3,631 distinct pilot labels). Re-export required. Not network parity.
+
+15 Dec · 1.11 08ab1015c8ff (XR 17): nine generic skills award-only, Aspect Warriors retained. 1.10 1a09497edcd2: both Invasion sheets use 10/5 defaults, 600 limit calculations. 1.1–1.9 existing review921/check116 passed staged checks including optional Mark and 80 Blockade distributions, not full faction signoff. 2: 150 updates at 300k. 4: 20k corrected games exported, 79147 positions, 3137 over cap; not model parity.
+
+15 Dec · XR 15: six raid missions × two explicit major flags × three results × two attacker seats: 72 staged checks passed. No new Incoming Orders generator. Both archives separate. Sharp 300k: tuned 15/20, stock 13/20, Normal 13/20. No holdout or adoption yet. First array baseline memory failure: testing position-wise reads, not claiming model parity.
+15 Dec · 4: corrected 20,000-game baseline report below (separate-role sample). Streaming row check yielded same rounded metrics. Neural trainer dependency install failed; not trained, not parity. Tuning and search suspended by request. New 304k Hard is an optional pilot, not replacement of Normal. See plan193 for conditional restart.
+{
+ "positions": {
+  "train": 71353,
+  "val": 3231,
+  "test": 4563
+ },
+ "const": {
+  "val": {
+   "rmse": 0.2611,
+   "logloss": 0.6966,
+   "acc": 0.5
+  },
+  "test": {
+   "rmse": 0.271,
+   "logloss": 0.6965,
+   "acc": 0.511
+  }
+ },
+ "scen": {
+  "train": {
+   "rmse": 0.2262,
+   "logloss": 0.526,
+   "acc": 0.728
+  },
+  "val": {
+   "rmse": 0.2183,
+   "logloss": 0.4873,
+   "acc": 0.755
+  },
+  "test": {
+   "rmse": 0.2218,
+   "logloss": 0.5017,
+   "acc": 0.747
+  }
+ },
+ "vp": {
+  "train": {
+   "rmse": 0.1908,
+   "logloss": 0.5903,
+   "acc": 0.686
+  },
+  "val": {
+   "rmse": 0.1873,
+   "logloss": 0.6049,
+   "acc": 0.653
+  },
+  "test": {
+   "rmse": 0.1934,
+   "logloss": 0.5796,
+   "acc": 0.692
+  }
+ },
+ "linear": {
+  "train": {
+   "rmse": 0.1628,
+   "logloss": 0.3897,
+   "acc": 0.828
+  },
+  "val": {
+   "rmse": 0.1623,
+   "logloss": 0.3632,
+   "acc": 0.823
+  },
+  "test": {
+   "rmse": 0.1608,
+   "logloss": 0.3786,
+   "acc": 0.837
+  }
+ }
+}

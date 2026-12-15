@@ -1,15 +1,15 @@
 // XR §§23-26. Types describe attack role; fighter behaviour depends also on carrier.
-export function intercepts(k,s){return k==='F'||k==='G'||k==='O'||(s?.hawk34||s?.faction==='marines')||s?.faction==='tyranids'}
-export function flySpeed(k,s){return (s?.hawk34||s?.faction==='marines')?(s.wings?30:20):s?.faction==='tyranids'?15:k==='F'&&s?.faction==='tau'?25:k==='O'?25:k==='T'||k==='B'||k==='G'?20:30}
-export const hawk=s=>!!s?.hawk34||s?.faction==='marines';
+export function intercepts(k,s){return k==='F'||k==='G'||k==='O'||(s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!=='va480')||s?.faction==='tyranids'}
+export function flySpeed(k,s){return (s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!=='va480')?(s.wings?30:20):s?.faction==='tyranids'?15:k==='F'&&s?.faction==='tau'?25:k==='O'?25:k==='T'||k==='B'||k==='G'?20:30}
+export const hawk=s=>!!s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!=='va480';
 export const flightRank=(k,s)=>!intercepts(k,s)?2:k==='F'&&!hawk(s)?0:1;
 export const mms=(k,s)=>k==='F'&&(s?.faction==='eldar'||s?.shadow5||s?.faction==='darkeldar');
 // A second hostile wave renews the MMS save, not the marker's movement.
 export function interceptLoss(w,i,key,d6,foe){
   const k=w.sq[i], src=w.parts?.[i]?.carrier18||w.from, f=src?.faction;
   if(w.saveKey!==key){w.saveKey=key;w.saved=[]}
-  const ace=src?.ups?.includes('ace')&&['F','B','O','T'].includes(k),trained=k==='F'&&src?.ups?.includes('pilots');
-  const native=(src?.impaler5||k==='G'||src?.hawk34||f==='marines'||f==='tau'&&(k==='B'||k==='T')||(f==='eldar'||f==='darkeldar')&&k==='F');
+  const ace=(w.parts?.[i]?.combinedAce356??src?.ups?.includes('ace'))&&['F','B','O','T'].includes(k),trained=k==='F'&&src?.ups?.includes('pilots');
+  const native=(src?.impaler5||k==='G'||src?.storm270||src?.hawk34||f==='marines'&&src?.cls!=='va480'||f==='tau'&&(k==='B'||k==='T')||(f==='eldar'||f==='darkeldar')&&k==='F');
   let available=!w.saved[i];
   if(mms(k,src)){
     const part=w.parts?.[i]||w;

@@ -52,8 +52,9 @@ export async function call71(g,t,say,{ask,isAI}){
 export async function enter71(g,t,a){
  if(g.roll71[t]===g.turn)return;g.roll71[t]=g.turn;
  for(const c of g.contacts71[t])if(c.p&&c.group.length){
- if(!a.isAI(t)&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?2:0)+' friendly support.',yes:'ROLL',no:'DEFER'}))continue;
- const v=Math.min(...c.group.flatMap(u=>u.ships.map(s=>s.speed))),need=v<=20?5:v<30?4:3,r=a.d6(),plus=(near(g,t,c.p)?2:0)+Number(c.group.some(u=>u.ships.some(s=>s.faction==='tyranids')));
+ const swarm479=c.group.some(u=>u.ships.some(s=>s.faction==='tyranids'));
+ if(!a.isAI(t)&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?2:0)+' friendly support.'+(swarm479?' +1 Tyranid shoal.':''),yes:'ROLL',no:'DEFER'}))continue;
+ const v=Math.min(...c.group.flatMap(u=>u.ships.map(s=>s.speed))),need=v<=20?5:v<30?4:3,plus=(near(g,t,c.p)?2:0)+Number(swarm479),r=a.arrival426?await a.arrival426(c.group,need-plus,t):a.d6();
  a.say('Contact · '+r+(plus?' +'+plus:'')+' vs '+need+'+',r+plus>=need?'Moving in':'Standing by');if(r+plus<need||c.blocked71){
   const blocked=!!c.blocked71;c.blocked71=false;const edge=c.edge,axis=edge<2?'z':'x',limit=edge<2?4:6,at=c.p[axis];
   const candidates=[at,Math.max(-limit,at-v/10),Math.min(limit,at+v/10)].map(n=>zone(edge,n));

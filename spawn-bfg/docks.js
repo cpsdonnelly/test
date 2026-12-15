@@ -257,7 +257,7 @@ async function reinforce(G,team,a){
  }
  if(G.scen==='spaceport')return;
  for(const u of G.units)if(u.reserve&&u.dockRole==='reserve'){
-  const n=need(u),v=a.d6();
+  const n=need(u),v=a.arrival426?await a.arrival426([u],n,team):a.d6();
   if(v<n){u.dockFails=(u.dockFails||0)+1;rolls.push(`${u.name} ${v}/${n}+`);continue;}
   const L=position(G,a,u,0);
   if(!L){rolls.push(`${u.name}: edge blocked`);u.dockFails=(u.dockFails||0)+1;continue;}

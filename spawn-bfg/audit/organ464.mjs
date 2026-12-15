@@ -1,0 +1,11 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {organs464,torpStr,braceLd43,invasion455,encounter235,chanceList235,shipPts,alienCrit,circuit442,torpReady,prepareCraft,loadChoices,share411,fallen79,unitLd,local263,commandMenu,cmdOf,rollPackages100,thrustDice,PRESETS,catastrophe257,stores63,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+import {genes253} from '../fittings253.js'
+for(const team of [0,1])for(const [k,[c,v,,kind]] of Object.entries(a.organs464)){
+ g.ships=[];g.units=[];g.cmd=[null,null];const b={team,list:'hivefleet',cmd:false,units:[{ships:[c,c,c,'edrone','edrone','edrone','edrone','edrone','edrone']},{ships:['charybdis']}]};const pts=a.buildPts(b);assert(!a.upWhy(b,0,k));b.units[0].up=[k];assert.equal(a.buildPts(b)-pts,(c==='edrone'?9:3)*v);assert.equal(a.buildWhy(b),'');const f=a.fleetOf(b),q=a.musterUnit(f,team,f.units[0]);a.placeUnit(q,{spots:q.ships.map((s,i)=>({s,x:i*.4,z:0})),yaw:0});const s=q.ships[0];assert(genes253(s));if(kind==='duct'){assert.equal(a.torpStr([s]),2);s.order='reload';assert.equal(a.torpStr([s]),c==='edrone'?1:2)}else if(kind==='bio')assert(s.weapons[0].bio);else assert(s.tendrils5||s.claws5);console.log(team,k,s.pts)}

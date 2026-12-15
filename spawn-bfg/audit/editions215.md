@@ -1,0 +1,231 @@
+# 211 plans · grouping for review
+Keep editions separate. Cross-references are not automatic merges. No new playable scenarios. Hunter-Prey 77 and Hunter, Prey 203 use different win conditions.
+
+## Individual review (114)
+
+- 1 · [The Trap](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/the-trap.md) · Warp Rift 42
+- 2 · [The Siege](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m09-siege.md) · BFG Magazine 9
+- 3 · [Cadian Line](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m05-cadian-line.md) · BFG Magazine 5
+- 4 · [Tearing the Flanks](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-tearing-flanks.md) · Book of Nemesis
+- 5 · [Breakthrough](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-breakthrough.md) · Battlefleet Gothic Invasion
+- 6 · [The Shattered Gate](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/the-shattered-gate.md) · Warp Rift 47 (October 2025)
+- 7 · [Treasure Fleet](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m04-treasure-fleet.md) · BFG Magazine 4
+- 8 · [Patrol War](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-patrol-war.md) · Tactica Voidis (BFG BBGM section)
+- 9 · [They Come Only to Murder](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-murder.md) · BFG Magazine 13
+- 10 · [A1 Manna from the Heaven](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a1-manna.md) · BFG Tournament Mission Pack
+- 11 · [A3 The Influence of Space Power](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a3-space-power.md) · BFG Tournament Mission Pack
+- 12 · [A4 Battle on the Edge of the Warp](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a4-edge-of-warp.md) · BFG Tournament Mission Pack
+- 13 · [A5 Scavenger Hunt](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a5-scavenger-hunt.md) · BFG Tournament Mission Pack
+- 14 · [Ambush (Book of Nemesis version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-ambush.md) · Book of Nemesis
+- 15 · [An Unexpected Encounter](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-unexpected-encounter.md) · BFG Advanced Scenarios
+- 16 · [B1 Sink the Bismark](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b1-sink-bismark.md) · BFG Tournament Mission Pack
+- 17 · [B2 Supply Run](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b2-supply-run.md) · BFG Tournament Mission Pack
+- 18 · [B4 Battle in the Derelict Base](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b4-derelict-base.md) · BFG Tournament Mission Pack
+- 19 · [B5 Capture the Research Platform](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b5-research-platform.md) · BFG Tournament Mission Pack
+- 20 · [B6 Retrieve the Salvage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b6-retrieve-salvage.md) · BFG Tournament Mission Pack
+- 21 · [Brace for Impact](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-brace-for-impact.md) · BFG Advanced Scenarios
+- 22 · [C1 Protect the Salvage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c1-protect-salvage.md) · BFG Tournament Mission Pack
+- 23 · [C4 Neutron Star](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c4-neutron-star.md) · BFG Tournament Mission Pack
+- 24 · [C5 Shepard Moon](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c5-shepard-moon.md) · BFG Tournament Mission Pack
+- 25 · [C6 Hide n' Seek](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c6-hide-seek.md) · BFG Tournament Mission Pack
+- 26 · [Capture the Hulk](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-capture-hulk.md) · Book of Nemesis
+- 27 · [Capture the Station](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-capture-station.md) · BFG Advanced Scenarios
+- 28 · [Darkening Technology Raid](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-darkening-technology-raid.md) · Warp Rift 25 (Encyclopaedia Gothica, Darkening Technology)
+- 29 · [Defensive Ring](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-defensive-ring.md) · Battlefleet Gothic Invasion
+- 30 · [Evacuation](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m04-evacuation.md) · BFG Magazine 4
+- 31 · [Gunnery Practice](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md) · Book of Nemesis
+- 32 · [Looting the Hulk: Race for the Hulk (Option A)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-race.md) · Warp Rift 28 (Drifting Hulks article)
+- 33 · [Looting the Hulk: The Perimeter (Option B)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-perimeter.md) · Warp Rift 28 (Drifting Hulks article)
+- 34 · [Minor Engagement](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-minor-engagement.md) · Warp Rift 22 (Void Stalker)
+- 35 · [Nest Raid](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-nest-raid.md) · Warp Rift 49 (June 2026)
+- 36 · [Pirate Raid scenario table (Wolf Packs)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m07-wolf-packs-raid.md) · BFG Magazine 7
+- 37 · [Planetary Disease](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-planetary-disease.md) · Warp Rift 49 (June 2026)
+- 38 · [Points of Interest](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-points-of-interest.md) · Tactica Voidis (BFG BBGM section)
+- 39 · [Port Maw](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-port-maw.md) · Battlefleet Gothic Invasion
+- 40 · [Privateer Scenario I: The Wolf Packs](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s1-wolf-packs.md) · Fanatic Magazine 7 (Privateer); Fanatic Online 04 (Privateer Part 2): same article
+- 41 · [Privateer Scenario II: Tau Space, Tau Trade](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s2-tau-space-tau-trade.md) · Fanatic Magazine 7 (Privateer); Fanatic Online 04 (Privateer Part 2): same article
+- 42 · [Raiders (new scenario, Magazine 1)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-raiders.md) · BFG Magazine 1
+- 43 · [Recon in Force](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-recon-force.md) · Book of Nemesis
+- 44 · [Retrieval](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-retrieval.md) · Battlefleet Gothic Invasion
+- 45 · [Scavengers Assemble](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-scavengers-assemble.md) · Warp Rift 50 (November 2026)
+- 46 · [Star Fort Assault](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-star-fort-assault.md) · Tactica Voidis (BFG BBGM section)
+- 47 · [The Black Hole](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-black-hole.md) · BFG Advanced Scenarios
+- 48 · [The Chart](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-chart.md) · Battlefleet Gothic Invasion
+- 49 · [The Corpse](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-the-corpse.md) · Warp Rift 49 (June 2026)
+- 50 · [The Road to Hell](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-road-to-hell.md) · BFG Advanced Scenarios
+- 51 · [Titan Clash](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-titan-clash.md) · Book of Nemesis
+- 52 · [Wrecks O'Plenty](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-wrecks-o-plenty.md) · BFG Advanced Scenarios
+- 53 · [The Eisner Incident (Event Horizon)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/the-eisner-incident.md) · Warp Rift 43
+- 54 · [Another Day, Another Plan](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-another-day.md) · Project Distant Darkness Main (Revival)
+- 55 · [Assassination](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-assassination.md) · Warp Rift 10
+- 56 · [Barrage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-barrage.md) · Project Distant Darkness Main (Revival)
+- 57 · [Battle of Srinagar](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-battle-of-srinagar.md) · Warp Rift 48 (February 2026)
+- 58 · [Boarding Party (BFG half)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-boarding-party.md) · Battlefleet Gothic Invasion
+- 59 · [Cat and Mouse](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-cat-and-mouse.md) · Warp Rift 15 (Void Stalker, Diasporex)
+- 60 · [Choir of a Thousand Voices](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-thousand-voices.md) · Warp Rift 9
+- 61 · [Contact!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-contact.md) · Warp Rift 32
+- 62 · [Convoy Battle](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-convoy-battle.md) · Warp Rift 19 (Void Stalker)
+- 63 · [Crossfire](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-crossfire.md) · Project Distant Darkness Main (Revival)
+- 64 · [Deadline (BFG half)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-deadline.md) · Battlefleet Gothic Invasion
+- 65 · [Death and Glory 2: Rear Guard Action](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-death-and-glory-2-rear-guard.md) · Warp Rift 28 (The Spreading War pt.1, fleet battles)
+- 66 · [Death and Glory!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-death-and-glory.md) · Warp Rift 28 (The Spreading War pt.1, fleet battles)
+- 67 · [Diversions](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-diversions.md) · Warp Rift 34 (Tales from the Book of the Void)
+- 68 · [Down the 'Slot' (First Scenario of the Black Star Express set)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot.md) · Warp Rift 29 (The Spreading War pt.2, third entry)
+- 69 · [Down the Slot, pt. 2: Through the Wrecking Yard!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot-2-wrecking-yard.md) · Warp Rift 29 (The Spreading War pt.2, third entry)
+- 70 · [Eliarenath's Gift](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-eliarenaths-gift.md) · Warp Rift 11
+- 71 · [Execution Hour](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-execution-hour.md) · BFG Magazine 8
+- 72 · [Fall of Ar'Cianr](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-fall-of-arcianr.md) · Warp Rift 20 (Void Stalker)
+- 73 · [Falling Down](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-falling-down.md) · Warp Rift 24 (Void Stalker, Distant Darkness)
+- 74 · [Fannon's Patrol](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-fannons-patrol.md) · Warp Rift 21 (Void Stalker)
+- 75 · [Forcing the Mobeel Narrows](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-mobeel-narrows.md) · Warp Rift 5 (Nov/Dec 2004)
+- 76 · [Hunter Cadre](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-hunter-cadre.md) · Project Distant Darkness Main (Revival)
+- 77 · [Hunter-Prey](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-hunter-prey.md) · Project Distant Darkness Main (Revival)
+- 78 · [Incident at Kravertus II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-kravertus.md) · Book of Nemesis
+- 79 · [Into Darkness](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-into-darkness.md) · Project Distant Darkness Main (Revival)
+- 80 · [Light and Darkness](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-light-and-darkness.md) · Project Distant Darkness Main (Revival)
+- 81 · [Ork Twin Raids One](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-1.md) · Warp Rift 29 (The Spreading War pt.2, fifth entry: Rebellion)
+- 82 · [Ork Twin Raids Two](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-2.md) · Warp Rift 29 (The Spreading War pt.2, fifth entry: Rebellion)
+- 83 · [Pirate Hulks (Scenario 2, untitled in the text)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-pirate-hulks-scenario-2.md) · Warp Rift 28 (Drifting Hulks article)
+- 84 · [Planet Fall](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo69-planet-fall.md) · Fanatic Online 69 (Planet Fall)
+- 85 · [Planetary Assault (Third Scenario of the Black Star Express set)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-planetary-assault-spreading-war.md) · Warp Rift 29 (The Spreading War pt.2, third entry)
+- 86 · [Rath's Last Stand](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m07-rath-last-stand.md) · BFG Magazine 7
+- 87 · [Reunion at Daemon Run](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo26-reunion-at-daemon-run.md) · Fanatic Online 26 (Reunion at Daemon Run)
+- 88 · [Scenario Four: Assault on Pra'yen](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-assault-on-prayen.md) · Fanatic Magazine 1 (The Damocles Gulf Crusade Part II)
+- 89 · [Scenario One: Cruiser Crash at Hydrass](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-cruiser-crash-hydrass.md) · BFG Magazine 19 (Damocles Gulf Crusade)
+- 90 · [Scenario Three: Pursuit at Resvar Six](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-pursuit-at-resvar-six.md) · Fanatic Magazine 1 (The Damocles Gulf Crusade Part II)
+- 91 · [Scenario Two: Evacuation of Sy'Lklell](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-evacuation-sylkell.md) · BFG Magazine 19 (Damocles Gulf Crusade)
+- 92 · [Siege of Fularis](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-siege-fularis.md) · Warp Rift 5 (Nov/Dec 2004)
+- 93 · [Silent Strike](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-silent-strike.md) · Project Distant Darkness Main (Revival)
+- 94 · [Space Hulk Convoy](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-space-hulk-convoy.md) · Planet Killer 1 (Fanatic Press)
+- 95 · [Space Wolf Scenario I: Wolf Hunt](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-space-wolf-wolf-hunt.md) · Warp Rift 13 (Void Stalker)
+- 96 · [Space Wolf Scenario II: Hunter Hunted](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-space-wolf-hunter-hunted.md) · Warp Rift 13 (Void Stalker)
+- 97 · [Stolen Goods](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-stolen-goods.md) · Project Distant Darkness Main (Revival)
+- 98 · [Surprise at Lachlon II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo27-surprise-at-lachlon-ii.md) · Fanatic Online 27 (Surprise at Lachlon II)
+- 99 · [Take the Stations!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-take-the-stations.md) · Warp Rift 29 (The Spreading War pt.2, fourth entry: Rebellion)
+- 100 · [The Battle of Callavell](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-callavell.md) · Warp Storm (White Dwarf Presents)
+- 101 · [The Battle of Numitor](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m12-numitor.md) · BFG Magazine 12
+- 102 · [The Battle of the Cold Passage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-cold-passage.md) · BFG Magazine 13
+- 103 · [The Defence of Macragge](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m10-macragge.md) · BFG Magazine 10
+- 104 · [The Engagement at Norduun](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-engagement-at-norduun.md) · Warp Rift 44 (June 2024)
+- 105 · [The Fall of Great Armada](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-great-armada.md) · Book of Nemesis
+- 106 · [The Fall of Hydra (Badab Mahlstrom Komplex 2)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fall-of-hyra.md) · Warp Rift 45 (October)
+- 107 · [The Fate of the Abhorrence](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md) · Fanatic Online 34 (The Fate of the Abhorrence)
+- 108 · [The Hammer Needs an Anvil](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-hammer-needs-anvil.md) · Warp Rift 34 (Tales from the Book of the Void)
+- 109 · [The Longest Travel](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-longest-travel.md) · Book of Nemesis
+- 110 · [The Port Maw Blockade](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo28-port-maw-blockade.md) · Fanatic Online 28 (The Port Maw Blockade)
+- 111 · [The Solar Collectors](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-solar-collectors.md) · Warp Rift 15 (Void Stalker, Diasporex)
+- 112 · [Torpedo Run](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md) · Warp Storm (White Dwarf Presents) (part 2)
+- 113 · [Unknown Weapons](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-unknown-weapons.md) · Warp Rift 20 (Void Stalker)
+- 114 · [Who Goes There?](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-who-goes-there.md) · Warp Rift 14 (Void Stalker)
+
+## Check series dependencies (39)
+
+- 115 · [Kill the Hive (Solblades, scenario three)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/kill-the-hive.md) · Warp Rift 41 (Solblades)
+- 116 · [Ahbtospar's Folly (Solblades, scenario five)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md) · Warp Rift 42 (Solblades)
+- 121 · [Antioc 4: Carrier Clash](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-4.md) · BFG Magazine 8
+- 122 · [Asteroids? (Solblades, scenario four)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-asteroids.md) · Warp Rift 41 (Solblades)
+- 124 · [Battle 1: The Crown Belt](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-crown-belt.md) · BFG Magazine 16
+- 125 · [Battle 2: Bairsten Prime](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-bairsten-prime.md) · BFG Magazine 16
+- 127 · [Battle 3: Laurentix](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-laurentix.md) · BFG Magazine 16
+- 128 · [Battle 3: Liberation of Centris (Elaysion)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-3-centris.md) · BFG Magazine 18
+- 129 · [Battle 4: Belis Corona](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-belis-corona-battle.md) · BFG Magazine 16
+- 135 · [Chapter Eight, Mission Eight (The Art of Command pt.1)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m8.md) · Project Distant Darkness Chapter I: The Art of Command
+- 136 · [Chapter Five, Mission Five (No Way Out)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m5.md) · Project Distant Darkness Chapter I: The Art of Command
+- 137 · [Chapter Five, Rising Shadow](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-rising.md) · Project Distant Darkness Chapter II: Distant Sun
+- 138 · [Chapter Four, Mission Four (To find the Light)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m4.md) · Project Distant Darkness Chapter I: The Art of Command
+- 139 · [Chapter Four, Spirit Within, Spirit Without](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-spirit.md) · Project Distant Darkness Chapter II: Distant Sun
+- 140 · [Chapter Nine, Mission Nine (Cruiser Clash)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m9.md) · Project Distant Darkness Chapter I: The Art of Command
+- 141 · [Chapter Nine, Sub-Mission Nine (Garit's escape)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-sub9.md) · Project Distant Darkness Chapter I: The Art of Command
+- 142 · [Chapter One, Into the Claw](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-claw.md) · Project Distant Darkness Chapter II: Distant Sun
+- 143 · [Chapter One, Mission One (When it all Comes Back)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m1.md) · Project Distant Darkness Chapter I: The Art of Command
+- 144 · [Chapter Seven, Ever Dream](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-ever.md) · Project Distant Darkness Chapter II: Distant Sun
+- 145 · [Chapter Seven, Mission Seven](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m7.md) · Project Distant Darkness Chapter I: The Art of Command
+- 146 · [Chapter Seven, Sub-Mission Seven (The Lost Tale)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-sub7.md) · Project Distant Darkness Chapter I: The Art of Command
+- 147 · [Chapter Six, Abandon All Hope](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-abandon.md) · Project Distant Darkness Chapter II: Distant Sun
+- 148 · [Chapter Six, Mission Six (Distant Darkness)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m6.md) · Project Distant Darkness Chapter I: The Art of Command
+- 149 · [Chapter Ten, Mission Ten (For the Greater Good)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m10.md) · Project Distant Darkness Chapter I: The Art of Command
+- 150 · [Chapter Three, Mission Three (The Truth of Scheming)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m3.md) · Project Distant Darkness Chapter I: The Art of Command
+- 151 · [Chapter Three, Nightmares](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-nightmares.md) · Project Distant Darkness Chapter II: Distant Sun
+- 152 · [Chapter Two, Mission Two (Awakening in the Labyrinth)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m2.md) · Project Distant Darkness Chapter I: The Art of Command
+- 153 · [Chapter Two, Supply and Demand](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-supply.md) · Project Distant Darkness Chapter II: Distant Sun
+- 159 · [Do not falter! (Solblades, scenario six)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-do-not-falter.md) · Warp Rift 42 (Solblades)
+- 160 · [Escalation](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-escalation.md) · Planet Killer 1 (Fanatic Press)
+- 162 · [Imperial Counter-Strike](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-3-counter-strike.md) · Warp Rift 28 (The Spreading War pt.1, raid series)
+- 163 · [Let them burn! (Solblades, scenario two)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-let-them-burn.md) · Warp Rift 40 (Solblades)
+- 165 · [Raid First Scenario: Ork raiders vs Imperial convoy](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-1-convoy.md) · Warp Rift 28 (The Spreading War pt.1, raid series)
+- 166 · [Raid Second Scenario: Ork raiders vs Imperial orbital installation](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-2-orbital.md) · Warp Rift 28 (The Spreading War pt.1, raid series)
+- 178 · [The Baiting Violator (The Bait)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-baiting-violator.md) · Planet Killer 1 (Fanatic Press)
+- 179 · [The Blockade (Blockade Run)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-blockade.md) · Planet Killer 1 (Fanatic Press)
+- 180 · [The Eldar Enter the War](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-eldar-enter.md) · Planet Killer 1 (Fanatic Press)
+- 182 · [The Liberation of Phillipa II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-liberation.md) · Planet Killer 1 (Fanatic Press)
+- 183 · [The Master Node (Solblades, scenario one)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-master-node.md) · Warp Rift 40 (Solblades)
+
+## Campaign-linked (31)
+
+- 117 · [Ahriman's Arrival](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m06-ahriman.md) · BFG Magazine 6
+- 118 · [Antioc 1: Reconnaissance Run](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-1.md) · BFG Magazine 8
+- 119 · [Antioc 2: Desperate Search](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-2.md) · BFG Magazine 8
+- 120 · [Antioc 3: Critical Intercept](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-3.md) · BFG Magazine 8
+- 123 · [Battle 1: Reconnaissance Run of Antioc (Elaysion)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-1-reconnaissance.md) · BFG Magazine 18
+- 126 · [Battle 2: Evacuation of Guidus Prime (Elaysion)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-2-evacuation.md) · BFG Magazine 18
+- 130 · [Battle Over Kotol (five-battle campaign)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo53-battle-over-kotol.md) · Fanatic Online 53 (Battle Over Kotol)
+- 131 · [Cerberus Scenario 1: Into the Nebula](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-cerberus-1-into-the-nebula.md) · BFG Magazine 13 (Cerberus scenario 1)
+- 132 · [Cerberus Scenario 2: Warp Space](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-2-warp-space.md) · BFG Magazine 14 (Cerberus War Part II)
+- 133 · [Cerberus Scenario 3: Hold the Line](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-3-hold-the-line.md) · BFG Magazine 14 (Cerberus War Part II)
+- 134 · [Cerberus Scenario 4: Apotheosis](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-4-apotheosis.md) · BFG Magazine 14 (Cerberus War Part II)
+- 154 · [Corribra: Mission I, First Blood](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-1.md) · BFG Magazine 1
+- 155 · [Corribra: Mission II, Running the Gork's Pay to Ground](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-2.md) · BFG Magazine 1
+- 156 · [Corribra: Mission III, Saving the Thebes](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-3.md) · BFG Magazine 1
+- 157 · [Corribra: Mission IV, Destroy the Gork's Pay!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md) · BFG Magazine 1
+- 158 · [Death of the Governor](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-death-governor.md) · Book of Nemesis
+- 161 · [Guns of Naravona](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-guns-naravona.md) · Book of Nemesis
+- 164 · [Line of Gehenna](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-line-gehenna.md) · Book of Nemesis
+- 167 · [Shadow of the Comet](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-shadow-comet.md) · Book of Nemesis
+- 168 · [Starblade I: Dark Crescent Moon](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-1-dark-crescent.md) · Starblade
+- 169 · [Starblade II: Veil of Sorrow](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-2-veil-sorrow.md) · Starblade
+- 170 · [Starblade III: A Path of Shadows](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-3-path-shadows.md) · Starblade
+- 171 · [Starblade IV: Grace](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-4-grace.md) · Starblade
+- 172 · [Starblade IX: Starblade](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-9-starblade.md) · Starblade
+- 173 · [Starblade V: Tragedy Within the Heart](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-5-tragedy.md) · Starblade
+- 174 · [Starblade VI: Unravelling Visions](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-6-unravelling.md) · Starblade
+- 175 · [Starblade VII: A Prophecy Untold](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-7-prophecy.md) · Starblade
+- 176 · [Starblade VIII: Tears in Motion](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-8-tears.md) · Starblade
+- 177 · [The Asteroids (Eldar Haven, scenario one)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven-asteroids.md) · Warp Rift 16 (A Linked Pair of Scenarios to Introduce the Haven)
+- 181 · [The Haven (Eldar Haven, scenario two)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven.md) · Warp Rift 16 (A Linked Pair of Scenarios to Introduce the Haven)
+- 184 · [Commerce Raiders](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/commerce-raiders.md) · Warp Rift 38
+
+## Booklet variant (12)
+
+- 185 · [Blockade Run (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-blockade-run.md) · Tactica Voidis (BFG BBGM section)
+- 186 · [Chance Encounter (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-chance-encounter.md) · Tactica Voidis (BFG BBGM section)
+- 187 · [Convoy (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-convoy.md) · Tactica Voidis (BFG BBGM section)
+- 188 · [Escalating Engagement (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-escalating-engagement.md) · Tactica Voidis (BFG BBGM section)
+- 189 · [Exterminatus (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-exterminatus.md) · Tactica Voidis (BFG BBGM section)
+- 190 · [Fleet Engagement (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-fleet-engagement.md) · Tactica Voidis (BFG BBGM section)
+- 191 · [Fleet Engagement Variant](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fleet-engagement-variant.md) · Warp Rift 32 (Encyclopaedia Gothica)
+- 192 · [Planetary Assault (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-planetary-assault.md) · Tactica Voidis (BFG BBGM section)
+- 193 · [Raiders (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-raiders.md) · Tactica Voidis (BFG BBGM section)
+- 194 · [Special Surprise Attack Scenario (Limante)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-special-surprise-attack-limante.md) · Warp Rift 23 (Battlefleet Limante)
+- 195 · [The Bait (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-the-bait.md) · Tactica Voidis (BFG BBGM section)
+- 196 · [The Gauntlet](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-gauntlet.md) · BFG Magazine 14
+
+## Edition comparison (10)
+
+- 197 · [A2 The Road to Hell](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a2-road-to-hell.md) · BFG Tournament Mission Pack · compare 50
+- 198 · [A6 The Black Hole](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a6-black-hole.md) · BFG Tournament Mission Pack · compare 47
+- 199 · [B3 An Unexpected Encounter](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md) · BFG Tournament Mission Pack · compare 15
+- 200 · [C2 Brace for Impact](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c2-brace-for-impact.md) · BFG Tournament Mission Pack · compare 21
+- 201 · [C3 Wrecks O' Plenty](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c3-wrecks.md) · BFG Tournament Mission Pack · compare 52
+- 202 · [Defensive Ring (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-defensive-ring.md) · Tactica Voidis (BFG BBGM section) · compare 29
+- 203 · [Hunter, Prey](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-hunter-prey.md) · Warp Storm (White Dwarf Presents) (battle report with scenario, part 2) · compare 42
+- 204 · [Pirate Hulks (Tactica Voidis version, untitled in Tactica)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-pirate-hulks-revised.md) · Tactica Voidis (printed p.259, PDF p.260, scenario 164; source line reads Warp Rift #28) · compare 83
+- 205 · [Retrieval (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-retrieval.md) · Tactica Voidis (BFG BBGM section) · compare 44
+- 206 · [The Race Is On (Space Marine variant of Planetary Assault)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-cleanse-race-is-on.md) · Warp Storm (White Dwarf Presents) (To Cleanse the Stars, sidebar) · compare 209
+
+## Collection (5)
+
+- 207 · [Convoy Run Variants (with Eldar rules and variant convoy ships)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-convoy-variants.md) · BFG 2002 Annual; also Warp Storm
+- 208 · [Pirates (new scenario, Magazine 1)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-pirates.md) · BFG Magazine 1
+- 209 · [Scenarios Involving Space Marines (five variant ideas)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-sm-scenarios.md) · BFG 2002 Annual; also Warp Storm
+- 210 · [The Belis Corona Mini-Campaign](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-belis-corona-campaign.md) · BFG Magazine 16
+- 211 · [The Elaysion Crusade (campaign frame)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-campaign.md) · BFG Magazine 18

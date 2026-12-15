@@ -1,0 +1,5 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const s=fs.readFileSync('online.js','utf8'),save=Function('seat','logbook','B',s.slice(s.indexOf('function record(B)'),s.indexOf('function exit(lost'))+';record(B)');let n=0
+for(const side of [0,1])for(let count=0;count<=20;count++)for(const priv of [false,true]){
+const orders=Uint16Array.from({length:100},(_,i)=>i*723+count),fit=Uint8Array.from({length:11},(_,i)=>i+10),sweep208=Uint16Array.from({length:70},(_,i)=>i+side),o={air276:Uint8Array.from({length:750},(_,i)=>i<75*Math.ceil(count/2)?i%13:0),count,orders,fit,sweep208,salt:123+side,list:4,map109:77,vote109:1,privateMatch:priv,infected:true,startElo:1024,since:18},r={air276:new Uint8Array(750),orders:new Uint16Array(100),fit:new Uint8Array(11),sweep208:new Uint16Array(70)},books=[{online:{salt:123}},{online:{salt:124}}];save({online:o},()=>r,{books,side});for(const k of Object.keys(o)){if(k==='orders')assert.deepEqual(r.orders.slice(0,5*count),orders.slice(0,5*count));else assert.deepEqual(r[k],o[k])}assert.equal(r.side,side);assert.equal(r.foe,124-side);n++}
+console.log(n,'captain order saves')

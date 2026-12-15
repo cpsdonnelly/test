@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 1
+export const VERSION = 2
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -70,7 +70,8 @@ export function encode(rec, k) {
   const ships = ents.filter(r => r[0] === T_SHIP), rest = ents.filter(r => r[0] !== T_SHIP)
   const kept = ships.concat(rest).slice(0, MAX_ENT)          // ships first: if a position overflows, markers are dropped
   const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = rec.pts?.[p] ?? 0, ptsThem = rec.pts?.[1 - p] ?? 0
-  const mindUs = rec.minds?.[rec.side === p ? 0 : 1] ?? rec.minds?.[p], mindThem = rec.minds?.[rec.side === p ? 1 : 0] ?? rec.minds?.[1 - p]
+  // bfgMind already in team order
+  const mindUs = rec.minds?.[p], mindThem = rec.minds?.[1 - p]
   const glob = [snap.turn / Math.max(1, snap.max), (snap.max - snap.turn) / Math.max(1, snap.max), vpUs / totalPts, vpThem / totalPts, ptsUs / totalPts, ptsThem / totalPts,
     (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem)]
   const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))

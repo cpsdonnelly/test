@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {share411,fallen79,unitLd,local263,commandMenu,cmdOf,rollPackages100,thrustDice,PRESETS,catastrophe257,stores63,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+let n=0;for(const team of [0,1])for(const j of [0,1])for(const k of ['nurgle','khorne','tzeentch','slaanesh']){
+g.ships=[];g.units=[];const b={list:'gothic',team,cmd:true,adm:{u:0,s:0},inq:{ord:'Malleus',rr:0},units:[{ships:['lunar']},{ships:['lunar'],up:['attach411Malleus1']},{ships:['lunar']}]};const cost=a.buildPts(b);assert.equal(a.upWhy(b,j,k),'');assert(a.upWhy(b,j,'undiv'));assert(a.upWhy(b,2,k));(b.units[j].up??=[]).push(k);assert.equal(a.buildWhy(b),'');assert.equal(a.buildPts(b)-cost,15);let f=a.fleetOf(b);for(const u of f.units)a.musterUnit(f,team,u);assert(g.ships[j].ups.includes(k));assert.equal(g.ships[j].hp,k==='nurgle'?9:8);b.inq.guard=true;assert(a.buildWhy(b));b.inq.guard=false;b.units.push({ships:['gkstrike']});assert(a.upWhy(b,j,k));n++}console.log(n,'radical mark setups')

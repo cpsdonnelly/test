@@ -1,5 +1,4 @@
-// A Defence Monitor: a slow, heavy system ship (the convoy monitor's armoured hull).
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./rtmonitor.js";
-export const schema = "bool";
-export const local = true;
+import {support} from './supportYard255.js'
+export {attributes,shader,detailRange} from './supportYard255.js'
+export const schema='bool',local=true
+export function mesh(m,lod){support(m,lod,'dmon')}

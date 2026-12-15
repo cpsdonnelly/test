@@ -32,7 +32,7 @@ export function panel(g, hud, put, plate, turn, commit, hasCard, nOrders, nShips
         key('↶ '+max+'°',2,23,118,()=>trimHeading(h,-2*max,turn));key(max+'° ↷',26,23,118,()=>trimHeading(h,2*max,turn));
       }
       if(!h.exact&&(!drive||h.sp.hi>0)){key('↶ 5°',2,23,66,()=>trimHeading(h,-5,turn));key('5° ↷',26,23,66,()=>trimHeading(h,5,turn));}
-      key('CANCEL',2,47,14,()=>g.head=null);key(drive?(h.path.off?'LEAVE TABLE':h.path.len<.00001?'FINISH TURN':'MOVE '+cm(h.path.len)):'SET COURSE',51,47,14,commit,true);
+      key('↶ UNDO COURSE',2,47,14,()=>{g.head=null;g.plan=null});key(drive?(h.path.off?'LEAVE TABLE':h.path.len<.00001?'FINISH TURN':'MOVE '+cm(h.path.len)):'SET COURSE',51,47,14,commit,true);
       key(course(h),51,47,66,()=>!h.exact&&trimHeading(h,-h.h*180/Math.PI,turn),true);
     } else if(hasCard&&!h?.double){
       key(p.show?'CLOSE':'SHIP',2,19,66,()=>{p.show=!p.show;p.orders=false},p.show);
@@ -106,7 +106,7 @@ export function doubleDial(g,hud,put,plate,commit,play){
   else {
    for(let i=0;i<5;i++)key(2,i/5,.2,[`↶ ${h.limit}°`,'↶ 5°',bearingText(h.angles[j]),'5° ↷',`${h.limit}° ↷`][i],()=>h.adjust([-2*h.limit,-5,-h.angles[j],5,2*h.limit][i]),i===2);
   }
-  key(3,0,.28,'CANCEL',()=>g.head=null);
+  key(3,0,.28,'↶ UNDO',()=>{g.head=null;g.plan=null});
   key(3,.28,.72,h.why||(p.off?'LEAVE TABLE':'SET COURSE')+'  ·  '+cm(p.len)+' / '+cm(h.r.max),p.valid?()=>commit(h):null,p.valid);
  }
  while(k<keys.length)put(keys[k++],'style','display:none;');

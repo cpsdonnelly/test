@@ -1,0 +1,6 @@
+import {station272,sector272,profile272,turn272,damage272} from '../station272.js';import assert from 'node:assert/strict'
+let n=0;for(const marine of [true,false])for(const spin of [-1,0,1])for(let d=1;d<=6;d++)for(let i=0;i<4;i++){
+ const f=station272(marine,spin,8);f.blasts.push({x:0,z:-1});assert.equal(profile272(f,2).shield,4);assert.equal(profile272(f,0).shield,3);for(let j=0;j<8;j++){turn272(f);const a=f.yaw+i*Math.PI/2;assert.equal(sector272(f,Math.sin(a),-Math.cos(a)),i)}
+ damage272(f,i,6,5);assert.equal(profile272(f,i).bays,0);assert(!profile272(f,i).teleport);damage272(f,i,0,11,()=>d);assert(!f.basilica);assert.equal(f.q[(i+1)%4].hp,12-Math.ceil(d/2));let rolls=0;for(const j of [0,1,2,3,3])damage272(f,j,20,0,()=>{rolls++;return d});assert.equal(rolls,1);n++}console.log(n,'fortress cases')
+import {spire272,strike272,repair272,spireProfile272} from '../station272.js'
+for(const d of [true,false])for(let k=2;k<=12;k++)for(let r=1;r<=6;r++){const s=spire272(d);strike272(s,k,()=>r);const v=spireProfile272(s);if(k===9)assert.equal(s.commanderLost,d);if(k===5)assert(!v.bay&&!v.impaler&&!v.torp);if(k===8)assert.equal(v.drift,5);if(k===11)assert.equal(s.hp,10-Math.ceil(r/2));if(k===12)assert.equal(s.hp,10-r);repair272(s,k);if(k<9)assert(!s.faults[k]);if(k===10)assert(!spireProfile272(s).field)}console.log('132 spire cases')

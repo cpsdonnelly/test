@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {officer79,squad79} from '../victory.js'
 const src=fs.readFileSync('online.js','utf8'), section=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)))
-const {critical63,reload,scoreDuel1003}=Function('officer79','squad79',section('const empty=u=>','function moveDuel(')+section('function critical63','// XR Appendix 5')+section('function scoreDuel1003','let held=[]')+';return {critical63,reload,scoreDuel1003}')(officer79,squad79)
+const {critical63,reload,scoreDuel1003}=Function('officer79','squad79',section('const empty=u=>','function moveDuel(')+section('function critical63','// XR Appendix 5')+section('function scoreDuel1003','let air276=')+';return {critical63,reload,scoreDuel1003}')(officer79,squad79)
 let n=0
 for(const team of [0,1])for(const hit of [false,true])for(const ld of [6,8,9,10])for(const cost of [50,75])for(const rolls of [1,2])for(const hp of [4,8])for(const first of [true,false]){
  const ship={hp,max:8,ld,team,points:180+cost,officerCost79:cost,flagRolls:rolls,weapons:[]},other={hp:8,max:8,ld:8,points:180,team,weapons:[]}

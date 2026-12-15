@@ -1,5 +1,4 @@
-// Endeavour-class light cruiser: drawn on the Dauntless (Cobra) hull.
-export { attributes } from "lib/mesh";
-export { mesh, shader } from "./cobra.js";
-export const schema = "bool";
-export const local = true;
+import {escort251} from './picket251.js'
+export {attributes,shader,detailRange} from './picket251.js'
+export const schema='bool',local=true
+export function mesh(m,lod){escort251(m,lod,'endeavour')}

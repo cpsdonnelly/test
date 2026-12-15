@@ -9,6 +9,11 @@ choice('feedC57','carnivore','prow',-10,'Feeder tendrils +1');
 choice('throat57','prowler','thorax',-5,'Feeder tendrils +1');choice('ctube57','scylla guardian','thorax',5,'Excretion ducts S4');
 choice('nod57',both,'sides',-20,'No flank weapons');
 for(let slot of [2,3])for(let k of ['acid','plasma','gland'])choice(k+slot+'x',slot===2?both:'charybdis','pair'+slot,20,({acid:'Acid FP4',plasma:'Plasma S2',gland:'Glands S1'})[k]+' each side');
+const pairs467={ad467:'ad',pd467:'pd',at467:'at',pt467:'pt',dt467:'dt'};
+for(const [id,pair] of Object.entries(pairs467))choice(id,'carnivore','thorax',5*(Number(pair.includes('d'))-Number(pair.includes('t'))),[...pair].map(c=>({a:'Acid FP4',p:'Plasma S2',d:'Ducts S4',t:'Tendril'})[c]).join(' + '));
+choice('gp467','guardian','thorax',0,'Bio-plasma S2');
+choice('ga467','guardian','sides',0,'Pyro-acid FP4 each');
+choice('gg467','guardian','sides',0,'Launch glands S1 each');
 export function check57(u,k){const a=u.up||[];
  if(a.some(x=>['carrier5','spore5','guard5','guardT5'].includes(x))&&choices57[k])return 'Complete package · remove it first';
  if(choices57[k]?.cat?.startsWith('pair')&&a.includes('nod57'))return 'Restore first flank pair';
@@ -20,10 +25,14 @@ export function profile57(s){
  const has=k=>a.includes(k);if(has('carrier5'))return;
  const cut=k=>{s.weapons=s.weapons.filter(w=>w.mount!==k)};
  const ducts=(k,n)=>({name:(k==='prow'?'Prow':'Thorax')+' excretion ducts',mount:k,arc:'front',torp:n,speed:20,loaded:true});
+ const pair=pairs467[a.find(k=>pairs467[k])];
+ if(pair){s.weapons=s.weapons.filter(w=>w.mount!=='dorsal'||(w.fp?pair.includes('a'):pair.includes('p')));if(pair.includes('d'))s.weapons.push(ducts('thorax',4));if(pair.includes('t')){s.thoraxFeed467=1;s.tendrils5=(s.tendrils5||0)+1}}
+ if(has('gp467'))s.weapons[0]={name:'Thorax bio-plasma spines',mount:'dorsal',arc:'front',lance:2,warp:true,bio:true,range:30};
+ if(has('ga467')||has('gg467')){s.weapons=s.weapons.slice(0,1);if(has('gg467'))s.weapons.push({name:'Launch glands',bays:2,mount:'bays',loaded:true,arc:'front',split57:{port:1,starboard:1}});else for(const arc of ['left','right'])s.weapons.push({arc,mount:arc==='left'?'port':'starboard',fp:4,range:30,name:'Pyro-acid battery'})}
  if(has('claw57')||has('cclaw57')){cut('prow');s.claws5=has('claw57')?3:2}
  if(has('duct57')||has('cduct57')){cut('prow');s.weapons.unshift(ducts('prow',has('duct57')?8:4))}
  if(has('feed57')||has('feedC57')){cut('prow');s.tendrils5=(s.tendrils5||0)+1}
- if(has('throat57')){cut('dorsal');s.tendrils5++}
+ if(has('throat57')){cut('dorsal');s.thoraxFeed467=1;s.tendrils5++}
  if(has('ctube57')){cut('dorsal');s.weapons.push(ducts('thorax',4))}
  if(!['scylla','charybdis'].includes(s.cls))return;
  const first=has('nod57')?null:has('glands')?'gland':has('discharge')?'plasma':'acid';
@@ -64,7 +73,7 @@ export function fee62(ships,k){const m=morph62[k];if(m.pts)return ships.reduce((
 export function why62(B,u,k){const a=u.up||[],c=u.ships[0];
  if(!['hivefleet','gestating','vanguard4'].includes(B.list)||!u.ships.every(x=>morph62[k].types.includes(x)))return 'Wrong hull';
  if(k==='shell62'&&a.includes('carrier5')||k==='vents62'&&a.includes('vents4'))return 'Already included in fit';
- const cap=esc62(c)?1:u.ships.every(x=>x==='scylla'||x==='charybdis')?3:2;
+ const cap=esc62(c)?1:!a.includes('bare468')&&u.ships.every(x=>x==='scylla'||x==='charybdis')?3:2;
  const count=a.filter(x=>morph62[x]||x==='carrier5'||x==='vents4').length;
  return count+Number(!a.includes(k))>cap?'Biomorph limit: '+cap:'';
 }

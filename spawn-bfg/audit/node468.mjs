@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {maul5,disabled,organs464,torpStr,braceLd43,invasion455,encounter235,chanceList235,shipPts,alienCrit,circuit442,torpReady,prepareCraft,loadChoices,share411,fallen79,unitLd,local263,commandMenu,cmdOf,rollPackages100,thrustDice,PRESETS,catastrophe257,stores63,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+for(const team of [0,1])for(const n of [1,2,3]){
+ g.ships=[];g.units=[];g.cmd=[null,null];let u={ships:Array(n).fill('scylla')},b={list:'hivefleet',team,cmd:false,units:[u,{ships:['charybdis']},{ships:Array(6).fill('edrone')}]};let cost=a.buildPts(b);assert(a.buildWhy(b));u.up=['bare468'];assert.equal(a.buildWhy(b),'');assert.equal(cost-a.buildPts(b),5*n);assert(a.upWhy(b,0,'mind457'));assert(a.upWhy({...b,list:'gestating'},0,'bare468'));const f=a.fleetOf(b),q=a.musterUnit(f,team,f.units[0]);for(const s of q.ships){assert.equal(s.syn,0);assert.equal(s.pts,125)}u.up.push('sacs62','drive62');assert(a.upWhy(b,0,'link62'));console.log(team,n,'no node')}

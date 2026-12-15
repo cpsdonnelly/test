@@ -7,7 +7,7 @@ import { loadAll } from './data.mjs'
 import { SCENARIOS } from './features.mjs'
 import { evaluate, load } from './model.mjs'
 import { makeNet, batch, forward, save } from './train.mjs'
-import * as tf from '@tensorflow/tfjs-node'
+const tf = await import(process.env.BACKEND && process.env.BACKEND !== 'node' ? '@tensorflow/tfjs' : '@tensorflow/tfjs-node')
 
 const [root, file] = process.argv.slice(2), D = loadAll(root), S = D.val ?? D.train
 let failed = 0

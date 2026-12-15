@@ -562,7 +562,7 @@
    "pages": "PDF p. 11-12",
    "pageReview": null,
    "legend": "source frame • 180 × 120 cm",
-   "review": "Moon shown north by choice. Halfway to the short edge gives 45 cm from centre, not 60 from the rim. No legal attacker point inferred.",
+   "review": "257 · WR25 10–12 — Solo: the 60 cm is expressly from the planet EDGE (p12); light cruiser within 7 of battlecruiser, no nearer than 60 to planet. “Should” be midway toward chosen short edge: incompatible on the atlas centreline (45 from centre). No solo point chosen. Two players: start blip ON short edge instead; exit opposite short edge. Moon on either long-edge midpoint ray. | Earlier note (superseded where inconsistent): Moon shown north by choice. Halfway to the short edge gives 45 cm from centre, not 60 from the rim. No legal attacker point inferred.",
    "drawing": [
     "p 90 60 World",
     "o 90 20 Moon"
@@ -658,7 +658,7 @@
    "pages": "PDF 18–19",
    "pageReview": "Warp Rift 28 • 18",
    "legend": "",
-   "review": "Area 4 is the hulk. Distances only. Positions, shapes and sizes for areas 1, 2, 3 and 5 are missing. Do not infer a central hulk or circular deployment zones.",
+   "review": "257 · WR28 18–19 — Area 4: up to a quarter, not exactly a quarter, within 20 cm of hulk; at least one in contact boarding. Split the actual remainder equally across 1–3, evenly spaced, ≥60 from area 4. Attack in 5, ≥40 from area 4. No boundary invented. | Earlier note (superseded where inconsistent): Area 4 is the hulk. Distances only. Positions, shapes and sizes for areas 1, 2, 3 and 5 are missing. Do not infer a central hulk or circular deployment zones.",
    "drawing": [
     "4 • hulk",
     "≤20 cm • small force",
@@ -798,7 +798,7 @@
    "pages": "PDF 1–5",
    "pageReview": null,
    "legend": "labels consistent",
-   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "review": "257 · Fanatic Magazine 7 Privateer 3 — Both 45 cm bands are Wolf Pack labels, NOT convoy lanes. Attacker contacts first, ≥30 apart, outside 30 cm edge margin; double only on overflow. Defender rolls short edge and marks one entry, clear of 45 cm from BOTH long edges (80 depth impossible). Whether bands additionally bind contacts remains open. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
    "drawing": [
     {
      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/privateer-s1-wolf-packs.png",
@@ -924,7 +924,7 @@
    "pages": "Tactica Voidis, printed p.83 (PDF p.84), scenario 50",
    "pageReview": null,
    "legend": "labels consistent / labels consistent",
-   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "review": "257 · Voidis 84 — One variant only: both players at same end (A left OR B right). High D6 chooses variant and flagship zone, parallel to long edge facing central fort; opponent opposite zone of SAME variant. Alternate placements. 60 cm spans zone 1 horizontally; 30 each depth. No measured gap or separate zone 2 width. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
    "drawing": [
     {
      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-star-fort-assault-deployment-a.png",
@@ -976,7 +976,7 @@
    "pages": "printed p.2 (PDF p.4)",
    "pageReview": "Invasion • 4",
    "legend": "illustrative frame • 180 × 120 cm",
-   "review": "Text puts the belt on the centreline, about 15 cm wide. Picture offsets it. Left edge shown as pictured, not compulsory. Apply 50 cm enemy separation after choosing positions.",
+   "review": "257 · Invasion 4 — Prose centreline belt short-to-short, about 15 cm; offset inset remains conflicting. Defender opposite side from attacker, within 20 of a short edge (not necessarily left); keep ≥50 from enemy. High D6 places first then alternate. | Earlier note (superseded where inconsistent): Text puts the belt on the centreline, about 15 cm wide. Picture offsets it. Left edge shown as pictured, not compulsory. Apply 50 cm enemy separation after choosing positions.",
    "drawing": [
     "r 0 52.5 180 15 Asteroids",
     "a 0 0 180 52.5 Attack",
@@ -1082,7 +1082,7 @@
    "pages": "PDF p. 57-58 (printed 57-58); the Event Horizon's special rules are on PDF p. 58",
    "pageReview": null,
    "legend": "no scale",
-   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "review": "257 · WR43 57–58 — Ring widths ARE printed: 5 and 7 cm, offsets 15 and 25 respectively from planet rim. Which part of each ring is measured remains open. Stationary Event Horizon between planet and nearer ring; centre wording conflicts with low inset. High roll chooses corner, not explicitly attacker role. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
    "drawing": [
     {
      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-eisner-incident.png",
@@ -1100,7 +1100,7 @@
    "pages": "pdf p. 27-28",
    "pageReview": null,
    "legend": "one label",
-   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "review": "257 · Distant Darkness 27 — 180 × 120 cm Deep Space. Corsair entry edge at left; 60 guide to Ly’tan is not a strip width. Explicit rulebook Bait dependency, not just a resemblance. Rescue entry unresolved. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
    "drawing": [
     {
      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-another-day.png",
@@ -1238,7 +1238,7 @@
    "pages": "PDF p. 20 (printed 20)",
    "pageReview": null,
    "legend": "source frame • 180 × 120 cm",
-   "review": "Six sectors of Imego V. Solar flare present. Imperial defence.",
+   "review": "257 · WR32 20 — 6 × 4 feet, six sectors. Left column top to bottom: 6 × 3 inch asteroids, Imego V, 5 × 4 inch gas. Right: clear, satellite with docked transports, clear. Solar flare. Within-sector marks illustrative only. Historical Ork approach is not mandatory entry. | Earlier note (superseded where inconsistent): Six sectors of Imego V. Solar flare present. Imperial defence.",
    "drawing": [
     "v 90 0 120 -",
     "l 0 40 180 -",
@@ -1324,7 +1324,7 @@
    "pages": "PDF p. 27",
    "pageReview": null,
    "legend": "illustrative frame • 180 × 120 cm",
-   "review": "No deployment printed. Proposed opposite long edges per standing table policy.",
+   "review": "257 · WR28 27 — Opposite long edges by creator #1085620, NOT proposed and NOT printed. Edge only; no depth, size, facing, deployment order or terrain supplied. Retreat via any edge is an objective, not placement. | Earlier note (superseded where inconsistent): No deployment printed. Proposed opposite long edges per standing table policy.",
    "drawing": [
     "l 0 0 180 I",
     "l 0 120 180 II"
@@ -3748,7 +3748,7 @@
    "pages": "PDF p. 29-31 (printed not checked); the deployment diagram is on PDF p. 31",
    "pageReview": null,
    "legend": "scale conflict",
-   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "review": "257 · WR38 30–31 — Defender places first. Leaders military cap one third; rearguard convoy edge turn 2. Attacker plays first, at least one unit on turn 1. Corridor edge option turn 1 only; long edges up to 30 cm then up to 60 on turn 2, increasing 30 each turn. Escape through corridor. No confirmed 15 depth or precise entry segment. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
    "drawing": [
     {
      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-commerce-raiders.png",

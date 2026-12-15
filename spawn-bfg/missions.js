@@ -56,7 +56,7 @@ export function addFreight(fleets,def,pts,names){
 }
 export function cargoReport(G){
  let saved=0,lost=0,live=0;
- for(const s of G.ships)if(s.transport){if(s.escaped)saved++;else if(s.dead||s.disengaged||s.off)lost++;else live++;}
+ for(const s of G.ships)if(s.transport){if(s.unit?.late372)live++;else if(s.escaped)saved++;else if(s.dead||s.disengaged||s.off)lost++;else live++;}
  return {saved,lost,live,line:`Cargo: ${saved} through (+${100*saved}) · ${lost} lost (+${50*lost})`};
 }
 // XR p125–126: 180x120 diagrams fitted to our 120x80 mat. Capture radius stays 15cm.

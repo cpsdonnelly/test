@@ -1,0 +1,3 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const s=fs.readFileSync('online.js','utf8');const run=Function('leadership',s.slice(s.indexOf('function schedule391'),s.indexOf('function make(a,b,h)'))+';return active391')(u=>u[0].ld)
+let n=0;for(let mode=1;mode<=3;mode++)for(let k=0;k<20;k++){const B={books:[0,1].map(team=>({online:{rules391:mode,salt:23+team,count:k,steps391:0}})),units:[0,1].map(team=>Array.from({length:5},(_,j)=>[{hp:7,max:8,ld:5+j}]))};let used=new Set;for(let i=0;i<10;i++){let a=run(B,k);let C=structuredClone(B);delete C.draw391;assert.deepEqual(run(C,k),a);used.add(a.team*5+a.j);B.books[a.team].online.steps391++;n++}assert.equal(used.size,10);assert(!run(B,k))}console.log(n,'draws')
