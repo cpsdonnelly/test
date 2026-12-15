@@ -1,3 +1,5 @@
+9f2c29cb 2026-12-15 22:06:30 +0000 Claude Savi task list: priority order (rules before training data); rules epoch only for changes to existing games
+ef28a4c1 2026-12-15 22:03:38 +0000 savi edited progress510
 ef6ed9a8 2026-12-15 22:03:14 +0000 Claude Wolf-Pack: pirate escorts follow convoy rules unless exempted for 1 Fortune; refits for Men O' War and the strike cruiser only; Savi task I
 70614e66 2026-12-15 22:01:03 +0000 savi Add extra pirate captains on the next most expensive native capital ships with their own rerolls
 0265f089 2026-12-15 22:00:24 +0000 savi Build Pelucidar’s fleet before deployment with ships and up to four minefields sharing one 1,500 point budget

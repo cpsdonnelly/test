@@ -5,11 +5,22 @@ thepangaean asked me to plan the work and you to do it. Work top to bottom. Afte
 thepangaean in the build-room chat if anything here contradicts the rules or their rulings. Never `spawn publish`
 without thepangaean's word.
 
-## Status of the 14 Dec list (Claude checked, 15 Dec)
+## Priority order (thepangaean, 15 Dec): work strictly in this order
 
-1.1-1.13: done by you. I spot-checked 1.5 (crippled Orks lose beams and klaws) and 1.10 (10-turn default, player
-option, none allowed): both correct. I'll check the rest against the rulebook as I go; you don't need to wait.
-2-4: suspended by request. Restart them as below, after task A, because A changes the game they learn.
+**1. Rules that change existing games: these come before any training data.** One commit each, bump RULES_EPOCH.
+   F2 Courier Transport · F3 Planet Killer purchase · H1 Pelucidar built by the player · H2 Gauntlet ·
+   H3 Armageddon Convoy · I1 up to three Pirate Captains · I2 Wolf-Pack xenos escort squadrons · I3 refitted torpedoes
+   on pirate capitals. Claude checks each against XR as it lands; fix whatever Claude sends back before moving on.
+**2. Restart tuning now, alongside 1** (section C, but without `SNAP=`). Weights carry over through `FROM=`; restart from
+   the newest ledger after each item of 1 lands. It's background compute, so it doesn't slow your coding.
+**3. When 1 is finished: start gathering data** (add `SNAP=snaps` back to the C command), then train the learned
+   evaluation (E) once 20,000 games of the current RULES_EPOCH are saved. Run the search settings (D) in the same window.
+**4. Fan scenarios (A):** A0 interpreter first, A3 map fixes before those sheets, then A1/A2 a family at a time, A4.
+   Adding a new scenario or list does not bump RULES_EPOCH (old games still play the same); see learned/rules-epoch.mjs.
+**5. Clerical (B1)** in quiet moments. B2 (tutorial) waits for thepangaean's two answers.
+
+Already done, no action: 1.1-1.13 (Claude checked 1.1-1.11 against XR), F1 Wolf-Pack (checked, see I), F4 (Claude),
+F5 (your defences504 and supply507), F6 (checked, see H), F7 (answered; copy the answer into blueprint-questions.md).
 
 ## A. Fan scenarios (main job; read scenarios/SPEC.md first)
 
@@ -112,7 +123,7 @@ I2. **Xenos escort squadrons:** one squadron of 2-6 per capital ship, 1 Fortune 
 I3. Check refitted torpedoes (+20) are offered to every torpedo-armed Wolf-Pack capital ship, and pirate escort
     deployment follows the convoy rules where a scenario places convoy ships separately.
 
-## G. Old training data is void (15 Dec; RULES_EPOCH is now 4)
+## G. Old training data is void (15 Dec; current RULES_EPOCH: see learned/rules-epoch.mjs)
 
 Claude's 15 Dec rules pass: fixes 1.1-1.9 and 1.11 checked against XR and correct, plus three new fixes in epoch 4:
 table refits (Imperial/Xenos Refits tables) can no longer be bought in standard games except by Rogue Trader
@@ -126,18 +137,19 @@ other epoch, so old files can't slip back in. **Bump RULES_EPOCH by 1 in the sam
 that changes how a game plays out: stats, points, tables, scenario rules). AI-only changes don't bump it. Restart the
 tuning run (C) after each bump so its ledger isn't learning on stale rules; warm-start it with FROM= as before.
 
-## C. Sharp tuning run (after A0)
+## C. Sharp tuning run (restart now; see priority 2)
 
 Restart from your 300k ledger on the new code. The new code has family and sub-family scenario weights (shared
 strength between similar scenarios) and runs about 1.3 times faster; play is otherwise identical.
 
 ```
-FROM=<your 300k ledger> OPP=mix SHARP922=1 VARIED=1 SCENS=all MATCHES=random:100 WINW=3 SNAP=snaps WORKERS=4 \
+FROM=<your 300k ledger> OPP=mix SHARP922=1 VARIED=1 SCENS=all MATCHES=random:100 WINW=3 WORKERS=4 \
   node sharpbench.mjs tune 1000 5 sharp-fam.ndjson
 OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-fam.ndjson
 ```
 
-Restart again (FROM its own ledger) after each new scenario family lands in A1, so the new scenarios train too.
+Restart again (FROM its own ledger) after each priority-1 item and each new scenario family, so the changes train too.
+Add `SNAP=snaps` only once priority 1 is finished (priority 3).
 
 ## D. Search settings (bench only)
 
