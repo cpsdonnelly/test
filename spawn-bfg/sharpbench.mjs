@@ -292,7 +292,18 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       const moving=net.filter((n,i)=>n>.02&&n>path[i]/2).length/net.length,signal=win.slice(1).filter(x=>Math.abs(x.fPlus-x.fMinus)>2*x.diffSE).length/(win.length-1)
       out.unshift({steps:(win[0].k+win[0].k0)+'-'+(win.at(-1).k+win.at(-1).k0),path:+pm.toFixed(4),net:+nm.toFixed(4),dir:+(nm/(pm||1)).toFixed(2),moving:+moving.toFixed(3),signal:+signal.toFixed(2)})}
     for(const o of out)console.log(JSON.stringify(o))
-    const ok=o=>o.dir<.3&&o.moving<.05&&o.signal<.1,settled=out.length>=2&&ok(out.at(-1))&&ok(out.at(-2))
+    // every side of every scenario, and each faction (as and against), settles on its own: a defender can find its best
+    // play long before the attacker does. Group the weights (common; scenario:a attacker / :d defender; !fac playing as;
+    // @fac playing against) and require every group to settle in the last two windows, not just the average.
+    const grp=k=>k.includes('#')?'scenario '+k.split('#')[1]:k.includes('!')?'as '+k.split('!')[1]:k.includes('@')?'vs '+k.split('@')[1]:'common'
+    const groups={};PARAMS.forEach((p,i)=>(groups[grp(p.k)]??=[]).push(i))
+    const gstat=(e,i)=>{const b=e-W,path=rows.slice(b+1,e+1).reduce((a,x,j)=>a+Math.abs(x.u[i]-rows[b+j].u[i]),0)/R[i],net=Math.abs(rows[e].u[i]-rows[b].u[i])/R[i];return {path,net}}
+    const unsettled=[];for(const [g,ix] of Object.entries(groups)){let bad=false
+      for(const e of [rows.length-1,rows.length-1-W]){if(e-W<0){bad=true;break}const st=ix.map(i=>gstat(e,i)),pm=st.reduce((a,x)=>a+x.path,0),nm=st.reduce((a,x)=>a+x.net,0),mv=st.filter(x=>x.net>.02&&x.net>x.path/2).length/st.length
+        if(nm/(pm||1)>=.3||mv>=.05)bad=true}
+      if(bad)unsettled.push(g)}
+    console.log('groups:',Object.keys(groups).length,'· not settled:',unsettled.length?unsettled.slice(0,30).join(', ')+(unsettled.length>30?' …':''):'none')
+    const ok=o=>o.dir<.3&&o.moving<.05&&o.signal<.1,settled=out.length>=2&&ok(out.at(-1))&&ok(out.at(-2))&&!unsettled.length
     const top=PARAMS.map((p,i)=>({k:p.k,net:Math.abs(rows.at(-1).u[i]-rows.at(-1-W).u[i])/R[i]})).sort((a,b)=>b.net-a.net).slice(0,8)
     console.log('still moving most:',top.map(t=>t.k+' '+(100*t.net).toFixed(1)+'%').join(', '))
     console.log(settled?'SETTLED: confirm with `progress` (latest vs '+(2*W)+' steps ago); stop if it shows no gain':'NOT SETTLED: keep tuning')}

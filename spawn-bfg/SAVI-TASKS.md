@@ -153,9 +153,12 @@ OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 shar
 Restart again (FROM its own ledger) after each priority-1 item and each new scenario family, so the changes train too.
 Add `SNAP=snaps` only once priority 1 is finished (priority 3).
 
-**Is the run done?** Every 50 steps run `node sharpbench.mjs converge sharp-fam.ndjson` (reads the ledger, plays no
-games) and paste its last lines under Done. Step sizes shrink by design, so it checks whether the weights still drift
-one way (`dir`), how many still move (`moving`) and whether +/- versions still differ beyond noise (`signal`). When it
+**Is the run done?** Every 50 steps run `node sharpbench.mjs converge sharp-fam.ndjson` with the same SCENS, MATCHES
+and SHARP922 settings as the run (reads the ledger, plays no games) and paste its last lines under Done. Step sizes shrink by design, so it checks whether the weights still drift
+one way (`dir`), how many still move (`moving`) and whether +/- versions still differ beyond noise (`signal`). It also checks each
+group on its own: the common weights, each scenario's attacker (`:a`) and defender (`:d`) weights, and each faction
+played as and against. One side often settles first; SETTLED needs every group settled, and its `not settled` line names
+the stragglers. Keep every scenario in the run until then. When it
 prints SETTLED, run `node sharpbench.mjs progress 100 sharp-fam.ndjson 100` (latest weights against those 100 steps
 earlier, fresh seeds). If that shows `improving:false` too, the run is done: run the holdout, report, stop tuning.
 If it says improving, keep going and check again 50 steps later. Any restart after a rules change starts a new count.
