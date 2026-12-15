@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame(['G','newGame','musterUnit','ignite503','CLASSES','POINTS']);a.newGame();for(const alt of [false,true]){Object.assign(a.G,{ships:[],units:[],pending:alt?new Map():null,auto:true,salvos:[],waves:[]});const ss=['fire503','lunar','murder','lunar'].map((c,i)=>Object.assign(a.musterUnit({},+(i===2),{ships:[[c,c]]}).ships[0],{x:i*.4,z:0,off:false}));a.ignite503(ss[0],()=>3);a.ignite503(ss[0],()=>6);assert.deepEqual(ss.map(s=>(a.G.pending?.get(s)||s).crit.fire),[0,2,2,0])}console.log('both pass');await Bun.write('/tmp/current471',JSON.stringify([a.CLASSES,a.POINTS]))

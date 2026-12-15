@@ -4,12 +4,16 @@ const protectors=['custodian','protector','emissary','castellan','warden5'];
 export const merchant62=c=>merchants.includes(c);
 export function combine62(lists,cmd,cap){
  for(const k of ['kororvesh','merchantfleet'])Object.assign(lists[k],{
-  ships:(k==='kororvesh'?protectors.concat(merchants):merchants.concat(protectors)).concat('dhow488','rig495'),cmdAt:751,esc:[1,6],
+  ships:(k==='kororvesh'?protectors.concat(merchants):merchants.concat(protectors)).concat('dhow488','rig495','caravan497','kroot2530','strong499','bast499','cit499'),cmdAt:751,esc:[1,6],
   note:'Both Tau divisions · Kor’vattra hulls halve troops · no teleport · Messenger 10cm / Custodian 20cm tracking',
   rule(n,p,b){
    const num=k=>n.cls[k]||0;let ward=3*num('custodian'),orca=3*num('explorer4');
+   if(num('strong499')>num('bast499'))return 'Each Stronghold requires a Bastion';
    for(const u of b.units){
+    if(u.ships.some(c=>['strong499','bast499','cit499'].includes(c))){if(u.ships.some(c=>!['strong499','bast499','cit499'].includes(c)))return 'Demiurg squadron only';continue}
     const has=k=>u.up?.includes(k),a=u.ships;
+    if(a.includes('kroot2530')){if(num('kroot2530')>2||a.length!==1)return 'Two independent Warspheres maximum';continue}
+    if(a.includes('caravan497')){if(a.length!==1)return 'Deploy each Caravan separately';continue}
     if(a.includes('rig495')){if(a.length!==1)return 'Nicassar · each Rig deploys separately';continue}
     if(a.includes('dhow488')){if(a.length<2||a.length>6||a.some(c=>c!=='dhow488'))return 'Nicassar · 2–6 Dhows alone';continue}
     if(a.some(c=>!protectors.includes(c)&&!merchants.includes(c)))return 'Tau hulls only';
@@ -30,7 +34,7 @@ export function combine62(lists,cmd,cap){
    if(num('messenger4')>Math.ceil(cap(b.team)/500))return 'One Messenger per 500 pts or part';
    if(num('custodian')){
     if(!b.cmd||(cmd(b).career?cmd(b).ld<9:cmd(b).ld!==9))return 'Custodian requires a Kor’O';
-    if(num('custodian')*750>p-cmd(b).pts-45*num('dhow488')-20*num('rig495'))return 'Each Custodian needs 750 pts of Tau ships';
+    if(num('custodian')*750>p-cmd(b).pts-45*num('dhow488')-20*num('rig495')-200*num('caravan497')-350*num('strong499')-255*num('bast499')-185*num('cit499')-b.units.reduce((r,u)=>r+(u.ships.includes('kroot2530')?145+(u.up||[]).reduce((v,k)=>v+(k.startsWith('krootHP')?(Number(k.slice(7))-10)*10:k==='flak498'?5:k==='shell498'?15:25),0):0),0))return 'Each Custodian needs 750 pts of Tau ships';
     if(b.units[b.adm?.u]?.ships[b.adm?.s]!=='custodian')return 'Seat the Kor’O on the Custodian';
    }
    return '';

@@ -35,9 +35,55 @@ Nothing goes live: no `spawn publish` until thepangaean has played them.
 
 B1. audit/SHIP_AUDIT.md lists 120 upgrade names in game shorthand. Add each one's XR rule name and page to the
     audit's table, so the next audit can match them by machine.
-B3. audit/SHIP_AUDIT.md ends with 22 XR units that have no game class. For each: say whether it exists under
+B3. (superseded by F) audit/SHIP_AUDIT.md ends with 22 XR units that have no game class. For each: say whether it exists under
     another name; if not, add it from XR (Chaos Space Hulk first: it uses the Space Hulk critical table already in critRoll).
 B2. docs/TUTORIAL.md is the new-player tutorial plan. Build it only after thepangaean answers its two questions.
+
+## F. Units, support assets and transports (Claude's checklist, 15 Dec; you're already on most of this)
+
+Done by Claude: Chaos Space Hulk (`chulk96`), Space Hulk critical facing fix, two Proteus gaps in your `proteus506`
+(campaign drone count 12, hive lead). Your Proteus otherwise checks out against XR 13. Please do these, one commit each:
+
+F1. **Wolf-Pack Pirate Fleet** (XR 05, Imperium p.128-129): the whole list is missing, and with it the Fra'al Battlecruiser
+    (250, 0-2) and Stryxis Caravan Vessel (80, 0-4). Stryxis moves and takes damage as `kroot2530` (generalise the
+    `rok87||kroot2530` tests) and its ghost-light weapons can never cause criticals. Fra'al: battleship moves, no Come to
+    New Heading, must try to disengage once crippled (+1 Ld for it), targeting matrix (reuse `fra492`'s `closing`), ether
+    cannon (lance; once a turn after a hit, D6 > target's starting shields overloads them all).
+F2. **Courier Transport** (XR 12): Tau convoy ship, free, transport 1, only when the scenario sets a transport requirement.
+F3. **Planet Killer** in the 13th Black Crusade list (0-1, fleet 1000+, counts as a battleship). Today it exists only in
+    its scenario. Its Armageddon Gun must follow XR 07 outside that scenario: reload with Reload Ordnance, double 6 =
+    malfunction (a critical and the gun is lost), any other double = one more shot then it shuts down. Check your
+    scenario's charge mechanic against the same text.
+F4. **Chaos Space Hulk ram** (XR 07): All Ahead Full only to start a ram, 3D6 for the Ld check to ram a non-defence unit.
+F5. **Support assets your defences504 table misses** (XR 14 Forces paragraphs):
+    The Bait / Parol's Bait: up to six orbital mines, paid from the 500 points of reinforcements, start on the table.
+    Defence of Pelucidar: up to four minefields at normal cost. Daemon Blockade: ten daemon mines free, fleet limit -100.
+    Macharia's End: the Planet Killer free for Chaos. Exterminatus: the attacker may take an Activated Blackstone as
+    its Exterminator. Then scan every booklet scenario record for "defence", "platform", "station", "mine", "silo",
+    "airfield" and list any further ones in defences504.md.
+F6. **Transport requirements** (XR 14; check each one plays as written): Convoy (defender's requirement agreed, min 2;
+    defender points = half of it x100; convoy squadrons of 2+ ships or 2+ capacity); The Gauntlet (min 3); Navigate the
+    Storm (defender exactly 10 capacity); Planetary Assault and Craftworld Assault (attacker 2 per started 500 pts);
+    Convoy, Gothic version (defender exactly 1 per started 100 pts); Planet Strike (attacker 1 per started 100 pts).
+    XR 06: capacity counts must be exact; escort carriers and Q-ships count only when building; capital convoy ships halve
+    capacity while crippled. Also the Decoy sub-plot and the Wolf-Pack's Business as Usual sub-plot. Booklet scenarios
+    with transports: same scan as F5.
+F7. **Your open question, Fall of Ar'Cianr "ground bases"** (blueprint-questions.md): answered from the source text.
+    "Ground bases" are the Tau's up to three planetary ground defences: each one still standing at the end gives one
+    assault point (its line 67). "Only count once the game has ended through other means" means they don't count toward
+    the 10 assault points while the game is running, so they can't end it early. Assault points otherwise follow XR 14
+    Planetary Assault (ships within 30cm of the planet edge; landed escort-sized transports score the turn they land).
+    Use the same rule for the other questions: where a booklet scenario uses a rulebook term (low orbit table, assault
+    points, random leadership = roll on the faction's Ld table, transports exit by their own table edge unless stated),
+    apply XR's definition and note "XR default" in the question. Leave a question open only where XR has no answer.
+
+## G. Old training data is void (15 Dec)
+
+Every game saved before the rule fixes was played under wrong rules. Delete your `snaps/`, exported arrays and trained
+`nets/`. Saved games now carry `rules: RULES_EPOCH` (learned/rules-epoch.mjs, now 1) and `learned/export.mjs` refuses any
+other epoch, so old files can't slip back in. **Bump RULES_EPOCH by 1 in the same commit as every rules fix** (anything
+that changes how a game plays out: stats, points, tables, scenario rules). AI-only changes don't bump it. Restart the
+tuning run (C) after each bump so its ledger isn't learning on stale rules; warm-start it with FROM= as before.
 
 ## C. Sharp tuning run (after A0)
 

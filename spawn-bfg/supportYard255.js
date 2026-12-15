@@ -10,6 +10,7 @@ export function support(m,lod,k){build(m,g=>{
  const seat=(c,y,h,r,t=r,n=12,x=0,z=0)=>{g.color(...c);g.cylinder([x,y,z],[x,y+h,z],r,t,n)}
  const around=(n,fn)=>{for(let i=0;i<n;i++){g.save();g.rotate(0,i*2*Math.PI/n,0);fn(i);g.restore()}}
  const sides=[-1,1]
+ if(k==='fire503'){box(iron,0,0,0,.48,.31,.86,.055);box(red,0,.16,-.24,.35,.12,.32,.035);for(const a of sides){tube(copper,a*.292,.04,-.34,.64,.143);for(let i=0;i<4;i++)tube(gold,a*.292,.04,-.29+.165*i,.033,.154);tube(black,a*.144,0,.29,.19,.115);tube(silver,a*.144,0,.44,.04,.12)}return}
  function lance(x,y,z,w,h,d){
   g.save();g.translate(x,y,z);g.scale(w,h,d)
   box(iron,0,0,.018,.187,.166,.21,.025);box(red,0,.084,.018,.163,.029,.175);box(gold,0,.1,-.025,.166,.014,.027)

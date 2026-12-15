@@ -2,7 +2,7 @@
 import {build,material} from 'lib/mesh'
 export const shader=material()
 export function brood2531(m,lod,k,f=0){build(m,g=>{
- const hive=k==='charybdis',node=k==='scylla',wall=k==='guardian',hunt=k==='prowler',jaw=k==='carnivore',duct=k==='duct5',kr=duct||k==='kraken',fast=k==='vdrone',slow=k==='edrone',small=kr||fast||slow,heavy=kr||jaw
+ const hive=k==='charybdis'||k==='proteus506',node=k==='scylla',wall=k==='guardian',hunt=k==='prowler',jaw=k==='carnivore',duct=k==='duct5',kr=duct||k==='kraken',fast=k==='vdrone',slow=k==='edrone',small=kr||fast||slow,heavy=kr||jaw
  const bit=i=>(f>>>i)&1,duo=i=>(f>>>i)&3,claw=f?bit(2):jaw,feel=f?duo(19):jaw||small?0:hive?2:1
  const bone=[.9,.055,82],amber=[.74,.14,64],shell=[.49,.16,302],rim=[.68,.142,320],ink=[.235,.055,313],meat=[.47,.154,6],ruby=[.74,.212,352],acid=[.9,.2,119],volt=[.82,.14,202]
  const n=lod>0?7:small?9:12
@@ -17,7 +17,7 @@ export function brood2531(m,lod,k,f=0){build(m,g=>{
  }
  const w=hive?.292:wall?.294:heavy?.29:fast||hunt?.204:slow?.268:.24
  egg(meat,0,-.05,-.014,w*.9,.205,.374)
- const count=hive?7:small?4:5
+ const count=k==='proteus506'?10:hive?7:small?4:5
  for(let i=0;i<count;i++){
   const u=i/(count-1),z=-.205+.483*u,r=w*(.68+.32*Math.sin(Math.PI*(u+.11)))
   plate(z,r*1.16,.258*r/w,.78/count,heavy&&i%2===0?bone:shell,heavy?amber:i%2?bone:rim)
@@ -65,7 +65,7 @@ export function brood2531(m,lod,k,f=0){build(m,g=>{
   if(hunt||fast)for(let i=0;i<2;i++)egg(amber,s*(w+.014),.032,.104+i*.061,.066,.074,.04,.41)
  }
  // Cysts clustered aft; synapse beacon sits proud of these on command strains.
- const cysts=(heavy?0:hive?3:node?2:1)+bit(17)
+ const cysts=(heavy?0:k==='proteus506'?5:hive?3:node?2:1)+bit(17)
  for(let i=0;i<cysts;i++)for(const s of [-1,1]){const z=.112+.056*i,x=s*w*(.969-.077*i);egg(ink,x,.098,z,.087,.096,.047);egg(ruby,x,.135,z,.073,.081,.038,.76)}
  if(hive||(node&&!bit(21))){egg(ink,0,.25,.057,.153,.108,.105);egg(ruby,0,.314,.057,.119,.113,.084,.46);for(const s of [-1,1])for(let j=0;j<(hive?3:1);j++)horn(bone,s,[[.069,.221,.021+.046*j,.041],[.171,.347,.048+.052*j,.028],[.141+.055*j,.451,.089+.051*j,.002]])}
 })}

@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame buildWhy fleetOf musterUnit flightLimit CLASSES POINTS'.split(' '));a.newGame();for(const team of [0,1]){Object.assign(a.G,{scen:'fleet',units:[],ships:[],auto:true});const b={team,list:'crusade13',cmd:true,rank:1,adm:{u:0,s:0},units:[{ships:['chulk96']},{ships:['slaughter']}]};assert(!a.buildWhy(b),a.buildWhy(b));const f=a.fleetOf(b),s=a.musterUnit(f,team,f.units[0]).ships[0];s.off=false;assert.equal(a.flightLimit(team),16);b.adm.u=1;assert(a.buildWhy(b));console.log(s.title,s.hp,s.ld)}await Bun.write('/tmp/current471',JSON.stringify([a.CLASSES,a.POINTS]))

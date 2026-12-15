@@ -11,6 +11,7 @@
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,appendFileSync,mkdirSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
+import {RULES_EPOCH} from './learned/rules-epoch.mjs'
 import {pathToFileURL,fileURLToPath} from 'node:url'
 import {Worker,isMainThread,parentPort,workerData,threadId} from 'node:worker_threads'
 import {SCEN_FAM} from './scenfam.js'
@@ -147,6 +148,7 @@ if(!isMainThread){
     // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
     if(match==='?pool'){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});const ok=[];for(const id of Object.keys(a.LISTS)){let good=true
       for(const t of [0,1]){let d=null;try{d=a.defaultBuild(t,id,true)}catch{}if(!d||a.buildWhy(d)||build(t,id,seed('pool/'+id))===d&&a.buildWhy(d))good=false}if(good)ok.push(id)}return {pool:ok}}
+    if(match==='?build'){a.SCENS.fleet.limit=+(process.env.LIMIT||1000);a.setup({scen:'fleet',atk:0,auto:true});const b=JSON.parse(key);b.team=0;return {why:a.buildWhy(b),def:a.defaultBuild(0,b.list,true)}}   // check a hand-built fleet
     if(match==='?factions')return {factions:Object.fromEntries(Object.entries(a.LISTS).map(([id,L])=>[id,L.fac||(L.side?'chaos':'imperial')]))}
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
     const [L0,L1]=match.split(','),out=[]
@@ -156,7 +158,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       // a sharp opponent flies its own weights (opp: the frozen copy); minds[0] sits at team `side`
       globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
-      a.SCENS.fleet.limit=1000;a.SCENS[scen].limit=1000;a.setup({scen,atk:0,auto:true})
+      a.SCENS.fleet.limit=+(process.env.LIMIT||1000);a.SCENS[scen].limit=+(process.env.LIMIT||1000);a.setup({scen,atk:0,auto:true})
       // scenarios with their own limits muster through the game's random builder: seed it too, so a seed is a seed
       Math.random=seed('muster/'+key)
       const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r):a.defaultBuild(t,id,true)}catch{}
@@ -180,7 +182,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
       if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
-      if(snaps){globalThis.bfgSnap=null;const rec={v:2,code:CODE,key,side,scen:a.G.scen,lists:lists.map(l=>typeof l==='string'?l:l?.list??null),
+      if(snaps){globalThis.bfgSnap=null;const rec={v:2,rules:RULES_EPOCH,code:CODE,key,side,scen:a.G.scen,lists:lists.map(l=>typeof l==='string'?l:l?.list??null),
         minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),snaps}
         appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}
     }

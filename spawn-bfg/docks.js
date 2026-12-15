@@ -243,7 +243,7 @@ async function reinforce(G,team,a){
  if(team===G.atk||G.dockRolled===G.turn)return;
  G.dockRolled=G.turn;
  const rolls=[];
- for(const s of G.ships)if((s.dockStation||s.cls==='nest494'||s.cls==='security489'||s.cls==='dormant490')&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
+ for(const s of G.ships)if((s.dockStation||s.cls==='city496'||s.cls==='nest494'||s.cls==='security489'||s.cls==='dormant490')&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
   const planets=G.dockPlanet?[G.dockPlanet]:a.planets||[];
   const range=p=>Math.hypot(s.x-(p.x??0),s.z-(p.z??0));
   const p=planets.reduce((t,q)=>!t||range(q)<range(t)?q:t,null);

@@ -6,13 +6,13 @@ const cruiser={mars:4,dictator:4},chaos={devastation:4,styx:6,hecate:4},inq={inq
 const profiles={gothic:cruiser,bastion:cruiser,armageddon:cruiser,explorator:{mdictator:4,mdefiant:2},
  crusade:{smstrike:2,vanguard:1},banisher:inq,banishergk:inq,crusade13:chaos,incursion:{devastation:4,styx:6},renegades:chaos,
  expedition:{rtgrandbay:6,rtgcarrier:6,rtbrig:2},corsair:{eclipse:4,hellebore:1},
- kororvesh:{protector:1,emissary:2,hero4:2},merchantfleet:{hero4:2,protector:1,emissary:2},greentide:{terrorship:4,hammer74:4},kabal5:{iron5:6,fiend5:4,burn5:2,scale349:2}};
+ kororvesh:{bast499:2,protector:1,emissary:2,hero4:2},merchantfleet:{bast499:2,hero4:2,protector:1,emissary:2},greentide:{terrorship:4,hammer74:4},kabal5:{iron5:6,fiend5:4,burn5:2,scale349:2}};
 export const options46={
  mineSwap:{cat:'mine',pts:0,name:'Bays → mines',tip:'All bays replaced · Reload Ordnance to rearm'},
  helMine:{cat:'mine',pts:5,name:'Hellebores → mines',tip:'Only Hellebores · no stealth · replaces fighters'},
  phage46:{cat:'mine',pts:0,name:'Phage mines',tip:'Glands share one load · hull hits start fires'}
 };
-export function glands46(c,up){
+export function glands46(c,up){if(c==='proteus506')return 12;
  const extra=2*Number(up.includes('gland2x'))+2*Number(up.includes('gland3x'));
  if(c==='charybdis')return up.includes('carrier5')?8:extra+(up.includes('acid')||up.includes('spine')?0:2)+(up.includes('glands')?2:0);
  if(c==='scylla')return up.includes('spore5')?4:extra+(up.includes('glands')?2:0);

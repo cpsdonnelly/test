@@ -105,12 +105,12 @@ XR | Name | Build | Compared | XR→build
 06:67 | Missile Silo | msilo | 2 | 
 06:73 | Defence Monitor *Escort* | dmon | 6 | 
 06:74 | System Escort | sysesc | 6 | 
-06:75 | Fire Ship *Escort* | - | 0 | 
-06:81 | Escort Carrier | - | 0 | 
-06:82 | Q-Ship *Escort* | - | 0 | 
-06:83 | Heavy Transport *Cruiser* | - | 0 | 
-06:84 | Fast Clipper *Escort* | - | 0 | 
-06:85 | Armed Freighter *Escort* | - | 0 | 
+06:75 | Fire Ship *Escort* | fire503 | 6 | 
+06:81 | Escort Carrier | escort501 | 6 | 
+06:82 | Q-Ship *Escort* | decoy502 | 6 | 
+06:83 | Heavy Transport *Cruiser* | bulk500 | 6 | 
+06:84 | Fast Clipper *Escort* | clip500 | 6 | 
+06:85 | Armed Freighter *Escort* | armed500 | 6 | 
 06:86 | Conventional Transport *Escort* | transport | 5 | 
 06:92 | Blackstone Fortress *Defence* | dormant490 | 4 | 
 06:93 | Activated Blackstone Fortress *Defence* | blackstone | 5 | 
@@ -122,7 +122,7 @@ XR | Name | Build | Compared | XR→build
 07:110 | Havoc Raider *Escort* | havoc | 6 | 
 07:111 | Iconoclast Destroyer *Escort* | iconoclast | 6 | 
 07:117 | The Planet Killer *Battleship* | pk102 | 5 | 
-07:118 | Chaos Space Hulk *Defence* | - | 0 | 
+07:118 | Chaos Space Hulk *Defence* | chulk96 | 5 | 
 07:119 | Scion of Prospero (Thousand Sons) *Battleship* | scion484 | 6 | 
 07:120 | Wage of Sin (Emperor's Children) *Battleship* | wage482 | 6 | 
 07:121 | Terminus Est (Death Guard) *Battleship* | est485 | 5 | 
@@ -200,7 +200,7 @@ XR | Name | Build | Compared | XR→build
 11:160 | Ork Space Hulk *Defence* | levi96 | 5 | 
 11:161 | Ork Rok *Defence* | rok87 | 5 | 
 12:100 | Nicassar Rig *Defence* | rig495 | 4 | 
-12:106 | Kroot Warsphere *Defence* | - | 0 | 
+12:106 | Kroot Warsphere *Defence* | kroot2530 | 5 | 
 12:43 | Explorer Starship *Battleship* | explorer4 | 6 | 
 12:44 | Hero Starship *Cruiser* | hero4 | 6 | 
 12:45 | Merchant Starship *Cruiser* | trader62 | 6 | 
@@ -215,12 +215,12 @@ XR | Name | Build | Compared | XR→build
 12:59 | Courier Transport *Escort* | - | 0 | 
 12:65 | Tau Orbital City *Defence* | city496 | 4 | 
 12:66 | Tau Security Orbital *Defence* | security489 | 4 | 
-12:86 | Stronghold Commerce Vessel *Battleship* | - | 0 | 
-12:87 | Bastion Commerce Vessel *Cruiser* | - | 0 | 
-12:88 | Citadel Commerce Vessel *Cruiser* | - | 0 | 
-12:98 | Nicassar Caravan *Defence* | - | 0 | 
+12:86 | Stronghold Commerce Vessel *Battleship* | strong499 | 6 | 
+12:87 | Bastion Commerce Vessel *Cruiser* | bast499 | 6 | 
+12:88 | Citadel Commerce Vessel *Cruiser* | cit499 | 6 | 
+12:98 | Nicassar Caravan *Defence* | caravan497 | 5 | 
 12:99 | Nicassar Dhow *towed escort* | dhow488 | 6 | 
-13:163 | Proteus Class Hive Ship *Defence* | - | 0 | 
+13:163 | Proteus Class Hive Ship *Defence* | proteus506 | 5 | 
 13:164 | Charybdis Class Hive Ship *Battleship* | charybdis | 5 | price 165→235
 13:170 | Tyranid Bio-Cruiser *Cruiser* | - | 0 | 
 13:176 | Kraken *Escort* | kraken | 4 | price 30→45

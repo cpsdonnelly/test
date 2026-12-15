@@ -1,7 +1,7 @@
 // Saved games (sharpbench SNAP) to training arrays, through learned/features.mjs (learned/DESIGN.md).
 //   node learned/export.mjs <snapsDir> <outDir>
 // Env: PER_GAME (positions sampled per game, default 4; 0 keeps all), CODES (comma-separated game.js fingerprints to
-// keep; default all). Splits are by game, never by position (positions of one game share its result): 90% train, 5%
+// keep; default all). Games from another rules epoch (learned/rules-epoch.mjs) are always refused. Splits are by game, never by position (positions of one game share its result): 90% train, 5%
 // validation, 5% test by a hash of the seed key and seat. HOLD (comma-separated scenarios) moves those scenarios' games
 // to a separate 'holdout' split, to test play on scenarios the network never trained on.
 // Output per split: ents.f16 (ENT_N half floats per entity row), off.u32 (first row of each position, plus the end),
@@ -11,6 +11,7 @@ import { createReadStream, readdirSync, mkdirSync, openSync, writeSync, closeSyn
 import { createGunzip } from 'node:zlib'
 import { createInterface } from 'node:readline'
 import * as F from './features.mjs'
+import { RULES_EPOCH } from './rules-epoch.mjs'
 
 const [src, out] = process.argv.slice(2)
 if (!src || !out) { console.error('usage: node learned/export.mjs <snapsDir> <outDir>'); process.exit(1) }
@@ -52,6 +53,7 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
   for await (const line of lines) {
     if (!line.trim()) continue
     const rec = JSON.parse(line)
+    if (rec.rules !== RULES_EPOCH) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
     const id = rec.key + '/' + rec.side, u = hash('split/' + id) % 100
     const sp = HOLD.includes(rec.scen) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
@@ -65,4 +67,4 @@ for (const s of Object.values(splits)) s.close()
 const meta = { version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD,
   splits: Object.fromEntries(Object.entries(splits).map(([k, s]) => [k, { positions: s.n, rows: s.rows }])), ...stats }
 writeFileSync(out + '/meta.json', JSON.stringify(meta, null, 1))
-console.log(JSON.stringify({ games: stats.games, positions: stats.positions, skipped: stats.skipped, overflow: stats.overflow, splits: meta.splits }))
+console.log(JSON.stringify({ games: stats.games, positions: stats.positions, skipped: stats.skipped, oldRules: stats.oldRules || 0, overflow: stats.overflow, splits: meta.splits }))

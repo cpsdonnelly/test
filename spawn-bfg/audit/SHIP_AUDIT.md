@@ -56,11 +56,11 @@ the campaign rolls).
   5-6 results matched. **Fixed:** result 3-4 cut the hulk's biggest weapon wherever it faced; the rule limits
   gunnery and torpedoes to those facing the attacker (any launch bay may be chosen).
 
-## XR units with no class in the game
+## XR units with no class in the game (corrected 15 Dec)
 
-A name search finds no game class for these 22 XR units (some may exist under another name; check before adding):
-Chaos Space Hulk; Proteus hive ship; Kroot Warsphere; Stronghold, Bastion and Citadel commerce vessels; Courier
-Transport; Ghost Dragon and Ghost Wraith ghostships; Fra'al Battlecruiser and Raider; Stryxis Caravan; Pthuxutl War
-Cruiser; Nekulli Whip; Minefield, Fire Ship, Fast Clipper, Armed Freighter (support assets); Deathseed minefield and
-mine; Spore Field; the generic Tyranid Bio-Cruiser (built as its four strains, which match XR at 130/110/130/100).
-Also hand-checked this pass: Dominus Astra (an Emperor at 365) and the Zzapp Onslaught (FP2 gunz plus a 5+ zzapp gun).
+The first list of 22 was wrong: its name match missed classes Savi already had (Fast Clipper, Armed Freighter,
+Stronghold/Bastion/Citadel commerce vessels, Kroot Warsphere, Fire Ship) and things modelled as upgrades or terrain
+(Ghost Dragon/Wraith ghostships, the Notable Xenos cutters, minefields, Deathseed mines, spore fields). Since added:
+Chaos Space Hulk (Claude, `chulk96`), Proteus (Savi, `proteus506`). Still missing: the Wolf-Pack Pirate Fleet list
+with the Fra'al Battlecruiser and Stryxis Caravan, the Courier Transport, and the Planet Killer as a purchase in the
+13th Black Crusade list. All four are task F in SAVI-TASKS.md.

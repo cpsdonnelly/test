@@ -54,7 +54,7 @@ Two strands are open. **(1) Rules re-review of Savi's code** (the original task 
 - **Spawn world**: `@thepangaean/battlefleet-heretek-s-tactica`, git `https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git`, appId `a06d989a-2b54-4dad-9cfd-0e5d49d76f87`. Almost everything is in `game.js` (about 7,000 long lines); also `victory.js`, `flights.js`, `audit/` (Savi's pass notes, e.g. `audit/pass103.md`, `audit/fleet-learning.md`), `design.md`.
   - A push to `main` reaches the build room only (`@dev`). `spawn publish` puts it in front of players. **Never publish unless asked.** Savi also pushes to main: always `git pull --rebase origin main` before pushing.
 - **This repo (cpsdonnelly/test)** is the workspace/notebook:
-  - `spawn-bfg/`: snapshot of the world at Spawn commit d04b6a9, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
+  - `spawn-bfg/`: snapshot of the world at Spawn commit bc3096d6, plus `spawn-bfg-git-log.txt`. Savi's rule fixes after the review start at b1472fd: `git log b1472fd..origin/main` lists them (mine in between are the sharp AI and bench only).
   - `REVIEW.md`: rules review, phases 1 and 2, plus the owner's decisions. `ML_REVIEW.md`: review of Savi's movement-learning code.
   - `ai-bench/SHARP_AI_HANDOFF.md`: copy of `sharp-ai.md`, the sharp AI handoff for Savi.
   - Refresh the snapshot after each round: `git archive HEAD` of the world into `spawn-bfg/`, plus the log file.
@@ -131,3 +131,11 @@ Savi is cheaper, Claude is smarter: Claude plans and reviews, Savi does the fixe
 - **Hybrid scenario model**: was offered and not yet built. Amounts are multiplicative and switches additive; currently only `bold` and `dfire` are additive.
 - **Sharp AI not yet planned**: scenario-specific plans, deployment order, boarding re-rolls in the odds.
 - **Publishing**: only on the person's word.
+
+
+## 15 Dec, late: units, epoch, support assets
+- Added Chaos Space Hulk `chulk96` (game.js, hulk96() helper), fixed Space Hulk crit facing, patched Savi's Proteus.
+- Old training data deleted here; learned/rules-epoch.mjs stamps games, exporter refuses other epochs. Savi told (task G).
+- Missing XR units corrected in audit/SHIP_AUDIT.md; remaining ones, support assets beyond Savi's 7, transport
+  requirements and the Fall of Ar'Cianr ground-bases answer are Savi's task F. Check F's commits against XR when they land.
+- Still Claude's: rules-check Savi's fixes 1.3-1.13 against XR (1.1/1.2 done), search stage 2, live-game AI plan.

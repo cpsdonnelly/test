@@ -1,0 +1,5 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame buildWhy buildPts musterUnit troop landOrBurn thrustDice critRoll pathFor'.split(' '));a.newGame();let n=0
+for(const list of ['kororvesh','merchantfleet'])for(const team of [0,1])for(let h=6;h<=16;h++){
+Object.assign(a.G,{scen:'assault',atk:team,ap:0,ships:[],units:[],auto:true});const up=h===10?[]:['krootHP'+h];if(h>=10)up.push('reach498','shell498','flak498');const b={list,team,cmd:false,units:[{ships:['kroot2530'],up},{ships:['hero4']}]};assert(!a.buildWhy(b),a.buildWhy(b));assert.equal(a.buildPts(b),325+(h-10)*10+(h>=10?45:0));const s=a.musterUnit({list},team,{ships:[['kroot2530','Sphere']],up}).ships[0];assert.equal(s.hp,h);assert.equal(s.weapons[0].fp,2+h);assert.equal(s.weapons[0].range,h>=10?45:30);assert.equal(a.troop(s,s,h),Math.min(20,h*2));assert.equal(a.thrustDice(s,[s]).length,2);assert.equal(a.critRoll(s,8).extra,1);Object.assign(s,{x:0,z:0,yaw:0,off:false,order:'aaf',aaf:10});assert.equal(a.pathFor(s,1,-1).len,2);await a.landOrBurn(s,false);await a.landOrBurn(s,true);assert.equal(a.G.ap,3);n++}console.log(n)

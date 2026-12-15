@@ -1,0 +1,6 @@
+// The rules epoch of saved games (learned/DESIGN.md). sharpbench stamps it on every saved game, and
+// learned/export.mjs refuses any game from another epoch: a game played under rules since corrected teaches the
+// network the wrong game. BUMP THIS NUMBER IN THE SAME COMMIT AS ANY RULES FIX (damage, orders, scoring, ship stats,
+// points, scenario rules). AI-only changes don't need a bump: the game is the same, only the players differ.
+// 1: 15 Dec 2026, after the review fixes 1.1-1.13, the Space Hulk critical fix and the added XR units.
+export const RULES_EPOCH = 1

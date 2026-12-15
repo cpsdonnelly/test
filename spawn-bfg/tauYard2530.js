@@ -12,6 +12,15 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
  function disc(c,x,y,z,r,h,t=r){g.color(...c);g.cylinder([x,y,z],[x,y+h,z],r,t,lod?10:18)}
  function lit(fn){g.save();g.emissive(...cyan,1.65);fn();g.restore()}
  const sides=[-1,1]
+ if(fit==='Caravan'){
+  egg(tin,0,0,0,.37,.153,.37);disc(ivory,0,.065,0,.271,.124,.19);egg(jade,0,.19,0,.16,.132,.16);lit(()=>disc(cyan,0,-.17,0,.12,.027))
+  for(let i=0;i<10;i++){g.save();g.rotate(0,i*Math.PI/5,0);egg(i%2?jade:ivory,0,.012,-.345,.091,.119,.128);rail(0,.139,-.29,1);g.restore()}return
+ }
+ if(fit==='Commerce'){
+  const big=id==='strong499',mid=id==='bast499';b(night,0,0,0,.41,.29,.87,.06);b(tin,0,.1,.06,.29,.23,.53,.04);b(rust,0,.22,.18,.18,.12,.19,.02)
+  for(const s of sides){drive(s*.134,.414,.073);b(gold,s*.165,0,-.342,.297,.347,.211,.044);b(tin,s*.284,0,.066,.252,.21,.552,.033);for(let i=0;i<(big?6:3);i++){const z=-.146+i*(big?.083:.154);b(rust,s*.397,.023,z,.115,.152,.071);b(night,s*.453,.039,z,.041,.081,.051)}if(mid||big){g.save();g.translate(s*.29,.126,.11);g.rotate(0,-s*Math.PI/2,0);rail(0,.04,0,big?3:2);g.restore();deck(s*.28,.16,-.113,.169)}}
+  if(!mid)lit(()=>pipe(cyan,0,.033,-.466,.049,.06));for(let i=0;i<(big?6:4);i++)pipe(night,(i-(big?2.5:1.5))*.048,.18,-.265,.019,.111);return
+ }
  if(fit==='City'){
   disc(tin,0,-.21,0,.18,.19,.34);disc(night,0,-.02,0,.36,.076);disc(ivory,0,.056,0,.354,.066,.275);disc(jade,0,.122,0,.18,.233,.065);lit(()=>disc(cyan,0,.355,0,.066,.028))
   for(let i=0;i<4;i++){g.save();g.rotate(0,i*Math.PI/2,0);deck(0,0,-.369,.197);g.rotate(0,Math.PI/4,0);egg(gold,0,.009,-.318,.129,.084,.146);rail(0,.132,-.3,3);if(i%2===0)hook(0,-.192);g.restore()}return

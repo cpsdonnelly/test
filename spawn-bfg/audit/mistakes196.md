@@ -143,3 +143,5 @@ Missing six printed venerable Crusade barges; Navy namesakes are not Marine prof
 15 December · XR07 Terminus Est satisfied the flagship filter by hits, changing the auto-select for Chance without supplying its cruiser prerequisites. Regression caught by chance255 after roster expansion. Run this for each newly eligible flagship.
 Hidden Convoy missed the faction transport conversion because its scenario key was absent from the list of capacity missions. Added to the same fixture as assault, strike and tournament Convoy.
 15 Dec · rig495 defaulted to cruiser in initial staged Chance test and was picked without Dhows. Assigned explicit defence category. Both orientations back at 42 passes with four pre-existing warnings.
+15 Dec · system craft thrust initially overrode the Ork Rok’s specific 2D6. Moved the specific exception first and added a regression to the city checks.
+15 Dec · the Surprise Attack defender previously placed only laser platforms after alert ships. Replaced with pre-placement shop. Campaign spire test assumed the first item was always the spire even when Blackstone was affordable. Now tests that exact purchase.

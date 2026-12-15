@@ -197,6 +197,7 @@ crusade13 | slav486 | 400 | 400 | 400 |
 crusade13 | est485 | 420 | 420 | 420 | 
 crusade13 | scion484 | 450 | 450 | 450 | 
 crusade13 | wage482 | 420 | 420 | 420 | 
+crusade13 | chulk96 | 650 | 650 | 650 | 
 crusade13 | despoiler | 390 | 390 | 390 | 
 crusade13 | desolator | 300 | 300 | 300 | 
 crusade13 | repulsive | 230 | 230 | 230 | 
@@ -234,6 +235,12 @@ kororvesh | messenger4 | 50 | 50 | 50 |
 kororvesh | orca4 | 25 | 25 | 25 | 
 kororvesh | dhow488 | 45 | 45 | 45 | 
 kororvesh | rig495 | 20 | 20 | 20 | 4 gravitic hooks · requires four Dhows
+kororvesh | caravan497 | 200 | 200 | 200 | 
+kororvesh | kroot2530 | 145 | 145 | 145 | 
+kororvesh | strong499 | 350 | 350 | 350 | 
+kororvesh | bast499 | 255 | 255 | 255 | 
+kororvesh | cit499 | 185 | 185 | 185 | 
+renegades | chulk96 | 650 | 650 | 650 | 
 renegades | despoiler | 390 | 390 | 390 | 
 renegades | desolator | 300 | 300 | 300 | 
 renegades | repulsive | 230 | 230 | 230 | 
@@ -311,6 +318,11 @@ merchantfleet | castellan | 45 | 45 | 45 |
 merchantfleet | warden5 | 30 | 30 | 30 | 
 merchantfleet | dhow488 | 45 | 45 | 45 | 
 merchantfleet | rig495 | 20 | 20 | 20 | 4 gravitic hooks · requires four Dhows
+merchantfleet | caravan497 | 200 | 200 | 200 | 
+merchantfleet | kroot2530 | 145 | 145 | 145 | 
+merchantfleet | strong499 | 350 | 350 | 350 | 
+merchantfleet | bast499 | 255 | 255 | 255 | 
+merchantfleet | cit499 | 185 | 185 | 185 | 
 craftworld | dragon4 | 270 | 270 | 270 | 
 craftworld | wraith4 | 180 | 180 | 180 | 
 craftworld | hunt4 | 45 | 45 | 45 | 
