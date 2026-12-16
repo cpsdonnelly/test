@@ -28,7 +28,19 @@ const FEAT=['car','esc','lan','spd','rng','tor','prow','pts','ecar','eesc','elan
 // (@) and the enemy faction (!) like every play weight, plus a slope on the points limit (b_x_lim): a context-aware
 // builder learned by the same SPSA run. All 0 = the random builder. Unit kinds: carrier, escort, lance share of its guns,
 // speed, gun range, torpedoes, armoured prow, big (10+ hits), and n (ships it adds per 100 points)
+// How each XR scenario sizes its fleets from the agreed points limit L (14_scenarios.md, Forces). Scenarios not
+// listed have fixed forces and keep the game's own values: clash, bait, parol132, navigate, docks, mach, pelu, and
+// the capacity-sized gauntlet and hidden. [atk, def]
+const half=L=>Math.floor(L/2),same=L=>[L,L]
+const XR_LIMITS={fleet:same,engage:same,escalation:same,iyanden:same,assault:same,domination:same,storm:same,convoy:same,
+  clashline:same,rescue:same,surprise136:same,purge:same,strike:same,
+  raid:L=>[half(L),L],blockade:L=>[half(L),L],ambush:L=>[half(L),L],rear:L=>[half(L),L],
+  daemon131:L=>[half(L),L-100]}          // Chaos: the limit minus 100, plus ten free mines
+// Space Assault, Line Breaker, Alien Intervention and Chance Encounter (L + 250 against L) are "agree a limit" in XR, but the game sizes their extras for
+// 1000 points only (Line Breaker's 651-850 check and five platforms, Space Assault's 850 + station, the 250-point
+// allies, Chance Encounter's fixed starting fleets), so they stay at 1000 until the game scales them (SAVI-TASKS H4)
 const BKIND=['car','esc','lan','spd','rng','tor','prow','big','n'],BUILDW=process.env.BUILD==='1'
+const playDefaults = {...BASE} // b_* are bench-only, never gameplay defaults
 if(BUILDW)for(const k of BKIND){SPACE['b_'+k]=[-2,2];BASE['b_'+k]=0}
 // every base weight, and for each of these a slope per fleet feature (limited to +- its range)
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
@@ -92,7 +104,7 @@ if(!isMainThread){
   globalThis.bfgDbg=process.env.DBG?(...a)=>appendFileSync(process.env.DBG,a.join(' ')+'\n'):(...a)=>process.stderr.write(a.join(' ')+'\n');
   if(process.env.SEARCH){const [C,K,top,z]=process.env.SEARCH.split(',').map(Number);globalThis.bfgSearch={C,K,top:top||3,z:z??1,log:!!process.env.SEARCHLOG}}
   if(mega){
-    if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(BASE).some(k=>BASE[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
+    if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(playDefaults).some(k=>playDefaults[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
   }
   {const miss=Object.keys(a.SCENS).filter(s=>!ALL_SCENS.includes(s));if(miss.length)throw Error('new scenarios not in ALL_SCENS: '+miss.join(' '))}
   const base={...a.SHARP},copy=x=>JSON.parse(JSON.stringify(x))
@@ -105,7 +117,9 @@ if(!isMainThread){
   // the builder's preference for one kind in this game: base + limit slope + scenario x role (+family, sub-family) + factions
   function pref(S,k,team,scen,lim,own,foe){const n='b_'+k,ro=team===a.ATK()?':a':':d',fc=SCEN_FAM[scen]
     return (S[n]||0)+(S[n+'_lim']||0)*(lim-1000)/1000+(S[n+'#'+scen+ro]||0)+(fc?(S[n+'#F'+fc.slice(0,2)+ro]||0)+(S[n+'#S'+fc+ro]||0):0)+(S[n+'@'+own]||0)+(S[n+'!'+foe]||0)}
-  function build(team,id,rand,P){const lim=a.LIMIT_(team);if(!(lim>0))return null;let def;try{def=a.defaultBuild(team,id,true)}catch{return null}const L=a.LISTS[id],tol=Math.max(50,lim*.05);
+  function build(team,id,rand,P){const lim=a.LIMIT_(team);if(!(lim>0)||!a.LISTS[id])return null;let def
+    // the list's own pool, as in a Fleet Battle: the game's defaultBuild only builds a scenario's chosen list at 1000 points or less
+    const before=a.G;try{a.setup({scen:'fleet',auto:true,atk:0});def=a.defaultBuild(team,id,true)}catch{def=null}finally{a.setup(before)}if(!def||def.list!==id)return null;const L=a.LISTS[id],tol=Math.max(50,lim*.05);
     // P (preferences by kind): each pick draws 6 candidate units and takes one by softmax of P . (unit's mean kinds) +
     // P.n x ships per 100 points; no P = uniform, the random builder
     const score=u=>{if(!P)return 0;const ks=u.ships.map(kinds),m=k=>ks.reduce((x,y)=>x+y[k],0)/ks.length,pts=u.ships.reduce((x,c)=>x+(a.LISTS[id].pts?.[c]??a.POINTS[c]??100),0)||1
@@ -181,18 +195,30 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
       // LIMITS="500 750 1000 1500 2000": each seed draws its points limit (scenarios with their own limits keep them)
       const LIM=process.env.LIMITS?+process.env.LIMITS.split(' ')[Math.floor(seed('limit/'+key)()*process.env.LIMITS.split(' ').length)]:+(process.env.LIMIT||1000)
-      a.SCENS.fleet.limit=LIM;a.SCENS[scen].limit=LIM;a.setup({scen,atk:0,auto:true})
+      // points per XR's Forces paragraph: only scenarios that say "agree on a points limit" take the drawn limit L,
+      // split between the sides as that scenario says; scenarios with fixed forces keep them (Cruiser Clash, The Bait, ...)
+      if(!globalThis.bfgLim0)globalThis.bfgLim0=Object.fromEntries(Object.entries(a.SCENS).map(([k,v])=>[k,{limit:v.limit,limits:v.limits&&{...v.limits}}]))
+      for(const [k,v] of Object.entries(globalThis.bfgLim0)){a.SCENS[k].limit=v.limit;if(v.limits)a.SCENS[k].limits={...v.limits}}
+      const rule=XR_LIMITS[scen]
+      if(rule){const [at,df]=rule(LIM);if(a.SCENS[scen].limits)a.SCENS[scen].limits={atk:at,def:df};else a.SCENS[scen].limit=at}
+      a.setup({scen,atk:0,auto:true})
       // scenarios with their own limits muster through the game's random builder: seed it too, so a seed is a seed
       Math.random=seed('muster/'+key)
       // BUILD=1: the tuned side builds with its own preferences, a frozen sharp opponent with the frozen copy's, Normal at random
       const facOf=id=>{const L=a.LISTS[id];return L?.fac||(L?.side?'chaos':'imperial')},ids=[L0,L1]
-      const prefsFor=t=>{if(!BUILDW)return null;const S=t===side?{...base,...(weights||{})}:minds[1]==='sharp'&&opp?{...base,...opp}:null;if(!S)return null
+      const prefsFor=t=>{if(!BUILDW)return null;const own=t===side?minds[0]:minds[1];if(own!=='sharp')return null   // Normal builds at random
+        const S=t===side||!opp?{...base,...(weights||{})}:{...base,...opp}
         return Object.fromEntries(BKIND.map(k=>[k,pref(S,k,t,scen,a.LIMIT_(t),facOf(ids[t]),facOf(ids[1-t]))]))}
-      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch{}
+      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
         // a scenario that fixes a side's faction or points (the muster check refuses the list): that side flies the
         // scenario's own fleet, so every scenario trains, and the list search skips the seed (below)
         if(!(a.LIMIT_(t)>0)){own[t]=true;return {team:t,cmd:false,units:[],adm:null}}   // a side with no points (Pelucidar's Orks arrive by the scenario's own rules)
-        if(!b||(b.team=t,a.buildWhy(b))){b=a.defaultBuild(t,null,true);own[t]=true}if(b.list!==id)own[t]=true;return b}).map(copy);   // the scenario chose this side's fleet (Cruiser Clash's fixed cruisers and the like)
+        if(process.env.LIMDEBUG&&b){b.team=t;const w=a.buildWhy(b);if(w)console.error('WHY',scen,t,id,a.buildPts(b),w)}
+        if(!b||(b.team=t,a.buildWhy(b))){   // the drawn list is not allowed here: build the scenario's own faction at its size
+          const alt=scen==='iyanden'&&t!==a.ATK()?'craftworld':scen==='daemon131'&&t!==a.ATK()?'incursion':t?'incursion':'gothic'
+          let c=null;if(varied&&!(mega&&a.SCENS[scen].limits&&scen!=='assault'))try{c=build(t,alt,r,prefsFor(t));if(c){c.team=t;if(a.buildWhy(c))c=null}}catch{c=null}
+          b=c||a.defaultBuild(t,null,true);own[t]=true}if(b.list!==id)own[t]=true;return b}).map(copy);   // the scenario chose this side's fleet (Cruiser Clash's fixed cruisers and the like)
+      if(process.env.LIMDEBUG)console.error('LIM',scen,LIM,[0,1].map(t=>a.LIMIT_(t)+'/'+a.buildPts(lists[t])+(own[t]?'*':'')+':'+lists[t].list+'<'+[L0,L1][t]).join(' '))
       if(fixed){const f=copy(fixed);f.team=0;if(a.buildWhy(f))return {skip:true};lists[0]=f}if(fixed)lists[0]=copy(fixed);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
       if(mega){for(const [i,b] of lists.entries()){
         const why=a.buildWhy(b);if(why&&!own[i]||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)

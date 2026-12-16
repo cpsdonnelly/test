@@ -632,8 +632,8 @@
  "champR263": {
   "rule": "Aspiring Champion",
   "source": "07:230",
-  "page": "",
-  "precision": "line only"
+  "page": "Imperium 54–61",
+  "precision": "section or multiple"
  },
  "mind457": {
   "rule": "Scylla personal Hive Mind re-rolls",
@@ -805,9 +805,9 @@
  },
  "mineSwap": {
   "rule": "Mine launchers",
-  "source": "01:140;03:175;04:76;09:322;12:154",
-  "page": "",
-  "precision": "line only"
+  "source": "01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167",
+  "page": "Imperium 89–93,17,149,109,126–127,54–61; Xenos 33–34,99–101",
+  "precision": "section or multiple"
  },
  "helMine": {
   "rule": "Hellebore mine option",

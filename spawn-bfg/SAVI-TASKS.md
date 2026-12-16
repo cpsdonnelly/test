@@ -110,6 +110,15 @@ H3. **Armageddon Convoy** (XR 14 line ~430: agreed requirement min 2, defender l
     squadrons of 2+ ships or 2+ capacity, attacker rolls on the random-forces table) - check whether the game has it
     distinct from the Gothic Convoy; if not, add it.
 
+H4. **Scenarios that only work at 1000 points** (16 Dec, Claude). XR says "agree on a points limit" for Space Assault,
+Line Breaker, Alien Intervention and Chance Encounter, then sizes the extras from it. The game builds them for 1000 only:
+Line Breaker's "651-850 pts plus five platforms" check (game.js ~2350; XR: one platform per 200 points or portion,
+counted in the limit), Space Assault's 850 + 150 station, Alien Intervention's 250-point allies (XR: 25% of the limit)
+and Chance Encounter's fixed starting fleets (XR: the limit, attacker +250). Make each follow LIMIT_, then tell Claude:
+the bench's XR_LIMITS table in sharpbench.mjs scales every other "agreed limit" scenario and these join it once fixed.
+Low priority, after the eight rule tasks. Also note for later: the live game lets players set a points limit only in
+Fleet Battle (the 1500 option); XR lets them agree one in most scenarios.
+
 ## I. Claude's check of the Wolf-Pack list (15 Dec)
 
 Correct against XR 05: list contents and points, Fra'al (profile, ponderous, forced disengage when crippled with +1 Ld,
@@ -154,6 +163,12 @@ OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" SCENS=all WI
 
 Restart again (FROM its own ledger) after each priority-1 item and each new scenario family, so the changes train too.
 Add `SNAP=snaps` only once priority 1 is finished (priority 3).
+
+**Points limits (fixed 16 Dec).** The drawn limit applies only where XR says "agree on a points limit", split as each
+scenario says (both sides L; Raiders, Blockade, Ambush, Rearguard L/2 against L; Daemon Blockade L/2 against L-100).
+Fixed-force scenarios keep their sizes: Cruiser Clash, The Bait, Parol's Bait, Navigate the Storm, Destroy the Docks,
+Macharia's End, Pelucidar, the Gauntlet, Hidden Convoy, and the four in H4. `LIMDEBUG=1` prints each side's limit and
+mustered points. The builder now builds the drawn list at any size (the game's defaultBuild only does so up to 1000).
 
 **Points limits and the fleet builder (16 Dec).** `LIMITS="500 750 1000 1500 2000"` makes each seed draw its points
 limit (scenarios with their own limits keep them); the weights see fleet size through the new `pts`/`epts` features.
@@ -301,3 +316,11 @@ the live-game AI design.
 - 16 Dec · A0 review-only: placement543 tests both facing and exclusion, delayed reinforcements and explicit ties; 24 objective tests and 99 grid parses still pass. No queued scenario activated. multi543: 216 planet balances and 628 simulated placements verified across both seats and ordinary/campaign rolls; does not include a saved garrison. Final Mercury reprint verified against title, front unchanged. 40 current epoch updates, convergence not yet testable. Pilot labels retained.
 - 16 Dec · 33 scenario IDs verified, Gauntlet last; 30 distinct wins trigger each staged request, both seats completed, 16 deployments and 120 capacity results. Reran I1/I2/I3, F2/F3, H1/H2 and H3 scripts. Not a Claude sweep or a live receipt. Archived team label v2 sample: 125 records per worker × 4 from sharpRoles1001, 6932 positions, 3631 where pilots differ, zero encoded-label mismatches. Older sharpSnap961 lacks fleet fields; excluded. No new data captured.
 - 16 Dec · score273 fixed for all 30-of-33 subsets × 2 difficulties: 10912 passed. Appended Gauntlet to learned/features.mjs so it no longer maps to Iyanden. 31/31 bench IDs in order. Synthetic shape check only (24 positions, fresh L0 and L2 CPU, worst differences 3.66e-10 and 6.47e-10). Neither a trained net nor adoption evidence. No change to game rules or running tuner.
+- 16 Dec · C, after f38cc6b: fixed BUILD=1 startup by separating play defaults from bench preferences. 51 updates complete in sharp538 (fixed limit protocol). Warm start sharp548 at 510, 3790 carried and 1264 defaults; five limits + builder enabled, no snapshots. Old convergence:
+    {"steps":"459-509","path":0.0288,"net":0.0048,"dir":0.17,"moving":0.004,"signal":0.04}
+    groups: 135 · not settled: common, scenario iyanden:a, scenario iyanden:d, scenario clash:a, scenario clash:d, scenario fleet:a, scenario fleet:d, scenario engage:a, scenario engage:d, scenario raid:a, scenario raid:d, scenario daemon131:a, scenario daemon131:d, scenario blockade:a, scenario blockade:d, scenario chance:a, scenario chance:d, scenario assault:a, scenario assault:d, scenario parol132:a, scenario parol132:d, scenario bait:a, scenario bait:d, scenario navigate:a, scenario navigate:d, scenario domination:a, scenario domination:d, scenario storm:a, scenario storm:d, scenario convoy:a …
+    still moving most: move#F40:d 3.5%, boom#F50:d 3.0%, wear#F90:d 2.8%, edge#F40:d 2.7%, run#F90:a 2.6%, dfire#F90:a 2.6%, cap#S101:a 2.6%, board#F50:a 2.5%
+    NOT SETTLED: keep tuning
+- 16 Dec · garrison546 passes 18 paired worlds with 26 distinct spires and serialized loss checks. 22 priority and related regression scripts passed after f38cc6b. Not independent signoff. No release.
+- 16 Dec · B1: 139/139 printed page or section references; individual ranges still need narrowing. Stock549: 13 raw discrepancies + 31 unmatched aliases passed priced configuration signatures. A0 contacts, decoys, planet wells and belts tested (env550); review only. 99 grids, 45 flags, no newly approved candidates.
+- 16 Dec · sharp551 keeps Clash at its own budget, not the random seed limit. 20 Normal vs Normal control games, Gothic/Incursion Cruiser Clash, 50% ±26.3, VP +1.1 ±4.9. No evidence of a strength improvement. sharp548 initial trial weights carried; keep diagnostics separate. No SNAP.

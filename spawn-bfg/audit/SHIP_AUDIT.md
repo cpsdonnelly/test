@@ -99,7 +99,7 @@ capRoll409 | Elite Captains | 04:98 | Imperium 108 | page
 carrier5 | Charybdis package | 13:206–214 | Xenos 111 | page
 cclaw57 | Bio-Cruiser prow | 13:230 | Xenos 112–113 | section or multiple
 cduct57 | Bio-Cruiser prow | 13:230 | Xenos 112–113 | section or multiple
-champR263 | Aspiring Champion | 07:230 | not stated | line only
+champR263 | Aspiring Champion | 07:230 | Imperium 54–61 | section or multiple
 claw57 | Charybdis prow | 13:206 | Xenos 111 | page
 close396 | Exorcist refit | 01:22 | Imperium 63–88 | section or multiple
 cryp70 | Crypteks | 10:193 | Xenos 51 | page
@@ -166,7 +166,7 @@ mercuryReach257 | Mercury refits | 01:32 | Imperium 63–88 | section or multipl
 mercuryTorp257 | Mercury refits | 01:32 | Imperium 63–88 | section or multiple
 mind457 | Scylla personal Hive Mind re-rolls | 13:279,307 | Xenos 118,120 | section or multiple
 mine5 | Emissary with mine launchers | 12:56,154 | Xenos 77–101; fleet list 99–101 | section or multiple
-mineSwap | Mine launchers | 01:140;03:175;04:76;09:322;12:154 | not stated | line only
+mineSwap | Mine launchers | 01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167 | Imperium 89–93,17,149,109,126–127,54–61; Xenos 33–34,99–101 | section or multiple
 moon73 | Bad Moons | 11:107 | Xenos 56 | page
 moreAA | Overlord extra turrets | 01:34 | Imperium 63–88 | section or multiple
 nek492 | Nekulli Whip | 05:235 | Imperium 110–129 | section or multiple

@@ -1,0 +1,60 @@
+82e75239 Bench: points limits follow each scenario's XR Forces rule; fixed-force scenarios keep their sizes; builder builds the drawn list at any size; Normal sides build at random; task H4
+90261a5c edited invalid552, parts531 and validate552
+75d59289 edited status550
+35d7eb82 edited SAVI TASKS and mistakes196
+fde717a2 edited sharpbench
+a6480cd5 edited SAVI TASKS and status550
+574f6668 edited stock549
+d5d156e7 edited env550, environment550 and parts531
+5b68d38d edited stock549
+d5986c61 edited SHIP AUDIT, alias526 and upgrade index
+ee337c47 edited SAVI TASKS
+52680232 edited garrison546
+0020e55b edited sharpbench
+f38cc6b2 Bench: per-seed points limits (LIMITS), fleet-size features, context-aware fleet builder preferences tuned by SPSA (BUILD=1); Claude checks every booklet scenario
+015611e4 refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+c9aec78a edited garrison546
+0ff321db edited garrison546
+5ebdb076 edited garrison546
+37f86ce9 edited garrison546
+fa0433a5 edited status544
+e94b3bd5 edited garrison546
+f6b4b935 edited SAVI TASKS and mistakes196
+c9c76543 edited schema545 and features
+2fac173a edited score273
+2a27d151 edited SAVI TASKS and defences504
+370efd66 edited oracle544
+83930d5d edited status544
+df7d75b9 edited SAVI TASKS
+47c6a8c7 edited placement543 and parts531
+1e90dcc5 edited multi543
+17b3b218 edited SAVI TASKS and mistakes196
+4b67bb1b edited ships vs xr
+cd33ad02 edited SHIP AUDIT, alias526 and blueprint questions
+1183d8a0 edited convoy541
+b30af0a7 edited alias526 and upgrade index
+293ed696 edited SAVI TASKS
+b4ae452e the turn dial and movement log follow the battle limit you chose
+37cda56a edited cadia540
+cd8d4823 edited architecture
+a10ac7a5 edited SAVI TASKS, mistakes196, zone537, design, game and rules epoch
+659a8bf6 edited zone537, design, game and rules epoch
+0ec54e6e edited SAVI TASKS
+ab6b6d8b edited fixed536, design and game
+72ab3178 edited SAVI TASKS
+a274d273 edited cadia536
+4319fe62 edited coverage532, evidence535 and codes
+193d8863 edited SAVI TASKS and summary531
+56acce53 edited evidence535 and review535
+4b7c6293 edited regression534
+429e83bf edited mistakes196 and game
+4e1acd24 edited chance255
+14bf9189 edited min533
+7392b04d edited SAVI TASKS and summary531
+194e4289 edited verify532
+9af7595c edited parts531
+328fda1e edited SAVI TASKS and coverage532
+21c6c0f8 edited parts531
+fb3eb489 edited summary531
+ab369f0c edited 049 wr the corpse, report, check and illustrations529
+6b947900 edited 035 wr nest raid, report, check, illustrations529 and maps529

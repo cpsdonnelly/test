@@ -16,6 +16,8 @@ tag('screen472','02:123','Improved defences');tag('rtfish','05:99','Man O’ War
 tag('mind457 pair457','13:279,307','Scylla personal Hive Mind re-rolls','Xenos 118,120')
 for ids,page in [('alpha456','Xenos 118'),('screen472','Imperium 17'),('cryp70 crypRoll70','Xenos 51'),('karrier72','Xenos 73'),('goff73 sun73 moon73 skull73 axe73 snake73','Xenos 56'),('grab78 zzP70 zzS70','Xenos 54'),('kboss','Xenos 55'),('warp283 warpGC283 warpBB283','Imperium 21–22'),('cutters421','Imperium 99–101'),('mine5','Xenos 77–101; fleet list 99–101'),('helMine','MMS 3–28; Xenos 33–34'),('fish280 link280 drive280','Imperium 63–88; 23–53')]:
  for id in ids.split():ref[id]['page']=page
+tag("champR263","07:230","Aspiring Champion","Imperium 54–61")
+tag("mineSwap","01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167","Mine launchers","Imperium 89–93,17,149,109,126–127,54–61; Xenos 33–34,99–101")
 import glob,pathlib
 for row in ref.values():
  if not row['page']:
