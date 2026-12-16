@@ -106,7 +106,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {craftSaves,rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   // SEARCH=C,K[,top[,z]]: the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -187,8 +187,15 @@ if(!isMainThread){
   const PLAIN_W=new Set(['name','fp','range','lance','mount','bays','loaded','torp','speed','arc','arcs','min','kind'])
   const snapshot=team=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
    return {turn:a.G.turn,max:a.maxTurns(),after:team,vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
-    mines:(a.G.mines||[]).map(m=>({team:m.team,x:r1(m.x),z:r1(m.z)})),salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw)})),
-    waves:(a.G.waves||[]).map(w=>({team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?w.sq.map(q=>q.kind??q).join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null}))}}
+    mines:(a.G.mines||[]).map(m=>({team:m.team,x:r1(m.x),z:r1(m.z),kind:m.kind??null,fid:sid(m.from),flags:flagsOf(m)})),
+    salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw),fid:sid(v.from),fids:(v.parts||[]).map(q=>sid(q?.carrier18||q?.from)).filter(i=>i!=null),flags:flagsOf(v)})),
+    waves:(a.G.waves||[]).map(w=>{const sq=Array.isArray(w.sq)?w.sq.map(q=>q.kind??q):[],src=i=>w.parts?.[i]?.carrier18||w.from
+     return {team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?sq.join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null,
+      fids:sq.map((k,i)=>sid(src(i))),saves:sq.map((k,i)=>a.craftSaves(k,src(i),w.parts?.[i]).save),used:(w.saved||[]).filter(Boolean).length,flags:flagsOf(w)}})}}
+  // every ordnance piece names the ship(s) that launched it (their faction, list and weapon rules are in rec.fleet), the
+  // save each craft gets (the game's own craftSaves) and its true boolean fields, so new rules reach the data unnamed
+  const sid=o=>{const i=o?a.G.ships.indexOf(o):-1;return i<0?null:i}
+  const flagsOf=o=>Object.keys(o).filter(k=>o[k]===true).sort()
   let weightsTag=null
   async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)

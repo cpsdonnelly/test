@@ -60,6 +60,9 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
     if (rec.key?.startsWith('control922/')) { stats.controls=(stats.controls||0)+1; continue }
     if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
+    // recordings from before ordnance carried its launchers, saves and flags (feature version 9) would show every salvo,
+    // wave and mine as factionless with no saves: leave them out rather than teach that
+    if(rec.snaps.some(s=>s.salvos.some(v=>!('fids' in v))||s.waves.some(w=>!('saves' in w))||(s.mines||[]).some(m=>!('flags' in m)))){stats.skipped++;continue}
     if(rec.rules>=27&&(rec.snaps.some(s=>!Array.isArray(s.mines))||Object.values(rec.fleet).some(s=>s.weapons.some(w=>!Array.isArray(w.tr))))){stats.skipped++;continue}
     if(rec.rules>=27&&rec.bench!==575)throw Error('missing paired budget validation '+rec.key)
     if(rec.rules>=27&&(!rec.caps?.length||!rec.muster?.length||![0,1].every(i=>Number.isFinite(rec.muster[i])&&rec.muster[i]<=rec.caps[i]&&(rec.muster[i]>0||rec.scen==='pelu'&&i===0))))throw Error('invalid paired budget '+rec.key)

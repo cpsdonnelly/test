@@ -5,11 +5,20 @@ export const hawk=s=>!!s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!==
 export const flightRank=(k,s)=>!intercepts(k,s)?2:k==='F'&&!hawk(s)?0:1;
 export const mms=(k,s)=>k==='F'&&(s?.faction==='eldar'||s?.shadow5||s?.faction==='darkeldar');
 // A second hostile wave renews the MMS save, not the marker's movement.
+// Which resilient saves a craft has: its own kind's (native), Superior Pilots (ace), Excellent Pilots (trained) and the
+// Eldar/Dark Eldar fighters' MMS. save is the D6 score that saves it (0: none). Used by interceptLoss and by the
+// training snapshots, so the learned evaluation sees the same rule the game rolls.
+export function craftSaves(k,src,part){
+  const f=src?.faction
+  const ace=!!((part?.combinedAce356??src?.ups?.includes('ace'))&&['F','B','O','T'].includes(k)),trained=!!(k==='F'&&src?.ups?.includes('pilots'))
+  const native=!!(src?.impaler5||k==='G'||src?.storm270||src?.hawk34||f==='marines'&&src?.cls!=='va480'||f==='tau'&&(k==='B'||k==='T')||(f==='eldar'||f==='darkeldar')&&k==='F')
+  const any=native||ace||trained||mms(k,src)
+  return {ace,trained,native,mms:!!mms(k,src),save:any?(native&&ace?3:4):0}
+}
 export function interceptLoss(w,i,key,d6,foe){
   const k=w.sq[i], src=w.parts?.[i]?.carrier18||w.from, f=src?.faction;
   if(w.saveKey!==key){w.saveKey=key;w.saved=[]}
-  const ace=(w.parts?.[i]?.combinedAce356??src?.ups?.includes('ace'))&&['F','B','O','T'].includes(k),trained=k==='F'&&src?.ups?.includes('pilots');
-  const native=(src?.impaler5||k==='G'||src?.storm270||src?.hawk34||f==='marines'&&src?.cls!=='va480'||f==='tau'&&(k==='B'||k==='T')||(f==='eldar'||f==='darkeldar')&&k==='F');
+  const {ace,trained,native}=craftSaves(k,src,w.parts?.[i]);
   let available=!w.saved[i];
   if(mms(k,src)){
     const part=w.parts?.[i]||w;

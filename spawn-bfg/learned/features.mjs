@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 9   // 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 10   // 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -80,6 +80,25 @@ function arcSets(st) {
   return [...fp.map(v => v / 20), ...ln.map(v => v / 6)]
 }
 
+// Ordnance rows (salvos, waves, mines). The same marker behaves differently by who launched it, so each row carries,
+// in the slots after its geometry and craft kinds: the launching ships' factions (a wave from several carriers averages
+// them), the special rules on their launching weapons (TRAITS), each craft's resilient save from the game's own
+// craftSaves (4+, 3+, and how many saves are already spent this interception), the piece's true flags, and its salvo or
+// mine kind. Kind and flag lists only grow at the end; anything unlisted goes in each list's last slot
+export const SALVO_KINDS = ['standard', 'boarding', 'missile', 'seeking', 'barrage', 'melta', 'phage', 'leech', 'mds', 'spores', 'sb', 'nova', 'torp']
+export const MINE_KINDS = ['mines', 'orbmine', 'daemon', 'seed', 'seeds']
+export const ORD_FLAGS = ['fastRide', 'release', 'bought', 'immune', 'low', 'fresh']
+const ORD_AT = GEO_N + CRAFT_KINDS.length + 1
+function ordnance(r, rec, fids, weapon, o) {
+  const src = (fids || []).filter(i => i != null).map(i => rec.fleet[i]).filter(Boolean), fac = Array(FACS.length + 1).fill(0)
+  for (const st of src) { const h = hot(FACS, st.fac); h.forEach((v, i) => { fac[i] += v / src.length }) }
+  const tr = many(TRAITS, src.flatMap(st => (st.weapons || []).filter(w => !weapon || w[weapon]).flatMap(w => w.tr || [])))
+  const sv = o.saves || [], saves = [sv.filter(v => v === 4).length / 8, sv.filter(v => v === 3).length / 8, (o.used || 0) / 8]
+  const isMine = weapon === null, kind = hot(SALVO_KINDS, isMine ? 'x' : o.kind ?? 'standard'), mine = hot(MINE_KINDS, isMine ? o.kind ?? 'mines' : 'x')
+  if (!isMine) mine.fill(0); if (isMine || weapon === 'bays') kind.fill(0)
+  ;[...fac, ...tr, ...saves, ...many(ORD_FLAGS, o.flags), ...kind, ...mine].forEach((v, i) => { r[ORD_AT + i] = v })
+}
+
 function shipRow(rec, snap, q, p, totalPts) {
   const st = rec.fleet[q.id] || {}, [x, z, yaw] = view(p, q.x, q.z, q.yaw), g = guns(st), mates = q.unit >= 0 ? snap.ships.filter(o => o.unit === q.unit && !o.dead && !o.out).length : 1
   const torp = (st.weapons || []).reduce((n, w) => n + (w.torp || 0), 0), bays = (st.weapons || []).reduce((n, w) => n + (w.bays || 0), 0)
@@ -95,6 +114,8 @@ function shipRow(rec, snap, q, p, totalPts) {
 export const TRAITS = ['nova', 'warp', 'bio', 'pulsar', 'bomb', 'phantom290', 'phantom338', 'imp290', 'fpD', 'fpNear', 'randomBay', 'random63',
   'extra63', 'i304', 'closing', 'allround', 'wide120', 'decks45', 'ether509', 'beam499', 'dual74', 'whip', 'zz70', 'zzBase73', 'cutters', 'pulse']
 const SHIP_N = GEO_N + 10 + 7 + 2 + ORDERS.length + 1 + CRITS.length + 1 + FACS.length + 1 + KINDS.length + 1 + TRAITS.length + 1 + 2 * (ARC_SETS.length + 1)
+const ORD_N = FACS.length + 1 + TRAITS.length + 1 + 3 + ORD_FLAGS.length + 1 + SALVO_KINDS.length + 1 + MINE_KINDS.length + 1
+if (ORD_AT + ORD_N > SHIP_N) throw Error('ordnance slots overflow the row')
 export const ENT_N = SHIP_N + 4                           // the widest row (ships) plus four slots other types use
 
 function pad(row) { while (row.length < ENT_N) row.push(0); return row }
@@ -118,16 +139,16 @@ export function openingPoints(rec) {
 export function encode(rec, k) {
   const snap = rec.snaps[k], p = 1 - snap.after, points = openingPoints(rec), totalPts = Math.max(1, points[0] + points[1]), ents = []
   for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
-  for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
+  for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); ordnance(r, rec, v.fids?.length ? v.fids : [v.fid], 'torp', v); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
   // a wave's craft by kind (game.js CRAFT: F fighter, B bomber, A assault boat, T torpedo bomber, O fighta-bommer, G gun-
   // cutter), each count / 8 in the slots after the geometry, which ships use for other things: the type column says which.
   // A fighter removes a whole torpedo salvo but only one bomber, so what a wave holds matters, not just how many
   for (const w of snap.waves) {
     const [x, z] = view(p, w.x, w.z, 0), r = blank(T_WAVE, w.team === p ? 1 : 0, x, z, 0), ks = w.sq ? String(w.sq).split(',') : []
     CRAFT_KINDS.forEach((k, i) => { r[GEO_N + i] = ks.filter(c => c === k).length / 8 }); r[GEO_N + CRAFT_KINDS.length] = ks.filter(c => !CRAFT_KINDS.includes(c)).length / 8
-    r.push((w.n || ks.length || 1) / 8, 0, 0, 0); ents.push(pad(r))
+    ordnance(r, rec, w.fids, 'bays', w); r.push((w.n || ks.length || 1) / 8, 0, 0, 0); ents.push(pad(r))
   }
-  for (const m of snap.mines || []) { const [x, z] = view(p, m.x, m.z, 0); ents.push(pad(blank(T_MINE, m.team === p ? 1 : 0, x, z, 0))) }
+  for (const m of snap.mines || []) { const [x, z] = view(p, m.x, m.z, 0), r = blank(T_MINE, m.team === p ? 1 : 0, x, z, 0); ordnance(r, rec, [m.fid], null, m); ents.push(pad(r)) }
   for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
   for (const t of rec.terrain) {
     const [x, z, rot] = view(p, t.x, t.z, t.rot ?? 0), r = blank(T_TERRAIN, 0, x, z, rot)

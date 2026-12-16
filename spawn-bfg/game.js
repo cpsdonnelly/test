@@ -27,7 +27,7 @@ import { dock } from "./docks.js";
 import {options46,fee46,allowed46,limit46} from "./mineFits.js";
 import { charter67,claim67,score67,pull67,port65,portPoints65,divides63,return63,missions, missionZones, prepMission, addFreight, cargoReport, missionExit } from "./missions.js";
 import {helm, panel, course, trimHeading, newBearing, doubleDial} from "./helm.js";
-import {intercepts,flySpeed,interceptLoss,stalled,sortie,hawk,flightRank,mms} from "./flights.js";
+import {intercepts,flySpeed,interceptLoss,stalled,sortie,hawk,flightRank,mms,craftSaves} from "./flights.js";
 // BATTLEFLEET: a top-down fleet battle after Battlefleet Gothic (the creator's BFG:XR simulator: its gunnery table,
 // its turn sequence, its movement, squadron and deployment rules). You command a 1000-point Imperial fleet; a
 // 1000-point Chaos fleet comes out of a warp rift against you, played by the table's own mind. Both admirals roll
