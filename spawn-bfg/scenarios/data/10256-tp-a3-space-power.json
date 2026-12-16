@@ -48,7 +48,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "755 · use 30cm long edges pending clarification of ambiguous diagonal 45cm drawing; 3 pieces each. Strictly smaller by ship cost, preset greedy, optional custom. Markers at start of own turn, inbound facing, free placement then normal move. Blocked retry next turn. Redemption attributed to damage source crossing threshold; review delayed damage, ordnance and AA. Existing destroyed ship bonus unchanged."
  ],
  "code_rules": [
   "folio619"

@@ -39,13 +39,13 @@
  "roster": "Tau (Garit's shuttle) vs Tau (Barracudas)",
  "rulebook": "XR",
  "rulings": [
-  "Build test: top belt contact wins, each movement including first brings D3 independent random entries, all-round markers, one unsaved hit removes.",
   "Claude ruling R-1",
   "Claude ruling R-2",
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "756 · Empire Tau rolls D3 at each movement phase including both sides turn one; one random non-belt edge per group. Test: all-round markers, one die each, one unsaved hit removes, leading edge contact wins."
  ],
  "code_rules": [
   "folio619"

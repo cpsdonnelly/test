@@ -708,3 +708,5 @@ How, when the time comes:
    cpsdonnelly/test is public. Do not work from memory of these books.
 5. Tuning and the learned evaluation pick the new set up through its `b:` key; it needs its own share of training games.
 754 · Road to Hell A2 pack setup, central control, secondary grades and Hard objective built. See guesses; source review and batch checks open.
+755 · A3 stratagems, reserves, secondary grades and pack scoring built for review. Diagonal map unresolved. Pilot labels and batch checks retained.
+756 · Review 1 corrections and labels saved across five records. Creator Ly’tan ruling retained. Full jinx damage-source audit and Phase II still open.

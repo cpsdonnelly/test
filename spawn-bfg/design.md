@@ -965,3 +965,5 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 752 A1/B2 fleet validation now requires at least one cruiser-family or battleship profile per fleet, not escorts alone.
 2026-12-16 · 753 A1 tournament clock 120/150 minutes selected before deployment. Watch defaults 120. B2 fixed 120.
 2026-12-16 · A2 Road to Hell now uses pack setup and BP. Score each surviving non-crippled ship within 20cm of central rift at finish only; three secondary grades separate. Test interpretations 754.
+2026-12-16 · 755 A3 pack setup and stratagems. All now, or smaller force arriving T3 via two markers, or larger T4 via four. Place markers the preceding turn. Printed p6, provisional details logged.
+2026-12-16 · 756 Claude review 1: Garit arrivals now share a random edge per wave instead of independent edges. Preserve creator 6+ ordnance ruling over contrary reviewer suggestion. Shuttle exit short loses; Claw neutral Tyranid withdrawal draw provisional.

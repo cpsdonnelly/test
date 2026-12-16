@@ -4,7 +4,13 @@ The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review 
 
 The person's preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence. Cost matters: you're more expensive than Savi, so do the thinking and leave long batch runs to Savi.
 
-## 16 Dec, final session (newest)
+## 16 Dec, batch review part 2 (newest)
+
+- Spawn main has audit/claude-batch-review-2.md: rulings on the rest of savi-guesses.md that the extracts cover (Warp Rift 32, Mission One to Nine, Stolen Goods, Gauntlet, Privateer I and II, Convoy 45, BBGM fleet engagement, Manna, Supply Run, Road to Hell). Sixteen rule-changing fixes are listed at the end.
+- Savi's 753 claim of a 2 or 2.5 hour clock on A1 is wrong: A1 has eight turns and no clock.
+- Not yet checked: the Savi build itself (the fixes are asked, not verified), the Lar'shi side in Mission One, the pack's page 2 (cruiser requirement, Appendix II), and the Warp Rift 32 attacker method.
+
+## 16 Dec, final session
 
 - Spawn main is at 7aa1b79a (Claude batch review part 1, audit/claude-batch-review-1.md). Nothing published.
 - Reviewed so far: The Lost Tale (709), Garit's Escape (141), Light and Darkness (703), Into the Claw (720), Mission Nine partly. Fixes asked of Savi: 709 items 1 and 7, 141 item 1 (one edge per Barracuda group, printed text says one edge), 720 item 3 (contact-lost rule is not in the text).
