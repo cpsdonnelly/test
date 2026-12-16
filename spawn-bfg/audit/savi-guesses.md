@@ -68,3 +68,5 @@ These are the implementations to verify, **not** a claim that every detail below
 741 · WR32 interpretation: shuffled private numbering stays fixed; owner chooses placement order, not forced ascending. AI keeps shuffled order.
 742 · WR32 owner chooses compact, abreast or column on reveal if room. Preset geometry, folded ranks and stem measurement are implementation choices. Packed fallback needs review.
 743 · WR32 crowded reveal: retry compact ranks on shifted grids. No fit keeps marker, retries at owner turn and after drift; retains forced surprise. Provisional timing, not printed.
+744 · B2/A1: 1250 option, medium planet for A1, XR gravity by base overlap, A1 50cm by stems from centre, shipPts including commander frozen on qualification, retained if later lost. B2 requires uncrippled throughout. Check carryover orders and nonstandard movement.
+745 · tournament attack roll interpreted as D6 + standard fleet attack rating, reroll equal totals; AI prefers deploying second. Check pack exceptions.

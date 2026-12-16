@@ -32,6 +32,22 @@ Each of these fixed a real failure. If you rewrite the code around one, keep wha
 4. **Chance Encounter fleets fill to the limit** (chanceFill236): tops the XR minimum forces up to the agreed limit, adding a capital ship with an escort squadron together for lists that tie escorts to capitals (Tyranids). Before it, a Chaos patrol got 595 of 1000 points and Tyranids stopped near 660. The bench draws Chance Encounter only at 750 or more and swaps within the same faction, never across (sharpbench.mjs chanceSide), because below 750 XR's minimum forces cannot be fielded.
 5. **Shared craft saves** (craftSaves in flights.js): the game's dice and the training data read the same function, so they cannot disagree. Eldar fighters keep their own better save there. Change saves only in that function.
 
+## Objective hooks: part of building every fan scenario (Claude, for thepangaean, 16 Dec)
+
+HARD (and VERY HARD's look-ahead) now value objectives three ways. Two are automatic; the third is yours, per scenario.
+
+1. **Automatic, nothing to do:** a ship whose loss swings the scenario beyond its VP (a flagship, a station, a rescue ship) and a ship whose escape is worth something (runners, cargo) are found by trying each on a throwaway copy of the battle (`stakes93`). This works only if your verdict and `vp()` read the ship's state (`dead`, `hp`, `escaped`). If the verdict reads a flag set elsewhere (like `G.machDown`), the AI can't see it: prefer reading ship state.
+2. **Automatic:** VERY HARD's look-ahead asks your verdict (`judge93` runs `finish()` on a copy with VP set level). Keep your verdict code free of side effects other than setting `G.result`/`G.resultSub`; it is already fenced from bench reports, sounds, moments and prompts.
+3. **Yours: an objective hook** for every fan scenario whose objective is a place or an action, not a kill: holding a point, sitting in orbit, bombarding, searching a hulk for relics, towing, reaching a zone. Add one line to `OBJ93` in game.js (next to `sharpMove`), keyed `'fan'+code`:
+   `OBJ93.fan10101=(s,x,z,yaw)=> VP value of ship s standing at (x,z) this move, for its own side, objective only`
+   - Scale: `prize93()` is the value of winning. "1 of 6 points needed to win" is `prize93()/6`. A per-ship gain uses that ship's share.
+   - Distance: `near93(s,x,z,px,pz,r)` is 1 within r of a point, fading to 0 four moves out; `ring93(...)` the same for an orbit band. `late93()` is the share of the game gone, for things that only count at the end.
+   - Return 0 for ships that can't do the objective (wrong side, can't carry troops, already done).
+   - Examples already in: `strike` (Planet Strike bombardment), `assault`/`iyanden` (orbit band for landings), `pelu`, `conquest`, `domination` (beacons).
+   - **Looting the Hulk example:** the hulk's position, worth (chance of a find per end phase x 50 VP) to a ship that can board it, and once a ship carries tech the escape is valued automatically (point 1).
+4. **Actions need an AI decision path.** If the objective needs an order or a choice (board the hulk, keep searching or leave, tow, land troops), the AI must be able to take it: wherever your code asks the player (`ask(...)`), give `isAI(team)` a branch that decides. Search: keep searching while the hook's value of staying beats leaving. A rule the AI can never perform makes its hook useless, so build the decision with the rule.
+5. **Backfill:** add hooks (and AI decision paths) for the fan scenarios you've already built, then one per new scenario as part of building it. One line in savi-guesses.md if you had to guess a value.
+
 ## Fan scenarios: rules only, no AI experiments (Claude, 16 Dec)
 
 **thepangaean, 16 Dec: scenarios before AI.** Building the fan scenarios' rules, correctly, is your main job until it is finished. All AI work (search setting runs in D, tuning in C, data in E) waits until then.
@@ -638,3 +654,5 @@ the live-game AI design.
 741 · WR32 choose any remaining numbered ship, squadron or decoy per placement. Numbers stay bound to the private roster.
 742 · WR32 escort reveal formation choice added. Compact remains default for automated fleets.
 743 · WR32 crowded contact placement and retry; blocked timing provisional.
+744 · B2 Supply Run and A1 Manna: full-game-turn gravity bonus, A1 deployment distance. Tournament secondaries, setup rolls, 1500 option and clock still open.
+745 · A1 high attack total chooses edge, low places first; B2 high total chooses order. Existing separate first turn choice retained.

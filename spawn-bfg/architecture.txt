@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2901,
-  "updatedAt": "2026-12-16T15:09:48.752Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local fleets, combat, setup, AI and interface; ship renderers, rule helpers, records and awards support it. Fan scenario 191 now supports stealth contacts and optional Picket craft deployment; Sharp AI rollouts price ships by both VP and scenario-verdict stakes.",
+  "basedOnSpecVersion": 2905,
+  "updatedAt": "2026-12-16T15:17:17.230Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local fleets, combat, setup, AI and interface; ship renderers, rule helpers, records and awards support it. Fan scenario 191 handles stealth contacts and optional Picket craft deployment; fan records 10 and 17 describe 1250-point gravity-well objectives, while Sharp AI rollouts price ships by VP and scenario-verdict stakes.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -42,7 +42,7 @@
     "`game.js` - Conquest scores intact ships orbiting the planet; Head of the Snake assigns flagship, command shock and opposing flagship VP bonus; Haven/Tormentor ships carry installation, damage and mooring state",
     "`game.js` - campaign service/refit records and Tyranid adaptation/squadron state; `G.campaignReport181` and `brood173` stay attached to campaign hull records",
     "`game.js` - convoy cargo scoring and treasure reveal/haul (`G.treasure`, `G.revealed167`); `G.hard193` selects opponent-only Hard AI; `G.opening363` snapshots starting fleet material; Aspect ships store `legend443` reroll state",
-    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` sets convoy capacity and `G.manifest690` stores cargo/transport records; `G.fog685` and entry state drive contact deployments",
+    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` sets convoy capacity and `G.manifest690` stores cargo/transport records; `G.fog685` and entry…",
     "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario limits feed platforms, allied wings and station defence",
     "`breaker.js` - Line Breaker platform setup, line deployment spots and `G.barrierCount553`/result count; platform count comes from attack fleet points limit",
     "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`) and optional Picket craft deployment; fan10136, fan30502 and fan70101 keep their bespoke state here"
@@ -59,7 +59,8 @@
     "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing the new ordnance fields are skipped by `learned/export.mjs`",
     "`game.js` `stakes93()` simulates cripple/destroy verdict changes and `sharpVP` adds weighted stakes; `sharpbench.mjs` exposes the matching `stake` weight and `SEARCH` objective-weight option for Sharp rollouts",
     "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI",
-    "`fan678.js` record 191 → `game.js` role/plans setup, `zones728`, stealth `G.hidden733` contact placement/reveal/sensor handling and optional Picket `airTurn740`/`screen732`; fan outcomes apply a >10% VP lead threshold with threshold ties drawing"
+    "`fan678.js` record 191 → `game.js` role/plans setup, `zones728`, stealth `G.hidden733` contact placement/reveal/sensor handling and optional Picket `airTurn740`/`screen732`; fan outcomes apply a >10% VP lead threshold with threshold ties draw",
+    "`fan678.js` records 10 (Manna from the Heaven) and 17 (B2 Supply Run) set 1250-point limits and gravity-well objective text; `game.js` reads these fan records for scenario setup and sends their outcomes through `outcome680`"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -79,10 +80,10 @@
   "migrationNotes": [
     "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 x 120 cm, half-extents 9m × 6m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`. Tactical record 63 draws a ring centered on its xy position with radius z.",
-    "Fan records in `fan678.js` select scenario table and scoring; bespoke IDs include 10001/record 190, 10002/191, 10136/142, 10501/135, 70511/136, 70101/153, 30502/148 and other numbered record families.",
+    "`fan678.js` records 10 and 17 override both fleet limits to 1250 and put gravity-well objective details in `rule680`; `outcome680` has no scenario-specific branch for these IDs.",
     "Standard deployment zones use the 180 × 120 cm table; usual edge depth is 30 cm. Fan contact scenarios use `G.entry685` for defender entry; hidden markers reveal within 30 cm, and turn-two convoy reserves use their recorded entry setup.",
     "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`.",
-    "Fan10002 role selection precedes secret plans in `G.plans728`/`G.yaw728`; stealth contacts are shuffled numbered deployment cards with optional decoys and can drift/reveal/scan, while Picket craft launch uses a whole alternating deployment and empties all team bays. Record 191's win lead is >10% of scenario VP; ties at threshold draw."
+    "Fan10002 role selection precedes secret plans in `G.plans728`/`G.yaw728`; stealth contacts are shuffled numbered deployment cards with optional decoys and can drift/reveal/scan, while Picket craft launch uses a whole alternating deployment…"
   ],
-  "basedOnManifest": "e31407d7cb5dbc2e51d12730baeb5dd573900fb9e5e49aa56ebcbe71e5fd1526"
+  "basedOnManifest": "1edf6de26ab294249d1f486fe9de144e341b7109b6c8c3901e7721b21e838ac9"
 }

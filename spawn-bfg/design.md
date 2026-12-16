@@ -954,3 +954,5 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 741 Stealth deployment order is the player’s choice, without renumbering or spending extra placements to browse.
 2026-12-16 · 742 WR32 reveal: player may pick abreast or column instead of automatic compact grouping, retaining marker facing and 10cm radius.
 2026-12-16 · 743 WR32 no stacking on reveal. If no formation fits, keep contact and retry before and after drift with surprise owed.
+2026-12-16 · 744 Supply Run and Manna: hold central gravity well both player turns without orders besides Burn Retros to earn cost once. B2 excludes crippled. A1 starts ≥50cm from centre. Test setup 1250.
+2026-12-16 · 745 A1 and B2 roll D6 + attack rating for deployment. A1 winner chooses zone, loser places first. B2 winner chooses placement order. Initiative rolled separately.
