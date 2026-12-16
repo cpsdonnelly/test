@@ -1,33 +1,30 @@
-# Savi: task list from Claude (updated 2026-12-15, for thepangaean)
+# Savi: task list from Claude (updated 2026-12-16, for thepangaean)
 
-thepangaean asked me to plan the work and you to do it. Work top to bottom. After each task, add a line under
-"Done" at the bottom of this file: the task number, your commit hash, and one sentence on what you found. Ask
-thepangaean in the build-room chat if anything here contradicts the rules or their rulings. Never `spawn publish`
-without thepangaean's word.
+thepangaean (16 Dec): too much process. Work faster. **This section replaces every per-item check, gate and report
+rule further down this file; where an older line asks for a per-commit bench run, a Claude review before moving on,
+staged reruns, preflights or archive bookkeeping, ignore it.**
 
-## Priority order (thepangaean, 15 Dec): work strictly in this order
+How to work now:
+- Build, commit, move on. Batch freely: several tasks per commit is fine. No per-task bench runs, no waiting on Claude.
+- Done log: one short line per task (id, hash, a few words). No result tables, sample counts or seat checks.
+- Tests run once, when the list below is finished: `node --check` on changed files, one mirror run
+  (`SCENS=all MATCHES=random:40 node sharpbench.mjs compare heur heur 2 final`, must be 50% +-0), one sharp-vs-Normal run.
+  Fix what fails, then tell Claude in chat; Claude reviews the whole batch once against XR.
+- Bump RULES_EPOCH when a change alters existing games (one line in learned/rules-epoch.mjs). That's the only bookkeeping.
+- Tuning keeps running in the background. Restart it (FROM= the newest ledger) at the end of the batch, not after each
+  item. Check it once a day with `converge`; no pasting.
+- Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
+- Never `spawn publish` without thepangaean's word.
 
-**1. Rules that change existing games: these come before any training data.** One commit each, bump RULES_EPOCH.
-   F2 Courier Transport · F3 Planet Killer purchase · H1 Pelucidar built by the player · H2 Gauntlet ·
-   H3 Armageddon Convoy · I1 up to three Pirate Captains · I2 Wolf-Pack xenos escort squadrons · I3 refitted torpedoes
-   on pirate capitals. Claude checks each against XR as it lands; fix whatever Claude sends back before moving on.
-**2. Restart tuning now, alongside 1** (section C, but without `SNAP=`). Weights carry over through `FROM=`; restart from
-   the newest ledger after each item of 1 lands. It's background compute, so it doesn't slow your coding.
-**2b. Claude's gate:** when 1 passes Claude's check, Claude sweeps the victory conditions and set-up of every scenario
-   **PASSED 16 Dec (Claude).** All 31 scenarios checked against XR 14: turn order, game length, victory conditions, set-up
-   and special rules. Two fixes, both mine, RULES_EPOCH 25: Daemon Blockade escort escapes now score as in Blockade Run
-   (XR: "same victory conditions"), and Exterminatus at the house turn limit with both fleets on the table goes to VP
-   (XR's "holds the field" can't apply; tie to the defender) where it used to hand the attacker a win. Data gathering may
-   start on epoch 25. J1 and J2 (player fleet menus) don't block it: the AI presets are legal.
-   the bench plays (`SCENS=all`). Data gathering starts only after Claude posts that it passed.
-**3. When 1 and 2b are finished: start gathering data** (add `SNAP=snaps` back to the C command), then train the learned
-   evaluation (E) once 20,000 games of the current RULES_EPOCH are saved. Run the search settings (D) in the same window.
-**4. Fan scenarios (A):** A0 interpreter first, A3 map fixes before those sheets, then A1/A2 a family at a time, A4.
-   Adding a new scenario or list does not bump RULES_EPOCH (old games still play the same); see learned/rules-epoch.mjs.
-**5. Clerical (B1)** in quiet moments. **6. B2, the tutorial** (both questions answered 16 Dec), after A's first families.
+## The list, in order
 
-Already done, no action: 1.1-1.13 (Claude checked 1.1-1.11 against XR), F1 Wolf-Pack (checked, see I), F4 (Claude),
-F5 (your defences504 and supply507), F6 (checked, see H), F7 (answered; copy the answer into blueprint-questions.md).
+1. **Rules:** finish F2, F3, H1-H3, I1-I3 if any part is open; J1/J2.
+2. **Table:** T1 retire compact604's 2/3 projection (booklet drafts go in at printed size); T2 tutorial positions on the
+   180 x 120 table. (T3 screenshots: dropped.)
+3. **Fan scenarios (A):** A0 interpreter, A3 map fixes, then every family (A1/A2), then A4. No per-family gate: Claude
+   checks them all against source text and maps in the one review at the end.
+4. **Tutorial (B2):** all lessons, then the Starter Kit battles. Reviewed in the same end review.
+5. **Clerical (B1)** whenever.
 
 ## A. Fan scenarios (main job; read scenarios/SPEC.md first)
 
@@ -46,7 +43,7 @@ A2. For each scenario you add, put its 3-digit family code (the first 3 digits o
     the scenario learns alone.
 A3. Map fixes from atlas/MAP_REVIEW.md before those sheets go in: sheet 152's ring at 25-30cm (text: 25cm, 5cm
     wide); remove the invented 25cm rings on 86, 91, 118, 127, 150; draw 86's rings 10cm from the planet edge.
-    Draw every map with `atlas/draw.mjs` (to scale, booklet style); hand sketches aren't accepted.
+    Draw every map with `atlas/draw.mjs` (to scale, booklet style).
 A4. Read codes.json against each scenario's text and fix misfiled ones through the ANCHOR map in codes.mjs, not by
     editing codes.json. List the ones you moved under Done.
 Nothing goes live: no `spawn publish` until thepangaean has played them.
@@ -435,4 +432,4 @@ the live-game AI design.
 - 16 Dec · Sharp598 final archived sample: 264 records, one empty. 2,460 pilot checks in 31 missions passed; 892 mine appearances retained. Not for fitting. Sharp603 restarted at 529 after 7440/7440 valid seats, 80 mirrored games 50%, 0 VP margin. 308 split checks passed (66 Initiative holdout). V10 controls: 101388 feature checks; 954 launcher-linked appearances, 404 mines and 70 waves without launcher IDs (investigate before treating as complete; do not assign a fictional source). Search independent. No adoption.
 
 - 16 Dec (Claude) · FULL-SIZE TABLE, RULES_EPOCH 28, learned VERSION 11. The table is now XR's standard 180 x 120 cm (HW 9, HD 6). Every scenario's set-up uses XR's printed distances (Blockade 60cm, Line Breaker 60/15/30, Alien Intervention 30/20, Macharia 20/5/10, Pelucidar 30/20, Bait 60, Navigate the Storm printed rift sizes with 10cm gaps); random terrain rolls per 60cm square (six squares); large planets up to 50cm. Camera: tilt added (Insert/Backslash keys, right-drag up/down, two fingers dragged together) beside the existing pan, zoom and rotate. Old saved games and exports are void (epoch 28, features v11): delete them, re-export, and restart tuning from the current weights.
-  Savi tasks from this: (T1) retire scenarios/compact604.mjs and the "Claude ruling R-1" compact projections: booklet drafts now go in at printed size (claude-rulings.md R1 revised); (T2) check academy586.js lesson positions and any text that quotes table sizes still read right on the larger table; (T3) screenshot every scenario's deployment in spawn preview and report any zone that looks wrong. Details: audit/table180.md.
+  Savi tasks from this: (T1) retire scenarios/compact604.mjs and the "Claude ruling R-1" compact projections: booklet drafts now go in at printed size (claude-rulings.md R1 revised); (T2) check academy586.js lesson positions and any text that quotes table sizes still read right on the larger table; (T3) dropped 16 Dec. Details: audit/table180.md.
