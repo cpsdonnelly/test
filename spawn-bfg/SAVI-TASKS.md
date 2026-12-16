@@ -18,12 +18,25 @@ How to work now:
   Plus one pass over every fan scenario, one seeded pair each, Normal mirror then sharp vs Normal
   (loop SCENS=<code> over `Object.keys(fan678)`; add GAMEDUMP=1 for per-game turns, VP and kills). Claude's 16 Dec pass: all 211
   ran, mirror 50% +-0 on every one, HARD 56% overall with no errors.
+  Side check (thepangaean): for every scenario also report attacker and defender win rates separately. Seat 0 is the
+  attacker on the bench; in a mirror the seat-swapped pair repeats a game, so count every other GAMEDUMP row.
+  `GAMEDUMP=1 MATCHES=random:12 SCENS=<code> VARIED=1 node sharpbench.mjs compare heur heur 1 bal` per scenario.
+  Flag any scenario where one side wins 85%+, and rerun those with `compare sharp sharp` (HARD both sides) before
+  calling it a rules problem: a weak AI on one side also makes a scenario lopsided.
+  Claude's 16 Dec pass (Normal mirror, 14 games each): attacker 53.5% overall; 156 of 240 scenarios within 30-70%;
+  36 at 15% or less / 85% or more. XR ones still lopsided with HARD on both sides: Bait, Daemon Blockade, Docks (defender
+  93%), Navigate and Pelucidar (attacker 100%). Fan ones without bespoke rules yet are expected to be lopsided.
   Fix what fails, then tell Claude in chat; Claude reviews the whole batch once against XR.
 - Bump RULES_EPOCH when a change alters existing games (one line in learned/rules-epoch.mjs). That's the only bookkeeping.
 - Tuning keeps running in the background. Restart it (FROM= the newest ledger) at the end of the batch, not after each
   item. Check it once a day with `converge`; no pasting.
 - Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
 - Never `spawn publish` without thepangaean's word.
+
+## Macharia's End forces (thepangaean, 16 Dec)
+XR14 p.112: Chaos spends up to 1500 points plus the Planet Killer free; the Navy up to 2000, of which up to 500 may be
+the vanguard (deployed within 5cm of the centreline). machStart() uses a fixed preset instead. Muster both sides from
+those limits like the other scenarios, keep the preset as an option. Keep pkReach102/charge102 (Claude's charge fixes).
 
 ## Claude's recent fixes: keep them (16 Dec)
 
@@ -34,6 +47,8 @@ Each of these fixed a real failure. If you rewrite the code around one, keep wha
 3. **Into the Claw's exact tie** (verdict720): 9 of 18 Tyranids surviving is a plain draw; disengaged and crippled Tyranids count as survivors. Ruled from the text, keep it.
 4. **Chance Encounter fleets fill to the limit** (chanceFill236): tops the XR minimum forces up to the agreed limit, adding a capital ship with an escort squadron together for lists that tie escorts to capitals (Tyranids). Before it, a Chaos patrol got 595 of 1000 points and Tyranids stopped near 660. The bench draws Chance Encounter only at 750 or more and swaps within the same faction, never across (sharpbench.mjs chanceSide), because below 750 XR's minimum forces cannot be fielded.
 5. **Shared craft saves** (craftSaves in flights.js): the game's dice and the training data read the same function, so they cannot disagree. Eldar fighters keep their own better save there. Change saves only in that function.
+6. **Macharia charge (charge102, pkReach102):** the AI starts charging only when Macharia is in reach even at
+   half-speed moves; a human gets told why the charge is unavailable (gun spent or disabled). Keep both.
 
 ## Objective hooks: part of building every fan scenario (Claude, for thepangaean, 16 Dec)
 
@@ -662,3 +677,5 @@ the live-game AI design.
 746 · Built six HARD objective hooks: B2/A1, No Way Out, Mission Nine, Supply and Demand, Stolen Goods. Other backfill and tournament rules still open.
 747 · Built 1250/1500 points selector and separate 1500 rosters in both orbit missions.
 748 · Manna alternate terrain built. Count and piece rules provisional.
+749 · Supply Run two-hour active clock and full-turn cutoff built.
+750 · Six secondary objectives built for orbit missions, grades only. BP, rare cases and source review open.

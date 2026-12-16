@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2917,
-  "updatedAt": "2026-12-16T19:20:20.848Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local fleets, combat, setup, AI and interface; ship renderers, rule helpers, records and awards support it. Fan scenarios include stealth contacts and bespoke deployment/objective rules; the two tournament orbit missions allow independently rostered 1250- or 1500-point fleets, while Sharp AI's orbit/rendezvous/boarding estimates remain separate from combat/VP rules and Normal AI.",
+  "basedOnSpecVersion": 2926,
+  "updatedAt": "2026-12-16T20:10:27.490Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet-battle game with solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local battle, setup, combat, AI and interface; scenario records, ship renderers, rule helpers, records and awards support it. The two orbit scenarios now roll separate secondary objectives before deployment, with per-side targets and grades distinct from VP.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
   ],
   "roots": [
     "`world.yml` tool order `[lib/light, lib/sound, ribbons, game]`; lighting, sound and award progression precede local battle setup",
-    "`game.js` - local battle, fleet/classes/scenarios, turns, AI, results, campaign, camera, editor and HUD; imports `fan678.js` for fan-scenario definitions and setup/outcomes",
+    "`game.js` - local battle, fleets/classes/scenarios, turns, AI, results, campaign, camera, editor and HUD; imports `fan678.js` scenario definitions and setup/outcomes",
     "`academy586.js` - lesson text, course gates, starter fleet compositions/positions and practice-card UI, imported by `game.js`",
     "`online.js` - Fleet Duel menus, matchmaking, roster fitting, orders, simulation, results and device fleet/map libraries; exports `duel` and opens academy through a game callback",
     "`cabinet.js` - trophy and local-honour cabinet shown through `online.js`; `medallist.js` defines award titles and descriptions",
@@ -20,9 +20,9 @@
   "shared": [
     "`board.js` - local bool board mesh, shader and GPU buffers `marks`/`tmarks`; `game.js` fills and uploads tactical marks, beacon records and Academy gate/course overlays",
     "`lib/sound` - ordered world tool imported by `game.js`; `sound()` plays music and battle/event effects",
-    "`signal.js` - local `route` plus duel backup schema; `online.js` persists paired roster/orders, `rules391`/`steps391`, `u16[100]` orders, `u16[70]` `sweep208`, `u8[750]` `air276`, and `u8[11]` fit",
+    "`signal.js` - local `route` plus duel backup schema; `online.js` persists paired roster/orders, rules/steps, orders, sweep, air and fit records",
     "`fittings253.js` - `base253`, `yard253`, `genes253`, `draw253`, `fit255`, `valid255`, `broods253`; imported by `game.js`, `online.js` and `chronicle.js` for equipment-to-hull display identities",
-    "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command/muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`; Tau module includes Nicassar, Kroot Warspheres and Demiurg entries",
+    "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command/muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`",
     "`bases.js` / `heraldry.js` / `helm.js` / `capitalHelm.js` - base footprints, fittings and course controls used by battle UI; `bases.js` gives Haven/holo spires 30cm footprints",
     "`station272.js` - Ramilies/Fortress-monastery quadrant profile, turn, damage, control, docking and catastrophe helpers; `game.js` applies them to Planetary Assault forts",
     "`learned/features.mjs` - VERSION 10 encoder for ship and ordnance state; `learned/model.mjs`, `export.mjs` and training scripts consume its representation"
@@ -42,10 +42,10 @@
     "`game.js` - Conquest scores intact ships orbiting the planet; Head of the Snake assigns flagship, command shock and opposing flagship VP bonus; Haven/Tormentor ships carry installation, damage and mooring state",
     "`game.js` - campaign service/refit records and Tyranid adaptation/squadron state; `G.campaignReport181` and `brood173` stay attached to campaign hull records",
     "`game.js` - convoy cargo scoring and treasure reveal/haul (`G.treasure`, `G.revealed167`); `G.hard193` selects opponent-only Hard AI; `G.opening363` snapshots starting fleet material; Aspect ships store `legend443` reroll state",
-    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` holds convoy capacity; `G.manifest690` stores cargo/transport records; `G.fog685` and `G.entry685` handle contact entry",
+    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` holds convoy capacity; `G.manifest690` stores cargo/transport records",
     "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario limits feed platforms, allied wings and station defence",
     "`breaker.js` - Line Breaker platform setup, line deployment spots and `G.barrierCount553`/result count; platform count comes from attack fleet points limit",
-    "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`) and optional Picket craft deployment; fan10029 zone choice is `G.top745`; fan10025/fan10029 fleet cap choice is `G.pts747` (1250 default or 1500); fan10136, fan30502 and fan70101 keep bespoke state here"
+    "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`) and optional Picket craft deployment; fan10025/fan10029 orbit objectives, `deploy745`, and per-side `G.tasks750` secondary rolls/grades"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderers; planet, rocks, rift and tactical marks → scene",
@@ -56,10 +56,10 @@
     "`game.js` profiles for `haven292`/`tormentor290` and orbital stations → combat; `station272.js` owns fortress quadrant mechanics; `docks.js` supplies docking, station critical and reinforcement handling",
     "`game.js`/`online.js` equipped hull records → `fittings253.js` `yard253`/`genes253`/`draw253` → fitted skins or `broodFit253`; replay aliases resolve display to base hulls",
     "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` `craftSaves` centralizes native/ace/trained/MMS save eligibility for interception and snapshots",
-    "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing the new ordnance fields are skipped by `learned/export.mjs`",
-    "`game.js` `OBJ93` hooks score candidate locations for Sharp: `orbit746` values current orbit holds at full ship points vs half-weight future proximity, `transfer746` rendezvous, and `board746` boarding approach value; `SHARP.goal` weights scenario objectives",
+    "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing new ordnance fields are skipped by `learned/export.mjs`",
+    "`game.js` `OBJ93` hooks score candidate locations for Sharp: `orbit746` values current orbit holds at full ship points vs half-weight future proximity, `transfer746` rendezvous, and `board746` boarding approach value; `SHARP.goal` weights objectives",
     "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI",
-    "`fan678.js` records → `game.js` scenario setup/outcomes; fan10002 plans and stealth/Picket handling remain bespoke, while fan10025/fan10029 use orbit objective rules and `deploy745`; `G.pts747` selects 1250 or 1500 for both sides, and `LISTKEY()` keeps the 1500 roster under a distinct `${G.scen}:1500` key; fan10029 `G.top745` selects the zone assignment"
+    "`fan678.js` records → `game.js` scenario setup/outcomes; fan10025/fan10029 roll each fleet's D6 secondary before deployment into `G.tasks750`; private Pickup marks and raid events feed separate end grades, not primary VP"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -77,12 +77,12 @@
     "`contact357.js` - XR14 Convoy grid/contact placement helpers; no import, tool, data-file or spawn use found"
   ],
   "migrationNotes": [
-    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 x 120 cm, half-extents 9m × 6m.",
+    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 × 120 cm, half-extents 9m × 6m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`. Tactical record 63 draws a ring centered on its xy position with radius z.",
-    "`fan678.js` records 10 (fan10029 A1 Manna from the Heaven) and 17 (fan10025 B2 Supply Run) retain orbit objectives; `game.js` defaults both fleet caps to 1250, while `G.pts747===1500` selects 1500 for each side. `LISTKEY()` separates the 1500 roster as `${G.scen}:1500` from the default roster.",
+    "`fan678.js` records 10 (fan10029 A1 Manna from the Heaven) and 17 (fan10025 B2 Supply Run) retain orbit objectives; both default to 1250 points, with `G.pts747===1500` selecting 1500 for each side. Manna high D6 side places terrain first.",
+    "For fan10025/fan10029, roll a D6 secondary for each side before deployment; Pickup and Retrieval gets a secret mark. `G.tasks750` grades each side Full/Partial/Failed separately from primary VP; raid routes call `raid750`.",
     "Standard deployment zones use the 180 × 120 cm table; usual edge depth is 30 cm. Fan contact scenarios use `G.entry685` for defender entry; hidden markers reveal within 30 cm, and turn-two convoy reserves use their recorded entry setup.",
-    "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`.",
-    "`orbit744()` covers fan10025 and fan10029: deployment uses D6 + attack rating, ties reroll; fan10029's high-total side chooses a 30cm zone and low-total side deploys first. `orbit746`/`transfer746`/`board746` add Sharp-only estimates for fan objective holding, transfer rendezvous, and boarding approach."
+    "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`. For Supply Run, `elapsed749` tracks active battle time and `short749` ends only after both halves finish."
   ],
-  "basedOnManifest": "f1520cb30857574961da4e0c1090a37c21b43008752fe5d2e0f745a2e9782555"
+  "basedOnManifest": "08a2bd4f25603b380513f54c1fc7eefc538f7d82743b0ec5f9bf0b83af7f0e76"
 }
