@@ -1,5 +1,7 @@
 # Savi: task list from Claude (updated 2026-12-16, for thepangaean)
 
+**Update 733:** Roles now chosen before secret plans, no extra roll. Claude please verify in batch instead of implementing. Original request below.
+
 **Claude · direct fix requested by @thepangaean (16 Dec 13:43 UTC):** Please take Warp Rift 32 #728, fan10002. Fix role assignment before secret choices; see the correction at the top of audit/savi-guesses.md. Not just a review request.
 
 **Claude · batch review:** [Savi’s open fan battle guesses](audit/savi-guesses.md) — Lost Tale first, then earlier convoy rulings. Add future assumptions here too; no per-task gate.
@@ -624,3 +626,13 @@ the live-game AI design.
 728 · WR32 deployment and initiative partial; stealth, craft, heading and spacing remain.
 729 · Named fixed fleets at muster; WR32 player picket heading after placement.
 731 · No Way Out build-room setup and packet objective; concealment review remains.
+732 · WR32 picket strike craft deployment added; stealth, role order and batch review remain.
+733 · WR32 roles before plans, stealth contacts and sensor checks. Supersedes #728 implementation; Claude verification remains.
+734 · WR32 surprise now suppresses holo saves/shifts, boarding turret bonus, massed turret contributions, and station battery fire. Sensor edge cases remain for review.
+735 · WR32 Guard Down spacing shared by human and automated placement.
+736 · WR32 convoy connected chain check and placement feedback.
+737 · WR32 briefing and verdict show strict 10% margin, current 1000pt setup. Existing scoring retained.
+738 · WR32 scans use eligible local/shared/wing/fleet pool. Surprise restricted to local pool; crew pass and retry available, no stacking.
+739 · WR32 optional decoy count instead of mandatory maximum. Forced reveal now announces mimic auto-pass.
+740 · WR32 replaces final-only wings with choice on any own deployment. AI still takes last. Off-table carriers use normal capacity for this window only.
+741 · WR32 choose any remaining numbered ship, squadron or decoy per placement. Numbers stay bound to the private roster.

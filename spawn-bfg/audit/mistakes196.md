@@ -151,3 +151,7 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 726 · Fixed forces used any as a builder bypass. Do not equate that to open fleet choice or count a zero placeholder as small.
 729 · Fixed fleet muster printed zero limits and generic sides before fleet assignment. Use role tags instead.
 730 · WR32 #728: assigned attacker only on double picket, after choices, despite printed sequence. Claude asked to fix in shared task list. Keep separate from initiative.
+732 · Never use a partial deployment unit for a strike craft overlay: layout reads ships. Separate zone-only flag.
+734 · temporary shield/turret suppression initially missed boarding bonus, supporting turret and holofield paths.
+738 · WR32 sensor rerolls could spend main fleet pool instead of allied wing. Match source of eligibility to spend.
+739 · WR32 “may” had been treated as mandatory for decoys.

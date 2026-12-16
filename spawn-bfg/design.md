@@ -943,3 +943,12 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 728 WR32 picket and convoy, guard down on matching pickets, leadership/speed/escort roll, strict >10% VP. Partial.
 2026-12-16 · Into the Claw: Claude confirmed the existing 9/18 even draw and count by non-destroyed hulls. Briefing now shows thresholds.
 2026-12-16 · 731 No Way Out: comet contact, transfer on proximity, both escape or destroy flotilla after transfer. Provisional timing logged.
+2026-12-16 · #732 WR32 Picket: final alternating slot for optional strike craft. Any deployed empties all carriers until reload. Role order remains with Claude.
+2026-12-16 · 733 WR32 replace post-choice role roll with role choice first. Secret stealth tokens with one decoy per three, voluntary and forced reveals, surprise until own turn.
+2026-12-16 · 734 WR32 surprised vessels cannot contribute defensive turret fire or holofields until their next turn. Base profiles retained.
+2026-12-16 · 735 Guard Down spacing now required for both seats when a legal spaced position is found. Same squadron exempt.
+2026-12-16 · 736 WR32 Convoy every ship linked within 10cm by stems; squadron may chain out from either side.
+2026-12-16 · 738 Warp Rift scans use appropriate wing or fleet reroll; surprise local only. Crew reroll does not stack.
+2026-12-16 · 739 WR32 p10–11: choose zero to floor(real contacts/3) decoys before numbering. AI takes maximum.
+2026-12-16 · 740 WR32 craft may take any one deployment slot, including before carriers. All skipped does not cost a ship placement.
+2026-12-16 · 741 Stealth deployment order is the player’s choice, without renumbering or spending extra placements to browse.

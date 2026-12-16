@@ -108,11 +108,12 @@ if(!isMainThread){
   }
   writeFileSync(dir+'/a.mjs',src+'\nexport {craftSaves,rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
-  // SEARCH=C,K[,top[,z]]: the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
+  // SEARCH=C,K[,top[,z[,obj]]]: (obj = weight on the scenario's verdict in the leaf, default 1, 0 = VP only)
+  // the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
   globalThis.bfgDbg=process.env.DBG?(...a)=>appendFileSync(process.env.DBG,a.join(' ')+'\n'):(...a)=>process.stderr.write(a.join(' ')+'\n');
   if(process.env.CLONETEST)globalThis.bfgCloneTest=1;
-  if(process.env.SEARCH){const [C,K,top,z]=process.env.SEARCH.split(',').map(Number);globalThis.bfgSearch={C,K,top:top||3,z:z??1,log:!!process.env.SEARCHLOG}}
+  if(process.env.SEARCH){const [C,K,top,z,obj]=process.env.SEARCH.split(',').map(Number);globalThis.bfgSearch={C,K,top:top||3,z:Number.isFinite(z)?z:1,obj:Number.isFinite(obj)?obj:1,log:!!process.env.SEARCHLOG}}
   if(mega){
     if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(playDefaults).some(k=>playDefaults[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
   }

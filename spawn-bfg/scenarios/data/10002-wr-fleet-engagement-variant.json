@@ -48,7 +48,11 @@
  "roster": "any",
  "rulebook": "XR",
  "rulings": [
-  "728: long edges, 30cm capital strip, double picket high roll attacks. Stealth pending.",
+  "738: surprise permits local ship or squadron resources and crew abilities only, not fleet or wing pools.",
+  "736: first ship free, connected 10cm links within and between squadron deployments, stem distances.",
+  "735: Guard Down friendly stem spacing; relax when no legal formation found at 0.5cm search resolution.",
+  "740: optional picket craft as one chosen deployment, one wave per carrier, clear forward strip, all bays empty if any deployed.",
+  "728: long edges, 30cm capital strip, 733: player chooses role before plans; sensor success clears decoys, hidden contacts advance from own edge, automatic reveal formation.",
   "Claude ruling R-1",
   "Claude ruling R-2",
   "Claude ruling R-3",

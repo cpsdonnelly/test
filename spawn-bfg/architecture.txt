@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2856,
-  "updatedAt": "2026-12-16T13:29:56.082Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local fleets, combat, scenarios, AI and interface; ship renderers, rules helpers, records and awards support it. `fan678.js` supplies fan-scenario records; `game.js` implements Chapter Six Mission Six (fan30502 / record 148) and Chapter Two Supply and Demand (fan70101 / record 153), a Tau Hunter convoy-boarding escape.",
+  "basedOnSpecVersion": 2875,
+  "updatedAt": "2026-12-16T14:08:12.522Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local fleets, combat, scenario setup, AI and interface; ship renderers, rules helpers, records and awards support it. `fan678.js` supplies fan-scenario records and setup/outcomes, including a new optional Picket strike-craft deployment for Warp Rift record 191 / fan10002.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
   ],
   "roots": [
     "`world.yml` tool order `[lib/light, lib/sound, ribbons, game]`; lighting, sound and award progression precede local battle setup",
-    "`game.js` - local battle, fleet/classes/scenarios, turns, AI, results, campaign, camera, editor and HUD; imports `fan678.js` for fan-scenario definitions and fan-rule setup/outcomes, including Into the Claw fan10136/142, Dockyard Escape fan30502/148 and Supply and Demand fan70101/153",
+    "`game.js` - local battle, fleet/classes/scenarios, turns, AI, results, campaign, camera, editor and HUD; imports `fan678.js` for fan-scenario definitions and setup/outcomes, including fan10001/10002 deployments, fan10501 and fan70511",
     "`academy586.js` - lesson text, course gates, starter fleet compositions/positions and practice-card UI, imported by `game.js`",
     "`online.js` - Fleet Duel menus, matchmaking, roster fitting, orders, simulation, results and device fleet/map libraries; exports `duel` and opens academy through a game callback",
     "`cabinet.js` - trophy and local-honour cabinet shown through `online.js`; `medallist.js` defines award titles and descriptions",
@@ -33,7 +33,7 @@
     "`controls181.js` - `binding`, `hint181`, `apply181`, `help181`, `settings181`, `select380`, `toggle380`, `assist385`; persisted volley selection and solo AI-assist setting",
     "`board.js` - `schema`, `local`, `marks`, `tmarks`, `buffers`, `mesh`, `shader`; `ribbons.js` - award schema/tool",
     "`academy586.js` - `lessons586`, `gates586`, `group586`, `fleets586`, `position586`, `card586`; practice lesson definitions, setup and card rendering",
-    "`fan678.js` - `sheets678`, `fan678`, `zones678`, `field678`, `edge680`, `outcome680`, `load683`, `cargo683`, `hand687`; fan scenarios, cargo setup/scoring, placement zones and whole-squadron contact handling",
+    "`fan678.js` - `sheets678`, `fan678`, `zones678`, `field678`, `edge680`, `outcome680`, `load683`, `cargo683`, `hand687`; fan-scenario records, cargo scoring, deployment zones and squadron contact handling",
     "`fittings253.js` - `base253`, `yard253`, `genes253`, `draw253`, `fit255`, `valid255`, `broods253`; `eligibility249.js` - `role249`, `pick249`, `warning256`, `hand256`",
     "`honours.js` - record/grant/medal/rating and solo/friend/settle/profile/sink/kill helpers; `citations.js` - citation/scenario/campaign tables; `cabinet.js`/`medallist.js` - cabinet and award definitions"
   ],
@@ -42,10 +42,10 @@
     "`game.js` - Conquest scores intact ships orbiting the planet; Head of the Snake assigns flagship, command shock and opposing flagship VP bonus; Haven/Tormentor ships carry installation, damage and mooring state",
     "`game.js` - campaign service/refit records and Tyranid adaptation/squadron state; `G.campaignReport181` and `brood173` stay attached to campaign hull records",
     "`game.js` - convoy cargo scoring and treasure reveal/haul (`G.treasure`, `G.revealed167`); `G.hard193` selects opponent-only Hard AI; `G.opening363` snapshots starting fleet material; Aspect ships store `legend443` reroll state",
-    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` sets convoy capacity and `G.manifest690` stores cargo/transport records; `G.fog685` and entry/contact state drive hidden-marker scenarios",
+    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` sets convoy capacity and `G.manifest690` stores cargo/transport records; `G.fog685` and entry state",
     "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario limits feed platforms, allied wings and station defence",
     "`breaker.js` - Line Breaker platform setup, line deployment spots and `G.barrierCount553`/result count; platform count comes from attack fleet points limit",
-    "`game.js` - bespoke fan state: fan10136 deploys Protectors/Tyranids; fan30502 owns Protector escape, `G.placing722`/`G.count721` and drone waves; fan70101 owns Hunter boarding/escape fields `sheva724`, `cargo724`, `med724`; fan90103/10111/10516/10276 keep scenario-specific rules"
+    "`game.js` - bespoke fan state: fan10136 deploys Protectors/Tyranids; fan30502 owns Protector escape and drone waves; fan70101 owns Hunter boarding/escape; fan10002 stores secret deployment plans/headings and runs optional Picket craft via `screen732`; fan70511 owns hidden Merchant state"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderers; planet, rocks, rift and tactical marks → scene",
@@ -58,8 +58,8 @@
     "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` `craftSaves` centralizes native/ace/trained/MMS save eligibility for interception and snapshots",
     "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing the new ordnance fields are skipped by `learned/export.mjs`",
     "`online.js` stores fitted duel ships in `signal.js`/duel books; snapshot metadata carries `skin79` and validated `fit255` → `chronicle.js` recreates fitted replay geometry",
-    "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI updates",
-    "`fan678.js` record 153/fan70101 → `game.js` creates two Tau Hunters and a convoy with ten medical transports; Hunters board cargo (`cargo724`), roll 4+ or Sheva's 3+ to set `med724`, then must disengage with both Hunters alive. Record 148/fan30502 separately deploys five Protectors against drone waves."
+    "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI",
+    "`fan678.js` records → `game.js` setup and resolution: fan10001/record 190 selects secret formations and fleet divisions; fan10002/record 191 selects Picket/Convoy plans, `G.plans728`/`G.yaw728` drive zones and initiative, then `screen732` optionally places one wave per carrier in the forward strip; fan70511/record 136 handles its scenario state"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -77,12 +77,12 @@
     "`contact357.js` - XR14 Convoy grid/contact placement helpers; no import, tool, data-file or spawn use found"
   ],
   "migrationNotes": [
-    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; the tabletop is 180 x 120 cm, half-extents 9m × 6m.",
-    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`. Tactical record 63 draws a ring centered on its xy position with radius z: Conquest writes its gold orbit ring, while board marks are uploaded through the shared arrays.",
-    "Fan records in `fan678.js` select scenario table and scoring; bespoke IDs include 40003 Warp Rift Raid I, 40011 Light and Darkness, 40016 Stolen Goods, 40102 To Find the Light, 40131 The Lost Tale, 30106 Garit's escape, 90103 Chapter Nine and 70101 Supply and Demand.",
+    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 x 120 cm, half-extents 9m × 6m.",
+    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`. Tactical record 63 draws a ring centered on its xy position with radius z.",
+    "Fan records in `fan678.js` select scenario table and scoring; bespoke IDs include 10001/record 190, 10002/191, 10136/142, 10501/135, 70511/136, 70101/153, 30502/148 and other numbered record families.",
     "Standard deployment zones use the 180 × 120 cm table; usual edge depth is 30 cm. Fan contact scenarios use `G.entry685` for defender entry; hidden markers reveal within 30 cm, and turn-two convoy reserves use their recorded entry setup.",
     "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`.",
-    "Supply and Demand (fan70101 / record 153) is a fixed 120 × 120 cm setup: Hunters take first turn from either seat; convoy leadership is reduced by 2 through turn 3; the victory check requires no Hunter lost and at least one supply-bearing Hunter disengaged."
+    "Fan10002 deployment plans are selected before placement and stored in `G.plans728`/`G.yaw728`; keep `zones728` consistent with fleet escort status and guard-down handling. For Picket, `screen732` is the optional final own deployment: one chosen wave per carrier in the forward 15cm strip; any deployed craft empties every carrier's bays. `scenarios/data/10002-wr-fleet-engagement-variant.json` is marked review-only; live setup is in `fan678.js`/`game.js`."
   ],
-  "basedOnManifest": "5fcb7611a13e3dc806e4f6e038b06169ccc541e55c305a3aadf397a590642690"
+  "basedOnManifest": "53afd5df325cbc2f08578c3e33cdd3c18356126591451df93cbaa110dc267da8"
 }
