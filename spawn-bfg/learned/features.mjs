@@ -15,7 +15,7 @@ const FACS = ['imperial', 'chaos', 'orks', 'eldar', 'darkeldar', 'tau', 'necrons
 const KINDS = ['bb', 'bc', 'gc', 'cr', 'lc', 'cv', 'vc', 'rok', 'rtf', '']
 const ARCS = ['front', 'left', 'right', 'rear']
 const TERRAIN = ['planet', 'moon', 'rocks', 'cloud', 'rift', 'ring']
-export const SCENARIOS = 'iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden'.split(' ')
+export const SCENARIOS = 'iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
 export const MINDS = ['sharp', 'heur']
 
 const hot = (list, v) => { const o = Array(list.length + 1).fill(0); const i = list.indexOf(v ?? ''); o[i < 0 ? list.length : i] = 1; return o }

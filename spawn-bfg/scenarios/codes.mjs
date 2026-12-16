@@ -48,7 +48,7 @@ const famOf = r => {
   return bn >= 2 ? best : FAMILIES.at(-1)
 }
 // The rulebook's own scenarios anchor the families by hand.
-const ANCHOR = { 'bk-cruiser-clash': [10, 4], 'bk-fleet-engagement': [10, 0], 'bk-chance-encounter': [10, 0], 'bk-escalating-engagement': [10, 2],
+const ANCHOR = { 'm14-gauntlet':[40,0], 'wr-spreading-war-raid-1-convoy':[40,0], 'bk-cruiser-clash': [10, 4], 'bk-fleet-engagement': [10, 0], 'bk-chance-encounter': [10, 0], 'bk-escalating-engagement': [10, 2],
   'bk-the-raiders': [50, 0], 'bk-destroy-the-docks': [50, 0], 'bk-convoy': [40, 0], 'bk-blockade-run': [30, 0], 'bk-daemon-blockade': [30, 3],
   'bk-the-bait': [20, 0], 'bk-surprise-attack': [20, 0], 'bk-rearguard-attack': [80, 0], 'bk-navigate-the-storm': [30, 1],
   'bk-planetary-assault': [60, 0], 'bk-exterminatus': [60, 0], 'bk-alien-intervention': [10, 3], 'bk-macharias-end': [80, 0],
@@ -57,11 +57,22 @@ const ANCHOR = { 'bk-cruiser-clash': [10, 4], 'bk-fleet-engagement': [10, 0], 'b
 const STOP = new Set('the and a of to in on is are be with for any each at by from as that this or it its their his they may can not one two all must within table edge fleet fleets ships ship player players turn turns game cm'.split(' '))
 const bag = t => { const m = new Map(); for (const w of t.match(/[a-z']{3,}/g) || []) if (!STOP.has(w)) m.set(w, (m.get(w) || 0) + 1); return m }
 const df = new Map(); const bags = new Map()
-for (const r of cat) { const b = bag(text(r)); bags.set(r.id, b); for (const w of b.keys()) df.set(w, (df.get(w) || 0) + 1) }
+for (const r of (Array.isArray(cat)?cat:[])) { const b = bag(text(r)); bags.set(r.id, b); for (const w of b.keys()) df.set(w, (df.get(w) || 0) + 1) }
 const vec = id => { const b = bags.get(id), v = new Map(); let n = 0; for (const [w, c] of b) { const x = c * Math.log(cat.length / df.get(w)); v.set(w, x); n += x * x } n = Math.sqrt(n) || 1; for (const [w, x] of v) v.set(w, x / n); return v }
-const V = new Map(cat.map(r => [r.id, vec(r.id)]))
+const V = new Map((Array.isArray(cat)?cat:[]).map(r => [r.id, vec(r.id)]))
 const cos = (a, b) => { let s = 0; for (const [w, x] of V.get(a)) s += x * (V.get(b).get(w) || 0); return s }
 
+// Apply source-verified family changes without renumbering unrelated variants.
+if(process.argv.includes('--anchors-only')){
+ const book=JSON.parse(readFileSync(process.argv[2],'utf8')),used=new Set(Object.values(book.scenarios).map(x=>x.code))
+ for(const [id,[f,sub]] of Object.entries(ANCHOR)){
+  const rec=book.scenarios[id],prefix=String(f*10+sub);if(!rec||rec.code.startsWith(prefix))continue;
+  let i=1;while(i<=99&&used.has(prefix+String(i).padStart(2,'0')))i++
+  if(i>99)throw Error('subfamily full');rec.code=prefix+String(i).padStart(2,'0');used.add(rec.code)
+ }
+ for(const [k,id] of Object.entries(CORE))if(book.scenarios[id])book.core[k]=book.scenarios[id].code
+ console.log(JSON.stringify(book,null,1));process.exit(0)
+}
 const groups = new Map()
 for (const r of cat) {
   const t = text(r), a = ANCHOR[r.id], f = a ? [a[0]] : famOf(r), s = a ? [a[1]] : pick(SUBS, t)

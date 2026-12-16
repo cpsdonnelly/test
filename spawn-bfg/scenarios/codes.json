@@ -373,7 +373,7 @@
    "title": "The Hammer Needs an Anvil"
   },
   "m14-gauntlet": {
-   "code": "30041",
+   "code": "40002",
    "title": "The Gauntlet"
   },
   "wr-fannons-patrol": {
@@ -485,7 +485,7 @@
    "title": "Darkening Technology Raid"
   },
   "wr-spreading-war-raid-1-convoy": {
-   "code": "50016",
+   "code": "40003",
    "title": "Raid First Scenario: Ork raiders vs Imperial convoy"
   },
   "m07-wolf-packs-raid": {

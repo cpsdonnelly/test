@@ -18,6 +18,8 @@ for (const row of q) {
   // distances the text states: "45cm", "45 cm", "45-cm", "45 centimetres", also inches converted
   const stated = [...text.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(?:cm|centimet)/gi)].map(m => +m[1])
     .concat([...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:"|''|inch)/gi)].map(m => +m[1] * 2.54))
+  const radii=[...text.matchAll(/(\d+(?:\.\d+)?)\s*cm\s+diameter\s+circle/gi)].map(m=>+m[1]/2)
+  if(row.id==='wr-the-corpse'&&/60mm base/i.test(text))radii.push(60/20)
   const implied = []
   const edge = (v, lo, hi) => Math.min(Math.abs(v - lo), Math.abs(hi - v))
   for (const { op, n, label } of parse(sh.drawing)) {
@@ -37,9 +39,9 @@ for (const row of q) {
   }
   // the table's own measures and the centre are not claims; anything else the text never states is flagged
   const free = [W, H, W / 2, H / 2], comp = stated.flatMap(v => [W - v, H - v])
-  const flags = implied.filter(([k, v, l]) => l !== '?' && !near(v, stated) && !near(v, free) && !near(v, comp)).map(([k, v, l]) => `${k} ${Math.round(v * 10) / 10}cm${l && l !== '-' ? ' (' + l.replace(/_/g, ' ') + ')' : ''}`)
-  report.push({ sheet: sh.sheet, id: row.id, title: row.title, text: !!text, stated: [...new Set(stated)].sort((a, b) => a - b), flags })
-  writeFileSync(`${out}/${String(sh.sheet).padStart(3, '0')}-${row.id}.svg`, svg(sh, String(sh.sheet).padStart(3, '0') + ' ' + row.title, stated))
+  const flags = implied.filter(([k, v, l]) => l !== '?' && !(k==='ring radius'&&near(v,radii)) && !near(v, stated) && !near(v, free) && !near(v, comp)).map(([k, v, l]) => `${k} ${Math.round(v * 10) / 10}cm${l && l !== '-' ? ' (' + l.replace(/_/g, ' ') + ')' : ''}`)
+  report.push({ sheet: sh.sheet, id: row.id, title: row.title, text: !!text, ...(radii.length?{radii}:{}), stated: [...new Set(stated)].sort((a, b) => a - b), flags })
+  writeFileSync(`${out}/${String(sh.sheet).padStart(3, '0')}-${row.id}.svg`, svg(sh, String(sh.sheet).padStart(3, '0') + ' ' + row.title, [...stated,...radii]))
 }
 writeFileSync(out + '/report.json', JSON.stringify(report, null, 1))
 const bad = report.filter(r => r.flags.length)

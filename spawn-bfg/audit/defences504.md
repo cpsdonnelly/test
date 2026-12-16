@@ -21,3 +21,4 @@ General setup now gives each planet its own dice; unused fleet allowance is one 
 - Daemon Blockade: ten free daemon mines, 900 defender at 1000. Macharia’s End supplies Planet Killer.
 - Exterminatus: optional Activated Blackstone requires 750 plus 750 other ships. Unaffordable at the current 1000 point cap.
 - Blueprint keyword inventory: supply507.md (89 defence hits, 54 transport hits among 211; overlapping sets, not purchasing permissions). No new mission added.
+16 December: multi543 exercises two planets together, attacking side reversed, service on/off, rolls 1/3/6, fleets 600/900/1000, all three sizes. 216 balances and 628 orbital placements checked against boundaries, team and overlap. This is not a loaded garrison or proof that every crowded orbit can fit. Checks with an existing fleet and the pirate-base close pass remain separate.

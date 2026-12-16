@@ -994,6 +994,8 @@ Open questions are carried from the archive, not requests for immediate decision
 
 ### 072 · Fall of Ar'Cianr
 
+Resolved F7 (source line 67): each of up to three surviving Tau ground defences adds one assault point only after the battle ends by another condition. Never count them toward the running threshold of ten. Otherwise use XR14 Planetary Assault, including the 30cm edge distance and escort transports scoring on landing.
+
 [Warp Rift 20 (Void Stalker) · PDF p. 25-26](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-fall-of-arcianr.md) · `wr-fall-of-arcianr`
 
 **Open questions / original editorial notes**

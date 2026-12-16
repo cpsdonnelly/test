@@ -66,20 +66,7 @@ Victory was assigned the name of a VP utility, no mesh. Routed to separate hull 
 15 Dec 06:23 · Build-only alternate battle check hit undefined escortSkill30 during concurrent crew changes. Compatibility function restored; through the same muster to Mars deployment and fleet zoom passed. New hazards, fit and allied pool findings: species257, variant257, pools257. Corrected map/text readings in proof257; no inferred deployment or approval.
 06:35 · Secondary commander check: champion price and legality passed while new officer category lacked an upgrade tab. Added Officers. Test category visibility as well as point calculation.
 15 Dec · XR08:191,09:294. Standalone campaign rules had omitted the two Spires from voluntary relocation after surviving discovery; both now have the Webway loss on 1, hidden on 2+. Not yet available in campaign play. Also Graduate previously referenced a fixed 30 even after Conquest and Snake joined: switched to 30 distinct of 32.
-15 Dec · paired simulated phone Quick Play, 10–11s window: one 50ms game frame reported at game.js:8353. Movement and fire both progressed. Not the reported physical stall or proof of its cause. Recheck open #11.
-15 December · Optional raider battles credited the main rival and used their renown for the opposing commander bonus. Separated accounts by raider faction. No retrospective edits to stored records.
-15 Dec #281 · New Chaos grand cruiser refits enabled S6 prow launches but store eligibility only recognized stock tubes. XR07:232 applies to any equipped capital ship. Added fish280 to store eligibility, tested 24 launches and exclusion without tubes. No public claim.
-15 Dec #281 Hecate omitted from Chaos cruiser mine conversions; XR07:232. Added to both eligible fleets, tested 20pt cost, launcher split and loss of flight deck.
-#282 · Imperial Renegades missing from reserve menu; separate allowance now applied, not charged to reserve ratio. Simulated phone tap added a Gothic. No claim of live update.
-#284: haunting repairs had been attempted per damaged location at translation time; moved to end damage control, per remaining hit. First campaign appearance could lack the exclusion flag until battle two; set it at first aftermath too.
-#285 · Reserve change checked Marine crews before determining eligibility, throwing in the simulated fleet screen. Moved the crew check before the daemonship branch and restored parent Chaotic Marine prices on reserve hulls.
-#286 · Adding purchased daemonships made the general capital-ship Exterminator picker unsafe. Explicitly exclude daemonships from objective assignment.
-#287 XR15:128 temporary raid system income was omitted. Repair calculation now borrows rather than captures the system and reports its name.
-#289 · New paid daemonship option and Marine crews needed the existing campaign grant exclusions too, including pending selection on reload.
-#292 · Haven base radius was reset by footprint recalculation after muster. Enforce the 60 mm profile at the footprint source and retest.
-15 Dec, Planet Strike tests: AI list used generic platforms even when spire was affordable. Added spire preference; three seeded battles deployed them. Campaign defence budgets had missed the unspent third for Assault (XR06:27); corrected. Isolated fixtures are not physical handsets.
-Hellebore inherited mixed launch menus; restricted to fighters (XR09:185). Fortress comparison fixture initially set the attacker before scenario selection reset it. Explicit seat selection for each test now.
-15 Dec · 13:17 request · alternate fortress damage went straight to live sectors, bypassing queued hull loss. Split off pending HP, criticals and destruction; preserve later orders. Standard remains immediate.
+15 Dec 13:17 request · alternate fortress damage went straight to live sectors, bypassing queued hull loss. Split off pending HP, criticals and destruction; preserve later orders. Standard remains immediate.
 15 Dec · Station settlement after repair allocation could grant income from a destroyed station. Process losses first, including spires. Verify every tier for survival and destruction.
 15 Dec · Fortresses admitted all boarders and boarding did not send the damage origin to quadrant selection. Restricted to Space Hulk and pass contact side; defensive rating adds local turret value.
 15 Dec · Port targets checked front shields even against a different sector. Pass source into shield and brace checks; direct raid criticals use XR18 instead of ship damage.
@@ -92,57 +79,32 @@ Alien Intervention defender spacing previously checked collisions per ship, not 
 15 Dec · Bakka was missing Veteran Captain options (XR01:168). Dark Eldar shadowfield saves differ from the booklet deliberately: owner rulings in docs/RULINGS.md take priority, including tracking off and per-hit nova saves. Do not report as a discrepancy.
 15 Dec · Lord Admiral Rath needs separate commander grouping, not a shared Ld10 row; independent paid re-roll cycling. Public trophy and real player checks not inferred from builds.
 15 Dec · Fleet Defence Turrets restricted to Mechanicus, omitting Bakka; crippled vessels still provided massed support via gift. Correct both and check both seats.
-O’Mesme initially received Imperial Excellent Pilots instead of Xenos Superior Pilots. XR17:121 and creator rulings 1527–30: mixed launch improves only if every contributing carrier has the skill. Corrected.
+15 Dec · O’Mesme initially received Imperial Excellent Pilots instead of Xenos Superior Pilots. XR17:121 and creator rulings 1527–30: mixed launch improves only if every contributing carrier has the skill. Corrected.
+15 Dec · Brace inspection on deployed Farseer Wraithship exposed undefinedcm because the card assumed every launcher has speed. Display normal run from salvo movement: Tyranids 20, sb 40, default 30, Tau variable. First move modifiers separate.
 15 Dec · Hidden Convoy safeEntry nudges could violate 30cm clearance. Use bounded marker positions instead. Sideways phone turn buttons covered Multi. Separate these in the scenario menu. No physical handset evidence inferred.
 O’Mesme lacked the paid re-roll options of the shared Tau officer rule (XR12:138). Check optional purchases alongside the named officer's included benefits.
 15 Dec · Magician score marker was attached to assault results but absent at ordinary VP finish. Test the actual finish path as well as direct award calls.
 Craftworld Farseer: generic fitting price skipped escort hulls. Charge each fitted vessel, not only the capital ships. Separate vessel-only rerolls from fleet Farseers.
 Ghostships could select keel launch bays in either order despite the batteries-only text. Block the pairing in both directions, keep local Farseers eligible.
-15 Dec · Hidden Convoy forced the whole patrol onto the board. XR14:463 offers second turn entry for up to half the ships. Also omitted Hive Fleet Pheromone Rage (XR13:274) despite implementing Vanguard; distinct from ship sprayers and Hive Mind reroll. Campaign regression must assert that muster actually committed before running automatic battles; previous tour did not.
-15 Dec · Chance patrol Expedition used a regular cruiser despite a Grand Galleon equivalent and hence missed the Man O’ War seat. Corrected patrol; invasion separate.
-15 Dec 14:54 · Reported: choosing a starboard target also spent an eligible dorsal system automatically. Keep speed mode, allow selecting individual eligible systems before committing.
-15 Dec · Expedition support clipped after 14; 10 Renegades and 8 Crusade entries inaccessible.
-15 Dec 15:31 · fleet256 was looking for an absent temporary roster directory; not a failed fleet comparison. Verified against the 18 saved owner exports in both seats. XR01 missing four Bastion hulls and Armageddon sector lacked its namesake battlecruiser. Added with refits. Fixed a syntax error in the new range conversion before retesting.
-15 Dec · Banisher variants offered 23 disallowed support picks in Expedition. XR04:88 excludes both. Chance package builder picked Master without a Barge, then seconded Strike instead of a Navy cruiser. Corrected; both orientations retested.
-15 Dec · XR04:19,66,78. Grand Master missing free Paladins. Added and checked 17 cm double result; no assumption that all campaign and retinue interactions are now covered.
-Officer swap filter offered unrelated officers after choosing a captain. Family-filtered the five categories, including Cadia vs Bakka.
-15 Dec · Banisher muster shelf offered the Black Ship as an ordinary battleship. XR04:72 and 128 distinguish Navy list from convoy-only capacity. Also guard against halving gun-cutters already fitted on an Inquisitorial cruiser.
-
-15 Dec · Treasure Fleet #7. Initially called 4–5 legible. Top edge appears +5. Other three edges account for 1,2,3,6; 4–5 by elimination only. Held and marked on schematic.
-15 Dec · XR04:40,47 missing Grey Knights speed die. XR04:29 boarded as a group but only inspected lead ship for Titan. Corrected in build. No claim of complete Mark suppression.
-15 Dec #19 · Mark suppression had been limited to opposing Khorne boarding. Nurgle's bonus persisted at base contact. Added position checks including leadership and critical rolls; last point regression marks428. Follow-up caught one fallback critical roll still reading the raw upgrade and corrected it.
-15 Dec · First Shadowhunter fit test showed the escort filter stripped the new choice. Updated filter. Test both profile and actual deployed squadron for new escort options.
 15 Dec · Tzeentch raid reroll bypassed defensive retinue cancellation. Corrected normal and Blessing paths; ret432 covers the Blessing branch.
 15 Dec · Farseer card read elite333.fleet411 when a Farseer need not have any Elite Captain object. Fleet label was on the wrong officer. Keep Farseer local and label attached Inquisitor pool on its own line.
 15 Dec · Brace inspection on deployed Farseer Wraithship exposed undefinedcm because the card assumed every launcher has speed. Display normal run from salvo movement: Tyranids 20, sb 40, default 30, Tau variable. First move modifiers separate.
-Shadow Point changed the auto-selected Chance invasion flagship to a hull with a >1000 minimum. Add enough cruisers to qualify. Always rerun both Chance orientations on adding a hull.
-15 Dec · named Craftworld followup. Large bases misclassified two cruisers for reserve ratios; transfer to a named ship could overwrite its fixed 10. Aspect option previously covered only Dragon and Wraith, not all eligible Craftworld capital hulls. Added checks. Initial 443 deployments exceeded 1000 and proved no eligibility; repeated under the 1500 limit.
-15 Dec XR09:169,176,185,188. Default carrier mix incorrectly included assault boats. Missing Hellebore alternate and Hemlock exception. Check actual launch filters and boarding modifiers as well as profile table.
-15 Dec, simulated 844×326 touch: Actions obscured Pivot; zoom covered Ship and part of Orders. Disengage overlapped End Movement. Moved controls and pressed Pivot again; no overlap seen on that frame.
-15 Dec · Alien Intervention: staged Harvest ally wrongly treated separate fleet as exempt from XR10:175. Removed from offers and validation, retaining Necron main attacker or defender, without allies.
-15 Dec · XR10:200 requires tombship OR grand harvest ship. The upgrade check incorrectly admitted the Cairn only, excluding the Reaper.
-15 Dec · correction superseding 443: the first transfer test expected a named hull to ignore Ld9; XR00 explicitly supersedes ship leadership even if lower. Test 10 crew / 9 with Admiral / 10 after departure, then 9 after transfer back.
-15 Dec · Chance Encounter filtered eligible flagships by printed value; missed command and fitted value. Flame 450+50 now accepted. Check value at assignment not only catalogue level.
-15 Dec · Alien Intervention: wrongly treated Gestating wing as legal, and only blocked Necrons. Check both directions of faction bans including Banisher variants. Charybdis was missing its Alpha node option.
-15 Dec · Scylla personal rerolls were missing. Synaptic control also bypassed reroll spending. Test failed links, not just ordinary brace.
-15 Dec · Chaos ranking ignored paid crew, refits and loads when assigning command. Compare individual ships, never a squadron sum.
-Vanguard Ld stale before first movement and after losses. Include mid-phase casualty in future checks.
-XR13 escort profile omissions: fixed variants were not complete armament menus. Duct Kraken were treated as Living Barrier drones.
-Major raid outcomes were exercised by fixtures but no campaign orders control reached the major flag. Added optional orders in briefing.
-Escalation campaign rival search found no 5-unit Necron roster from 4-unit defaults. Check every generated scenario for all competing lists.
-The original five-unit Dynasty default was 1020 even though fallback rival passed; now test player defaults separately.
-XR13: stock Carnivore and Guardian profiles did not cover legal pairings; a claw-bearing ship also skipped its tendrils. Check mixed contact profiles, not just single systems.
-Hive Scylla's included +5 node was treated as mandatory. Distinguish Gestating Fleet. Prow critical checks missed contact-only armament; cover ships with no ranged prow.
-Hecate had 3 shields instead of XR07:82's 2. Keep shield and turret columns distinct. Skip battle-barge namesakes when comparing Navy hulls; ordinary and activated Blackstones are different profiles.
-Explorator omitted Falchion, Emperor, Oberon and improved escort defences. Reconcile shared escort profiles against each list independently.
-XR02:115 Explorator secondary officers and compulsory Ark command absent. Check both primary and secondary entries against actual deployed leadership.
-XR03:70–71 Ultima missing, both barge patterns lacked the boarding replacement choice. Do not use Navy per-strength pricing here.
-Escalation prompt omitted Tyranid +1, although the arrival calculation included it. Compare breakdown to effective roll.
-Missing six printed venerable Crusade barges; Navy namesakes are not Marine profiles. Vanguard also missing improved thrusters.
-15 Dec · Claude map review checked against extracted source: #86 omitted merged ring and used 25 instead of the 30 cm well, #91/118/127/150 showed unsupported 25 cm rings. #152 had 35–40 instead of a 25 cm offset with width 5. Corrected; centre vs rim remains an illustration, not a ruling. Restored #84's unrelated dimension caught on regeneration. Long booklet titles now shrink to fit.
-15 December · XR07 Terminus Est satisfied the flagship filter by hits, changing the auto-select for Chance without supplying its cruiser prerequisites. Regression caught by chance255 after roster expansion. Run this for each newly eligible flagship.
-Hidden Convoy missed the faction transport conversion because its scenario key was absent from the list of capacity missions. Added to the same fixture as assault, strike and tournament Convoy.
-15 Dec · rig495 defaulted to cruiser in initial staged Chance test and was picked without Dhows. Assigned explicit defence category. Both orientations back at 42 passes with four pre-existing warnings.
-15 Dec · system craft thrust initially overrode the Ork Rok’s specific 2D6. Moved the specific exception first and added a regression to the city checks.
-15 Dec · the Surprise Attack defender previously placed only laser platforms after alert ships. Replaced with pre-placement shop. Campaign spire test assumed the first item was always the spire even when Blackstone was affordable. Now tests that exact purchase.
-15 Dec 21:40–21:50 · shop initially read just the first planet and did not debit purchased convoy replacements. Shared fleet ledger and static list of planets now tested (live terrain array grows on field placement). Initial 990 Wolf-Pack preset incorrectly chose allied Fra’al; staged manual fixAdm test hid this; simulated touch found it. Murder now leads and test no longer calls fixAdm. Chance count updated for 24 lists, not silently discarded.
+15 Dec · Tzeentch raid reroll bypassed defensive retinue cancellation. Corrected normal and Blessing paths; ret432 covers the Blessing branch.
+15 Dec · Farseer card read elite333.fleet411 when a Farseer need not have any Elite Captain object. Fleet label was on the wrong officer. Keep Farseer local and label attached Inquisitor pool on its own line.
+
+15 Dec · #19 Mark suppression had been limited to opposing Khorne boarding. Nurgle's bonus persisted at base contact. Added position checks including leadership and critical rolls; last point regression marks428. Follow-up caught one fallback critical roll still reading the raw upgrade and corrected it.
+15 Dec · First Shadowhunter fit test showed the escort filter stripped the new choice. Updated filter. Test both profile and actual deployed squadron for new escort options.
+15 Dec · Treasure Fleet #7. Initially called 4–5 legible. Top edge appears +5. Other three edges account for 1,2,3,6; 4–5 by elimination only. Held and marked on schematic.
+15 Dec · The Bait forces were initially misread to include special mine purchase. Correct source XR14:261 has no mine purchase for The Bait; Parol's Bait (XR14:289) separately permits up to six Navy mines from 500-point reinforcements. Logged correction in audit/defences504.md; keep named missions distinct.
+15 Dec · Initial Wolf-Pack default put the captain aboard allied Fra'al (not eligible). Corrected preset to lead from Murder. Phone-sim explicitly checked the captainship build without invoking fixAdm, which had previously masked bad assignment. Wolf-Pack build's hidden `fixAdm` must not be used to prove captain legality. See `audit/mistakes196.md` and `audit/wolf509.mjs`.
+
+## 15 Dec · Gauntlet audit · open
+Adding Gauntlet updated scenario enumeration to 33 but `audit/bane269.mjs` still asserted 32 and aborted before trophy assertions. This is a stale test count, not evidence of a trophy failure or award success. Fix the count and rerun award checks in both seats; separately finish a full battle. Saved build reached Orks' first turn only. See session-1130631.md.
+15 Dec 22:34 · Gauntlet shared Hidden's stale two-of-six exit notice. Display actual capacity and objective, not ship count. Updated the stale 32-scenario achievement test.
+15 Dec · Gauntlet: at capacity five an overlapping entry pushed Onslaught to z −3.29. Edge spacing now slides along the long edge. Planet Killer had been treated as a generic 4+ Exterminator. XR07 edge test now used instead.
+15 Dec · A0 trials: calculating map geometry in metres before subtracting the origin and replacing wrapped 2π with zero changed seeded battles. Subtract in cm first and retain wrap. Retested same seeds 60/60 identical.
+Chance invasion: old warning failed to distinguish the Proteus fleet minimum from the Charybdis flagship threshold. Updated at muster without changing eligibility.
+Chance: scaled 6.7cm plus base offset replaced by written 10cm. Battlezones corrected to XR14:311/1103.
+16 Dec · Cadia full-battle test exposed a UI mismatch. Movement log, scenario description (six turns) and dial read printed lengths rather than the configured turn limit. Corrected those displays, not the game lengths.
+16 Dec · First Mercury back used the earlier bridge, not the final title version. Compared the actual back to the title and submitted a new composition using the title asset. Same front.
+16 Dec · 32-scenario assumption in score273 and missing Gauntlet in evaluator index. Fixed enumeration and added exact training-list comparison. Do not compare the 33 trophy IDs to the separate 31-scenario bench by ordinal.

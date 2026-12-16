@@ -22,7 +22,14 @@ const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,go
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
 const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5}   // keep in step with SHARP in game.js
 const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[-2,2],edge:[0,3],flee:[0,2],reroll:[0,1.5],board:[0,3],grip:[0,2],ram:[0,3],dfire:[-.2,.2],dsafe:[0,.2],lead:[0,1.5],obj:[0,3],run:[0,2]}
-const FEAT=['car','esc','lan','spd','rng','tor','prow','ecar','eesc','elan','espd','erng','etor','eprow']   // SHARP_F in game.js
+const FEAT=['car','esc','lan','spd','rng','tor','prow','pts','ecar','eesc','elan','espd','erng','etor','eprow','epts']   // SHARP_F in game.js
+// The fleet builder's preferences (BUILD=1): how much the tuned side's builder favours (+) or avoids (-) each kind of unit
+// when it picks its list. They live in the same weight space, so each gets the scenario x role offsets (#), our faction
+// (@) and the enemy faction (!) like every play weight, plus a slope on the points limit (b_x_lim): a context-aware
+// builder learned by the same SPSA run. All 0 = the random builder. Unit kinds: carrier, escort, lance share of its guns,
+// speed, gun range, torpedoes, armoured prow, big (10+ hits), and n (ships it adds per 100 points)
+const BKIND=['car','esc','lan','spd','rng','tor','prow','big','n'],BUILDW=process.env.BUILD==='1'
+if(BUILDW)for(const k of BKIND){SPACE['b_'+k]=[-2,2];BASE['b_'+k]=0}
 // every base weight, and for each of these a slope per fleet feature (limited to +- its range)
 const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','torp','lock','crit','bold','flee','board','ram','dfire','dsafe','lead','obj']
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
@@ -35,7 +42,7 @@ const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet')
 // weight itself (its base and fleet slopes x e^mean, which leaves every product unchanged). The weight is then the
 // geometric mean of what every scenario wants, the common game; x is how far one scenario pulls away from it.
 // signed weights (SHARP_SIGNED in game.js) take an additive scenario offset within +-half their range instead
-const SIGNED=['bold','dfire']
+const SIGNED=['bold','dfire',...BKIND.map(k=>'b_'+k)]
 // the scenario factor has one level per scenario and role (attacker :a, defender :d): playing one side of a scenario
 // doesn't teach the other. One scenario in SCENS still splits by role, so attack and defence can differ there too
 const ROLES=['a','d'],SCEN_LEVELS=SCEN_LIST.flatMap(s=>ROLES.map(r=>s+':'+r))
@@ -64,6 +71,7 @@ const FACW=FACS.length>1?FACS.flatMap(f=>Object.keys(SPACE).flatMap(n=>[facParam
 if(isMainThread&&process.argv[2]==='tune'&&FACS.length>1){const miss=ALL_FACS.filter(f=>!FACS.includes(f));if(miss.length)console.error('factions with no offsets (no MATCHES list flies them):',miss.join(' '))}
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
   .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW)
+  .concat(BUILDW?BKIND.map(k=>({k:'b_'+k+'_lim',lo:-2,hi:2,scale:4,v0:0})):[])
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
 if(!isMainThread){
@@ -77,7 +85,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {CLASSES,POINTS,ATK,SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   // SEARCH=C,K[,top[,z]]: the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -91,10 +99,21 @@ if(!isMainThread){
   // a random legal build of list id near 1000 points (after curriculum.mjs's draw): the list's own units and fresh
   // single hulls and escort groups, drawn until full, checked by the game's own muster rules; the default if none fits
   // a random legal build of list id at this side's points limit in the scenario (1000 in a Fleet Battle)
-  function build(team,id,rand){const lim=a.LIMIT_(team);if(!(lim>0))return null;let def;try{def=a.defaultBuild(team,id,true)}catch{return null}const L=a.LISTS[id],tol=Math.max(50,lim*.05);
+  // a unit's kinds for the builder (BKIND), per ship, from the class table
+  const kinds=c=>{const h=a.CLASSES[c]||{},ws=h.weapons||[],fp=ws.reduce((x,w)=>x+(w.fp||0),0),ln=ws.reduce((x,w)=>x+(w.lance||0)*2,0)
+    return {car:+ws.some(w=>w.bays),esc:+!!h.escort,lan:ln/((fp+ln)||1),spd:((h.speed||20)-20)/10,rng:(Math.max(0,...ws.map(w=>(w.fp||w.lance)?w.range||0:0))-45)/30,tor:+ws.some(w=>w.torp),prow:+((h.armorFront||h.armor)>h.armor),big:+((h.hp||0)>=10)}}
+  // the builder's preference for one kind in this game: base + limit slope + scenario x role (+family, sub-family) + factions
+  function pref(S,k,team,scen,lim,own,foe){const n='b_'+k,ro=team===a.ATK()?':a':':d',fc=SCEN_FAM[scen]
+    return (S[n]||0)+(S[n+'_lim']||0)*(lim-1000)/1000+(S[n+'#'+scen+ro]||0)+(fc?(S[n+'#F'+fc.slice(0,2)+ro]||0)+(S[n+'#S'+fc+ro]||0):0)+(S[n+'@'+own]||0)+(S[n+'!'+foe]||0)}
+  function build(team,id,rand,P){const lim=a.LIMIT_(team);if(!(lim>0))return null;let def;try{def=a.defaultBuild(team,id,true)}catch{return null}const L=a.LISTS[id],tol=Math.max(50,lim*.05);
+    // P (preferences by kind): each pick draws 6 candidate units and takes one by softmax of P . (unit's mean kinds) +
+    // P.n x ships per 100 points; no P = uniform, the random builder
+    const score=u=>{if(!P)return 0;const ks=u.ships.map(kinds),m=k=>ks.reduce((x,y)=>x+y[k],0)/ks.length,pts=u.ships.reduce((x,c)=>x+(a.LISTS[id].pts?.[c]??a.POINTS[c]??100),0)||1
+      return BKIND.reduce((v,k)=>v+(k==='n'?P.n*u.ships.length*100/pts:P[k]*m(k)),0)}
+    const choose=pool=>{if(!P)return pool[Math.floor(rand()*pool.length)];const c=Array.from({length:6},()=>pool[Math.floor(rand()*pool.length)]),w=c.map(u=>Math.exp(Math.max(-30,Math.min(30,score(u))))),t=w.reduce((x,y)=>x+y,0);let r=rand()*t;for(let i=0;i<c.length;i++){r-=w[i];if(r<=0)return c[i]}return c.at(-1)}
     for(let t=0;t<300;t++){const b=copy(def);delete b.owner;b.rank=0;b.units=[];b.adm=null;b.cmd=true
       const pool=def.units.concat(L.ships.filter(h=>!a.isEsc(h)).map(h=>({ships:[h]})));for(const h of L.ships)if(a.isEsc(h))pool.push({ships:Array((L.esc?.[0]||2)+Math.floor(rand()*3)).fill(h)})
-      for(let j=0;j<60;j++){b.units.push(copy(pool[Math.floor(rand()*pool.length)]));if(a.buildPts(b)>lim)b.units.pop()}
+      for(let j=0;j<60;j++){b.units.push(copy(choose(pool)));if(a.buildPts(b)>lim)b.units.pop()}
       if(lim-a.buildPts(b)>tol)continue;a.fixAdm(b);if(a.buildWhy(b))continue;if(process.env.DEBUG)console.error(id,a.buildPts(b),b.units.map(u=>u.ships.join('+')).join(' '));return b}
     if(process.env.DEBUG)console.error(id,'DEFAULT');return def}
   // the first game of a scenario in a worker plays differently from the same seed played later (scenario code that
@@ -160,10 +179,16 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       // a sharp opponent flies its own weights (opp: the frozen copy); minds[0] sits at team `side`
       globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
-      a.SCENS.fleet.limit=+(process.env.LIMIT||1000);a.SCENS[scen].limit=+(process.env.LIMIT||1000);a.setup({scen,atk:0,auto:true})
+      // LIMITS="500 750 1000 1500 2000": each seed draws its points limit (scenarios with their own limits keep them)
+      const LIM=process.env.LIMITS?+process.env.LIMITS.split(' ')[Math.floor(seed('limit/'+key)()*process.env.LIMITS.split(' ').length)]:+(process.env.LIMIT||1000)
+      a.SCENS.fleet.limit=LIM;a.SCENS[scen].limit=LIM;a.setup({scen,atk:0,auto:true})
       // scenarios with their own limits muster through the game's random builder: seed it too, so a seed is a seed
       Math.random=seed('muster/'+key)
-      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r):a.defaultBuild(t,id,true)}catch{}
+      // BUILD=1: the tuned side builds with its own preferences, a frozen sharp opponent with the frozen copy's, Normal at random
+      const facOf=id=>{const L=a.LISTS[id];return L?.fac||(L?.side?'chaos':'imperial')},ids=[L0,L1]
+      const prefsFor=t=>{if(!BUILDW)return null;const S=t===side?{...base,...(weights||{})}:minds[1]==='sharp'&&opp?{...base,...opp}:null;if(!S)return null
+        return Object.fromEntries(BKIND.map(k=>[k,pref(S,k,t,scen,a.LIMIT_(t),facOf(ids[t]),facOf(ids[1-t]))]))}
+      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch{}
         // a scenario that fixes a side's faction or points (the muster check refuses the list): that side flies the
         // scenario's own fleet, so every scenario trains, and the list search skips the seed (below)
         if(!(a.LIMIT_(t)>0)){own[t]=true;return {team:t,cmd:false,units:[],adm:null}}   // a side with no points (Pelucidar's Orks arrive by the scenario's own rules)

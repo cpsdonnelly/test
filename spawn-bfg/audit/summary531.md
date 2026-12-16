@@ -1,0 +1,11 @@
+# 15 Dec · progress after Claude’s new notes
+Build only. No player release. Keep checklist451's 16 groups and progress510, including real devices, live receipts, multiplayer, campaign, and source gates. Creator accepted Claude priority order at 22:15, superseding the release-first tuning sequence, NOT release or scenario approval.
+
+- Finished staged: Gauntlet trophy thresholds, two full simulations reversing sides, all 16 setups and 120 delivery outcomes; Planet Killer reload and list rejection tests, Exterminatus edge, Surprise Attack and Raiders target outcomes. Chaos Surprise Attack chosen successfully on simulated touch. XR07 Convoy unresolved: damaged but uncrippled escape, point treatment and which convoy.
+- Finished staged: individual planetary pools/shared spending, campaign table and ownership logic, 72 orbit placements, Pelucidar, Courier, Wolf-Pack escort exemptions, brig, captain rerolls, xenos, convoy, siege, role, crew, repairs and duel checks. Not blanket faction parity. Chance 44/48, four holds; Hidden impossible hands and map depth retained.
+- 139 shorthand rule references; some printed page gaps. Three record conversions: 60/60 full results identical. Generic interpreter incomplete. 211 fan sheets not approved. 99 grid sketches have source text. Map review distinct from approval.
+- Current Sharp epoch 19, continued from 451, no snapshots. First check at 51 ledger rows. Wait for Claude review and full setup/score sweep before gathering data. Preserve pilot labels, old controls, holdouts, separate search protocol and adoption gates. No deletion of historical comparisons.
+
+Follow-up: 45 sketches flagged, 99 parsed. All 211 IDs linked to codes and sources, not all text verified; no approvals. Elaysion: no recon win condition; use magazine #4 parent for evacuation; Centris needs the raid selection; campaign is not a separate fight. 24 objective checks in isolated interpreter. 5 tuning steps = 10,000 new games, no saved positions. No comparison or readiness claim.
+
+23:07 · 32 staged scripts passed; 6 Sharp updates confirmed. No claim of convergence. Hidden depth, impossible hands, Planet Killer convoy edge result, tutorial scoring timing and opponents need decisions. No release.

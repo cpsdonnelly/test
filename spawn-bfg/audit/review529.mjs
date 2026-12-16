@@ -1,0 +1,4 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+const a=await loadGame('newGame G musterUnit target528 finish over'.split(' '));let n=0;
+for(const scen of ['raid','surprise136'])for(const d of [0,1])for(const hp of [14,8,7,0]){globalThis.bfgBench={left:1};a.newGame();const g=a.G;Object.assign(g,{scen,atk:1-d,auto:true,phase:'end',turn:1,fleets:[{list:'incursion'},{list:'incursion'}],ships:[],units:[],waves:[],salvos:[],terrain:[],blasts:[]});const s=g.target528=a.musterUnit(g.fleets[d],d,{name:'Target',ships:[['pk102','Planet Killer']]}).ships[0];s.off=false;s.hp=hp;s.dead=hp===0;assert.equal(a.target528(),hp<=7);a.finish(false);assert.equal(g.phase,'over');assert.equal(g.resultSub,hp<=7?'Planet Killer crippled':'Planet Killer protected');n++}console.log(n,'objectives')

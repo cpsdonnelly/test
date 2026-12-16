@@ -7,4 +7,8 @@
 // 4: 15 Dec, Claude: table refits limited to the lists XR allows, Chaos hulk ram rules, hero Ld cap.
 // 12: Claude, Planetary and Craftworld Assault convoy = 2 per started 500, squadrons of at most 6.
 // 15: Claude, Wolf-Pack escorts follow convoy rules unless exempted; table refits for Wolf-Pack Men O' War and strike cruiser only.
-export const RULES_EPOCH = 17
+// 18: Planet Killer exterminator and final overcharge.
+// 19: Gauntlet edge spacing.
+// 20: XR14 Chance and tournament Convoy zones.
+// 21: Chance Encounter flagship position.
+export const RULES_EPOCH = 21

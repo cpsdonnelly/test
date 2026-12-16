@@ -34,6 +34,8 @@ A0. Build the interpreter and the parts library in SPEC.md. Convert three existi
     blockade, raid) and show they play identically: 20 Normal-vs-Normal bench games each, same seeds, same result.
 A1. Then add scenarios in SPEC.md's order, a family per commit, each to SPEC.md's done list (validates, renders,
     `node atlas/check.mjs` clean, 20 bench games exactly 50% Normal vs Normal).
+    Claude checks every scenario of each family against its source text and maps (thepangaean: check all, no sampling).
+    A family joins SCENS (training) only after Claude posts that it passed.
 A2. For each scenario you add, put its 3-digit family code (the first 3 digits of its 5-digit code) in `scenfam.js`.
     The tuner and the learned evaluation share strength between scenarios through that code: a missing entry means
     the scenario learns alone.
@@ -145,13 +147,22 @@ Restart from your 300k ledger on the new code. The new code has family and sub-f
 strength between similar scenarios) and runs about 1.3 times faster; play is otherwise identical.
 
 ```
-FROM=<your 300k ledger> OPP=mix SHARP922=1 VARIED=1 SCENS=all MATCHES=random:100 WINW=3 WORKERS=4 \
+FROM=<your 300k ledger> OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" SCENS=all MATCHES=random:100 WINW=3 WORKERS=4 \
   node sharpbench.mjs tune 1000 5 sharp-fam.ndjson
-OPP=mix SHARP922=1 VARIED=1 SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-fam.ndjson
+OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-fam.ndjson
 ```
 
 Restart again (FROM its own ledger) after each priority-1 item and each new scenario family, so the changes train too.
 Add `SNAP=snaps` only once priority 1 is finished (priority 3).
+
+**Points limits and the fleet builder (16 Dec).** `LIMITS="500 750 1000 1500 2000"` makes each seed draw its points
+limit (scenarios with their own limits keep them); the weights see fleet size through the new `pts`/`epts` features.
+`BUILD=1` adds the fleet builder's preferences (`b_car`, `b_esc`, `b_lan`, `b_spd`, `b_rng`, `b_tor`, `b_prow`,
+`b_big`, `b_n`) to the tuned weights: the tuned side picks its list by them, a frozen sharp opponent by the frozen
+copy's, Normal at random. Each preference gets scenario x role, own-faction, enemy-faction offsets and a points-limit
+slope, so the run learns what to build as attacker or defender, per faction and scenario, at each size. They start at
+0 (the random builder), so the first restart plays as before. Keep both settings on for data gathering too (priority 3):
+the learned evaluation must see every size. `build` (the separate list search) is superseded by this.
 
 **Is the run done?** Every 50 steps run `node sharpbench.mjs converge sharp-fam.ndjson` with the same SCENS, MATCHES
 and SHARP922 settings as the run (reads the ledger, plays no games) and paste its last lines under Done. Step sizes shrink by design, so it checks whether the weights still drift
@@ -268,3 +279,25 @@ the live-game AI design.
   }
  }
 }
+
+15 Dec 22:38 · Savi · priority 1 review handoff (not Claude signoff)
+- F2 courier, H1 Pelucidar, I1/I2 captains and xenos staged. I3 stock torpedo cost checks: Schismatic, Galleon and carrier 20; fitted hulls and escort deployment still under review.
+- F3: 1,065 accepted, under-limit and duplicate rejected, 36 reload pairs, both exterminator seats (edge alignment, retained prow, disabled/crippled), Macharia final overcharge. Epoch 18. H2 Gauntlet: 8 capacity presets; Gauntlet qualifies as 30th Hard victory in staged award test. No live receipt. H3 XR14:424-478 is existing Hidden Convoy distinct from tournament Convoy. 2–10 offered; random contacts; 45cm clearance impossible on 80cm depth, not claiming setup parity.
+- C: two completed family updates before Gauntlet; resumed from step 451 / 3,738 retained, 52 new on epoch 18. No SNAP. Need 51 ledger rows to compute first 50 differences, 101 for two windows. No progress comparison until SETTLED. Await Claude's priority 1 verification and setup/victory sweep before data, pilot labels and search. Earlier holdouts separate.
+- Map checker: 99 sketches, zero missing texts, 47 with unstated distances; not approvals. Existing 16 groups tracked in audit/progress510.md and checklist451. No release.
+- H2 followup epoch 19: fixed Ork entry spacing when multiple squadrons use the same edge. Both seats × 3–10 capacity = 16 deployments, all 120 delivered-capacity outcomes checked; two complete simulated battles with reversed attackers. No live award claim. Restarted tuning with no data capture. Gauntlet here is the XR14 p96 variant; fan m14-gauntlet is a separate source, not imported.
+- B1 78/139 current shorthand rows linked. I3: yard519 (exempt and ordinary Infidels, Courier, refitted Brig), cargo510, captains511/516 and escort518 passed staged reruns. Awaiting independent verification, not a data start.
+- A0 parity milestone, epoch 19: fleet, raid, blockade use charter526 for budget, order, zones and selected hooks. All three SVGs rendered. Same seed prefix parity526, Gothic vs Incursion, heuristic both seats, 10 matched pairs each before/after. Winner, VP per side and turn count identical in 60/60, each score 50%. No fan scenario added. Not a complete generic interpreter.
+- 139/139 current shorthand entries have rule pointers, not all printed pages or prices verified. XR07 target variant in local Surprise Attack and Raiders; standby target checked in both seats. Convoy XR07 wording leaves a damaged but uncrippled escape unspecified. No data collection or release.
+- 16 staged Raiders/Surprise outcomes, simulated touch Surprise Attack → You Attack → Muster both fleets → Planet Killer → board and entry choice. All passed. 20 additional regression suites including four duel, two crews, siege, roles and stations passed. Not real device or public trophy verification. Epoch 19 tuning from 451 continues without snapshots.
+- 72 orbital positions passed clearance tests. Map flags down to 45/99 after two unit conversions verified in source. Haven and #152 retain origin assumptions. No implied player approval.
+- 211/211 queue IDs have family codes and one matching source file. 207 have headings; Elaysion Recon has no printed victory rule, Evacuation uses magazine #4, Centris requires a raid choice, fourth is the campaign. 99/99 grid entries parse with a placeholder test objective (not approved). 24 objective/score unit checks. Tutorial still awaits scoring timing and opponent pairing. Keep pilot labels and gate 2b. Five epoch 19 tuning updates verified since restart.
+- 23:07 · 32 staged regression scripts completed (regression534); Chance rechecked separately 44/48 per orientation. Four holds explained in chance255; no exemptions. 6 ledger rows after epoch 19 restart (12,000 games). Trial data still off. No live release or inferred approvals. Pilot labels retained. Upgrades have rule/line links; printed pages incomplete. Tutorial questions outstanding.
+- A4: m14-gauntlet 30041 → 40002 (three transport ships escaping, distinct from XR capacity); wr-spreading-war-raid-1-convoy 50016 → 40003 (cargo exit double VP). Only these two codes changed, via ANCHOR. All candidate scenarios still unapproved.
+- Cadia (XR14:331–333) exact rosters 1010 vs 810 tested in both orientations. Custom ratio check retained. Seven epoch 19 steps recorded; no saved training positions. Review gate remains.
+- Epoch 20: Chance and tournament Convoy battlezones; 21: flagship stem 10cm XR14:313. Epoch 19 finished eight updates; continued from 459 without snapshots. No approval or data gate assumed.
+- 16 Dec · verified 32 suites in regression534 + zone537 fixed536 cadia540 siege214/215/216 roles251 base295. Cadia simulated full battles with both orientations and printed rosters. Docks siege216 found zero attacking wins; not success evidence. Epoch 21: 35 updates recorded at first check, converge needs 51 rows. No snapshots. No independent signoff.
+- 16 Dec · F7 in blueprint notebook. B1 now 139 rows in SHIP_AUDIT, 61 single printed locators, 76 ranges or multiple, 2 line only. Corrected audit classification of Ether Cannon, Lightning Arc, Particle Whip, Hives and Warp Cannons; 13 aggregate discrepancies and 31 unmatched names remain, not necessarily errors. Turn dial/log now use configured cap. XR07:138 Convoy result unresolved on 8–13 HP, no invented outcome.
+- 16 Dec · A0 review-only: placement543 tests both facing and exclusion, delayed reinforcements and explicit ties; 24 objective tests and 99 grid parses still pass. No queued scenario activated. multi543: 216 planet balances and 628 simulated placements verified across both seats and ordinary/campaign rolls; does not include a saved garrison. Final Mercury reprint verified against title, front unchanged. 40 current epoch updates, convergence not yet testable. Pilot labels retained.
+- 16 Dec · 33 scenario IDs verified, Gauntlet last; 30 distinct wins trigger each staged request, both seats completed, 16 deployments and 120 capacity results. Reran I1/I2/I3, F2/F3, H1/H2 and H3 scripts. Not a Claude sweep or a live receipt. Archived team label v2 sample: 125 records per worker × 4 from sharpRoles1001, 6932 positions, 3631 where pilots differ, zero encoded-label mismatches. Older sharpSnap961 lacks fleet fields; excluded. No new data captured.
+- 16 Dec · score273 fixed for all 30-of-33 subsets × 2 difficulties: 10912 passed. Appended Gauntlet to learned/features.mjs so it no longer maps to Iyanden. 31/31 bench IDs in order. Synthetic shape check only (24 positions, fresh L0 and L2 CPU, worst differences 3.66e-10 and 6.47e-10). Neither a trained net nor adoption evidence. No change to game rules or running tuner.

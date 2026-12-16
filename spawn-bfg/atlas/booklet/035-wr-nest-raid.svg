@@ -8,7 +8,7 @@
 <text x="396" y="104" font-family="DejaVu Sans" font-weight="bold" font-size="16" text-anchor="middle" dominant-baseline="middle">I</text>
 <rect x="36" y="464" width="720" height="80" fill="none" stroke="#000" stroke-width="1"/>
 <text x="396" y="504" font-family="DejaVu Sans" font-weight="bold" font-size="16" text-anchor="middle" dominant-baseline="middle">II</text>
-<circle cx="396" cy="304" r="30" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 3"/>
+<circle cx="396" cy="304" r="30" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="5 3"/>
 <circle cx="396" cy="304" r="5" fill="#fff" stroke="#000" stroke-width="1.2"/>
 <text x="396" y="287" font-family="DejaVu Sans" font-weight="bold" font-size="12" text-anchor="middle" dominant-baseline="middle">NEST</text>
 <line x1="122.39999999999999" y1="64" x2="122.39999999999999" y2="144" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
@@ -17,4 +17,7 @@
 <line x1="122.39999999999999" y1="464" x2="122.39999999999999" y2="544" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <rect x="100.39999999999999" y="496" width="44" height="16" fill="#fff"/>
 <text x="122.39999999999999" y="504" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">20cm</text>
+<line x1="396" y1="304" x2="417.2132034355964" y2="282.7867965644036" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="384.6066017177982" y="285.3933982822018" width="44" height="16" fill="#fff"/>
+<text x="406.6066017177982" y="293.3933982822018" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">7.5cm</text>
 </svg>

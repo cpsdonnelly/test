@@ -45,14 +45,16 @@
   "id": "wr-nest-raid",
   "title": "Nest Raid",
   "text": true,
+  "radii": [
+   7.5,
+   7.5
+  ],
   "stated": [
    10,
    15,
    20
   ],
-  "flags": [
-   "ring radius 7.5cm"
-  ]
+  "flags": []
  },
  {
   "sheet": 39,
@@ -130,13 +132,14 @@
   "id": "wr-the-corpse",
   "title": "The Corpse",
   "text": true,
+  "radii": [
+   3
+  ],
   "stated": [
    10,
    20
   ],
-  "flags": [
-   "ring radius 3cm"
-  ]
+  "flags": []
  },
  {
   "sheet": 55,

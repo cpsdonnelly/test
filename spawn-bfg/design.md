@@ -852,3 +852,10 @@ Dynasty costs 25 more in command. Replace one Jackal with a Dirge to fit 1000; H
 2026-12-15 · XR05 pirate capital refitted torpedoes; unexempted pirate escort groups deploy with freight, not as scoring holds. Apply faction transport profiles to Navigate and Craftworld Assault too.
 2026-12-15 · Creator adopted Claude priority order: current rules with concurrent tuning, fresh data after priority 1. XR07:260 Planet Killer counts as battleship; 505, unique, 1000+, normal shot not Macharia charge.
 2026-12-15 · XR14:486–494 Gauntlet variant. Navy minimum three holds, Ork escorts enter from long edges on turn one. My preset sizes Navy pairs and Ork trios, menu 3–10. Separate trophy; no fan records activated.
+2026-12-15 · XR07 Exterminatus: chosen Planet Killer retains prow and wins by hitting the planet edge in low orbit at 60cm rather than rolling 4+. Cripple or disable it and Chaos loses. XR14 Macharia uses last shot on overcharge too.
+2026-12-15 · Gauntlet puts colliding Ork squadrons farther along the chosen long edge rather than inland.
+2026-12-15 · Fleet, Raiders and Blockade deploy from the same centimetre records as atlas previews. Preserved old score/turn rules. No unapproved fan content enabled.
+2026-12-15 · XR07 p24 optional Chaos standby target in Surprise Attack instead of planet. Raiders with defending Planet Killer: cripple or destroy it instead of normal VP. No automatic fan scenario approval.
+XR14 p89 · 15 Dec 2026: Chance Encounter offers the exact Cadia roster as a separate local setup, preserving normal ratio validation and saved custom fleets.
+2026-12-15 · XR14:311,1103 Chance uses Outer Reaches or Deep Space instead of every battlezone; tournament Convoy always Outer Reaches.
+2026-12-15 · XR14:313 flagship centre 10cm from own long edge, not scaled diagram offset.

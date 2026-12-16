@@ -143,3 +143,4 @@ Savi is cheaper, Claude is smarter: Claude plans and reviews, Savi does the fixe
   XR allows (app. 2), Chaos hulk ram rules, hero Ld cap. RULES_EPOCH 4 (Savi had bumped to 3 meanwhile).
 - 15 Dec, later: checked Savi's support-asset/transport work (task H); assault convoy fix; RULES_EPOCH 12.
 - Wolf-Pack checked (task I); pirate escort convoy rules, RT refit gate refined; RULES_EPOCH 15. Task H not started by Savi yet.
+- 16 Dec: bench LIMITS (varied points), pts features, BUILD=1 context-aware fleet builder tuned by SPSA; Claude checks every booklet scenario.

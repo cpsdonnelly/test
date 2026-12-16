@@ -1,3 +1,81 @@
+f38cc6b2 2026-12-16 03:26:51 +0000 Claude Bench: per-seed points limits (LIMITS), fleet-size features, context-aware fleet builder preferences tuned by SPSA (BUILD=1); Claude checks every booklet scenario
+015611e4 2026-12-16 03:26:35 +0000 Spawn refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+c9aec78a 2026-12-16 03:22:36 +0000 savi edited garrison546
+0ff321db 2026-12-16 03:20:49 +0000 savi edited garrison546
+5ebdb076 2026-12-16 03:19:02 +0000 savi edited garrison546
+37f86ce9 2026-12-16 03:17:12 +0000 savi edited garrison546
+fa0433a5 2026-12-16 03:13:37 +0000 savi edited status544
+e94b3bd5 2026-12-16 03:13:34 +0000 savi edited garrison546
+f6b4b935 2026-12-16 03:09:50 +0000 savi edited SAVI TASKS and mistakes196
+c9c76543 2026-12-16 03:08:01 +0000 savi edited schema545 and features
+2fac173a 2026-12-16 03:07:59 +0000 savi edited score273
+2a27d151 2026-12-16 03:03:04 +0000 savi edited SAVI TASKS and defences504
+370efd66 2026-12-16 02:57:17 +0000 savi edited oracle544
+83930d5d 2026-12-16 02:55:25 +0000 savi edited status544
+df7d75b9 2026-12-16 02:51:33 +0000 savi edited SAVI TASKS
+47c6a8c7 2026-12-16 02:49:38 +0000 savi edited placement543 and parts531
+1e90dcc5 2026-12-16 02:47:40 +0000 savi edited multi543
+17b3b218 2026-12-16 02:43:49 +0000 savi edited SAVI TASKS and mistakes196
+4b67bb1b 2026-12-16 02:41:54 +0000 savi edited ships vs xr
+cd33ad02 2026-12-16 02:39:57 +0000 savi edited SHIP AUDIT, alias526 and blueprint questions
+1183d8a0 2026-12-16 02:38:02 +0000 savi edited convoy541
+b30af0a7 2026-12-16 02:38:02 +0000 savi edited alias526 and upgrade index
+293ed696 2026-12-16 02:30:29 +0000 savi edited SAVI TASKS
+b4ae452e 2026-12-16 02:30:26 +0000 savi the turn dial and movement log follow the battle limit you chose
+37cda56a 2026-12-16 02:19:12 +0000 savi edited cadia540
+cd8d4823 2026-12-15 23:41:58 +0000 platform edited architecture
+a10ac7a5 2026-12-15 23:25:39 +0000 savi edited SAVI TASKS, mistakes196, zone537, design, game and rules epoch
+659a8bf6 2026-12-15 23:22:24 +0000 savi edited zone537, design, game and rules epoch
+0ec54e6e 2026-12-15 23:20:26 +0000 savi edited SAVI TASKS
+ab6b6d8b 2026-12-15 23:19:17 +0000 savi edited fixed536, design and game
+72ab3178 2026-12-15 23:17:12 +0000 savi edited SAVI TASKS
+a274d273 2026-12-15 23:17:11 +0000 savi edited cadia536
+4319fe62 2026-12-15 23:15:55 +0000 savi edited coverage532, evidence535 and codes
+193d8863 2026-12-15 23:11:38 +0000 savi edited SAVI TASKS and summary531
+56acce53 2026-12-15 23:11:34 +0000 savi edited evidence535 and review535
+4b7c6293 2026-12-15 23:10:36 +0000 savi edited regression534
+429e83bf 2026-12-15 23:10:26 +0000 savi edited mistakes196 and game
+4e1acd24 2026-12-15 23:09:36 +0000 savi edited chance255
+14bf9189 2026-12-15 23:08:46 +0000 savi edited min533
+7392b04d 2026-12-15 23:07:07 +0000 savi edited SAVI TASKS and summary531
+194e4289 2026-12-15 23:05:46 +0000 savi edited verify532
+9af7595c 2026-12-15 23:04:52 +0000 savi edited parts531
+328fda1e 2026-12-15 23:04:05 +0000 savi edited SAVI TASKS and coverage532
+21c6c0f8 2026-12-15 23:04:04 +0000 savi edited parts531
+fb3eb489 2026-12-15 23:03:00 +0000 savi edited summary531
+ab369f0c 2026-12-15 23:02:58 +0000 savi edited 049 wr the corpse, report, check and illustrations529
+6b947900 2026-12-15 23:01:13 +0000 savi edited 035 wr nest raid, report, check, illustrations529 and maps529
+19665208 2026-12-15 23:00:17 +0000 savi edited crowd530
+6114f52b 2026-12-15 22:59:14 +0000 savi edited SAVI TASKS
+8ca9c825 2026-12-15 22:59:12 +0000 savi edited illustrations529 and maps529
+7fa8d694 2026-12-15 22:57:42 +0000 Spawn refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+7a510d73 2026-12-15 22:56:51 +0000 savi edited review529
+94f40378 2026-12-15 22:54:14 +0000 savi edited SAVI TASKS and design
+f1c81939 2026-12-15 22:54:12 +0000 savi edited SHIP AUDIT, alias526 and upgrade index
+1c685b75 2026-12-15 22:53:23 +0000 savi edited target528 and game
+9f3bc333 2026-12-15 22:52:35 +0000 savi edited alias526 and upgrade index
+5547e571 2026-12-15 22:51:11 +0000 savi edited alias526 and upgrade index
+e2447a66 2026-12-15 22:49:11 +0000 savi edited SAVI TASKS, blockade526, fleet526, mistakes196, raid526 and design
+877d0f52 2026-12-15 22:48:25 +0000 savi edited alias526 and upgrade index
+06eba83e 2026-12-15 22:48:24 +0000 savi edited blockade526, fleet526, raid526 and charter526
+e2cda56d 2026-12-15 22:47:05 +0000 savi edited charter526
+52ef7b91 2026-12-15 22:46:27 +0000 savi edited SAVI TASKS and SHIP AUDIT
+f6b9696e 2026-12-15 22:45:43 +0000 savi edited alias526 and upgrade index
+026fb037 2026-12-15 22:45:43 +0000 savi edited charter526 and game
+b946c9af 2026-12-15 22:44:48 +0000 savi edited upgrade index
+ebd6d186 2026-12-15 22:44:09 +0000 savi edited alias526
+86ef3019 2026-12-15 22:42:29 +0000 savi edited SAVI TASKS and mistakes196
+f8b0097c 2026-12-15 22:41:51 +0000 savi edited design, game and rules epoch
+661554d6 2026-12-15 22:41:14 +0000 savi edited deploy525
+6ea25a2b 2026-12-15 22:40:44 +0000 savi edited deploy525
+f250d24d 2026-12-15 22:40:08 +0000 savi edited SAVI TASKS
+ac81f791 2026-12-15 22:40:07 +0000 savi edited run524
+689af16a 2026-12-15 22:38:06 +0000 savi edited edge523, design, game and rules epoch
+a4995c3f 2026-12-15 22:35:52 +0000 savi edited mistakes196 and game
+971efbeb 2026-12-15 22:34:50 +0000 savi edited check522
+97a5a3b1 2026-12-15 22:31:56 +0000 savi changed mistakes196
+21cf9260 2026-12-15 22:31:49 +0000 savi edited bane269
+626498a7 2026-12-15 22:26:48 +0000 platform edited architecture
 5381ce75 2026-12-15 22:25:36 +0000 Claude converge: every scenario side and faction group must settle, not just the average
 02cc5d83 2026-12-15 22:24:27 +0000 Claude Tuner: converge (ledger-only settling check) and progress (latest vs earlier weights) modes; Claude's scenario sweep gate before data
 bd7a2aed 2026-12-15 22:21:26 +0000 savi Run the Gauntlet as Navy or Orks. Choose capacity, squadrons and entry edges; deliver three holds. Added its victory trophy
