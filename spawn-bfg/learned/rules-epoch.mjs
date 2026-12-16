@@ -18,5 +18,7 @@ export const RULES_EPOCH = 28   // 28: the full 180 x 120 table with XR's printe
 // 27: registered campaign flagship attendance; commander benefits withheld if absent.
 // Epochs are per base rule set (game.js rulesKeys, axis b): a fix to XR voids XR games only. A game records its rule
 // set as rec.ruleset; one saved before that is XR. A new base rule set adds its own entry here
-export const EPOCHS = { xr: RULES_EPOCH }
-export const epochOf = rec => EPOCHS[(rec.ruleset || []).find(k => k.startsWith('b:'))?.slice(2) ?? 'xr']
+// 'cur' is the curated set the game plays today (XR, corrected by the booklet, MMS Eldar); games saved before
+// the rename recorded it as 'xr' and count as 'cur'.
+export const EPOCHS = { cur: RULES_EPOCH }
+export const epochOf = rec => EPOCHS[(rec.ruleset || []).find(k => k.startsWith('b:'))?.slice(2).replace(/^xr$/, 'cur') ?? 'cur']

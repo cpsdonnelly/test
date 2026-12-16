@@ -155,4 +155,6 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 734 · temporary shield/turret suppression initially missed boarding bonus, supporting turret and holofield paths.
 738 · WR32 sensor rerolls could spend main fleet pool instead of allied wing. Match source of eligibility to spend.
 739 · WR32 “may” had been treated as mandatory for decoys.
+
+16 Dec · Journal reconciliation · Manna/Supply Run tournament fleet gate · open. Implemented the page-2 Cruiser-or-Battleship profile requirement with `bc` included, and the desktop test explicitly expected Mars to qualify. The creator's standing statement says Mars is not counted as a cruiser because it is a battlecruiser (#1062277); the tournament source calls for Cruiser or Battleship in the ship type profile (#1145095). The 13 checks held mechanically but one expected legal classification is suspect and does not validate the requirement. Exclude battlecruisers unless the source or creator clarifies otherwise; retest both sides/missions, legal non-escort cruiser and battleship types, and alien equivalents. See `memory/game/work-orbit-scoring-10025-10029.md`.
 743 · WR32 exhausted placement previously stacked remaining escorts at marker centre. Require a complete non-overlapping formation.

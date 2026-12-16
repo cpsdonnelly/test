@@ -16,10 +16,10 @@ import { RULES_EPOCH, epochOf } from './rules-epoch.mjs'
 const [src, out] = process.argv.slice(2)
 if (!src || !out) { console.error('usage: node learned/export.mjs <snapsDir> <outDir>'); process.exit(1) }
 const PER_GAME = +(process.env.PER_GAME ?? 4), CODES = process.env.CODES ? process.env.CODES.split(',') : null, HOLD = (process.env.HOLD || '').split(',').filter(Boolean)
-// HOLDRULES (comma-separated; each entry one or more rule keys joined by +, e.g. "a:init" or "b:xr+a:adj") moves games
+// HOLDRULES (comma-separated; each entry one or more rule keys joined by +, e.g. "a:init" or "b:cur+a:adj") moves games
 // played under that combination to the holdout split too: does the network play a rule combination it never trained on?
 const HOLDRULES = (process.env.HOLDRULES || '').split(',').filter(Boolean).map(e => e.split('+'))
-const heldRules = rec => HOLDRULES.some(ks => ks.every(k => (rec.ruleset || ['b:xr', 'a:std']).includes(k)))
+const heldRules = rec => HOLDRULES.some(ks => ks.every(k => (rec.ruleset || ['b:cur', 'a:std']).map(k => k === 'b:xr' ? 'b:cur' : k).includes(k)))
 const hash = s => { let n = 2166136261; for (const c of s) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return n >>> 0 }
 const rng = s => { let n = hash(s) || 1; return () => ((n = Math.imul(n ^ (n >>> 15), 2246822519) ^ Math.imul(n ^ (n >>> 13), 3266489917)) >>> 0) / 4294967296 }
 

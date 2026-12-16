@@ -325,8 +325,8 @@ sub-family + scenario, each side = faction + list, plus the rule combination; ch
 **Rule sets and turn modes (16 Dec, Claude).** `MODES="std bag init adj"` makes each game draw its turn structure
 (Standard, Dice Bag, Initiative, Adjusted Dice Bag; scenarios that force Standard keep it). The AI learns an offset per
 mode for every weight (`name%a:bag` etc.), centred like the faction offsets, and saved games record their rule set
-(`rec.ruleset`, e.g. `["b:xr","a:bag"]`); alternate-mode games now save one position per round. The rule set is keyed by
-independent axes (game.js `rulesKeys`): `b:` base rules (only `xr` today) and `a:` turn structure. A future rule set
+(`rec.ruleset`, e.g. `["b:cur","a:bag"]`); alternate-mode games now save one position per round. The rule set is keyed by
+independent axes (game.js `rulesKeys`): `b:` base rules (only `cur`, the curated set, today) and `a:` turn structure. A future rule set
 (e.g. Remastered) is a new `b:` value with its own RULES_EPOCH entry (learned/rules-epoch.mjs EPOCHS); a future house
 rule is a new axis. Combinations need no code: their offsets add. Restart from the current ledger with MODES added:
 the mode offsets start at 0. `converge` reports each mode as its own group ("rules a:bag").
@@ -681,3 +681,27 @@ the live-game AI design.
 750 · Six secondary objectives built for orbit missions, grades only. BP, rare cases and source review open.
 751 · A1/B2 BP, clear-table and jump bonuses built. Pack fleet restrictions and clock options still open.
 752 · Both sides require a cruiser or battleship in Manna and Supply Run. Profile equivalence review open.
+753 · Manna clock choice built. Vault roll exists at muster; broader Discipline / Mechanicus interpretation still open.
+
+## Z. Lowest priority: switchable rule sets (thepangaean, 16 Dec)
+
+Do this last, after everything else on the list, the position editor included.
+
+The game today plays thepangaean's **curated** rules (rule key `b:cur`): XR for most factions, corrected where
+thepangaean's booklet (cpsdonnelly/BFG) fixes XR's mistakes, and MMS for the Eldar. Players disagree on which source is
+best, so the game should later let a battle be set to another rule set:
+- **Remastered ("official")**: Simon Saier's Remastered Rulebook v1.10 and Remastered Fleets WIP v0.36, the 2007 rules
+  plus the 2010 Compendium/FAQ. Its own ship prices, fleet lists, faction special rules (e.g. Eldar movement and
+  holofields, Ork fighta-bommas, Necron reactive hulls, Tyranid synaptic control) and core-rule differences.
+- **Pure XR**, without the booklet's corrections.
+- Later perhaps a per-faction choice (for example MMS or Remastered Eldar inside an otherwise XR game).
+
+How, when the time comes:
+1. Each rule set is a new `b:` value (`b:rem`, `b:xr`), with its own entry in learned/rules-epoch.mjs EPOCHS, so a fix
+   to one set voids only that set's saved games. `rulesKeys` and RULE_AXES already take new values with no renumbering.
+2. Keep each set's data apart (points, profiles, lists, special rules) and pick it from `G.ruleBase` at setup; never
+   edit the curated values in place. A per-faction choice would be a further axis per faction, e.g. `e:mms`.
+3. The menu gets a rule-set picker next to the turn-mode picker; the default stays `cur`.
+4. Ask thepangaean for the two Remastered PDFs (or their text) when starting: they are not stored in the repos, since
+   cpsdonnelly/test is public. Do not work from memory of these books.
+5. Tuning and the learned evaluation pick the new set up through its `b:` key; it needs its own share of training games.

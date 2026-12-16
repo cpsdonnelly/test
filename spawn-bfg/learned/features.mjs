@@ -21,7 +21,7 @@ export const MINDS = ['sharp', 'heur']
 // the rule set (game.js rulesKeys): one block of slots per axis, base rules then turn structure. Each block keeps spare
 // slots so a new rule set or mode takes a free slot without changing the input layout; the block's last slot catches
 // anything unlisted. A game saved before rule sets were recorded is XR, standard turns
-export const RULE_AXES = [['b', ['xr'], 8], ['a', ['std', 'bag', 'init', 'adj'], 8]]
+export const RULE_AXES = [['b', ['cur'], 8], ['a', ['std', 'bag', 'init', 'adj'], 8]]
 export const RULES_N = RULE_AXES.reduce((n, [, , k]) => n + k, 0)
 // the combination of rule-set values as one index (8 x 8 = 64 today), read back from the global row's slots; the network
 // gives each combination its own small learned code on top of the per-axis ones, so it can learn what a pairing does

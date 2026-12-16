@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2930,
-  "updatedAt": "2026-12-16T20:31:11.105Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet-battle game with solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local battle, setup, combat, AI and interface; scenario records, ship renderers, rule helpers, records and awards support it. The Manna from the Heaven and Supply Run orbit missions now require a cruiser/battleship profile and resolve tournament battle points, clear-table VP and warp-jump bonuses.",
+  "basedOnSpecVersion": 2935,
+  "updatedAt": "2026-12-16T20:53:44.640Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet-battle game with solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local battle, setup, combat, AI and interface; scenario records, ship renderers, rule helpers, records and awards support it.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -15,7 +15,7 @@
     "`cabinet.js` - trophy and local-honour cabinet shown through `online.js`; `medallist.js` defines award titles and descriptions",
     "`sharpbench.mjs` / `curriculum.mjs` / `mega.mjs` / `evolve.mjs` - offline Sharp search, scenario curriculum, worker batches and policy evolution",
     "`sharpbench.mjs` and `learned/` - recorded-position encoding, dataset splits, learned model, training, baselines and parity checks; features are VERSION 10",
-    "`audit/*.mjs`, `scenarios/*.mjs` and `atlas/` - standalone scenario review, source/catalogue processing and regression tools; review sheets are not live battle setup"
+    "`audit/`, `scenarios/` and `atlas/` - standalone scenario review, source/catalogue processing and regression tools; review sheets are not live battle setup"
   ],
   "shared": [
     "`board.js` - local bool board mesh, shader and GPU buffers `marks`/`tmarks`; `game.js` fills and uploads tactical marks, beacon records and Academy gate/course overlays",
@@ -45,7 +45,7 @@
     "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` holds convoy capacity; `G.manifest690` stores cargo/transport records",
     "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario limits feed platforms, allied wings and station defence",
     "`breaker.js` - Line Breaker platform setup, line deployment spots and `G.barrierCount553`/result count; platform count comes from attack fleet points limit",
-    "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`) and optional Picket craft deployment; fan10025/fan10029 orbit objectives, `deploy745`, per-side `G.tasks750`, and per-ship `jump751` warp-bonus state"
+    "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`) and optional Picket craft deployment; fan10025/fan10029 orbit objectives, `G.tasks750`, `G.elapsed749`, `G.seconds753`, and per-ship `jump751`"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderers; planet, rocks, rift and tactical marks → scene",
@@ -57,9 +57,9 @@
     "`game.js`/`online.js` equipped hull records → `fittings253.js` `yard253`/`genes253`/`draw253` → fitted skins or `broodFit253`; replay aliases resolve display to base hulls",
     "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` `craftSaves` centralizes native/ace/trained/MMS save eligibility for interception and snapshots",
     "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing new ordnance fields are skipped by `learned/export.mjs`",
-    "`game.js` `OBJ93` hooks score candidate locations for Sharp: `orbit746` values current orbit holds at full ship points vs half-weight future proximity, `transfer746` rendezvous, and `board746` boarding approach value; `SHARP.goal` weights …",
+    "`game.js` `OBJ93` hooks score candidate locations for Sharp: `orbit746` values current orbit holds at full ship points vs half-weight future proximity, `transfer746` rendezvous, and `board746` boarding approach value; `SHARP.goal` weights objectives",
     "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI",
-    "`fan678.js` records → `game.js` scenario setup/outcomes; fan10025/fan10029 roll per-side secondary objectives into `G.tasks750`; `qualifies752` gates fleet building, while `points751` combines VP margins and `jump751`, `clear751` adds empty-table VP, and `report751` presents BP/result separately from secondary grades"
+    "`fan678.js` records → `game.js` scenario setup/outcomes; fan10025/fan10029 roll per-side secondary objectives into `G.tasks750`; `qualifies752` gates fleet building, `points751` combines VP margins and rift-jump bonuses, and orbit-mission timing reads `G.elapsed749`/`G.seconds753`"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -79,10 +79,10 @@
   "migrationNotes": [
     "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 × 120 cm, half-extents 9m × 6m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`. Tactical record 63 draws a ring centered on its xy position with radius z.",
-    "`fan678.js` records 10 (fan10029 A1 Manna from the Heaven) and 17 (fan10025 B2 Supply Run) use 1250 points by default; `G.pts747===1500` selects 1500 for each. Both fleets need a non-escort/non-fixed/non-fortress/non-transport cruiser or battleship profile (`qualifies752`). Manna high D6 side places terrain first.",
-    "For those orbit missions, per-side D6 secondaries roll before deployment and grade separately. VP gaps under 150/750/1350 map to battle-point pairs 9:9, 11:7, 14:3, 17:0; each surviving successful rift jump adds 1 BP. A sole surviving fleet scores (6−turn)×250 VP on turns 2–5.",
+    "`fan678.js` records 10 (fan10029 A1 Manna from the Heaven) and 17 (fan10025 B2 Supply Run) use 1250 points by default; `G.pts747===1500` selects 1500 for each. Both fleets need a non-escort/non-fixed/non-fortress/non-transport cruiser or battleship.",
+    "For the orbit missions, per-side D6 secondaries roll before deployment and grade separately. VP gaps under 150/750/1350 map to battle-point pairs 9:9, 11:7, 14:3, 17:0; each surviving successful rift jump adds 1 BP.",
     "`G.tasks750` grades each side Full/Partial/Failed separately from primary VP; Pickup and Retrieval gets a secret mark. Standard deployment uses the 180 × 120 cm table, usual edge depth 30 cm; Manna high D6 places terrain first.",
-    "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`. Supply Run `elapsed749` uses its active-battle clock and turn cutoff."
+    "Manna offers the human player a 2-hour (`G.seconds753=7200`) or 2½-hour (`9000`) active clock before deployment; the orbit timer starts after approach and completes the current round, starting another only when its average duration fits. AI movement scoring now prices warp-rift and asteroid-field crossings by expected failed navigation tests."
   ],
-  "basedOnManifest": "427b16a147908253ccf6c09b24f5e6f1d837d9ff8a32849655a1208cb8c8e034"
+  "basedOnManifest": "4b07379debc25e6896e1ee7520053b5f0efcde0d597e899a6a46a3b88ce015a9"
 }
