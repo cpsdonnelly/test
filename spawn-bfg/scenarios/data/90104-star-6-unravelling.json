@@ -1,0 +1,56 @@
+{
+ "code": "90104",
+ "title": "Starblade VI: Unravelling Visions",
+ "id": "star-6-unravelling",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 174,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-6-unravelling.md",
+ "source": "Starblade · PDF p.27",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 60 60 City",
+  "c 60 60 30 -",
+  "h 60 120 60 98",
+  "r 130 45 18 18 Rocks"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  30.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Sun left. City fixed, patrol on long edge. Eldar 30/15 wording unresolved.",
+ "sourceRules": {
+  "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld9, 2 re-rolls); Wraithship Eternity (Ld9); 2 Shadowhunter Class Destroyers Starspeed (Ld9); 2 Aconite Class Frigates Arith Kian (Ld8); 3 Hemlock Class Destroyers Oriosa Novar (Ld8).\n- Tau: Orbital City Sa'cea Shu'tsai'vior (Ld9); 2 Orbital Defences, Sa'cea T'sai and Sa'cea V'ior (Ld7 each); Protector Class Cruisers Sa'cea Tas'ka Yui'ni (Ld8) and Fal'shia Mi'iu Ka'ies (Ld7); 3 Castellan Class Frigates Fal'shia Neo'syi (Ld8).\n- Tau Patrol Squadron: Custodian Class Battleship Sa'cea Ia'sorla Ra'uyu (Kor'o Ra'uyu, Ld9, 2 re-rolls); 3 Warden Class Destroyers Sa'cea Paluyn (Ld8).\n- A suitable cruiser model in base contact with the Orbital City represents the Rogue Trader's cruiser.",
+  "Battlezone and set-up": "- Table 180cm x 120cm. One short edge is the sunward edge. Celestial phenomena as usual, with at least one asteroid field within 20cm of the Eldar deployment zone, between the Eldar and the Orbital City.\n- The Tau Orbital City is 60cm from the sunward edge and 60cm from both long edges. The two Tau defences are deployed within 30cm of the City using the scatter dice. The Tau fleet is deployed within 30cm of the City, facing the long edge from which the patrol squadron enters.\n- The Eldar are deployed 30cm from the short edge opposite the sunward edge (\"30cm away from the short table edge ... no further than 15cm onto the table\") behind the asteroid field.\n- The Rogue Trader's cruiser stands in base contact with the Orbital City.\n- The Tau patrol squadron enters from the long edge opposite the Eldar deployment zone (reading: sic), 60cm from the sunward short edge.\n- No diagram is printed.",
+  "First turn": "The Eldar take the first turn.",
+  "Special rules": "- The Tau patrol squadron enters at the start of turn five in the Tau phase, from the long table edge directly in front of the Orbital City.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "The Eldar must make a successful hit-and-run attack (assault boats may also be used) on the Rogue Trader's cruiser to capture its captain, then leave the board from any table edge.",
+  "Unclear text": "- The Eldar deployment text is internally unclear: \"30cm away from the short table edge ... and no further then 15cm onto the table\". Reading: the zone starts 30cm from the short edge (or 30cm wide) and extends no more than 15cm onto the table. Needs owner decision.\n- Which long edge the patrol squadron enters from: the text says \"opposing the Eldar deployment zone\", and also \"the long table edge directly in front of the Orbital City\"; the Eldar deploy on a short edge, so which long edge is not stated (reading: the long edge the Tau fleet is facing).\n- Patrol squadron is \"60cm away from the sunward short table edge\": reading, entry point at that distance along the long edge.\n- Whether the Rogue Trader's cruiser has stats and can be attacked as an ordinary ship (not stated).\n- Whether hit-and-run attack or assault boats succeed automatically on a roll (rules for H&R are the rulebook's).\n- No game length or loss condition for the Eldar is printed."
+ },
+ "roster": "Eldar vs Tau",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

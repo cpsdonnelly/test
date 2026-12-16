@@ -1,0 +1,59 @@
+{
+ "code": "30002",
+ "title": "Torpedo Run",
+ "id": "ws-torpedo-run",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 112,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md",
+ "source": "Warp Storm (White Dwarf Presents) (part 2) · part 2 p. 58-59 (PDF 58-59)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 0 0 180 45 Contacts",
+  "b 0 75 180 45 Contacts"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  45.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/ws-torpedo-run.png",
+   "state": "labels consistent",
+   "cm": [
+    45.0,
+    45.0
+   ]
+  }
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- The Chaos player chooses a single warship: a cruiser, battlecruiser or battleship, depending on the size of game.\n- The Imperial player takes a single cruiser and sufficient escort ships to equal the Chaos player's points value. The escorts should include a large number of torpedo-armed ships.\n- Optionally the forces may be reversed: a single Imperial ship chased by a Chaos cruiser and escorts.",
+  "Battlezone and set-up": "- Deep space or the outer reaches of a system; not much scenery.\n- The lone warship deploys so that it must cross the longest part of the table.\n- The other player deploys along either side of the table. Contact markers are used for his squadron and cruiser, as in the Convoy scenario.\n- Diagram: a table drawn with its long axis horizontal. Two lighter bands along the two long edges (top and bottom) are each marked 45cm. \"Lone ship starts here\" is labelled with an arrow at the right short edge; \"Lone ship must exit here\" is labelled with an arrow at the left short edge. No other measurements.",
+  "First turn": "Not printed.",
+  "Special rules": "- The attacker's squadron and cruiser deploy on contact markers as in the Convoy scenario.\n- The scenario is \"death or glory\": the lone warship must reach the far edge.",
+  "Game length and end": "Until the lone warship leaves the opposite table edge or is destroyed.",
+  "Victory conditions": "- Lone warship leaves the opposite edge without being crippled: Decisive victory for it.\n- Lone warship crippled but still escapes: Marginal victory.\n- Lone ship destroyed or immobilised: Decisive victory for the opponent, except that if the attacker has lost more than half of his original force it is only a Marginal victory.",
+  "Diagram": "- Image: diagrams/ws-torpedo-run.png (Warp Storm, part 2, PDF p58).\n- Landscape table. Top and bottom bands each have a vertical arrow labelled \"45cm\".\n- Arrow at the left short edge labelled \"Lone ship must exit here\"; arrow at the right short edge labelled \"Lone ship starts here\".\n- No other dimensions are printed.",
+  "Unclear text": "- First turn and who moves first are not printed.\n- The attacker's deployment depth is read from the diagram as 45cm bands on both long edges (reading); the text says only \"along either side of the table\".\n- The lone warship's set-up distance from the short edge is not given.\n- The Imperial force is called \"the other player\" and \"the attacker\", but the Chaos single ship is \"the lone warship\"; the points value is not given.\n- The two \"levels\" (small torpedo destroyer attack and the historical Bloodwake engagement) are named in the introduction but only one set of rules is printed, with no separate historical forces.\n- \"Immobilised\" is not defined.\n- Convoy scenario contact marker rules are referenced but not reproduced."
+ },
+ "roster": "Chaos (Bloodwake) vs Imperial Navy; the smaller version is torpedo destroyers vs an enemy cruiser",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "300",
+ "manual": true
+}

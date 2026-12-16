@@ -1,0 +1,53 @@
+{
+ "code": "90502",
+ "title": "Chapter Three, Mission Three (The Truth of Scheming)",
+ "id": "dd-ch1-m3",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 150,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m3.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 12-16",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "p 60 60 World",
+  "o 40 60 Dock",
+  "o 57 40 I",
+  "o 57 80 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  60.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Two orbitals must see the dockyard in the well. Mantis chooses any edge.",
+ "sourceRules": {
+  "Forces": "- Tau (attacker): Mantis Emissary (Kor'vre L'ikei).\n- Defender: one Orbital Dockyard and two Security Orbitals. No points given.",
+  "Battlezone and set-up": "- 120cm x 120cm, \"the Reaches\" (as printed). A medium planet in the centre; no other celestial phenomena.\n- Orbital Dockyard and two Security Orbitals within the planet's gravity well, with both Security Orbitals in line of sight of the Dockyard.\n- Mantis on any table edge.\n- No diagram printed.",
+  "First turn": "L'ikei has the first turn.",
+  "Special rules": "- The Orbital Dockyard launches Remora Drone fighters instead of standard attack craft; Remoras count as fighter bombers that are hit on a 5+ by enemy turrets.\n- The Security Orbitals are in sleep mode at the start and do not attack while asleep.\n- Detection: when the Mantis is not cloaked, within 60cm and has line of sight, roll 2D6 at the beginning of each of the defending player's turns. On 10 or higher the defences activate and L'ikei must pass a Leadership test (security overrides) to shut them down. Modifiers: +1 if the Mantis is on All Ahead Full; +1 if within 30cm of any defence; -1 if on Burn Retro (\"no Burn Retro\" as printed); -2 if in Low Orbit of the planet. L'ikei may repeatedly try to shut down the defences with a Leadership check.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: L'ikei must manoeuvre the Mantis, decloaked, into base contact with the Orbital Dockyard for one full turn, then depart without the Dockyard being destroyed.",
+  "Unclear text": "- \"In the Reaches\" has no qualifier (Outer or Inner); reading: Outer Reaches is not stated.\n- \"Subtract 1 if the Mantis is no Burn Retro Special Orders\": reading \"on Burn Retro Special Orders\".\n- \"Decloacked\": how the Mantis decloaks and whether decloaking is a choice is not described here (stealth rules not in this block).\n- What happens if the Leadership test fails (the defences stay active, presumably) and when the defenders activate in the sequence is not stated.\n- \"Depart\" has no definition: leave the table, or leave base contact.\n- Which player controls the dockyard defences once active, and whether Security Orbitals fire at the Mantis only when cloaked is not stated.\n- The Dockyard, Security Orbital and Mantis stats are not in the block."
+ },
+ "roster": "Tau (Mantis infiltrating) vs Tau (Orbital Dockyard and Security Orbitals)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "905",
+ "manual": true
+}

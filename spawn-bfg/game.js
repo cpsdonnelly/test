@@ -865,7 +865,7 @@ const SCENS = {
     sub: "up to 1000 points · each admiral picks a formation: sphere, wedge or cross\nthe table picks attacker, defender and set-up A to D, deployed by divisions\nfight until a fleet is destroyed or disengages (fly off any edge) · victory points" },
   // the rulebook's asymmetric battles: the attacker spends half the defender's points (the Bait: see its own line)
   raid: { name: "THE RAIDERS", ...rules526('raid'),
-    sub: "raiders, 500 points, strike a 1000-point fleet at anchor\nthe defender sets up first: every ship facing one edge, 20cm from the edges, squadrons 13cm apart\nthe raiders come on from any table edge and move first · the defenders are -1 Ld for the first D6 turns\n8 turns · victory points: the raiders can die to a ship and still win" },
+    sub: "raiders, 500 points, strike a 1000-point fleet at anchor\nthe defender sets up first: every ship facing one edge, 30cm from the edges, squadrons 20cm apart\nthe raiders come on from any table edge and move first · the defenders are -1 Ld for the first D6 turns\n8 turns · victory points: the raiders can die to a ship and still win" },
   daemon131:{name:'DAEMON BLOCKADE',turns:6,limits:{atk:500,def:900},defFirst:true,sub:'500 vs Chaos 900 + ten daemon mines.\nBreak through · +10 VP per mine cleared.'},
   blockade: { name: "BLOCKADE RUN", ...rules526('blockade'),
     sub: "500 points must break through a 1000-point blockade\nthe blockade rolls a D6 per ship or squadron: left, middle or right third, not within 60cm of the runners' edge\nthe runners set up within 15cm of their edge · a roll-off for the first turn\n6 turns · victory points, and a runner off the blockade's edge scores its full points (a quarter if crippled)" },
@@ -2714,6 +2714,8 @@ const S = {
   nova: "cdn/sfx-nova-cannon-firing-colossal-railgun-crack-and-rolling-thunder.mp3",
   implode: "cdn/sfx-gravitic-implosion-deep-bass-whump-and-shockwave-roar.mp3",
 };
+// inside a search fork nothing reaches the engine: a fork's labels and effects belong to a game that never happened
+const spawnFx=(t)=>FORK?t:spawn(t),destroyFx=(t)=>{if(!FORK)return destroy(t)};
 const play = (n, gain = 1, rate = 1) => { if (FORK) return; if(n==="klaxon"&&G){if(clock-(G.horn105??-10)<1.85)return;G.horn105=clock;} if(globalThis.bfgBench&&!globalThis.bfgBench.done)return;try { sound(S[n], undefined, { gain, rate }); } catch (e) {} };
 function voiceOf(group,fallback){
  for(const s of group){const a=s?.from||s,f=a?.faction==='support'?LISTS[G.fleets?.[a.team]?.list]?.fac:a?.faction;
@@ -2786,7 +2788,7 @@ function carry115(h,x,z,y){
   G.undo=null;
   if(!alive(q)||q.low||!alive(h)){q.orbit115=null;continue}
   const dx=q.x-x,dz=q.z-z;q.x=h.x+c*dx+b*dz;q.z=h.z+c*dz-b*dx;q.yaw=wrap(q.yaw+a);
-  if(Math.abs(q.x)>HW||Math.abs(q.z)>HD){q.orbit115=null;q.off=q.disengaged=true;q.order=null;if(q.thing)destroy(q.thing);q.thing=null;q.tag.text='';say(q.name,'Carried off the table')}else float(q,'IN ORBIT','#84dfea');
+  if(Math.abs(q.x)>HW||Math.abs(q.z)>HD){q.orbit115=null;q.off=q.disengaged=true;q.order=null;if(q.thing)destroyFx(q.thing);q.thing=null;q.tag.text='';say(q.name,'Carried off the table')}else float(q,'IN ORBIT','#84dfea');
  }
 }
 const wellOf = (s) => {if(G.pirate326&&G.apl?.pirate326&&s!==G.pirate326&&!s.low&&alive(G.pirate326)&&distCm(s,G.pirate326)<=5+10*(G.pirate326.base+(s.base||0))+1e-6)return G.apl;const p=terr().find((T) => isPlanet(T) && Math.hypot(s.x-T.x,s.z-T.z)-(s.base??0)<=T.r+T.well);if(p||s.low||!G.hasHulk96)return p;const h=hulkWell115(s);if(h)return {x:h.x,z:h.z,kind:'Space Hulk',well:.5,r:h.base}};
@@ -2995,7 +2997,7 @@ function start586(n=1,page='intro'){
  if(n>=3&&n<=6)G.ships[1].noOrder66=99
  if(n===9){const q=G.ships[1];q.weapons=q.weapons.filter(w=>w.fp)}
  if(n>=9){G.busy=true;G.phase='enemy';G.sel=-1;turnStart().then(()=>startTurn())}
- cam.d=canvas.width<canvas.height?.87:.91
+ cam.d=canvas.width<canvas.height?.595:.62
 }
 function done586(note){const a=G.academy586;a.page='done';a.report=note;G.busy=false;G.head=null;G.plan=null;G.phase='setup';play('win',.62)}
 function tap586(p){const a=G.academy586;if(!a||!a.page&&!a.early)return false;if(!p||G.busy||a.page||G.prompt)return true
@@ -3068,13 +3070,13 @@ function school586(){const a=G.academy586,boxes=hud.school586??=[];let action=''
 function home225(){newGame();G.home225=true;G.introT=2;hud.sheetKeyC=null}
 function newGame() {
   G?.clear207?.cancel();
-  for (const t of having("label")) destroy(t);
+  for (const t of having("label")) destroyFx(t);
   fx = []; waits = []; cam.shake = 0; spin227=0; cam.d=1; cam.x = 0; cam.z = 0; tbl = "main";
   G = { deal: DEAL, ships: [], units: [], blasts: [], salvos: [], aim: false, combine: true, failed: [false, false], actor: 0, turn: 1, first: 0, phase: "intro", sel: -1, log: [], dice: [], busy: false, introT: 0, result: "", kills: 0, losses: 0, prompt: null, cmd: [null, null], dep: null, undo: null, riftBorn: clock, riftShut: 0,
     waves: [], craftPick: 0, wsel: null, terrain: [], sun: null, effects: { flares: 0, bursts: 0, flareDone: false }, rad: 0, ter: null, riftPick: null };
-  G.aimBar = spawn({ glowbar: 0, label: true, at: [1, 0, SHIP_Y - .05, 0], size: [.001, .001, .001], color: [.8, .2, 55], rotation: [0, 0, 0] });
-  for (const t of having("rift")) if (t.label) destroy(t);
-  G.rift = spawn({ rift: true, label: true, at: [1, 0.2, 0.5, -4.7], size: [0.01, 0.01, 0.01], rotation: [0.45, 0, 0] });
+  G.aimBar = spawnFx({ glowbar: 0, label: true, at: [1, 0, SHIP_Y - .05, 0], size: [.001, .001, .001], color: [.8, .2, 55], rotation: [0, 0, 0] });
+  for (const t of having("rift")) if (t.label) destroyFx(t);
+  G.rift = spawnFx({ rift: true, label: true, at: [1, 0.2, 0.5, -4.7], size: [0.01, 0.01, 0.01], rotation: [0.45, 0, 0] });
   say("The warp tears open. Chaos comes.", "");
   play("warp", .9);
 }
@@ -3108,7 +3110,7 @@ function musterUnit(F, team, U) {
         const s = { team, cls, name, unit: u, ...c, turn: c.turn ?? 45, base: footprint(c), maxHp: c.hp, weapons: c.weapons.map((w) => ({ ...w, fired: false })), moved: false, dead: false, off: true,
           ld: c.ldFix ?? (u.escort ? shared : (c.ldt ?? LDT)[(F.cadia393?Math.min(d6(),d6()):d6()) - 1]), order: null, aaf: 0, braced: 0, braceTried: new Set(), bridge: 0, shieldsGone: false, hulk: null, gone: false,
           crit: { port: 0, starboard: 0, prow: 0, dorsal: 0, engine: 0, fire: 0, thrusters: 0 }, x: 0, z: team ? -9 : 9, yaw: team ? Math.PI : 0, bob: Math.random() * 6 };
-        if(cls==='haven292')s.base=.30; s.tag = spawn({ label: true, text: "", at: [1, 0, -5, 0], style: TAG_STYLE(team, s.escort) });
+        if(cls==='haven292')s.base=.30; s.tag = spawnFx({ label: true, text: "", at: [1, 0, -5, 0], style: TAG_STYLE(team, s.escort) });
         const foreign=F.list==='wolf509'&&foreign518(cls),LL = LISTS[foreign||U.support66||F.list];s.pirate509=!foreign&&F.list==='wolf509'&&!['fra509','stry509','rtcutter'].includes(cls);s.ally66=!!foreign||F.list==='wolf509'&&cls==='rtcutter'||cls==="fra509"||cls==="stry509"||c.demi499||U.support66; s.faction = s.transport || DEF_SHOP.some(o=>o.cls===cls) ? "support" : c.fac ?? LL?.fac ?? ((LL?.side ?? team) ? "chaos" : "imperial"); s.fit255=fit255(cls,U.yard,U.up,U.tk);install63(s,U.tk); s.boardTorp = ["chaos", "marines", "orks", "inquisition", "tyranids"].includes(s.faction); s.pts = LL?.pts?.[cls] ?? POINTS[cls]; if (LL?.turret?.includes(cls)) s.turrets++;
         if (U.tk) s.pts += torpCost({tk:U.tk,ships:[cls],up:U.up});
         if(F.list==='bakka'&&forge392(cls))s.faction='mechanicus';
@@ -3307,7 +3309,7 @@ function layout(u, p) {
   if (Z.div&&G.scen!=="storm") { const left = G.units.filter((q) => q.team === u.team && !q.placed && q !== u).length + 1, empty = Zs.filter((q) => q.div && !G.units.some((w) => w.placed && w.team === u.team && w.div === q.div)); if (left <= empty.length && !empty.includes(Z)) ok = false; }
   for (const sp of spots) if (Math.abs(sp.x) > HW - sp.s.base || Math.abs(sp.z) > HD - sp.s.base) ok = false;
   for (const sp of spots) for (const q of G.ships) if (!q.off && Math.hypot(q.x - sp.x, q.z - sp.z) < q.base + sp.s.base + .01) ok = false;
-  // the Raiders: each defending ship or squadron at least 13cm (the rulebook's 20, scaled to this table) from the next
+  // the Raiders: each defending ship or squadron at least 20cm from the next
   if (["raid","rear","ambush"].includes(G.scen) && u.team === DEF()) for (const sp of spots) for (const q of G.ships) if (!q.off && q.team === u.team && q.unit !== u && Math.hypot(q.x - sp.x, q.z - sp.z) - q.base - sp.s.base < (G.scen==="rear"?10:20) * CM) ok = false;
   for (const sp of spots) for (const T of terr()) if ((isRocks(T) || T.kind === "rift") && inT(T, sp.x, sp.z, sp.s.base)) ok = false;
   if(invasion())for(const sp of spots){if(G.ships.some(q=>!q.off&&q.team!==u.team&&Math.hypot(q.x-sp.x,q.z-sp.z)<4.999999)||terr().some(t=>isPlanet(t)&&Math.hypot(sp.x-t.x,sp.z-t.z)<t.r+sp.s.base))ok=false}
@@ -3328,7 +3330,7 @@ function placeUnit(u, L) {
     if(s.cls==='mretribution'&&s.weapons.some(w=>w.nova))s.skin79='forgeNova250';
     if(s.cls==='dauntless'&&s.weapons.some(w=>w.torp))s.skin79='dauntfish235';
     s.skin79=s.cls==='decoy502'&&!s.open502?'transport':yard253(s);s.genes253=genes253(s);
-    s.thing = spawn({ ...(s.dockStation?{yards:s.dockRole==='dock'?1:2}:draw253(s.skin79||s.cls,s.genes253,s.fit255)), label: true, at: [1, x, 6, z], size: s.dockStation?[.57,.5,.57]:SIZES[s.skin79||s.cls] ?? SIZES[base253(s.skin79||s.cls)] ?? SIZES[s.cls] ?? [.32, .17, .8], rotation: [0, s.yaw, 0] });
+    s.thing = spawnFx({ ...(s.dockStation?{yards:s.dockRole==='dock'?1:2}:draw253(s.skin79||s.cls,s.genes253,s.fit255)), label: true, at: [1, x, 6, z], size: s.dockStation?[.57,.5,.57]:SIZES[s.skin79||s.cls] ?? SIZES[base253(s.skin79||s.cls)] ?? SIZES[s.cls] ?? [.32, .17, .8], rotation: [0, s.yaw, 0] });
     s.arrive = { t0: clock + i * .18, dur: u.team ? 2 : 1.5, from: u.team ? [0.2 + (Math.random() - .5) * .6, 1.6, -4.6] : [x * .6, 3.2, z + 6] };
   });
   play(u.team ? "warp" : "engine", u.team ? .45 : .7, u.team ? 1.3 : .8);
@@ -3836,7 +3838,7 @@ async function gauntlet521(){G.phase='enemy';const d=DEF(),a=ATK(),fs=[];let n=6
  const dir=G.runDir=isAI(d)||await ask({title:'Navy deployment',body:'Sail across to the opposite edge',yes:'FROM LEFT',no:'FROM RIGHT'})?1:-1;let row=0,used=[];
  for(const u of G.units.filter(u=>u.team===d)){for(const s of u.ships)if(s.transport)s.runDir=dir;placeUnit(u,{yaw:-dir*Math.PI/2,spots:u.ships.map((s,j)=>({s,...safeEntry(-dir*(HW-.6-.54*Math.floor(row/2)),(row%2?1:-1)*(.3+.39*j),s.base,used)}))});row++}
  for(const u of G.units.filter(u=>u.team===a)){let x=0,z=row++%2?HD-.35:-HD+.35;if(!isAI(a)){G.echoHint357=u.name+' · tap either long edge to enter';const p=await new Promise(res=>G.dockTap=p=>{G.dockTap=null;res(p)});x=clamp(p[0],-HW+1,HW-1);z=p[1]>0?HD-.35:-HD+.35;G.echoHint357=''}placeUnit(u,{yaw:z>0?0:Math.PI,spots:edge525(x,z,u.ships,used)})}
- G.exitTag=spawn({label:true,at:[1,dir*(HW-.15),.1,0],text:'EXIT · 3',style:'font:bold 14px Georgia;color:#63ffd5;background:#082527;padding:4px;'});say('The Gauntlet · Orks first','Deliver three holds · '+exitHint());await sleep(1);await turnStart();if(!over()){if(a)enemyTurn();else startTurn()}
+ G.exitTag=spawnFx({label:true,at:[1,dir*(HW-.15),.1,0],text:'EXIT · 3',style:'font:bold 14px Georgia;color:#63ffd5;background:#082527;padding:4px;'});say('The Gauntlet · Orks first','Deliver three holds · '+exitHint());await sleep(1);await turnStart();if(!over()){if(a)enemyTurn();else startTurn()}
 }
 async function hiddenRun(){
  G.phase='enemy';G.holds517=G.auto||globalThis.bfgBench?6:await capacity517();G.rolls517=2+Math.floor(G.holds517/2);
@@ -3856,7 +3858,7 @@ async function hiddenRun(){
  G.echo.push({U,type});
  }}
  const manual=!isAI(a)&&await ask({title:'Seed the route',body:'Three lanes · 30 cm apart. Fill each before stacking.',yes:'PLACE',no:'AUTO'});
- const guides=manual?cells.map(p=>spawn({label:true,at:[1,p.x,.18,0],style:'font:bold 15px Georgia;color:#86fff1;background:#153340;border:1px solid #66ddd9;border-radius:12px;padding:7px;pointer-events:none;',text:'＋'})):[];
+ const guides=manual?cells.map(p=>spawnFx({label:true,at:[1,p.x,.18,0],style:'font:bold 15px Georgia;color:#86fff1;background:#153340;border:1px solid #66ddd9;border-radius:12px;padding:7px;pointer-events:none;',text:'＋'})):[];
  for(let i=0;i<G.echo.length;i++){
  const c=G.echo[i];
  let x,z;
@@ -3866,11 +3868,11 @@ async function hiddenRun(){
  [x,z]=await new Promise(res=>{G.dockTap=p=>{G.dockTap=null;res(p)}});play('click',.65)
  }else{x=6*Math.random()-3;z=Math.random()*2-1}
  Object.assign(c,pick357(cells,x,z));c.id=i+1;c.team=a;
- c.tag=spawn({label:true,at:[1,c.x,.28,c.z],text:'',style:`font: bold 11px Georgia; color:#ffdb8c;background:#201532ef;border:1px solid #eaae55;border-radius:12px;padding:3px 6px;white-space:pre;text-align:center;pointer-events:none;`});}
- for(const g of guides)destroy(g);G.echoHint357='';paintEcho();
+ c.tag=spawnFx({label:true,at:[1,c.x,.28,c.z],text:'',style:`font: bold 11px Georgia; color:#ffdb8c;background:#201532ef;border:1px solid #eaae55;border-radius:12px;padding:3px 6px;white-space:pre;text-align:center;pointer-events:none;`});}
+ for(const g of guides)destroyFx(g);G.echoHint357='';paintEcho();
  const start=d6()>3?1:-1,dir=-start;G.runDir=dir;
  await hold372(d,dir);enter372(false);
- G.exitTag=spawn({label:true,at:[1,dir*(HW-.15),.1,0],text:'EXIT',style:'font:bold 13px Georgia;color:#63ffd5;background:#082527;padding:4px;'});
+ G.exitTag=spawnFx({label:true,at:[1,dir*(HW-.15),.1,0],text:'EXIT',style:'font:bold 13px Georgia;color:#63ffd5;background:#082527;padding:4px;'});
  say(G.holds517+' capacity · '+exitHint(),'2 through to win · contacts flip at 30cm');await sleep(2);await turnStart();if(!over()){if(d)enemyTurn();else startTurn();}
 }
 function exitHint(){return canvas.width<canvas.height*.9?(G.runDir>0?'exit ↓':'exit ↑'):(G.runDir>0?'exit →':'exit ←');}
@@ -3888,7 +3890,7 @@ async function revealEcho(voluntary){
  G.echoHint357='Tap to aim contact '+c.id+' · '+c.type;
  yaw=await new Promise(res=>{G.dockTap=([x,z])=>{G.dockTap=null;res(Math.atan2(c.x-x,c.z-z))}});G.echoHint357='';
  }const dir=fwd(yaw);
- destroy(c.tag);G.echo.splice(G.echo.indexOf(c),1);paintEcho();
+ destroyFx(c.tag);G.echo.splice(G.echo.indexOf(c),1);paintEcho();
  if(c.U){const u=musterUnit(G.fleets[ATK()],ATK(),c.U),spots=[];placeUnit(u,{yaw,spots:line357(u.ships,c,t,targets)??u.ships.map((s,i)=>({s,...safeEntry(c.x-dir[0]*.34*i,c.z-dir[1]*.34*i,s.base,spots)}))});}
  else {const o={team:ATK(),x:c.x,z:c.z,yaw,name:c.type,base:0,crit:{},weapons:[{name:'Cluster',bays:4,loaded:true}],faction:'support'};
  if(c.type==='Deadfall'){emitSalvo(o,{grp:[o],o,dir,yaw},d6()+2,'');Object.assign(G.salvos[G.salvos.length-1],{x:c.x,z:c.z});}
@@ -3896,7 +3898,7 @@ async function revealEcho(voluntary){
  await sleep(.5);
  }}
 async function scenarioPhase() {
-  G.hard193=false; G.phase = "scenario"; G.scen = globalThis.bfgScen ?? "fleet"; G.auto = !!globalThis.bfgAuto; G.atk = globalThis.bfgAtk ?? 1;
+  G.hard193=false; G.expert=false; G.phase = "scenario"; G.scen = globalThis.bfgScen ?? "fleet"; G.auto = !!globalThis.bfgAuto; G.atk = globalThis.bfgAtk ?? 1;
   say("Choose the battle", "a scenario from the rulebook, and who commands each fleet");
   if (globalThis.bfgBench) { G.scen = globalThis.bfgBench.scen ?? "fleet"; G.auto = true; } else await new Promise((res) => { G.scenGo = res; }); G.scenGo = null;
   globalThis.bfgScen = G.scen; globalThis.bfgAuto = G.auto; globalThis.bfgAtk = G.atk;
@@ -3992,13 +3994,13 @@ function spawnPiece(T) {
   T.things = [];
   const grow = (t) => { const full = [t.size.x, t.size.y, t.size.z]; t.size.x = t.size.y = t.size.z = .001; fx.push({ born: clock, until: clock + 1.1, step: (k) => { if (t.size === undefined) return; const e = 1 - Math.pow(1 - k, 3) + .001; t.size.x = full[0] * e; t.size.y = full[1] * e; t.size.z = full[2] * e; } }); };
   if (isPlanet(T)) {
-    const t = spawn({ planet: true, label: true, at: [1, T.x, -T.r * .33, T.z], size: [T.r * 2, T.r * 2, T.r * 2], color: T.kind === "moon" ? [.55, .01, 60] : [.6, .16, T.hue ?? 30] });
+    const t = spawnFx({ planet: true, label: true, at: [1, T.x, -T.r * .33, T.z], size: [T.r * 2, T.r * 2, T.r * 2], color: T.kind === "moon" ? [.55, .01, 60] : [.6, .16, T.hue ?? 30] });
     T.things.push(t); grow(t);
   } else if (T.kind === "rocks") {
-    const t = spawn({ rocks: true, label: true, at: [1, T.x, .12, T.z], size: [T.a * 2, .5, T.b * 2], rotation: [0, -T.rot, 0] }); T.things.push(t); grow(t);
+    const t = spawnFx({ rocks: true, label: true, at: [1, T.x, .12, T.z], size: [T.a * 2, .5, T.b * 2], rotation: [0, -T.rot, 0] }); T.things.push(t); grow(t);
   } else if (T.kind === "ring" && T.type === "rocks") {
     const mid = (T.rin + T.rout) / 2, w = Math.max(.12, T.rout - T.rin), n = Math.min(120, Math.ceil(6.283 * mid / (w * .9)));
-    for (let i = 0; i < n; i++) { const a = i / n * 6.283, x = T.x + Math.cos(a) * mid, z = T.z + Math.sin(a) * mid; if (Math.abs(x) > HW + .2 || Math.abs(z) > HD + .2) continue; T.things.push(spawn({ rocks: true, label: true, at: [1, x, .1, z], size: [w, .35, w], rotation: [0, a * 3, 0] })); }
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, x = T.x + Math.cos(a) * mid, z = T.z + Math.sin(a) * mid; if (Math.abs(x) > HW + .2 || Math.abs(z) > HD + .2) continue; T.things.push(spawnFx({ rocks: true, label: true, at: [1, x, .1, z], size: [w, .35, w], rotation: [0, a * 3, 0] })); }
   }
 }
 // the moons and rings a planet brings (core s.39): medium D3-1 moons, large D6-2 moons and, on a 5+, D3 rings
@@ -4102,8 +4104,8 @@ async function field137(){
  let spot=p;if(!isAI(team)&&!await ask({title:'Rift '+(i+1)+' of 16',body:P.dims+' · 10cm from other rifts',yes:'AUTO PLACE',no:'I’LL PLACE'})){
  spot=await new Promise(res=>{G.dockTap=([x,z])=>{if(clear98(G.terrain,x,z,P)){G.dockTap=null;res([x,z])}else say('Too close','10cm from every other rift')}})}
  addPiece(P,...spot);say('Rift '+(i+1)+' / 16','Convoy · follow the green exit');await sleep(.35)}
- for(let i=0;i<13;i++)spawn({label:true,glowbar:0,at:[1,HW-.01,.06,-.18-i*.45],size:[.09,.04,.31],color:[.92,.19,145],rotation:[0,0,0]});
- spawn({label:true,at:[1,HW-1.85,.34,-HD/2],text:canvas.width<canvas.height*.9?'EXIT ↓':'EXIT ▸',style:'font:bold 22px Georgia;color:#91ffc6;text-shadow:0 1px 3px black;'});
+ for(let i=0;i<13;i++)spawnFx({label:true,glowbar:0,at:[1,HW-.01,.06,-.18-i*.45],size:[.09,.04,.31],color:[.92,.19,145],rotation:[0,0,0]});
+ spawnFx({label:true,at:[1,HW-1.85,.34,-HD/2],text:canvas.width<canvas.height*.9?'EXIT ↓':'EXIT ▸',style:'font:bold 22px Georgia;color:#91ffc6;text-shadow:0 1px 3px black;'});
 }
 async function warp137(){for(const s of G.ships)if(s.team===ATK()&&s.lost&&!s.dead){
  const a=G.ships.filter(t=>alive(t)&&!t.escort&&!t.fixed&&!t.phase137);if(!a.length)continue;let j=0;
@@ -4134,7 +4136,7 @@ async function terrainPhase() {if(G.convoy98)return field137();
     G.ter.step = "review"; say("The battlefield is set", `${G.terrain.filter((T) => T.kind !== "ring").length} pieces${G.effects.flares ? ` · ${G.effects.flares} solar flare${G.effects.flares > 1 ? "s" : ""}` : ""}${G.effects.bursts ? ` · ${G.effects.bursts} radiation burst${G.effects.bursts > 1 ? "s" : ""}` : ""}`);
     const again = globalThis.bfgBench ? null : await new Promise((res) => { G.ter.go = res; }); G.ter.go = null;
     if (again !== "reroll") break;
-    for (const T of G.terrain) for (const t of T.things ?? []) destroy(t); G.terrain = []; G.ter.step = "setup";
+    for (const T of G.terrain) for (const t of T.things ?? []) destroyFx(t); G.terrain = []; G.ter.step = "setup";
   }
   G.ter = null;
 }
@@ -4149,7 +4151,7 @@ function flareOrd45(roll=d6){
  let lost=0;
  for(const sv of [...G.salvos])if(roll()>=4){dropSalvo(sv,'BURNT OUT');lost++}
  for(const w of [...G.waves]){
-  for(let i=w.sq.length-1;i>=0;i--)if(roll()>=4){w.sq.splice(i,1);w.saved?.splice(i,1);const piece=w.parts.splice(i,1)[0];if(piece)destroy(piece);lost++}
+  for(let i=w.sq.length-1;i>=0;i--)if(roll()>=4){w.sq.splice(i,1);w.saved?.splice(i,1);const piece=w.parts.splice(i,1)[0];if(piece)destroyFx(piece);lost++}
   trimWave(w);if(!w.sq.length&&G.wsel===w)G.wsel=null;
  }
  for(const m of [...(G.mines||[])])if(roll()>=4){removeMine(m);lost++}
@@ -4237,7 +4239,7 @@ async function riftTest(s, T) {
     await ownGoal94([s]);if(s.dead)return "stop";
     say(`${s.name} is LOST IN THE WARP: ${v} vs Ld ${ld} on 3D6`, s.spd?"Eldar return on 3+":"returns on 2+");
     burst(s.x, s.z, [.6, .25, 310], .8, 16); s.lost = true; s.off = true; s.order = null;
-    if (s.thing) { destroy(s.thing); s.thing = null; } put(s.tag, "text", "");
+    if (s.thing) { destroyFx(s.thing); s.thing = null; } put(s.tag, "text", "");
     if (s.team === 0) G.losses++;
     await sleep(1); return "stop";
   }
@@ -4296,7 +4298,7 @@ async function orbitEnd(s){
 }
 function drawOrbit(d){
  if(!d&&!hud.bearingKeys)return;
- const buttons=hud.bearingKeys??=Array.from({length:5},()=>{const b=spawn({press:{},style:'display:none;',text:''});globalThis.bfgBoxes.push(b);return b});
+ const buttons=hud.bearingKeys??=Array.from({length:5},()=>{const b=spawnFx({press:{},style:'display:none;',text:''});globalThis.bfgBoxes.push(b);return b});
  if(!d){for(const b of buttons)put(b,'style','display:none;');return}
  const [ax,ay,aw,ah]=canvas.safeArea,w=Math.min(406,aw-14),x=ax+(aw-w)/2,y=ay+ah-155;
  const plate=(left,top,width,height)=>PLATE+`position:absolute;z-index:26;left:${left}px;top:${top}px;width:${width}px;height:${height}px;text-align:center;white-space:pre;display:flex;align-items:center;justify-content:center;font:bold ${w<310?12:14}px/19px Georgia;`;
@@ -4367,11 +4369,11 @@ async function disengageTests(team) {
     const mods = [D.bm ? `+${D.bm} blast` : "", D.cel ? "+3 phenomena" : "", D.foes ? `-${D.foes} enemies near` : ""].filter(Boolean).join(", ");
     if (ok) {
       say(`${who} disengages: ${a + b} vs Ld ${D.ld}${followExit50(s) ? " (squadron leaving)" : flee499(s)?" (mercenaries)":forced ? " (forced: Ld 1)" : ""}`, `cuts power and drifts out of the fight${mods ? ` · ${mods}` : ""} · ${D.grp.some(greed7)?"Insatiable Greed · full loss below 25% VP":D.grp.some(crippled) ? "crippled: a quarter of its points to the enemy" : "a tenth of its points to the enemy (scattered)"}`);
-      for (const m of D.grp) { m.off = true; m.disengaged = true; m.order = null; burst(m.x, m.z, [.6, .05, 240], .3, 6); if (m.thing) { destroy(m.thing); m.thing = null; } put(m.tag, "text", ""); }
+      for (const m of D.grp) { m.off = true; m.disengaged = true; m.order = null; burst(m.x, m.z, [.6, .05, 240], .3, 6); if (m.thing) { destroyFx(m.thing); m.thing = null; } put(m.tag, "text", ""); }
       play("engine", .6, .6);
     } else {
       await ownGoal94(D.grp);if(s.dead)continue;
-      if(hasUp(s,'silent')){const f=fwd(s.yaw);s.x+=f[0];s.z+=f[1];if(Math.abs(s.x)>HW||Math.abs(s.z)>HD){s.off=true;s.disengaged=true;if(s.thing)destroy(s.thing);s.thing=null;}}
+      if(hasUp(s,'silent')){const f=fwd(s.yaw);s.x+=f[0];s.z+=f[1];if(Math.abs(s.x)>HW||Math.abs(s.z)>HD){s.off=true;s.disengaged=true;if(s.thing)destroyFx(s.thing);s.thing=null;}}
       say(`${who} fails to disengage: ${a + b} vs Ld ${D.ld}`, `no guns, ordnance or orders (but Brace) for the rest of the turn${mods ? ` · ${mods}` : ""}${!s.escort && s.unit.ships.length > 1 ? " · it leaves its squadron" : ""}`);
       for (const m of D.grp) { m.noAct = turnKey(); float(m, "DISENGAGE FAILS", "#ff8a7a"); if(flee499(m))m.retreat508=true; if (!m.escort) { m.solo = true; m.out = true; } }
     }
@@ -5088,7 +5090,7 @@ async function travel50(s,p,prev){collect499(s);
     if(G.scen==='breaker'&&s.team===ATK()&&!s.escort&&(s.team?p.z>HD-.01:p.z< -HD+.01)){s.escaped=true;float(s,'BREACH!','#8fe08a')}
     if ((G.scen === "blockade"||G.scen==="daemon131") && s.team === ATK() && (ATK() === 0 ? p.z < -HD + .4 : p.z > HD - .4)) { s.escaped = true; float(s, "BREAKS THROUGH!", "#8fe08a"); }
     s.off = true; s.disengaged = true; s.order = null; s.offDef = DEF() === 0 ? p.z > HD - .05 : p.z < -HD + .05; if (G.undo?.s === s) G.undo = null;
-    if (s.thing) { destroy(s.thing); s.thing = null; } put(s.tag, "text", ""); play("engine", .6, .7);
+    if (s.thing) { destroyFx(s.thing); s.thing = null; } put(s.tag, "text", ""); play("engine", .6, .7);
     if(G.convoy98){say(s.name+(s.escaped?' · evacuated':' · withdrew'),count98(G,shipPts,hurt).line);return}if(s.runDir){say(s.name+(s.escaped?' delivered':' lost · wrong edge'),cargoReport(G).capacity+'/'+(G.holds517||6)+' delivered · '+(G.scen==='gauntlet'?3:2)+' to win');await sleep(.6);return;}
     if(G.scen==='convoy'&&s.transport){say(s.escaped&&s.noCredit501?'Carrier clear · no cargo VP':s.escaped?`${s.name} delivers cargo · +100 VP`:`${s.name} lost · +50 VP to raiders`,cargoReport(G).line);await sleep(.6);return;}
     if(s.rescue){say(s.escaped?'Flagship rescued':'Flagship lost · wrong exit',s.name);await sleep(.6);return;}
@@ -5129,10 +5131,10 @@ async function drift(h) {
     await moveShip(h, mkPath([[h.x, h.z], [ex, ez]], [h.yaw]));
     const how = isPlanet(hitT) ? ["falls into the planet's atmosphere", "it burns up"] : hitT.kind === "rift" ? ["drifts into the warp rift", "gone, never to be seen again"] : ["drifts into the asteroid field", "smashed to pieces"];
     say(`${h.name}'s hulk ${how[0]}`, how[1]); h.hulk = null; h.gone = true; play(hitT.kind === "rift" ? "warp" : "boom", .7, .8); burst(h.x, h.z, hitT.kind === "rift" ? [.6, .25, 310] : [.85, .2, 45], .8, 14);
-    if (h.thing) { destroy(h.thing); h.thing = null; } h.tag.text = ""; return;
+    if (h.thing) { destroyFx(h.thing); h.thing = null; } h.tag.text = ""; return;
   }
   await moveShip(h, mkPath([[h.x, h.z], [ex, ez]], [h.yaw]));
-  if (Math.abs(h.x) > HW || Math.abs(h.z) > HD) { say(`${h.name}'s hulk drifts off the table`, ""); h.hulk = null; h.gone = true; if (h.thing) { destroy(h.thing); h.thing = null; } h.tag.text = ""; return; }
+  if (Math.abs(h.x) > HW || Math.abs(h.z) > HD) { say(`${h.name}'s hulk drifts off the table`, ""); h.hulk = null; h.gone = true; if (h.thing) { destroyFx(h.thing); h.thing = null; } h.tag.text = ""; return; }
   const a = Math.random() * 6.28; G.blasts.push(blastAt(h.x + Math.cos(a) * (h.base + BM * .5), h.z + Math.sin(a) * (h.base + BM * .5)));
   await sleep(.3);
   if(h.hulk==="burning"){if(G.pending)(G.pending.wrecks??=[]).push([h,h]);else await catastrophe(h,h,true);}
@@ -5140,7 +5142,7 @@ async function drift(h) {
 // the catastrophic damage table (Appendix 5): at 0 hits, and again when a hulk is hit or a blazing hulk drifts
 function catastrophe257(cls,roll=d6){const dice=[roll(),roll()];if(cls==='mercury')dice.push(roll());return {dice,v:Math.min(12,dice.reduce((s,d)=>s+d,0))}}
 async function wreck306(t){if(t.dead)return;const e=catastrophe282(t.f304,d6);if(!e)return;
- t.dead=t.gone=true;t.hp=0;t.hulk=null;lose79(t);orphanPatrol(t,false);if(t.thing)destroy(t.thing);t.thing=null;t.tag.text='';play('boom',1,.7);burst(t.x,t.z,[.85,.18,55],1.6,40);say(t.name+' · '+t.f304.wreck.toUpperCase(),'All quadrants destroyed');try{page.moment(t.name+' falls',7,4)}catch{}
+ t.dead=t.gone=true;t.hp=0;t.hulk=null;lose79(t);orphanPatrol(t,false);if(t.thing)destroyFx(t.thing);t.thing=null;t.tag.text='';play('boom',1,.7);burst(t.x,t.z,[.85,.18,55],1.6,40);say(t.name+' · '+t.f304.wreck.toUpperCase(),'All quadrants destroyed');try{page.moment(t.name+' falls',7,4)}catch{}
  if(e.rocks){const r=(e.diameter||6)*CM/2;addPiece({...makePiece('rocks'),a:r,b:r},t.x,t.z,true);return}
  const inside=q=>!q.low&&Math.hypot(q.x-t.x,q.z-t.z)<=e.range*CM;
  for(const q of [...G.salvos,...G.waves])if(inside(q.cap||q)&&(e.clear||Array.from({length:4},d6).some(v=>v>=4))){if(q.sq)dropWave(q,'FORT BLAST');else dropSalvo(q,'FORT BLAST')}
@@ -5156,7 +5158,7 @@ async function dock306(team){for(const b of G.ships.filter(s=>s.team===team&&s.f
  }}}
 
 async function catastrophe(t, by, again) {if(t.f304)return wreck306(t);
-  if((t.cls==='rok87'||t.cls==='kroot2530'||t.cls==='stry509')||t.cls==='caravan497'){if(t.dead)return;t.dead=t.gone=true;t.hp=0;t.hulk=null;if(t.thing){destroy(t.thing);t.thing=null}if(t.tag)t.tag.text='';if(t.team)G.kills++;else G.losses++;for(let i=0;i<4;i++){const a=i*Math.PI/2;G.blasts.push(blastAt(t.x+BM*.72*Math.cos(a),t.z+BM*.72*Math.sin(a)))}say(t.name+' breaks apart','Four blast markers');burst(t.x,t.z,[.8,.14,60],.75,12);play('boom',.7);return}
+  if((t.cls==='rok87'||t.cls==='kroot2530'||t.cls==='stry509')||t.cls==='caravan497'){if(t.dead)return;t.dead=t.gone=true;t.hp=0;t.hulk=null;if(t.thing){destroyFx(t.thing);t.thing=null}if(t.tag)t.tag.text='';if(t.team)G.kills++;else G.losses++;for(let i=0;i<4;i++){const a=i*Math.PI/2;G.blasts.push(blastAt(t.x+BM*.72*Math.cos(a),t.z+BM*.72*Math.sin(a)))}say(t.name+' breaks apart','Four blast markers');burst(t.x,t.z,[.8,.14,60],.75,12);play('boom',.7);return}
 
   const {dice,v}=catastrophe257(t.cls), first = !t.dead,bio=t.faction==="tyranids",wreck=v<=(bio?9:8);
   t.dead = true; lose79(t); if(titan(t))contact428(); t.hp = 0; t.order = null; t.braced = 0;
@@ -5166,8 +5168,8 @@ async function catastrophe(t, by, again) {if(t.f304)return wreck306(t);
     if (t.team === 1) { G.kills++; try { page.moment(`Broke the ${t.name}`, 6, 3); } catch (e) {} } else G.losses++;
     play("boom", .8, 1.1); burst(t.x, t.z, [.9, .15, 55], .8, 14); fx.push({ until: clock + .4, step: (k) => { cam.shake = (1 - k) * .05; } });
   }
-  if(!wreck&&hulk96(t)){t.hulk=null;t.gone=true;if(t.thing)destroy(t.thing);t.thing=null;if(t.tag)t.tag.text='';const field=makePiece(v===12?'rift':'rocks');field.rot=t.yaw;addPiece(field,t.x,t.z);say(t.name+' breaks apart',v===12?'Warp rift':'Asteroid field');return}
-  if(wreck&&t.rh&&t.sleep){t.gone=true;t.hulk=null;if(t.thing){destroy(t.thing);t.thing=null;}t.tag.text='';say(t.name+' phases out','Power conservation · no hulk');return;}
+  if(!wreck&&hulk96(t)){t.hulk=null;t.gone=true;if(t.thing)destroyFx(t.thing);t.thing=null;if(t.tag)t.tag.text='';const field=makePiece(v===12?'rift':'rocks');field.rot=t.yaw;addPiece(field,t.x,t.z);say(t.name+' breaks apart',v===12?'Warp rift':'Asteroid field');return}
+  if(wreck&&t.rh&&t.sleep){t.gone=true;t.hulk=null;if(t.thing){destroyFx(t.thing);t.thing=null;}t.tag.text='';say(t.name+' phases out','Power conservation · no hulk');return;}
   if (wreck) {
     if(t.rh)t.armor=t.armorFront=4; // Without a Trace: stealth lost, even unbraced
     const was = t.hulk; t.hulk = v <= (bio?7:6) ? "drifting" : "burning";
@@ -5197,7 +5199,7 @@ async function escortDies(t) {
   if (t.team === 1) G.kills++; else G.losses++;
   play("boom", .6, 1.4); burst(t.x, t.z, [.9, .15, 55], .45, 10);
   G.blasts.push(blastAt(t.x, t.z));
-  if (t.thing) { destroy(t.thing); t.thing = null; } t.tag.text = "";
+  if (t.thing) { destroyFx(t.thing); t.thing = null; } t.tag.text = "";
   say(`${t.name} is destroyed`, t.defence?"small defence · blast marker":"escorts leave only a blast marker");
   if (t.team === 1 && t.unit.ships.every((q) => q.dead)) { try { page.moment(`Wiped out the ${t.unit.name}`, 6, 3); } catch (e) {} }
   await sleep(.35);
@@ -5209,7 +5211,7 @@ async function explode(t, n, what, v) {t.exploded4=true;
   glow("glowball", t.x, SHIP_Y, t.z, [.01, .01, .01], v === 12 ? [.6, .25, 290] : [.8, .2, 50], 3, 1.1, (k, f) => { const q = rad * 2 * Math.min(1, k * 1.6) + .001; f.t.size.x = f.t.size.z = q; f.t.size.y = .04; f.t.glowball = 3 * (1 - k); });
   fx.push({ until: clock + .7, step: (k) => { cam.shake = (1 - k) * .1; } });
   await sleep(.35);
-  if (t.thing) { destroy(t.thing); t.thing = null; } t.tag.text = "";
+  if (t.thing) { destroyFx(t.thing); t.thing = null; } t.tag.text = "";
   for (let i = 0; i < n; i++) { const a = i / n * 6.28 + Math.random() * .3, d = i ? BM * 2 + Math.random() * .1 : 0; G.blasts.push(blastAt(t.x + Math.cos(a) * d, t.z + Math.sin(a) * d)); }
   say(`${t.name}: ${what}! (${v})`, `every ship within ${R}cm (3D6) takes ${t.faction==="tyranids"?v===12?"S"+Math.ceil(n/2)+" bio-plasma":"FP"+t.maxHp+" pyro-acid":n+" lance shots"}; ordnance in the blast is gone`);
   for (const sv of [...G.salvos]) if (Math.hypot(sv.x - t.x, sv.z - t.z) <= rad) dropSalvo(sv, "CAUGHT IN THE BLAST");
@@ -5427,7 +5429,7 @@ async function bleed(src){
  while(src.crit.spray>0){src.crit.spray--;const radius=d6()+d6(),nearby=q=>!!q.low===!!src.low&&distCm(src,q.cap||q)<=radius;
  say(src.name+' · MASSIVE HAEMORRHAGE','S1 bio-plasma · '+radius+'cm · both fleets');play('plasma',.9);burst(src.x,src.z,[.85,.2,325],radius*CM,18);
  for(const w of [...G.waves,...G.salvos,...(G.mines||[])])if(nearby(w)){
- if(w.sq){for(let i=w.sq.length-1;i>=0;i--)if(d6()===6){w.sq.splice(i,1);w.saved?.splice(i,1);const killed=w.parts?.splice(i,1)[0];if(killed)destroy(killed);}trimWave(w);}
+ if(w.sq){for(let i=w.sq.length-1;i>=0;i--)if(d6()===6){w.sq.splice(i,1);w.saved?.splice(i,1);const killed=w.parts?.splice(i,1)[0];if(killed)destroyFx(killed);}trimWave(w);}
  else if(d6()===6){if(G.salvos.includes(w))dropSalvo(w,'BIO-PLASMA');else removeMine(w);}}
  for(const q of G.ships)if(q!==src&&alive(q)&&q.hp>0&&nearby(q)){await braceChance(q,src,1);const was=crippled(q),res=await receive76(q,d6()>=4?1:0,{shields:false,from:src});float(q,res.dmg?'PLASMA −'+res.dmg:'PLASMA · CLEAR','#ffa1d9');if(res.dmg)await afterDamage(q,src,res,was);}
  }
@@ -5540,7 +5542,7 @@ async function nightmare(s,roll=d6){
  if(!isAI(s.team))for(;;){const q=choices[i],v=await ask({title:'Nightmare field · '+s.name,body:q.name+' · Ld '+unitLd(q)+' · '+distCm(s,q).toFixed(1)+'cm',yes:'PROJECT',no:'HOLD',alt:choices.length>1?'NEXT':null});if(!v)return;if(v!=='alt')break;i=(i+1)%choices.length}
  s.nightUsed=G.turn;const t=choices[i],{ld,v:test}=await test111(t,'Nightmare field',2,()=>checkLd111(t),false,roll);let swept=0;
  if(test>ld){for(const m of mates(t)){m.nightUntil=G.turn+Number(!!G.aaUnit||t.team===G.first);if(t.escort||m===t)m.nightLoss=(m.nightLoss||0)+1}}
- for(const w of [...G.waves].filter(inside)){for(let j=w.sq.length-1;j>=0;j--)if(roll()>=4){w.sq.splice(j,1);w.saved?.splice(j,1);const killed=w.parts?.splice(j,1)[0];if(killed)destroy(killed);swept++}trimWave(w)}
+ for(const w of [...G.waves].filter(inside)){for(let j=w.sq.length-1;j>=0;j--)if(roll()>=4){w.sq.splice(j,1);w.saved?.splice(j,1);const killed=w.parts?.splice(j,1)[0];if(killed)destroyFx(killed);swept++}trimWave(w)}
  for(const w of [...G.salvos].filter(inside))if((w.ammo==='boarding'||w.boarding||w.kind==='boarding')&&roll()>=4){dropSalvo(w,'NIGHTMARE');swept++}
  play('necrons',1);burst(s.x,s.z,[.83,.22,155],2,24);float(t,test>ld?'−1 LD · NO ORDERS':'FIELD RESISTED','#a6ffd6');say('Nightmare field · '+t.name,test+' vs Ld '+ld+(test>ld?' · orders blocked':' · resisted')+' · swept '+swept);
 }
@@ -5567,7 +5569,7 @@ async function starPulse(team,unit=null){
   if(!targets.length&&!ord.length)continue;
   if(!isAI(team)&&!await ask({title:s.name+' · Star pulse',body:targets.length+' non-Necron ships · '+ord.length+' enemy ordnance groups within 20cm',yes:'PULSE',no:'HOLD'}))continue;
   weapon.fired=true;play('necrons',1);burst(s.x,s.z,[.87,.2,148],2,22);
-  for(const w of ord){if(w.sq){for(let i=w.sq.length-1;i>=0;i--)if(d6()>=4){w.sq.splice(i,1);w.saved?.splice(i,1);const killed=w.parts?.splice(i,1)[0];if(killed)destroy(killed);}trimWave(w);}else if(d6()>=4){if(G.salvos.includes(w))dropSalvo(w,'STAR PULSE');else removeMine(w);}}
+  for(const w of ord){if(w.sq){for(let i=w.sq.length-1;i>=0;i--)if(d6()>=4){w.sq.splice(i,1);w.saved?.splice(i,1);const killed=w.parts?.splice(i,1)[0];if(killed)destroyFx(killed);}trimWave(w);}else if(d6()>=4){if(G.salvos.includes(w))dropSalvo(w,'STAR PULSE');else removeMine(w);}}
   say(s.name+' · STAR PULSE','20cm · '+targets.length+' ships · enemy ordnance on 4+');
   for(const t of targets){if(!alive(t))continue;await braceChance(t,s,1);const v=d6(),need=facingArmour(t,arcOf(bearing(t,s.x,s.z)));
    const was=crippled(t),res=await receive76(t,v>=need?1:0,{shields:true,from:s});float(t,'PULSE '+v+' / '+need+'+','#98ffaa');await afterDamage(t,s,res,was,0);}
@@ -5852,8 +5854,8 @@ function emitSalvo(s,{grp,o,dir,yaw},str,kind){
   for(const m of (grp.length>1?immune:grp))for(const q of G.ships)if(q.team===s.team&&!!q.low===!!o.low&&onTable(q)&&touching(m,q))immune.add(q);
   const sv = { kind, low: !!o.low, team: s.team, from: o, str, x:o.x,z:o.z,arcs61:s.cls==='pk102'?[{x:s.x,z:s.z,yaw:s.yaw,wide120:true}]:hulk96(s)?[{x:s.x,z:s.z,yaw:s.yaw+(s.arc96==='left'?Math.PI/2:s.arc96==='right'?-Math.PI/2:0)}]:grp.filter(m=>!m.weapons.some(w=>w.torp&&w.allround)).map(m=>({x:m.x,z:m.z,yaw:m.yaw,wide120:m.weapons.some(w=>w.torp&&w.wide120)})), yaw, fresh: true, lx: o.x, lz: o.z, lyaw: o.yaw, immune, hitTurn: new Map(), parts: [] };
   for (const m of grp) sv.hitTurn.set(m, G.turn);
-  sv.tag = spawn({ label: true, text: "", at: [1, sv.x, .35, sv.z], style: "font: 800 12px Georgia, serif; color: #ffb35a; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none;" });
-  for (let i = 0; i < str; i++) sv.parts.push(spawn({ glowball: 4, label: true, at: [1, sv.x, SHIP_Y - .06, sv.z], size: [.05, .05, .09], color: [.82, .19, 55], rotation: [0, yaw, 0] }));
+  sv.tag = spawnFx({ label: true, text: "", at: [1, sv.x, .35, sv.z], style: "font: 800 12px Georgia, serif; color: #ffb35a; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none;" });
+  for (let i = 0; i < str; i++) sv.parts.push(spawnFx({ glowball: 4, label: true, at: [1, sv.x, SHIP_Y - .06, sv.z], size: [.05, .05, .09], color: [.82, .19, 55], rotation: [0, yaw, 0] }));
   G.salvos.push(sv); G.aim = false;
   play(batteryVoice(grp,"torp",grp.flatMap(m=>m.weapons.map(w=>({w})))), .9); for (const m of grp) burst(m.x + fwd(m.yaw)[0] * (m.base + .02), m.z + fwd(m.yaw)[1] * (m.base + .02), [.8, .18, 50], .18, 5);
   say(`${grp.length>1?s.unit.name:o.name} launches ${kind==='missile'?'Tau missiles':(kind||'standard')+' torpedoes'} · S${str}`,`${grp.length>1?'Combined · ':''}${kind==='missile'?'20–40':s.faction==='tyranids'?20:kind==='sb'?40:30}cm per phase`);
@@ -5946,11 +5948,11 @@ function launchHazard63(sv){
 }
 const passes63=(sv,w)=>sv.team===w.team&&(sv.kind==='boarding'||sv.kind==='seeking');
 function dropSalvo(sv, why) {
-  sv.str = 0; for (const q of sv.parts) destroy(q); sv.parts = []; if (sv.tag) { destroy(sv.tag); sv.tag = null; }
+  sv.str = 0; for (const q of sv.parts) destroyFx(q); sv.parts = []; if (sv.tag) { destroyFx(sv.tag); sv.tag = null; }
   const i = G.salvos.indexOf(sv); if (i >= 0) G.salvos.splice(i, 1);
   if (why) { burst(sv.x, sv.z, [.85, .2, 55], .3, 8); play("torphit", .6, 1.2); float(sv, why, "#ffb35a"); }
 }
-function trimParts(sv) { while (sv.parts.length > sv.str) destroy(sv.parts.pop()); }
+function trimParts(sv) { while (sv.parts.length > sv.str) destroyFx(sv.parts.pop()); }
 // XR 20, 27–29: tracking belongs to each contributing ship, not the attack.
 const trackingKey=()=>G.pending&&G.aaUnit?`shared:${G.turn}:${G.flakPhase}:${G.activationPhase}`:`${G.turn}:${G.actor}:${G.flakPhase||0}:${G.phase}`;
 function battery(t,type,source307){
@@ -6190,7 +6192,7 @@ async function releaseTB(w){
   const yaw=d(t)>.001?Math.atan2(w.x-t.x,w.z-t.z):w.from.yaw;
   emitSalvo(w.from,{grp:[w.from],o:{...w.from,x:w.x,z:w.z,base:-.02,low:w.low},dir:fwd(yaw),yaw},count*2,tau?'missile':null);
   const sv=G.salvos.at(-1);Object.assign(sv,{from:w.from,fresh:false,limited:true,hitTurn:new Map(),immune:new Set()});
-  for(let i=w.sq.length-1;i>=0;i--)if(w.sq[i]==='T'){w.sq.splice(i,1);w.saved?.splice(i,1);const piece=w.parts.splice(i,1)[0];if(piece)destroy(piece);}
+  for(let i=w.sq.length-1;i>=0;i--)if(w.sq[i]==='T'){w.sq.splice(i,1);w.saved?.splice(i,1);const piece=w.parts.splice(i,1)[0];if(piece)destroyFx(piece);}
   trimWave(w);if(launchHazard63(sv))return;
   for(const f of [...G.waves])if(!f.cap&&leadF(f)&&Math.hypot(f.x-sv.x,f.z-sv.z)<WR+TR*.6){fightersVsTorps(f,sv);return;}
   for(const q of G.ships)if(sv.str&&touches(sv,q))await torpAttack(sv,q);
@@ -6240,7 +6242,7 @@ const leadF=w=>w.sq.length&&intercepts(w.sq[0],origin18(w,0));
 function intercept(w,i,roll=d6,foe){
  let need=4,result=0;const removed=interceptLoss(w,i,trackingKey(),target=>{need=target;result=roll();return result},foe);
  if(result)float(w,need+'+ SAVE · '+result+(removed?' LOST':' STOP'),removed?'#ff8a7a':'#9fd8ff');
- if(removed&&w.parts?.length)destroy(w.parts.splice(i,1)[0]);
+ if(removed&&w.parts?.length)destroyFx(w.parts.splice(i,1)[0]);
  return removed;
 }
 const strikes = (w) => w.sq.some((k,i) => k!=="T"&&(k!=="F"||hawk(origin18(w,i))));
@@ -6259,7 +6261,7 @@ function prepareCraft(s,sq,roll=d3){if(['voidstalker','eclipse','dragon4','wrait
 }
 const fleetFlights=s=>G.waves.filter(w=>w.team===s.team&&w.from?.faction!=='support');
 const roomFor=s=>flightLimit(s.team)-fleetFlights(s).reduce((n,w)=>n+w.sq.length,0);
-function recallFlight(w,n){for(const killed of w.parts.splice(0,n))destroy(killed);w.sq.splice(0,n);w.saved?.splice(0,n);trimWave(w);if(G.wsel===w&&!w.sq.length)G.wsel=null;}
+function recallFlight(w,n){for(const killed of w.parts.splice(0,n))destroyFx(killed);w.sq.splice(0,n);w.saved?.splice(0,n);trimWave(w);if(G.wsel===w&&!w.sq.length)G.wsel=null;}
 async function launchOrder(s,sq,goal){
  if(!baysReady(s)||G.prompt)return;
  const plan=[];let free=roomFor(s),choices=fleetFlights(s);
@@ -6318,8 +6320,8 @@ function launchCraft(s, sq, goal, plan=[]) {
   const gx = goal.ship ? goal.ship.x : goal.x, gz = goal.ship ? goal.ship.z : goal.z, a = Math.atan2(gz - s.z, gx - s.x);
   const w = { imp290:!!bw.imp290,team: s.team, low: !!s.low, from: s, sq, x: s.x + Math.cos(a) * (s.base + WR), z: s.z + Math.sin(a) * (s.base + WR), goal, cap: null, parts: [], born: G.turn,readyPhase:(G.flakPhase||0)+2 };
   if (goal.ship && goal.ship.team === s.team && hasF(w)) w.goal = { ship: goal.ship, cap: true };
-  w.tag = spawn({ label: true, text: "", at: [1, w.x, .32, w.z], style: `font: 800 11px Georgia, serif; color: ${s.team ? "#e9b8f2" : "#ffd9a0"}; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none; white-space: nowrap;` });
-  for (let i = 0; i < sq.length; i++) w.parts.push(spawn({ glowball: 3, label: true, at: [1, w.x, SHIP_Y + .02, w.z], size: [.05, .02, .07], color: sq[i] === "F" ? [.85, .12, 200] : sq[i] === "B" ? (s.team ? [.7, .22, 330] : [.82, .17, 70]) : [.75, .2, 20], rotation: [0, 0, 0] }));
+  w.tag = spawnFx({ label: true, text: "", at: [1, w.x, .32, w.z], style: `font: 800 11px Georgia, serif; color: ${s.team ? "#e9b8f2" : "#ffd9a0"}; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none; white-space: nowrap;` });
+  for (let i = 0; i < sq.length; i++) w.parts.push(spawnFx({ glowball: 3, label: true, at: [1, w.x, SHIP_Y + .02, w.z], size: [.05, .02, .07], color: sq[i] === "F" ? [.85, .12, 200] : sq[i] === "B" ? (s.team ? [.7, .22, 330] : [.82, .17, 70]) : [.75, .2, 20], rotation: [0, 0, 0] }));
   G.waves.push(w); G.aim = false;
   play("engine", .6, 1.7); burst(w.x, w.z, s.team ? [.66, .25, 330] : [.8, .15, 70], .2, 6);
   if(!isAI(s.team)||s.faction==='support')say(`${s.name} launches ${craftName(sq)}`, w.goal.cap ? `combat air patrol for ${w.goal.ship.name}` : w.goal.ship ? `inbound on ${w.goal.ship.name}: they fly in the ordnance phase` : "they fly to their mark in the ordnance phase");
@@ -6355,7 +6357,7 @@ function splitFlights(w){
     }
     if(!child.sq.length)continue;
     child.from=origin18(child,0);child.goal.cap=child.goal.ship?.team===w.team&&hasF(child);
-    child.tag=spawn({label:true,text:'',at:[1,w.x,.32,w.z],style:'font:bold 11px Georgia;color:#ffd9a0;text-shadow:0 1px 3px black;pointer-events:none;white-space:nowrap'});
+    child.tag=spawnFx({label:true,text:'',at:[1,w.x,.32,w.z],style:'font:bold 11px Georgia;color:#ffd9a0;text-shadow:0 1px 3px black;pointer-events:none;white-space:nowrap'});
     G.waves.push(child);
   }
   w.orders=[];trimWave(w);
@@ -6363,17 +6365,17 @@ function splitFlights(w){
 function joinPatrol(w,t){
   const sq=w.sq.splice(0), parts=w.parts.splice(0), saves=w.saved||[];w.saved=[];let idx=0;w.goal=null;
   for(const k of sq){const piece=parts.shift(),saved=saves[idx++]||false;if(!intercepts(k,piece?.carrier18||w.from)){w.saved.push(saved);w.sq.push(k);w.parts.push(piece);continue;}
-    const tag=spawn({label:true,text:k+' CAP',at:[1,t.x,.32,t.z],style:'font:bold 11px Georgia;color:#9fd8ff;text-shadow:0 1px 3px black;pointer-events:none;white-space:nowrap'});
+    const tag=spawnFx({label:true,text:k+' CAP',at:[1,t.x,.32,t.z],style:'font:bold 11px Georgia;color:#9fd8ff;text-shadow:0 1px 3px black;pointer-events:none;white-space:nowrap'});
     G.waves.push({...w,from:piece?.carrier18||w.from,rid:null,fastRide:false,release:false,tag,sq:[k],parts:[piece],cap:t,saved:[saved],orders:[]});
   }
   trimWave(w);
 }
 function dropWave(w, why, color = "#ffb35a") {
-  for (const q of w.parts) destroy(q); w.parts = []; if (w.tag) { destroy(w.tag); w.tag = null; }
+  for (const q of w.parts) destroyFx(q); w.parts = []; if (w.tag) { destroyFx(w.tag); w.tag = null; }
   const i = G.waves.indexOf(w); if (i >= 0) G.waves.splice(i, 1);
   w.sq = []; if (why) { burst(w.x, w.z, [.8, .15, 55], .2, 5); float(w, why, color); }
 }
-function trimWave(w) { while (w.parts.length > w.sq.length) destroy(w.parts.pop()); if (!w.sq.length) dropWave(w); else w.from=origin18(w,0); }
+function trimWave(w) { while (w.parts.length > w.sq.length) destroyFx(w.parts.pop()); if (!w.sq.length) dropWave(w); else w.from=origin18(w,0); }
 // fighters against other ordnance, lead marker first, one at a time (core s.19, 25)
 function dogfight(a,b,roll=d6){
   // Eldar and Raptor fighters save once per hostile wave. Preserve the marker order of the bombers behind them.
@@ -6408,7 +6410,7 @@ async function attackRun(w, t) {
   if (!strikes(w)) { G.busy = was0; return; }
   w.from=origin18(w,0);
   const pd=await defend(t,w,'craft',craftShort(w.sq)),tur=pd.tur,shot=w.sq.splice(0,pd.kills);w.saved?.splice(0,shot.length);
-  for(const k of shot){const piece=w.parts.shift();if(piece)destroy(piece);}
+  for(const k of shot){const piece=w.parts.shift();if(piece)destroyFx(piece);}
   if (tur) { play(voiceOf([t],"turret"), .8); for (let i = 0; i < 6; i++) glow("glowball", t.x + (Math.random() - .5) * .3, SHIP_Y, t.z + (Math.random() - .5) * .3, [.02, .02, .02], [.9, .1, 80], 6, .25 + i * .05, () => {}); await sleep(.5); }
   if(w.sq.length)w.from=origin18(w,0);
   // §24: choose one role for all surviving Thunderhawks, after turret losses.
@@ -6484,7 +6486,7 @@ function aiGoal(w) {
 async function separateStopped(w){
   if(!stalled(w,trackingKey())||w.cap||w.sq.every((k,i)=>w.saved[i]))return;
   if(!isAI(w.team)&&!await ask({title:'Resilient save · '+craftShort(w.sq),body:'Saved markers stop here. Send the others on?',yes:'SPLIT',no:'STAY'}))return;
-  const child={...w,rid:null,orders:[],sq:[],parts:[],saved:[],tag:spawn({label:true,text:'STOP',at:[1,w.x,.32,w.z],style:'font:bold 11px Georgia;color:#9fd8ff;text-shadow:0 1px 3px black'})};
+  const child={...w,rid:null,orders:[],sq:[],parts:[],saved:[],tag:spawnFx({label:true,text:'STOP',at:[1,w.x,.32,w.z],style:'font:bold 11px Georgia;color:#9fd8ff;text-shadow:0 1px 3px black'})};
   for(let i=w.sq.length-1;i>=0;i--)if(w.saved[i]){
     child.sq.unshift(...w.sq.splice(i,1));child.parts.unshift(...w.parts.splice(i,1));child.saved.unshift(...w.saved.splice(i,1));
   }
@@ -6562,7 +6564,7 @@ async function shipMeetsWaves(s) {
   for (const w of [...G.waves]) if (encounter(w,s)) await attackRun(w, s);
 }
 // ---- shooting at ordnance (core s.30): the Ordnance column (E), range shifts, every hit on a 6; one hit removes it
-function removeMine(m){const i=G.mines.indexOf(m);if(i<0)return;if(m.kind==='daemon'&&!m.detonated)G.daemonVP+=10;destroy(m.body);destroy(m.tag);G.mines.splice(i,1);}
+function removeMine(m){const i=G.mines.indexOf(m);if(i<0)return;if(m.kind==='daemon'&&!m.detonated)G.daemonVP+=10;destroyFx(m.body);destroyFx(m.tag);G.mines.splice(i,1);}
 const ordAt = (p, team) => [...(G.mines||[]).filter(m=>m.team!==team),...G.waves.filter((w) => w.team !== team && w.sq.length && !w.cap), ...G.salvos.filter((v) => v.team !== team && v.str > 0)].find((o) => Math.hypot(o.x - p[0], o.z - p[1]) < .16);
 const ordReach = (s, w, o) => (!w.dual74||w.loaded)&& (s.faction!=='tyranids'||marked47(s,o))&&!(w.pulse || w.torp || w.nova || w.bays) && !w.fired && !held(s) && alive(s) && !grounded(s) && !disabled(s,w,o) && arcsOf(w).includes(arcOf(bearing(s, o.x, o.z))) && Math.hypot(s.x - o.x, s.z - o.z) / CM <= w.range && !blocked(s, o);
 async function fireAtOrd(s, o) { if(s.faction==='tyranids'&&!marked47(s,o)){float(o,'NEEDS PHEROMONES','#ff9867');return}
@@ -6592,7 +6594,7 @@ async function fireAtOrd(s, o) { if(s.faction==='tyranids'&&!marked47(s,o)){floa
 }
 // ---- effects
 function glow(kind, x, y, z, size, color, power, life, step) {
-  const t = spawn({ [kind]: power, label: true, at: [1, x, y, z], size, color, rotation: [0, 0, 0] });
+  const t = spawnFx({ [kind]: power, label: true, at: [1, x, y, z], size, color, rotation: [0, 0, 0] });
   fx.push({ t, born: clock, until: clock + life, step });
   return t;
 }
@@ -6631,7 +6633,7 @@ function float(t, text, color) {
   if(canvas.width<700||shallow()){
     for(const f of fx)if(f.callout&&Math.abs(f.t.at.z-t.z)<.65)f.until=clock;
   }
-  const b = spawn({ label: true, text, at: [1, t.x, .7, t.z], style: `font: 800 22px Georgia, serif; color: ${color}; text-shadow: 0 2px 4px #000, 0 0 10px #000; pointer-events: none; white-space: nowrap;` });
+  const b = spawnFx({ label: true, text, at: [1, t.x, .7, t.z], style: `font: 800 22px Georgia, serif; color: ${color}; text-shadow: 0 2px 4px #000, 0 0 10px #000; pointer-events: none; white-space: nowrap;` });
   fx.push({ callout:true,t: b, born: clock, until: clock + 1.6, step: (k, f) => { f.t.at.y = .7 + k * .5; f.t.style = `font: 800 22px Georgia, serif; color: ${color}; opacity: ${1 - k * k}; text-shadow: 0 2px 4px #000, 0 0 10px #000; pointer-events: none; white-space: nowrap;`; } });
 }
 function blastAt(x, z) {
@@ -6651,11 +6653,11 @@ async function choose207(team,roll=d6){
  const free=free207(),die=roll(),before=G.blasts.length
  if(!free.length)return clearBlasts(team,roll,die)
  const state=G,prior=tbl
- const tags=free.map((b,i)=>spawn({label:true,at:[1,b.x,.11,b.z],text:String(i+1),style:'font:bold 18px Georgia;color:#fff4a5;background:#292338;border-radius:50%;border:2px solid #ffc84d;width:27px;height:27px;line-height:23px;text-align:center;pointer-events:none;'}))
- const panel=spawn({text:'',style:'display:none;'}),auto=spawn({text:'AUTO REMOVE',style:'display:none;',press:{}})
+ const tags=free.map((b,i)=>spawnFx({label:true,at:[1,b.x,.11,b.z],text:String(i+1),style:'font:bold 18px Georgia;color:#fff4a5;background:#292338;border-radius:50%;border:2px solid #ffc84d;width:27px;height:27px;line-height:23px;text-align:center;pointer-events:none;'}))
+ const panel=spawnFx({text:'',style:'display:none;'}),auto=spawnFx({text:'AUTO REMOVE',style:'display:none;',press:{}})
  const q={free,tags,panel,auto,die,left:Math.min(die,free.length),prior}
  const selected=[]
- const cleanup=()=>{for(const t of [...tags,panel,auto])destroy(t)}
+ const cleanup=()=>{for(const t of [...tags,panel,auto])destroyFx(t)}
  await new Promise(done=>{G.clear207=q;q.cancel=cleanup;q.take=b=>{
   if(!state.clear207)return
   if(b){const i=free.indexOf(b);if(i<0||selected.includes(b))return;selected.push(b);put(tags[i],'style','display:none;');q.left--;play('click',.7);if(q.left)return}
@@ -6876,8 +6878,26 @@ function leafValue(team){
   for(const s of G.ships)if(!s.fixed&&alive(s)&&!crippled(s)&&s.maxHp)m+=(s.team===team?-1:1)*w*(s.pts||0)*(1-Math.max(0,s.hp)/s.maxHp);
   return m;
 }
+// structuredClone where it can (the bench); in a live room G holds engine things, which can't be cloned: copy plain data
+// deeply (shared references stay shared) and anything else as a shallow plain copy the fork may scribble on.
+function cloneG(g){
+  if(globalThis.bfgBench&&!globalThis.bfgCloneTest)return structuredClone(g);
+  const memo=new Map();
+  const cp=(v)=>{
+    if(v===null||typeof v!=='object')return v;
+    if(memo.has(v))return memo.get(v);
+    if(v instanceof WeakSet||v instanceof WeakMap)return v;
+    if(Array.isArray(v)){const a=[];memo.set(v,a);for(const x of v)a.push(cp(x));return a}
+    if(v instanceof Map){const m=new Map();memo.set(v,m);for(const [k,x] of v)m.set(cp(k),cp(x));return m}
+    if(v instanceof Set){const m=new Set();memo.set(v,m);for(const x of v)m.add(cp(x));return m}
+    if(ArrayBuffer.isView(v))return v.slice();
+    const pr=Object.getPrototypeOf(v);
+    if(pr!==Object.prototype&&pr!==null){const o={...v};memo.set(v,o);return o}
+    const o={};memo.set(v,o);for(const k of Object.keys(v))o[k]=cp(v[k]);return o};
+  return cp(g)
+}
 async function forkPlay(team,resume,seed){
-  const real=G,realR=Math.random,realC=clock,realFx=fx.length,copy=structuredClone(G);
+  const real=G,realR=Math.random,realC=clock,realFx=fx.length,copy=cloneG(G);
   FORK={ended:null,seed};G=copy;forkSeed('start'+team);
   try{
     await aiTurn(team,undefined,resume);
@@ -6893,7 +6913,7 @@ async function applyPick(lead,ms,old,pick){
   await complete43(lead,pick.p,true);await follow(lead,old,ms);await sleep(.25);
 }
 async function searchPick(team,lead,ms,mv,cands,order){
-  const cfg=globalThis.bfgSearch,C=cfg.C??8,K=cfg.K??3,t0=Date.now();
+  const cfg=globalThis.bfgSearch??EXPERT_CFG,C=cfg.C??8,K=cfg.K??3,t0=Date.now();
   const salt=(G.turn*7919+G.ships.indexOf(lead)*104729+team*15485863+(cfg.salt||0))|0,r=rng32(salt);
   const key=(p,l)=>p.x.toFixed(3)+','+p.z.toFixed(3)+','+p.yaw.toFixed(2)+(l?'L':'');
   const pool=[...cands].sort((a,b)=>b.v-a.v),list=[],seen=new Set();
@@ -6910,7 +6930,7 @@ async function searchPick(team,lead,ms,mv,cands,order){
   // to sharp's own pick and one challenger. The challenger replaces sharp's pick only if
   // it is ahead by more than Z standard errors of the paired difference: noise alone can't make the search worse
   const seeds=[],seedAt=k=>{while(seeds.length<=k)seeds.push((salt^Math.imul(seeds.length+1,0x9E3779B1))|0);return seeds[k]};
-  const roll=async(c,n)=>{c.vals??=[];while(c.vals.length<n)c.vals.push(await forkPlay(team,{order,force:{id:G.ships.indexOf(lead),p:c.p,lock:c.lock}},seedAt(c.vals.length)))};
+  const roll=async(c,n)=>{c.vals??=[];while(c.vals.length<n){c.vals.push(await forkPlay(team,{order,force:{id:G.ships.indexOf(lead),p:c.p,lock:c.lock}},seedAt(c.vals.length)));if(!globalThis.bfgBench)await sleep(0)}};   // live: a frame between rollouts keeps the page drawing while the AI thinks
   const base=list[0],diff=(c,n,from=0)=>{const d=[];for(let i=from;i<n;i++)d.push(c.vals[i]-base.vals[i]);const k=d.length,m=d.reduce((a,b)=>a+b,0)/k;return {m,se:Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/Math.max(1,k-1)/k)}};
   let alive2=list.slice(),n=K;
   for(;;){for(const c of alive2)await roll(c,n);
@@ -6932,6 +6952,10 @@ async function searchPick(team,lead,ms,mv,cands,order){
 // played-forward copy both sides fly sharp: the search doesn't peek at the opponent's real mind
 // Frozen 304k role-aware weights. Bench pilots and multiplayer remain independent.
 const checkpoint193=JSON.parse("{\"wear\":0.2898,\"threat\":1.938,\"guns\":0.0207,\"brace\":0.6947,\"move\":0.3398,\"risk\":0.1356,\"raid\":0.5221,\"combo\":0.2083,\"far\":0.6371,\"cap\":1.2222,\"torp\":0.8777,\"lock\":0.1736,\"crit\":0.7593,\"boom\":1.2352,\"bold\":0.207,\"edge\":1.0941,\"flee\":0.5052,\"reroll\":0.1369,\"board\":0.6606,\"grip\":0.3079,\"ram\":0.0591,\"dfire\":0.0403,\"dsafe\":0.0089,\"lead\":0.6184,\"obj\":0.9588,\"run\":0.6885,\"wear_car\":0.0741,\"wear_esc\":-0.0073,\"wear_lan\":0.0528,\"wear_spd\":0.0755,\"wear_rng\":-0.0417,\"wear_tor\":0.0283,\"wear_prow\":0.032,\"wear_ecar\":0.0776,\"wear_eesc\":0.0252,\"wear_elan\":-0.056,\"wear_espd\":0.0223,\"wear_erng\":-0.0391,\"wear_etor\":0.0612,\"wear_eprow\":0.0595,\"threat_car\":-0.2185,\"threat_esc\":0.1342,\"threat_lan\":-0.1537,\"threat_spd\":-0.1348,\"threat_rng\":0.2444,\"threat_tor\":0.2606,\"threat_prow\":0.1892,\"threat_ecar\":0.0975,\"threat_eesc\":-0.0188,\"threat_elan\":-0.2703,\"threat_espd\":0.0293,\"threat_erng\":0.0661,\"threat_etor\":-0.0752,\"threat_eprow\":0.1283,\"brace_car\":-0.2992,\"brace_esc\":-0.1854,\"brace_lan\":0.2923,\"brace_spd\":0.0581,\"brace_rng\":0.2214,\"brace_tor\":-0.3672,\"brace_prow\":0.096,\"brace_ecar\":-0.0046,\"brace_eesc\":-0.0938,\"brace_elan\":-0.0616,\"brace_espd\":-0.3004,\"brace_erng\":-0.0567,\"brace_etor\":0.1226,\"brace_eprow\":-0.0852,\"move_car\":0.1636,\"move_esc\":0.062,\"move_lan\":-0.0132,\"move_spd\":0.3988,\"move_rng\":0.2748,\"move_tor\":0.4988,\"move_prow\":0.1213,\"move_ecar\":-0.1383,\"move_eesc\":0.1944,\"move_elan\":-0.0257,\"move_espd\":0.0902,\"move_erng\":-0.2252,\"move_etor\":0.157,\"move_eprow\":0.0474,\"risk_car\":-0.0942,\"risk_esc\":0.1499,\"risk_lan\":-0.0902,\"risk_spd\":-0.1073,\"risk_rng\":-0.0107,\"risk_tor\":-0.2175,\"risk_prow\":0.079,\"risk_ecar\":-0.1803,\"risk_eesc\":-0.1291,\"risk_elan\":-0.0208,\"risk_espd\":-0.3266,\"risk_erng\":0.0135,\"risk_etor\":-0.0296,\"risk_eprow\":-0.0331,\"raid_car\":-0.2069,\"raid_esc\":0.2981,\"raid_lan\":0.3212,\"raid_spd\":-0.2208,\"raid_rng\":0.1333,\"raid_tor\":-0.0389,\"raid_prow\":-0.0434,\"raid_ecar\":-0.1994,\"raid_eesc\":0.0451,\"raid_elan\":0.0839,\"raid_espd\":-0.2357,\"raid_erng\":-0.0375,\"raid_etor\":-0.283,\"raid_eprow\":-0.013,\"combo_car\":-0.0205,\"combo_esc\":0.057,\"combo_lan\":-0.0492,\"combo_spd\":0.0405,\"combo_rng\":-0.0699,\"combo_tor\":-0.0192,\"combo_prow\":0.0479,\"combo_ecar\":0.0161,\"combo_eesc\":-0.0514,\"combo_elan\":0.007,\"combo_espd\":0.0317,\"combo_erng\":-0.0103,\"combo_etor\":0.0239,\"combo_eprow\":-0.0708,\"far_car\":-0.0817,\"far_esc\":-0.0055,\"far_lan\":0.0053,\"far_spd\":0.1004,\"far_rng\":-0.0535,\"far_tor\":0.0304,\"far_prow\":-0.0569,\"far_ecar\":0.0117,\"far_eesc\":0.0668,\"far_elan\":-0.0185,\"far_espd\":0.0903,\"far_erng\":0.0397,\"far_etor\":-0.0171,\"far_eprow\":-0.0174,\"cap_car\":-0.3472,\"cap_esc\":-0.1613,\"cap_lan\":-0.074,\"cap_spd\":-0.0457,\"cap_rng\":0.0118,\"cap_tor\":0.0952,\"cap_prow\":-0.3218,\"cap_ecar\":-0.1834,\"cap_eesc\":-0.1287,\"cap_elan\":0.1549,\"cap_espd\":-0.1587,\"cap_erng\":0.0006,\"cap_etor\":-0.0097,\"cap_eprow\":0.2791,\"torp_car\":0.1719,\"torp_esc\":-0.1902,\"torp_lan\":0.0347,\"torp_spd\":0.1763,\"torp_rng\":0.0165,\"torp_tor\":-0.0813,\"torp_prow\":0.0342,\"torp_ecar\":-0.1696,\"torp_eesc\":-0.06,\"torp_elan\":0.1282,\"torp_espd\":-0.0836,\"torp_erng\":0.161,\"torp_etor\":0.2955,\"torp_eprow\":0.0398,\"lock_car\":0.0619,\"lock_esc\":0.0023,\"lock_lan\":0.0016,\"lock_spd\":0.019,\"lock_rng\":-0.0368,\"lock_tor\":0.0136,\"lock_prow\":0.01,\"lock_ecar\":0.0302,\"lock_eesc\":-0.0175,\"lock_elan\":0.0357,\"lock_espd\":0.0518,\"lock_erng\":-0.0101,\"lock_etor\":0.1025,\"lock_eprow\":-0.0255,\"crit_car\":-0.1545,\"crit_esc\":0.1035,\"crit_lan\":-0.0898,\"crit_spd\":0.1945,\"crit_rng\":-0.0174,\"crit_tor\":-0.0855,\"crit_prow\":-0.1159,\"crit_ecar\":0.0258,\"crit_eesc\":-0.1222,\"crit_elan\":-0.0395,\"crit_espd\":0.0093,\"crit_erng\":-0.0544,\"crit_etor\":-0.0151,\"crit_eprow\":-0.0658,\"bold_car\":-0.1537,\"bold_esc\":0.1738,\"bold_lan\":-0.0102,\"bold_spd\":0.0167,\"bold_rng\":-0.2045,\"bold_tor\":0.3864,\"bold_prow\":0.5761,\"bold_ecar\":0.3714,\"bold_eesc\":0.1934,\"bold_elan\":0.0861,\"bold_espd\":0.2483,\"bold_erng\":-0.1244,\"bold_etor\":0.315,\"bold_eprow\":-0.2941,\"flee_car\":-0.1059,\"flee_esc\":0.007,\"flee_lan\":-0.1573,\"flee_spd\":-0.0497,\"flee_rng\":-0.0672,\"flee_tor\":0.0773,\"flee_prow\":-0.0635,\"flee_ecar\":0.1399,\"flee_eesc\":-0.0805,\"flee_elan\":-0.0313,\"flee_espd\":-0.1041,\"flee_erng\":0.1358,\"flee_etor\":0.0684,\"flee_eprow\":0.0909,\"board_car\":-0.1602,\"board_esc\":-0.1797,\"board_lan\":-0.0884,\"board_spd\":-0.2826,\"board_rng\":0.2334,\"board_tor\":-0.2224,\"board_prow\":0.0351,\"board_ecar\":-0.1637,\"board_eesc\":0.1785,\"board_elan\":0.2821,\"board_espd\":0.2125,\"board_erng\":-0.1786,\"board_etor\":-0.297,\"board_eprow\":-0.1876,\"ram_car\":-0.2259,\"ram_esc\":0.2154,\"ram_lan\":0.044,\"ram_spd\":0.0316,\"ram_rng\":0.3295,\"ram_tor\":-0.0008,\"ram_prow\":-0.1613,\"ram_ecar\":0.061,\"ram_eesc\":-0.1893,\"ram_elan\":-0.4531,\"ram_espd\":-0.2644,\"ram_erng\":0.0069,\"ram_etor\":-0.1453,\"ram_eprow\":-0.0757,\"dfire_car\":0.0023,\"dfire_esc\":0.0332,\"dfire_lan\":0.0369,\"dfire_spd\":0.056,\"dfire_rng\":-0.0153,\"dfire_tor\":0.0257,\"dfire_prow\":0.0346,\"dfire_ecar\":0.0404,\"dfire_eesc\":-0.0317,\"dfire_elan\":0.0051,\"dfire_espd\":0.004,\"dfire_erng\":-0.0023,\"dfire_etor\":0.0584,\"dfire_eprow\":0.0073,\"dsafe_car\":0.0073,\"dsafe_esc\":0.0234,\"dsafe_lan\":0.0139,\"dsafe_spd\":-0.0234,\"dsafe_rng\":-0.0085,\"dsafe_tor\":0.0164,\"dsafe_prow\":-0.0067,\"dsafe_ecar\":-0.0063,\"dsafe_eesc\":-0.0056,\"dsafe_elan\":-0.0092,\"dsafe_espd\":-0.026,\"dsafe_erng\":0.0104,\"dsafe_etor\":0.0083,\"dsafe_eprow\":-0.0096,\"lead_car\":0.1541,\"lead_esc\":0.0449,\"lead_lan\":0.0583,\"lead_spd\":-0.0546,\"lead_rng\":-0.027,\"lead_tor\":-0.0119,\"lead_prow\":-0.0645,\"lead_ecar\":-0.0923,\"lead_eesc\":-0.1846,\"lead_elan\":0.0221,\"lead_espd\":-0.251,\"lead_erng\":0.0882,\"lead_etor\":-0.011,\"lead_eprow\":-0.0978,\"obj_car\":0.0379,\"obj_esc\":-0.4126,\"obj_lan\":0.1569,\"obj_spd\":0.2565,\"obj_rng\":-0.0184,\"obj_tor\":0.2025,\"obj_prow\":-0.3037,\"obj_ecar\":-0.0126,\"obj_eesc\":0.001,\"obj_elan\":0.1803,\"obj_espd\":-0.0246,\"obj_erng\":-0.2287,\"obj_etor\":0.2079,\"obj_eprow\":-0.0533,\"wear#iyanden:a\":0.0196,\"threat#iyanden:a\":0.02,\"guns#iyanden:a\":0.0075,\"brace#iyanden:a\":-0.0144,\"move#iyanden:a\":-0.0078,\"risk#iyanden:a\":-0.0543,\"raid#iyanden:a\":0.0303,\"combo#iyanden:a\":0.0032,\"far#iyanden:a\":-0.0444,\"cap#iyanden:a\":0.0197,\"torp#iyanden:a\":0.0066,\"lock#iyanden:a\":0.0042,\"crit#iyanden:a\":0.0475,\"boom#iyanden:a\":-0.033,\"bold#iyanden:a\":0.0804,\"edge#iyanden:a\":-0.0692,\"flee#iyanden:a\":-0.0163,\"reroll#iyanden:a\":0.0455,\"board#iyanden:a\":-0.008,\"grip#iyanden:a\":0.0075,\"ram#iyanden:a\":-0.0311,\"dfire#iyanden:a\":-0.0049,\"dsafe#iyanden:a\":-0.0223,\"lead#iyanden:a\":0.0021,\"obj#iyanden:a\":0.0369,\"run#iyanden:a\":0.03,\"wear#iyanden:d\":0.0054,\"threat#iyanden:d\":0.0329,\"guns#iyanden:d\":0.0064,\"brace#iyanden:d\":0.0219,\"move#iyanden:d\":-0.018,\"risk#iyanden:d\":0.0338,\"raid#iyanden:d\":0.0206,\"combo#iyanden:d\":0.0804,\"far#iyanden:d\":0.0591,\"cap#iyanden:d\":-0.0262,\"torp#iyanden:d\":-0.0177,\"lock#iyanden:d\":-0.0225,\"crit#iyanden:d\":0.0113,\"boom#iyanden:d\":-0.0081,\"bold#iyanden:d\":0.0213,\"edge#iyanden:d\":-0.0213,\"flee#iyanden:d\":0.0151,\"reroll#iyanden:d\":0.0302,\"board#iyanden:d\":0.0181,\"grip#iyanden:d\":0.0168,\"ram#iyanden:d\":0.0135,\"dfire#iyanden:d\":0.0048,\"dsafe#iyanden:d\":0.0365,\"lead#iyanden:d\":0.0009,\"obj#iyanden:d\":0.0398,\"run#iyanden:d\":0.0097,\"wear#clash:a\":-0.0313,\"threat#clash:a\":-0.0012,\"guns#clash:a\":-0.0393,\"brace#clash:a\":-0.0169,\"move#clash:a\":0.0015,\"risk#clash:a\":0.046,\"raid#clash:a\":0.0571,\"combo#clash:a\":0.0129,\"far#clash:a\":-0.0274,\"cap#clash:a\":-0.0087,\"torp#clash:a\":-0.0223,\"lock#clash:a\":0.0104,\"crit#clash:a\":-0.0195,\"boom#clash:a\":-0.0096,\"bold#clash:a\":-0.0688,\"edge#clash:a\":-0.0398,\"flee#clash:a\":-0.035,\"reroll#clash:a\":-0.0522,\"board#clash:a\":-0.0122,\"grip#clash:a\":-0.0002,\"ram#clash:a\":-0.0216,\"dfire#clash:a\":0.0074,\"dsafe#clash:a\":-0.0544,\"lead#clash:a\":-0.0003,\"obj#clash:a\":-0.0134,\"run#clash:a\":-0.0123,\"wear#clash:d\":-0.0118,\"threat#clash:d\":-0.0001,\"guns#clash:d\":-0.0277,\"brace#clash:d\":-0.0242,\"move#clash:d\":-0.0337,\"risk#clash:d\":-0.0052,\"raid#clash:d\":0.031,\"combo#clash:d\":-0.0518,\"far#clash:d\":0.0405,\"cap#clash:d\":0.0451,\"torp#clash:d\":-0.0039,\"lock#clash:d\":0.0413,\"crit#clash:d\":-0.0047,\"boom#clash:d\":0.0333,\"bold#clash:d\":0.0505,\"edge#clash:d\":0.0081,\"flee#clash:d\":-0.028,\"reroll#clash:d\":-0.0261,\"board#clash:d\":-0.0243,\"grip#clash:d\":-0.0052,\"ram#clash:d\":-0.014,\"dfire#clash:d\":0.0059,\"dsafe#clash:d\":0.0351,\"lead#clash:d\":-0.0052,\"obj#clash:d\":-0.0913,\"run#clash:d\":0.0105,\"wear#fleet:a\":-0.0173,\"threat#fleet:a\":0.0014,\"guns#fleet:a\":-0.0743,\"brace#fleet:a\":-0.0124,\"move#fleet:a\":0.0258,\"risk#fleet:a\":0.0403,\"raid#fleet:a\":-0.0364,\"combo#fleet:a\":0.0198,\"far#fleet:a\":-0.0145,\"cap#fleet:a\":-0.0262,\"torp#fleet:a\":-0.0068,\"lock#fleet:a\":-0.0083,\"crit#fleet:a\":-0.0457,\"boom#fleet:a\":-0.0734,\"bold#fleet:a\":-0.0993,\"edge#fleet:a\":-0.0097,\"flee#fleet:a\":-0.0284,\"reroll#fleet:a\":-0.0309,\"board#fleet:a\":-0.0127,\"grip#fleet:a\":-0.0157,\"ram#fleet:a\":0.0163,\"dfire#fleet:a\":-0.0011,\"dsafe#fleet:a\":-0.008,\"lead#fleet:a\":0.0434,\"obj#fleet:a\":0.0399,\"run#fleet:a\":-0.0149,\"wear#fleet:d\":0.0456,\"threat#fleet:d\":-0.0637,\"guns#fleet:d\":-0.0398,\"brace#fleet:d\":0.025,\"move#fleet:d\":0.0339,\"risk#fleet:d\":-0.0069,\"raid#fleet:d\":-0.0019,\"combo#fleet:d\":0.0473,\"far#fleet:d\":-0.0489,\"cap#fleet:d\":0.0614,\"torp#fleet:d\":0.0004,\"lock#fleet:d\":-0.028,\"crit#fleet:d\":0.0013,\"boom#fleet:d\":-0.0442,\"bold#fleet:d\":-0.0584,\"edge#fleet:d\":0.0162,\"flee#fleet:d\":0.017,\"reroll#fleet:d\":0.003,\"board#fleet:d\":-0.0176,\"grip#fleet:d\":0.0068,\"ram#fleet:d\":-0.0075,\"dfire#fleet:d\":0.0002,\"dsafe#fleet:d\":-0.0206,\"lead#fleet:d\":0.0339,\"obj#fleet:d\":0.0514,\"run#fleet:d\":0.0224,\"wear#engage:a\":-0.0585,\"threat#engage:a\":0.0572,\"guns#engage:a\":0.0294,\"brace#engage:a\":0.009,\"move#engage:a\":0.0804,\"risk#engage:a\":-0.0185,\"raid#engage:a\":-0.0136,\"combo#engage:a\":-0.0259,\"far#engage:a\":0.0113,\"cap#engage:a\":0.0035,\"torp#engage:a\":-0.0785,\"lock#engage:a\":-0.0713,\"crit#engage:a\":-0.0115,\"boom#engage:a\":-0.0087,\"bold#engage:a\":0.0794,\"edge#engage:a\":0.008,\"flee#engage:a\":0.0049,\"reroll#engage:a\":0.0349,\"board#engage:a\":-0.063,\"grip#engage:a\":0.0215,\"ram#engage:a\":-0.0263,\"dfire#engage:a\":-0.009,\"dsafe#engage:a\":0.0555,\"lead#engage:a\":0.0196,\"obj#engage:a\":-0.0102,\"run#engage:a\":0.0243,\"wear#engage:d\":-0.0351,\"threat#engage:d\":0.0787,\"guns#engage:d\":0.0801,\"brace#engage:d\":-0.0637,\"move#engage:d\":0.0252,\"risk#engage:d\":0.0278,\"raid#engage:d\":-0.0042,\"combo#engage:d\":-0.0215,\"far#engage:d\":-0.0644,\"cap#engage:d\":0.029,\"torp#engage:d\":-0.0121,\"lock#engage:d\":0.0441,\"crit#engage:d\":-0.048,\"boom#engage:d\":0.0383,\"bold#engage:d\":-0.0791,\"edge#engage:d\":0.077,\"flee#engage:d\":-0.0173,\"reroll#engage:d\":-0.0499,\"board#engage:d\":-0.0151,\"grip#engage:d\":0.0167,\"ram#engage:d\":0.0081,\"dfire#engage:d\":0.0109,\"dsafe#engage:d\":0.0446,\"lead#engage:d\":0.0282,\"obj#engage:d\":-0.0502,\"run#engage:d\":0.0401,\"wear#raid:a\":-0.0376,\"threat#raid:a\":-0.0425,\"guns#raid:a\":-0.0395,\"brace#raid:a\":0.0101,\"move#raid:a\":-0.0672,\"risk#raid:a\":0.0092,\"raid#raid:a\":-0.0439,\"combo#raid:a\":-0.0293,\"far#raid:a\":0.0561,\"cap#raid:a\":-0.0313,\"torp#raid:a\":-0.0555,\"lock#raid:a\":0.0311,\"crit#raid:a\":-0.0042,\"boom#raid:a\":0.0011,\"bold#raid:a\":0.0427,\"edge#raid:a\":-0.0502,\"flee#raid:a\":-0.0457,\"reroll#raid:a\":0.0146,\"board#raid:a\":0.0001,\"grip#raid:a\":0.0186,\"ram#raid:a\":-0.0372,\"dfire#raid:a\":-0.0086,\"dsafe#raid:a\":0.0364,\"lead#raid:a\":0.0142,\"obj#raid:a\":0.0179,\"run#raid:a\":-0.046,\"wear#raid:d\":0.0384,\"threat#raid:d\":0.0061,\"guns#raid:d\":0.0048,\"brace#raid:d\":0.0057,\"move#raid:d\":-0.0039,\"risk#raid:d\":0.0118,\"raid#raid:d\":-0.0371,\"combo#raid:d\":-0.0515,\"far#raid:d\":0.0398,\"cap#raid:d\":-0.029,\"torp#raid:d\":0.0014,\"lock#raid:d\":-0.0194,\"crit#raid:d\":0.0408,\"boom#raid:d\":-0.0274,\"bold#raid:d\":-0.0137,\"edge#raid:d\":-0.0207,\"flee#raid:d\":0.0318,\"reroll#raid:d\":0.0202,\"board#raid:d\":0.0366,\"grip#raid:d\":0.0454,\"ram#raid:d\":-0.0047,\"dfire#raid:d\":-0.001,\"dsafe#raid:d\":-0.0012,\"lead#raid:d\":-0.0145,\"obj#raid:d\":-0.0023,\"run#raid:d\":-0.0248,\"wear#daemon131:a\":-0.02,\"threat#daemon131:a\":0.0034,\"guns#daemon131:a\":-0.0416,\"brace#daemon131:a\":0.0463,\"move#daemon131:a\":-0.0028,\"risk#daemon131:a\":0.0059,\"raid#daemon131:a\":-0.008,\"combo#daemon131:a\":0.0145,\"far#daemon131:a\":-0.0325,\"cap#daemon131:a\":0.0219,\"torp#daemon131:a\":-0.0291,\"lock#daemon131:a\":0.063,\"crit#daemon131:a\":-0.0254,\"boom#daemon131:a\":-0.0296,\"bold#daemon131:a\":-0.0452,\"edge#daemon131:a\":-0.0642,\"flee#daemon131:a\":0.0405,\"reroll#daemon131:a\":0.0316,\"board#daemon131:a\":0.0538,\"grip#daemon131:a\":0.0013,\"ram#daemon131:a\":-0.003,\"dfire#daemon131:a\":0.0094,\"dsafe#daemon131:a\":0.031,\"lead#daemon131:a\":0.0246,\"obj#daemon131:a\":-0.0022,\"run#daemon131:a\":-0.0296,\"wear#daemon131:d\":-0.0567,\"threat#daemon131:d\":0.0318,\"guns#daemon131:d\":-0.019,\"brace#daemon131:d\":0.0243,\"move#daemon131:d\":0.0103,\"risk#daemon131:d\":-0.0445,\"raid#daemon131:d\":0.0631,\"combo#daemon131:d\":0.0047,\"far#daemon131:d\":-0.0361,\"cap#daemon131:d\":-0.0031,\"torp#daemon131:d\":-0.0042,\"lock#daemon131:d\":0.0272,\"crit#daemon131:d\":0.0365,\"boom#daemon131:d\":-0.0053,\"bold#daemon131:d\":-0.021,\"edge#daemon131:d\":0.0125,\"flee#daemon131:d\":0.0608,\"reroll#daemon131:d\":-0.0295,\"board#daemon131:d\":-0.031,\"grip#daemon131:d\":0.0009,\"ram#daemon131:d\":0.0228,\"dfire#daemon131:d\":-0.0014,\"dsafe#daemon131:d\":-0.0203,\"lead#daemon131:d\":0.0098,\"obj#daemon131:d\":0.0078,\"run#daemon131:d\":-0.0725,\"wear#blockade:a\":-0.0096,\"threat#blockade:a\":0.0161,\"guns#blockade:a\":0.027,\"brace#blockade:a\":0.0298,\"move#blockade:a\":-0.0032,\"risk#blockade:a\":0.0345,\"raid#blockade:a\":0.0198,\"combo#blockade:a\":0.0326,\"far#blockade:a\":-0.0215,\"cap#blockade:a\":-0.0754,\"torp#blockade:a\":0.0797,\"lock#blockade:a\":0.0124,\"crit#blockade:a\":-0.0437,\"boom#blockade:a\":0.0102,\"bold#blockade:a\":-0.0524,\"edge#blockade:a\":-0.0566,\"flee#blockade:a\":-0.0308,\"reroll#blockade:a\":-0.0397,\"board#blockade:a\":-0.0385,\"grip#blockade:a\":0.0085,\"ram#blockade:a\":-0.0107,\"dfire#blockade:a\":-0.0068,\"dsafe#blockade:a\":-0.0383,\"lead#blockade:a\":-0.025,\"obj#blockade:a\":-0.0241,\"run#blockade:a\":-0.0545,\"wear#blockade:d\":0.0087,\"threat#blockade:d\":0.0134,\"guns#blockade:d\":-0.0078,\"brace#blockade:d\":-0.0456,\"move#blockade:d\":-0.0278,\"risk#blockade:d\":0.0218,\"raid#blockade:d\":0.0867,\"combo#blockade:d\":-0.0374,\"far#blockade:d\":0.0322,\"cap#blockade:d\":-0.0086,\"torp#blockade:d\":0.0511,\"lock#blockade:d\":-0.0344,\"crit#blockade:d\":-0.0329,\"boom#blockade:d\":0.0649,\"bold#blockade:d\":-0.0854,\"edge#blockade:d\":0.0387,\"flee#blockade:d\":-0.0109,\"reroll#blockade:d\":-0.0133,\"board#blockade:d\":-0.0148,\"grip#blockade:d\":0.0787,\"ram#blockade:d\":0.0255,\"dfire#blockade:d\":-0.0015,\"dsafe#blockade:d\":-0.0608,\"lead#blockade:d\":-0.0223,\"obj#blockade:d\":-0.0154,\"run#blockade:d\":-0.0009,\"wear#chance:a\":0.0633,\"threat#chance:a\":-0.0277,\"guns#chance:a\":0.0046,\"brace#chance:a\":0.0354,\"move#chance:a\":-0.0193,\"risk#chance:a\":0.0084,\"raid#chance:a\":-0.0195,\"combo#chance:a\":0.0624,\"far#chance:a\":-0.0198,\"cap#chance:a\":-0.0104,\"torp#chance:a\":0.0029,\"lock#chance:a\":-0.0577,\"crit#chance:a\":-0.0244,\"boom#chance:a\":0.0325,\"bold#chance:a\":0.0427,\"edge#chance:a\":0.0577,\"flee#chance:a\":-0.0096,\"reroll#chance:a\":0.0455,\"board#chance:a\":0.0002,\"grip#chance:a\":-0.0638,\"ram#chance:a\":-0.0021,\"dfire#chance:a\":0.0004,\"dsafe#chance:a\":0.0102,\"lead#chance:a\":0.0521,\"obj#chance:a\":-0.0125,\"run#chance:a\":-0.0268,\"wear#chance:d\":0.0059,\"threat#chance:d\":-0.0366,\"guns#chance:d\":-0.0403,\"brace#chance:d\":-0.0605,\"move#chance:d\":-0.0324,\"risk#chance:d\":-0.0131,\"raid#chance:d\":-0.0188,\"combo#chance:d\":0.0122,\"far#chance:d\":-0.0568,\"cap#chance:d\":0.0007,\"torp#chance:d\":-0.0267,\"lock#chance:d\":-0.0816,\"crit#chance:d\":-0.0214,\"boom#chance:d\":0.0486,\"bold#chance:d\":0.0678,\"edge#chance:d\":0.015,\"flee#chance:d\":-0.0132,\"reroll#chance:d\":-0.0505,\"board#chance:d\":0.0514,\"grip#chance:d\":-0.0261,\"ram#chance:d\":-0.008,\"dfire#chance:d\":0.0004,\"dsafe#chance:d\":-0.0584,\"lead#chance:d\":-0.0459,\"obj#chance:d\":0.025,\"run#chance:d\":-0.0052,\"wear#assault:a\":0.0524,\"threat#assault:a\":0.073,\"guns#assault:a\":0.0405,\"brace#assault:a\":0.0256,\"move#assault:a\":-0.0662,\"risk#assault:a\":0.0218,\"raid#assault:a\":-0.006,\"combo#assault:a\":-0.0231,\"far#assault:a\":0.0161,\"cap#assault:a\":0.0031,\"torp#assault:a\":-0.0361,\"lock#assault:a\":-0.0237,\"crit#assault:a\":0.0159,\"boom#assault:a\":0.0067,\"bold#assault:a\":0.0184,\"edge#assault:a\":0.0612,\"flee#assault:a\":-0.0446,\"reroll#assault:a\":0.039,\"board#assault:a\":-0.0551,\"grip#assault:a\":-0.0141,\"ram#assault:a\":0.0638,\"dfire#assault:a\":0.0042,\"dsafe#assault:a\":0.0064,\"lead#assault:a\":0.0287,\"obj#assault:a\":-0.034,\"run#assault:a\":0.0698,\"wear#assault:d\":0.0171,\"threat#assault:d\":-0.0282,\"guns#assault:d\":0.0074,\"brace#assault:d\":0.044,\"move#assault:d\":-0.0103,\"risk#assault:d\":0.0095,\"raid#assault:d\":0.0092,\"combo#assault:d\":0.0037,\"far#assault:d\":0.054,\"cap#assault:d\":0.0889,\"torp#assault:d\":0.0785,\"lock#assault:d\":0.0228,\"crit#assault:d\":0.0159,\"boom#assault:d\":0.0325,\"bold#assault:d\":-0.0211,\"edge#assault:d\":0.0193,\"flee#assault:d\":0.0568,\"reroll#assault:d\":0.0177,\"board#assault:d\":0.0384,\"grip#assault:d\":-0.0667,\"ram#assault:d\":0.0381,\"dfire#assault:d\":0.002,\"dsafe#assault:d\":-0.0497,\"lead#assault:d\":0.037,\"obj#assault:d\":0.0349,\"run#assault:d\":0.0004,\"wear#parol132:a\":0.0355,\"threat#parol132:a\":0.0283,\"guns#parol132:a\":-0.0081,\"brace#parol132:a\":-0.037,\"move#parol132:a\":0.0742,\"risk#parol132:a\":-0.0198,\"raid#parol132:a\":0.0109,\"combo#parol132:a\":-0.0214,\"far#parol132:a\":-0.083,\"cap#parol132:a\":-0.0081,\"torp#parol132:a\":0.0502,\"lock#parol132:a\":0.003,\"crit#parol132:a\":-0.0366,\"boom#parol132:a\":-0.0027,\"bold#parol132:a\":-0.0745,\"edge#parol132:a\":-0.003,\"flee#parol132:a\":0.0231,\"reroll#parol132:a\":0.0176,\"board#parol132:a\":0.0114,\"grip#parol132:a\":-0.0136,\"ram#parol132:a\":-0.0273,\"dfire#parol132:a\":0.0104,\"dsafe#parol132:a\":-0.0052,\"lead#parol132:a\":0.0081,\"obj#parol132:a\":-0.0045,\"run#parol132:a\":0.0038,\"wear#parol132:d\":0.049,\"threat#parol132:d\":-0.0023,\"guns#parol132:d\":0.0251,\"brace#parol132:d\":0.0283,\"move#parol132:d\":-0.0447,\"risk#parol132:d\":-0.0138,\"raid#parol132:d\":-0.0177,\"combo#parol132:d\":0.0358,\"far#parol132:d\":0.006,\"cap#parol132:d\":-0.0254,\"torp#parol132:d\":0.0499,\"lock#parol132:d\":-0.0294,\"crit#parol132:d\":0.0185,\"boom#parol132:d\":-0.0804,\"bold#parol132:d\":-0.0255,\"edge#parol132:d\":0.0512,\"flee#parol132:d\":-0.0367,\"reroll#parol132:d\":-0.0277,\"board#parol132:d\":0.0002,\"grip#parol132:d\":-0.02,\"ram#parol132:d\":0.0156,\"dfire#parol132:d\":-0.0014,\"dsafe#parol132:d\":-0.0062,\"lead#parol132:d\":-0.0004,\"obj#parol132:d\":0.041,\"run#parol132:d\":-0.0482,\"wear#bait:a\":0.0436,\"threat#bait:a\":-0.0095,\"guns#bait:a\":-0.0079,\"brace#bait:a\":0.035,\"move#bait:a\":0.0304,\"risk#bait:a\":0.0112,\"raid#bait:a\":-0.0196,\"combo#bait:a\":0.0107,\"far#bait:a\":0.026,\"cap#bait:a\":-0.0435,\"torp#bait:a\":-0.022,\"lock#bait:a\":-0.0138,\"crit#bait:a\":0.009,\"boom#bait:a\":0.0114,\"bold#bait:a\":0.0332,\"edge#bait:a\":-0.0141,\"flee#bait:a\":0.0208,\"reroll#bait:a\":0.0097,\"board#bait:a\":-0.0495,\"grip#bait:a\":0.0232,\"ram#bait:a\":0.0007,\"dfire#bait:a\":0.0059,\"dsafe#bait:a\":-0.024,\"lead#bait:a\":-0.0018,\"obj#bait:a\":0.0205,\"run#bait:a\":0.006,\"wear#bait:d\":0.0126,\"threat#bait:d\":0.059,\"guns#bait:d\":-0.0015,\"brace#bait:d\":-0.0594,\"move#bait:d\":0.0356,\"risk#bait:d\":-0.0159,\"raid#bait:d\":0.0413,\"combo#bait:d\":-0.0291,\"far#bait:d\":-0.0364,\"cap#bait:d\":-0.003,\"torp#bait:d\":-0.0038,\"lock#bait:d\":0.0136,\"crit#bait:d\":-0.0051,\"boom#bait:d\":0.0744,\"bold#bait:d\":-0.08,\"edge#bait:d\":0.0097,\"flee#bait:d\":-0.0735,\"reroll#bait:d\":0.015,\"board#bait:d\":0.0125,\"grip#bait:d\":0.012,\"ram#bait:d\":-0.0066,\"dfire#bait:d\":0.005,\"dsafe#bait:d\":-0.0386,\"lead#bait:d\":0.0175,\"obj#bait:d\":0.008,\"run#bait:d\":0.0027,\"wear#navigate:a\":-0.0215,\"threat#navigate:a\":0.0257,\"guns#navigate:a\":0.0084,\"brace#navigate:a\":0.0668,\"move#navigate:a\":0.0066,\"risk#navigate:a\":-0.0296,\"raid#navigate:a\":0.0409,\"combo#navigate:a\":-0.0178,\"far#navigate:a\":-0.038,\"cap#navigate:a\":-0.0095,\"torp#navigate:a\":-0.0508,\"lock#navigate:a\":0.0513,\"crit#navigate:a\":-0.0515,\"boom#navigate:a\":0.0167,\"bold#navigate:a\":0.1222,\"edge#navigate:a\":0.0098,\"flee#navigate:a\":0.0285,\"reroll#navigate:a\":-0.0271,\"board#navigate:a\":-0.0011,\"grip#navigate:a\":0.0039,\"ram#navigate:a\":-0.0369,\"dfire#navigate:a\":-0.0046,\"dsafe#navigate:a\":0.0087,\"lead#navigate:a\":-0.0533,\"obj#navigate:a\":0.0194,\"run#navigate:a\":0.0354,\"wear#navigate:d\":-0.0277,\"threat#navigate:d\":0.035,\"guns#navigate:d\":-0.0339,\"brace#navigate:d\":-0.0101,\"move#navigate:d\":-0.0142,\"risk#navigate:d\":-0.052,\"raid#navigate:d\":-0.0246,\"combo#navigate:d\":-0.0188,\"far#navigate:d\":0.034,\"cap#navigate:d\":0.0332,\"torp#navigate:d\":0.0521,\"lock#navigate:d\":-0.0168,\"crit#navigate:d\":-0.0034,\"boom#navigate:d\":0.0315,\"bold#navigate:d\":0.1038,\"edge#navigate:d\":0.0675,\"flee#navigate:d\":-0.0303,\"reroll#navigate:d\":0.0259,\"board#navigate:d\":0.0267,\"grip#navigate:d\":0.0254,\"ram#navigate:d\":-0.0242,\"dfire#navigate:d\":-0.0008,\"dsafe#navigate:d\":-0.044,\"lead#navigate:d\":-0.0253,\"obj#navigate:d\":-0.0592,\"run#navigate:d\":-0.0159,\"wear#domination:a\":-0.0505,\"threat#domination:a\":-0.0379,\"guns#domination:a\":0.0138,\"brace#domination:a\":-0.0136,\"move#domination:a\":0.0283,\"risk#domination:a\":0.0569,\"raid#domination:a\":0.0035,\"combo#domination:a\":0.0237,\"far#domination:a\":0.0272,\"cap#domination:a\":-0.0139,\"torp#domination:a\":-0.0641,\"lock#domination:a\":-0.0398,\"crit#domination:a\":0.0006,\"boom#domination:a\":0.033,\"bold#domination:a\":0.0601,\"edge#domination:a\":-0.0054,\"flee#domination:a\":0.0293,\"reroll#domination:a\":0.053,\"board#domination:a\":0.007,\"grip#domination:a\":-0.0199,\"ram#domination:a\":-0.022,\"dfire#domination:a\":-0.0034,\"dsafe#domination:a\":0.0286,\"lead#domination:a\":-0.0356,\"obj#domination:a\":0.0094,\"run#domination:a\":-0.0192,\"wear#domination:d\":-0.0676,\"threat#domination:d\":-0.0061,\"guns#domination:d\":-0.0485,\"brace#domination:d\":-0.0218,\"move#domination:d\":-0.0213,\"risk#domination:d\":0.0166,\"raid#domination:d\":0.0003,\"combo#domination:d\":-0.0059,\"far#domination:d\":-0.047,\"cap#domination:d\":0.0319,\"torp#domination:d\":-0.0412,\"lock#domination:d\":0.0093,\"crit#domination:d\":0.0427,\"boom#domination:d\":-0.0038,\"bold#domination:d\":-0.055,\"edge#domination:d\":-0.0114,\"flee#domination:d\":0.0059,\"reroll#domination:d\":0.0332,\"board#domination:d\":-0.0197,\"grip#domination:d\":-0.0417,\"ram#domination:d\":0.0414,\"dfire#domination:d\":0.0008,\"dsafe#domination:d\":-0.0376,\"lead#domination:d\":-0.0461,\"obj#domination:d\":0.0256,\"run#domination:d\":0.0421,\"wear#storm:a\":-0.0381,\"threat#storm:a\":0.0134,\"guns#storm:a\":0.0169,\"brace#storm:a\":-0.0003,\"move#storm:a\":0.0072,\"risk#storm:a\":0.0123,\"raid#storm:a\":0.0101,\"combo#storm:a\":0.0322,\"far#storm:a\":0.0455,\"cap#storm:a\":-0.0059,\"torp#storm:a\":-0.0373,\"lock#storm:a\":0.0235,\"crit#storm:a\":-0.0323,\"boom#storm:a\":0.0096,\"bold#storm:a\":0.0117,\"edge#storm:a\":-0.0628,\"flee#storm:a\":0.0089,\"reroll#storm:a\":-0.0244,\"board#storm:a\":-0.0335,\"grip#storm:a\":-0.0719,\"ram#storm:a\":-0.0044,\"dfire#storm:a\":-0.0122,\"dsafe#storm:a\":-0.0378,\"lead#storm:a\":-0.0059,\"obj#storm:a\":0.034,\"run#storm:a\":0.0015,\"wear#storm:d\":0.0284,\"threat#storm:d\":0.0057,\"guns#storm:d\":0.0305,\"brace#storm:d\":0.0308,\"move#storm:d\":0.0184,\"risk#storm:d\":-0.0318,\"raid#storm:d\":-0.0196,\"combo#storm:d\":0.0189,\"far#storm:d\":-0.0747,\"cap#storm:d\":-0.0564,\"torp#storm:d\":0.0121,\"lock#storm:d\":0.0286,\"crit#storm:d\":0.0682,\"boom#storm:d\":0.0057,\"bold#storm:d\":-0.0238,\"edge#storm:d\":-0.073,\"flee#storm:d\":0.0659,\"reroll#storm:d\":-0.0147,\"board#storm:d\":0.044,\"grip#storm:d\":0.0661,\"ram#storm:d\":0.0806,\"dfire#storm:d\":0.003,\"dsafe#storm:d\":0.0599,\"lead#storm:d\":-0.0031,\"obj#storm:d\":-0.0004,\"run#storm:d\":-0.0353,\"wear#convoy:a\":-0.0096,\"threat#convoy:a\":-0.0358,\"guns#convoy:a\":0.0042,\"brace#convoy:a\":0.0064,\"move#convoy:a\":-0.046,\"risk#convoy:a\":-0.0002,\"raid#convoy:a\":-0.0416,\"combo#convoy:a\":-0.0256,\"far#convoy:a\":-0.0087,\"cap#convoy:a\":-0.0043,\"torp#convoy:a\":0.011,\"lock#convoy:a\":-0.0375,\"crit#convoy:a\":0.0435,\"boom#convoy:a\":-0.0304,\"bold#convoy:a\":0.0165,\"edge#convoy:a\":-0.0238,\"flee#convoy:a\":0.03,\"reroll#convoy:a\":0.0146,\"board#convoy:a\":-0.0373,\"grip#convoy:a\":0.0388,\"ram#convoy:a\":-0.044,\"dfire#convoy:a\":-0.0033,\"dsafe#convoy:a\":0.0434,\"lead#convoy:a\":0.0359,\"obj#convoy:a\":0.014,\"run#convoy:a\":0.0118,\"wear#convoy:d\":-0.0317,\"threat#convoy:d\":-0.0131,\"guns#convoy:d\":-0.0006,\"brace#convoy:d\":0.0225,\"move#convoy:d\":-0.0279,\"risk#convoy:d\":0.0155,\"raid#convoy:d\":0.0264,\"combo#convoy:d\":-0.0406,\"far#convoy:d\":-0.0219,\"cap#convoy:d\":0.0019,\"torp#convoy:d\":0.0335,\"lock#convoy:d\":-0.0901,\"crit#convoy:d\":-0.0184,\"boom#convoy:d\":-0.0209,\"bold#convoy:d\":-0.0659,\"edge#convoy:d\":-0.028,\"flee#convoy:d\":0.0278,\"reroll#convoy:d\":0.0055,\"board#convoy:d\":0.0363,\"grip#convoy:d\":-0.0283,\"ram#convoy:d\":-0.0123,\"dfire#convoy:d\":0.0018,\"dsafe#convoy:d\":-0.0632,\"lead#convoy:d\":0.0317,\"obj#convoy:d\":0.0103,\"run#convoy:d\":0.0221,\"wear#clashline:a\":-0.0332,\"threat#clashline:a\":0.0172,\"guns#clashline:a\":0.0061,\"brace#clashline:a\":-0.0094,\"move#clashline:a\":-0.005,\"risk#clashline:a\":0.0876,\"raid#clashline:a\":0.0448,\"combo#clashline:a\":0.0069,\"far#clashline:a\":0.0191,\"cap#clashline:a\":-0.0191,\"torp#clashline:a\":0.0075,\"lock#clashline:a\":0.0393,\"crit#clashline:a\":0.0107,\"boom#clashline:a\":-0.0144,\"bold#clashline:a\":-0.0245,\"edge#clashline:a\":0.0081,\"flee#clashline:a\":0.0603,\"reroll#clashline:a\":0.025,\"board#clashline:a\":0.0146,\"grip#clashline:a\":0.0068,\"ram#clashline:a\":0.0139,\"dfire#clashline:a\":0.0126,\"dsafe#clashline:a\":-0.0435,\"lead#clashline:a\":0.0214,\"obj#clashline:a\":-0.0468,\"run#clashline:a\":-0.0162,\"wear#clashline:d\":0.0013,\"threat#clashline:d\":-0.0216,\"guns#clashline:d\":0.0144,\"brace#clashline:d\":-0.0643,\"move#clashline:d\":-0.0002,\"risk#clashline:d\":0.0474,\"raid#clashline:d\":-0.0049,\"combo#clashline:d\":-0.0251,\"far#clashline:d\":0.0742,\"cap#clashline:d\":0.0145,\"torp#clashline:d\":0.0354,\"lock#clashline:d\":0.0315,\"crit#clashline:d\":-0.0094,\"boom#clashline:d\":0.0002,\"bold#clashline:d\":-0.0197,\"edge#clashline:d\":0.0153,\"flee#clashline:d\":0.029,\"reroll#clashline:d\":0.0298,\"board#clashline:d\":-0.0237,\"grip#clashline:d\":0.0314,\"ram#clashline:d\":-0.0668,\"dfire#clashline:d\":-0.0075,\"dsafe#clashline:d\":-0.0485,\"lead#clashline:d\":0.0073,\"obj#clashline:d\":-0.0164,\"run#clashline:d\":0.0013,\"wear#ambush:a\":0.0118,\"threat#ambush:a\":-0.0693,\"guns#ambush:a\":-0.0302,\"brace#ambush:a\":-0.0044,\"move#ambush:a\":0.0386,\"risk#ambush:a\":0.0151,\"raid#ambush:a\":-0.0322,\"combo#ambush:a\":-0.0061,\"far#ambush:a\":0.0553,\"cap#ambush:a\":0.0403,\"torp#ambush:a\":-0.0301,\"lock#ambush:a\":-0.0003,\"crit#ambush:a\":0.0417,\"boom#ambush:a\":0.0414,\"bold#ambush:a\":-0.0574,\"edge#ambush:a\":0.0141,\"flee#ambush:a\":-0.0159,\"reroll#ambush:a\":-0.0038,\"board#ambush:a\":0.0536,\"grip#ambush:a\":0.0287,\"ram#ambush:a\":-0.0519,\"dfire#ambush:a\":-0.005,\"dsafe#ambush:a\":-0.068,\"lead#ambush:a\":-0.0127,\"obj#ambush:a\":0.0608,\"run#ambush:a\":-0.0171,\"wear#ambush:d\":-0.0061,\"threat#ambush:d\":0.0151,\"guns#ambush:d\":0.0128,\"brace#ambush:d\":-0.0484,\"move#ambush:d\":0.0072,\"risk#ambush:d\":0.0166,\"raid#ambush:d\":0.0131,\"combo#ambush:d\":0.0033,\"far#ambush:d\":0.0926,\"cap#ambush:d\":0.0451,\"torp#ambush:d\":0.0072,\"lock#ambush:d\":-0.036,\"crit#ambush:d\":0.0705,\"boom#ambush:d\":0.0637,\"bold#ambush:d\":0.0115,\"edge#ambush:d\":-0.01,\"flee#ambush:d\":-0.0002,\"reroll#ambush:d\":0.0214,\"board#ambush:d\":0.0719,\"grip#ambush:d\":-0.0373,\"ram#ambush:d\":-0.0251,\"dfire#ambush:d\":-0.0022,\"dsafe#ambush:d\":-0.0062,\"lead#ambush:d\":0.0527,\"obj#ambush:d\":0.0025,\"run#ambush:d\":-0.0003,\"wear#rear:a\":-0.0298,\"threat#rear:a\":0.0144,\"guns#rear:a\":-0.0008,\"brace#rear:a\":-0.0875,\"move#rear:a\":0.0471,\"risk#rear:a\":-0.0411,\"raid#rear:a\":-0.0036,\"combo#rear:a\":0.0232,\"far#rear:a\":0.0308,\"cap#rear:a\":0.016,\"torp#rear:a\":-0.0037,\"lock#rear:a\":-0.0237,\"crit#rear:a\":0.0576,\"boom#rear:a\":0.0064,\"bold#rear:a\":-0.0748,\"edge#rear:a\":0.0249,\"flee#rear:a\":-0.0296,\"reroll#rear:a\":-0.0446,\"board#rear:a\":0.0379,\"grip#rear:a\":-0.0362,\"ram#rear:a\":0.0129,\"dfire#rear:a\":-0.003,\"dsafe#rear:a\":0.0662,\"lead#rear:a\":0.0563,\"obj#rear:a\":-0.0071,\"run#rear:a\":-0.0068,\"wear#rear:d\":-0.0285,\"threat#rear:d\":-0.0372,\"guns#rear:d\":0.049,\"brace#rear:d\":-0.0007,\"move#rear:d\":0.0204,\"risk#rear:d\":0.0145,\"raid#rear:d\":-0.0564,\"combo#rear:d\":0.0058,\"far#rear:d\":0.0583,\"cap#rear:d\":0.0179,\"torp#rear:d\":-0.007,\"lock#rear:d\":0.0448,\"crit#rear:d\":0.0039,\"boom#rear:d\":-0.0051,\"bold#rear:d\":0.0129,\"edge#rear:d\":-0.0063,\"flee#rear:d\":-0.0212,\"reroll#rear:d\":0.0054,\"board#rear:d\":-0.0226,\"grip#rear:d\":-0.013,\"ram#rear:d\":0.0747,\"dfire#rear:d\":0.0062,\"dsafe#rear:d\":-0.0484,\"lead#rear:d\":-0.0145,\"obj#rear:d\":-0.0014,\"run#rear:d\":0.0712,\"wear#spaceport:a\":0.0168,\"threat#spaceport:a\":-0.1038,\"guns#spaceport:a\":-0.0149,\"brace#spaceport:a\":0.016,\"move#spaceport:a\":-0.0426,\"risk#spaceport:a\":-0.0208,\"raid#spaceport:a\":-0.0282,\"combo#spaceport:a\":-0.0308,\"far#spaceport:a\":-0.0005,\"cap#spaceport:a\":-0.045,\"torp#spaceport:a\":-0.0836,\"lock#spaceport:a\":0.0415,\"crit#spaceport:a\":-0.0332,\"boom#spaceport:a\":-0.0155,\"bold#spaceport:a\":-0.0123,\"edge#spaceport:a\":0.0609,\"flee#spaceport:a\":-0.0025,\"reroll#spaceport:a\":-0.005,\"board#spaceport:a\":-0.0142,\"grip#spaceport:a\":0.0064,\"ram#spaceport:a\":-0.055,\"dfire#spaceport:a\":-0.0096,\"dsafe#spaceport:a\":0.0615,\"lead#spaceport:a\":0.0056,\"obj#spaceport:a\":-0.0171,\"run#spaceport:a\":-0.0024,\"wear#spaceport:d\":-0.032,\"threat#spaceport:d\":0.0588,\"guns#spaceport:d\":-0.0012,\"brace#spaceport:d\":0.0126,\"move#spaceport:d\":-0.0666,\"risk#spaceport:d\":-0.0774,\"raid#spaceport:d\":-0.0636,\"combo#spaceport:d\":-0.0318,\"far#spaceport:d\":-0.021,\"cap#spaceport:d\":0.0222,\"torp#spaceport:d\":-0.008,\"lock#spaceport:d\":0.0166,\"crit#spaceport:d\":0.0094,\"boom#spaceport:d\":-0.0292,\"bold#spaceport:d\":0.0784,\"edge#spaceport:d\":-0.0011,\"flee#spaceport:d\":0.048,\"reroll#spaceport:d\":0.0288,\"board#spaceport:d\":-0.0694,\"grip#spaceport:d\":-0.0888,\"ram#spaceport:d\":0.0919,\"dfire#spaceport:d\":-0.0061,\"dsafe#spaceport:d\":0.0111,\"lead#spaceport:d\":0.0072,\"obj#spaceport:d\":0.0386,\"run#spaceport:d\":0.0068,\"wear#rescue:a\":0.015,\"threat#rescue:a\":-0.0478,\"guns#rescue:a\":-0.0523,\"brace#rescue:a\":0.0617,\"move#rescue:a\":0.0132,\"risk#rescue:a\":-0.0052,\"raid#rescue:a\":-0.0232,\"combo#rescue:a\":-0.0423,\"far#rescue:a\":0.0078,\"cap#rescue:a\":-0.0239,\"torp#rescue:a\":-0.024,\"lock#rescue:a\":0.0501,\"crit#rescue:a\":-0.0148,\"boom#rescue:a\":-0.001,\"bold#rescue:a\":-0.0218,\"edge#rescue:a\":-0.0005,\"flee#rescue:a\":0.0253,\"reroll#rescue:a\":-0.0284,\"board#rescue:a\":-0.0563,\"grip#rescue:a\":0.0008,\"ram#rescue:a\":-0.0038,\"dfire#rescue:a\":0.0037,\"dsafe#rescue:a\":0.0176,\"lead#rescue:a\":-0.0349,\"obj#rescue:a\":0.0902,\"run#rescue:a\":0.0021,\"wear#rescue:d\":0.0123,\"threat#rescue:d\":0.0207,\"guns#rescue:d\":-0.0138,\"brace#rescue:d\":-0.0241,\"move#rescue:d\":-0.0299,\"risk#rescue:d\":0.0281,\"raid#rescue:d\":-0.0483,\"combo#rescue:d\":0.0204,\"far#rescue:d\":0.0462,\"cap#rescue:d\":-0.0104,\"torp#rescue:d\":0.0313,\"lock#rescue:d\":0.0173,\"crit#rescue:d\":0.0358,\"boom#rescue:d\":-0.0045,\"bold#rescue:d\":0.1191,\"edge#rescue:d\":-0.0161,\"flee#rescue:d\":0.0211,\"reroll#rescue:d\":-0.0011,\"board#rescue:d\":-0.0047,\"grip#rescue:d\":0.0072,\"ram#rescue:d\":0.04,\"dfire#rescue:d\":0.0075,\"dsafe#rescue:d\":-0.0097,\"lead#rescue:d\":-0.0114,\"obj#rescue:d\":-0.0349,\"run#rescue:d\":0.0096,\"wear#surprise136:a\":0.003,\"threat#surprise136:a\":-0.0417,\"guns#surprise136:a\":-0.0067,\"brace#surprise136:a\":-0.0005,\"move#surprise136:a\":0.0313,\"risk#surprise136:a\":-0.0321,\"raid#surprise136:a\":0.0185,\"combo#surprise136:a\":-0.02,\"far#surprise136:a\":-0.0066,\"cap#surprise136:a\":0.0269,\"torp#surprise136:a\":-0.009,\"lock#surprise136:a\":-0.015,\"crit#surprise136:a\":-0.0426,\"boom#surprise136:a\":-0.0135,\"bold#surprise136:a\":-0.034,\"edge#surprise136:a\":0.03,\"flee#surprise136:a\":-0.0354,\"reroll#surprise136:a\":0.0096,\"board#surprise136:a\":-0.0228,\"grip#surprise136:a\":-0.0044,\"ram#surprise136:a\":0.0011,\"dfire#surprise136:a\":-0.0073,\"dsafe#surprise136:a\":0.0062,\"lead#surprise136:a\":-0.0091,\"obj#surprise136:a\":-0.0083,\"run#surprise136:a\":-0.0529,\"wear#surprise136:d\":0.0014,\"threat#surprise136:d\":-0.0102,\"guns#surprise136:d\":-0.0063,\"brace#surprise136:d\":0.0141,\"move#surprise136:d\":-0.0107,\"risk#surprise136:d\":-0.0443,\"raid#surprise136:d\":0.0394,\"combo#surprise136:d\":0.0266,\"far#surprise136:d\":-0.0361,\"cap#surprise136:d\":-0.0038,\"torp#surprise136:d\":0.0417,\"lock#surprise136:d\":0.0154,\"crit#surprise136:d\":0.0166,\"boom#surprise136:d\":-0.0336,\"bold#surprise136:d\":-0.0364,\"edge#surprise136:d\":0.008,\"flee#surprise136:d\":-0.0212,\"reroll#surprise136:d\":-0.0085,\"board#surprise136:d\":-0.0142,\"grip#surprise136:d\":-0.0209,\"ram#surprise136:d\":0.0107,\"dfire#surprise136:d\":-0.0133,\"dsafe#surprise136:d\":0.0023,\"lead#surprise136:d\":-0.0156,\"obj#surprise136:d\":-0.0278,\"run#surprise136:d\":0.0198,\"wear#alien135:a\":0.0435,\"threat#alien135:a\":-0.0011,\"guns#alien135:a\":-0.0189,\"brace#alien135:a\":-0.0027,\"move#alien135:a\":0.0357,\"risk#alien135:a\":-0.0948,\"raid#alien135:a\":0.0406,\"combo#alien135:a\":0.0261,\"far#alien135:a\":-0.0059,\"cap#alien135:a\":-0.0205,\"torp#alien135:a\":0.0426,\"lock#alien135:a\":0.037,\"crit#alien135:a\":-0.0288,\"boom#alien135:a\":0.0213,\"bold#alien135:a\":-0.0686,\"edge#alien135:a\":0.0132,\"flee#alien135:a\":-0.0167,\"reroll#alien135:a\":-0.0464,\"board#alien135:a\":0.0542,\"grip#alien135:a\":-0.0203,\"ram#alien135:a\":-0.0187,\"dfire#alien135:a\":-0.0017,\"dsafe#alien135:a\":0.0119,\"lead#alien135:a\":-0.1169,\"obj#alien135:a\":-0.0541,\"run#alien135:a\":0.0082,\"wear#alien135:d\":0.0063,\"threat#alien135:d\":0.0509,\"guns#alien135:d\":-0.0314,\"brace#alien135:d\":0.0169,\"move#alien135:d\":0.0558,\"risk#alien135:d\":0.0291,\"raid#alien135:d\":-0.0127,\"combo#alien135:d\":0.0071,\"far#alien135:d\":-0.0534,\"cap#alien135:d\":-0.0931,\"torp#alien135:d\":0.0209,\"lock#alien135:d\":-0.0343,\"crit#alien135:d\":0.0296,\"boom#alien135:d\":-0.0485,\"bold#alien135:d\":0.0498,\"edge#alien135:d\":-0.0194,\"flee#alien135:d\":-0.0273,\"reroll#alien135:d\":-0.0136,\"board#alien135:d\":-0.0191,\"grip#alien135:d\":-0.0067,\"ram#alien135:d\":-0.0121,\"dfire#alien135:d\":0.0031,\"dsafe#alien135:d\":0.0119,\"lead#alien135:d\":0.0155,\"obj#alien135:d\":-0.0494,\"run#alien135:d\":0.0122,\"wear#purge:a\":0.0108,\"threat#purge:a\":0.0074,\"guns#purge:a\":0.0037,\"brace#purge:a\":-0.0482,\"move#purge:a\":-0.0382,\"risk#purge:a\":-0.0119,\"raid#purge:a\":-0.0307,\"combo#purge:a\":-0.008,\"far#purge:a\":0.0582,\"cap#purge:a\":0.0965,\"torp#purge:a\":0.035,\"lock#purge:a\":0.0028,\"crit#purge:a\":0.0471,\"boom#purge:a\":-0.0287,\"bold#purge:a\":0.098,\"edge#purge:a\":-0.0019,\"flee#purge:a\":0.0516,\"reroll#purge:a\":0.0246,\"board#purge:a\":-0.0169,\"grip#purge:a\":0.0256,\"ram#purge:a\":-0.0236,\"dfire#purge:a\":0.005,\"dsafe#purge:a\":0.0179,\"lead#purge:a\":-0.0219,\"obj#purge:a\":-0.0698,\"run#purge:a\":-0.0114,\"wear#purge:d\":0.0706,\"threat#purge:d\":-0.0121,\"guns#purge:d\":0.0171,\"brace#purge:d\":-0.0054,\"move#purge:d\":-0.0194,\"risk#purge:d\":-0.0427,\"raid#purge:d\":-0.0472,\"combo#purge:d\":0.0411,\"far#purge:d\":-0.0137,\"cap#purge:d\":0.0064,\"torp#purge:d\":-0.0063,\"lock#purge:d\":0.0321,\"crit#purge:d\":-0.0119,\"boom#purge:d\":-0.0048,\"bold#purge:d\":0.1062,\"edge#purge:d\":-0.0223,\"flee#purge:d\":-0.0119,\"reroll#purge:d\":-0.0188,\"board#purge:d\":-0.0347,\"grip#purge:d\":-0.0011,\"ram#purge:d\":0.0293,\"dfire#purge:d\":-0.0011,\"dsafe#purge:d\":-0.006,\"lead#purge:d\":-0.0185,\"obj#purge:d\":-0.0392,\"run#purge:d\":-0.0128,\"wear#strike:a\":-0.0094,\"threat#strike:a\":0.0338,\"guns#strike:a\":0.022,\"brace#strike:a\":0.0137,\"move#strike:a\":-0.0111,\"risk#strike:a\":0.0297,\"raid#strike:a\":-0.0301,\"combo#strike:a\":-0.0184,\"far#strike:a\":0.0157,\"cap#strike:a\":0.0236,\"torp#strike:a\":-0.0064,\"lock#strike:a\":-0.0003,\"crit#strike:a\":0.0151,\"boom#strike:a\":0.0044,\"bold#strike:a\":0.0437,\"edge#strike:a\":0.0107,\"flee#strike:a\":-0.019,\"reroll#strike:a\":0.0195,\"board#strike:a\":0.0322,\"grip#strike:a\":0.0395,\"ram#strike:a\":0.0089,\"dfire#strike:a\":0.0045,\"dsafe#strike:a\":0.0443,\"lead#strike:a\":-0.0313,\"obj#strike:a\":0.0108,\"run#strike:a\":0.0025,\"wear#strike:d\":0.0038,\"threat#strike:d\":0.0029,\"guns#strike:d\":0.0549,\"brace#strike:d\":-0.0124,\"move#strike:d\":0.0032,\"risk#strike:d\":0.0001,\"raid#strike:d\":0.0793,\"combo#strike:d\":-0.0126,\"far#strike:d\":-0.0255,\"cap#strike:d\":-0.0012,\"torp#strike:d\":-0.0046,\"lock#strike:d\":0.0615,\"crit#strike:d\":0.0063,\"boom#strike:d\":-0.0343,\"bold#strike:d\":0.0079,\"edge#strike:d\":0.0183,\"flee#strike:d\":-0.0161,\"reroll#strike:d\":-0.0189,\"board#strike:d\":-0.0526,\"grip#strike:d\":0.0165,\"ram#strike:d\":0.0936,\"dfire#strike:d\":-0.005,\"dsafe#strike:d\":0.0321,\"lead#strike:d\":0.0018,\"obj#strike:d\":0.0127,\"run#strike:d\":0.0275,\"wear#escalation:a\":-0.0448,\"threat#escalation:a\":0.0026,\"guns#escalation:a\":0.0496,\"brace#escalation:a\":0.0026,\"move#escalation:a\":0.0091,\"risk#escalation:a\":-0.0227,\"raid#escalation:a\":-0.0232,\"combo#escalation:a\":-0.0056,\"far#escalation:a\":0.0356,\"cap#escalation:a\":0.0171,\"torp#escalation:a\":0.0567,\"lock#escalation:a\":0.0136,\"crit#escalation:a\":-0.016,\"boom#escalation:a\":-0.0036,\"bold#escalation:a\":-0.0869,\"edge#escalation:a\":-0.0225,\"flee#escalation:a\":-0.0831,\"reroll#escalation:a\":-0.0128,\"board#escalation:a\":0.0267,\"grip#escalation:a\":0.0424,\"ram#escalation:a\":-0.0245,\"dfire#escalation:a\":-0.0081,\"dsafe#escalation:a\":-0.0134,\"lead#escalation:a\":-0.0067,\"obj#escalation:a\":0.032,\"run#escalation:a\":0.0235,\"wear#escalation:d\":0.0302,\"threat#escalation:d\":-0.0685,\"guns#escalation:d\":-0.0787,\"brace#escalation:d\":0.0179,\"move#escalation:d\":-0.0079,\"risk#escalation:d\":0.0018,\"raid#escalation:d\":0.009,\"combo#escalation:d\":-0.0188,\"far#escalation:d\":-0.0153,\"cap#escalation:d\":0.0003,\"torp#escalation:d\":0.0258,\"lock#escalation:d\":0.0352,\"crit#escalation:d\":0.0009,\"boom#escalation:d\":0.0089,\"bold#escalation:d\":-0.0777,\"edge#escalation:d\":-0.0326,\"flee#escalation:d\":-0.045,\"reroll#escalation:d\":-0.0192,\"board#escalation:d\":-0.0023,\"grip#escalation:d\":-0.0332,\"ram#escalation:d\":-0.0029,\"dfire#escalation:d\":0.0073,\"dsafe#escalation:d\":0.0236,\"lead#escalation:d\":0.0004,\"obj#escalation:d\":0.0152,\"run#escalation:d\":-0.0491,\"wear#docks:a\":-0.0006,\"threat#docks:a\":-0.0104,\"guns#docks:a\":0.0283,\"brace#docks:a\":0.0329,\"move#docks:a\":-0.0234,\"risk#docks:a\":-0.0135,\"raid#docks:a\":0.0002,\"combo#docks:a\":-0.0017,\"far#docks:a\":-0.0357,\"cap#docks:a\":-0.012,\"torp#docks:a\":-0.0445,\"lock#docks:a\":-0.003,\"crit#docks:a\":-0.0259,\"boom#docks:a\":0.0155,\"bold#docks:a\":-0.0141,\"edge#docks:a\":0.0297,\"flee#docks:a\":-0.004,\"reroll#docks:a\":-0.0197,\"board#docks:a\":0.0288,\"grip#docks:a\":-0.0225,\"ram#docks:a\":-0.0571,\"dfire#docks:a\":-0.0042,\"dsafe#docks:a\":0.0292,\"lead#docks:a\":0.0177,\"obj#docks:a\":0.0738,\"run#docks:a\":-0.0583,\"wear#docks:d\":0.0137,\"threat#docks:d\":-0.0261,\"guns#docks:d\":0.0493,\"brace#docks:d\":0.0115,\"move#docks:d\":0.0286,\"risk#docks:d\":-0.0218,\"raid#docks:d\":0.043,\"combo#docks:d\":0.0518,\"far#docks:d\":-0.031,\"cap#docks:d\":-0.0147,\"torp#docks:d\":0.0414,\"lock#docks:d\":-0.0529,\"crit#docks:d\":0.0426,\"boom#docks:d\":-0.0066,\"bold#docks:d\":0.014,\"edge#docks:d\":0.0065,\"flee#docks:d\":0.0077,\"reroll#docks:d\":-0.0031,\"board#docks:d\":0.0283,\"grip#docks:d\":-0.0616,\"ram#docks:d\":-0.0292,\"dfire#docks:d\":-0.0023,\"dsafe#docks:d\":-0.0569,\"lead#docks:d\":0.0093,\"obj#docks:d\":-0.0729,\"run#docks:d\":-0.0465,\"wear#breaker:a\":0.0512,\"threat#breaker:a\":-0.0164,\"guns#breaker:a\":-0.0545,\"brace#breaker:a\":-0.0077,\"move#breaker:a\":0.0287,\"risk#breaker:a\":-0.003,\"raid#breaker:a\":-0.0427,\"combo#breaker:a\":-0.0166,\"far#breaker:a\":-0.0098,\"cap#breaker:a\":0.0068,\"torp#breaker:a\":0.008,\"lock#breaker:a\":0.0643,\"crit#breaker:a\":-0.0056,\"boom#breaker:a\":-0.0244,\"bold#breaker:a\":0.0772,\"edge#breaker:a\":-0.0257,\"flee#breaker:a\":0.0222,\"reroll#breaker:a\":-0.0435,\"board#breaker:a\":0.0116,\"grip#breaker:a\":0.0204,\"ram#breaker:a\":0.0859,\"dfire#breaker:a\":0.0025,\"dsafe#breaker:a\":0.0531,\"lead#breaker:a\":0.0269,\"obj#breaker:a\":-0.033,\"run#breaker:a\":-0.0098,\"wear#breaker:d\":0.0562,\"threat#breaker:d\":-0.0013,\"guns#breaker:d\":-0.0255,\"brace#breaker:d\":-0.0365,\"move#breaker:d\":0.0144,\"risk#breaker:d\":-0.0025,\"raid#breaker:d\":-0.0106,\"combo#breaker:d\":0.018,\"far#breaker:d\":-0.031,\"cap#breaker:d\":0.0202,\"torp#breaker:d\":-0.0096,\"lock#breaker:d\":0.0076,\"crit#breaker:d\":-0.0067,\"boom#breaker:d\":-0.0108,\"bold#breaker:d\":-0.0003,\"edge#breaker:d\":0.0378,\"flee#breaker:d\":-0.0279,\"reroll#breaker:d\":0.0218,\"board#breaker:d\":0.0546,\"grip#breaker:d\":-0.0194,\"ram#breaker:d\":0.0177,\"dfire#breaker:d\":-0.0067,\"dsafe#breaker:d\":-0.0155,\"lead#breaker:d\":-0.0075,\"obj#breaker:d\":0.0292,\"run#breaker:d\":-0.0072,\"wear#mach:a\":-0.0029,\"threat#mach:a\":0.0511,\"guns#mach:a\":0.0172,\"brace#mach:a\":0.0128,\"move#mach:a\":0.0189,\"risk#mach:a\":0.0092,\"raid#mach:a\":0.0116,\"combo#mach:a\":0.0478,\"far#mach:a\":0.0135,\"cap#mach:a\":0.0504,\"torp#mach:a\":-0.0168,\"lock#mach:a\":-0.0159,\"crit#mach:a\":-0.0238,\"boom#mach:a\":-0.0206,\"bold#mach:a\":0.0994,\"edge#mach:a\":0.0228,\"flee#mach:a\":-0.0251,\"reroll#mach:a\":0.0215,\"board#mach:a\":-0.0331,\"grip#mach:a\":0.0582,\"ram#mach:a\":-0.0277,\"dfire#mach:a\":0.0065,\"dsafe#mach:a\":-0.0214,\"lead#mach:a\":-0.0126,\"obj#mach:a\":0.0353,\"run#mach:a\":0.0448,\"wear#mach:d\":0.0139,\"threat#mach:d\":-0.0348,\"guns#mach:d\":0.0716,\"brace#mach:d\":-0.0201,\"move#mach:d\":0.0085,\"risk#mach:d\":-0.002,\"raid#mach:d\":-0.0172,\"combo#mach:d\":-0.0052,\"far#mach:d\":-0.0337,\"cap#mach:d\":-0.0372,\"torp#mach:d\":-0.0172,\"lock#mach:d\":-0.0721,\"crit#mach:d\":-0.0492,\"boom#mach:d\":0.0262,\"bold#mach:d\":-0.0711,\"edge#mach:d\":-0.0123,\"flee#mach:d\":0.0276,\"reroll#mach:d\":-0.0169,\"board#mach:d\":-0.0379,\"grip#mach:d\":0.0299,\"ram#mach:d\":0.0248,\"dfire#mach:d\":0.0031,\"dsafe#mach:d\":0.0286,\"lead#mach:d\":-0.0128,\"obj#mach:d\":-0.0758,\"run#mach:d\":0.0132,\"wear#pelu:a\":-0.0849,\"threat#pelu:a\":0.0365,\"guns#pelu:a\":0.0383,\"brace#pelu:a\":0.0011,\"move#pelu:a\":0.0116,\"risk#pelu:a\":0.0225,\"raid#pelu:a\":0.0292,\"combo#pelu:a\":0.0137,\"far#pelu:a\":0.0004,\"cap#pelu:a\":-0.0583,\"torp#pelu:a\":-0.0032,\"lock#pelu:a\":-0.0381,\"crit#pelu:a\":-0.0531,\"boom#pelu:a\":0.0424,\"bold#pelu:a\":-0.1337,\"edge#pelu:a\":-0.0301,\"flee#pelu:a\":0.0248,\"reroll#pelu:a\":-0.0157,\"board#pelu:a\":0.0073,\"grip#pelu:a\":0.04,\"ram#pelu:a\":-0.0164,\"dfire#pelu:a\":0.0033,\"dsafe#pelu:a\":0.0128,\"lead#pelu:a\":-0.0176,\"obj#pelu:a\":0.0117,\"run#pelu:a\":0.0779,\"wear#pelu:d\":0.0451,\"threat#pelu:d\":0.0479,\"guns#pelu:d\":0.0597,\"brace#pelu:d\":0.0407,\"move#pelu:d\":0.0304,\"risk#pelu:d\":0.0543,\"raid#pelu:d\":-0.0074,\"combo#pelu:d\":-0.0221,\"far#pelu:d\":0.0021,\"cap#pelu:d\":-0.0158,\"torp#pelu:d\":0.0081,\"lock#pelu:d\":-0.0158,\"crit#pelu:d\":0.0231,\"boom#pelu:d\":-0.0092,\"bold#pelu:d\":-0.0294,\"edge#pelu:d\":-0.0016,\"flee#pelu:d\":-0.0004,\"reroll#pelu:d\":0.0267,\"board#pelu:d\":0.0444,\"grip#pelu:d\":0.0446,\"ram#pelu:d\":0.0132,\"dfire#pelu:d\":0.0021,\"dsafe#pelu:d\":-0.0056,\"lead#pelu:d\":-0.0106,\"obj#pelu:d\":0.0144,\"run#pelu:d\":-0.0317,\"wear#hidden:a\":0.0029,\"threat#hidden:a\":-0.0248,\"guns#hidden:a\":-0.0637,\"brace#hidden:a\":0.014,\"move#hidden:a\":-0.0273,\"risk#hidden:a\":0.0154,\"raid#hidden:a\":-0.002,\"combo#hidden:a\":-0.0146,\"far#hidden:a\":0.0084,\"cap#hidden:a\":0.0173,\"torp#hidden:a\":-0.0194,\"lock#hidden:a\":-0.0227,\"crit#hidden:a\":0.0204,\"boom#hidden:a\":0.0024,\"bold#hidden:a\":0.0436,\"edge#hidden:a\":0.0346,\"flee#hidden:a\":-0.0152,\"reroll#hidden:a\":0.0194,\"board#hidden:a\":0.0301,\"grip#hidden:a\":-0.0321,\"ram#hidden:a\":-0.04,\"dfire#hidden:a\":0.0005,\"dsafe#hidden:a\":0.0122,\"lead#hidden:a\":-0.013,\"obj#hidden:a\":0.0211,\"run#hidden:a\":0.0631,\"wear#hidden:d\":-0.0382,\"threat#hidden:d\":-0.0284,\"guns#hidden:d\":0.0277,\"brace#hidden:d\":0.0162,\"move#hidden:d\":-0.0516,\"risk#hidden:d\":-0.013,\"raid#hidden:d\":0.0166,\"combo#hidden:d\":-0.0277,\"far#hidden:d\":0.0294,\"cap#hidden:d\":-0.0181,\"torp#hidden:d\":0.0139,\"lock#hidden:d\":0.0076,\"crit#hidden:d\":-0.0332,\"boom#hidden:d\":0.0031,\"bold#hidden:d\":0.1196,\"edge#hidden:d\":-0.0312,\"flee#hidden:d\":0.0534,\"reroll#hidden:d\":-0.0039,\"board#hidden:d\":0.025,\"grip#hidden:d\":-0.0056,\"ram#hidden:d\":-0.0465,\"dfire#hidden:d\":0.0026,\"dsafe#hidden:d\":0.0951,\"lead#hidden:d\":0.0422,\"obj#hidden:d\":-0.0107,\"run#hidden:d\":0.0125,\"wear@chaos\":0.0419,\"wear!chaos\":0.0232,\"threat@chaos\":0.0002,\"threat!chaos\":0.0033,\"guns@chaos\":0.0112,\"guns!chaos\":0.024,\"brace@chaos\":-0.0415,\"brace!chaos\":-0.0165,\"move@chaos\":-0.0505,\"move!chaos\":-0.0144,\"risk@chaos\":0.0312,\"risk!chaos\":0.0142,\"raid@chaos\":-0.0522,\"raid!chaos\":-0.0668,\"combo@chaos\":0.0557,\"combo!chaos\":-0.0164,\"far@chaos\":-0.0021,\"far!chaos\":0.0019,\"cap@chaos\":-0.0651,\"cap!chaos\":-0.013,\"torp@chaos\":0.0213,\"torp!chaos\":-0.0287,\"lock@chaos\":-0.0027,\"lock!chaos\":0.0275,\"crit@chaos\":0.0217,\"crit!chaos\":0.0054,\"boom@chaos\":-0.0459,\"boom!chaos\":0.0507,\"bold@chaos\":-0.0879,\"bold!chaos\":-0.0537,\"edge@chaos\":0.0122,\"edge!chaos\":0.0492,\"flee@chaos\":-0.0243,\"flee!chaos\":0.0215,\"reroll@chaos\":0.0089,\"reroll!chaos\":-0.015,\"board@chaos\":-0.0309,\"board!chaos\":0.044,\"grip@chaos\":0.0207,\"grip!chaos\":0.0339,\"ram@chaos\":0.0421,\"ram!chaos\":0.036,\"dfire@chaos\":0.0143,\"dfire!chaos\":0.0009,\"dsafe@chaos\":-0.0084,\"dsafe!chaos\":-0.0181,\"lead@chaos\":-0.0411,\"lead!chaos\":0.0207,\"obj@chaos\":-0.0004,\"obj!chaos\":0.0157,\"run@chaos\":-0.048,\"run!chaos\":0.041,\"wear@darkeldar\":-0.0696,\"wear!darkeldar\":0.0003,\"threat@darkeldar\":-0.0057,\"threat!darkeldar\":-0.0522,\"guns@darkeldar\":-0.0069,\"guns!darkeldar\":0.0179,\"brace@darkeldar\":0.0281,\"brace!darkeldar\":-0.0069,\"move@darkeldar\":0.0617,\"move!darkeldar\":-0.0102,\"risk@darkeldar\":-0.0048,\"risk!darkeldar\":0.0013,\"raid@darkeldar\":0.0811,\"raid!darkeldar\":-0.0315,\"combo@darkeldar\":0.0453,\"combo!darkeldar\":0.0246,\"far@darkeldar\":-0.0198,\"far!darkeldar\":0.0473,\"cap@darkeldar\":0.0119,\"cap!darkeldar\":0.0103,\"torp@darkeldar\":0.0152,\"torp!darkeldar\":-0.0075,\"lock@darkeldar\":-0.0235,\"lock!darkeldar\":0.0168,\"crit@darkeldar\":-0.0078,\"crit!darkeldar\":-0.0302,\"boom@darkeldar\":0.0065,\"boom!darkeldar\":0.0361,\"bold@darkeldar\":0.0175,\"bold!darkeldar\":-0.0113,\"edge@darkeldar\":-0.0765,\"edge!darkeldar\":0.0336,\"flee@darkeldar\":0.0012,\"flee!darkeldar\":-0.0019,\"reroll@darkeldar\":-0.0098,\"reroll!darkeldar\":0.065,\"board@darkeldar\":0.0334,\"board!darkeldar\":0.0265,\"grip@darkeldar\":-0.0447,\"grip!darkeldar\":0.0528,\"ram@darkeldar\":-0.0095,\"ram!darkeldar\":-0.0239,\"dfire@darkeldar\":-0.0023,\"dfire!darkeldar\":0.0076,\"dsafe@darkeldar\":0.0064,\"dsafe!darkeldar\":-0.0274,\"lead@darkeldar\":-0.0099,\"lead!darkeldar\":-0.0367,\"obj@darkeldar\":-0.0175,\"obj!darkeldar\":0.0466,\"run@darkeldar\":0.0128,\"run!darkeldar\":-0.0571,\"wear@eldar\":0.0353,\"wear!eldar\":0.0056,\"threat@eldar\":0.0415,\"threat!eldar\":-0.0244,\"guns@eldar\":-0.0201,\"guns!eldar\":-0.0618,\"brace@eldar\":0.0258,\"brace!eldar\":0.0106,\"move@eldar\":-0.0714,\"move!eldar\":0.0391,\"risk@eldar\":0.0279,\"risk!eldar\":-0.0448,\"raid@eldar\":-0.0077,\"raid!eldar\":0.0431,\"combo@eldar\":-0.0364,\"combo!eldar\":-0.0326,\"far@eldar\":0.0543,\"far!eldar\":-0.0076,\"cap@eldar\":0.0073,\"cap!eldar\":-0.0324,\"torp@eldar\":0.0221,\"torp!eldar\":-0.069,\"lock@eldar\":-0.033,\"lock!eldar\":0.0184,\"crit@eldar\":-0.004,\"crit!eldar\":-0.0263,\"boom@eldar\":0.0064,\"boom!eldar\":-0.0363,\"bold@eldar\":-0.0093,\"bold!eldar\":0.1091,\"edge@eldar\":-0.03,\"edge!eldar\":0.0453,\"flee@eldar\":0.0035,\"flee!eldar\":-0.0305,\"reroll@eldar\":-0.0248,\"reroll!eldar\":-0.0544,\"board@eldar\":-0.0631,\"board!eldar\":0.0317,\"grip@eldar\":0.006,\"grip!eldar\":-0.0373,\"ram@eldar\":-0.0092,\"ram!eldar\":0.0559,\"dfire@eldar\":0.0035,\"dfire!eldar\":-0.0072,\"dsafe@eldar\":-0.0055,\"dsafe!eldar\":-0.0074,\"lead@eldar\":-0.0065,\"lead!eldar\":-0.0512,\"obj@eldar\":0.0184,\"obj!eldar\":-0.0062,\"run@eldar\":0.0325,\"run!eldar\":-0.0082,\"wear@imperial\":-0.0866,\"wear!imperial\":-0.0106,\"threat@imperial\":-0.0021,\"threat!imperial\":0.0639,\"guns@imperial\":0.0182,\"guns!imperial\":0.0202,\"brace@imperial\":-0.0056,\"brace!imperial\":-0.0139,\"move@imperial\":-0.0284,\"move!imperial\":0.0195,\"risk@imperial\":0.0053,\"risk!imperial\":-0.0317,\"raid@imperial\":0.0006,\"raid!imperial\":-0.001,\"combo@imperial\":0.0333,\"combo!imperial\":0.06,\"far@imperial\":0.1076,\"far!imperial\":-0.0152,\"cap@imperial\":0.0316,\"cap!imperial\":-0.0388,\"torp@imperial\":-0.0023,\"torp!imperial\":0.0208,\"lock@imperial\":0.0308,\"lock!imperial\":-0.0476,\"crit@imperial\":-0.0084,\"crit!imperial\":-0.019,\"boom@imperial\":0.0153,\"boom!imperial\":-0.0285,\"bold@imperial\":0.0129,\"bold!imperial\":-0.0145,\"edge@imperial\":0.043,\"edge!imperial\":-0.0498,\"flee@imperial\":0.0143,\"flee!imperial\":0.0153,\"reroll@imperial\":0.0563,\"reroll!imperial\":-0.0198,\"board@imperial\":0.0411,\"board!imperial\":0.015,\"grip@imperial\":0.047,\"grip!imperial\":-0.0123,\"ram@imperial\":-0.0029,\"ram!imperial\":0.0415,\"dfire@imperial\":0.0017,\"dfire!imperial\":0.0026,\"dsafe@imperial\":0.0485,\"dsafe!imperial\":-0.0088,\"lead@imperial\":-0.0092,\"lead!imperial\":0.0396,\"obj@imperial\":0.0207,\"obj!imperial\":-0.0259,\"run@imperial\":0.0124,\"run!imperial\":-0.0283,\"wear@inquisition\":-0.0043,\"wear!inquisition\":-0.0033,\"threat@inquisition\":-0.0074,\"threat!inquisition\":0.0078,\"guns@inquisition\":-0.0191,\"guns!inquisition\":-0.0004,\"brace@inquisition\":0.0124,\"brace!inquisition\":0.0235,\"move@inquisition\":0.0256,\"move!inquisition\":-0.0572,\"risk@inquisition\":-0.0391,\"risk!inquisition\":-0.0134,\"raid@inquisition\":0.0535,\"raid!inquisition\":0.0106,\"combo@inquisition\":0.0193,\"combo!inquisition\":-0.0875,\"far@inquisition\":0.0046,\"far!inquisition\":-0.013,\"cap@inquisition\":0.012,\"cap!inquisition\":0.0257,\"torp@inquisition\":-0.0029,\"torp!inquisition\":-0.0103,\"lock@inquisition\":0.0216,\"lock!inquisition\":-0.0001,\"crit@inquisition\":0.042,\"crit!inquisition\":0.0238,\"boom@inquisition\":-0.0056,\"boom!inquisition\":-0.0082,\"bold@inquisition\":0.0331,\"bold!inquisition\":0.1455,\"edge@inquisition\":0.0451,\"edge!inquisition\":-0.0298,\"flee@inquisition\":0.0075,\"flee!inquisition\":-0.0441,\"reroll@inquisition\":0.0081,\"reroll!inquisition\":-0.004,\"board@inquisition\":0.0565,\"board!inquisition\":0.0064,\"grip@inquisition\":-0.009,\"grip!inquisition\":-0.0489,\"ram@inquisition\":-0.0006,\"ram!inquisition\":0.0019,\"dfire@inquisition\":-0.0072,\"dfire!inquisition\":0.0035,\"dsafe@inquisition\":-0.0471,\"dsafe!inquisition\":-0.0245,\"lead@inquisition\":0.0051,\"lead!inquisition\":0.0358,\"obj@inquisition\":0.054,\"obj!inquisition\":0.0048,\"run@inquisition\":0.0434,\"run!inquisition\":-0.0093,\"wear@marines\":0.0016,\"wear!marines\":-0.0034,\"threat@marines\":-0.0467,\"threat!marines\":-0.0007,\"guns@marines\":-0.0451,\"guns!marines\":-0.0405,\"brace@marines\":-0.0069,\"brace!marines\":0.0383,\"move@marines\":0.0121,\"move!marines\":-0.0333,\"risk@marines\":0.0185,\"risk!marines\":-0.0135,\"raid@marines\":0.0025,\"raid!marines\":-0.0461,\"combo@marines\":-0.0189,\"combo!marines\":0.0091,\"far@marines\":-0.0487,\"far!marines\":-0.0476,\"cap@marines\":0.0538,\"cap!marines\":0.0318,\"torp@marines\":-0.0143,\"torp!marines\":0.0064,\"lock@marines\":0.015,\"lock!marines\":0.0012,\"crit@marines\":0.0021,\"crit!marines\":-0.0437,\"boom@marines\":-0.0199,\"boom!marines\":0.05,\"bold@marines\":-0.0152,\"bold!marines\":-0.0385,\"edge@marines\":0.0712,\"edge!marines\":-0.0788,\"flee@marines\":0.0417,\"flee!marines\":0.05,\"reroll@marines\":-0.0059,\"reroll!marines\":0.0159,\"board@marines\":-0.033,\"board!marines\":-0.0193,\"grip@marines\":-0.0124,\"grip!marines\":-0.0424,\"ram@marines\":-0.0184,\"ram!marines\":0.0211,\"dfire@marines\":-0.0021,\"dfire!marines\":-0.0079,\"dsafe@marines\":-0.0056,\"dsafe!marines\":-0.0058,\"lead@marines\":-0.0042,\"lead!marines\":0.0362,\"obj@marines\":-0.0411,\"obj!marines\":0.0258,\"run@marines\":-0.02,\"run!marines\":0.0517,\"wear@mechanicus\":0.0507,\"wear!mechanicus\":-0.0172,\"threat@mechanicus\":-0.0074,\"threat!mechanicus\":0.002,\"guns@mechanicus\":0.0122,\"guns!mechanicus\":0.0048,\"brace@mechanicus\":0.013,\"brace!mechanicus\":-0.0178,\"move@mechanicus\":0.0864,\"move!mechanicus\":-0.055,\"risk@mechanicus\":-0.0583,\"risk!mechanicus\":-0.0043,\"raid@mechanicus\":0.0455,\"raid!mechanicus\":0.0254,\"combo@mechanicus\":-0.0215,\"combo!mechanicus\":0.0433,\"far@mechanicus\":0.0263,\"far!mechanicus\":0.0001,\"cap@mechanicus\":-0.0403,\"cap!mechanicus\":-0.0048,\"torp@mechanicus\":0.0052,\"torp!mechanicus\":-0.0012,\"lock@mechanicus\":-0.0059,\"lock!mechanicus\":-0.0118,\"crit@mechanicus\":0.0116,\"crit!mechanicus\":0.0033,\"boom@mechanicus\":0.0203,\"boom!mechanicus\":0.0435,\"bold@mechanicus\":-0.044,\"bold!mechanicus\":0.0719,\"edge@mechanicus\":-0.0207,\"edge!mechanicus\":0.0192,\"flee@mechanicus\":-0.0109,\"flee!mechanicus\":0.0396,\"reroll@mechanicus\":-0.0236,\"reroll!mechanicus\":-0.012,\"board@mechanicus\":-0.001,\"board!mechanicus\":-0.0627,\"grip@mechanicus\":0.014,\"grip!mechanicus\":-0.0221,\"ram@mechanicus\":-0.0052,\"ram!mechanicus\":-0.0062,\"dfire@mechanicus\":0.0007,\"dfire!mechanicus\":-0.0034,\"dsafe@mechanicus\":-0.0358,\"dsafe!mechanicus\":0.0002,\"lead@mechanicus\":0.0048,\"lead!mechanicus\":0.0666,\"obj@mechanicus\":0.0086,\"obj!mechanicus\":-0.0247,\"run@mechanicus\":0.015,\"run!mechanicus\":0.0339,\"wear@necrons\":0.0399,\"wear!necrons\":0.0052,\"threat@necrons\":0.0583,\"threat!necrons\":-0.079,\"guns@necrons\":0.0054,\"guns!necrons\":0.0012,\"brace@necrons\":0.0162,\"brace!necrons\":0.0067,\"move@necrons\":0.0222,\"move!necrons\":0.0383,\"risk@necrons\":-0.0203,\"risk!necrons\":0.0677,\"raid@necrons\":0.0369,\"raid!necrons\":0.0817,\"combo@necrons\":0.033,\"combo!necrons\":-0.0365,\"far@necrons\":-0.0011,\"far!necrons\":0.0686,\"cap@necrons\":-0.0187,\"cap!necrons\":0.0265,\"torp@necrons\":-0.0599,\"torp!necrons\":0.0319,\"lock@necrons\":0.021,\"lock!necrons\":0.0471,\"crit@necrons\":-0.0092,\"crit!necrons\":-0.003,\"boom@necrons\":-0.0044,\"boom!necrons\":-0.0178,\"bold@necrons\":-0.0538,\"bold!necrons\":-0.2388,\"edge@necrons\":-0.025,\"edge!necrons\":0.0182,\"flee@necrons\":-0.0055,\"flee!necrons\":-0.0272,\"reroll@necrons\":-0.0238,\"reroll!necrons\":-0.0228,\"board@necrons\":0.0153,\"board!necrons\":-0.039,\"grip@necrons\":-0.0156,\"grip!necrons\":0.0078,\"ram@necrons\":-0.0263,\"ram!necrons\":-0.0299,\"dfire@necrons\":-0.0067,\"dfire!necrons\":-0.0064,\"dsafe@necrons\":0.0078,\"dsafe!necrons\":0.0001,\"lead@necrons\":0.0519,\"lead!necrons\":0.0142,\"obj@necrons\":-0.032,\"obj!necrons\":0.0168,\"run@necrons\":-0.0333,\"run!necrons\":-0.0028,\"wear@orks\":-0.0215,\"wear!orks\":-0.0267,\"threat@orks\":-0.0032,\"threat!orks\":0.0254,\"guns@orks\":-0.0193,\"guns!orks\":0.0092,\"brace@orks\":0.0236,\"brace!orks\":-0.0032,\"move@orks\":-0.0042,\"move!orks\":0.0126,\"risk@orks\":-0.0177,\"risk!orks\":0.0364,\"raid@orks\":-0.0827,\"raid!orks\":-0.0146,\"combo@orks\":-0.01,\"combo!orks\":0.0557,\"far@orks\":-0.0486,\"far!orks\":0.015,\"cap@orks\":-0.0193,\"cap!orks\":0.0256,\"torp@orks\":0.0017,\"torp!orks\":-0.0432,\"lock@orks\":0.0079,\"lock!orks\":-0.0403,\"crit@orks\":-0.0396,\"crit!orks\":-0.0462,\"boom@orks\":0.018,\"boom!orks\":-0.039,\"bold@orks\":0.0249,\"bold!orks\":-0.0481,\"edge@orks\":-0.0543,\"edge!orks\":-0.0184,\"flee@orks\":0.0139,\"flee!orks\":-0.0155,\"reroll@orks\":0.0093,\"reroll!orks\":0.0388,\"board@orks\":0.0666,\"board!orks\":0.0372,\"grip@orks\":0.0182,\"grip!orks\":0.0091,\"ram@orks\":0.0028,\"ram!orks\":-0.0242,\"dfire@orks\":0.0018,\"dfire!orks\":0.0052,\"dsafe@orks\":0.0522,\"dsafe!orks\":0.0352,\"lead@orks\":-0.0268,\"lead!orks\":-0.0418,\"obj@orks\":0.0215,\"obj!orks\":-0.0179,\"run@orks\":-0.0135,\"run!orks\":-0.0065,\"wear@rogue\":0.0185,\"wear!rogue\":-0.0059,\"threat@rogue\":0.0212,\"threat!rogue\":0.0456,\"guns@rogue\":0.0284,\"guns!rogue\":-0.0238,\"brace@rogue\":0.0151,\"brace!rogue\":-0.0305,\"move@rogue\":-0.0174,\"move!rogue\":0.037,\"risk@rogue\":0.018,\"risk!rogue\":-0.0171,\"raid@rogue\":-0.0359,\"raid!rogue\":0.0141,\"combo@rogue\":-0.0289,\"combo!rogue\":-0.0459,\"far@rogue\":-0.0002,\"far!rogue\":-0.0538,\"cap@rogue\":-0.0076,\"cap!rogue\":-0.012,\"torp@rogue\":-0.0019,\"torp!rogue\":0.0175,\"lock@rogue\":-0.0159,\"lock!rogue\":-0.0458,\"crit@rogue\":0.0107,\"crit!rogue\":0.0399,\"boom@rogue\":-0.0125,\"boom!rogue\":-0.0467,\"bold@rogue\":0.1735,\"bold!rogue\":0.0431,\"edge@rogue\":0.0486,\"edge!rogue\":-0.0352,\"flee@rogue\":-0.0232,\"flee!rogue\":-0.0372,\"reroll@rogue\":-0.0001,\"reroll!rogue\":0.0091,\"board@rogue\":-0.0461,\"board!rogue\":0.0125,\"grip@rogue\":-0.0067,\"grip!rogue\":-0.0136,\"ram@rogue\":-0.0052,\"ram!rogue\":-0.0026,\"dfire@rogue\":-0.0052,\"dfire!rogue\":-0.0016,\"dsafe@rogue\":0.0156,\"dsafe!rogue\":0.0398,\"lead@rogue\":0.0447,\"lead!rogue\":-0.0163,\"obj@rogue\":-0.0105,\"obj!rogue\":-0.0307,\"run@rogue\":0.019,\"run!rogue\":-0.0053,\"wear@tau\":0.0012,\"wear!tau\":-0.0217,\"threat@tau\":0.0346,\"threat!tau\":0.0504,\"guns@tau\":-0.0087,\"guns!tau\":0.0235,\"brace@tau\":-0.0581,\"brace!tau\":-0.0086,\"move@tau\":-0.0126,\"move!tau\":-0.0223,\"risk@tau\":0.0217,\"risk!tau\":-0.0046,\"raid@tau\":0.005,\"raid!tau\":-0.022,\"combo@tau\":-0.0249,\"combo!tau\":0.0035,\"far@tau\":-0.0417,\"far!tau\":0.0077,\"cap@tau\":0.062,\"cap!tau\":0.015,\"torp@tau\":-0.0312,\"torp!tau\":0.0861,\"lock@tau\":-0.0098,\"lock!tau\":0.0335,\"crit@tau\":-0.0083,\"crit!tau\":0.0544,\"boom@tau\":-0.0205,\"boom!tau\":-0.0003,\"bold@tau\":-0.0391,\"bold!tau\":0.0073,\"edge@tau\":0.0064,\"edge!tau\":0.0326,\"flee@tau\":0.0086,\"flee!tau\":0.0016,\"reroll@tau\":-0.0196,\"reroll!tau\":0.0062,\"board@tau\":-0.0383,\"board!tau\":-0.0331,\"grip@tau\":0.0004,\"grip!tau\":0.0571,\"ram@tau\":-0.0224,\"ram!tau\":-0.0325,\"dfire@tau\":0.005,\"dfire!tau\":0.0104,\"dsafe@tau\":-0.0012,\"dsafe!tau\":0.0124,\"lead@tau\":-0.019,\"lead!tau\":-0.0556,\"obj@tau\":-0.0495,\"obj!tau\":-0.0212,\"run@tau\":0.016,\"run!tau\":0.0159,\"wear@tyranids\":-0.0071,\"wear!tyranids\":0.0544,\"threat@tyranids\":-0.0833,\"threat!tyranids\":-0.0422,\"guns@tyranids\":0.0439,\"guns!tyranids\":0.0256,\"brace@tyranids\":-0.0221,\"brace!tyranids\":0.0183,\"move@tyranids\":-0.0234,\"move!tyranids\":0.0458,\"risk@tyranids\":0.0176,\"risk!tyranids\":0.0098,\"raid@tyranids\":-0.0466,\"raid!tyranids\":0.0071,\"combo@tyranids\":-0.046,\"combo!tyranids\":0.0225,\"far@tyranids\":-0.0307,\"far!tyranids\":-0.0033,\"cap@tyranids\":-0.0274,\"cap!tyranids\":-0.0338,\"torp@tyranids\":0.0469,\"torp!tyranids\":-0.0028,\"lock@tyranids\":-0.0053,\"lock!tyranids\":0.0011,\"crit@tyranids\":-0.0108,\"crit!tyranids\":0.0415,\"boom@tyranids\":0.0422,\"boom!tyranids\":-0.0035,\"bold@tyranids\":-0.0126,\"bold!tyranids\":0.0281,\"edge@tyranids\":-0.0201,\"edge!tyranids\":0.0139,\"flee@tyranids\":-0.0269,\"flee!tyranids\":0.0284,\"reroll@tyranids\":0.025,\"reroll!tyranids\":-0.007,\"board@tyranids\":-0.0004,\"board!tyranids\":-0.0192,\"grip@tyranids\":-0.018,\"grip!tyranids\":0.0159,\"ram@tyranids\":0.0549,\"ram!tyranids\":-0.0373,\"dfire@tyranids\":-0.0034,\"dfire!tyranids\":-0.0038,\"dsafe@tyranids\":-0.0267,\"dsafe!tyranids\":0.0043,\"lead@tyranids\":0.0103,\"lead!tyranids\":-0.0113,\"obj@tyranids\":0.0278,\"obj!tyranids\":0.0169,\"run@tyranids\":-0.0363,\"run!tyranids\":-0.0249}");
+// EXPERT: HARD's tuned sharp mind plus the search on every squadron's move (about a second each on a desktop).
+// Not in Destroy the Docks or Hidden Contacts, whose modules draw straight to the engine.
+const EXPERT_CFG={C:8,K:3,top:3,z:1};
+const expert=team=>!globalThis.bfgBench&&!!G?.expert&&hard193(team)&&!['docks','hidden'].includes(G.scen);
 const hard193=team=>!globalThis.bfgBench&&(G?.auto?!!G.watch225?.[team]:team===0?!!G?.step385:team===1&&G?.hard193);
 const mindOf = (team) => { if(hard193(team))return "sharp"; const m = (globalThis.bfgMind ?? ["heur", "heur"])[team]; return FORK || m === "search" ? "sharp" : m; };
 const think = (team, t0) => { const B = globalThis.bfgThink ??= { ms: [0, 0], n: [0, 0] }; B.ms[team] += Date.now() - t0; B.n[team]++; };
@@ -7517,7 +7541,7 @@ async function aiTurn(team,pass,resume,one=false) {
     }
     for (const m of ms) { const od = orbitTurn(m); if (Math.abs(od) > .03 && (mindOf(team) === "ev" ? evScore : score)(m, m.x, m.z, m.yaw + od) > (mindOf(team) === "ev" ? evScore : score)(m, m.x, m.z, m.yaw) + .3) { m.yaw = wrap(m.yaw + od); float(m, "ORBIT TURN", "#9fd8ff"); } }
     const old = { x: lead.x, z: lead.z, yaw: lead.yaw };
-    const searching=!FORK&&!pass&&!G.mode&&globalThis.bfgSearch&&(globalThis.bfgMind??[])[team]==='search';
+    const searching=!FORK&&!pass&&!G.mode&&(globalThis.bfgSearch&&(globalThis.bfgMind??[])[team]==='search'||expert(team));
     if(searching)COLLECT=[];
     const mv = bestMoves(lead);
     const cands=COLLECT;COLLECT=null;
@@ -7704,9 +7728,9 @@ async function endPhase(team,upkeep) {for(const q of G.ships)if(q.demi499&&q.tea
   G.resolving=false;upkeep='both';
  }
 
- if(G.pk){for(const q of G.ships)if(q.swept102){q.swept102=false;if(alive(q)){q.hp=0;q.dead=q.gone=true;if(q.thing)destroy(q.thing);q.thing=null;q.tag.text='';burst(q.x,q.z,[.9,.2,50],.7,12)}}if(G.hit102){G.machDown=true;const P=G.mach;P.broken112=true;for(const q of P.things)q.at.y=-45;
+ if(G.pk){for(const q of G.ships)if(q.swept102){q.swept102=false;if(alive(q)){q.hp=0;q.dead=q.gone=true;if(q.thing)destroyFx(q.thing);q.thing=null;q.tag.text='';burst(q.x,q.z,[.9,.2,50],.7,12)}}if(G.hit102){G.machDown=true;const P=G.mach;P.broken112=true;for(const q of P.things)q.at.y=-45;
   G.debris112=[];for(let j=0;j<9;j++){const a=j*2.4,d=P.r*(.25+j*.11),x=P.x+Math.sin(a)*d,z=P.z+Math.cos(a)*d;
-   const q=spawn({rocks:true,label:true,at:[1,x,.06,z],rotation:[0,a,0],size:[.52,.33,.43]});G.debris112.push(q);burst(x,z,[.85,.2,35],.65,9)}
+   const q=spawnFx({rocks:true,label:true,at:[1,x,.06,z],rotation:[0,a,0],size:[.52,.33,.43]});G.debris112.push(q);burst(x,z,[.85,.2,35],.65,9)}
   play('boom',1);await sleep(.9);finish();return}}
   for(const t of G.ships)if(t.leechDue){if(!t.dead)t.crit.thrusters+=t.leechDue;t.leechDue=0}
  for(const q of G.ships)q.unit?.track5?.clear();
@@ -7938,7 +7962,7 @@ async function stormReturn921(game){
 function finish(surrender) {
  if(FORK){G.phase='over';return}
  if(G.returning921)return;
- if(G.contacts71)for(const c of G.contacts71.flat())if(c.tag){destroy(c.tag);c.tag=null}
+ if(G.contacts71)for(const c of G.contacts71.flat())if(c.tag){destroyFx(c.tag);c.tag=null}
   if (G.phase === "over") return;
   // ships lost in the warp: a 1 and they're trapped forever (destroyed), else they find their way home (disengaged)
   const back = [];
@@ -8026,9 +8050,9 @@ const held = (s) =>  !!s.moored291|| s.gate138===G.turn||!!s.forge138|| !!s.stan
 const mdsCentre = (F) => { const f = fwd(F.yaw); return [F.x + f[0] * F.base, F.z + f[1] * F.base]; };
 const charging = () => G.ships.filter((F) => F.fortress && alive(F) && F.mds && F.mds < 3);
 function mdsGlow(F, on) {
-  if (!on) { if (F.mdsT) { destroy(F.mdsT); F.mdsT = null; } return; }
+  if (!on) { if (F.mdsT) { destroyFx(F.mdsT); F.mdsT = null; } return; }
   if (F.mdsT) return; const [cx, cz] = mdsCentre(F);
-  F.mdsT = spawn({ glowball: 3, label: true, at: [1, cx, SHIP_Y, cz], size: [NOVA_R * 2, .03, NOVA_R * 2], color: [.75, .22, 300], rotation: [0, 0, 0] });
+  F.mdsT = spawnFx({ glowball: 3, label: true, at: [1, cx, SHIP_Y, cz], size: [NOVA_R * 2, .03, NOVA_R * 2], color: [.75, .22, 300], rotation: [0, 0, 0] });
 }
 async function mdsSweep() {
   for (const F of charging()) {
@@ -8189,7 +8213,7 @@ function advise(s){
  G.plan={s,t,path,kind,phase:G.phase,mix:G.craftPick,combine:G.combine};
 }
 function navUI(){
- const boxes=hud.nav??=Array.from({length:6},()=>{const b=spawn({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(b);return b});
+ const boxes=hud.nav??=Array.from({length:6},()=>{const b=spawnFx({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(b);return b});
  const s=G.ships[G.sel],a=G.nav,m=G.phase==='move',live=!G.auto&&!G.step385&&!RP&&!G.prompt&&(a||G.tbAim||(!G.busy&&(m||G.phase==='shoot')));
  let b=G.plan;if(!live||b&&(b.s!==s||b.kind!==G.aim||b.phase!==G.phase||b.mix!==G.craftPick||b.combine!==G.combine)){G.plan=b=null;G.plot=null;}
  const keys=[];let msg='';const add=(title,f)=>keys.push([title,f]);
@@ -8222,7 +8246,7 @@ function navUI(){
  put(box,'text',label);put(box,'style',(i===5?'background:#161523ed;':PLATE)+`position:absolute;z-index:6;left:${x+(i===5?0:i*w/n)}px;width:${i===5?w:w/n-2}px;${a||G.tbAim?'bottom:calc(env(safe-area-inset-bottom) + '+(i===5?106:62)+'px)':'top:'+((canvas.width<700?126:80)+(i===5?43:0))+'px'};height:${i===5?24:41}px;line-height:${i===5?24:37}px;font-size:${label==="PROJECT SHIP"||label==="AUTO NEAREST"?Math.min(12,Math.floor((w/n-4)/7.6)):n>4?11:12}px;font-weight:bold;text-align:center;color:${i===5?'#95f5ff':'#ffdc8e'};white-space:nowrap;overflow:hidden;`);if(i!==5&&(globalThis.deckPress1046(box)||KP("aux"+i)||label==="AUTO NEAREST"&&KP("nearest230"))){play('click',.5);keys[i][1]()}});
 }
 
-const capitalTrim=spawn({capitalHelm:{snapCm:{min:0,max:3,value:1.6}}});
+const capitalTrim=spawnFx({capitalHelm:{snapCm:{min:0,max:3,value:1.6}}});
 // Manual helm only. Snap the endpoint, never relax the class's pivot or angle.
 function capitalCourse(s,p,raw){
  if(s.escort||hulk96(s)||(s.cls==='rok87'||s.cls==='kroot2530'||s.cls==='stry509')||!(pointer.touch||canvas.width<700||shallow()))return null;
@@ -8327,65 +8351,65 @@ globalThis.bfgG = () => G;   // the bench and my test plays read the table throu
 const PLATE = "background: linear-gradient(#2a2230, #17121b); border: 2px solid #8a6a32; box-shadow: 0 0 0 1px #000, 0 6px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,160,.15); border-radius: 6px; color: #f1e6d0; font-family: Georgia, serif;";
 function makeHud() {
   const H = {}, spawn = (o) => { const b = globalThis.spawnBox(o); globalThis.bfgBoxes.push(b); return b; };
-  H.banner = spawn({press:{}, text: "", style: "" });
-  H.hint = spawn({ text: "", style: "" });
-  H.card = spawn({ text: "", style: "",scroll:{} });
-  H.fleet = spawn({ text: "", style: "" });
-  H.btn = spawn({ text: "", style: "", press: {} });
-  H.again = spawn({ text: "", style: "", press: {} });
-  H.torp = spawn({ text: "", style: "", press: {} });
-  H.combine = spawn({ text: "", style: "", press: {} });
-  H.undo = spawn({ text: "", style: "", press: {} });
-  H.orders = Object.keys(ORDERS).map((key) => ({ key, b: spawn({ text: "", style: "", press: {} }) }));
-  H.roster = []; for (let i = 0; i < 6; i++) H.roster.push(spawn({ text: "", style: "", press: {} }));
-  H.ask = spawn({ text: "", style: "" }); H.yes = spawn({ text: "", style: "", press: {} }); H.no = spawn({ text: "", style: "", press: {} });
-  H.dial = spawn({ text: "", style: "" });
-  H.shadow = spawn({ text: "", style: "" });
-  H.gnomon = spawn({ text: "", style: "" });
-  H.marks = []; for (let i = 0; i < TURNS; i++) H.marks.push(spawn({ text: "", style: "" }));
-  H.log = []; for (let i = 0; i < 3; i++) H.log.push(spawn({ text: "", style: "" }));
+  H.banner = spawnFx({press:{}, text: "", style: "" });
+  H.hint = spawnFx({ text: "", style: "" });
+  H.card = spawnFx({ text: "", style: "",scroll:{} });
+  H.fleet = spawnFx({ text: "", style: "" });
+  H.btn = spawnFx({ text: "", style: "", press: {} });
+  H.again = spawnFx({ text: "", style: "", press: {} });
+  H.torp = spawnFx({ text: "", style: "", press: {} });
+  H.combine = spawnFx({ text: "", style: "", press: {} });
+  H.undo = spawnFx({ text: "", style: "", press: {} });
+  H.orders = Object.keys(ORDERS).map((key) => ({ key, b: spawnFx({ text: "", style: "", press: {} }) }));
+  H.roster = []; for (let i = 0; i < 6; i++) H.roster.push(spawnFx({ text: "", style: "", press: {} }));
+  H.ask = spawnFx({ text: "", style: "" }); H.yes = spawnFx({ text: "", style: "", press: {} }); H.no = spawnFx({ text: "", style: "", press: {} });
+  H.dial = spawnFx({ text: "", style: "" });
+  H.shadow = spawnFx({ text: "", style: "" });
+  H.gnomon = spawnFx({ text: "", style: "" });
+  H.marks = []; for (let i = 0; i < TURNS; i++) H.marks.push(spawnFx({ text: "", style: "" }));
+  H.log = []; for (let i = 0; i < 3; i++) H.log.push(spawnFx({ text: "", style: "" }));
   H.dice = [];
-  H.result = spawn({ text: "", style: "" });
+  H.result = spawnFx({ text: "", style: "" });
   H.v=67;H.defs63=UPS;H.rules63=SCENS;H.cmd63=ORDERS;
   // Build the terrain panel separately from the opening frame.
   H.terrain81=()=>{if(H.tZone)return;
   // the battlefield set-up
-  H.tHead = spawn({ text: "", style: "" }); H.tText = spawn({ text: "", style: "" });
-  H.tZone = ZONES.map(() => spawn({ text: "", style: "", press: {} }));
-  H.tRoll = spawn({ text: "", style: "", press: {} });
-  H.tMode = [0, 1].map(() => spawn({ text: "", style: "", press: {} }));
-  H.tGo = spawn({ text: "", style: "", press: {} });
-  H.tAgain = spawn({ text: "", style: "", press: {} });
-  H.tPal = ["planet:small", "planet:medium", "planet:large", "rocks", "cloud", "rift", "done"].map((k) => ({ k, b: spawn({ text: "", style: "", press: {} }) }));
+  H.tHead = spawnFx({ text: "", style: "" }); H.tText = spawnFx({ text: "", style: "" });
+  H.tZone = ZONES.map(() => spawnFx({ text: "", style: "", press: {} }));
+  H.tRoll = spawnFx({ text: "", style: "", press: {} });
+  H.tMode = [0, 1].map(() => spawnFx({ text: "", style: "", press: {} }));
+  H.tGo = spawnFx({ text: "", style: "", press: {} });
+  H.tAgain = spawnFx({ text: "", style: "", press: {} });
+  H.tPal = ["planet:small", "planet:medium", "planet:large", "rocks", "cloud", "rift", "done"].map((k) => ({ k, b: spawnFx({ text: "", style: "", press: {} }) }));
   };
   // restart / surrender
-  H.menu = spawn({ text: "", style: "", press: {} });
-  H.scHead = spawn({ text: "", style: "" }); H.scText = spawn({ text: "", style: "",scroll:{} }); H.craft = spawn({ text: "", style: "", press: {} }); H.dis = spawn({ text: "", style: "", press: {} }); H.board = spawn({ text: "", style: "", press: {} }); H.orbit = spawn({ text: "", style: "", press: {} }); H.scBtn=[]; H.menu119=()=>{if(H.scBtn.length)return; H.scBtn = Object.keys(SCENS).map((k) => ({ k, b: spawn({ text: "", style: "", press: {} }) })); H.missionSheet.children=[H.scHead,H.scText,...H.scBtn.map(q=>q.b),...H.pilot225,...H.scMode,...H.scRole,H.scGo,H.aa];};
-  H.pilot225=[0,1].map(()=>spawn({text:"",style:"display:none",press:{}})); H.scMode = [0, 1, 2].map(() => spawn({ text: "", style: "", press: {} })); H.scRole = [0, 1].map(() => spawn({ text: "", style: "", press: {} })); H.scGo = spawn({ text: "", style: "", press: {} }); H.speed = spawn({ text: "", style: "", press: {} }); H.tbl = spawn({ text: "", style: "", press: {} });
-  H.alt = spawn({ text: "", style: "", press: {} });
-  H.keys = spawn({ text: "", style: "" }); H.keyTip = spawn({ text: "", style: "" });
-  H.aa=spawn({text:'',style:'display:none',press:{}});
-  H.missionSheet=spawn({style:'position:absolute;inset:0;z-index:2;pointer-events:none;',children:[H.scHead,H.scText,...H.scBtn.map(q=>q.b),...H.pilot225,...H.scMode,...H.scRole,H.scGo,H.aa]});
-  H.ap=Array.from({length:3},()=>spawn({text:'',style:'display:none',press:{}}));  return H;
+  H.menu = spawnFx({ text: "", style: "", press: {} });
+  H.scHead = spawnFx({ text: "", style: "" }); H.scText = spawnFx({ text: "", style: "",scroll:{} }); H.craft = spawnFx({ text: "", style: "", press: {} }); H.dis = spawnFx({ text: "", style: "", press: {} }); H.board = spawnFx({ text: "", style: "", press: {} }); H.orbit = spawnFx({ text: "", style: "", press: {} }); H.scBtn=[]; H.menu119=()=>{if(H.scBtn.length)return; H.scBtn = Object.keys(SCENS).map((k) => ({ k, b: spawnFx({ text: "", style: "", press: {} }) })); H.missionSheet.children=[H.scHead,H.scText,...H.scBtn.map(q=>q.b),...H.pilot225,...H.scMode,...H.scRole,H.scGo,H.aa];};
+  H.pilot225=[0,1].map(()=>spawnFx({text:"",style:"display:none",press:{}})); H.scMode = [0, 1, 2].map(() => spawnFx({ text: "", style: "", press: {} })); H.scRole = [0, 1].map(() => spawnFx({ text: "", style: "", press: {} })); H.scGo = spawnFx({ text: "", style: "", press: {} }); H.speed = spawnFx({ text: "", style: "", press: {} }); H.tbl = spawnFx({ text: "", style: "", press: {} });
+  H.alt = spawnFx({ text: "", style: "", press: {} });
+  H.keys = spawnFx({ text: "", style: "" }); H.keyTip = spawnFx({ text: "", style: "" });
+  H.aa=spawnFx({text:'',style:'display:none',press:{}});
+  H.missionSheet=spawnFx({style:'position:absolute;inset:0;z-index:2;pointer-events:none;',children:[H.scHead,H.scText,...H.scBtn.map(q=>q.b),...H.pilot225,...H.scMode,...H.scRole,H.scGo,H.aa]});
+  H.ap=Array.from({length:3},()=>spawnFx({text:'',style:'display:none',press:{}}));  return H;
 }
 function shipyard63(H){
   const spawn=o=>{const b=globalThis.spawnBox(o);globalThis.bfgBoxes.push(b);return b};
-  H.bHead = spawn({ text: "", style: "" });
-  H.bAdd = Array.from({ length: 20 }, () => ({ b: spawn({ text: "", style: "", press: {} }) })); H.bList = spawn({ text: "", style: "", press: {} }); H.pkBg = spawn({ text: "", style: "" }); H.pk = Array.from({ length: 26 }, () => spawn({ text: "", style: "", press: {} }));
-  H.bTab = [0, 1].map(() => spawn({ text: "", style: "", press: {} }));
-  H.bReset = spawn({ text: "", style: "", press: {} });
-  H.bRoll99=spawn({text:"",style:"display:none",press:{}});
-  H.bCmd = spawn({ text: "", style: "", press: {} });
-  H.bRows = []; for (let i = 0; i < 10; i++) H.bRows.push({ t: spawn({ text: "", style: "",press:{} }), bs: ["join", "split", "plus", "minus", "star", "torp", "up"].map((k) => ({ k, b: spawn({ text: "", style: "", press: {} }) })) });
-  H.uBg = spawn({ text: "", style: "" }); H.uOpts = Object.keys(UPS).map(k=>({k}));
+  H.bHead = spawnFx({ text: "", style: "" });
+  H.bAdd = Array.from({ length: 20 }, () => ({ b: spawnFx({ text: "", style: "", press: {} }) })); H.bList = spawnFx({ text: "", style: "", press: {} }); H.pkBg = spawnFx({ text: "", style: "" }); H.pk = Array.from({ length: 26 }, () => spawnFx({ text: "", style: "", press: {} }));
+  H.bTab = [0, 1].map(() => spawnFx({ text: "", style: "", press: {} }));
+  H.bReset = spawnFx({ text: "", style: "", press: {} });
+  H.bRoll99=spawnFx({text:"",style:"display:none",press:{}});
+  H.bCmd = spawnFx({ text: "", style: "", press: {} });
+  H.bRows = []; for (let i = 0; i < 10; i++) H.bRows.push({ t: spawnFx({ text: "", style: "",press:{} }), bs: ["join", "split", "plus", "minus", "star", "torp", "up"].map((k) => ({ k, b: spawnFx({ text: "", style: "", press: {} }) })) });
+  H.uBg = spawnFx({ text: "", style: "" }); H.uOpts = Object.keys(UPS).map(k=>({k}));
   const n=Math.max(18,...[...new Set(Object.values(UPS).map(u=>u.cat))].map(c=>H.uOpts.filter(q=>UPS[q.k].cat===c).length));
-  H.fitSlots=Array.from({length:n},()=>spawn({text:'',style:'display:none',press:{}})); H.uDone = spawn({ text: "", style: "", press: {} });
-  H.bReady = spawn({ text: "", style: "", press: {} });
-H.sectorPanel=Array.from({length:24},()=>spawn({text:'',style:'display:none',press:{}}));H.reg=Array.from({length:3},()=>spawn({text:'',style:'display:none',press:{}}));H.uTabs=Array.from({length:13},()=>spawn({text:"",style:"",press:{}})); 
-  H.naval1002=Array.from({length:4},()=>spawn({text:'',style:'display:none',press:{}}));
-  H.read1002=Array.from({length:7},(_,i)=>spawn({text:'',style:'display:none',...(i<3||i===6?{press:{}}:{})}));
+  H.fitSlots=Array.from({length:n},()=>spawnFx({text:'',style:'display:none',press:{}})); H.uDone = spawnFx({ text: "", style: "", press: {} });
+  H.bReady = spawnFx({ text: "", style: "", press: {} });
+H.sectorPanel=Array.from({length:24},()=>spawnFx({text:'',style:'display:none',press:{}}));H.reg=Array.from({length:3},()=>spawnFx({text:'',style:'display:none',press:{}}));H.uTabs=Array.from({length:13},()=>spawnFx({text:"",style:"",press:{}})); 
+  H.naval1002=Array.from({length:4},()=>spawnFx({text:'',style:'display:none',press:{}}));
+  H.read1002=Array.from({length:7},(_,i)=>spawnFx({text:'',style:'display:none',...(i<3||i===6?{press:{}}:{})}));
   const parts=[...H.naval1002,...H.read1002,H.bHead,...H.bAdd.map(q=>q.b),H.bList,...H.bTab,H.bReset,H.bCmd,H.bRoll99,...H.bRows.flatMap(r=>[r.t,...r.bs.map(q=>q.b)]),H.pkBg,...H.pk,H.uBg,...H.uTabs,...H.fitSlots,H.uDone,...H.reg,...H.sectorPanel];
-  H.tray=spawn({style:'display:none',scroll:{},children:parts});
+  H.tray=spawnFx({style:'display:none',scroll:{},children:parts});
  }
 const put = (b, k, v) => { if (b[k] !== v) b[k] = v; };
 // ---- the fleet builder: rows of your ships and squadrons, buttons to add, join, split and seat the commander
@@ -8638,7 +8662,7 @@ async function daemonMove66(roll=d6,team=0){
    const spectral=s.spectral66;
    const action=auto?true:await ask({title:s.name+' · '+(spectral?'Spectral':'Daemonship'),body:spectral?'Materialise now or move as a phantom. Enemies within 15 cm suffer −1 Ld.':'Return to the warp instead of firing?',yes:spectral?'MATERIALISE':'STAY',no:spectral?'MOVE':'HAUNT',...(spectral?{alt:'HAUNT'}:{})});
    if(!spectral&&action===true)continue;
-   if(action==='alt'||!spectral){s.haunting66=G.turn;s.off=true;s.disengaged=true;s.spectral66=false;destroy(s.thing);s.thing=null;s.tag.text='';say(s.name,'Returns to the Warp');continue}
+   if(action==='alt'||!spectral){s.haunting66=G.turn;s.off=true;s.disengaged=true;s.spectral66=false;destroyFx(s.thing);s.thing=null;s.tag.text='';say(s.name,'Returns to the Warp');continue}
    if(!action){const p=await spot(s,speedM(s));if(p){const path=pathFor(s,p.x,p.z);if(path.valid&&!path.off){s.x=path.x;s.z=path.z;s.yaw=path.yaw}else say(s.name,'Spectral · course not legal')}continue}
    if(G.ships.some(q=>q.team!==team&&alive(q)&&touching(s,q))){say(s.name,'Cannot materialise in contact');continue}
    s.spectral66=false;s.off=false;s.moved=true;
@@ -8844,7 +8868,7 @@ function drawBuilder(phone) {
     if (globalThis.deckPress1046(b) && can) { play("click", .6); B.units.push({ ships: esc ? [cls, cls] : [cls] }); }
   });
   if((G.scen==='fleet'||fortActive304())&&!BB.pick&&!B.service&&!joined416(B)){
-    if(!hud.fill103){hud.fill103=spawn({text:'',style:'display:none;',press:{}});hud.tray.children=[...hud.tray.children,hud.fill103]}
+    if(!hud.fill103){hud.fill103=spawnFx({text:'',style:'display:none;',press:{}});hud.tray.children=[...hud.tray.children,hud.fill103]}
     const sig=JSON.stringify(B),undo=BB.fill103?.after===sig&&BB.fill103.team===B.team;
     if(undo||pts<LIMIT_(B.team)){
       const w=phone?78:105;
@@ -8856,7 +8880,7 @@ function drawBuilder(phone) {
   }
   const cy = ay + arows * buyStep, need = !!B.inq || needCmd(B);
   const ranks=commandMenu(B);
-  if(!hud.bRoll99){hud.bRoll99=spawn({text:'',style:'display:none',press:{}});hud.tray.children=[...hud.tray.children,hud.bRoll99]}
+  if(!hud.bRoll99){hud.bRoll99=spawnFx({text:'',style:'display:none',press:{}});hud.tray.children=[...hud.tray.children,hud.bRoll99]}
   if(need||career111(B)){B.cmd=true;fixAdm(B)}
   const registered576=post576(B),actual576=registered576?command576(B):B.adm
   if(registered576&&actual576)B.adm=actual576
@@ -8932,7 +8956,7 @@ function drawBuilder(phone) {
   put(hud.bReady, "text", G.edit109?"SAVE FLEET / BACK":BB.wing255?"MUSTER ALLIES ▸":blocked ? "" : "MUSTER BOTH FLEETS ▸" + kb("SPACE"));
   put(hud.bReady, "style", `${PLATE} position: absolute; right: calc(env(safe-area-inset-right) + 12px); bottom: calc(env(safe-area-inset-bottom) + 14px); padding: ${phone ? "14px 16px" : "14px 26px"}; font-size: ${phone ? 15 : 18}px; font-weight: 700; letter-spacing: .1em; color: #ffd23f; background: linear-gradient(#4a2a5a, #2a1634); display: ${blocked ? "none" : "block"}; &:hover { filter: brightness(1.25); } &:active { transform: scale(.96); }`);
   if(!BB.wing255&&!G.edit109&&!G.auto&&!BB.side&&!BB.pick&&BB.up==null&&!BB.chart&&readyLog&&!readFailure){
-    if(!hud.enlist206){hud.enlist206=spawn({style:'display:none;',press:{}});globalThis.bfgBoxes.push(hud.enlist206)}
+    if(!hud.enlist206){hud.enlist206=spawnFx({style:'display:none;',press:{}});globalThis.bfgBoxes.push(hud.enlist206)}
     const act=hud.enlist206
     put(act,'style',phone&&!shallow()?PLATE+`position:absolute;z-index:15;left:5px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:27%;height:49px;display:flex;align-items:center;justify-content:center;text-align:center;font:bold 11px Georgia;color:#fbd990;`:PLATE+`position:absolute;z-index:15;right:calc(env(safe-area-inset-right) + 12px);bottom:calc(env(safe-area-inset-bottom) + ${phone?78:156}px);padding:10px 13px;font:bold ${phone?12:15}px Georgia;color:${B.service?'#ffdc8e':'#b7dcff'};`)
     put(act,'text',B.service?'✓ CAMPAIGN ON':'CAMPAIGN OFF')
@@ -9036,24 +9060,28 @@ function drawTerrain(phone) {
   });
 }
 // ---- choose the battle: a scenario, and who commands each fleet
+// Equal missions, not just equal points: command roles alone do not change the objective.
+const books660=['ALL SOURCES','XR RULEBOOK','XR · TOURNEY','XR · HISTORICAL','LOCAL']
+function type660(k){return ['fleet','clash','engage','escalation','domination','storm','clashline'].includes(k)?1:2}
+function source660(k){return k==='fleet'?4:['clashline','breaker','ambush','convoy','spaceport','rescue','storm','strike','domination'].includes(k)?2:['pelu','mach','iyanden'].includes(k)?3:1}
 function drawScenario(phone) {
   // Cache idle scenario layout, not input. Presses and viewport changes always redraw.
   if(G.phase==='scenario'&&G.homeMode204!=null)G.mode=G.homeMode204
-  const key=[canvas.width,canvas.height,pointer.touch,G.phase,!!G.prompt,G.scen,G.mode,G.atk,G.auto,G.hard193].join(':');
-  if(!pointer.down&&!pointer.buttons&&hud.scRoll97&&hud.sheetKeyC===key&&!K?.o1?.pressed&&!K?.o2?.pressed&&!K?.o3?.pressed&&G.phase==='scenario'&&!G.prompt&&!K?.go?.pressed&&!hud.cap112?.some(b=>globalThis.deckPress1046(b))&&!hud.aa?.press.pressed&&!hud.scGo?.press.pressed&&!hud.scBtn.some(q=>globalThis.deckPress1046(q.b))&&!hud.pilot225.some(b=>globalThis.deckPress1046(b))&&!hud.scMode.some(b=>globalThis.deckPress1046(b))&&!hud.scRole.some(b=>globalThis.deckPress1046(b))&&!hud.missionSheet.style.includes('display:none')&&!hud.missionSheet.style.includes('display: none'))return;
+  const key=[canvas.width,canvas.height,pointer.touch,G.phase,!!G.prompt,G.scen,G.mode,G.atk,G.auto,G.hard193,G.expert].join(':');
+  if(!pointer.down&&!pointer.buttons&&hud.scRoll97&&hud.filter660?.length===5&&!hud.filter660.some(b=>globalThis.deckPress1046(b))&&hud.sheetKeyC===key&&!K?.o1?.pressed&&!K?.o2?.pressed&&!K?.o3?.pressed&&G.phase==='scenario'&&!G.prompt&&!K?.go?.pressed&&!hud.cap112?.some(b=>globalThis.deckPress1046(b))&&!hud.aa?.press.pressed&&!hud.scGo?.press.pressed&&!hud.scBtn.some(q=>globalThis.deckPress1046(q.b))&&!hud.pilot225.some(b=>globalThis.deckPress1046(b))&&!hud.scMode.some(b=>globalThis.deckPress1046(b))&&!hud.scRole.some(b=>globalThis.deckPress1046(b))&&!hud.missionSheet.style.includes('display:none')&&!hud.missionSheet.style.includes('display: none'))return;
   hud.sheetKeyC=key;
   if(!hud.scBtn.length&&G.phase!=="scenario"){hide119();return}
   function hide119(){put(hud.missionSheet,"style","display:none;")}
   hud.menu119?.();
   for(const name of ['purge','pelu','mach','daemon131','parol132','surprise136','alien135','navigate','iyanden'])if(!hud.scBtn.some(q=>q.k===name)){
-    const b=spawn({text:'',style:'display:none;',press:{}});hud.scBtn.splice(Object.keys(SCENS).indexOf(name),0,{k:name,b});
+    const b=spawnFx({text:'',style:'display:none;',press:{}});hud.scBtn.splice(Object.keys(SCENS).indexOf(name),0,{k:name,b});
     hud.missionSheet.children=[hud.scHead,hud.scText,...hud.scBtn.map(q=>q.b),...hud.pilot225,...hud.scMode,...hud.scRole,hud.scGo,hud.aa];
   }
-  if(!hud.aa){hud.aa=spawn({text:'',style:'',press:{}});globalThis.bfgBoxes.push(hud.aa);}
+  if(!hud.aa){hud.aa=spawnFx({text:'',style:'',press:{}});globalThis.bfgBoxes.push(hud.aa);}
   put(hud.missionSheet,'style','position:absolute;inset:0;z-index:2;');
   const showAA=G.phase==='scenario'&&!G.prompt&&!['purge','strike','assault','navigate','iyanden','hidden','gauntlet','pelu','mach','alien135','surprise136'].includes(G.scen);
   put(hud.aa,'style','display:none;');
-  if(!hud.cap112){hud.cap112=Array.from({length:3},()=>spawn({style:'display:none;',press:{}}));globalThis.bfgBoxes.push(...hud.cap112)}
+  if(!hud.cap112){hud.cap112=Array.from({length:3},()=>spawnFx({style:'display:none;',press:{}}));globalThis.bfgBoxes.push(...hud.cap112)}
   const def112=showAA&&G.mode?5:10;
   hud.cap112.forEach((b,i)=>{
    if(G.phase!=='scenario'||G.prompt){put(b,'style','display:none;');return}
@@ -9066,27 +9094,43 @@ function drawScenario(phone) {
   if (!on) { hide(hud.missionSheet);hide(hud.scHead); hide(hud.scText); hud.scBtn.forEach(({ b }) => hide(b)); hud.scMode.forEach(hide); hud.scRole.forEach(hide); hide(hud.scGo); return; }
   const L0 = phone ? 8 : 14, top = shallow()?17:phone ? 76 : 84, W = shallow()?Math.floor(canvas.width*.57):phone ? Math.min(canvas.width - 70, 370) : 620, fs = phone ? 11 : 14, bh = phone ? 30 : 36;
   const btn = (x, y, w, col, lit) => `${PLATE} position: absolute; left: calc(env(safe-area-inset-left) + ${L0 + x}px); top: ${y}px; width: ${w}px; padding: ${tight63?2:phone ? 3 : 8}px 0; text-align: center; font-size: ${phone ? canvas.width<355?9:10 : 13}px; font-weight: 700; letter-spacing: ${phone?0:".06em"}; color: ${col}; white-space: nowrap; background: linear-gradient(#5a3a1a, #2e1c0c); border-color: ${lit ? "#ffd23f" : "#c98a2e"}; ${lit ? "box-shadow: 0 0 10px rgba(255,210,63,.5);" : "opacity: .7;"} &:hover { filter: brightness(1.3); opacity: 1; }`;
-  const y0 = top + (phone ? 30 : 36);
+  const y0 = top + (phone ? 71 : 78);
   const cols=2, cell=(W-24+6)/cols;
   const tight63=shallow()||phone&&canvas.height<646,step63=phone?46:42;
   if(!hud.scRoll97){
-    hud.scRoll97=spawn({style:'display:none;',scroll:{},children:hud.scBtn.map(q=>q.b)});
+    hud.scRoll97=spawnFx({style:'display:none;',scroll:{},children:hud.scBtn.map(q=>q.b)});
     hud.missionSheet.children=[hud.scHead,hud.scText,hud.scRoll97,...hud.pilot225,...hud.scMode,...hud.scRole,hud.scGo,hud.aa];
   }
-  const rows97=Math.ceil(hud.scBtn.length/cols),height97=Math.max(64,Math.min(rows97*step63+8,canvas.height-y0-(shallow()?139:phone?268:275)));
+  if(hud.filter660?.length!==5){
+    hud.filter660=Array.from({length:5},()=>spawnFx({text:'',style:'display:none;',press:{}}));
+    hud.missionSheet.children=[hud.scHead,hud.scText,hud.scRoll97,...hud.filter660,...hud.pilot225,...hud.scMode,...hud.scRole,hud.scGo,hud.aa];
+  }
+  const choices=[['TYPE · ALL','SYMMETRIC','ASYMMETRIC'],books660,['OBJECTIVE','PITCHED BATTLE','AMBUSH','BREAKTHROUGH','CONVOY','FIXED TARGET','PLANETARY','HUNT / RECON','REARGUARD','SPECIAL'],['CONDITIONS','STANDARD','HAZARDS','REINFORCEMENTS','MULTI-SIDE','SMALL / FIXED','CAMPAIGN']];
+  const picks=[G.type660||0,G.book660||0,G.family668||0,G.detail668||0];
+  function match668(k){const c=SCEN_FAM[k]||'';return (!picks[0]||type660(k)===picks[0])&&(!picks[1]||source660(k)===picks[1]||picks[1]===1&&source660(k)!==4)&&(!picks[2]||Number(c[0])===picks[2])&&(!picks[3]||Number(c[2])+1===picks[3])}
+  hud.filter660.forEach((b,i)=>{if(!globalThis.deckPress1046(b))return;
+   if(i===4)picks.fill(0);else do{picks[i]=(picks[i]+1)%choices[i].length}while(picks[i]&&!hud.scBtn.some(q=>match668(q.k)));
+   G.type660=picks[0];G.book660=picks[1];G.family668=picks[2];G.detail668=picks[3];hud.scRoll97.scroll.y=0;hud.sheetKeyC=null;play('click',.6)
+  });
+  const shown=hud.scBtn.filter(q=>match668(q.k));
+  if(!shown.some(q=>q.k===G.scen)&&shown.length){G.scen=shown[0].k;hud.sheetKeyC=null}
+  const fw=(W-60)/2,fh=phone?32:35;
+  hud.filter660.forEach((b,i)=>{const reset=i===4,lit=reset?picks.some(Boolean):!!picks[i];put(b,'text',reset?shown.length+(lit?'\n✕':''):choices[i][picks[i]]+' ↻');put(b,'style',btn(6+(reset?2:i%2)*(fw+4),top+(i===2||i===3?fh+3:0),reset?40:fw,lit?'#ffe0a4':'#d7c5ad',lit)+`height:${reset?2*fh+3:fh}px;display:flex;align-items:center;justify-content:center;padding:0;font-size:${reset?14:phone?fw<115?9:10:13}px;white-space:pre-line;line-height:1.4;opacity:1;${lit?'':'background:linear-gradient(#2c2531,#181520);'}`)});
+  const rows97=Math.ceil(shown.length/cols),height97=Math.max(64,Math.min(rows97*step63+8,canvas.height-y0-(shallow()?139:phone?268:275)));
   put(hud.scRoll97,'style',`position:absolute;left:calc(env(safe-area-inset-left) + ${L0+6}px);top:${y0}px;width:${W-12}px;height:${height97}px;overflow-y:auto;overflow-x:hidden;background:rgba(12,9,19,.83);border-top:1px solid #956332;border-bottom:1px solid #956332;`);
-  hud.scBtn.forEach(({k,b},i)=>{
+  hud.scBtn.forEach(q=>{if(!shown.includes(q))hide(q.b)});
+  shown.forEach(({k,b},i)=>{
     put(b,'text',phone?({fleet:'FLEET BATTLE',docks:'DESTROY DOCKS',assault:'PLANET ASSAULT'}[k]||SCENS[k].name.replace('FLEET ENGAGEMENT','ENGAGEMENT').replace('CHANCE ENCOUNTER','ENCOUNTER')):SCENS[k].name);
     put(b,'style',btn(0,5+Math.floor(i/cols)*step63,cell-6,'#ffd9a0',G.scen===k)+`left:${6+i%cols*cell}px;height:${step63-6}px;display:flex;align-items:center;justify-content:center;white-space:normal;font-size:${phone?11:12}px;line-height:1.12;padding:0 3px;`);
     if(globalThis.deckPress1046(b)){play('click',.6);G.scen=k}
   });
   const my=y0+height97+9;
-  hud.scMode.forEach((b,i)=>{const span=(W-36)/3,on=i===(G.auto?2:G.hard193?1:0);put(b,'text',(on?'✓ ':'')+['NORMAL','HARD','WATCH'][i]);put(b,'style',btn(12+i*(span+6),my,span,i===1?'#ffc17c':'#9fd8ff',on));if(globalThis.deckPress1046(b)||KP(['o1','o2','o3'][i])){play('click',.6);G.auto=i===2;G.hard193=i===1;hud.sheetKeyC=null}});
+  hud.scMode.forEach((b,i)=>{const span=(W-36)/3,on=i===(G.auto?2:G.hard193?1:0);put(b,'text',(on?'✓ ':'')+['NORMAL',G.hard193&&G.expert?'EXPERT':'HARD','WATCH'][i]);put(b,'style',btn(12+i*(span+6),my,span,i===1?'#ffc17c':'#9fd8ff',on));if(globalThis.deckPress1046(b)||KP(['o1','o2','o3'][i])){play('click',.6);if(i===1&&G.hard193&&!G.auto)G.expert=!G.expert;else if(i!==1)G.expert=false;G.auto=i===2;G.hard193=i===1;hud.sheetKeyC=null}});   // press HARD again for EXPERT (it thinks a second or so per squadron)
   const asym = !!SC().limits, spacing225=shallow()?30:bh+6, ry = my + spacing225*(G.auto?2:1);
   hud.pilot225.forEach((b,i)=>{if(!G.auto)return hide(b);G.watch225??=[false,false];const w=(W-30)/2;put(b,'text','FLEET '+(i+1)+' · '+(G.watch225[i]?'HARD':'NORMAL')+' ↻');put(b,'style',btn(12+i*(w+6),my+spacing225,w,'#ffcb84',G.watch225[i]));if(globalThis.deckPress1046(b)){G.watch225[i]=!G.watch225[i];hud.sheetKeyC=null;play('click',.6)}});
   hud.scRole.forEach((b, i) => { if (!asym) return hide(b); put(b, "text", G.auto&&G.scen==='parol132'?(i?'ORKS · 2':'ORKS · 1'):G.auto&&G.scen==='daemon131'?(i?'RUNNERS · 2':'RUNNERS · 1'):G.auto&&G.scen==='mach'?(i?'CHAOS · 2':'CHAOS · 1'):G.auto&&G.scen==="pelu"?(i?"ORKS · 2":"ORKS · 1"):G.auto ? (i ? "FLEET 2 ATTACKS" : "FLEET 1 ATTACKS") : (i ? "YOU DEFEND" : "YOU ATTACK")); put(b, "style", btn(12 + i * ((W - 30) / 2 + 6), ry, (W - 30) / 2, "#ffb35a", ATK() === i)); if (globalThis.deckPress1046(b)) { play("click", .6); G.atk = i; } });
   const desc112=SCENS[G.scen].sub.replace(/\b(6|six|8|eight|10|ten) turns\b/gi,(G.limit112??def112)?(G.limit112??def112)+((G.limit112??def112)===1?" turn":" turns"):"no turn limit");const sub = (G.homeMode204?(showAA?["","Dice Bag","Initiative","Adjusted Dice Bag"][G.homeMode204]:"Standard only")+" · ":"") + (phone ? desc112.replace(/ · /g, "\n") : desc112) + (G.auto&&!phone&&G.scen!=="pelu"&&G.scen!=="mach" ? "\nAI v AI: you build both fleets, the table's mind fights both" : ""), nl = sub.split("\n").length, ty = (asym ? ry : G.auto?my+spacing225:my) + bh + 12;
-  put(hud.scHead, "text", phone ? "" : "THE BATTLE");
+  put(hud.scHead, "text", "");
   put(hud.scHead, "style", phone?"display:none;":`${PLATE} position: absolute; left: calc(env(safe-area-inset-left) + ${L0}px); top: ${top+(phone?30:0)}px; width: ${W}px; height: ${ty - top - (phone?30:0) + nl * (phone ? 15 : 21) + 14}px; padding: 8px 12px; font-size: ${fs}px; font-weight: 700; color: #ffd23f; pointer-events: none;`);
   put(hud.scText, "text", sub);
   put(hud.scText, "style", shallow()?`position:absolute;right:calc(env(safe-area-inset-right) + 10px);top:94px;width:${Math.max(115,canvas.width*.43-125)}px;font:11px Georgia;line-height:1.3;white-space:pre-line;max-height:${canvas.height-192}px;overflow-y:auto;`:`position: absolute; left: calc(env(safe-area-inset-left) + ${L0 + 12}px); top: ${ty}px; width: ${W - 24}px; font: ${phone ? 10 : 14}px Georgia, serif; line-height: ${phone ? 1.4 : 1.5}; color: #f1e6d0; white-space: pre-wrap; max-height:${Math.max(42,canvas.height-ty-78)}px;overflow-y:auto;`);
@@ -9106,7 +9150,7 @@ let pinchGap=0,touchGuide=false,spin227=0,twist227=0,mid227=null;
 const TILT0=-1.12,tiltTo=v=>{tilt=Math.max(-1.5,Math.min(-.45,v))};   // the camera's pitch: -1.5 nearly straight down, -.45 low along the table
 function chartTouch(){
   if(!hud.chart&&(!pointer.touch&&canvas.width>=700||!/^(deploy|move|shoot|enemy|ordnance|end)$/.test(G.phase)))return;
-  const boxes=hud.chart??=Array.from({length:6},()=>spawn({text:'',style:'display:none;',press:{}}));
+  const boxes=hud.chart??=Array.from({length:6},()=>spawnFx({text:'',style:'display:none;',press:{}}));
   const live=(pointer.touch||canvas.width<700)&&!G.head&&!G.prompt&&!RP&&/^(deploy|move|shoot|enemy|ordnance|end)$/.test(G.phase);
   const active=!G.auto&&!G.busy&&/^(move|shoot)$/.test(G.phase);
   if(!live)touchGuide=false;
@@ -9147,11 +9191,11 @@ function turrets236(t){if(t.cls==='decoy502'&&!t.open502&&!t.dead)return 1;retur
 function battleMenu387(){
  if(hud.rolls585)put(hud.rolls585,'style','display:none;')
  const boxes=hud.battle387??=[];for(const t of boxes)if(t)t.style='display:none;'
- const button=(i,text,css)=>{let t=boxes[i];if(!t){t=boxes[i]=spawn({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(t)}put(t,'text',text);put(t,'style',PLATE+'position:absolute;z-index:92;color:#ffdfa3;background:#21192afa;display:flex;align-items:center;justify-content:center;font:bold 13px Georgia;'+css);return t.press.pressed}
+ const button=(i,text,css)=>{let t=boxes[i];if(!t){t=boxes[i]=spawnFx({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(t)}put(t,'text',text);put(t,'style',PLATE+'position:absolute;z-index:92;color:#ffdfa3;background:#21192afa;display:flex;align-items:center;justify-content:center;font:bold 13px Georgia;'+css);return t.press.pressed}
  if(!G.options387){if(!RP&&!G.prompt&&!G.clear207&&/^(move|shoot|deploy|ordnance|enemy|end)$/.test(G.phase)&&button(0,'⚙',`left:calc(env(safe-area-inset-left) + 9px);top:45px;width:42px;height:35px;font-size:20px;`)){G.options387=true;deckOpen1046=false;play('click',.5)}return}
  button(1,'','inset:0;background:#080711de;border:none;z-index:91;');const w=Math.min(346,canvas.width-80),d=Math.min(49,(canvas.height-42)/7),row=(i,title)=>button(i+2,title,`left:${(canvas.width-w)/2-10}px;top:${(canvas.height-7*d)/2+d*i}px;width:${w}px;height:${d-3}px;font-size:${Math.min(14,d*.44,w/(i===0?24:19))}px;`)
  if(G.bookOpen585){
-   const panel=hud.rolls585??=spawn({style:'display:none;',text:'',scroll:{}})
+   const panel=hud.rolls585??=spawnFx({style:'display:none;',text:'',scroll:{}})
    if(!globalThis.bfgBoxes.includes(panel))globalThis.bfgBoxes.push(panel)
    put(panel,'text',G.book585?.join('\n\n')||'No rolls yet.')
    put(panel,'style',PLATE+`position:absolute;z-index:94;top:10%;bottom:20%;left:calc(50% - ${w/2+10}px);width:${w}px;padding:16px;font:14px/1.5 Georgia;color:#fce2b1;white-space:pre-wrap;overflow-y:auto;background:#14121c`)
@@ -9167,11 +9211,11 @@ function battleMenu387(){
 }
 let quiet387=false
 function drawHud() {
-  if(!hud.fold236){hud.fold236=spawn({text:'',style:'display:none;',press:{}});globalThis.bfgBoxes.push(hud.fold236)}
+  if(!hud.fold236){hud.fold236=spawnFx({text:'',style:'display:none;',press:{}});globalThis.bfgBoxes.push(hud.fold236)}
   const fold=hud.fold236;put(fold,'style','display:none;');
   if(!hud.inspect){
     for(const key of ['inspect','defender','reaction']){
-      hud[key]=spawn({text:'',style:'display:none',...(key==='reaction'?{scroll:{}}:{press:{}})});
+      hud[key]=spawnFx({text:'',style:'display:none',...(key==='reaction'?{scroll:{}}:{press:{}})});
       globalThis.bfgBoxes.push(hud[key]);
     }
   }
@@ -9285,7 +9329,7 @@ function drawHud() {
     }
   } else put(hud.card, "style", "display: none;");
   setupPanels(phone);
-  if(!hud.pause205){hud.pause205=spawn({style:'display:none;',press:{}});globalThis.bfgBoxes.push(hud.pause205)}
+  if(!hud.pause205){hud.pause205=spawnFx({style:'display:none;',press:{}});globalThis.bfgBoxes.push(hud.pause205)}
   const vw=watching205();if(!G.auto||G.phase==='over'||G.phase==='scenario'){paused205=false;inspect205=null}
   put(hud.pause205,'style',vw?PLATE+`position:absolute;right:calc(env(safe-area-inset-right) + 9px);top:${phone?55:100}px;padding:10px;font:bold 13px Georgia;color:#ffdb90;z-index:23;`:'display:none;')
   if(vw&&globalThis.deckPress1046(hud.pause205)){paused205=!paused205;play('click',.6)}
@@ -9307,7 +9351,7 @@ function drawHud() {
   if (tb) {
     const nLow = G.ships.filter((q) => q.low && alive(q) && !q.fixed).length;
     put(hud.tbl, "text", phone ? (tbl==="low"?"◂ HIGH ORBIT":"LOW ORBIT ▸") : tbl === "low" ? `◂ MAIN TABLE · HIGH ORBIT${kb("V")}` : `LOW ORBIT TABLE ▸${nLow ? ` · ${nLow} ship${nLow > 1 ? "s" : ""}` : ""}${kb("V")}`);
-    put(hud.tbl, "style", phone ? `${BTN(true)} top:81px;right:12px;font-size:12px;` : `${BTN(phone)} bottom: calc(env(safe-area-inset-bottom) + ${phone ? 62 : 64}px); color: ${tbl === "low" ? "#9fd0ff" : "#ffd9a0"};`);
+    put(hud.tbl, "style", phone ? `${BTN(true)} top:81px;right:calc(env(safe-area-inset-right) + 12px);font-size:12px;` : `${BTN(phone)} bottom: calc(env(safe-area-inset-bottom) + ${phone ? 62 : 64}px); color: ${tbl === "low" ? "#9fd0ff" : "#ffd9a0"};`);
     if (globalThis.deckPress1046(hud.tbl) || KP("tbl")) { G.head=null; G.aim=false; setTbl(tbl === "low" ? "main" : "low"); }
   } else put(hud.tbl, "style", "display: none;");
   // the main button
@@ -9444,19 +9488,19 @@ function drawHud() {
   // the dice tray: the last roll, hits in sulfur yellow
   const n = G.dice.length, size = phone ? (n > 14 ? 13 : 18) : (n > 24 ? 18 : 26), age = clock - (G.log[0]?.at ?? 0);
   while(hud.dice.length<Math.min(40,G.dice?.length||0)){
-    const die=spawn({text:'',style:'display:none'});hud.dice.push(die);globalThis.bfgBoxes.push(die);
+    const die=spawnFx({text:'',style:'display:none'});hud.dice.push(die);globalThis.bfgBoxes.push(die);
   }
   hud.dice.forEach((b, i) => {
     const d = G.dice[i]; if (watch || G.phase==="over" || !d || age > 7 || phone&&(!G.busy||G.prompt)) { put(b, "style", "display: none;"); return; }
     put(b, "text", String(d.v));
     put(b, "style", `position: absolute; bottom: ${(phone ? 112 : 150)}px; left: calc(50% + ${(i - n / 2) * (size + 4)}px); width: ${size}px; height: ${size}px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font: 800 ${size * .6}px Georgia, serif; background: ${d.hit ? "#ffd23f" : "#3b2f42"}; color: ${d.hit ? "#2a1634" : "#a899b0"}; border: 2px solid ${d.lance ? "#ff7a2a" : "#1a1220"}; box-shadow: 0 2px 4px #000; pointer-events: none;`);
   });
-  hud.ap??=Array.from({length:3},()=>spawn({text:'',style:'display:none',press:{}}));for(const b of hud.ap)put(b,'style','display:none');
+  hud.ap??=Array.from({length:3},()=>spawnFx({text:'',style:'display:none',press:{}}));for(const b of hud.ap)put(b,'style','display:none');
   // keep results on one independent screen layer, even with many battle labels
   if(G.phase==='over'&&!RP&&!hud.endSheet){
    const style='display:none';put(hud.result,'style',style);put(hud.again,'style',style);
-   hud.result=spawn({text:'',style,press:{}});hud.again=spawn({text:'',style,press:{}});
-   hud.endSheet=spawn({style,children:[hud.result,hud.again]});globalThis.bfgBoxes.push(hud.endSheet);
+   hud.result=spawnFx({text:'',style,press:{}});hud.again=spawnFx({text:'',style,press:{}});
+   hud.endSheet=spawnFx({style,children:[hud.result,hud.again]});globalThis.bfgBoxes.push(hud.endSheet);
   }
   if(hud.endSheet)put(hud.endSheet,'style',G.phase==='over'&&!RP?'position:absolute;inset:0;z-index:7;pointer-events:none;':'display:none');
   if (G.phase === "over" && !RP) {
@@ -9587,7 +9631,7 @@ function recordFlight(){
 function replayFlight(A,B,k){
   const src=A.ord??[],dest=B.ord??[];
   if(RP.flightDest70!==B){RP.flightDest70=B;const index=new Map();for(const q of dest)if(!index.has(q.id))index.set(q.id,q);RP.flightIndex70=index}
-  while(RP.ord.length<src.length)RP.ord.push(spawn({label:true,text:'',style:'',at:[1,0,-40,0]}));
+  while(RP.ord.length<src.length)RP.ord.push(spawnFx({label:true,text:'',style:'',at:[1,0,-40,0]}));
   RP.ord.forEach((tag,i)=>{
     const a=src[i];if(!a){tag.at.y=-40;return;}
     const b=RP.flightIndex70.get(a.id)??a;
@@ -9630,24 +9674,24 @@ function watchFilm(f){
  const prior=REC;REC=project(f,G,CLASSES);startReplay();RP.prior=prior;RP.film=f;RP.relay67=f.layout67?charter67(f.layout67):null;RP.objects=scenery(f,spawnPiece,LO,HD);
  for(const t of G.terrain??[])for(const o of t.things??[])rpHide(o);rpHide(G.rift);
 }
-function clearFlash36(){for(let i=fx.length-1;i>=0;i--){const f=fx[i];if(f.t&&f.until-f.born<1000){destroy(f.t);fx.splice(i,1)}else if(!f.t&&!f.done&&f.born===undefined){cam.shake=0;fx.splice(i,1)}}}
+function clearFlash36(){for(let i=fx.length-1;i>=0;i--){const f=fx[i];if(f.t&&f.until-f.born<1000){destroyFx(f.t);fx.splice(i,1)}else if(!f.t&&!f.done&&f.born===undefined){cam.shake=0;fx.splice(i,1)}}}
 function machReplay112(show){if(!G?.machDown)return;for(const t of G.mach.things)t.at.y=show?-G.mach.r*.33:-45;for(const t of G.debris112||[])t.at.y=show?-45:.06}
 function startReplay() {
   if (!REC || REC.g !== G || REC.snaps.length < 2) return;
   clearFlash36();
   let lastTurn36=0;
   for(const q of REC.snaps){if(q.who==='DEPLOYMENT')q.turn=0;else if(q.who==='THE END')q.turn=lastTurn36;else lastTurn36=Math.max(lastTurn36,q.turn)}
-  const ghosts = REC.meta.map((m) => m ? spawn({ ...(m.yard===1||m.yard===2?{yards:m.yard}:draw253(m.cls,m.genes253,m.fit255)), label: true, at: [1, 0, -40, 0], size: m.size, rotation: [0, 0, 0] }) : null);
-  const tags = REC.meta.map((m) => m && !m.escort ? spawn({ label: true, text: "", at: [1, 0, -40, 0], style: TAG_STYLE(m.team, false) }) : null);
+  const ghosts = REC.meta.map((m) => m ? spawnFx({ ...(m.yard===1||m.yard===2?{yards:m.yard}:draw253(m.cls,m.genes253,m.fit255)), label: true, at: [1, 0, -40, 0], size: m.size, rotation: [0, 0, 0] }) : null);
+  const tags = REC.meta.map((m) => m && !m.escort ? spawnFx({ label: true, text: "", at: [1, 0, -40, 0], style: TAG_STYLE(m.team, false) }) : null);
   RP = { i: 0, k: 0, sp: 0, paused: false, ghosts, tags, ord:[], bl: [], hid: new Map(), log: [], banner: "", endAt: 0, tbl };
   setTbl("main"); play("click", .7);
 }
 function endReplay() {machReplay112(false);
   if (!RP) return;
   clearFlash36();
-  for (const t of RP.ghosts) if (t) destroy(t); for (const t of RP.tags) if (t) destroy(t); for (const t of RP.bl) destroy(t); for(const t of RP.ord??[])destroy(t);
+  for (const t of RP.ghosts) if (t) destroyFx(t); for (const t of RP.tags) if (t) destroyFx(t); for (const t of RP.bl) destroyFx(t); for(const t of RP.ord??[])destroyFx(t);
   for (const [t, y] of RP.hid) if (t.at) t.at.y = y;
-  if(RP.film){REC=RP.prior;for(const o of RP.objects??[])destroy(o);} const back=RP.tbl; RP=null;setTbl(back);
+  if(RP.film){REC=RP.prior;for(const o of RP.objects??[])destroyFx(o);} const back=RP.tbl; RP=null;setTbl(back);
 }
 function rpHide(t) { if (!t?.at) return; if (!RP.hid.has(t)) RP.hid.set(t, t.at.y); t.at.y = -40; }
 function rpTurnStart(dir) {   // forward: the next turn's first moment; back: this turn's start, or the turn before if already there
@@ -9723,7 +9767,7 @@ function replayFrame(dt0) {
     if (j < 40) marks.set([x, z, m.team + (m.base ?? BASE), F & 8 ? 0 : 3], (8 + j) * 4);
   });
   gpu.writeBuffer(marks);
-  const nb = A.blasts.length / 2; while (RP.bl.length < nb) RP.bl.push(spawn({ glowball: 2.2, label: true, at: [1, 0, -40, 0], size: [BM * 2, .03, BM * 2], color: [.75, .19, 45], rotation: [0, 0, 0] }));
+  const nb = A.blasts.length / 2; while (RP.bl.length < nb) RP.bl.push(spawnFx({ glowball: 2.2, label: true, at: [1, 0, -40, 0], size: [BM * 2, .03, BM * 2], color: [.75, .19, 45], rotation: [0, 0, 0] }));
   RP.bl.forEach((t, i) => { if (i < nb) { t.at.x = A.blasts[i * 2]; t.at.z = A.blasts[i * 2 + 1]; t.at.y = .05; t.glowball = 1.8 + .6 * Math.sin(clock * 6 + i); } else t.at.y = -40; });
   RP.log = A.who==='THE END'?[{line:RP.film?.result||(!RP.film&&G.result)||'Battle over',sub:RP.film?(RP.film.score36||RP.film.match||''):(G.resultSub||'')}]:A.log; const lastTurn = S[last].turn;
   if(!RP.film&&G.machDown)machReplay112(A.who!=='THE END');
@@ -9778,7 +9822,7 @@ function deckFrame1046(keys){
   const on=G&&!G.academy586?.early&&!RP&&!G.prompt&&/^(move|shoot|enemy|ordnance|deploy|end)$/.test(G.phase)&&!G.clear207&&!G.auto
   if(!on)deckOpen1046=false
   const w=Math.min(310,canvas.width-64),dy=Math.min(46,(canvas.height-195)/8),x=8
-  const key=(i,title,style)=>{const t=thumb217[i]??=spawn({text:'',style:'display:none',press:{}});put(t,'text',title);put(t,'style',PLATE+'position:absolute;z-index:69;color:#ffdc98;background:#1a1327fa;text-align:center;overflow:hidden;font:bold 12px Georgia;display:flex;align-items:center;justify-content:center;'+style);return t.press.pressed}
+  const key=(i,title,style)=>{const t=thumb217[i]??=spawnFx({text:'',style:'display:none',press:{}});put(t,'text',title);put(t,'style',PLATE+'position:absolute;z-index:69;color:#ffdc98;background:#1a1327fa;text-align:center;overflow:hidden;font:bold 12px Georgia;display:flex;align-items:center;justify-content:center;'+style);return t.press.pressed}
   for(const t of thumb217)if(t)put(t,'style','display:none;')
   if(on&&!deckOpen1046&&key(0,'ACTIONS',canvas.width>=700?'left:calc(env(safe-area-inset-left) + 8px);top:82px;width:69px;height:38px;':'left:calc(env(safe-area-inset-left) + 187px);top:82px;width:69px;height:38px;')){deckOpen1046=!deckOpen1046;deckPage1046=0;play('click',.5)}
   if(deckOpen1046){if(!G.busy&&/^(move|shoot)$/.test(G.phase)&&key(11,"NEXT SHIP",`left:${x}px;bottom:calc(env(safe-area-inset-bottom) + 26px);width:${w}px;height:42px;`)){deckOpen1046=false;keyNext()}
@@ -9797,7 +9841,7 @@ function deckFrame1046(keys){
   const pages=Math.max(1,Math.ceil(options.length/10));
   deckPage1046=(deckPage1046+Number(keys?.more.pressed||false)-Number(keys?.prior.pressed||false)+pages)%pages;
   const rows=options.slice(deckPage1046*10,deckPage1046*10+10);
-  if(!deckUI1046)deckUI1046=spawn({text:'',style:'display:none'});
+  if(!deckUI1046)deckUI1046=spawnFx({text:'',style:'display:none'});
   const narrow1046=canvas.width<600;
   const labels=rows.map((b,i)=>`${binding(['o1','o2','o3','o4','o5','o6','aux0','aux1','aux2','aux3'][i])}   ${b.text.trim().replace(/\s+/g,' ').slice(0,narrow1046?Math.max(16,Math.floor((canvas.width-100)/7.4)-4):49)}`);
   const text=`ORDERS ${deckPage1046+1}/${pages}  ${binding('prior')}/${binding('more')}  ${binding('deck')} close\n`+labels.join('\n');
@@ -9845,20 +9889,20 @@ const frame = (now, dt) => {
   const frozen205=G?.prompt?.exit225||paused205&&watching205();dt = frozen205?0:Math.min(dt, .1) * (G?.auto||enemy229(G) ? (G.speed ?? 1) : 1); clock += dt;
   if (globalThis.bfgBuild !== BUILD) { globalThis.bfgBuild = BUILD; view = null; }
   if (!view) {
-    for (const k of ["board", "label", "style"]) for (const t of having(k)) destroy(t);
-    for (const b of globalThis.bfgBoxes ?? []) destroy(b); globalThis.bfgBoxes = []; G = null;
-    view = [...having("view")].find(t=>t.camera!=null) || spawn({ view: true, camera: fov, at: [1, 0, 10, 10], rotation: [tilt, 0, 0] });
-    board = spawn({ board: true, at: [1, 0, 0, 0], size: [80, .01, 80] });
+    for (const k of ["board", "label", "style"]) for (const t of having(k)) destroyFx(t);
+    for (const b of globalThis.bfgBoxes ?? []) destroyFx(b); globalThis.bfgBoxes = []; G = null;
+    view = [...having("view")].find(t=>t.camera!=null) || spawnFx({ view: true, camera: fov, at: [1, 0, 10, 10], rotation: [tilt, 0, 0] });
+    board = spawnFx({ board: true, at: [1, 0, 0, 0], size: [80, .01, 80] });
   }
-  for (const t of having("view")) if (t !== view) destroy(t);
-  for (const t of having("board")) if (t !== board) destroy(t);
+  for (const t of having("view")) if (t !== view) destroyFx(t);
+  for (const t of having("board")) if (t !== board) destroyFx(t);
   if (!G) { newGame(); hud = makeHud(); }
   else if (G.deal !== DEAL) newGame();
-  if (hud?.v !== 67 || hud.defs63!==UPS || hud.rules63!==SCENS || hud.cmd63!==ORDERS) { for (const b of globalThis.bfgBoxes ?? []) destroy(b); globalThis.bfgBoxes = []; hud = makeHud(); }
+  if (hud?.v !== 67 || hud.defs63!==UPS || hud.rules63!==SCENS || hud.cmd63!==ORDERS) { for (const b of globalThis.bfgBoxes ?? []) destroyFx(b); globalThis.bfgBoxes = []; hud = makeHud(); }
   if (!music) { try { music = sound("cdn/music-grim-gothic-cathedral-organ-and-choir-war-drums-loop.mp3", undefined, { loop: true, group: "music", gain: .35 }); } catch (e) { music = 1; } }
   // timers
   for (let i = waits.length - 1; i >= 0; i--) if (!frozen205&&clock >= waits[i].at) { const w = waits[i]; waits.splice(i, 1); w.res(); }
-  for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; const k = f.born !== undefined ? Math.min(1, (clock - f.born) / (f.until - f.born)) : 0; if (clock >= f.until) { if (f.t) destroy(f.t); else f.step(1, f); f.done?.(); fx.splice(i, 1); } else f.step(k, f); }
+  for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; const k = f.born !== undefined ? Math.min(1, (clock - f.born) / (f.until - f.born)) : 0; if (clock >= f.until) { if (f.t) destroyFx(f.t); else f.step(1, f); f.done?.(); fx.splice(i, 1); } else f.step(k, f); }
   // the rift tears open over the far edge, stays open while Chaos deploys out of it, and shuts after
   const BN = globalThis.bfgBench; if (BN && !BN.done && G.phase === "over") newGame(); if (BN && G.phase === "scenario" && G.scenGo) { G.scen = BN.scen ?? "fleet"; G.auto = true; G.atk = globalThis.bfgAtk ?? 1; G.scenGo(); }
   if(G.phase==="intro"&&G.introT>.75&&!hud.scBtn.length)hud.menu119?.();
@@ -9867,7 +9911,7 @@ const frame = (now, dt) => {
   if (G.rift) {
     const age = clock - G.riftBorn, ring = clamp((age - .5) / 1.5, 0, 1), shut = G.riftShut ? clamp((clock - G.riftShut) / 1.2, 0, 1) : 0;
     const sz = 2.4 * (1 - Math.pow(1 - ring, 3)) * (1 - shut) + .001; G.rift.size.x = G.rift.size.z = sz; G.rift.size.y = sz; G.rift.rotation.y = yaw;
-    if (shut >= 1) { destroy(G.rift); G.rift = null; }
+    if (shut >= 1) { destroyFx(G.rift); G.rift = null; }
   }
   // ships ride their stands, bobbing; a ship just deployed flies in to its place
   for (const s of G.ships) {
@@ -9931,7 +9975,7 @@ const frame = (now, dt) => {
   }
   // the keyboard: the player's own keys (keys.js), each press used once a frame
   kUsed = {}; K = null;
-  if (me && (!keyThing || keyThing.keys === undefined)) { for (const t of having("keys")) destroy(t); keyThing = spawn({ keys: {}, player: me }); }
+  if (me && (!keyThing || keyThing.keys === undefined)) { for (const t of having("keys")) destroyFx(t); keyThing = spawnFx({ keys: {}, player: me }); }
   else if (keyThing?.keys) K = apply181(keyThing.keys);
   deckFrame1046(K);
   if (K) {
@@ -9999,14 +10043,14 @@ on("frame", frame);
 
 // ---- PLANETARY ASSAULT (14_scenarios.md) and LOW ORBIT (00_core s.39, "Low Orbit" / "Fighting in Low Orbit")
 // The low-orbit table is a strip beside the main one, past its +x short edge (the planet's side): 45cm from its entry
-// edge (LO.x0) to the planet edge (LO.x1), 80cm long. Ships there carry s.low; nothing fires between the two tables.
+// edge (LO.x0) to the planet edge (LO.x1), 120cm long. Ships there carry s.low; nothing fires between the two tables.
 const LO = { x0: HW + 7, x1: HW + 7 + 4.5 };   // far off the main table: the camera shows one table at a time
 const XMAX = () => TBL_HW();
 const AP_NEED = 10, ASSAULT_R = 30;   // XR 14_scenarios.md: assault from within 30cm of the planet edge
 const lowHeld = (s) => (!!s.low && isAI(s.team)) || (!!s.upT && s.upT === `${G.turn}:${s.team}`);
 const apText = () => `ASSAULT POINTS ${G.ap ?? 0} / ${AP_NEED}`;
 function apBox() {
-  if (!G.apBox) { G.apBox = spawn({ label: true, text: "", style: "position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); padding: 4px 12px; border-radius: 8px; background: rgba(20,12,6,.85); border: 1px solid #c8913a; color: #ffd23f; font: 700 13px Georgia, serif; letter-spacing: 1px; white-space: nowrap; pointer-events: none;" }); }
+  if (!G.apBox) { G.apBox = spawnFx({ label: true, text: "", style: "position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); padding: 4px 12px; border-radius: 8px; background: rgba(20,12,6,.85); border: 1px solid #c8913a; color: #ffd23f; font: 700 13px Georgia, serif; letter-spacing: 1px; white-space: nowrap; pointer-events: none;" }); }
   G.apBox.text = canvas.width<700 ? "" : apText();
   if(canvas.width<700)G.apBox.style="display:none;";
 }
@@ -10219,19 +10263,19 @@ async function assaultPlanet() {if(G.iy)G.apZone='Primary Biosphere';
     if (G.ter) G.ter.zone = ZONES.indexOf(G.apZone);
   }
   const v = d6(), size = v === 1 ? "small" : v === 6 ? "large" : "medium", P = makePiece("planet", size);
-  for (const T of [...G.terrain]) if (T.x > HW - 2 * P.r - 1.4 || (isPlanet(T) && Math.hypot(T.x - (HW - P.r - .25), T.z) < T.r + P.r + 1)) { for (const t of T.things ?? []) destroy(t); G.terrain.splice(G.terrain.indexOf(T), 1); }
+  for (const T of [...G.terrain]) if (T.x > HW - 2 * P.r - 1.4 || (isPlanet(T) && Math.hypot(T.x - (HW - P.r - .25), T.z) < T.r + P.r + 1)) { for (const t of T.things ?? []) destroyFx(t); G.terrain.splice(G.terrain.indexOf(T), 1); }
   let T;
   if(G.target278==='ork'&&DEF()===1){const F=G.fleets[1],u=musterUnit(F,1,{name:'Pirate base',ships:[['levi96','Pirate base']]}),s=u.ships[0];G.pirate326=s;
    const x=HW-P.r-.25;placeUnit(u,{spots:[{s,x,z:0}],yaw:Y_LEFT,div:0});T={...P,x,z:0,r:s.base,well:.5,things:[],pirate326:true};
    const free=Math.max(0,LIMIT_(1)-(F.total294||0));G.defPts=Math.max(0,G.defPts-Math.min(333,free)+Math.max(0,free-610));G.fleetDef296=Math.max(0,free-610);
    say('Ork pirate base · 610 pts','Destroy the Space Hulk or make close passes in low orbit');
   }else T = addPiece(P, HW - P.r - .25, 0); T.assault = true; G.apl = T; G.ap = 0;
-  const lt = spawn({ lowtable: true, label: true, at: [1, (LO.x0 + LO.x1 + .8) / 2, -.02, 0], size: [LO.x1 - LO.x0 + .8, .01, HD * 2] });
+  const lt = spawnFx({ lowtable: true, label: true, at: [1, (LO.x0 + LO.x1 + .8) / 2, -.02, 0], size: [LO.x1 - LO.x0 + .8, .01, HD * 2] });
   (T.things ??= []).push(lt);
-  (T.things ??= []).push(spawn({ label: true, text: G.pirate326?"CLOSE PASS · PIRATE BASE":"LOW ORBIT TABLE", at: [1, (LO.x0 + LO.x1) / 2, .02, -HD - .3], style: "font: 800 26px Georgia, serif; color: #ffd9a0; letter-spacing: .2em; text-shadow: 0 2px 6px #000; pointer-events: none; white-space: nowrap;" }));
+  (T.things ??= []).push(spawnFx({ label: true, text: G.pirate326?"CLOSE PASS · PIRATE BASE":"LOW ORBIT TABLE", at: [1, (LO.x0 + LO.x1) / 2, .02, -HD - .3], style: "font: 800 26px Georgia, serif; color: #ffd9a0; letter-spacing: .2em; text-shadow: 0 2px 6px #000; pointer-events: none; white-space: nowrap;" }));
   say(`The world under siege: a ${size} planet (D6 ${v})`, `low orbit: the strip past its edge · fall ${size === "small" ? 5 : size === "large" ? 10 : 8}cm a turn`);
   await sleep(1.2);
-  if(!G.iy)await defenceShop();else {say('Iyanden','Two fortresses · Spear of Light');spawn({label:true,at:[1,T.x,T.r+.2,T.z],text:'IYANDEN',style:TAG_STYLE(0,false)})}
+  if(!G.iy)await defenceShop();else {say('Iyanden','Two fortresses · Spear of Light');spawnFx({label:true,at:[1,T.x,T.r+.2,T.z],text:'IYANDEN',style:TAG_STYLE(0,false)})}
 }
 async function assaultSetup() {
  if(G.iy)for(const u of G.units)if(u.team===DEF()&&u.web138)u.reserve=u.gate138=true;
@@ -10289,16 +10333,16 @@ function lowMove(s, x, z) {
 }
 const faceTo = (s, t) => Math.atan2(-(t.x - s.x), -(t.z - s.z));
 async function landOrBurn(s, voluntary) {
- if(s.cls==='kroot2530'){if(s.landed)return;s.landed=s.disengaged=s.off=true;s.order=null;if(s.thing){destroy(s.thing);s.thing=null}if(s.tag)s.tag.text='';const gain=s.team===ATK()&&G.scen==='assault'?ap138(3):0;if(gain)apBox();say(s.name+' landed',gain?'+3 assault points':'Disengaged');return}
+ if(s.cls==='kroot2530'){if(s.landed)return;s.landed=s.disengaged=s.off=true;s.order=null;if(s.thing){destroyFx(s.thing);s.thing=null}if(s.tag)s.tag.text='';const gain=s.team===ATK()&&G.scen==='assault'?ap138(3):0;if(gain)apBox();say(s.name+' landed',gain?'+3 assault points':'Disengaged');return}
  if(G.iy&&voluntary&&s.team===DEF()&&!s.escort){s.forge138=G.turn+1;s.x=LO.x1-s.base;reload46(s);s.moved=true;say(s.name+' · docked','Iyanden forges · +4 repair dice');return}
 
   if (voluntary && (s.escort || s.transport)) {
-    s.off = true; s.disengaged = true; s.landed = true; s.order = null; if (s.thing) { destroy(s.thing); s.thing = null; } s.tag.text = "";
+    s.off = true; s.disengaged = true; s.landed = true; s.order = null; if (s.thing) { destroyFx(s.thing); s.thing = null; } s.tag.text = "";
     if (s.team === ATK() && s.transport) { const added=ap138(2*s.transport); apBox(); say(`${s.name} LANDS its troops`, `+${added} assault points · ${apText()}`); }
     else say(`${s.name} lands on the planet`, "out of the battle (disengaged)");
   } else {
     burst(s.x, s.z, [.85, .2, 45], .5, 10); play("boom", .8, .8);
-    s.dead = true; lose79(s); s.hp = 0; s.hulk = null; s.gone = true; s.order = null; if (s.thing) { destroy(s.thing); s.thing = null; } s.tag.text = "";
+    s.dead = true; lose79(s); s.hp = 0; s.hulk = null; s.gone = true; s.order = null; if (s.thing) { destroyFx(s.thing); s.thing = null; } s.tag.text = "";
     say(`${s.name} falls burning into the atmosphere`, "off the planet edge: destroyed");
   }
   await sleep(.9);
@@ -10432,7 +10476,7 @@ function mineVP514(team){const owner=1-team;const paid=G.mineLedger514?.[owner]?
 function orbitalMine(team,x,z,kind,bought=false){
   const phage=kind==='phage'||kind==='spores', seed=kind==='seeds'||kind==='seed';
   const name=kind==='daemon'?'DAEMON':phage?'PHAGE':seed?'DEATHSEED':'MINE';
-  (G.mines??=[]).push({team,x,z,kind,phage,bought,body:spawn({label:true,glowball:3,at:[1,x,SHIP_Y,z],size:[.1,.1,.1],color:[.8,.23,phage?315:seed?145:30]}),tag:spawn({label:true,text:'✦ '+name,at:[1,x,.3,z],style:`color:${phage?'#ffa5ff':seed?'#8affb0':'#ff9966'};font:bold 11px Georgia;pointer-events:none`})});
+  (G.mines??=[]).push({team,x,z,kind,phage,bought,body:spawnFx({label:true,glowball:3,at:[1,x,SHIP_Y,z],size:[.1,.1,.1],color:[.8,.23,phage?315:seed?145:30]}),tag:spawnFx({label:true,text:'✦ '+name,at:[1,x,.3,z],style:`color:${phage?'#ffa5ff':seed?'#8affb0':'#ff9966'};font:bold 11px Georgia;pointer-events:none`})});
   if(bought){G.boughtMines=(G.boughtMines||0)+1;(G.mineLedger514??=[0,0])[team]++}
 }
 function layMinefield(team, k, of,kind='mines') {
@@ -10446,8 +10490,8 @@ function layMinefield(team, k, of,kind='mines') {
    x=a;z=b;break
   }
   const T = G.scen==='pelu'?addPiece(M,k<2?-6:6,k%2?-3:3):addPiece(M, x, z); T.mines = team; T.mineKind=kind; T.phage=kind==="spores";
-  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, rr = .6 + (i % 2) * .3; T.things.push(spawn({ glowball: 3, label: true, at: [1, T.x + Math.cos(a) * T.a * rr, SHIP_Y, T.z + Math.sin(a) * T.b * rr], size: [.035, .035, .035], color: [.6, .24, 25] })); }
-  T.things.push(spawn({ label: true, text: T.phage?"SPORE FIELD":kind==="seeds"?"DEATHSEEDS":"MINEFIELD", at: [1, T.x, .25, T.z - T.b - .12], style: "font: 800 12px Georgia, serif; color: #ff9a7a; letter-spacing: .15em; text-shadow: 0 1px 3px #000; pointer-events: none; white-space: nowrap;" }));
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, rr = .6 + (i % 2) * .3; T.things.push(spawnFx({ glowball: 3, label: true, at: [1, T.x + Math.cos(a) * T.a * rr, SHIP_Y, T.z + Math.sin(a) * T.b * rr], size: [.035, .035, .035], color: [.6, .24, 25] })); }
+  T.things.push(spawnFx({ label: true, text: T.phage?"SPORE FIELD":kind==="seeds"?"DEATHSEEDS":"MINEFIELD", at: [1, T.x, .25, T.z - T.b - .12], style: "font: 800 12px Georgia, serif; color: #ff9a7a; letter-spacing: .15em; text-shadow: 0 1px 3px #000; pointer-events: none; white-space: nowrap;" }));
   return T;
 }
 async function mineStrike(t,why,source){

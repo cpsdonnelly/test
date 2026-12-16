@@ -1,0 +1,55 @@
+{
+ "code": "90001",
+ "title": "Looting the Hulk: Race for the Hulk (Option A)",
+ "id": "wr-looting-hulk-race",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 32,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-race.md",
+ "source": "Warp Rift 28 (Drifting Hulks article) · PDF p. 18",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Hulk"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  40.0
+ ],
+ "diagram": [
+  "Fleet I",
+  "40 cm",
+  "Hulk",
+  "40 cm",
+  "Fleet II"
+ ],
+ "notes": "Two opposite directions only; the rule does not identify the nearest ship or centre as the 40 cm reference. No mat size assumed.",
+ "sourceRules": {
+  "Forces": "Any size fleet, both fleets of equal points. Best with Imperial, Chaos and Ork fleets; Tyranids and Tau are suggested as possible.",
+  "Battlezone and set-up": "- Table size not stated. The hulk is in the centre of the table on a \"two penny\" base (a 2p coin).\n- Both fleets set up 40cm from the hulk on opposite sides of the table.\n- No diagram.",
+  "First turn": "Not stated.",
+  "Special rules": "- Boarding the hulk: a normal boarding action with no crew fight (the crew are dead). While boarding the ship cannot fire or move.\n- Salvage: roll a D6 in the end phase; first piece 5+. After finding a piece, announce whether to leave or search for more; if searching roll again next end phase. After the second piece, the chance of finding no more is a 1 (roll a D6, 1 = no more); after the third, 1-2; after the fourth, 1-3; and so on. After a failed roll the requirement drops to 4+, then 3+, then 2+; a find resets it to 5+. Tech is held on the boarding ship (use markers).\n- Second boarder: if one side has boarded and the other boards, they can only board the hulk, not the boarding ship. A boarding action is resolved as normal with only race-specific modifiers; the loser's ship becomes a drifting hulk and its tech goes to the victor. Boarding crews cannot roll for tech in the turns they fight boarding actions.\n- Towing: a cruiser-sized or larger ship moves into base contact and declares it is towing; it moves 10cm per movement phase and otherwise moves as normal, with the hulk's base in contact. If the towing ship is destroyed the hulk keeps moving at its last speed and direction (in the movement phase of the previous towing ship) until boarded or towed again. If the hulk leaves the table, it and its tech are lost.\n- The hulk is a cruiser with 8 hits, 5+ armour, shields equal to the boarding or towing ship (none if no ship in contact); critical hits do nothing, no catastrophic damage roll.",
+  "Game length and end": "Not stated (\"as normal\").",
+  "Victory conditions": "VPs as normal plus 50 per piece of recovered tech (the ship carrying it must disengage or leave the table edge); D6 x 75 points for towing the hulk off the table; boarding and defeating a ship with tech transfers its tech; tech in a destroyed ship is lost.",
+  "Unclear text": "- Table size, first turn, and game length are not given.\n- \"Set up 40cm from the hulk\": reading: measured from the hulk to the nearest ship.\n- Failure sequence: \"after finding a second piece of tech roll a D6, on a 1 there is no more to be found\": reading: it is the chance of finding more (4+ to find... ) per the text, the chance of \"no more\" is 1, then 1-2, then 1-3. The interplay of this roll with the 5+/4+/3+/2+ find roll is not fully clear; the text says \"if you fail to find a tech the first end phase you board it is 4+ next time\". Reading: first roll to find is 5+ (reset after each find); no-more rolls are made after each find from the second piece on.\n- \"Two penny\" is a pre-decimal British-style or US 2-cent description; reading: a small coin as a base, size not stated.\n- \"Equivalent shields to the ship boarding or towing it\": reading: the hulk has the same number of shields as that ship.\n- Whether disengaging by leadership test is allowed in Option A (it is not allowed in Option B)."
+ },
+ "roster": "any (the source names Imperial, Chaos and Ork as the main races for realism)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true
+}

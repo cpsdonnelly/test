@@ -1,0 +1,52 @@
+{
+ "code": "60211",
+ "title": "Planetary Assault (Third Scenario of the Black Star Express set)",
+ "id": "wr-planetary-assault-spreading-war",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 85,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-planetary-assault-spreading-war.md",
+ "source": "Warp Rift 29 (The Spreading War pt.2, third entry) · PDF p. 21-22",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 World",
+  "c 90 60 30 -",
+  "v 0 0 120 In",
+  "v 180 0 120 In"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  30.0
+ ],
+ "diagram": null,
+ "notes": "Planet table. Start within 20 cm of rim; choose either short entry for Navy.",
+ "sourceRules": {
+  "Forces": "- Imperial: 2,000 points of warships; 5 transports (cargo/troop) at no points cost. Up to four ships may be launch capable, to a maximum of 16 launch bay markers of capacity; specialised carrier cruisers allowed within that limit. Assault Ships (see Special rules) count against the 16 limit. Assault boats cost +5 points per bay.\n- Renegade/Rebel: 1,200 points of warships; 2 airfields (ground weapons, see Special rules). One warship may be launch capable. 12 ordnance markers available from the airfields from turn three.\n- No Renegade space stations or orbital defences.",
+  "Battlezone and set-up": "- Battle table set up as Armada page 150 (planet table).\n- Renegade and Rebel ships start in orbit within 20cm of the planet rim.\n- Imperial forces enter on turn one from either short table edge.\n- No deployment diagram.",
+  "First turn": "Imperial forces enter on turn one. Who moves first is not stated.",
+  "Special rules": "- Each Renegade ship must pass a leadership test (unmodified by leader re-rolls, each ship on its own) to begin moving and fighting.\n- Renegade ordnance from the airfields: 12 markers from turn three; bombers, fighters and assault boats are available every other turn.\n- Airfields: two, each defended by ground weapons of strength 2 lances at 30cm range. Imperial ships must be in low orbit (within 30cm of the airbase weapons) to attack them. Each is destroyed by 4 hits against armour 6 with one shield. Once both are destroyed, no further ordnance can be launched; the bases can still launch while under attack. If one base is destroyed, half the ordnance is unavailable immediately (strength now \"6\" ordnance).\n- Capture Rules as in \"Down the Slot, pt. 2\". Imperial ships brought assault boats to seize damaged enemy ships and to land troops.\n- Assault Ship: any model with launch bays (cargo ship size to cruiser size) with only port and starboard launch bays and no weapons batteries or lances on the sides. Same points cost as the carrier version plus assault boats (+5 points per bay). Cannot carry fighters or bombers. Must be identified to opponents.\n- Designed for use with 40k or Epic games: Rollins has 4,000 40k points of troops and equipment (or Epic equivalent).",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "- The Renegade objective is escape. Double victory points are earned for each rebel warship escaping off any table edge.\n- Imperial: destroy the Renegade fleet and, where possible, capture enemy warships.\n- Preferred scorekeeping: swap sides and compare points scored.",
+  "Unclear text": "- The \"5 Transports\" line appears twice in the Imperial forces; reading: one set of five, the second a duplicate printing.\n- Transports: their role, movement and how they count for victory are not stated. \"Land troops to support Imperial ground forces\" has no mechanism given beyond subduing the airfields.\n- \"Strength now '6' ordnance\" after one base is destroyed: unclear whether it means the remaining base launches 6 markers.\n- \"Double victory points ... for each rebel warship to escape\": it is unclear whether \"rebel\" means all Renegade ships.\n- Game length and who goes first are not given. The Armada p.150 set-up is not reproduced.\n- Whether a captured ship's points count for the Imperial player is covered only by the earlier scenario (\"as if destroyed\")."
+ },
+ "roster": "Imperial vs Renegade/Rebel (planet with airfields)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "602",
+ "manual": true
+}

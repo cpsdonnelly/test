@@ -1,0 +1,50 @@
+{
+ "code": "90061",
+ "title": "Down the Slot, pt. 2: Through the Wrecking Yard!",
+ "id": "wr-down-the-slot-2-wrecking-yard",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 69,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot-2-wrecking-yard.md",
+ "source": "Warp Rift 29 (The Spreading War pt.2, third entry) · PDF p. 20-21",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 In",
+  "o 160 60 Jump",
+  "h 12 60 145 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0
+ ],
+ "diagram": null,
+ "notes": "Gauntlet terrain; jump point 20 cm inside far edge.",
+ "sourceRules": {
+  "Forces": "- Imperial: 12 bombers, 8 torpedo bombers, 8 fighters (ordnance); 1 Sword escort (communications ship); unlimited assault boats (see Capture Rule).\n- Renegade: 1 heavy cruiser (may or may not be \"Launce Capable\" as printed, reading: launch capable), 1 cruiser (not launch capable), 6 Iconoclast escorts.",
+  "Battlezone and set-up": "As \"Down the 'Slot'\": Armada p.136 table, Renegades traverse the table to the jump point 20cm from the far short edge. No diagram.",
+  "First turn": "As \"Down the 'Slot'\" (not stated there).",
+  "Special rules": "- Assault boats: after the first Imperial turn, bombers or torpedo bombers may be replaced by assault boats when replacement ordnance enters; they still enter only in groups of four markers.\n- Capture Rule: each assault boat has one crew point, used in the Blue Rulebook boarding action formula. Successful attack points remove crew points from the target warship instead of hull or hit points. If more crew points are lost than the ship had hit points remaining, the assault crew gains control of the warship. If the warship inflicts hits on the attackers, that number of attacking crew points is removed. If all the attackers are casualties, the ship fights normally. A critical hit rolled in the boarding results takes effect as usual. If 50% of the ship's crew is lost, the ship is crippled for the rest of the battle. Newly captured warships cannot attack; they may only manoeuvre within their damage limits and escape.\n- The Imperial player may capture nearly destroyed, crippled enemy cruisers.",
+  "Game length and end": "Not stated (as \"Down the 'Slot'\").",
+  "Victory conditions": "Captured ships count victory points as if destroyed for the capturing player. Destroyed Iconoclasts are worth an extra 25 victory points. Swap sides and replay, with or without special torpedoes, then compare scores.",
+  "Unclear text": "- The Capture Rule text is hard to follow: \"Likewise, if the attacked warship instead inflicted hits on the attackers...\" and how the boarding formula is applied for attackers with no ship are left to the Blue Rulebook boarding rules.\n- \"Launce Capable\" for the heavy cruiser: reading \"launch capable\" (printed \"Launce\"; lance capability would be meaningless here).\n- The text says assault boats may substitute for \"bombers, or torpedo bombers\" only, though the Planetary Assault scenario says fighters, bombers and assault boats; whether fighters may be replaced here is not stated.\n- Whether a captured ship's victory points are scored when captured or only at game end is not stated.\n- Whether the 50% crew loss uses the ship's remaining hit points as its crew total is not stated."
+ },
+ "roster": "Imperial vs Renegade/Rebel",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true
+}

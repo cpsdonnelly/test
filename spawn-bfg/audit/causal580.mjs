@@ -4,14 +4,14 @@ import {createReadStream,readdirSync} from 'node:fs'
 import {createGunzip} from 'node:zlib'
 import {createInterface} from 'node:readline'
 import assert from 'node:assert/strict'
-assert.equal(VERSION,10)
+assert.equal(VERSION,11)
 let games=0,rows=0,changed=0,affected=0,mixed=0
 const byScenario={}
 for(const name of readdirSync(process.argv[2]).filter(n=>n.endsWith('.ndjson.gz')).sort()){
  const records=createInterface({input:createReadStream(process.argv[2]+'/'+name).pipe(createGunzip()),crlfDelay:Infinity})
  for await(const line of records){
   if(!line.trim())continue
-  const r=JSON.parse(line);assert.equal(r.rules,27);assert.equal(r.bench,575)
+  const r=JSON.parse(line);assert.equal(r.rules,28);assert.equal(r.bench,575)
   if(!r.snaps.length)continue
   const first=r.snaps[0],pts=openingPoints(r),dyn=['pelu','hidden'].includes(r.scen)
   assert(pts[0]+pts[1]>0);if(dyn)assert.equal(pts[first.g.atk],0)

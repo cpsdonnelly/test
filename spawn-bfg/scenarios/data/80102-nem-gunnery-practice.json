@@ -1,0 +1,66 @@
+{
+ "code": "80102",
+ "title": "Gunnery Practice",
+ "id": "nem-gunnery-practice",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 31,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md",
+ "source": "Book of Nemesis · printed p.57 (PDF p.59)",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "o 60 60 Cruiser",
+  "o 6 0 1",
+  "o 18 0 2",
+  "o 30 0 3",
+  "o 42 0 4",
+  "o 54 0 5",
+  "o 66 0 6",
+  "o 78 0 7",
+  "o 90 0 8",
+  "o 102 0 9",
+  "o 114 0 10"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  120.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-gunnery-practice.png",
+   "state": "no scale",
+   "cm": []
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "One cruiser with the lowest Ld possible in your fleet; asteroids represented by small stones or similar. This is a solo scenario.",
+  "Battlezone and set-up": "- No celestial phenomena. Table about 120cm x 120cm.\n- Nominate the asteroids' entry edge and divide it into 10 equal entry zones. Place the cruiser in the middle of the table and roll a scatter dice for its facing.\n- Diagram: the asteroid entry edge along the top, labelled \"Asteroids' Entry Edge (divide it into 10 equal parts)\"; an arrow marked \"Asteroids' moving direction\" runs down the page; \"Your ship\" is at the centre, pointing left.",
+  "First turn": "Not stated (solo scenario).",
+  "Special rules": "- At the beginning of your turn roll 2D6: that many asteroids enter from the entry edge. Roll a D10 per asteroid for its entry zone, and a D6 per asteroid for its hits (noted with a small die).\n- Move every asteroid on the table 4D6 towards the opposite table edge.\n- If an asteroid passes your ship you must avoid it as in a normal asteroid field, with -1 Ld.\n- You may (or ought to) shoot at asteroids in your shooting phase as normal. Asteroids have armour 6, no turrets or shields.\n- D3 blast markers are placed when an asteroid is destroyed.\n- Campaign: Renown loss of 1 if the training is not finished (won), 2 if the cruiser is damaged, 4 if crippled, 7 if destroyed. Completing it allows a normal crew promotion roll; only green crews may train.",
+  "Game length and end": "Six complete turns, or until the cruiser is destroyed.",
+  "Victory conditions": "Win if the cruiser is on the table and undamaged at the end of turn 6 and at least one asteroid has been destroyed.",
+  "Diagram": "- Image: diagrams/nem-gunnery-practice.png (PDF page 59, landscape page; printed page 57).\n- Orientation: as printed, the asteroids' entry edge is at the top. The picture is square. No table size printed.\n- Label at the top centre: \"Asteroids' Entry Egde (divide it into 10 equal parts)\" (sic, \"Egde\"). The 10 divisions are not drawn.\n- A vertical white dashed arrow near the right (about 75% across), pointing down, with the rotated label \"Asteroids' moving direction\".\n- \"Your ship\": a small ship icon with the label beneath, at the centre of the square. The icon appears to point right (uncertain).\n- Black background with faint stars. No other callouts, legend or caption.",
+  "Unclear text": "- Earlier note read the ship as pointing left; the icon looks to point right (uncertain). The text sets the facing by scatter dice, so the picture's facing is illustrative only.\n\n- 10 entry zones: whether a D10 result of 10 or 0 is zone 10; not stated.\n- Where an asteroid that has 0 hits left is removed; what \"number of asteroid's hits\" does when an asteroid passes a ship (reading: hits it would deal in the asteroid field test).\n- \"Passes your ship\" is not defined (reading: moves over it or through its base).\n- Asteroids that reach the opposite edge: removal not stated (reading: removed).\n- Whether the cruiser moves and in what way it avoids asteroids (reading: as for an asteroid field).\n- Whether asteroids' hits are the damage inflicted on the cruiser or the damage needed to destroy it."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "801",
+ "manual": true,
+ "turns": 6
+}

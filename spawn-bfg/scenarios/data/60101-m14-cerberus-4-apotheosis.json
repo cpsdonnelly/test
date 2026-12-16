@@ -1,0 +1,69 @@
+{
+ "code": "60101",
+ "title": "Cerberus Scenario 4: Apotheosis",
+ "id": "m14-cerberus-4-apotheosis",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 134,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-4-apotheosis.md",
+ "source": "BFG Magazine 14 (Cerberus War Part II) · Magazine 14, printed p.27-31 (PDF p.29-33)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 10 5 A",
+  "o 170 5 B",
+  "p 90 20 World",
+  "o 90 30 Alurmen"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  30.0,
+  45.0,
+  90.0,
+  100.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-cerberus-4-apotheosis.png",
+   "state": "labels consistent",
+   "cm": [
+    100.0,
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ ],
+ "notes": "Schematic only. Printed 100 cm zone slopes ambiguous. Use the source map before choosing points.",
+ "sourceRules": {
+  "Forces": "- Both sides equal points, minimum 3000 each; larger games need a bigger table and recalculated set-up zones. No transports for either side. Allied fleets are suggested for very large games.\n- One player takes a Chaos fleet led by Ahriman (200 pts, compulsory chief Warmaster); Warmaster Umbros (150 pts, any Chaos capital ship) may be added if he survived scenario 3. No Planet Killer or Activated Blackstone.\n- The non-Chaos player (or players) must take the Venturer and Captain Lysander (255 pts printed) if the Venturer survived scenario 1, and may use Lysander's re-rolls on their fleet. Opposing fleet is the player's choice.\n- Historical fleets as listed.",
+  "Battlezone and set-up": "- Mercurial Zone, plus a Low Orbit table. Alurmen (a small planet treated as a moon) and the planet it orbits are placed first per the map; then roll four D6, and for each 4+ roll once on the Mercurial Zone Generator table (re-rolling planets). Players alternate placing features, none closer than 45cm to Alurmen or the planet. Alurmen has a 10cm gravity well and can only be attacked by assault points from Low Orbit.\n- Map (landscape table): Fleet A has a triangular set-up zone in the top-left corner and Fleet B a triangular zone in the top-right corner, both along the same long edge. Medium planet's centre is halfway down the long table edge and 20cm from the table edge (top edge as drawn). Alurmen Craftworld (small planet) centre is 90cm from the far table edge. Four lines marked 100cm run from Alurmen to the zones' inner edges, two to each triangle, and from the planet area (reading: the zone boundary is 100cm from Alurmen).\n- The winner of scenario 3 chooses which set-up zone. Both roll a D6 to decide who places the first ship or squadron, then alternate placing a single ship or squadron until all are down.\n- Over 3000 points: divide each fleet into two waves of equal points; the second wave moves on at the start of each player's second turn from the table edges within their set-up zone.\n- Low Orbit: Eldar defence stations, one per 500 points the attacking fleets are allowed (6 in a 3000 point game), evenly spaced along the planet edge of the Low Orbit table and evenly split between weapons battery and pulsar lance.",
+  "First turn": "Both players roll a D6; the highest chooses to take the first or second turn.",
+  "Special rules": "- No Transports: each non-Space Marine capital ship counts as a transport for scoring assault points. Space Marine capital ships have no extra advantage; one squadron of Gladius or Sword escorts (up to 4) may transport troops: if they land on the 'planet' (rulebook p.48), each places 1 assault point and is removed.\n- Attacking the Craftworld: a capital ship within 30cm of the Craftworld's surface and more than 45cm from any intact Eldar defence station scores 2 assault points each turn (1 if crippled). No assault points if the ship shoots, launches ordnance, is on special orders, or is within 45cm of a defence station.\n- Eldar Craftworld Defences, Ahriman, and the Venturer's abilities as above.\n- Alurmen does not follow ship or defence rules.",
+  "Game length and end": "Until the victory conditions have been fulfilled or one fleet disengages or is destroyed.",
+  "Victory conditions": "At the end of each End Phase, compare assault points. If one player's score is eight points or more above the other's, that player has won.",
+  "Diagram": "- Image: diagrams/m14-cerberus-4-apotheosis.png (BFG Magazine 14, PDF p.32, printed p.30).\n- Orientation: landscape table. The long edge with the two set-up triangles is at the top of the image. No table size is printed.\n- \"Fleet A\": triangular set-up zone in the top-left corner (right angle at the corner, hypotenuse running from the top edge down to the left edge).\n- \"Fleet B\": the same in the top-right corner, mirrored.\n- Medium planet: at the top centre, touching the top edge area. Caption: \"Medium planet's centre is placed halfway down the long table edge and 20cm from the table edge.\"\n- \"Alurmen Craftworld (small planet). Centre is 90cm from far table edge\": small planet at the bottom centre of the image, just above the bottom edge.\n- Four arrows labelled \"100cm\" run from Alurmen to the zone edges: two to Fleet A's triangle (one to its top end on the top edge, one to its lower end on the left edge) and two to Fleet B's triangle (the same, mirrored). The arrowheads touch the triangle's two outer ends, so the 100cm is measured from Alurmen to those two corners of each zone.\n- Printed dimensions: 100cm (four times), 20cm, 90cm. No dimensions are printed for the triangle sides.",
+  "Unclear text": "- Venturer cost 255 pts is the printed figure here as in scenario 1 (the Hawking data sheet in Magazine 13 says 245 + 75 = 320).\n- Defence stat line: \"Shields 4+ save\" is printed in the shields column but the notes say the defences have no shields but a 4+ Holofield save; reading: the 4+ is the save.\n- Map dimensions: the four 100cm lines and which triangle edge they mark are read from the diagram only; the triangle sizes are not given in numbers, nor is the map's table size.\n- \"Far table edge\" for Alurmen: not defined; reading: the edge opposite the planet side shown on the map.\n- Which long edge holds the set-up zones is not specified beyond the map.\n- For three or more sides (\"allying fleets\") the source refers to house rules on a campaign website that are not reprinted.\n- Whether ordnance, Hit & Run and boarding can target Alurmen: the text says it can only be attacked by assault points.\n- The standard Planetary Assault rules the scenario is \"based on\" are not restated.\n- If the Venturer did not survive scenario 1, whether the non-Chaos player may take a replacement: not stated."
+ },
+ "roster": "Imperial (and Eldar) vs Chaos; two attacking fleets",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "601",
+ "manual": true,
+ "mapReference": "printed Alurmen plate"
+}

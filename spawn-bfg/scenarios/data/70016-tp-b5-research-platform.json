@@ -1,0 +1,62 @@
+{
+ "code": "70016",
+ "title": "B5 Capture the Research Platform",
+ "id": "tp-b5-research-platform",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 19,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b5-research-platform.md",
+ "source": "BFG Tournament Mission Pack · PDF p.14",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  15.0,
+  20.0,
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b5-research-platform.png",
+   "state": "labels consistent",
+   "cm": [
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated for the main fleets (page 2 of the pack: 1250 or 1500 points, official fleet list). Both players' Transports are used as pirates, in squadrons of three, each with the stats of an Imperial Navy Sword Frigate. The Automated Research Platform has the broadsides of a Lunar Cruiser (30 cm range, 2 lances, 6 str Weapon Battery per broadside).",
+  "Battlezone and set-up": "- Terrain set by the tournament organiser: 3 asteroid fields, 3 gas clouds, 1 warp rift and either a moon or a medium planet. The platform's position is not stated (the pirates deploy 15 cm from it, so it is placed before them).\n- Fleets deploy within 20 cm of the long board edge. Diagram: \"20cm Deployment Zone\" callouts at both long edges.\n- Pirates: 15 cm away from the research platform in a plus formation, 2 squadrons on the long centre line and 2 squadrons on the short centre line.",
+  "First turn": "After all ships are deployed both players roll a D6; the higher score chooses whether to take the first or second action.",
+  "Special rules": "- Pirates are on patrol (do not move and do not count as defences on the weapon battery chart) until a ship/squadron gets within shooting range of them or fires on a pirate squadron. They then try to stay within 30 cm of the platform, move towards the nearest squadron and fire at it, acting at the end of each Game Turn.\n- Platform acts at the end of each Game Turn at the same time as the pirates, fires at the closest non-pirate ship in each broadside, then turns 45 degrees clockwise.\n- Capture: the platform must be boarded; it counts as an 8 hit cruiser with 2 turrets for defensive boarding. Its hits must be reduced to 0 in boarding actions. Only one ship may board at a time; any class of ship may attempt it. Boarding is resolved only on the boarding player's turn.\n- No damage to the boarding ship win or lose. A win: the ship stays in place as if in a drawn boarding action. A loss: that ship cannot try again, but the damage it did still counts. When captured the platform immediately disengages.\n- If Player B's ship boards after Player A has done hits, it counts the platform as undamaged against Player B; if B succeeds in the first boarding action, the platform resets for A.\n- The platform keeps firing while boarded but not from the firing arc it is boarded from.",
+  "Game length and end": "8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "Victory conditions": "Standard victory conditions. Capturing the platform gives the capturing player 400 VP. Secondary objective, pirate frigates destroyed: more than your opponent 5 points, same 3 points, less 1 point.",
+  "Diagram": "- Image: diagrams/tp-b5-research-platform.png (PDF p.14, left column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"20cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. The platform, terrain and pirates are not drawn. Legend or caption: none.",
+  "Unclear text": "- Where the platform stands is not stated (centre of the table is implied by the plus formation but not printed).\n- \"Both players Transports will be used\": reading: each player brings their own Transports, which are used as pirates and moved by the rules, not by either player.\n- The pirate frigates share the \"weapon battery chart\" with defences; the chart is not given.\n- Whether a ship that wins a boarding action must remain in place until the platform is captured, or only for that turn, is not clear (\"must stay in place as if in a drawn boarding action\").\n- \"Short center line\" and \"long center line\" of the table are not defined by length; table size is not stated."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "700",
+ "manual": true,
+ "turns": 8
+}

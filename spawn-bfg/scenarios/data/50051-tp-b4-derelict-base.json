@@ -1,0 +1,62 @@
+{
+ "code": "50051",
+ "title": "B4 Battle in the Derelict Base",
+ "id": "tp-b4-derelict-base",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 18,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b4-derelict-base.md",
+ "source": "BFG Tournament Mission Pack · PDF p.13",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  10.0,
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b4-derelict-base.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated. Page 2 of the pack: 1250 or 1500 points, official fleet list. Two Defense Satellites are added, each with the stats of a Kroot Warsphere (Armada book).",
+  "Battlezone and set-up": "- Celestial phenomena locations fixed (returned if moved). No terrain is listed.\n- Both players roll attack rating; the highest chooses whether to deploy first or second. Deployment zones 30 cm in from the long board edge. Alternate deploying.\n- The two Defense Satellites start at the 1/3 and 2/3 points on the centreline of the board.\n- Diagram: \"30 cm Deployment Zone\" callouts at both long edges only; the satellites are not drawn.",
+  "First turn": "Each player rolls 1d6; the highest chooses whether to go first or second.",
+  "Special rules": "- Defense Satellites treat every ship of both fleets as hostile. From the End Phase of the second player's first turn, and in each End Phase after, each satellite moves 10cm towards the nearest ship/squadron and fires on it with its weapons.\n- Satellites attack only ships and ignore attack craft and torpedo tokens.\n- Until a ship has been fired on by a satellite, no damage may be done to the satellites. Torpedoes launched before the satellites fire pass them as if they were not there. Attack craft launched before the satellites fire cannot attack them until they fire; once they have fired, attack craft can attack them whenever launched.\n- The Defense Satellites cannot be boarded.\n- Secondary objectives by d6: Revenge!!!, Pyrrhic Avoidance, Break the Line.",
+  "Game length and end": "8 full turns or 2 hours, whichever comes first. If at the end of the second player's turn there is not enough time to finish a full turn, do not start a new game turn.",
+  "Victory conditions": "Standard victory points. Each Defense Satellite destroyed is worth 200 VP to the destroyer. Secondary objectives as listed above.",
+  "Diagram": "- Image: diagrams/tp-b4-derelict-base.png (PDF p.13, right column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"30 cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. The satellites and other objects are not drawn. Legend or caption: none.",
+  "Unclear text": "- \"The 1/3 and 2/3 point on the centerline\": which centreline (the long axis, the line parallel to the long edges) is not stated. Reading: the centre line running the length of the table.\n- Satellite movement: whether it must stay out of celestial phenomena, and which weapons (and Kroot Warsphere broadsides or fore arcs) it fires, is not stated beyond \"the stats of a Kroot Warsphere\".\n- Reward values for Full and Partial secondary objectives are not stated."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "500",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

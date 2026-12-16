@@ -1,0 +1,50 @@
+{
+ "code": "40101",
+ "title": "Falling Down",
+ "id": "wr-falling-down",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 73,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-falling-down.md",
+ "source": "Warp Rift 24 (Void Stalker, Distant Darkness) · PDF p. 32-33",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 77 World",
+  "r 75 36 30 12 Belt",
+  "h 25 56 150 56"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0
+ ],
+ "diagram": null,
+ "notes": "Ambush after convoy passes the 30 cm field. Illustrative course only.",
+ "sourceRules": {
+  "Forces": "- Tau: 1 Emissary light cruiser (Taros Pattern), commanded by Nua'ta (Ld 8); 3 Castellan escorts (Taros Pattern).\n- Imperial (apparent): 1 heavy transport, 3 transports, 2 Sword escorts.\n- Revealed (Dark Eldar trap): the 2 Swords and one transport become Corsair escorts; the heavy transport becomes a Dark Eldar light cruiser (4 hits, 40cm speed, 90 degree turns, Shadowfield, 5+ armour, 0 turrets; prow weapon batteries 30cm strength 6 front arc; prow Phantom Lance 30cm strength 2 front arc).",
+  "Battlezone and set-up": "- A large gas giant with a 30cm long asteroid field in its gravity well. The convoy passes between the asteroid field and the planet. Table size is not stated.\n- Nua'ta deploys from the table side opposite the convoy and must be in position by the time the convoy arrives at the field. The 3 Castellans attack from the asteroid field after the convoy has passed.\n- Imperial escorts may not break formation or take offensive action until the convoy reaches the asteroid field.\n- No diagram.",
+  "First turn": "Not stated.",
+  "Special rules": "- On reaching the asteroid field the convoy is revealed as a Dark Eldar trap: the Swords and one transport become Corsairs; the heavy transport becomes the light cruiser with the listed profile.\n- The two transports that remain have no VP value and are not an objective once the Dark Eldar are revealed.\n- Skirmish; no ship may disengage except by moving off a table edge.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "VPs as normal, except Nua'ta's Emissary counts double if it is hulked in a boarding action.",
+  "Unclear text": "- Table size, first turn, game length, and deployment distances are not given.\n- Initial placement of the Tau (Emissary and Castellans) and the convoy's start edge: only \"opposite side of the table\" is given.\n- Weapon strengths for the Dark Eldar cruiser: \"strength 6\" on prow batteries is read from the text as the firepower value; the arc \"F\" is front.\n- Whether Nua'ta's Emissary being captured but not hulked scores double: only \"hulked in a boarding action\" is stated.\n- \"Revealed trap\" timing: whether the Dark Eldar act in the same turn the convoy reaches the field is not stated.\n- Which two of the three transports are Corsairs (one is replaced) is \"a single transport\": two remain as transports.\n- The Imperial convoy's movement path and which Imperial vessels are in the formation are not stated."
+ },
+ "roster": "Tau raiders vs an Imperial convoy, which is revealed to be a Dark Eldar trap",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "401",
+ "manual": true
+}

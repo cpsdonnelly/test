@@ -2,7 +2,7 @@ import {encode,VERSION,TRAITS,ORD_FLAGS,SALVO_KINDS,MINE_KINDS} from '../learned
 import {gunzipSync} from 'node:zlib'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-assert.equal(VERSION,10)
+assert.equal(VERSION,11)
 const fac='imperial chaos orks eldar darkeldar tau necrons tyranids marines inquisition mechanicus rogue support'.split(' '),counts=[0,0,0];let known=0,missing=0,checks=0
 const dir=process.argv[2];for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.gz')))for(const l of gunzipSync(fs.readFileSync(dir+'/'+f)).toString().trim().split('\n')){const r=JSON.parse(l);for(const [j,s] of r.snaps.entries()){
  const rows=encode(r,j).ents.filter(x=>[1,2,5].includes(x[0]));let i=0

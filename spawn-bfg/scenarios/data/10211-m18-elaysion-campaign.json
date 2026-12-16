@@ -1,0 +1,46 @@
+{
+ "code": "10211",
+ "title": "The Elaysion Crusade (campaign frame)",
+ "id": "m18-elaysion-campaign",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 211,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-campaign.md",
+ "source": "BFG Magazine 18 · Magazine 18 PDF p.5 (printed p.3); see PDF p.6 for sector map",
+ "table": [
+  180,
+  120
+ ],
+ "map": [],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": [
+  "m18-elaysion-battle-1-reconnaissance",
+  "m18-elaysion-battle-2-evacuation",
+  "m18-elaysion-battle-3-centris"
+ ],
+ "notes": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+ "sourceRules": {
+  "Forces": "As above. Campaign start: Imperial fleet in Guidus Prime, Monobith and Gateux (the starting-system rolls from the Vagaries of War campaign rules are not reprinted). Chaos lords may be added on reinforcing ships if paid for.",
+  "Special rules": "- Admiral Natanico Paris: 175 points, Ld10, two re-rolls (not usable for Brace For Impact); flagship has two random crew skills; cannot change flagship unless his ship is destroyed.\n- Warmaster Attalid: 125 points, Ld9, 1 re-roll; Mark of Chaos Undivided gives the entire fleet one turn per game to roll leadership checks against the Warmaster's leadership if he is present; he joins later in the campaign.",
+  "Unclear text": "- The campaign map and the Vagaries of War campaign rules (and BFG#8 for Paris) are not in this article. Where Paris and Attalid are \"described in BFG#8\" the stats are not repeated except as above.\n- \"1RR\" and \"left gun shift\" are not explained here.\n- Which Chaos ships join and when \"later in the campaign\" is only given in the narrative cut as flavour.\n- Ship statistics were not transcribed (to revisit)."
+ },
+ "roster": "Imperial vs Chaos (Prath Veil Campaign)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true,
+ "blocked": "No standalone victory text",
+ "mapReference": "123/126/128"
+}

@@ -433,3 +433,31 @@ the live-game AI design.
 
 - 16 Dec (Claude) · FULL-SIZE TABLE, RULES_EPOCH 28, learned VERSION 11. The table is now XR's standard 180 x 120 cm (HW 9, HD 6). Every scenario's set-up uses XR's printed distances (Blockade 60cm, Line Breaker 60/15/30, Alien Intervention 30/20, Macharia 20/5/10, Pelucidar 30/20, Bait 60, Navigate the Storm printed rift sizes with 10cm gaps); random terrain rolls per 60cm square (six squares); large planets up to 50cm. Camera: tilt added (Insert/Backslash keys, right-drag up/down, two fingers dragged together) beside the existing pan, zoom and rotate. Old saved games and exports are void (epoch 28, features v11): delete them, re-export, and restart tuning from the current weights.
   Savi tasks from this: (T1) retire scenarios/compact604.mjs and the "Claude ruling R-1" compact projections: booklet drafts now go in at printed size (claude-rulings.md R1 revised); (T2) check academy586.js lesson positions and any text that quotes table sizes still read right on the larger table; (T3) dropped 16 Dec. Details: audit/table180.md.
+- T1 · 16 Dec · printed608 replaces compact604. T2 · Academy reframed, Raiders corrected. T3 · already viewed at withdrawal. Low Orbit cleared and tapped. B2 · lessons 1–13 accepted by Claude. F2–3,H1–3,I1–3,J1–2 accepted including detachment fixes. No release.
+- A1/A2 · draft 50116 and 90016, ring rolls and artefact helpers. Confirm edge pickup, defence caps beyond listed examples. Not playable. BBGM 11 family tags separate from training.
+- A1/2 · 617 Tournament originals 197–201 drafted only; organiser inputs and unresolved details in records.
+- A1/2 · 619–620 Source folios and family tags for all queued sheets. Manual clauses remain distinct from automated battles. No approvals.
+- A1 · 621–622 Distant Darkness and campaign battle outcomes added to rehearsal. Campaign linkage still open.
+- A4 · 623 privateer-s1-wolf-packs 40007, privateer-s2-tau-space-tau-trade 40008, m19-evacuation-sylkell 60005, nem-longest-travel 30003, m16-bairsten-prime 60502, m16-laurentix 60202, m16-belis-corona-battle 60503, dd-ch1-m4 40102, dd-ch1-m6 30502, wr-solblade-do-not-falter 60203, star-1-dark-crescent 30103, star-7-prophecy 30104.
+- A0 · 625 Shared manual rehearsal for source sheets, not automatic battles. Pilot labels and five-setting comparison retained for final checks, per creator.
+- A1 · 626–627 Review deck and per-side special VP. Remaining manual rulings, unmapped diagrams, campaign links and full automated battles not done. Final checks deferred.
+- A1 · 628–629 Source plate links, Corribra transitions, Belis Corona appeals and betrayal. No substitution for absent printed profiles.
+- A · 630–632 Elaysion links, Antioc renown, patrol rolls, additional map layouts and action-driven outcomes. Review only. No final checks until remaining automation done.
+- A · 633–637 Booklet render, linked records, isolated AI rehearsal using actual fleet combat. Requires explicit setup and adjudication where source clauses lack automation. Not SCENS.
+- A · 638–640 Review scenario adapters, Starblade injury carry-over and drift. Pending original inputs and automatic hooks are not cleared by a map or a parent-game result.
+- A · 641–642 Original booklet scoring and reserve links; source-only records remain manual where unsupported. No live or training additions.
+- A · 643–644 BBGM exit results and reconnaissance reporting, ordered replay dispatcher. Automatic coverage partial; unresolved sheets still require decisions.
+- A · 647 Port Maw mining, Execution Hour, Reunion and special score tables. Atlas includes 118 SVG plates.
+- 648 · Linked review runs pass resolved actions and fleet state between legs. Manual continuations stop at missing source decisions.
+- A · 649–650 Annual overlays, defence and cargo clauses. Missing rules still require source decisions.
+- 651–653 · Campaign sequences, Webway Gate and Master Node. No guessed setup used as a rule.
+- 654–656 · Deployment maps and muster/entry helpers. Review only; no automatic conversion of smaller tables.
+- 657–658 · Printed deployment studies and timed arrivals. Schematics stay distinct from legal play areas.
+- A · 645–646 Kotol, item ownership and additional VP clauses. Review batch ends here; still manual where marked, not 211 autonomous games.
+- 659–660 · Source/role picker, campaign adapters and 203 atlas drawings. Not live. Fan battle automation partial; printed profiles and missing outcomes not guessed.
+- 659–663 · Campaign and parent adapters, 203 map drawings including alternatives, custom board dimensions and linked scenario selector filters. Only 31 original battles in selector. Unresolved original clauses require manual intervention, not cleared for release.
+- 664 · Refresh stale title boxes when the HUD rebuilds.
+- 665–668 · Campaign handoff, facts and objective/condition filters. Drafts separate from original selector.
+- A · 669–670 Automatic observation adapter, edge choices and alternative boards. Manual review required for source gaps, forces, table choices and unaudited mechanics. No release.
+
+- 16 Dec (Claude) · EXPERT difficulty: press HARD a second time. HARD's tuned mind plus the move search on each squadron (about 0.75 s per squadron on this machine, up to 1.7 s; the page keeps drawing between rollouts). Not in Destroy the Docks or Hidden Contacts. Bench: HARD's weights beat Normal 55.4% / +101 VP over 240 games on the new table (default sharp weights: 51.7% / +55). Played live once to turn 2 with no errors. No task for you.

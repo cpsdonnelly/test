@@ -23,3 +23,5 @@ Normal 51.7% +-6.1 over 120 games, no errors; export and network parity pass on 
 
 Left for Savi (SAVI-TASKS 16 Dec): retire compact604's 2/3 projection; check academy586 positions and table-size texts;
 screenshot each scenario's deployment in preview.
+
+Savi · T1 printed608 supersedes compact604, 5 tagged sheets and two generators. T2 all six Academy scripts rerun, unchanged lesson distances, closer opening camera to preserve scale, Helm and two-finger tilt seen in phone preview. T3 preview captures of all 31 SCENS entries, one auto opening each, stopped at turnStart with setup overlay. Fleet/Raid/Blockade/Daemon at 530×350, other 27 at 420×280. Low Orbit rail intrusion on Iyanden and Purge. Raiders text stale. Daemon runners have a deeper default strip than ordinary Blockade (verify against source); setup overlay for custom fixed starts (Macharia, Pelucidar, Alien, Surprise, Gauntlet, Hidden) shows generic bands that don't describe actual placements, not evidence of illegal deployments. Review separately. No draft activated.

@@ -357,7 +357,7 @@
    "title": "Evacuation"
   },
   "m19-evacuation-sylkell": {
-   "code": "30021",
+   "code": "60005",
    "title": "Scenario Two: Evacuation of Sy'Lklell"
   },
   "wr-unknown-weapons": {
@@ -397,7 +397,7 @@
    "title": "Let them burn! (Solblades, scenario two)"
   },
   "wr-solblade-do-not-falter": {
-   "code": "30206",
+   "code": "60203",
    "title": "Do not falter! (Solblades, scenario six)"
   },
   "bk-daemon-blockade": {
@@ -441,7 +441,7 @@
    "title": "Falling Down"
   },
   "star-1-dark-crescent": {
-   "code": "40106",
+   "code": "30103",
    "title": "Starblade I: Dark Crescent Moon"
   },
   "ann-convoy-variants": {
@@ -557,7 +557,7 @@
    "title": "Starblade III: A Path of Shadows"
   },
   "dd-ch1-m6": {
-   "code": "50511",
+   "code": "30502",
    "title": "Chapter Six, Mission Six (Distant Darkness)"
   },
   "bk-planetary-assault": {
@@ -621,7 +621,7 @@
    "title": "Hunter Cadre"
   },
   "nem-longest-travel": {
-   "code": "70006",
+   "code": "30003",
    "title": "The Longest Travel"
   },
   "tp-a5-scavenger-hunt": {
@@ -657,7 +657,7 @@
    "title": "Space Wolf Scenario II: Hunter Hunted"
   },
   "dd-ch1-m4": {
-   "code": "70131",
+   "code": "40102",
    "title": "Chapter Four, Mission Four (To find the Light)"
   },
   "wr-haven-asteroids": {
@@ -681,7 +681,7 @@
    "title": "Antioc 4: Carrier Clash"
   },
   "m16-laurentix": {
-   "code": "70216",
+   "code": "60202",
    "title": "Battle 3: Laurentix"
   },
   "m08-antioc-1": {
@@ -697,11 +697,11 @@
    "title": "Chapter Five, Mission Five (No Way Out)"
   },
   "privateer-s2-tau-space-tau-trade": {
-   "code": "80001",
+   "code": "40008",
    "title": "Privateer Scenario II: Tau Space, Tau Trade"
   },
   "privateer-s1-wolf-packs": {
-   "code": "80006",
+   "code": "40007",
    "title": "Privateer Scenario I: The Wolf Packs"
   },
   "wr-fleet-engagement-variant": {
@@ -773,7 +773,7 @@
    "title": "Shadow of the Comet"
   },
   "m16-bairsten-prime": {
-   "code": "80516",
+   "code": "60502",
    "title": "Battle 2: Bairsten Prime"
   },
   "nem-death-governor": {
@@ -929,7 +929,7 @@
    "title": "Starblade IV: Grace"
   },
   "star-7-prophecy": {
-   "code": "90189",
+   "code": "30104",
    "title": "Starblade VII: A Prophecy Untold"
   },
   "m01-corribra-2": {
@@ -949,7 +949,7 @@
    "title": "Chapter Seven, Ever Dream"
   },
   "m16-belis-corona-battle": {
-   "code": "90506",
+   "code": "60503",
    "title": "Battle 4: Belis Corona"
   }
  },

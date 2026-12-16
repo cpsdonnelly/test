@@ -11,7 +11,7 @@ let games=0,usable=0,checks=0,control=0,excluded=0
 for (const name of readdirSync(src).filter(n=>n.endsWith('.ndjson.gz')).sort()) {
  const lines=createInterface({input:createReadStream(src+'/'+name).pipe(createGunzip()),crlfDelay:Infinity})
  for await(const line of lines){if(!line.trim())continue
-  const r=JSON.parse(line);assert.equal(r.rules,27);assert.equal(r.bench,575)
+  const r=JSON.parse(line);assert.equal(r.rules,28);assert.equal(r.bench,575)
   if(r.key.startsWith('control922/')){control++;continue}
   const m=/^tune(\d+)\/(\d+)\/([^/]+)\/([0-4])$/.exec(r.key);assert(m,r.key);const [_,step,draw,match,j]=m
   assert(+step>=528&&+draw<100);assert.deepEqual(match.split(','),r.draw);assert([0,1].includes(r.side))

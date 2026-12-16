@@ -1,0 +1,63 @@
+{
+ "code": "30016",
+ "title": "Evacuation",
+ "id": "m04-evacuation",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 30,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m04-evacuation.md",
+ "source": "BFG Magazine 4 · Magazine 4, printed p.8-9 (PDF p.10-11)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 Convoy",
+  "v 180 0 120 Escape"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  45.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m04-evacuation.png",
+   "state": "scale conflict",
+   "cm": [
+    45.0,
+    45.0,
+    60.0,
+    60.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Attacker: random. Make D3+3 rolls on the D6 table (1 one attack craft counter; 2 two attack craft counters; 3 escort squadron up to 100 points; 4 escort squadron up to 150; 5 escort squadron up to 200; 6 one cruiser, heavy cruiser or battlecruiser up to 210 points).\n- Defender: up to 200 points of transports, at least 10 transport ships, no more than three ships of the same type except normal transports (10 points each, rulebook p.114). Ships from Warp Storm p.19 at their printed cost, or the Merchant ships of the Imperium listed after this scenario.\n- Defender may also take up to 300 points of fleet ships to protect the convoy.\n- All transports and civilian vessels test leadership individually, at -1, and roll for special orders and against leadership separately, even in squadrons.",
+  "Battlezone and set-up": "- Inner biosphere; celestial phenomena placed normally; any planet result is treated as nothing. Table size not stated.\n- The convoy is assembled in formation and enters from a short table edge (the \"convoy entry\" edge, left in the diagram).\n- Attacker sets up on either side of the long edges, within 45cm of a long table edge and no farther than 60cm from the short table edge opposite the convoy's entry point.\n- Diagram: a rectangle with \"Convoy entry on this edge\" along the left short edge. At the right short edge, two horizontal 60cm arrows measured from the right edge (one near the top long edge, one near the bottom), and two vertical 45cm arrows measured from the top and bottom long edges respectively. These mark the two attacker deployment areas.",
+  "First turn": "The defenders have the first turn.",
+  "Special rules": "- All the special rules of the Convoy scenario (BFG rulebook p.74) apply, with these changes.\n- Transports cannot successfully disengage unless they leave by the opposite table edge.\n- Q-ships need not be identified and are not revealed until they have fired. Q-ships have no transport value.\n- From the beginning of each defending player's turn after the second turn, roll a D10 on the table above. Except where noted, transports affected automatically pass leadership. The defender chooses which ship or ships are affected; the effect lasts for that turn only.",
+  "Game length and end": "The game ends when the last transport leaves the table or is destroyed.",
+  "Victory conditions": "Victory points as normal for crippled or destroyed ships. In addition, the points value of each transport that leaves by the opposite table edge is added to the defender's tally.",
+  "Diagram": "- Image: diagrams/m04-evacuation.png (BFG Magazine 4, PDF page 11, printed p.9, right column of the top of the page). The crop includes a few words of neighbouring text at the left edge.\n- Orientation: landscape rectangle, long edges at top and bottom, short edges left and right. Table size not printed.\n- \"Convoy entry on this edge\" is printed vertically along the left short edge.\n- At the right end: two horizontal double arrows labelled \"60 cms\", one near the top long edge and one near the bottom long edge, each running from about the middle of the table's right portion to the right short edge. Two vertical double arrows labelled \"45 cms\" at the same positions, one at the top (measured from the top long edge downward) and one at the bottom (from the bottom long edge upward), just left of the horizontal arrows' start.\n- No planets, ships or other markers are drawn.\n- No caption printed.",
+  "Unclear text": "- Table size is not stated.\n- Whether the attacker's two zones are on both long edges (reading) or the diagram shows both as one. The diagram shows the zones at the right end only.\n- \"Attacking forces\" are scored as 210 points maximum for a single cruiser; whether the attacker gets any fleet commander is not stated.\n- \"After the second turn\" for the D10: reading, from the third turn.\n- Result 2 and 3 both refer to \"a fast clipper\"; what happens if there is none is not stated. Likewise results 4, 6, 7 with no armed freighter, transport or Q-ship.\n- Attack craft counters (results 1 and 2): their type and behaviour are not defined.\n- The rulebook's Convoy special rules (p.74) and Warp Storm p.19 merchant stats are not reproduced.\n- \"Merchant ships of the Imperium after this scenario\" are in a separate article by Nate Montes, not covered here."
+ },
+ "roster": "Imperial defenders vs any attackers",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "300",
+ "manual": true,
+ "baseVP": "standard"
+}

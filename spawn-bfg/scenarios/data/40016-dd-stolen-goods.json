@@ -1,0 +1,61 @@
+{
+ "code": "40016",
+ "title": "Stolen Goods",
+ "id": "dd-stolen-goods",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 97,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-stolen-goods.md",
+ "source": "Project Distant Darkness Main (Revival) · pdf p. 21",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "l 0 0 180 Escape"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  40.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-stolen-goods.png",
+   "state": "scale conflict",
+   "cm": [
+    20.0,
+    20.0,
+    60.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Tau: 3 Castellan Class Escorts (Kor'vre Sheva's), 2 Warden Class Escorts, 1 Tau Orbital City (130 points).\n- Rogue Trader (rules from Warp Rift 17): Trade Galleon Archis Noca Pattern with extra turret upgrade (Captain Lunerton, Leadership 8, 1 re-roll), 2 Recommissioned Escorts, 1 Pinnace, 1 Brigantine, 6 Armed Cargo Vessels.",
+  "Battlezone and set-up": "- Inner Biosphere. Celestial phenomena are said to be placed \"as shown on the map\", but the map shows none. Table size not stated.\n- Map: Rogue Traders Escape Zone is a strip along the top table edge. Kor'vre Sheva's entry point is on the bottom table edge, 60cm from the right-hand corner. Going straight up from that point: Tau Orbital City 20cm, then Rogue Traders a further 20cm (40cm from the bottom edge).",
+  "First turn": "The Rogue Traders take the first turn but may not use any Special Orders.",
+  "Special rules": "- Number the Rogue Trader transports in secret from 1 to 6; roll a D6 for the transport carrying the stolen goods.",
+  "Game length and end": "Until all transports have moved off the table edge or the Tau have found the stolen goods.",
+  "Victory conditions": "- Tau: board the transports with the Castellans; victory on finding the correct one.\n- Rogue Trader: escape with the stolen goods.",
+  "Diagram": "- Image: diagrams/dd-stolen-goods.png (PDF p.21, the map at the top right of the page).\n- Orientation: nearly square as printed (table size not printed). The \"Rogue Traders Escape Zone\" is at the top, so the top of the image is that edge. No edge labels.\n- \"Rogue Traders Escape Zone\": a full-width green strip along the top edge (depth not printed).\n- \"Rogue Traders\": green dot, about 46% across from the left and about two thirds of the way down.\n- \"Tau Orbital City\": cyan dot directly below \"Rogue Traders\", near the bottom. A vertical line runs from \"Rogue Traders\" down to the city labelled \"20 cm\", and a line continues from the city down to the bottom edge labelled \"20 cm\".\n- \"Kor'Vre Sheva's entry point\": marked on the bottom edge at the foot of that vertical line, with a pointer from the label. A horizontal line along the bottom edge from that point to the right-hand edge is labelled \"60 cm\".\n- The background is a star-field picture. No celestial phenomena are drawn.",
+  "Unclear text": "- Table size is not stated, and the map shows no celestial phenomena despite the text.\n- Whether the Tau win if all transports leave without the goods being found is not stated. Reading: the Rogue Trader wins if the stolen goods leave.\n- The 60cm callout runs along the bottom edge; reading: from the right-hand corner to Sheva's entry point.\n- Boarding rules (how Castellans \"search\" a transport) are not given.\n- The \"[description]\" placeholders in the Orbital City upgrades are unfilled, and \"Turns 0*\" has no footnote.\n- Where the Wardens, Rogue Trader escorts and transports deploy is not stated beyond the single Rogue Traders marker."
+ },
+ "roster": "Tau vs Rogue Traders",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true
+}

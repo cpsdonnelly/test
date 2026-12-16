@@ -1,0 +1,60 @@
+{
+ "code": "20106",
+ "title": "The Trap",
+ "id": "wr-the-trap",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 1,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/the-trap.md",
+ "source": "Warp Rift 42 · PDF p. 38 (contents: page 37; printed page 38)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Station",
+  "h 0 60 90 60",
+  "h 90 60 180 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  90.0,
+  120.0
+ ],
+ "diagram": [
+  "180 × 120",
+  "90 + 90 cm",
+  "Attacker left by choice",
+  "Defender right T1, cumulative flank 30 / 60 / 90 by T2 / T3 / T4"
+ ],
+ "notes": "Standard board only. Attacker shown left by choice. Defender entry grows along both long edges by 30 cm each turn after T1. No entry depth or defence spacing printed. Do not extend this timetable to smaller mats.",
+ "sourceRules": {
+  "Forces": "- Attacker: up to 500 points.\n- Defender: high orbit defences worth up to 250 points at the start (a standard space station of 150 points plus up to 100 points of other high orbit defences, no mines), and up to 500 points of ships as reinforcements.\n- Eldar defender: a Haven space station (200 points) instead of the standard space station; no other defences.\n- Tau defender: a Kor Caste Orbital City instead of the space station; other defences from their own High Orbit Defences.\n- Tyranid and Necron players are always the attacker.",
+  "Battlezone and set-up": "- Table 180 x 120cm (6x4 feet). Random battlezone generator: roll a D6, 1-2 Primary Biosphere, 3-6 Outer Reaches.\n- The defender's space station and defences are placed first, in the centre of the table (90cm from each short table edge).\n- The attacker enters on turn 1 from a short table edge of their choice. Defender reinforcements enter from the opposite short table edge.\n- Diagram: one dimension line along the table's length through the station, \"Station\" at the centre, 90cm to each short edge.\n- Smaller table: the station stays 90cm from the attacker's edge; the defender may not enter before turn 2 and may not deploy further up the table until turn 3; add 1 turn to the defender's arrival for each full 30cm of table length lost. Not suitable for tables under 120cm.",
+  "First turn": "The attacker takes the first turn.",
+  "Special rules": "- Defender reinforcements may enter on any turn from turn 1. After turn 1 they may enter up to 30cm along the long table edges for each turn after the first, measured from the defender's short table edge (turn 4: up to 90cm).\n- No mines in this scenario.\n- Homebrew: at least one space station equivalent costing 150-250 points must be taken; Eldar may then take the full 250 points of defences; no mines of any kind.",
+  "Game length and end": "The game continues until one fleet disengages or is destroyed.",
+  "Victory conditions": "Standard victory points for ships and orbital defences crippled or destroyed.",
+  "Diagram": "- Image: diagrams/the-trap.png (PDF p.38, middle column, on a space-art background).\n- Orientation: the picture shows the table length horizontally, so the short edges are at the left and right. No table size is printed (the text gives 180cm by 120cm).\n- One white horizontal double-headed line runs across the full width of the picture, with \"Station\" and a white disc at its centre. The left half is labelled \"90cm\" and the right half is labelled \"90cm\" (each below the line).\n- The station sits on the line at the centre of the length. Its position across the width is not dimensioned.\n- Background art includes a teal planet near the upper left; this is art and not a labelled object.\n- No deployment zones, arrows, legend or caption are printed.",
+  "Unclear text": "- Where the defender's non-station defences go: the text says \"the defending space station and its defences are placed in the centre of the table\", with no spacing.\n- Whether the attacker's turn-1 entry has a depth limit: the text says only \"enters from one of the short table edges\".\n- Whether the Tau Kor Caste Orbital City's cost counts inside the 250 points of initial defences (the text gives no cost).\n- Question for the owner: the scenario assumes a 180 x 120cm table; confirm which table size the supplement uses."
+ },
+ "roster": "any (Eldar, Tau, Tyranid and Necron rules are given)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "201",
+ "manual": true,
+ "baseVP": "standard",
+ "turns": 0
+}

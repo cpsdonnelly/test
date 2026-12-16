@@ -1,0 +1,63 @@
+{
+ "code": "10061",
+ "title": "C4 Neutron Star",
+ "id": "tp-c4-neutron-star",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 23,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c4-neutron-star.md",
+ "source": "BFG Tournament Mission Pack · PDF p.19",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B",
+  "o 90 60 Star",
+  "o 126 60 Wreck"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  36.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c4-neutron-star.png",
+   "state": "labels consistent",
+   "cm": [
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated (page 2 of the pack: 1250 or 1500 points, official fleet list). An \"Auxiliary Fleet\" is mentioned in the Secondary Objective and not defined.",
+  "Battlezone and set-up": "- Terrain set by the tournament organiser: 1 large ringed gas giant, 5 asteroid fields, 4 gas clouds, 1 small planetoid, 1 neutron star centred in the middle of the table, and 1 wreck 36cm from the neutron star, parallel to the long table edge.\n- Fleets deploy within 20 cm of the long board edge. Diagram: \"20cm Deployment Zone\" callouts at both long edges.\n- The left side of the table has 11 markers marked 2-12 for asteroid origins (see Unclear text).",
+  "First turn": "After all ships are deployed both players roll a D6; the higher score chooses whether to take the first or second action.",
+  "Special rules": "- Neutron Star: its base blocks line of sight. At the start of every player turn, after Special Orders are attempted and before normal movement, roll for every Battleship, Cruiser, Escort, Defense and Ordnance token/wave: Battleship 1D6, Cruiser 2D6, Escort 3D6, Ordnance 3D6, Defense 3D6, \"All Full Ahead\" +1D6, \"Burn Retros\" -1D6. Move the unit that distance (cm) directly towards the neutron star without changing its heading, then do normal movement. Successful All Ahead Full or Burn Retros orders take immediate effect first, then the chart is rolled.\n- Anything touching the star's base is destroyed. Ordnance is removed. Ships that touch it explode as a result of 12 on the Catastrophic Damage Table. Exploding escorts attack every ship in range with one die. Defense class ships explode for half their hit points in lance attacks.\n- Mysterious Wreck: worth 450 VP. Pulled 2D6 towards the neutron star every game turn, before any other movement. When it reaches the star's base it explodes as a result of 12 and can no longer be recovered. To recover it, make contact with its base and declare the attempt, then roll a D6: 2-6 salvaged and left in place; 1 power system overloads, roll 2D6 on the Standard Catastrophic Damage Table and treat the wreck as that result, which may take further damage until destroyed, ignored or salvaged. A destroyed wreck is removed and cannot be claimed.\n- Wrecks are treated as drifting hulks for shooting and ordnance attacks until claimed or destroyed; salvaged wrecks stay and may be damaged.",
+  "Game length and end": "8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "Victory conditions": "Primary: standard victory conditions (the Mysterious Wreck is worth 450 VP). Secondary (Miscellaneous): First Blood 1 point; Your Auxiliary Fleet claims the Wreck 3 points.",
+  "Diagram": "- Image: diagrams/tp-c4-neutron-star.png (PDF p.19, left column).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"20cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. The neutron star, wreck and other terrain are not drawn. Legend or caption: none.",
+  "Unclear text": "- The gravity pull distance is printed as \"1D6\" etc. without a unit; reading: centimetres (matches other pulls in the pack).\n- The page has \"All Ahead Full\" in the note and \"All Full Ahead\" in the table; same order assumed (reading).\n- \"Auxiliary Fleet\" is not defined.\n- The 11 markers \"to designate the origin point of the asteroids\" are listed in Deployment though this scenario has no hurtling asteroids (probable copy from C2).\n- A ship pulled onto a celestial phenomenon, another ship, or off the board edge: no rule. Whether a ship pulled off the board counts as disengaged is not stated.\n- \"1 wreck setup 36cm away from the neutron star parallel to the long table edge\": which side of the star is not stated."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true,
+ "turns": 8
+}

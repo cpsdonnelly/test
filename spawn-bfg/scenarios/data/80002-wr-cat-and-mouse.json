@@ -1,0 +1,50 @@
+{
+ "code": "80002",
+ "title": "Cat and Mouse",
+ "id": "wr-cat-and-mouse",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 59,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-cat-and-mouse.md",
+ "source": "Warp Rift 15 (Void Stalker, Diasporex) · PDF p. 31",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Centre",
+  "v 180 0 120 Patrol"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  60.0
+ ],
+ "diagram": null,
+ "notes": "Diasporex central group within 10 cm of one another, >60 cm from patrol zone.",
+ "sourceRules": {
+  "Forces": "Agreed points limit. The patrol (\"cat\") spends up to the limit; the Diasporex (\"mouse\") up to 25% of it. 1000:250 is ideal. The scenario is for Diasporex vs any enemy patrol.",
+  "Battlezone and set-up": "- Any battlezone except the mercurial zone, dense in celestial phenomena, set up by agreement with enough features for a chase. Table size not stated.\n- Diasporex set up first in the centre of the table, all within 10cm of each other and more than 60cm from the edge of the patrol's deployment zone, on a short table edge.\n- Patrol sets up anywhere along its table edge in its deployment zone, more than 60cm from any Diasporex ship.\n- No diagram.",
+  "First turn": "The Diasporex take the first turn.",
+  "Special rules": "- The Diasporex must remain on the table until the end of turn 10 at least and may not disengage until the start of turn 11 onwards.",
+  "Game length and end": "Until the Diasporex are wiped out, or they or the patrol disengage.",
+  "Victory conditions": "The Diasporex win if they survive until the start of turn 11 with any ship intact. If wiped out before then, the patrol wins.",
+  "Unclear text": "- Table size and the depth of the patrol's deployment zone are not given.\n- Whether the patrol's table edge is the short edge (\"on a short table edge\") is not clear: reading: the patrol's zone is on a short table edge, the Diasporex in the centre of the table.\n- Whether the Diasporex \"survive\" counts if they disengage at the start of turn 11 or later: the text says they win by surviving to the start of turn 11."
+ },
+ "roster": "Diasporex (the mouse) vs any patrol (the cat)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "800",
+ "manual": true
+}

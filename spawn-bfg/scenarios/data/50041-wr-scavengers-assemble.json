@@ -1,0 +1,64 @@
+{
+ "code": "50041",
+ "title": "Scavengers Assemble",
+ "id": "wr-scavengers-assemble",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 45,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-scavengers-assemble.md",
+ "source": "Warp Rift 50 (November 2026) · PDF p. 38 (printed 38)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 90 60 Wreck"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  30.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-scavengers-assemble.png",
+   "state": "scale conflict",
+   "cm": [
+    30.0,
+    60.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "Agreed point limit; both players may spend to the full limit.",
+  "Battlezone and set-up": "- 180cm x 120cm table if possible; Outer Reaches. Before rolling celestial phenomena, place 4D6 Blast Markers at the table centre (wreck of a capital ship or station); they are removed in each player's end phase as normal.\n- Then place celestial phenomena (random or by agreement) at least 20cm from the table centre.\n- Diagram: two deployment zones, 30cm deep, on the two long edges (Deployment Zone 1 top, Zone 2 bottom), with a 60cm gap between them. The 120cm width is the short edge.\n- Both roll D6; the higher roller chooses a long table edge and deploys first (one escort squadron or capital ship), then players alternate placing ships.\n- Then 10 loot tokens are placed: each player places 5 on the opponent's side, each at least 10cm from any other token, a table edge or a celestial phenomenon, alternating, starting with the same player as before. Tokens no larger than an ordnance marker.",
+  "First turn": "\"Attacker gets the first turn\". Attacker is not defined; reading: the player who chose the table edge and deployed first (unconfirmed).",
+  "Special rules": "- A ship whose base overlaps a token may pick it up, unless on All Ahead Full special orders.\n- If a ship carrying tokens is destroyed, its tokens are lost and removed from play.\n- At game end each fleet scores 1D6 x 10 VPs for each token held by its ships, including disengaged ships. The fleet that controls the battlefield at the end automatically gains any unclaimed tokens.",
+  "Game length and end": "Until one fleet disengages or is destroyed. No turn limit.",
+  "Victory conditions": "Highest total victory points wins. VPs are scored as normal, plus the token VPs.",
+  "Diagram": "- Image: diagrams/wr-scavengers-assemble.png (PDF p.38). Grey rectangle with two dark grey zones and a light grey middle band separated by dash-dot lines.\n- Orientation: long edges at the top and bottom of the printed image (the text sets up a 180cm x 120cm table; the diagram shows the 120cm side as vertical).\n- Top: \"Deployment Zone 1\"; a vertical label (rotated) \"30cm\" at its left edge (zone depth).\n- Middle light band: rotated label \"60cm\" at the left (gap between the zones).\n- Bottom: \"Deployment Zone 2\". A rotated \"30cm\" label appears at the right edge, level with the lower part of the middle band and the top of Zone 2 (uncertain whether it belongs to Zone 2's depth; Zone 2 has no label at its left).\n- No planets, markers, tokens or arrows are drawn. No caption.",
+  "Unclear text": "- Diagram: the right-hand \"30cm\" label sits beside the lower end of the middle band rather than beside Zone 2, and Zone 2 has no label on the left; read as Zone 2's depth (30 + 60 + 30 = 120cm).\n\n- \"Attacker\" is not defined (see First turn).\n- Where the 4D6 Blast Markers are placed (a 180 x 120 table with zones 30cm deep leaves 60cm in the middle; the diagram labels 60cm between the zones) and their arrangement are not stated.\n- Whether the table's long edge is 180cm (as read from the diagram: 30cm and 60cm on the 120cm side) is as drawn.\n- \"Controls the battlefield\": not defined. It is not stated whether the remaining fleet after the other disengages \"controls\" it.\n- Whether 1D6 x 10 is rolled once per token or once per game is read as per token (\"from each token\").\n- Whether a token can be passed between ships or dropped is not stated.\n- Written for Remastered/standard BFG (Blast Markers, All Ahead Full); XR check deferred."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "500",
+ "manual": true
+}

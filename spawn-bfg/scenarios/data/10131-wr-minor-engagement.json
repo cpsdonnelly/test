@@ -1,0 +1,76 @@
+{
+ "code": "10131",
+ "title": "Minor Engagement",
+ "id": "wr-minor-engagement",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 34,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-minor-engagement.md",
+ "source": "Warp Rift 22 (Void Stalker) · PDF p. 29",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "a 90 0 30 30 A",
+  "b 0 90 30 30 B"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0,
+  45.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-minor-engagement-a.png",
+   "state": "no scale",
+   "cm": []
+  },
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-minor-engagement-b.png",
+   "state": "no scale",
+   "cm": []
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Both fleets equal, 1,500 points or less. No further restrictions on ship types or costs.",
+  "Battlezone and set-up": "- Table between 120 x 120cm and 120 x 180cm. Terrain by agreement; recommended method: divide the table into 2'x2' (60cm) squares, roll a D6 per square: 1 none, 2-3 gas/dust cloud, 4-5 asteroid field, 6 planet (only one allowed). Layout within the square is at the player's discretion.\n- Both roll a D6 for initiative; the higher roll chooses to set up first with the first turn, or set up second with the second turn. The first to set up picks one of two deployment zones (A or B) and places the whole fleet in it; the second player does the same in the other.\n- Diagrams (two alternatives, both shown with zones A and B): (1) A square-ish table with zone A as a 30cm x 30cm corner at the top right and zone B as a 30cm x 30cm corner at the bottom left (30cm printed on each side of each corner square); (2) A tall table with zone A a 45cm by 15cm strip centred along the top short edge and zone B a 45cm by 15cm strip centred along the bottom short edge (45cm along the edge, 15cm deep). The text says \"one of the two deployment zones below\", so the diagrams appear to be two alternative layouts; which is used is not stated.",
+  "First turn": "The initiative winner chooses: set up first and go first, or set up second and go second.",
+  "Special rules": "None. (Sub-plots are mentioned as an optional extra in the Scenario Notes, with none given.)",
+  "Game length and end": "Until one fleet disengages or is destroyed.",
+  "Victory conditions": "Both fleets score victory points as normal; the higher total wins.",
+  "Diagram": "Two small diagrams are printed one above the other in the right column.\n\n- Image 1: diagrams/wr-minor-engagement-a.png (PDF p.29, upper diagram). A grey square table with a thick border. No table size is printed.\n  - \"A\": a light grey square in the top right corner. \"30cm\" is printed to the left of it (its width) and \"30cm\" below it (its depth).\n  - \"B\": a light grey square in the bottom left corner. \"30cm\" is printed above it (its width) and \"30cm\" to the right of it (its depth).\n- Image 2: diagrams/wr-minor-engagement-b.png (PDF p.29, lower diagram). A grey table, taller than wide, shown with its left and right borders. The top and bottom edges of the table are the short edges.\n  - \"A\": a light grey box against the top edge, centred or near centred. \"45cm\" is printed below it (its width) and \"15cm\" to its right (its depth).\n  - \"B\": a light grey box against the bottom edge, in line with A. \"45cm\" is printed above it (its width) and \"15cm\" to its right (its depth).\n  - The lower diagram is cropped tight; its table edges beyond the boxes are not printed with dimensions.\n- No legend or caption is printed on either image. The words \"two deployment zones below\" are in the body text.",
+  "Unclear text": "- Two diagrams are printed (\"the two deployment zones below\") but the text says the first player \"picks one of the two deployment zones\": it is not stated whether the two diagrams are alternatives (reading: yes, two deployment layouts, each with an A and B zone; the first player picks A or B within one layout) or a single pair. Owner to decide.\n- Which diagram is used for a given table size is not stated.\n- In the corner layout, the 30cm squares: the diagram shows 30cm on two sides of each corner square.\n- Terrain: planet size is not stated; where a planet square's template sits is not stated.\n- Whether the terrain squares are rolled before or after zones are chosen is not stated; reading: before deployment."
+ },
+ "roster": "any vs any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "101",
+ "manual": true,
+ "baseVP": "standard",
+ "turns": 0,
+ "alternateMap": [
+  "a 37.5 0 45 15 A",
+  "b 37.5 165 45 15 B"
+ ],
+ "alternateTable": [
+  120,
+  180
+ ]
+}

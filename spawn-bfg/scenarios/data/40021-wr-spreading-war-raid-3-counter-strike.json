@@ -1,0 +1,53 @@
+{
+ "code": "40021",
+ "title": "Imperial Counter-Strike",
+ "id": "wr-spreading-war-raid-3-counter-strike",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 162,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-3-counter-strike.md",
+ "source": "Warp Rift 28 (The Spreading War pt.1, raid series) · PDF p. 24",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 World",
+  "v 0 0 120 Navy",
+  "v 60 0 120 Line",
+  "o 90 25 Cargo"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  60.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Imperial entry at near short edge. Orbital cargo 20 cm off large planet.",
+ "sourceRules": {
+  "Forces": "- Imperial: 4 cruisers (one may be a battlecruiser; one cruiser must have launch bays and also carries assault boats, bombers and fighters); 10 escorts.\n- Renegade/Chaos: 2 cruisers (one may be a battlecruiser; only one may have launch bays, or none); 6 escorts; 4 liquid-gas container ships (fuel cargo ships will do).",
+  "Battlezone and set-up": "- Large planet centred on the 4x6 foot table (120 x 180cm). Other terrain by the Random Method for each table segment.\n- 2 Renegade cruisers and three escorts: 60cm from one short table edge.\n- The 4 cargo ships and 3 Renegade escorts: 20cm from the large planet's edge closest to a long table edge (in orbit).\n- Imperial ships all enter from the same short table edge as the Renegade force is nearest to (60cm), in any manner, in any squadrons the owner wishes, as the first part of turn one.\n- No diagram.",
+  "First turn": "Imperial ships enter as the first part of turn one; who moves first is not stated.",
+  "Special rules": "- Capturing cargo ships: the Imperial mission is to capture the cargo ships with assault boats. Each assault boat has crew factor 1; each cargo/container ship has crew strength 1. Use the Boarding Action rules from the main book, adding crew strength 1 for each successful assault boat attack that turn. Example: 3 assault boats succeed, so the attacker rolls D6+3 against the cargo ship's D6; a \"damage\" result is crew casualties not ship damage; if the attacker is reduced the fight waits until the next End Phase. A \"critical hit\" result on the attacked ship destroys the cargo ship and all aboard; a critical hit on the attacker's ship is ignored.\n- Cargo ships are worth 50 VPs each to whoever owns one at the end of the game.\n- Renegade cargo ships and escapers must leave by the short table edge opposite the planet, from the Renegade cruisers' starting positions (zero VPs to the opponent). Leaving anywhere else gives full VPs to the Imperial player. Imperial ships may disengage by any table edge.\n- Keep a tally of all VPs earned for all completed scenarios.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "VPs as normal, except cargo ships are 50 points each to whoever owns one at the end of the game. The Renegade player may try to destroy all Imperial ships instead of leaving.",
+  "Unclear text": "- \"Short table edge opposite the planet, from the Renegade cruisers starting positions\": reading: the short edge on the far side of the planet from the Renegade start edge? Or the edge the Renegade cruisers started at? Source text is ambiguous: \"exit the short table edge opposite the planet\" versus \"from the Renegade cruisers starting positions\". Owner to decide.\n- Game length, first turn, and table orientation are not given.\n- \"Imperial ships will all enter from the same short table edge as the Renegade force is nearest to (60cm)\": the \"(60cm)\" refers to the Renegade distance from that edge; Imperial ships enter from that same edge (so the Renegade force is 60cm in from the entry edge).\n- Number of assault boats on the one launch-bay cruiser is not stated (the Imperial player's boarding strength).\n- What \"Random Method for each table segment\" means: reading: the terrain-generating method used elsewhere in the issue.\n- Whether the \"Boarding Action formula\" uses a defender's turrets or other modifiers."
+ },
+ "roster": "Imperial vs Renegade/Chaos",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true
+}

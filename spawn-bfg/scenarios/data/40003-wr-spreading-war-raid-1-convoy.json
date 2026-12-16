@@ -1,0 +1,50 @@
+{
+ "code": "40003",
+ "title": "Raid First Scenario: Ork raiders vs Imperial convoy",
+ "id": "wr-spreading-war-raid-1-convoy",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 165,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-1-convoy.md",
+ "source": "Warp Rift 28 (The Spreading War pt.1, raid series) · PDF p. 23",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 20 0 120 Navy",
+  "o 180 0 I",
+  "o 180 120 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0
+ ],
+ "diagram": null,
+ "notes": "Imperial line 20 cm in. Orks at opposite corners after Imperial turn 1.",
+ "sourceRules": {
+  "Forces": "- Imperial: 12 cargo supply/fuel ships (no more than 2 troop carriers); 2 squadrons of 2 Sword escorts; 1 squadron of 3 destroyers (Cobra or equivalent); 1 Dauntless (or equivalent) light cruiser.\n- Ork raiders: 2 squadrons of 3 Ork escorts (Savages and Ravagers); 2 squadrons of 2 Onslaughts; 1 Kill Kroozer. Other Ork escorts may be substituted; no Ram ships.\n- Unbalanced in points on purpose.",
+  "Battlezone and set-up": "- Set up the battle area as the Rulebook \"Convoy\" scenario (page 74); a better set-up is the Armada rulebook \"The Gauntlet\" (page 136) terrain, ignoring its Ork entry points.\n- Imperial force begins 20cm into the table, measured from a short table edge. Orks enter from the opposite short edge, from either corner, after the first Imperial turn.\n- No diagram.",
+  "First turn": "The Imperial player moves first (the Orks enter following the first Imperial turn).",
+  "Special rules": "- Orks enter from either corner of the opposite short edge after the first Imperial turn.\n- Cargo ships are worth 35 points each; the Imperial player gets double victory points for each cargo ship that leaves by the opposite game table edge.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Ork mission: attack and destroy all cargo ships. The Imperial player gets double VPs for each cargo ship leaving the opposite short edge (35 points each, doubled). Normal VPs for destroying enemy warships of both sides.",
+  "Unclear text": "- Game length is not stated; the Rulebook \"Convoy\" scenario page 74 and Armada page 136 are cited for set-up (table size and terrain) and are not in this issue.\n- \"Opposite game table edge\" for cargo ships: reading: the short table edge opposite the one the Imperial force starts from.\n- \"Imperial player gets double victory points for each cargo ship to leave\": reading: 70 points each; unclear whether the Orks score the 35 per destroyed cargo ship (reading: yes, as \"normal\" points, and the cargo value is also used for the doubling).\n- \"Imperial force begins 20cm into the table\": reading: deployment zone 20cm deep from a short edge.\n- Whether the first-turn statement means Orks enter in their first turn (reading: yes).\n- The Dauntless variant and other options are not specified."
+ },
+ "roster": "Imperial vs Orks",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true
+}

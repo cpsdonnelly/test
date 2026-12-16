@@ -1,0 +1,55 @@
+{
+ "code": "30502",
+ "title": "Chapter Six, Mission Six (Distant Darkness)",
+ "id": "dd-ch1-m6",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 148,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m6.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 22-25",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 20 60 World",
+  "o 30 60 Dock",
+  "c 30 60 20 -",
+  "h 50 60 73 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  30.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Planet 20 cm in. Dock 10 cm farther. Protectors face the far edge.",
+ "sourceRules": {
+  "Forces": "- Tau: 5 Protectors phase II, each commanded by one of \"our heroes\" (the five heroes; the mission text does not list them).\n- Drones released by the Dockyard station (profile below).\n- No points given.",
+  "Battlezone and set-up": "- 180cm x 120cm, Deep Space. A small planet in the middle, 20cm from a short table edge. A Dockyard on a large flying base 10cm further onto the table. Other celestial phenomena as wished.\n- 5 Protectors within 20cm of the dockyard, facing the table edge opposite.\n- Drone profile: Speed 30cm, turns any direction, hitpoints 1, shields 1, turrets 1, 2 railgun batteries 30cm all round.\n- No diagram printed.",
+  "First turn": "The Tau take the first turn.",
+  "Special rules": "- The Tau may not disengage.\n- All Ahead Full Special Orders are done on 2D6.\n- In the drones' turn roll D6 + 2: that many drones are released from the station, deployed touching the dockyard's base. Drones move towards the closest Protector to attack. Roll every turn for new drones.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: All 5 Protectors must escape from the short table edge opposite the dockyard.",
+  "Unclear text": "- \"Place a small planet in the middle 20cm away from a short table edge\": the planet is in the middle of that short edge, 20cm in.\n- \"Facing the table edge opposite\" reading: facing the opposite short table edge.\n- Whether there is a limit on the total number of drones, and whether drones can be destroyed to reduce the flow, is not stated.\n- \"Escape\" versus \"may not disengage\": reading: leave by moving off the table edge.\n- Whether All Ahead Full \"on 2D6\" means the Leadership test is rolled on 2D6 as a normal test, or the move distance is rolled; reading: it is as printed.\n- How a drone \"attacks\" (drone railguns firing at the closest Protector; whether drones also ram) is not stated.\n- Leadership of the heroes is not printed."
+ },
+ "roster": "Tau (Distant Darkness) vs Tau drones and a Dockyard",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "305",
+ "manual": true
+}

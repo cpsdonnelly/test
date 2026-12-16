@@ -1,0 +1,61 @@
+{
+ "code": "70126",
+ "title": "Space Wolf Scenario II: Hunter Hunted",
+ "id": "wr-space-wolf-hunter-hunted",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 96,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-space-wolf-hunter-hunted.md",
+ "source": "Warp Rift 13 (Void Stalker) · PDF p. 38-39",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 0 0 20 60 I",
+  "b 0 60 20 60 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-space-wolf-hunter-hunted.png",
+   "state": "labels consistent",
+   "cm": [
+    20.0,
+    10.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Imperial: up to 1500 points; Escorts, Cruisers, Battlecruisers and Battleships only.\n- Space Wolves: up to 1000 points excluding the captured vessel (a Lunar is suggested), plus up to 3 minefields. The captured cruiser has Ld 6, half its starting hits, cannot go on All Ahead Full; weapons, shields, turrets and ordnance work normally. Nova Cannons follow the Captured Cruiser entry. Torpedo ships have boarding torpedoes for free.",
+  "Battlezone and set-up": "- Outer Reaches. Table size not stated.\n- Imperial deploys within 20cm of one short table edge; rolls a D6 for each blockading ship or squadron to decide which half of the zone it goes in (1-3 and 4-6). Ships may face any direction.\n- Space Wolves then deploy, including the captured vessel, within 10cm of the opposite short edge.\n- Asteroid field D3x5cm by D3x5cm in the middle of the table.\n- Diagram: the Imperial zone on the left, 20cm wide, split into two halves labelled 1-3 (upper) and 4-6 (lower); the Space Wolves zone on the right, 10cm wide; an arrow labelled \"Direction of Captured Ship\" points from right to left (reading: toward the Imperial edge) from the Space Wolf side. Only 20cm and 10cm are printed.",
+  "First turn": "Both roll a D6; the higher score chooses to go first or second.",
+  "Special rules": "- Captured cruiser: Ld 6, half starting hit points, no All Ahead Full, boarding torpedoes free for torpedo ships (see Forces).\n- Captured cruiser must not be destroyed; if it is, the player whose fleet did not destroy it gets double its value in VPs.",
+  "Game length and end": "Eight turns.",
+  "Victory conditions": "Space Wolves win automatically if the captured cruiser leaves by the table edge opposite its deployment zone. Otherwise the side with the most Victory Points wins; VPs for destroying or crippling ships as normal.",
+  "Diagram": "- Image: diagrams/wr-space-wolf-hunter-hunted.png (PDF p.39, lower left).\n- Orientation: the short table edges are at the left and right of the printed image; the long edges are at the top and bottom. No table size is printed.\n- Left margin (vertical text): \"Imperial Navy Deployment\". Right margin (vertical text): \"Space Wolves Deployment\".\n- Left zone: a strip along the left short edge, split by a white horizontal line into an upper half labelled \"1-3\" and a lower half labelled \"4-6\". A double-headed arrow along the bottom of the strip is labelled \"20 cm\".\n- Right zone: a lighter strip along the right short edge. A double-headed arrow along its bottom is labelled \"10 cm\".\n- Middle: a white ship silhouette pointing left, a little left of centre and above the middle line. Below it a white arrow pointing left is labelled \"Direction of Captured Ship\".\n- No asteroid field or minefield is drawn, although the text places an asteroid field in the middle of the table.\n- No legend or caption is printed.",
+  "Unclear text": "- Table size is not given.\n- The Imperial player's D6 for half of the deployment zone: reading: 1-3 upper half, 4-6 lower half, as in the diagram labels.\n- The diagram arrow points left, toward the Imperial edge; the text says the captured cruiser must leave off the edge opposite its deployment zone, so that agrees. Which half \"1-3\" is relative to the table is as drawn.\n- Which Captured Cruiser entry is meant (a rules entry not printed here) and what it says about Nova Cannons.\n- Whether \"half its starting hit points\" rounds up or down.\n- Boarding torpedoes \"for free\" is not described further.\n- Space Wolf fleet restrictions, if any, are not stated."
+ },
+ "roster": "Imperial Navy vs Space Wolves",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true,
+ "turns": 8
+}

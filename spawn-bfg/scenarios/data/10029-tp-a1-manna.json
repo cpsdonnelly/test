@@ -1,0 +1,62 @@
+{
+ "code": "10029",
+ "title": "A1 Manna from the Heaven",
+ "id": "tp-a1-manna",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 10,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a1-manna.md",
+ "source": "BFG Tournament Mission Pack · PDF p.4",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "p 90 60 Planet"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  30.0,
+  50.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a1-manna.png",
+   "state": "one label",
+   "cm": [
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated in this mission. Page 2 of the pack says fleets may not exceed 1250 or 1500 points and must follow an official fleet list.",
+  "Battlezone and set-up": "- Planet placed in the centre of the table. Remaining celestial phenomena placed alternately; both players roll a d6, high roll places first.\n- Both players roll their attack rating. High roll chooses a deployment zone. Deployment zones are 30 cm from the long board edge. Low roll places a unit first, then players alternate.\n- Ships must be deployed at least 50 cm from the planet.\n- Diagram: one \"30 cm\" callout only.",
+  "First turn": "Each player rolls a d6; high roll chooses to go first or second.",
+  "Special rules": "- Gravity well bonus: each ship that spends one full game turn (both player turns) within the planet's gravity well earns VP equal to its cost, once per ship. It must not be on special orders (including Brace for Impact) except Burn Retros at any point in that turn.\n- Secondary objectives by d6 (Headhunters, In the Kingdom of the Blind, Pickup and Retrieval), with Tyranid and Necron flagship notes.",
+  "Game length and end": "Eight turns.",
+  "Victory conditions": "Standard victory points plus the gravity well bonus. Secondary objective results (Full or Partial) are as listed above; the points they award are not stated on this page (see the pack's BP table, PDF p.2).",
+  "Diagram": "- Image: diagrams/tp-a1-manna.png (PDF p.4, under the Deployment text).\n- Orientation: landscape rectangle; the two grey bands run along the long edges, one at the top and one at the bottom of the printed image. Table size is not printed.\n- A plain grey and white schematic, not a star field. Two grey bands (top and bottom, each roughly a fifth of the height) with a white middle area.\n- One dimension callout: a vertical double-headed arrow in the bottom band labelled \"30 cm\". There is no callout on the top band and no \"Deployment Zone\" label; the bands are unlabelled.\n- No planet, celestial phenomena, objectives or ships are drawn (the planet at the table centre and the 50 cm limit from it are not shown).\n- Legend or caption: none.",
+  "Unclear text": "- Table size is not given.\n- The reward for Full and Partial secondary objectives is not stated on this page.\n- The planet's size, and the size of its gravity well, are not stated.\n- Whether \"Brace for Impact\" appears as a special order in XR is for the owner to check later (XR check deferred)."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

@@ -1,0 +1,61 @@
+{
+ "code": "10236",
+ "title": "The Battle of Numitor",
+ "id": "m12-numitor",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 101,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m12-numitor.md",
+ "source": "BFG Magazine 12 · Magazine 12, printed p.12-17 (PDF p.14-19)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 100 60 Namub"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  40.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m12-numitor.png",
+   "state": "labels consistent",
+   "cm": [
+    40.0,
+    60.0
+   ]
+  }
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Imperial: Cruiser Group Baruch (Lunar x2, Dauntless x2, 4 Firestorms, Namub Orbital Dock), Battle Group Sankara (Retribution battleship, Dictator, Vengeance grand cruiser, 2 x 3 Swords, 3 Cobras).\n- Chaos: Cruiser Group One (Murder, 2 Carnage, 4 Infidel raiders), Cruiser Group Two (Hades, Murder, Slaughter, 3 Infidel raiders), Warmaster Bale (Desecrator battleship, 4 Iconoclast destroyers).\n- Leaders as on the fleet cards above (Baruch Ld 8, 2 re-rolls; Sankara Ld 9, 2 re-rolls; Archus Ld 8, 1 re-roll; Balthia Ld 8, 1 re-roll; Bale Ld 9, 1 re-roll with Marks of Khorne and Nurgle). The rules text also says to \"roll for each ship or squadron's leadership value as normal\".\n- Alternatively, the special rules may be used with fleets of the players' own devising, agreeing a points total beforehand.",
+  "Battlezone and set-up": "- Outer Reaches. The only celestial phenomenon is the small planet Namub, with an Imperial orbital dock on it.\n- No forces on the table at the start. Each group enters from the table edge at the map's marked point at the start of its turn: Chaos turn 1 Cruiser Group One; Chaos turn 2 Cruiser Group Two; Imperial turn 2 Cruiser Group Baruch; Chaos turn 3 Warmaster Bale; Imperial turn 4 Battlegroup Sankara.\n- Map: dark rectangle with Namub just right of centre. Cruiser Group Baruch enters at the top-left (arrow pointing down-right); Group One and Group Two enter along the top edge to the left and right of the planet (arrows pointing down); Warmaster Bale enters from the right edge (arrow pointing left); Battlegroup Sankara enters at the bottom-right corner (arrow pointing up-left). Two dimensions are printed: 40cm (vertical, on the planet's upper left, between the top edge and the planet, reading) and 60cm (horizontal, from the planet to the right-hand side, reading). Exact entry points to be agreed to suit the table size.",
+  "First turn": "The Chaos player takes the first turn.",
+  "Special rules": "- Desecrator class battleship rules are in BFG Magazine 9; Vengeance class Grand Cruiser rules are in the BFG Annual 2002.\n- Advanced rules, sub-plot: the Formidable is a standard Dictator class cruiser except its speed is permanently reduced to 15cm and it cannot use the 'Come to a New Heading' special order.\n- Leadership is rolled for each ship or squadron at the start of the game as normal.",
+  "Game length and end": "An unlimited number of turns, until one side has no forces left on the tabletop.",
+  "Victory conditions": "Standard victory points. The side that scores the most wins.",
+  "Diagram": "- Image: diagrams/m12-numitor.png (PDF p.19, printed p.17, \"Refighting the Battle\"). Caption (verbatim): \"The Battle of Numitor - Force Dispositions\".\n- Orientation: landscape table (about 1.5 times wider than tall). No table size printed.\n- \"Namub\": planet, upper right of centre (about 70 per cent across, 35 per cent down). A vertical \"40cm\" arrow runs from the top table edge down to the planet's centre. A horizontal \"60cm\" arrow runs from the planet's centre to the right short edge.\n- Entry circles (dashed, each with a white arrow showing the direction of entry):\n  - \"Cruiser Group Baruch enters here\": top left corner, arrow pointing down and to the right (into the table).\n  - \"Cruiser Group One enters here\": top edge, about 45 per cent across, arrow pointing straight down.\n  - \"Cruiser Group Two enters here\": top edge, about 68 per cent across (just right of the planet), arrow pointing straight down.\n  - \"Warmaster Bale enters here\": right short edge, about 40 per cent down, arrow pointing left.\n  - \"Battlegroup Sankara enters here\": bottom right corner, arrow pointing up and to the left.\n- No other markers or text.",
+  "Unclear text": "- Diagram: the 60cm arrow ends at the right edge of the table at the planet's height (arrowhead near the Warmaster Bale circle); whether it is measured to the table edge or to the circle is not shown (reading: table edge).\n\n- Whether the printed leaders (Ld and re-rolls on fleet cards) override the instruction to roll Ld at the start of the game, or apply to the admirals only.\n- Whether the Namub Orbital Dock counts as part of the Imperial forces for victory points and whether it is a defence needing a stat line; no stats given.\n- Map dimension labels \"40cm\" and \"60cm\" are not tied to a described measurement in the text (reading: 40cm from the top edge to the planet, 60cm from the planet to the right edge).\n- \"Until one side has no forces left on the tabletop\" does not say how disengaged ships count.\n- Fleet points values are not given; no points total for the historical battle."
+ },
+ "roster": "Imperial vs Chaos (historical fleets; own fleets allowed with an agreed points total)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true,
+ "baseVP": "standard"
+}

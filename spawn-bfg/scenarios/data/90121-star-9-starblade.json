@@ -1,0 +1,51 @@
+{
+ "code": "90121",
+ "title": "Starblade IX: Starblade",
+ "id": "star-9-starblade",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 172,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-9-starblade.md",
+ "source": "Starblade · PDF p.30",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 90 6 Eldar",
+  "o 90 114 Chaos"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "No sun. Fleet centres on opposite long edges up to 10 cm in; width not given.",
+ "sourceRules": {
+  "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld10, 2 re-rolls); 2 Hemlock Class Destroyers Oriosa Novar (Ld9).\n- Chaos: Despoiler Class Battleship Mortharion's Blight (Mark of Nurgle, Warmaster Barha'desh Dear'tuz, Ld10, 2 re-rolls); Murder Class Cruisers Chagranathar (Ld8) and Starving Flesh (Ld7), both Mark of Nurgle; 2 Idolator Class Frigates Dark Omen (Ld7).",
+  "Battlezone and set-up": "- Table 180cm x 120cm. No sunward edge. D6 Warp Rifts, D3 Gas/Dust Clouds and D3 Asteroid Fields placed randomly.\n- The Eldar fleet is placed in the centre of a long table edge, up to 10cm onto the table. The Chaos fleet is placed in the centre of the opposite long edge, up to 10cm onto the table.\n- No diagram is printed.",
+  "First turn": "The Eldar fleet takes the first turn.",
+  "Special rules": "None printed.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Akaeris must defeat Barha'desh to fulfil his path.",
+  "Unclear text": "- \"Defeat Barha'desh\" is not defined (reading: destroy Mortharion's Blight, the ship carrying Barha'desh).\n- No game length, and no Chaos win condition (for example Spirit of Arina destroyed) is printed.\n- Whether damage carries over from scenario VIII.\n- The width of the deployment \"centre\" along the long edge is not given.\n- Whether the Chaos Mark of Nurgle has any rule effect in the scenario (rules not printed here)."
+ },
+ "roster": "Eldar vs Chaos",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

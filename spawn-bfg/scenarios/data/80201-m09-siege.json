@@ -1,0 +1,61 @@
+{
+ "code": "80201",
+ "title": "The Siege",
+ "id": "m09-siege",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 2,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m09-siege.md",
+ "source": "BFG Magazine 9 · Magazine 9, printed p.22-23 (PDF p.24-25)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Primary"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  45.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/m09-siege.png",
+   "state": "scale conflict",
+   "cm": [
+    60.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Both fleets an agreed equal points value (1,500 suggested).\n- Attacker: a fleet up to that value.\n- Defender: a Primary Defence (a Blackstone Fortress, Imperial or Chaos, or a Ramilies class Starfort) paid from the defender's fleet list at its cost; plus D6x10 additional points of defences for every portion of 500 points of attacking ships; may spend up to 25% from his fleet list on additional planetary defences.",
+  "Battlezone and set-up": "- Region by D6: 1 Mercurial Region; 2-3 Inner Biosphere; 3-5 Primary Biosphere; 6 Outer Reaches (see Unclear text). Roll for terrain normally. Table size not stated.\n- Primary Defence in the centre of the table, no closer than 45cm to any table edge. Planetary defences anywhere within 60cm of the Primary Defence but no closer than 15cm from any table edge.\n- The defender divides his remaining ships into at least five groups, each of at least one ship or squadron. A group chosen by D6 (re-roll 6s) starts on the table within 20cm of the Primary Defence; the others are off-table reinforcements.\n- The attacker then deploys his entire force within 15cm of any table edge; that is the attacker's board edge.\n- Diagram: concentric dashed circles around a white cross marked \"Primary Defence\". The inner circle has a 20cm radius arrow and is labelled \"Defending ships\"; the outer circle has a 60cm radius arrow and is labelled \"Planetary Defences\".",
+  "First turn": "Each player rolls a D6; the higher score takes the first turn.",
+  "Special rules": "- Reinforcements: in the end phase of the defender's turn he randomly chooses one of his groups and places it on a random table edge (not the attacker's table edge), no closer than 60cm to any enemy ship. The attacker has no reinforcements.\n- Blackstone Fortress: it cannot Brace For Impact, so the defender divides his reinforcements into two groups, one starting on the table and the other entering on the second turn on a random table edge, no closer than 60cm from an enemy ship or counter. If the rolled edge cannot be used, re-roll until a viable edge is chosen.",
+  "Game length and end": "The battle continues until the Primary Defence is destroyed or the attacking force disengages.",
+  "Victory conditions": "The attacker's objective is to destroy the Primary Defence; the defender's objective is to stop him. No victory points or levels of victory are given.",
+  "Diagram": "- Image: diagrams/m09-siege.png (BFG Magazine 9, PDF page 25, printed p.23, top right of the page, in the right column above \"Objectives\"). It is a detail of the table centre only, not a whole-table map. No table edges, orientation or table size are shown.\n- A white cross at the centre labelled \"Primary Defence\".\n- An inner dashed circle around the cross, with a short arrow from the cross to the circle labelled \"20cm\"; the label \"Defending ships\" is printed below the cross, inside the outer circle but outside the inner one (the inner circle contains \"Primary Defence\").\n- An outer dashed circle with an arrow from the cross to the circle (pointing up and to the right) labelled \"60cm\"; \"Planetary Defences\" is printed at the top of the outer circle.\n- Whether \"Defending ships\" refers to the zone inside the inner circle or the area between the circles is not clear from the picture (the text says within 20cm of the Primary Defence).\n- No caption.",
+  "Unclear text": "- The battlezone table reads \"2-3: Inner Biosphere\" and \"3-5: Primary Biosphere\": 3 is printed in both. Reading: \"4-5: Primary Biosphere\". Owner to confirm.\n- Table size is not stated.\n- \"The defender also receives D6x10 additional points ... for every portion of 500 points\": reading, per 500 points or part of the attackers' fleet (the Magazine 1 Pirates campaign uses \"per 500 points or part\").\n- Whether the Primary Defence's cost counts against the defender's points total (it is \"taken from the defender's fleet list at the appropriate cost\").\n- \"Planetary defences\" versus the \"additional planetary defences\" up to 25%: not clear if the D6x10 points and the 25% are separate allowances (reading: separate).\n- The Blackstone note says the defender divides his \"reinforcements\" into two groups, while the main text divides \"remaining ships\" into five or more groups; how these combine for a Blackstone is not stated.\n- Placing a reinforcement group on a table edge: where along the edge, and whether it arrives facing in, are not stated.\n- \"Disengages\" for the attacker: whether the Primary Defence's loss ends the battle at once is stated; whether defending ships may disengage is not."
+ },
+ "roster": "any (Imperial or Chaos defender with a Blackstone Fortress or Ramilies)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "802",
+ "manual": true
+}

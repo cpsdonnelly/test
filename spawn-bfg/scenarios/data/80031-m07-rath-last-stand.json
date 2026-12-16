@@ -1,0 +1,53 @@
+{
+ "code": "80031",
+ "title": "Rath's Last Stand",
+ "id": "m07-rath-last-stand",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 86,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m07-rath-last-stand.md",
+ "source": "BFG Magazine 7 · Magazine 7, printed p.6-9 (PDF p.8-11)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 90 120 Navy",
+  "p 40 60 Circe",
+  "v 180 0 120 Hive"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  30.0,
+  40.0
+ ],
+ "diagram": null,
+ "notes": "Circe 40 cm in. Merge both rings 10 cm off rim. Three moon positions illustrative.",
+ "sourceRules": {
+  "Forces": "- Imperial: 2,000 points from the Battlefleet Bakka fleet lists in BFG Magazine 2. Must include the Emperor class battleship Dominus Astra under Lord Admiral Rath. Assault boats must be carried.\n- Tyranid: 3,000 points hive fleet from the Hive Fleet lists in BFG Magazines 1 and 2. May include Devourer class cruisers and Razorfiend class heavy escorts, and the Tyranid bio-enhancements from BFG Magazine 4.",
+  "Battlezone and set-up": "- Orbit around the gas giant Circe: a large planet with three moons and two rings (one gas, one dust), both rings 10cm from the planet's edge and merged. 30cm gravity well. No other celestial phenomena.\n- Circe is placed 40cm from one of the short table edges; that is the Imperial table edge. Table size is not stated.\n- The Imperial fleet deploys up to half way along the table from its board edge. The entire Tyranid fleet enters from its table edge at the start of its first turn.\n- No diagram printed.",
+  "First turn": "The Tyranids get the first turn.",
+  "Special rules": "None printed beyond the Forces and Battlezone requirements (Dominus Astra must be included; assault boats must be carried; both rings are merged).",
+  "Game length and end": "Eight turns, or until one fleet is destroyed.",
+  "Victory conditions": "No victory points. All Imperial ships destroyed is a Tyranid victory. If one Imperial ship (not ordnance or disengaged ships) is left on the table at the end of Turn 8, it is an Imperial victory.",
+  "Unclear text": "- Table size is not stated.\n- Circe is placed 40cm from the Imperial short edge, but whether that is to the planet's centre or to its edge is not stated.\n- \"Both rings are 10cm from the edge of the planet\": reading, each ring lies 10cm out from the planet's edge (merged into a single ring band); ring width is not given.\n- The scenario has no stated outcome if the Tyranids are destroyed or the Imperial ships all disengage but some stay on the table; reading: the last Imperial victory test covers it.\n- \"Moons\": positions are not given.\n- Imperial points include or exclude the Dominus Astra's cost: not stated (reading: included in the 2,000).\n- \"Experimental rules by Warwick Kinrade\" cover the new Tyranid ships; they are not reproduced here.\n- Whether Tyranid ships entering from the table edge are placed in the first Movement Phase is not stated."
+ },
+ "roster": "Battlefleet Bakka (Imperial) vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "800",
+ "manual": true,
+ "turns": 8
+}

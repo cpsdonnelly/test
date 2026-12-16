@@ -1,0 +1,53 @@
+{
+ "code": "80121",
+ "title": "Port Maw",
+ "id": "inv-port-maw",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 39,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-port-maw.md",
+ "source": "Battlefleet Gothic Invasion · printed p.8-9 (PDF p.10-11)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 10 Attack",
+  "b 60 30 60 60 Port_Maw"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  10.0,
+  30.0
+ ],
+ "diagram": null,
+ "notes": "One example attacking edge. The station is roughly two feet square, drawn as 60 cm. No individual docking positions inferred.",
+ "sourceRules": {
+  "Forces": "The Defender has four times the points of the Attacker.",
+  "Battlezone and set-up": "- The Defender places Port Maw (a model covering about 2' x 2' per the sidebar) in the centre of the table and places any celestial phenomena.\n- The Defender places his ships in the docking bays around Port Maw.\n- The Attacker then places his ships within 10 cm of any one table edge.\n- No deployment diagram.",
+  "First turn": "The Attacker goes first (warp rift gives surprise).",
+  "Special rules": "- Huge: attacks against Port Maw have no effect on the outcome of the game.\n- Low Power: in the Defender's shooting phase, roll a D6 for each enemy ship and ordnance counter within 30 cm of Port Maw; ships take one hit on 4+, ordnance is destroyed on a 6.\n- Docked: the Defender's whole fleet starts docked. Docked ships attack at half strength and have no shields. At the start of each Defender turn, roll a D6 for each docked ship or squadron; on a 6 it may back away. Once released, shields and weapons are restored and the ship fights normally.\n- Sitting Ducks: all shots against docked ships count as closing.\n- Manoeuvring Thrusters: released ships must move away from Port Maw before engaging main engines; they move only 5 cm per turn until at least 10 cm from the station.",
+  "Game length and end": "12 turns, or until a fleet disengages or is destroyed, whichever comes first.",
+  "Victory conditions": "Standard Victory Points (rulebook p. 66). Attacks against Port Maw do not count toward the outcome.",
+  "Unclear text": "- Points values are not given (only the 4:1 ratio).\n- Whether the Defender's ships are placed anywhere in the docking bays or touching the station is not stated; no station size is given beyond the sidebar's 2' x 2'.\n- \"Docked ships attack at half strength\": whether this halves all weapons (including lances and ordnance launch) is not stated.\n- Low Power: whether the Defender rolls for ships and ordnance on the Attacker's side only (text says \"each enemy ship and ordnance counter\") and whether the 30 cm is measured from the station's edge.\n- Whether a released ship that is \"docked\" status ends for squadron members individually or as a squadron: the roll is per \"docked ship or squadron\".\n- \"attacks against it will have no effect on the outcome\": whether this means the station cannot be damaged or only that it scores nothing."
+ },
+ "roster": "Chaos attacker (Black Legion theme) vs Imperial defender",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "801",
+ "manual": true,
+ "turns": 12,
+ "baseVP": "standard"
+}

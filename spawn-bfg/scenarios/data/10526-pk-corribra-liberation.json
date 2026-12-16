@@ -1,0 +1,53 @@
+{
+ "code": "10526",
+ "title": "The Liberation of Phillipa II",
+ "id": "pk-corribra-liberation",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 182,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-liberation.md",
+ "source": "Planet Killer 1 (Fanatic Press) · pdf p. 43-46 (printed 41-44)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 60 0 60 30 60",
+  "b 0 0 30 120 -",
+  "b 150 0 30 120 -",
+  "b 30 90 120 30 -",
+  "h 90 30 90 48",
+  "h 90 112 90 94",
+  "h 5 77 23 59",
+  "h 175 77 157 59"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Parent Fleet Engagement; choose formation first. Example A only.",
+ "sourceRules": {
+  "Forces": "- Imperial: 2000 points, no restrictions, Admiral Ramirez (Ld9) must be included. Up to 500 of these points may be taken from the Eldar of the Altsain Craftworld, if the Imperials will accept their support.\n- Chaos: 2000 points, no restrictions; Warmaster Janobeg the Vile (Ld8, Mark of Slaanesh) and Warmaster Overfiend Drusil Spittletongue (Ld9, Mark of Slaanesh) must both be included.",
+  "Battlezone and set-up": "None printed; follows the rulebook's Fleet Engagement scenario. No diagram.",
+  "First turn": "None printed.",
+  "Special rules": "- Eldar of the Altsain Craftworld may supply up to 500 of the Imperial points, if the Imperials will accept their support.",
+  "Game length and end": "None printed.",
+  "Victory conditions": "No scenario victory conditions are printed. Campaign result: the fleet that wins gains victory for the entire campaign.",
+  "Unclear text": "- \"If the Imperials will accept their support\" is not defined as a roll or a campaign condition.\n- The refight list is garbled in the OCR: \"Devastation-class Cruiser, the Dark\" wraps onto a line reading \"Murder-class Cruiser, the Hatred\"; reading: Devastation-class Cruiser the Dark ... (name unreadable) and a separate Murder-class Cruiser the Hatred. Marked as unclear; ships are for the owner's ship list only.\n- The refight in \"Re-fighting the Engagements\" prints different counts from the campaign force (not 2000 points, no points stated).\n- The Fleet Engagement scenario itself is not reproduced; it is in the rulebook (and the booklet).\n- Which Eldar models and points costs the \"Altsain Craftworld\" force uses is not stated.\n- Moved from Verbatim text (bot note, not source wording): (Refight section, printed page 44: the historical forces were, Imperial: a Retribution-class Battleship, His Will, with Admiral Ramirez (Ld9, 2 extra re-rolls); a Mars-class Battlecruiser, the Heracles; Tyrant-class Cruiser, the Damocles; Gothic-class Cruisers the Juno and the Harpies; a Dictator-class Cruiser, the Broadsword; a Siluria-class Light Cruiser, the Nemesis; 4 Cobra-class Destroyers, the Emperor's Hand Squadron; 4 Cobra-class Destroyers, the Event Horizon Squadron. Slaaneshi: a Desolator-class Battleship, the Debauched, with Warmaster Overfiend Drusil Spittletongue (Ld9, Mark of Slaanesh); a Styx-class Heavy Cruiser, the Annihilator, with Lord Janobeg the Vile (Ld8, Mark of Slaanesh); a Hades-class Heavy Cruiser, the Violator; Slaughter-class Cruiser, the Executor; Carnage-class Cruiser, the Cruel Fist; Devastation-class Cruiser, the Dark (name cut off in the text layer); Murder-class Cruiser, the Hatred; 2 Idolators, the Fangs; 2 Infidels, the Harridans; 3 Infidels, the Tormentors.)"
+ },
+ "roster": "Imperial (with Eldar support) vs Chaos (Slaaneshi)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "105",
+ "manual": true
+}

@@ -1,0 +1,59 @@
+{
+ "code": "10101",
+ "title": "Chapter Three, Nightmares",
+ "id": "dd-ch2-nightmares",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 151,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-nightmares.md",
+ "source": "Project Distant Darkness Chapter II: Distant Sun · pdf p. 15-21",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 30 30 Planet",
+  "r 55 40 20 10 Rocks",
+  "b 60 30 40 60 Hive",
+  "o 150 60 Tau",
+  "o 43 34 Eldar"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  30.0,
+  45.0,
+  60.0,
+  80.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Hive box bounded 60/80 from short edges. Triangle at right; chase line schematic.",
+ "sourceRules": {
+  "Forces": "- Tau Hunter fleet: 3 Protector Class Cruisers (Kor'O Ry'zon, Kor'el Tas'ka, Kor'el Sheva's); one Void Dragon Class Grand Cruiser (Leadership 10, 3 re-rolls; the Flame of Asuryan, MMS rules).\n- Tyranid fleet: Hive ship (Ld 8) with Adrenaline Sacs; 2 Tyranid Cruisers (one with Solar Vanes); 6 Escort Drones; 8 Vanguard Drone Ships; 6 Kraken [2 Massive Claws + 4 Torpedoes]; 4 fighters + 4 assault boats. Weapon loadouts as printed in the verbatim text.\n- No points given.",
+  "Battlezone and set-up": "- Mercurial Zone, 180cm x 120cm; one long table edge is sunward.\n- A medium planet 30cm from a short table edge and 30cm from a long table edge. One asteroid field 20cm x 10cm placed 20cm from the planet's outer edge towards the middle of the table in a straight line. More celestial phenomena by the rulebook generator, ignoring a planet result.\n- The Eldar vessel is between the planet and the asteroid field, facing the opposing short table edge, with D3 + 2 blast markers scattered behind it.\n- The three Tau vessels deploy on the table edge opposing the Eldar vessel, 30cm from the short table edge and 45cm from the long table edges, in a triangle formation with Ry'zon leading.\n- The Kraken squadron: 30cm behind the Eldar vessel, chasing it, all in contact with blast markers.\n- The rest of the Tyranid fleet in a box 60cm from the Eldar short table edge, 80cm from the Tau short table edge and no closer than 30cm to a long table edge, each capital ship and escort squadron with a random heading by scatter dice.\n- No diagram printed.",
+  "First turn": "The Tau fleet takes the first turn.",
+  "Special rules": "None printed beyond the set-up.",
+  "Game length and end": "Ends if one fleet is destroyed or has disengaged completely.",
+  "Victory conditions": "If any Tau vessel or the Eldar vessel is destroyed, the game is lost to them. If all Tyranids are destroyed, it is a Tau victory.",
+  "Unclear text": "- The Void Dragon is listed with the Tau Hunter fleet but called \"the Eldar vessel\" in the set-up.\n- The three Tau vessels are \"30cm from the short table edge and 45cm from the long table edges\" in a triangle formation: with a 120cm table width, 45cm from both long edges leaves 30cm between the outer positions. Which ship sits where, and what each distance is measured to, is not stated (reading: Ry'zon at the point, the other two 45cm from the long edges).\n- The \"box\" for the Tyranid fleet is 60cm from the Eldar short table edge and 80cm from the Tau short table edge on a 180cm table, leaving a 40cm depth. Reading: 40cm deep.\n- Whether the Tyranid arrangement is \"Hive linked\" or has other special rules is not stated; Tyranid leadership is given only for the Hive ship.\n- \"Mercurial Zone\" is not a standard zone name in the text.\n- Whether the Eldar blast markers' placement is the same for all.\n- Launch assets (fighters and assault boats) deployment is not stated."
+ },
+ "roster": "Tau with Eldar vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "101",
+ "manual": true
+}

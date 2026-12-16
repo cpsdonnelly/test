@@ -1,0 +1,57 @@
+{
+ "code": "80206",
+ "title": "Siege of Fularis",
+ "id": "wr-siege-fularis",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 92,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-siege-fularis.md",
+ "source": "Warp Rift 5 (Nov/Dec 2004) · PDF p. 33-35 (printed 32-34)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 65 60 Planet",
+  "c 65 60 60 -",
+  "b 165 0 15 120 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  25.0,
+  30.0,
+  45.0,
+  60.0,
+  75.0,
+  100.0
+ ],
+ "diagram": null,
+ "notes": "Attacker within 15 cm of farthest edge. Patrol and planet forces share one cap.",
+ "sourceRules": {
+  "Forces": "- Both fleets 1500 points. Chaos (attacker) also gets two free Activated Blackstones, making its fleet 3000 points.\n- Imperial (defender) may spend an extra 3D6x10 points on High Orbit Defences and must buy at least one Orbital Defence Platform (Laser, Torpedo or Weapons).\n- Suited to Chaos vs Imperial; other races may replace Imperial.",
+  "Battlezone and set-up": "- Fought in the Primary or Inner Biosphere. A medium planet no more than 100cm from one short table edge. Other celestial phenomena generated as usual. No low orbit table needed. Table size not stated.\n- Defender first: up to 2/3 of his fleet (1000 points) defending the planet, anywhere within 60cm of the planet's template.\n- Planetary defences deployed within the planet's gravity well with line of sight to some or all of the attacker's deployment zone.\n- The rest of the defender's fleet is on patrol, worth up to 1/2 of the fleet (750 points).\n- Attacker then sets up the entire fleet within 15cm of the table edge furthest from the planet.\n- No diagram.",
+  "First turn": "Each player rolls a die; the higher score chooses to go first or second.",
+  "Special rules": "- Blackstones must fire the super-mega-death shot at the planet (up to 75cm). Score needed on a D6 for Exterminatus by range: 60-75cm 6+; 45-60cm 5+; 30-45cm 4+; 15-30cm 3+; under 15cm (not contact) 2+; contact, Exterminatus automatically.\n- If one Blackstone is crippled the shot cannot be fired.\n- Patrols: at the start of each defender turn he may roll a D6 for each escort squadron and capital ship (or squadron) not in play that he wants to join. Speed up to 20cm 5+; up to 25cm 4+; 30cm or more 3+. On success the ship or squadron arrives on a random table edge: 1-2 top long edge, 3-4 bottom long edge, 5-6 the short edge furthest from the planet (Chaos edge).",
+  "Game length and end": "Ends when one fleet disengages or is destroyed, one Blackstone is crippled, or the planet is exterminated.",
+  "Victory conditions": "- A fleet that disengages or is destroyed loses.\n- If a Blackstone is crippled the defender wins.\n- If the planet is destroyed the attacker wins.\n- Campaign: if the planet is destroyed roll a D6: 1-2 uninhabited; 3-4 another planet supports life, treat as an Agri world; 5-6 treat as a mining planet.\n- Designers notes suggest +5 renown to the winner and -2 to the loser when used as a last campaign battle.",
+  "Unclear text": "- Table size is not given.\n- Range bands: the printed headings \"<60cm - 75cm\" and \"<Contact - 15cm\" overlap in notation. Reading: the bands are 60-75, 45-60, 30-45, 15-30, under 15 but not contact, and contact.\n- Speed bands 25-30cm are not covered (\"up to 25cm\" and \"30cm or more\"). Reading: speeds above 25cm and below 30cm are not defined (25cm and 30cm are the only intermediate values).\n- \"Patrol\" fleet value is \"up to 1/2 of the fleet (750pts)\" while 2/3 (1000 points) defends the planet: 1000 + 750 exceeds 1500. Source states both; not resolved.\n- Does the defender's extra high orbit defence spend (3D6x10) count against either fraction?\n- Which side's Blackstones (are they a fleet unit or a defence) set up and where are they placed? Reading: with the attacker's entire fleet within 15cm of the edge.\n- How \"crippled\" applies to Blackstones is not defined here."
+ },
+ "roster": "suited to Chaos vs Imperial; other races may replace Imperial",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "802",
+ "manual": true
+}

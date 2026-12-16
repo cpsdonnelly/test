@@ -1,0 +1,51 @@
+{
+ "code": "30011",
+ "title": "Breakthrough",
+ "id": "inv-breakthrough",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 5,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-breakthrough.md",
+ "source": "Battlefleet Gothic Invasion · printed p.4 (PDF p.6)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 I",
+  "b 0 100 180 20 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0
+ ],
+ "diagram": null,
+ "notes": "Both strips are 20 cm deep. Top and bottom are an example: the first player picks a table edge. No 50 cm buffer printed. No exit interpretation drawn.",
+ "sourceRules": {
+  "Forces": "- Equal points value (no figure given).\n- The Convoy Runner may field up to one transport per cruiser or squadron of escorts.",
+  "Battlezone and set-up": "- The Attacker places any celestial phenomena.\n- Each player rolls a D6 and adds his Attack Rating. The higher scorer chooses to be Attacker or Convoy Runner.\n- After the Attacker sets up the Battlezone, the player who chose his role places a ship or squadron within 20 cm of a table edge. The other player places a ship or squadron within 20 cm of the opposite edge. Alternate until all are placed.\n- No minimum distance between enemy ships is printed. No deployment diagram.",
+  "First turn": "Roll a D6. On a 1 the Convoy Runner goes first; on 2-6 the Attacker goes first.",
+  "Special rules": "None printed beyond the victory additions.",
+  "Game length and end": "8 turns, or until a fleet disengages or is destroyed, whichever comes first.",
+  "Victory conditions": "Normal Victory Points plus:\n- Convoy Runner: +50 Victory Points for each cruiser, each squadron of escorts whose surviving models total 150 points or more, and each transport that makes it off the Attacker's deployment zone.\n- Attacker: bonus Victory Points equal to 10% of the points value of each Convoy ship crippled or destroyed by the end of the game.",
+  "Unclear text": "- The points value is not given.\n- \"makes it off the Attacker's deployment zone\": whether this means leaving by the table edge on the Attacker's side or crossing out of the zone is not stated (reading: leaves the table by the Attacker's edge).\n- Which Attack Rating is meant: the opening roll \"Roll a D6 and add your Attack Rating\" is not explained in the scenario.\n- \"Convoy ship\" for the Attacker's bonus is not defined (reading: any ship of the Convoy Runner's fleet).\n- Who sets up the Battlezone is stated as the Attacker, but roles are chosen after the roll; the order of \"Attacker sets up the Battlezone\" and role choice is slightly circular."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "300",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

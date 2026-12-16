@@ -1,0 +1,52 @@
+{
+ "code": "70211",
+ "title": "Antioc 4: Carrier Clash",
+ "id": "m08-antioc-4",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 121,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-4.md",
+ "source": "BFG Magazine 8 · Magazine 8, printed p.8-9 (PDF p.10-11)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 30 120 I",
+  "b 150 0 30 120 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  30.0
+ ],
+ "diagram": null,
+ "notes": "Roll the first division. Contact marker within 30 cm of each short edge.",
+ "sourceRules": {
+  "Forces": "- Equal agreed points, 1,000 points at minimum. No restriction on battleships and battlecruisers. A large share of capital ships on both sides should carry attack craft, with roughly equal total attack craft strength. Chaos Despoilers and Imperial Jovian battle cruisers (BFG Mag 1, p.42) suggested.\n- The Imperial fleet must include Admiral Paris.\n- Orks may use a Space Hulk as a fleet carrier. Eldar may use more than one battleship (max. two per full 1,500 points) but are limited to 75% of the opponent's total points, and neither battleship can substitute torpedoes for attack craft.\n- Each force is divided into five divisions, each represented by a contact marker; all five markers must have at least some ships; a division need not include a carrier.",
+  "Battlezone and set-up": "- Any agreed region; celestial phenomena rolled from the applicable generator. Table size not stated.\n- Each player rolls a D6 to find which division appears first (a 6 re-rolled; or D10: 1-2 = 1, 3-4 = 2, etc.). Each side places its contact marker up to 30cm from the short table edges.\n- No diagram printed.",
+  "First turn": "Decided by Attack rating: each player rolls dice equal to the fleet's Attack rating and takes the highest; the highest result goes first.",
+  "Special rules": "- Contact markers move from the start of the owner's turn with no minimum move; the full distance moves are limited by the speed and manoeuvrability of the slowest vessel in the division.\n- A division may launch attack craft immediately: they move up to their full distance (20cm or 30cm by type) and may launch up to the maximum squadrons of all ships represented by the marker, though this is optional.\n- A division cannot use any other weapons or ordnance while a contact marker, but bombers may carry torpedoes per Warp Storm p.6 at +10 points per launch bay strength of the carrier (+15 for Eldar).\n- While so represented, all squadrons can combine into a single wave or any combination of waves; attack craft may stay by the marker as a Carrier Protection Patrol or build up over several turns. The division rolls to Reload Ordnance at a nominal Leadership of 7 with re-rolls as normal, and cannot use other special orders.\n- At the start of each turn after the first, a die selects another division to arrive; rolls for divisions already on the table are ignored.\n- New contact markers cannot be placed closer than 30cm to a marker already present. Attack craft markers in contact are resolved by the standard Ordnance rules.\n- When attack craft come within 30cm of an enemy contact marker (or vice versa), the division is spotted and identified; its ships replace the marker, none more than 15cm from the marker's location. Once resolved, ships are not required to stay together, and normal leadership rules for Command checks and special orders apply.\n- Attack craft that could strike in the same Ordnance phase they identify a marker may strike the largest target instead of the closest.\n- If two enemy contact markers move within 30cm of each other before either is spotted by the other's attack craft, both are identified and replaced by their ships.",
+  "Game length and end": "The game ends when one fleet disengages or is destroyed.",
+  "Victory conditions": "Victory points as normal for crippled and destroyed ships. An additional 25% of the points value is awarded for every attack craft carrying ship destroyed, or an additional 10% if such vessels are crippled.",
+  "Unclear text": "- Table size is not stated.\n- \"Attack rating\" is not defined in the text (reading: the fleet's Attack rating from the rulebook, dice rolled equal to the rating).\n- Division arrival after turn 1: the first division's marker is placed at set-up; whether the other four enter at the start of a turn before or after movement, and from where, is not stated beyond \"anywhere up to 30cm away from the short table edges\".\n- \"Ork players can rely on a Space Hulk to act as a fleet carrier\": no stats or cost given.\n- \"Reload Ordnance against a nominal Leadership of 7\": reading, the whole division makes one Leadership 7 test.\n- Where it says \"up to 30cm away from the short table edges\" and which edge: each side's own short edge is not stated.\n- \"An additional 25% ... of the points value ... for every ship capable of carrying attack craft that is destroyed\": reading, 25% of the ship's points value on top of normal VPs.\n- Whether Admiral Paris's Leadership and re-rolls are given: not stated."
+ },
+ "roster": "any with carriers (Imperial fleet with five carriers; Ork or Eldar adaptations)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "702",
+ "manual": true,
+ "baseVP": "standard"
+}

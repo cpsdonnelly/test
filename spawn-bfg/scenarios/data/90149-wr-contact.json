@@ -1,0 +1,56 @@
+{
+ "code": "90149",
+ "title": "Contact!",
+ "id": "wr-contact",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 61,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-contact.md",
+ "source": "Warp Rift 32 · PDF p. 20 (printed 20)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 90 0 120 -",
+  "l 0 40 180 -",
+  "l 0 80 180 -",
+  "o 45 20 Asteroids",
+  "p 45 60 Imego",
+  "o 135 60 Dock",
+  "o 45 100 Gas"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  10.0
+ ],
+ "diagram": null,
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. 257 · WR32 20 — 6 × 4 feet, six sectors. Left column top to bottom: 6 × 3 inch asteroids, Imego V, 5 × 4 inch gas. Right: clear, satellite with docked transports, clear. Solar flare. Within-sector marks illustrative only. Historical Ork approach is not mandatory entry. | Earlier note (superseded where inconsistent): Six sectors of Imego V. Solar flare present. Imperial defence.",
+ "sourceRules": {
+  "Forces": "- Ork: Kill Kroozer \"WAAAAAAGGGGHHH Of doom\" (Warboss Dagooztuffs, mega armoured Boarding Nobz, LD 7); Terror ship \"'ERE WE GO!\" (Warboss Movitmagots, looted torpedoes, maniac gunners, LD 8); 3 Brutes \"SMASH!\" LD7; 3 Brutes \"KILL!\" LD6; 2 Brutes \"What?\" LD8; 2 Brutes \"Where?\" LD7; 5 Ravagers \"Squeee!\" LD7.\n- Imperial: Lunar \"Divine Judgement\" (Nova Cannon, LD10); Dauntless (Torpedo) \"Aarwa's Bane\" LD8; 4 Heavy Transports \"Red 5\" LD6; 2 Cobras \"Tac Patrol\" LD8; 3 Cobra Widowmaker \"Scrubbers\" LD9; 3 Escort Carriers \"Detio\" LD8. No fleet commander.\n- Points values not given.",
+  "Battlezone and set-up": "- 6'x4' board divided into 6 parts. Top left: 6\"x3\" asteroid field. Top right: no obstacles. Middle left: the abandoned planet Imego V. Middle right: the planet's only satellite, the starting location of the docked transports. Bottom left: 5\"x4\" gas cloud. Bottom right: no obstacles. A solar flare is present.\n- Deployment otherwise as the planetary assault scenario. The Imperial fleet is the defender, the Orks the attacker (from the summary: Orks entered from the planet's edge and from behind the asteroids).\n- No diagram.",
+  "First turn": "Not stated (planetary assault scenario).",
+  "Special rules": "- Transports leaving the dock must pass a leadership test using leadership 6. All defending ships start on stand down status except the transports, which may roll immediately. The rest must pass their leadership test to come to battle stations and load weapons. On stand down status ships may Brace for Impact and make a single 45° turn; they count as defences and may not move.\n- Divine Judgement reactor leak: each time it moves more than 10cm, place a blast marker every 5cm and one on the ship's base at the end of the move. A successful repair ends the effect.\n- Resilient: all Ork ships have a 5+ saving throw against all non-boarding damage, including attack craft and torpedoes.\n- Both sides reload ordnance with -1 leadership applied after all other modifiers.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Not stated.",
+  "Unclear text": "- The scenario depends on \"the planetary assault scenario\", which is not named by source; in the Warp Rift run this is the Armada (Planetary Assault) scenario (reading). The deployment zones, first turn, game length and victory conditions are therefore not given here.\n- The 6\"x3\" and 5\"x4\" terrain sizes are printed in inches; reading: inches as printed. No terrain positions given within each sixth.\n- Ork and Imperial entry points: only the historical summary says the Orks entered from the planet's edge and from behind the asteroids.\n- Whether the \"Resilient\" 5+ save applies against ordnance and also to Ork ordnance carriers is as printed (\"includes attack craft and torpedoes\").\n- Whether \"defending ships\" includes the transports for \"stand down\" (transports roll at once) is as printed.\n- Ship profiles for Ork Brutes, Ravagers, Kill Kroozer and Terror ship are not given here (fleet list ships)."
+ },
+ "roster": "Imperial vs Ork",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true,
+ "blocked": "No standalone victory text"
+}

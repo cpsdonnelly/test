@@ -1,0 +1,54 @@
+{
+ "code": "50011",
+ "title": "Darkening Technology Raid",
+ "id": "wr-darkening-technology-raid",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 28,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-darkening-technology-raid.md",
+ "source": "Warp Rift 25 (Encyclopaedia Gothica, Darkening Technology) · PDF p. 11-12",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 World",
+  "o 90 20 Moon"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  7.0,
+  15.0,
+  30.0,
+  40.0,
+  60.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "257 · WR25 10–12 — Solo: the 60 cm is expressly from the planet EDGE (p12); light cruiser within 7 of battlecruiser, no nearer than 60 to planet. “Should” be midway toward chosen short edge: incompatible on the atlas centreline (45 from centre). No solo point chosen. Two players: start blip ON short edge instead; exit opposite short edge. Moon on either long-edge midpoint ray. | Earlier note (superseded where inconsistent): Moon shown north by choice. Halfway to the short edge gives 45 cm from centre, not 60 from the rim. No legal attacker point inferred.",
+ "sourceRules": {
+  "Forces": "- Defender: 1 light cruiser (or 3 destroyers); 4 frigates parked 20cm from the planet and 15cm from the parked cargo ships; 4 cargo ships in orbit 10cm from the planet; 4 cargo ships in \"station keeping\" 20cm from the planet in a box 5cm apart (all cargo ships Ld 6); 2 airfields (4 ordnance markers per turn, 3 launches, 12 markers total, fighters and bombers, no assault boats). Warship Ld values rolled randomly.\n- Attacker: 1 battlecruiser (or equivalent) with fighter and bomber launch (no assault boats), and 1 light cruiser (or 4 frigates if no light cruiser). Ld values rolled randomly.",
+  "Battlezone and set-up": "- 4 x 6 table (120 x 180cm). Medium planet in the exact centre; small moon 40cm from the planet, directly between the planet and the centre of a long table edge (either edge). No other terrain.\n- Defender ships placed as listed above (planet-relative distances).\n- Attacker placed 60cm from the planet edge, light cruiser within 7cm of the battlecruiser, not closer than 60cm to the planet; midway between the planet and one short table edge (the attacker chooses which). Both are \"running silent\": no turns, no shields, no energy weapons charged, no ordnance launched.\n- Defending light cruiser patrols 30cm from the planet on the opposite side from the attacker, bow facing one long table edge, in a 30cm orbit at 15cm per turn, ending each movement 30cm from the planet's edge until combat begins.\n- No diagram.",
+  "First turn": "Not stated.",
+  "Special rules": "- Detection: once per turn the planet (Ld 8, modified by the Darkening rules) attempts to locate the attacker. On success the patrolling light cruiser breaks orbit and heads directly at the attacker; other warships roll against their Ld to activate and move and fight normally from the turn after they activate. The attacker knows it is detected and may go to full speed and begin combat. If combat does not begin the turn it is discovered, all its weapons are at full strength on its next turn (the energy weapon restriction applies only to the first combat phase after \"stealth\" is dropped).\n- Airfield ordnance: launched markers are placed on the planet's centre, ending the first ordnance phase; next phase on the planet's edge; then move normally. No reload ordnance needed.\n- Two player version: a marker represents the attacker until detected; the \"blip\" marker starts on a short table edge rather than 60cm from the planet; replaced with the ships at the distances in the Darkening rules.",
+  "Game length and end": "Not stated; the attacker must exit the table (see Victory conditions).",
+  "Victory conditions": "The attacker must exit along the short table edge opposite the one it entered by. 50 points per destroyed cargo ship, normal points for destroyed warships; lost attacker vessels subtract their points cost. Any number of destroyed enemy ships is a victory; the size is judged against attacker and enemy losses.",
+  "Unclear text": "- First turn and game length are not stated.\n- \"Short table edge used to enter\": the attacker \"enters\" at its start 60cm from the planet midway to one short edge; reading: it exits via the opposite short edge.\n- The detection roll mechanics (\"Darkening rules\": modified Ld, \"-2\" detection) are in the Darkening Technology article (PDF p.10-11), not here.\n- Whether the attacker starting in play (not entering) can be seen before its first move.\n- Light cruiser patrol \"moving at 15cm per turn\" in a 30cm orbit: direction of orbit is not stated.\n- Which Imperial or other faction either side is is not stated.\n- Points values and fleets are not specified (force types only)."
+ },
+ "roster": "any (no faction named; the source suggests any attacker)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "500",
+ "manual": true
+}

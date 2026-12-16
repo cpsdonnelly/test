@@ -1,0 +1,56 @@
+{
+ "code": "90026",
+ "title": "Kill the Hive (Solblades, scenario three)",
+ "id": "wr-solblade-kill-the-hive",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 115,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/kill-the-hive.md",
+ "source": "Warp Rift 41 (Solblades) · PDF p. 17 (printed 17)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 30 0 120 Tyranids",
+  "v 165 0 120 Solblade"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30,
+  15
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-solblade-kill-the-hive.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    15.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Solblade player: up to 175 points.\n- Tyranid player: a fleet of 1000 points with one Hiveship only, costing at most 300 points.",
+  "Battlezone and set-up": "- Any zone; celestial phenomena by the rulebook or by mutual agreement. Table size not stated.\n- Tyranids set up 30cm onto the table from a short table edge. The Solblade sets up 15cm onto the table from the opposite short table edge.\n- Diagram (read from the image): a plain table with \"Tyranid entry\" labelled 30cm along the left short edge and \"Solblade entry edge\" labelled 15cm along the right short edge. No other measurements.",
+  "First turn": "The Solblade takes the first turn.",
+  "Special rules": "- The Hiveship's outer shell is so thick that bombardment cannons and lances fail to damage it.\n- When a Solblade moves into base contact with the Hiveship, resolve a boarding action as usual. Damage points are as usual; critical hit rolls are made but their result is not applied (see Victory Conditions).\n- For every successful hit and run attack against the Hiveship, the Solblade player may add +1 to the result when determining the boarding action result.",
+  "Game length and end": "The game continues until the Solblade makes a boarding attack or the Solblade is destroyed.",
+  "Victory conditions": "The Solblade player must score a critical hit through a boarding action against the Hiveship, or kill the Hiveship through boarding damage only. The Tyranid player wins if the Solblade is destroyed.",
+  "Diagram": "- Image: diagrams/kill-the-hive.png (PDF p.17, middle column).\n- Orientation: the short table edges are at the left and right of the printed image; the long edges are at the top and bottom. No table size is printed. The background is a nebula picture with no other objects.\n- Left edge: \"30cm\" at the top, then the vertical text \"T Y R A N I D  E N T R Y\" (letters stacked, with a gap between \"TYRANID\" and \"ENTRY\").\n- Right edge: \"15cm\" at the top, then the vertical text \"S O L B L A D E  E D G E\" (letters stacked, with a gap between \"SOLBLADE\" and \"EDGE\").\n- Reading: the 30cm and 15cm are the set-up depths from each short edge (the text says 30cm and 15cm). The picture does not draw a depth line.\n- No planet, Hiveship or other marker is printed. No legend or caption is printed.",
+  "Unclear text": "- Game Length says the game ends when the Solblade \"makes a boarding attack\", but the Victory Conditions need repeated boarding and hit and run attacks. Question: does the game end after the first boarding action, or when the Hiveship is killed or the Solblade is destroyed?\n- \"Only one Hiveship may be taken\": whether the other 700+ points of the Tyranid fleet may be any Tyranid ships.\n- Whether \"lances fail to damage\" also stops gunnery from other weapons (macrobatteries, ordnance) and what the Solblade's own weapons do.\n- Table size and whether the Solblade is one ship or a squadron (\"The Solblade\" is singular throughout).\n- The Solblade fleet list is not in the booklet (see the catalogue entry).\n- The printed text reads \"resistance\" where \"resistant\" is probably meant; kept as printed."
+ },
+ "roster": "Solblades vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling Q9",
+  "Claude ruling R6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true
+}

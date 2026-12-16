@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="580" viewBox="0 0 792 580">
+<defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="36" y="30" font-family="DejaVu Sans" font-weight="bold" font-size="16">Battle 1: The Crown Belt</text>
+<text x="36" y="50" font-family="DejaVu Sans" font-size="12">180 x 120cm · to scale · grey: illustration only</text>
+<rect x="36" y="64" width="720" height="480" fill="none" stroke="#000" stroke-width="1.5"/>
+<line x1="516" y1="64" x2="516" y2="304" stroke="#9a9a9a" stroke-width="1"/>
+<text x="502" y="184" font-family="DejaVu Sans" font-weight="bold" font-size="12" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 502 184)">FIELD</text>
+<circle cx="516" cy="424" r="5" fill="#fff" stroke="#000" stroke-width="1.2"/>
+<text x="516" y="407" font-family="DejaVu Sans" font-weight="bold" font-size="12" text-anchor="middle" dominant-baseline="middle">DOCK</text>
+<line x1="516" y1="304" x2="516" y2="424" stroke="#000" stroke-width="2" marker-end="url(#hd)"/>
+</svg>

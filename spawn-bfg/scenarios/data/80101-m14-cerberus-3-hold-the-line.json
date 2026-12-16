@@ -1,0 +1,59 @@
+{
+ "code": "80101",
+ "title": "Cerberus Scenario 3: Hold the Line",
+ "id": "m14-cerberus-3-hold-the-line",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 133,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-3-hold-the-line.md",
+ "source": "BFG Magazine 14 (Cerberus War Part II) · Magazine 14, printed p.23-26 (PDF p.25-28)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 0 0 50 120 Defence"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  50.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-cerberus-3-hold-the-line.png",
+   "state": "one label",
+   "cm": [
+    30.0
+   ]
+  }
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Defender: up to 1,500 points from their standard fleet list, with the Blood Bond sub-plot. Imperial may add Inquisition ships: 0-1 Inquisition Black Ship (270 pts, rules in BFG Magazine 9, 2,500-point limit waived, may have Inquisition escorts), Deathwatch Strike Cruiser (175 pts, any two refits from any refit tables, none repeated), Inquisitor Marek (Space Marine Master of the Fleet, Ld 10, 50 pts, his re-rolls may not be used for non-Inquisition vessels). Inquisition ships may not be squadroned with non-Inquisition vessels. Chaos defender cannot take the Planet Killer, an Activated Blackstone Fortress, or Ahriman.\n- Attacker: starts with no ships; fleet generated each turn from the tables above (Necron or Chaos ideally). No Admirals, re-rolls (except Umbros), upgrades or refits. Warmaster Umbros: Ld 9 Warmaster, Mark of Tzeentch and counts as Khorne; costs 150 for VP purposes.",
+  "Battlezone and set-up": "- Deep Space, celestial phenomena as standard; a planet result is a truly massive asteroid (standard planet rules). The defender then places D3 extra Asteroid Fields anywhere.\n- The defender deploys first, picks a short table edge, and sets up in the defender's deployment area (a 50cm deep block against that short edge, reading from the \"50cm\" callout on the diagram; the diagram shows it spanning the full table width). The fleet all faces the other short table edge; each ship or squadron at least 20cm apart.\n- The attacker enters from any point on the opposite short table edge. After the first turn, at the start of each of its turns the attacker's set-up zone extends 10cm along both long table edges until it reaches halfway down the long edges.",
+  "First turn": "The attacker has the first turn.",
+  "Special rules": "- Inquisition ships, Deathwatch Strike Cruiser and Inquisitor Marek as listed under Forces.\n- Attacking fleet generation: each attacker turn, roll a D6, add the turn number and read the table. Escort squadron result is D6 escorts of any type; attack craft squadron is 4 attack craft, not counting towards ordnance limits. Leadership is rolled on arrival; two capital ships arriving together may be squadroned; ships enter at once and may not be held back; they may be placed on special orders on arrival. If models run out, use the next lowest item on the table (recycling destroyed models is allowed by agreement).\n- Planet Killer and Activated Blackstones may not be used.\n- Chaos 15+ result: roll a D6, on a 6 Warmaster Umbros is on board (once only). Necron 16+ result: Tombship with Sepulchre, once only; later Tombships have no Sepulchre.\n- Campaign play: each player in the campaign takes a turn as defender; the previous scenario's winner may defend last. The best performance as defender wins.",
+  "Game length and end": "Until the defending fleet is destroyed or has disengaged.",
+  "Victory conditions": "- The defender scores VPs normally for destroying and/or crippling enemy vessels; no VPs for Holding the Field; VPs of destroyed or disengaged defending ships are deducted from the defender's total.\n- The attacker scores no VPs.\n- The defender needs 2,000 or more VPs at the end to win (effectively 2,000 plus the value of their own fleet). Otherwise the attacker wins. The overall winner (campaign) is the defender who got the most VPs.",
+  "Diagram": "- Image: diagrams/m14-cerberus-3-hold-the-line.png (PDF p.26, printed p.24), the whole table as printed.\n- Orientation: landscape table, long edges top and bottom. No table size printed.\n- \"DEFENDERS DEPLOYMENT AREA\" (verbatim spelling, no apostrophe): a lighter grey block, full height of the table, covering roughly the right half (about 50 to 90 per cent across). It does not touch the right short edge: a \"30cm\" double arrow in the dark strip to its right measures the gap between the block and the right short edge.\n- Left of the block the table is dark (the attacker's side). Text at the left, with a white arrow pointing left at the left short edge: \"Each Attacking turn after the first, the Attacker's set up area extends by 10cm along both of the long edges of the table until it reaches halfway down each..\"\n- Lower left: the label \"Halfway down the long table edge\" with a white arrow pointing right towards the block's left edge, near the bottom of the table.\n- No planet, asteroid or other objects are printed.",
+  "Unclear text": "- Diagram: the callout beside the defender's block reads \"30cm\" in the picture (checked at high magnification; legible). The earlier extraction read it as \"50cm\". The block therefore sits 30cm in from the right short edge, not against it as the Battlezone note says; the rules text gives no depth for the area. Both readings are listed: \"30cm\" (picture, best reading) and \"50cm\" (earlier note, now doubtful).\n- Diagram: the \"Halfway down the long table edge\" arrow is drawn near the bottom of the table, not at the halfway point, and its arrow points right; the label's position is probably only illustrative (uncertain).\n\n- Defender's deployment area depth: \"50cm\" read from the diagram callout; whether it spans the full table width and which edge the callout measures from is by diagram reading only.\n- The asterisk on the Chaos table row 15+ is described as the \"Roll a D6 - on a 6, Warmaster Umbros is on board\" note; the Necron asterisk is \"may only be generated once - subsequent Tombships have no Sepulchre\". The printed footnotes sit in one block and the pairing is read from context.\n- \"The Sepulchre\" Tombship rules (\"Tombship with Sepulchre\" standard entry) are not reprinted here.\n- The rules for Black Ships, Inquisition escorts and the \"new Experimental Rules\" ordnance limits are in other articles (Magazine 9 and the same issue) and are not part of this scenario text.\n- The \"Blood Bond\" sub-plot is from the sub-plot tables, not reprinted.\n- \"The victory points of any destroyed or disengaged defending ships are deducted\": whether a crippled ship that stays is deducted is not stated.\n- Whether a defender is allowed to disengage voluntarily before the attacker's zone closes is not stated beyond the game ending when the defender \"has disengaged\"."
+ },
+ "roster": "Imperial vs Chaos or Necron (attacker generated, see forces)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "801",
+ "manual": true
+}

@@ -1,0 +1,58 @@
+{
+ "code": "60011",
+ "title": "Scenario Four: Assault on Pra'yen",
+ "id": "fm01-assault-on-prayen",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 88,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-assault-on-prayen.md",
+ "source": "Fanatic Magazine 1 (The Damocles Gulf Crusade Part II) · Fanatic Magazine 1, PDF p.3-4",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 35 60 World",
+  "o 50 60 Station"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/fm01-assault-on-prayen.png",
+   "state": "one label",
+   "cm": [
+    15.0
+   ]
+  }
+ ],
+ "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Equal points both sides. Attacker: any ships from his fleet list; must include the flagship and the ships needed to field it, and at least two Space Marine strike cruisers. Two transports per 500 points of Imperial Navy vessels (not Space Marine ships); a heavy transport may replace two regular transports for 30 points each.\n- Defender: any Tau ships, no Nicassar vessels; a free Tau Orbital cluster; D6x10 points of planetary defences per 500 points of the attacker's fleet, in any combination; orbital platforms only as per the table (the table is not in this article).",
+  "Battlezone and set-up": "Medium planet in the Outer Reaches (rulebook p.76 planet, moon optional), phenomena rolled ignoring planet results; separate low-orbit table. Defender first by p.76, but the Tau Security Orbital Station is placed equidistant from the long table edges, on the planet's side facing the attacker, no more than 15cm from the template edge. Other defences normally. The attacker sets up normally.\nDiagram: table with \"Attacker's Deployment Area\" strip on the right; planet and station on the left side with a 15cm callout between planet and station.",
+  "First turn": "Both roll a D6; highest chooses.",
+  "Special rules": "Rulebook p.76 rules apply.",
+  "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more Assault Points.",
+  "Victory conditions": "As normal for Planetary Assaults (rulebook p.76).",
+  "Diagram": "- Image: diagrams/fm01-assault-on-prayen.png (PDF p.3; no title or caption printed).\n- Orientation: portrait as printed (table about 1.3 times taller than wide in the picture). The attacker's strip is on the right edge. No table size is printed.\n- \"Attacker's Deployment Area\": grey strip down the whole right edge (text runs vertically), no dimension printed.\n- A white rectangle (unlabelled, no dimensions) sits left of centre, about 30 per cent in from the left edge and ending well short of the attacker's strip. Inside it: a blue and green planet on the left (no label) and a white station silhouette (no label) to its right, both near the vertical middle of the rectangle.\n- \"15cm\": double arrow between the planet and the station.\n- Nothing else is printed.",
+  "Unclear text": "- The meaning of the white rectangle is not stated in the picture or labelled; it is probably a boundary marker for the planet and station area, but no rule text is tied to it (uncertain). No size is printed for it.\n\n- \"Characteristics shown opposite\" and \"the following table\" for orbital platforms: only the Cluster and Station tables are printed; no platform table appears, so orbital platform stats and costs are unknown (probably from the Armada book).\n- \"Tau Orbital cluster\" in Forces vs \"Tau Security Orbital Station\" in Set-Up: Forces gives a free Cluster; the Station is only mentioned in set-up and has a printed cost of 120 points. Whether the Station is free too is not stated.\n- The Cluster has no stated Ld.\n- Battle and Space Hulk stats not transcribed beyond what the scenario prints as forces."
+ },
+ "roster": "Imperial (attacker) vs Tau (defender, with Orbital Cluster)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "600",
+ "manual": true
+}

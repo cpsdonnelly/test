@@ -1,0 +1,61 @@
+{
+ "code": "70011",
+ "title": "A5 Scavenger Hunt",
+ "id": "tp-a5-scavenger-hunt",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 13,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a5-scavenger-hunt.md",
+ "source": "BFG Tournament Mission Pack · PDF p.8",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  20.0,
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a5-scavenger-hunt.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated. Page 2 of the pack: 1250 or 1500 points, official fleet list.",
+  "Battlezone and set-up": "- Celestial phenomena locations fixed; if moved, return them at the end of the game.\n- Both players roll attack rating; the highest chooses whether to deploy first or second. Deployment zones 30 cm in from the long board edge. Alternate deploying.\n- Before deployment each player places 8 face-down tokens, at least 20 cm apart and at least 20 cm from a board edge. Tokens numbered 1-16.\n- Diagram: two \"30 cm\" \"Deployment Zone\" callouts, one at each long edge.",
+  "First turn": "Not stated on this page.",
+  "Special rules": "- A ship picks up a token by stopping on it. Ships holding tokens may not voluntarily disengage.\n- A destroyed ship drops its tokens where it was. A ship that loses a defensive boarding action gives all its tokens to the boarding winner.\n- The organiser announces which token holds the plans (300 VP if controlled at game end); other tokens are 50 VP each if controlled at game end.\n- Secondary objectives by d6: Disgraced Ship, Revenge!!!, Head of the Snake.",
+  "Game length and end": "Not stated on this page.",
+  "Victory conditions": "Standard victory points plus token values. Secondary objectives as listed above.",
+  "Diagram": "- Image: diagrams/tp-a5-scavenger-hunt.png (PDF p.8, left column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"30 cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. The 8 tokens per player (20 cm apart and from edges) are not drawn.\n- No other objects, ships or markers. Legend or caption: none.",
+  "Unclear text": "- Game length and first turn are not given on this page.\n- \"Each player ... will place 8 tokens ... numbered 1-16\": whether the tokens are placed in a particular area or one player's 8 each from a numbered set is not said.\n- The tokens are placed face down before deployment, but who sees the numbers is not stated.\n- \"Controlled\" is not defined (holding the token on a ship, or being nearest it).\n- Disgraced Ship: \"the ship\" in the Full and Partial lines is the enemy capital ship being destroyed or crippled; the text uses \"the ship\" without naming it.\n- Reward values for Full and Partial secondary objectives are not stated."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "700",
+ "manual": true,
+ "baseVP": "standard"
+}

@@ -1,0 +1,55 @@
+{
+ "code": "90103",
+ "title": "Chapter Nine, Mission Nine (Cruiser Clash)",
+ "id": "dd-ch1-m9",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 140,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m9.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 34-37",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 45 0 90 30 I",
+  "b 45 90 90 30 II",
+  "h 90 30 90 48",
+  "h 90 90 90 72",
+  "r 0 0 30 20 Rocks"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  30.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Cruiser Clash plus corner asteroid zone for Distant Darkness.",
+ "sourceRules": {
+  "Forces": "- Distant Darkness fleet (Project Distant Darkness rules, random leadership): 1 Custodian (leadership 9, 1 re-roll), 3 Protectors, 2 Emissaries, 3 Wardens, 6 Castellans.\n- Tau Empire fleet (random leadership): 1 Custodian (Kor'O A'zju, leadership 9, 2 re-rolls), 1 Explorer (launch bay variant), 2 Protectors, 2 Heroes, 3 Castellans, 3 Orcas, 3 Wardens.\n- No points given.",
+  "Battlezone and set-up": "- 180cm x 120cm, Outer Reaches. An asteroid field 20cm by 30cm in a corner is the Distant Darkness deployment zone. Other celestial phenomena as wished; no planets.\n- Played as a standard Cruiser Clash (set-up per that scenario).\n- No diagram printed.",
+  "First turn": "Per the standard Cruiser Clash.",
+  "Special rules": "- Whenever a Distant Darkness vessel is crippled (or a squadron falls below half strength) it self-destructs. At the start of the movement phase roll a D6: on a 3+ it explodes with a Plasma Drive Overload.",
+  "Game length and end": "Per the standard Cruiser Clash.",
+  "Victory conditions": "Endtime: The Empire fleet must successfully board (thus win) three vessels of the Distant Darkness fleet, including two Capital ships.",
+  "Unclear text": "- \"Standard Cruiser Clash\" is not reproduced; the booklet has its own Cruiser Clash.\n- Whether the self-destruct roll is made for each crippled vessel each turn, and whether it happens before or after being crippled in the same turn.\n- \"Plasma Drive Overload\" effects are not stated here (reading: the standard rule).\n- The Distant Darkness fleet \"rules\" link is not on the page. No points totals.\n- How the self-destruct and boarding endtime interact (boarding a vessel that has self-destructed) is not stated.\n- Which side's deployment zone is opposite and how the Empire fleet deploys given the Distant Darkness fleet is in a corner is not stated."
+ },
+ "roster": "Tau (Distant Darkness) vs Tau Empire",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

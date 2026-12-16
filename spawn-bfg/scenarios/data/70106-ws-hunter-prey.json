@@ -1,0 +1,60 @@
+{
+ "code": "70106",
+ "title": "Hunter, Prey",
+ "id": "ws-hunter-prey",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 203,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-hunter-prey.md",
+ "source": "Warp Storm (White Dwarf Presents) (battle report with scenario, part 2) · part 2 p. 24-31 (scenario PDF 31)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 15 Hunt",
+  "b 0 45 180 75 -",
+  "v 90 0 120 -",
+  "l 0 60 180 -",
+  "p 50 83 I",
+  "p 130 83 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0,
+  45.0
+ ],
+ "diagram": null,
+ "notes": "Sun north. D3 fields per quarter, secret base, contacts 30 cm apart.",
+ "sourceRules": {
+  "Forces": "- Hunters: any points value chosen; at least half spent on escorts; at most one battleship.\n- Raiders: up to 50% of the hunters' value; at least half on escorts; no battleships. The raider splits his fleet into two groups, numbered 1 and 2: one docked at the base, the other on guard.\n- Raider orbital defences: an extra D6x10 points on top of the 50%, deployed separately, not part of either group.",
+  "Battlezone and set-up": "- Establish the direction of the sun. Place D3 asteroid fields in each quarter of the table. Place two small planets, one in each of the two table quarters furthest from the sunward edge, more than 30cm from any table edge.\n- The raider sets up first. Roll a D6: 1-3 force 1 is on guard, 4-6 force 2. Place a face-down counter for each cruiser and escort squadron in the guarding force, at least 30cm apart and not within 45cm of the sunward edge. If they will not fit, double up counters. The other force is docked in low orbit at one of the two planetoids (noted secretly); that planetoid is the secret base.\n- Raider orbital defences: one face-down counter each, anywhere not within 45cm of the sunward edge.\n- The hunting forces deploy within 15cm of the sunward table edge.\n- No deployment diagram on the page.",
+  "First turn": "The hunting player gets the first turn.",
+  "Special rules": "- Counters are activated by a hunting vessel moving within 30cm; turn it face up as soon as in range, finish that vessel's move, and after the hunter's movement phase deploy the raider forces for activated counters.\n- The raider may voluntarily activate one counter at the start of his own movement phase (two if any hunting ships are using special orders).\n- Squadrons: one ship on the counter, the rest in formation no closer to the enemy than the first ship; all facing the same direction.\n- Orbital defences, cruisers or battlecruisers: placed on the counter, facing as the raider chooses.\n- Docked vessels may not leave low orbit until they pass a Leadership test at the start of their turn (not a command check, so retesting each turn and for each ship or squadron is allowed). Units leaving low orbit may not be placed on special orders in the same turn.",
+  "Game length and end": "Ten turns, or until one side is destroyed and/or disengages.",
+  "Victory conditions": "Standard victory points for destroying or crippling ships, but the hunter gets no points for raider ships that disengage. The hunter scores bonus VPs equal to the points value of any of his own ships in low orbit over the raiders' planetoid at the end of the game. The raider scores bonus VPs equal to 10% of the points value of any ships that disengage by the end of the game.",
+  "Unclear text": "- The hunters' points value is not given.\n- \"As noted below\" for deploying raider forces refers to the Special Rules for squadrons and defences; where the docked force and the planetoid-docked ships are placed is not stated beyond \"docked in low orbit\".\n- Where docked vessels are placed relative to the planet (low orbit distance) is not stated.\n- Whether the docked force can be activated: the text says only that docked ships need a Leadership test to leave.\n- Whether the \"sunward table edge\" is chosen or rolled is not stated (\"Establish the direction of the sun\").\n- Whether the planets' size is standard is not stated.\n- The scenario number \"Eleven\" does not match the rulebook's numbering (reading: it is a magazine page header, kept as printed)."
+ },
+ "roster": "Imperial (hunter) vs Eldar (raider), or any fleets with a list",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true,
+ "turns": 10,
+ "baseVP": "standard",
+ "mode": "hunter",
+ "first": "a",
+ "deploy": "d"
+}

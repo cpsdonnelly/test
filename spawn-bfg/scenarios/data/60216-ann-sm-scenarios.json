@@ -1,0 +1,52 @@
+{
+ "code": "60216",
+ "title": "Scenarios Involving Space Marines (five variant ideas)",
+ "id": "ann-sm-scenarios",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 209,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-sm-scenarios.md",
+ "source": "BFG 2002 Annual; also Warp Storm · Annual printed p.72-73 (PDF p.74-75); Warp Storm part 1 PDF p.51-52",
+ "table": [
+  180,
+  120
+ ],
+ "map": [],
+ "illustrationOnly": true,
+ "stated": [
+  45.0
+ ],
+ "diagram": [
+  "Raiders variant",
+  "Planetary Assault variants",
+  "Reverse • low orbit",
+  "Surprise Attack variant"
+ ],
+ "notes": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+ "sourceRules": {
+  "Forces": "- Idea 1 (Raiders variant): both Imperial Navy and enemy forces of equal points value, plus a random Space Marine presence: a D6 roll, 1-2 = D6 rapid strike vessels, 3-5 = a strike cruiser, 6 = a battle barge. Each Space Marine vessel or squadron is a contact marker.\n- Idea 2 (Planetary Assault variant): two fleets; the enemy has troop transports per Planetary Assault; the Space Marines have none.\n- Idea 3 (Planetary Assault variant): Space Marines a small fleet (for example two strike cruisers and some rapid strike vessels); the defender spends an equal points value on planetary defences.\n- Idea 4 (reverse Planetary Assault): Space Marines start on the low orbit table within assault distance of the planet's table edge.\n- Idea 5 (Surprise Attack variant): Space Marines attack, limited to strike cruisers and rapid strike vessels.",
+  "Battlezone and set-up": "Each idea refers to its parent scenario (Raiders, Planetary Assault, Surprise Attack) for the battlezone and set-up. Idea 2: both fleets start an equal distance from the contested world. Idea 4: the Space Marines start on the low orbit table within assault distance of the planet's table edge. No diagrams.",
+  "First turn": "None printed.",
+  "Special rules": "- Idea 1: Space Marine vessels arrive as detailed in Escalating Engagement.\n- Idea 2: both sides score assault points; the winner has the most at the end of the battle, or is first to reach a predetermined total. The fight may continue on the surface with Epic 40,000 (planetary assault scenario) or Warhammer 40,000 (the Planetfall mission in Codex Space Marines).\n- Idea 4: the Space Marines must stop the enemy landing any troops.\n- Idea 5: the first time a Space Marine ship comes within 45cm of an enemy capital ship or escort squadron, it identifies it (no effect on movement or shooting). Space Marine ships may exit the table edge or disengage without giving away victory points (unless crippled).",
+  "Game length and end": "None printed. Idea 2: ends at the end of the battle or when a side reaches a predetermined total.",
+  "Victory conditions": "- Idea 2: most assault points at the end of the battle, or first to a predetermined total.\n- Idea 5: Space Marines score VPs equal to the points value of each enemy vessel or squadron identified; the enemy scores VPs for destroying or crippling ships as normal.\n- Ideas 1, 3, 4: none printed.",
+  "Unclear text": "- These are five ideas, not complete scenarios. No point sizes, table edges or turn limits are given.\n- Idea 1 die-roll line (image): \"perhaps three D6 rolls: 1-2 = D6 rapid strike vessels, 3-5 = strike cruiser; 6 = battle barge\". Whether \"three D6 rolls\" means three separate rolls or a typo for \"a D6 roll\" is not clear (reading: one D6 roll, given the three result bands).\n- Idea 1: \"arrives as detailed in Escalating Engagement\" is not explained here (the arrival rules are in the Escalating Engagement scenario).\n- Idea 3: the Planetary Assault defence points are not given.\n- Idea 4: \"within assault distance\" is not defined here.\n- Idea 5: whether \"approaches within 45cm\" is from base edges is not stated.\n- The Space Marines table results 11 and 12 are mentioned but the table is not printed.\n- Warp Storm reprint not compared against the Annual."
+ },
+ "roster": "Imperial Navy and Space Marines",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "602",
+ "manual": true,
+ "mapReference": "parent scenarios"
+}

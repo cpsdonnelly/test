@@ -1,0 +1,49 @@
+{
+ "code": "90401",
+ "title": "Corribra: Mission II, Running the Gork's Pay to Ground",
+ "id": "m01-corribra-2",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 155,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-2.md",
+ "source": "BFG Magazine 1 · Magazine 1, printed p.39 (PDF p.41)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 45 0 90 30 I",
+  "b 45 90 90 30 II",
+  "h 90 30 90 48",
+  "h 90 90 90 72"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Cruiser Clash • Orks set up their whole fleet first.",
+ "sourceRules": {
+  "Forces": "- Imperium: 400 points of Escorts, Captain Leigh; 500 points of Escorts if the Imperials won Mission I.\n- Orks: 400 points of Escorts, no Fleet Commander; 500 points of Escorts if the Orks won Mission I.",
+  "Battlezone and set-up": "- Battlezone: Deep Space.\n- Set-up zones as Scenario One: Cruiser Clash in the main rulebook (not reproduced). The Orks deploy their whole fleet first.\n- No diagram printed.",
+  "First turn": "The Imperial player goes first.",
+  "Special rules": "None printed beyond the set-up order and the boarding victory condition.",
+  "Game length and end": "The game ends when at least one Ork ship has been successfully boarded or the Imperial fleet has been destroyed.",
+  "Victory conditions": "- Imperial fleet boards an Ork ship: Imperial automatic win.\n- Orks destroy or drive off the entire Imperial fleet: Ork win.\n- Any other result: draw.\n- If the Imperials fail to board an Ork ship, go immediately to Mission IV: Destroy the Gork's Pay!",
+  "Unclear text": "- Mission II is not a separate path to Mission III in the printed text: a win or draw is not said to lead to Mission III. Mission III's own text says the Imperial fleet arrives to save the Thebes. Which result leads to Mission III is not stated. Question: does Mission III follow Mission II in all cases except where \"fail to board\" sends play to Mission IV?\n- \"Successfully boarded\" relies on the rulebook boarding rules (teleport attacks and boarding actions); the source does not say which.\n- Game length conflicts with the Mission IV pointer: the game ends only on a boarding or Imperial destruction, so \"fail to board\" can only follow Imperial destruction or a draw by disengagement. Question for the owner: is a draw (neither boarded nor destroyed, e.g. Orks disengage) meant to send play to Mission IV?\n- Whether \"drive off\" means disengaging is not defined."
+ },
+ "roster": "Imperial vs Orks",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "904",
+ "manual": true
+}

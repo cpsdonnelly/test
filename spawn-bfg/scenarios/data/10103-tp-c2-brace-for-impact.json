@@ -1,0 +1,57 @@
+{
+ "code": "10103",
+ "title": "C2 Brace for Impact",
+ "id": "tp-c2-brace-for-impact",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 200,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c2-brace-for-impact.md",
+ "source": "Tournament Mission Pack PDF pp.2, 17",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B"
+ ],
+ "stated": [
+  20
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "fields": 5,
+  "gas": 4,
+  "planetoids": 1,
+  "giants": 1,
+  "secondary": [
+   "auxiliary"
+  ],
+  "origin": "left",
+  "speed": 30
+ },
+ "review": "Auxiliary fleet undefined; entry spacing and scatter headings supplied by organiser.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ]
+}

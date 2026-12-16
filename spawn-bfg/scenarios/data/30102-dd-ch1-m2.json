@@ -1,0 +1,54 @@
+{
+ "code": "30102",
+ "title": "Chapter Two, Mission Two (Awakening in the Labyrinth)",
+ "id": "dd-ch1-m2",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 152,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m2.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 8-11",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "p 40 40 Planet",
+  "c 40 40 25 -",
+  "c 40 40 30 -",
+  "o 62 62 Tau",
+  "h 0 60 18 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  25.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Example quarter. Ring 5 cm thick at 25 cm; fleet outside it. Necrons enter mid-edge.",
+ "sourceRules": {
+  "Forces": "- Tau: three Castellan Class escorts (Kor'el Tas'ka).\n- Necron: three Jackals and two Dirges.\n- No points given.",
+  "Battlezone and set-up": "- 120cm x 120cm, Outer Biosphere. A medium planet in one quarter of the table with an asteroid ring 5cm wide at 25cm distance around the planet. No other celestial phenomena.\n- Three Castellans in the middle of the table, just outside the asteroid ring, facing the Necron edge.\n- Necron vessels enter from the middle of the table edge on the planet's quarter's side.\n- No diagram printed.",
+  "First turn": "Tas'ka (Tau) has the first turn.",
+  "Special rules": "None printed.",
+  "Game length and end": "Ends when one Castellan escapes from a table edge (endtime), or presumably when the Tau fleet is destroyed.",
+  "Victory conditions": "Endtime: One Castellan needs to escape from a table edge.",
+  "Unclear text": "- \"Place the three Castellans in the middle of the table, just outside the asteroid ring\": the planet is in one quarter, so the ring may be nowhere near the centre. How the Castellans can be both in the middle and just outside the ring is not stated.\n- \"Necron edge\" and \"the middle of table edge at the Planet's quarter table side\" do not say which table edge; reading: the table edge nearest the planet's quarter.\n- \"25cm distance\" of the ring: measured from the planet edge or its centre.\n- Necron leadership and any special rules (Necron fleet rules) are not given.\n- A loss condition for the Tau is not given beyond \"one Castellan must escape\".\n- Which edges the Castellans may escape from (the text says \"a table edge\") and whether disengaging is allowed."
+ },
+ "roster": "Tau vs Necrons",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "301",
+ "manual": true
+}

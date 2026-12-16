@@ -1,0 +1,22 @@
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+// Isolated command line rehearsal only. No runtime change, no recording or tuning.
+export async function load636(table=[180,120]){
+ if(!table.every(v=>Number.isFinite(v)&&v>0))throw Error("board")
+ const dir=mkdtempSync('/tmp/draft636-'),root=pathToFileURL(process.cwd()+'/').href
+ Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'review'}})
+ let src=readFileSync('game.js','utf8').replace('=>typeof id===','=>id.units?id:typeof id===').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+ const patch=(a,b)=>{if(!src.includes(a))throw Error(a);src=src.replace(a,b)}
+ patch('const HW = 9, HD = 6;',`const HW = ${table[0]/20}, HD = ${table[1]/20};`)
+ patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
+ patch('function newGame() {','function newGame() { clock=0;')
+ patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
+ patch('function zonesOf(team, u, std) {','function zonesOf(team, u, std) {if(globalThis.bfgBench?.review635)return globalThis.bfgBench.zones.filter(z=>z.team===team);')
+ patch('const maxTurns = () =>','const maxTurns = () => globalThis.bfgBench?.review635 ? (globalThis.bfgBench.turnLimit||Infinity) :')
+ patch('G.first = c > d ? 0 : 1;', 'G.first = globalThis.bfgBench.first;')
+ patch('async function turnStart(roll=d6) {','async function turnStart(roll=d6) {globalThis.bfgBench.onTurn?.(G);if(G.turn>200)throw Error("unresolved review after 200 turns");')
+ patch('const LIMIT_ = (team = G?.build?.side ?? 0) =>','const LIMIT_ = (team = G?.build?.side ?? 0) => globalThis.bfgBench?.caps?.[team]??(')
+ src=src.replace(/(const LIMIT_ = [^;]+);/, '$1);')
+ try{writeFileSync(dir+'/a.mjs',src+'\nexport {newGame,scenarioPhase,G,defaultBuild,buildWhy,buildPts,crippled};export function setup(g){G=g}')
+ return await import(dir+'/a.mjs')}finally{rmSync(dir,{recursive:true,force:true})}
+}

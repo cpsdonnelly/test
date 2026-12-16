@@ -1,0 +1,64 @@
+{
+ "code": "40121",
+ "title": "Space Hulk Convoy",
+ "id": "pk-space-hulk-convoy",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 94,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-space-hulk-convoy.md",
+ "source": "Planet Killer 1 (Fanatic Press) · pdf p. 50-52 (printed 48-50)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 45 Ambush",
+  "a 0 75 180 45 Ambush"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  30.0,
+  45.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/pk-space-hulk-convoy.png",
+   "state": "scale conflict",
+   "cm": [
+    45.0,
+    30.0,
+    45.0,
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Imperial: 1500 points plus a Space Hulk. The Space Hulk has 20 damage points remaining. Each Imperial ship has its damage capacity reduced by D3 at the start of the game (escorts ignore this).\n- The Imperial fleet must contain at least 2 Space Marine Strike Cruisers, with Leadership reduced to 6 (skeleton crew).\n- Enemy: any fleet, 2000 points. An Ork fleet cannot contain another Space Hulk. Enemy ships start undamaged.",
+  "Battlezone and set-up": "- The attacker (the enemy, \"ambushers\") may place as much terrain as he likes in his deployment zones (asteroid fields and ship graveyards).\n- Diagram (read from a 220 dpi crop), table drawn in landscape: the enemy deployment zones are two bands along the long edges, each 45cm deep, with a 30cm clear strip between them. The Imperial deployment zones are on the short edges, labelled \"1-3 Imperial Deployment zone\" on the left and \"4-6 Imperial Deployment zone\" on the right, each 20cm deep. The Imperial zones overlap the inner edge of the enemy bands slightly in the picture; no measurement is printed for that overlap.\n- The enemy deploys first in either or both of his zones. The Imperial player then rolls a D6 (1-3 left zone, 4-6 right zone, per the diagram labels) to choose his zone and must escape off the opposite board edge.",
+  "First turn": "The Imperial fleet takes the first turn.",
+  "Special rules": "- The Space Hulk cannot fire at the start. At the start of each Imperial turn from turn 2, roll a D6; on 4+ a weapon system is reactivated: roll a D10: 1 Prow Gunz Battery, 2 Prow Torpedoes, 3 Prow Heavy Gunz Battery, 4 Dorsal Lances, 5 Starboard Gunz Battery, 6 Starboard Torpedoes, 7 Port Gunz Battery, 8 Port Torpedoes, 9 Aft Gunz, 0 Orks! If the weapon is already active, roll again.\n- Orks! means a party of Orks still on board; the fight causes 1 point of damage to the Space Hulk.",
+  "Game length and end": "No game length is printed. The game ends when the Space Hulk leaves the opposite table edge, or by the victory conditions.",
+  "Victory conditions": "- The Imperial fleet wins if the Space Hulk gets off the opposite table edge.\n- If the Space Hulk has taken over 15 points of damage, the ambushers win.\n- The Imperial fleet also wins if it destroys or chases away the enemy fleet.",
+  "Diagram": "- Image: diagrams/pk-space-hulk-convoy.png (Planet Killer, PDF p50).\n- Landscape table. Top and bottom bands labelled \"Enemy Deployment zone\", each marked \"45cm\".\n- Clear strip between them marked \"30cm\".\n- Left short edge: zone labelled \"1-3 Imperial Deployment zone\", marked \"20cm\" wide. Right short edge: zone labelled \"4-6 Imperial Deployment zone\", marked \"20cm\" wide.\n- The \"1-3\" and \"4-6\" labels are read as the D6 result (uncertain).",
+  "Unclear text": "- Table size is not given (reading: the diagram shows a table with a 30cm gap and 45cm bands, so its width is 120cm if 45+30+45).\n- The Space Hulk's characteristics (speed, turns, weapon stats, armour, hit points beyond the 20 damage points) are not printed in the scenario.\n- Right-edge cut-off in the scan: \"like or have models for\" (reading), \"Pirates etc.\" (reading), \"Ork fleet cannot contain another Space Hulk\" (reading), \"the first turn\" (reading).\n- Whether the \"1-3 / 4-6\" labels on the diagram are the D6 result for choosing the Imperial deployment zone (reading: yes; the text says \"throws a dice\").\n- Whether the Hulk takes damage at the start of the game from \"D3 damage capacity reduction\": the reduction applies to Imperial ships, not to the Hulk (reading).\n- The 15-point damage threshold overlaps with the 20 starting damage points: whether the Hulk has \"20 damage points remaining\" counts hits taken from 20 or starts with 20 (reading: it has 20 and must not lose more than 15).\n- No game length is printed.\n- \"Attacker\" and \"enemy\" are used for the ambushers; \"attacker\" is not defined (reading: the enemy).\n- Whether the Space Marine Strike Cruisers' Leadership 6 applies to all Space Marine ships."
+ },
+ "roster": "Imperial (Space Marines) vs any enemy with 2000 points (not an Ork fleet with a Space Hulk)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "401",
+ "manual": true
+}

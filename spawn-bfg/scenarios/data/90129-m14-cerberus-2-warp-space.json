@@ -1,0 +1,67 @@
+{
+ "code": "90129",
+ "title": "Cerberus Scenario 2: Warp Space",
+ "id": "m14-cerberus-2-warp-space",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 132,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-2-warp-space.md",
+ "source": "BFG Magazine 14 (Cerberus War Part II) · Magazine 14, printed p.20-22 (PDF p.22-24)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "l 0 60 180 -",
+  "v 60 0 120 -",
+  "v 120 0 120 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  15.0,
+  30.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-cerberus-2-warp-space.png",
+   "state": "labels consistent",
+   "cm": [
+    15.0,
+    15.0,
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Each player: up to 1,000 points, subject to the standard fleet list limits. Eldar, Dark Eldar and Necrons are \"not really suitable\" but may play.\n- Each fleet divided into five divisions (each with at least one vessel if possible), each with a contact marker.\n- Historical fleets as listed above.",
+  "Battlezone and set-up": "- Warp space; no normal celestial phenomena generation. Divide the table into 60cm squares (rulebook Method 2) and roll once per square on the Deep Space table. Results are placed as normal with standard effects: Gas/Dust Clouds and Asteroid Fields are dense and super-dense warp currents; Small Planet is an inert stationary Space Hulk; Warp Rift is a gateway to realspace otherwise unchanged. Racial abilities, refits and crew skills affecting celestial phenomena do not apply.\n- Map: a table with a \"Fleet A\" strip along the top long edge and a \"Fleet B\" strip along the bottom long edge, each 15cm deep (printed 15cm callouts at the strip corners). The other dimensions are not printed.\n- One player rolls a D6: 1-3 set up in Fleet A area, 4-6 in Fleet B area.\n- Players alternate placing a face-down contact marker anywhere in their set-up area until all divisions are down. The winner of the previous scenario (Into the Nebula) chooses to place first or second; with no clear winner each rolls a die, highest first. Markers are then turned over and the division's ships placed within 10cm of the marker, any facing.",
+  "First turn": "The winner of the previous scenario chooses to take the first or second turn. With no clear winner both roll a D6 and the highest chooses.",
+  "Special rules": "- Nova Cannon and Armageddon Gun must roll a 4+ to fire (as on the Low Orbit table); at over 30cm they are also subject to Targeting Difficulties.\n- Targeting Difficulties: targets over 30cm away: roll a D6 per weapon system firing; unless 4+, the shot is wasted, no damage, no blast markers. For area-effect weapons the D6 applies to the whole shot.\n- Hostile Environment: Firepower Table shots at 15cm or less shift two columns left instead of one.\n- Ordnance Limits: no fighters, bombers, assault boats or boarding torpedoes. Only non-boarding torpedoes and Demiurg ordnance; all ordnance is removed at the end of the Ordnance Phase it was launched in.\n- Shields Collapsing, Captain!: a Shields Collapse critical needs an immediate D6; on a 1 the ship is destroyed and the Catastrophic Damage table is rolled. For Eldar, a 10 on their critical table (9 for Necrons) has the same effect.\n- No teleport attacks. Boarding actions are allowed.\n- Warp Storm! (optional): use the rulebook Solar Flare and Radiation Burst rules as table-wide turbulence; apply the Signalling Problems sub-plot to both fleets; Eldar lose their normal protection; Necrons are not immune but may use their special saving throw against Solar Flare hits.",
+  "Game length and end": "After each player has taken eight turns the game ends, both sides forced to disengage.",
+  "Victory conditions": "Victory points, except that no points are gained for Holding The Field. The winner gains an advantage in the next scenario.",
+  "Diagram": "- Image: diagrams/m14-cerberus-2-warp-space.png (PDF p.24, printed p.22).\n- Orientation: landscape table; the long edges are at the top and bottom. No table size printed.\n- \"Fleet A\": grey strip along the top long edge, labelled \"Fleet A\" at its centre. It does not reach the short edges: it is inset by \"15cm\" at each end (two \"15cm\" horizontal arrows at the top left and top right corners). A vertical \"15cm\" arrow at its right end gives its depth.\n- \"Fleet B\": the same on the bottom long edge, labelled \"Fleet B\", with \"15cm\" arrows at the bottom left and bottom right corners and a vertical \"15cm\" arrow at its left end for depth.\n- The rest of the table is empty star field. No other objects or labels.",
+  "Unclear text": "- Diagram: both strips are inset 15cm from the short table edges (printed 15cm callouts at both ends of each strip). The earlier note read these only as \"callouts at the strip corners\"; check the rules text for whether the set-up area is meant to exclude the corners.\n\n- Fleet strip depth is read as 15cm from the diagram; no other dimensions or table size are printed.\n- \"Roll of 10 for Eldar\" on the \"relevant Critical Damage table\": which Eldar table and entry is not defined here.\n- The \"advantage in the next scenario\" is not defined in these pages.\n- Whether the Warp Storm optional rule is intended to be on by default: it says \"for a really challenging game\", so reading: optional.\n- Dark Eldar are named in the Forces warning but only Eldar and Necron are named for the Shields Collapse rule.\n- Whether the two columns shift for range of 15cm \"or less\" includes ordnance/lance firepower table use: only \"Firepower Table\" is stated."
+ },
+ "roster": "Imperial vs Chaos (historical fleets; campaign)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

@@ -1,0 +1,59 @@
+{
+ "code": "40007",
+ "title": "Privateer Scenario I: The Wolf Packs",
+ "id": "privateer-s1-wolf-packs",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 40,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s1-wolf-packs.md",
+ "source": "Fanatic Magazine 7 (Privateer); Fanatic Online 04 (Privateer Part 2): same article · PDF 1–5",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "r 30 30 120 60 Contacts"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  45.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/privateer-s1-wolf-packs.png",
+   "state": "labels consistent",
+   "cm": [
+    45.0,
+    45.0
+   ]
+  }
+ ],
+ "notes": "257 · Fanatic Magazine 7 Privateer 3 — Both 45 cm bands are Wolf Pack labels, NOT convoy lanes. Attacker contacts first, ≥30 apart, outside 30 cm edge margin; double only on overflow. Defender rolls short edge and marks one entry, clear of 45 cm from BOTH long edges (80 depth impossible). Whether bands additionally bind contacts remains open. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Agreed total, at most 400 points. Defender: any fleet list, at most one capital ship, rest escorts, at least two transports with secret cargo costs (minimum 10 each, no maximum); optional Armada Appendix II transport types cost extra (not counted as cargo); up to one third heavy transports, each with at least 60 points of cargo.\n- Attackers: Wolf Packs, one fleet list, escorts only.",
+  "Battlezone and set-up": "Planet or deep space, phenomena by agreement. The attacker sets up first with a face-down Contact marker per escort, squadron or attack craft marker, at least 30cm apart and 30cm from any table edge (double up if there is not room). The defender rolls a D6 for the short table edge; one ship marks the entry point, at least 45cm from either long table edge.\nDiagram: a table with two bands, each 45cm deep along the long edges, both labelled \"Wolf Pack Deployment Zone\".",
+  "First turn": "The defender goes first, entering from the marked point in the first or second turn; the whole fleet on the table by the end of his second movement phase.",
+  "Special rules": "Privateer rules above (Damaged Escorts, Escorts & Squadrons, free Fleet Commander). Contact markers activate when a defending vessel moves within 30cm; the attacker may voluntarily activate any markers at the start of his movement phase, rolling a D6 for each: 5 or 6 gives the defender a free bonus re-roll for this game.",
+  "Game length and end": "Until the last defending vessel leaves the table or is destroyed, or the attackers disengage.",
+  "Victory conditions": "Not normal VPs. Attacker earns each destroyed transport's cargo cost; defender earns each transport's cost for leaving via the opposite short table edge. No VPs for destroying other vessels. Highest total wins. Defending ships that disengage count as destroyed.",
+  "Diagram": "- Image: diagrams/privateer-s1-wolf-packs.png (Fanatic Magazine 7 Privateer PDF, PDF p.3, printed p.84).\n- Orientation: landscape table; the long edges are the top and bottom of the image. The picture is drawn about 4:3, so it is not to scale for a 6'x4' table. No table size is printed.\n- Top band along the top long edge, labelled \"Wolf Pack Deployment zone\" (lower-case \"zone\" as printed). Depth callout \"45cm\" (vertical double-headed arrow at the left end of the band; the arrow is drawn spanning the band depth).\n- Bottom band along the bottom long edge, labelled \"Wolf Pack Deployment Zone\" (the word \"Wolf\" is partly hidden by a bright star in the image). Depth callout \"45cm\" (vertical arrow at the left end).\n- The central strip between the bands is unlabelled. No ships, planets or entry markers are drawn.",
+  "Unclear text": "- \"Out of Action\" 1-3: the vessel is \"destroyed, or if not suffers such great damage...\" and then replaced by a Blast marker. Kept as printed.\n- Wolf Pack fleet list and its ordnance rules (printed p.84-85) are not part of the scenario and not transcribed.\n- \"Armada\" Appendix II transports not reprinted.\n- \"Whether Damage Control moves the ship forward regardless of its orders\" and whether the repeat roll can again give \"Damage Control\" is as printed.\n- \"Fleet Commander free re-roll\" interacts with the Pirate Chief of the Wolf Pack fleet list; not addressed.\n- Whether the defender's \"opposite short edge\" is the opposite to its entry edge: assumed."
+ },
+ "roster": "Privateer defenders (merchant convoy) vs Wolf Packs (escorts only)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true
+}

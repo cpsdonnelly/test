@@ -1,0 +1,64 @@
+{
+ "code": "10261",
+ "title": "Recon in Force",
+ "id": "nem-recon-force",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 43,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-recon-force.md",
+ "source": "Book of Nemesis · printed p.52 (PDF p.54)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 90 60 A",
+  "b 90 60 90 60 B"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  25.0,
+  30.0,
+  60.0,
+  90.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-recon-force.png",
+   "state": "one label",
+   "cm": [
+    60.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Both fleets of equal points value (no value given), each split into 3 Battlegroups, each with a minimum of 1 capital ship or 3 escorts.",
+  "Battlezone and set-up": "- Celestial phenomena by agreement or from organisers' tables.\n- Both players roll a D6. The winner deploys one random Battlegroup in a selected table corner (90cm x 60cm). The opponent deploys one randomly selected Battlegroup in the opposite corner. All other Battlegroups start in Reserve.\n- Diagram: a table with four corner zones, \"Deployment zone 1\" (top left), \"Deployment zone 2\" (top right), \"Deployment zone 3\" (bottom right, labelled \"Deployment zone 3\"), \"Deployment zone 4\" (bottom left). Each is marked 90cm along the table edge and 60cm deep (labels \"90 cm\" and \"60 cm\" at the top left zone).",
+  "First turn": "Attack Rating roll decides who starts.",
+  "Special rules": "- At the beginning of each player's turn roll a D6 for each Reserve Battlegroup of that player; compare with the arriving table: slowest ship speed 20cm or less arrives on 5+, 25cm on 4+, 30cm or more on 3+. Add +1 to the roll for every turn after the 2nd.\n- Reserve Battlegroups arrive from a random table edge: 1 short enemy edge, 2 long enemy edge, 3-4 short friendly edge, 5-6 long friendly edge.",
+  "Game length and end": "8 turns, or until one side has no ships left on the battlefield.",
+  "Victory conditions": "Normal victory points; the higher total wins.",
+  "Diagram": "- Image: diagrams/nem-recon-force.png (PDF page 54, landscape page; printed page 52).\n- Orientation: as printed, the picture is wider than tall. No table size and no edge names are printed.\n- A dark diamond (rhombus) fills the centre, its four points touching about the midpoint of each edge. The four lighter corner triangles outside the diamond are the deployment zones, captioned: \"Deployment zone 1\" (top left), \"Deployment zone 2\" (top right), \"Deployment zone 3\" (bottom right, printed \"Deploymet zone 3\", sic), \"Deployment zone 4\" (bottom left).\n- Two plain text labels with no arrows or lines: \"90 cm\" at the top left, above the top edge of zone 1, and \"60 cm\" at the left, below zone 1's caption. Reading: the zone is 90cm along the edge and 60cm deep, matching the text; which edge each label measures is not drawn.\n- No other markers, legend or caption.",
+  "Unclear text": "- Whether the D6 is rolled only for Battlegroups still in Reserve (reading: yes; the text says \"every Battlegroup\").\n- Speed values between the printed columns (for example 21-24cm and 26-29cm) are not covered by the table (reading: round down to the column).\n- \"Every turn after 2nd\" does the +1 apply to turn 3 onwards (reading: yes) and is it the player's own turn count.\n- Where on the chosen edge a reinforcing Battlegroup enters and whether it must use the whole edge.\n- Table size and mid-table Attack Rating method are not given.\n- Diagram labels \"Deployment zone 3\" is printed as \"Deployment zone 3\"/\"Deployment zone 4\"; the zone numbers do not match the text (the text uses corners)."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

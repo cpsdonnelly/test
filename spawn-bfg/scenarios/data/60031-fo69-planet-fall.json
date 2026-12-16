@@ -1,0 +1,55 @@
+{
+ "code": "60031",
+ "title": "Planet Fall",
+ "id": "fo69-planet-fall",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 84,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo69-planet-fall.md",
+ "source": "Fanatic Online 69 (Planet Fall) · Fanatic Online file 69pf, PDF p.1-2",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "c 60 60 25 -",
+  "p 60 60 Medusa",
+  "r 6 9 10 10 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  2.0,
+  10.0,
+  25.0,
+  30.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "4 ft square. Dust ≥30 cm from planet. Scatter for first-turn entry.",
+ "sourceRules": {
+  "Forces": "Imperial: up to 750 points of a standard Imperial fleet, plus up to 250 points of orbital defences for Medusa V. Attackers: up to 1,000 points from any fleet list (Eldar to Orks).",
+  "Battlezone and set-up": "4' by 4' table (about 120cm), one planet in the centre. 1D3 dust clouds about 10cm across, anywhere 30cm or more from the planet. Imperials deploy within 25cm of Medusa V. The attacker enters on turn one from a random table edge (scatter dice).",
+  "First turn": "The attackers, who must use it to move onto the table.",
+  "Special rules": "Planet fall: a ship spends a whole turn in low orbit (within 2cm of the planet, by the printed text \"(within 2cm)\" not visible in the OCR check; see unclear) doing nothing to gain a point. A ship can spend only one turn in contact with the planet per hit point. Ships with attack craft may still deploy the attack craft during planet fall or instead gain one extra point.",
+  "Game length and end": "8 turns, at which point the attackers break off, or until one fleet is totally destroyed.",
+  "Victory conditions": "No normal VPs. The Imperial side gains 1 point at the end of the game for each ship at half hit points or above and 1 point for each enemy vessel crippled or destroyed. The attacker gains planet fall points plus 1 point per Imperial vessel destroyed or crippled.",
+  "Unclear text": "- The special rules text printed here has no \"(within 2cm)\" wording; the image shows \"doing nothing the attacker gains a point\". The reading of \"low orbit\" distance is not given in the source (no distance printed). Treat as unclear.\n- Whether \"do nothing\" means no movement, no firing, or no special orders is not stated.\n- \"A ship can only spend one turn in contact with the planet per hit point\": whether this limits total planet-fall points per ship is as printed.\n- Ships with attack craft \"may deploy the attack craft during planet fall or instead gain one extra point\": whether the extra point is per ship or per launch is not stated.\n- No winner threshold: the scenario does not say how to compare totals (reading: more points wins).\n- \"Crippled or destroyed\" Imperial points are the same count for both sides.\n- Whether Imperial orbital defences count toward \"ships at half hit points\".\n- Planet size, low-orbit rules and the dust-cloud effects are not given (dust cloud rules not reprinted)."
+ },
+ "roster": "Imperial blockade (defender, Medusa V) vs Eldar or Ork raiders (attacker)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "600",
+ "manual": true,
+ "turns": 8
+}

@@ -1,0 +1,62 @@
+{
+ "code": "70121",
+ "title": "Space Wolf Scenario I: Wolf Hunt",
+ "id": "wr-space-wolf-wolf-hunt",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 95,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-space-wolf-wolf-hunt.md",
+ "source": "Warp Rift 13 (Void Stalker) · PDF p. 36-37",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 45 A",
+  "a 0 75 180 45 B",
+  "o 90 60 Convoy"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  45.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-space-wolf-wolf-hunt.png",
+   "state": "labels consistent",
+   "cm": [
+    45.0,
+    45.0,
+    45.0
+   ]
+  }
+ ],
+ "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Imperial: up to 750 points of escorts for 500 points of transports. A pair of cruisers of the same class; the task force commander is in one of them. Each ship no more than 185 points.\n- Space Wolves: up to 1250 points. They must avoid destroying the Imperial ships (they may cripple them). The Imperials may destroy Space Wolf ships.\n- Space Wolves objective: capture the traitor Imperial Navy vessel (a modified Cruiser Clash).",
+  "Battlezone and set-up": "- Deep space near the jump point; celestial phenomena by agreement. Table size not stated; a rectangular table is better.\n- An asteroid field D6x5cm (size as printed) blocks the way to the jump point, 45cm from the table edge with the jump point. Asteroid movement per the main rulebook p.44.\n- Space Wolves set up first, in the shaded areas outside the Convoy Zone, from the table edge up to 45cm where the asteroids are placed. A D6 for each ship or squadron decides which shaded zone.\n- Imperial Navy sets up at the short table edge opposite the jump point edge, one ship on the table edge where the convoy moves in. The Imperial player may not enter within 45cm of either long table edge.\n- Diagram: a rectangle with the jump point on the left short edge, with the asteroid field 45cm in from that edge; two shaded strips labelled A (top) and B (bottom), each 45cm deep (measured from the long edges), the central band labelled Convoy Zone, a 45cm mark at the bottom left along the jump point edge. The Imperial edge is the opposite (right) edge.",
+  "First turn": "The Imperial Navy player takes the first turn. The convoy moves onto the table from the indicated point; ships not on after turn 1 must enter on the Imperial player's second turn or are lost. The two ships of the same class must enter by turn 2, otherwise the Space Wolf player wins.",
+  "Special rules": "- Neither player knows which of the two same-class ships is the traitor. It activates its signal on turn 3 only. Suggested method: write both names on scraps of paper, mix, the Imperial player draws one and keeps it until turn 3.",
+  "Game length and end": "Eight turns.",
+  "Victory conditions": "- Space Wolves win if they capture the traitor ship, or if either or both same-class ships have not entered by turn 2.\n- Imperial Navy wins if it moves off the jump point table edge opposite its deployment zone, or destroys the Space Wolves.",
+  "Diagram": "- Image: diagrams/wr-space-wolf-wolf-hunt.png (PDF p.37, right side of the page).\n- Orientation: the short table edges are at the left and right of the printed image; the long edges are at the top and bottom. No table size is printed.\n- Left short edge: vertical text \"Jump Point\" (blue).\n- Next to it: a vertical band with the vertical text \"Asteroid Field\" (blue).\n- Top strip: a lighter band along the top long edge labelled \"A\" (centre, a little left of the middle). A vertical double-headed arrow at its left end is labelled \"45 cm\".\n- Bottom strip: a lighter band along the bottom long edge labelled \"B\" (same position). A vertical double-headed arrow at its left end is labelled \"45 cm\".\n- Middle: a darker band between the strips, labelled \"CONVOY ZONE\" (blue, centre).\n- Bottom left: a white horizontal double-headed arrow from the left table edge to the asteroid field, with \"45 cm\" below it.\n- No marking for the Imperial edge on the right is printed. The right edge is shown as the plain end of the picture.\n- No legend or caption is printed.",
+  "Unclear text": "- Table size is not given.\n- \"D6x5 cm\" for the asteroid field: reading: a field D6x5cm across (length along the edge not stated).\n- \"Imperial Navy places one ship on the table edge where the convoy will move in from\" versus \"The convoy moves onto the table from the point indicated\": reading: the entry point is the short edge opposite the jump point.\n- Where the signal appears and how the Space Wolves must identify the traitor from it is not given; the signal comes only on turn 3.\n- How a ship is \"captured\" (boarding?) is not defined. The text calls this a modified Cruiser Clash.\n- \"Each ship must not be worth more than 185 points\": reading: every Imperial ship.\n- The Imperial player \"may not enter the table within 45cm of either long edge\": reading: applies to the entering convoy.\n- Whether the transports count as fleet ships for the \"ship that fails to move on\" rule is not stated."
+ },
+ "roster": "Space Wolves vs Imperial Navy",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true,
+ "turns": 8
+}

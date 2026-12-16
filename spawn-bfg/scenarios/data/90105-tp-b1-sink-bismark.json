@@ -1,0 +1,62 @@
+{
+ "code": "90105",
+ "title": "B1 Sink the Bismark",
+ "id": "tp-b1-sink-bismark",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 16,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b1-sink-bismark.md",
+ "source": "BFG Tournament Mission Pack · PDF p.10",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "o 90 60 Rift"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b1-sink-bismark.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated. Page 2 of the pack: 1250 or 1500 points, official fleet list. Each fleet nominates its \"Bismark\": its most expensive capital ship (Cruiser or Battleship in profile, including a character's cost if on the ship; Defense class and Space Hulks excluded).",
+  "Battlezone and set-up": "- Celestial phenomena locations fixed; a warp rift in the centre of the battlefield.\n- Both players roll attack rating; the highest chooses whether to deploy first or second. Deployment zones 30cm in from the long board edge. Alternate deploying.\n- The Bismark must be the first ship deployed and may not be part of a squadron.\n- Diagram: \"30 cm Deployment Zone\" callouts at both long edges only.",
+  "First turn": "Each player rolls a die; the highest chooses to go first or second.",
+  "Special rules": "- The Bismark may not voluntarily disengage. If it moves off the board involuntarily it counts as destroyed.\n- The Bismark is worth double VP if destroyed by the opposing player.\n- The Bismark may not be the target of any secondary objective.\n- Secondary objectives by d6: Pickup and Retrieval, Navigate the Warp Rift, Disgraced Ship.",
+  "Game length and end": "8 full turns or 2 hours, whichever comes first. Do not begin a new turn if there is insufficient time to complete it.",
+  "Victory conditions": "Standard victory points, with the Bismark worth double VP if destroyed by the opposing player. Secondary objectives as listed above.",
+  "Diagram": "- Image: diagrams/tp-b1-sink-bismark.png (PDF p.10, left column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"30 cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. No Bismark, objects, ships or markers are drawn. Legend or caption: none.",
+  "Unclear text": "- \"Both players roll their attack rating, the player with the highest roll chooses whether to deploy first or second\" but the Bismark \"must be the first ship deployed\": whether each player's Bismark is placed in the first two placements, or only the first player's, is not stated.\n- Reward values for Full and Partial secondary objectives are not stated.\n- \"Destroy the selected enemy ship. Without first performing a hit and run attack or a boarding action.\": printed as two sentences; read as one condition (reading).\n- Table size is not given."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

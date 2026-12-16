@@ -1,0 +1,57 @@
+{
+ "code": "70116",
+ "title": "Eliarenath's Gift",
+ "id": "wr-eliarenaths-gift",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 70,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-eliarenaths-gift.md",
+ "source": "Warp Rift 11 · PDF p. 30-32",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 30 30 60 Navy",
+  "v 60 0 120 -",
+  "v 120 0 120 -",
+  "p 60 60 Gift"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0,
+  40.0,
+  50.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Contacts ≥40 cm from Gift and ≥50 cm apart. Rock density rises to right.",
+ "sourceRules": {
+  "Forces": "- Imperial Navy: up to 1000 points, at least 50% escorts, plus Captain Durhan on the Lunar cruiser Daecis III (Leadership 8, 1 re-roll).\n- Orks: up to 1250 points, at least 50% escorts.\n- Eliarenath's Gift: Corsair Eldar Eclipse cruiser, commanded by the Ork player or a third player, Leadership 10, 1 re-roll usable only on this vessel.",
+  "Battlezone and set-up": "- Table 180cm x 120cm, outer reaches. One short edge is sunward. Divide the table lengthways into three 60cm x 120cm parts. D3+3 asteroid fields in the middle part; D6+4 in the third opposite the sunward edge.\n- Eliarenath's Gift: 60cm from the sunward edge, exactly midway between the long edges.\n- Imperial Navy: up to 30cm from the sunward edge, no closer than 30cm to the long edges.\n- Orks: fleet split into four parts, each assigned to a contact marker; markers deployed in the two table thirds away from the sunward edge, not within 40cm of Eliarenath's Gift and not within 50cm of each other.\n- No diagram.",
+  "First turn": "Eliarenath's Gift takes the first turn. Then the Ork player may move his contact markers.",
+  "Special rules": "- Ork contact markers move up to 15cm; the 50cm spacing no longer applies once moving. A marker activates when an Imperial vessel comes within 30cm; at the end of the Imperial movement turn the assigned Ork part is deployed. From turn 2 the Ork player may activate a marker voluntarily.\n- Eliarenath's Gift makes no use of its second move until the Orks have sprung the trap; after that it moves and attacks as normal and the Imperial Navy may attack it as normal.\n- Sub plots: Orks gain 100 VP if Eliarenath's Gift escapes off the short edge opposite the sunward edge. Imperial Navy gains 200 VP for the first ship or escort squadron to leave by that edge.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Standard victory conditions, plus the sub plots above.",
+  "Unclear text": "- Game length is not given.\n- \"makes no use of its second move\": reading: Eliarenath's Gift takes the first turn and may not do anything on its next move; the wording is ambiguous.\n- \"Deploy the contact markers in the 2 table parts opposed of the sunward table edge\": reading: the two thirds furthest from the sunward edge.\n- Where Ork parts deploy when activated is not stated. Reading: at the marker.\n- Whether an Ork part activated by an Imperial vessel within 30cm may do things in that turn is not stated.\n- \"No marker may be closer then 50cm together\": reading: 50cm apart from each other."
+ },
+ "roster": "Imperial Navy vs Orks, with an Eldar vessel controlled by the Ork player or a third player",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true
+}

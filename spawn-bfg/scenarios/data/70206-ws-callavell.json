@@ -1,0 +1,57 @@
+{
+ "code": "70206",
+ "title": "The Battle of Callavell",
+ "id": "ws-callavell",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 100,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-callavell.md",
+ "source": "Warp Storm (White Dwarf Presents) · part 1 p. 12-14 (PDF 14-16)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 55 22 World",
+  "o 40 54 Moon",
+  "r 105 15 24 15 Gas",
+  "r 25 94 25 15 Gas",
+  "r 90 63 14 12 -",
+  "r 112 84 35 22 Belt"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  60.0
+ ],
+ "diagram": null,
+ "notes": "Perspective source. Positions approximate. Fastest divisions first.",
+ "sourceRules": {
+  "Forces": "- No restrictions on fleet choice. Any number of heavy cruisers, battlecruisers, battleships and so on. Recommended minimum 2,000 points each.\n- Imperial and Chaos designs may be mixed on either side.\n- Divisions: all battleships in one division; all heavy cruisers, battlecruisers and grand cruisers in one division; all cruisers in one division; up to two escort divisions (light cruisers may go in these). Ships in a division need not form a squadron.\n- Divisions are allocated to Contact markers and their Leadership values generated.",
+  "Battlezone and set-up": "- Terrain as set out in the printed map. The map is a perspective picture of the table with these labelled items: planet \"Callavell\" in the top left; a gas cloud in the top right; a small moon labelled \"Sat Moon\" on the left; a small asteroid group in the middle right; an asteroid field in the lower right; a gas cloud in the lower left. The map prints no distances. The labels carry code-like text (for example \"317/74/MB\" and small numbers around the border) that is decoration or reference marks, not dimensions.\n- Set-up as in Escalating Engagement, except each player must deploy his fastest division first, rather than one at random.\n- The players stack their remaining contact markers, front division on top. Each stack is placed anywhere on a table edge not within 60cm of an enemy ship or contact marker (roll a dice for who places first).",
+  "First turn": "Both players roll a D6 after all ships are deployed; the higher scorer chooses to go first or second.",
+  "Special rules": "- Line of Battle: at the start of each player's first and subsequent turns, he turns over the top marker; that division moves on within 10cm of its contact marker. Models not moved on stay with the marker and move on in later turns. After a division is revealed, the stack may move up to 20cm along the table edge, only as a whole.\n- Ordnance: a ship that runs out of ordnance by rolling a double on the command check always fails the check and may not launch ordnance for the rest of the battle (no \"last shot\"). No re-rolls on Reload Ordnance checks from any source.",
+  "Game length and end": "The battle continues until one fleet disengages or is destroyed.",
+  "Victory conditions": "Normal victory points and sub-plot special rules.",
+  "Diagram": "- Image: diagrams/ws-callavell.png (Warp Storm part 1, PDF p15), a perspective picture of the table with a green grid.\n- Labels: \"317/74/MB - Callavell\" (planet, top left); \"Gas cloud\" (top right); \"317/74/MB Sat Moon\" (left); \"Asteroid field\" (lower right, with a small asteroid group above it in the middle); \"Gas cloud\" (lower left).\n- Grid reference numbers 001 to 010 are printed along the edges (OCR-small, uncertain).\n- No measurements or table size are printed.",
+  "Unclear text": "- The map shows the table as a perspective picture with no measurements or table size; the planet's, cloud's and asteroid fields' sizes are not given.\n- The Escalating Engagement scenario (not extracted here) holds the contact marker and arrival details referred to.\n- \"Generate their Leadership values\" for contact markers refers to Escalating Engagement.\n- \"Fastest division first\" is not defined (reading: the division with the highest speed ships).\n- Whether the starting \"within 10cm of its contact marker\" is also subject to the 60cm limit for the first arrival.\n- The Aftermath table gives the historical losses \"Start/Lost/Crippled\". Loyalists: Battleships 8/2/4, Grand Cruisers 3/0/2, Battlecruisers 6/3/3, Heavy Cruisers 5/3/1, Cruisers 9/5/2, Light Cruisers 6/2/1, Totals 37/15/13. Renegades: Battleships 6/3/2, Grand Cruisers 4/1/0, Battlecruisers 6/4/2, Heavy Cruisers 9/2/4, Cruisers 11/7/5, Light Cruisers 8/4/3, Totals 46/21/16. The Renegade \"Start\" column adds to 44, not 46 (typo or misprint in the source)."
+ },
+ "roster": "Imperial vs renegade Imperial (Age of Apostasy); mixed Imperial and Chaos designs allowed",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "702",
+ "manual": true,
+ "baseVP": "standard"
+}

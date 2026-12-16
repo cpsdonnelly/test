@@ -1,0 +1,56 @@
+{
+ "code": "10511",
+ "title": "Starblade II: Veil of Sorrow",
+ "id": "star-2-veil-sorrow",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 169,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-2-veil-sorrow.md",
+ "source": "Starblade · PDF p.23",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 30 60 Eldar",
+  "v 120 50 20 Flight",
+  "b 170 0 10 120 -",
+  "h 116 60 94 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  30.0,
+  50.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Sun left. Fleeing vessels face it; Chaos in final 10 cm.",
+ "sourceRules": {
+  "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld9, 1 re-roll; keeps damage and critical hits from scenario I) and the Wraithship Eternity (Ld8).\n- Fleeing Eldar fleet: Dragonship Cerysheal (2 hit points less, Farseer Eriel Erychien, Ld10); Wraithship Destiny (3 hit points less, crippled, Ld9); 4 Shadowhunter Class Destroyers Starspeed (Ld8).\n- Chaos: Devastation Class Cruiser Herald of Plague (Chaos Overlord Laquinix, Ld8, Mark of Nurgle, 1 re-roll); Murder Class Cruiser Chagranathar (Ld7, minus 2 hit points); Slaughter Class Cruiser The Locust Torch (Ld6, minus 1 hit point); 3 Idolator Class Frigates Saataar (Ld8); 3 Iconoclast Class Destroyers Decaying Purgatory (Ld7).",
+  "Battlezone and set-up": "- Table 180cm x 120cm. One short edge is the sunward edge. Celestial phenomena generated in a mutually agreed fashion.\n- The Spirit of Arina and the Eternity enter from the sunward short edge, no closer than 30cm to the long edges.\n- The fleeing Craftworld vessels start 60cm from the opposite table edge and no closer than 50cm to the long edges, facing the sunward edge.\n- The Chaos fleet is deployed up to 10cm from the short table edge opposite the sunward edge.\n- No diagram is printed.",
+  "First turn": "The Eldar take the first turn.",
+  "Special rules": "- Damage points and critical hits suffered in scenario I carry over for Akaeris's ships.\n- Cerysheal starts with 2 hit points less; Destiny starts with 3 hit points less (crippled); Chagranathar starts with 2 hit points less; The Locust Torch starts with 1 hit point less.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Standard victory conditions apply.",
+  "Unclear text": "- The fleeing Craftworld vessels start 60cm from \"the opposite table edge\" (reading: the short edge opposite the sunward edge, the same edge as the Chaos fleet's deployment). The fleeing vessels and Chaos share that area; the order of deployment is not stated.\n- \"Standard victory conditions\" is not defined; no game length given.\n- Whether \"Keep damage points ...\" applies to the Eternity as well as the Spirit of Arina (heading says \"Akaeris Starblade\").\n- Whether the Spirit of Arina's launch bays are repaired between scenarios.\n- Both the fleeing Eldar vessels and the Eldar flagship are Eldar: it is not said who controls the fleeing vessels (reading: the Eldar player)."
+ },
+ "roster": "Eldar vs Chaos",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "105",
+ "manual": true
+}

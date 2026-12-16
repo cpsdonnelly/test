@@ -14,6 +14,13 @@ export const schema={rules391:"u8",steps391:"u8",target391:"thing",startElo:'u32
 let seat=null, battle=null, ui={}, localThings=[], turn=0, chosen=0, draft=[], aim107=[], patrol=false, coverPick=[], retreat=false, confirm=false, grace=0
 const hide='display:none;', gold='#ffdb80', ice='#95ddff'
 const drawn=new Set()
+let generation664=null
+function refresh664(){
+ if(generation664===globalThis.bfgBoxes)return
+ generation664=globalThis.bfgBoxes
+ const boxes=new Set(having('style'))
+ for(const id in ui)if(!boxes.has(ui[id]))delete ui[id]
+}
 function box(id,text,where,button=false,col=gold,trim=""){
  drawn.add(id)
  let b=ui[id]; if(!b) b=ui[id]=spawn(button?{style:hide,press:{}}:{style:hide})
@@ -1054,6 +1061,7 @@ function front110(h){
  return true
 }
 export function duel(h,dt){
+ refresh664()
  if(h.g.home225&&!seat){home110=true;page109="";selecting=false;card187=null;h.g.home225=false;h.clear()}
  drawn.clear();if(inCase){if(cabinet(box))inCase=false}
  const playing=drawn.size?true:home110&&h.menu&&!seat&&!selecting&&!page109&&!globalThis.bfgBench?front110(h):(page109||h.g.library109)?library109(h):connect(h,dt)

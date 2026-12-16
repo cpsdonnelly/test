@@ -1,0 +1,51 @@
+{
+ "code": "50046",
+ "title": "The Solar Collectors",
+ "id": "wr-solar-collectors",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 111,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-solar-collectors.md",
+ "source": "Warp Rift 15 (Void Stalker, Diasporex) · PDF p. 32",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 I",
+  "b 0 100 180 20 II",
+  "l 0 10 180 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0
+ ],
+ "diagram": null,
+ "notes": "Sun north. Collector strip nested in the first 10 cm.",
+ "sourceRules": {
+  "Forces": "Agreed points limit; both sides may spend up to it. Diasporex vs any attacker. The Diasporex have one solar collector for every 250 points their fleet is worth.",
+  "Battlezone and set-up": "- Flare region of a star system; celestial phenomena per the BFG rulebook. Table size not stated.\n- One table edge is the sunward edge. The Diasporex set up their fleet and all solar collectors in their 20cm-deep zone along it; collectors no more than 10cm onto the table, spaced as widely as the Diasporex wish.\n- The attacker sets up their whole fleet in their own 20cm-deep zone along the opposite table edge.\n- No diagram.",
+  "First turn": "Roll a D6 to determine who has the first turn.",
+  "Special rules": "- Collectors need at least 6 turns to charge fully; after that the Diasporex may try to disengage with them.\n- A friendly ship need only fly over a collector to pick it up (as ramming or boarding, no need for All Ahead Full). A capital ship removes it (taken aboard and safe). An escort drags it (base contact kept every move).\n- Dragged collectors can be targeted; a ship passing a Ld test may target the collector instead of the escort; if the escort explodes both may be destroyed.\n- Ships towing or carrying charged collectors can only disengage by leaving a table edge, not while on the table.",
+  "Game length and end": "Until either fleet is destroyed or disengages.",
+  "Victory conditions": "Victory Points. Diasporex gain 100 bonus VPs for every fully charged collector rescued off any table edge. If all collectors are destroyed, the attacker wins automatically.",
+  "Unclear text": "- Table size is not given.\n- Collector stats and the targeting/destruction rules are in the Diasporex rules section, not here.\n- \"Ld test\" to target the collector: reading: the standard test to pick a target other than the closest; not stated.\n- Whether charging begins at the start of the game (6 turns \"at least\"): reading: from turn 1.\n- Whether the collector being towed counts as \"rescued\" if the towing ship leaves with it but the collector was uncharged: not stated.\n- The attacker's identity (any fleet) is not specified."
+ },
+ "roster": "Diasporex (defending) vs any attacker",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "500",
+ "manual": true
+}

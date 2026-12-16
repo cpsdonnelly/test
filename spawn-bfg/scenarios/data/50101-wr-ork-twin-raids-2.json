@@ -1,0 +1,49 @@
+{
+ "code": "50101",
+ "title": "Ork Twin Raids Two",
+ "id": "wr-ork-twin-raids-2",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 82,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-2.md",
+ "source": "Warp Rift 29 (The Spreading War pt.2, fifth entry: Rebellion) · PDF p. 27",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 Navy",
+  "p 110 60 Base"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  45.0
+ ],
+ "diagram": null,
+ "notes": "Surprise Attack variant. Imperial fleet enters from one short edge on turn 1.",
+ "sourceRules": {
+  "Forces": "- Each player has the same two rosters (1,200 and 1,500 points); the force used here is the one not used in scenario one, reversing any imbalance. Launch bay ships: Orks 3 in the larger force, 2 in the smaller; Imperial 2 in each.\n- Crew skills as in Ork Twin Raids One.\n- Planet defences: two airbases, each protected by 2 laser silos. No orbital platforms are mentioned for this scenario.",
+  "Battlezone and set-up": "- Blue Rulebook page 72 set-up; no features other than a planet recommended.\n- A marker on the planet shows the base locations.\n- The Imperial force enters from one short table edge on its first turn, racing for the planet.\n- No deployment diagram.",
+  "First turn": "The Imperial force enters first.",
+  "Special rules": "- Ork entry: both players secretly write down the long table edge the Orks will use before the first move. On turn one the Ork player rolls 1D6; 5+ and the Orks enter on that long edge. If not, on turn two a 4+ succeeds. The Orks enter automatically on turn three. They may enter at any point on the chosen long edge but not closer than 45cm to the Imperial force already on the table.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "All planetary installations and ships have victory points equal to points cost. If the Orks fail to destroy any installation, the Imperial player gets a bonus equal to its points cost, in addition to points for destroying and crippling enemy ships.",
+  "Unclear text": "- Game length is not given.\n- Which short table edge the Imperial force uses and its entry depth are not stated.\n- The envelope draw procedure that decides which roster each player uses in scenario two is only described via \"the reverse is true in the second scenario\".\n- \"Both players write down their choice\": only the Ork player's long edge is relevant; whether the Imperial player also writes a choice is unclear.\n- Whether the 45cm limit is measured to any Imperial ship or the nearest is not stated (reading: nearest)."
+ },
+ "roster": "Imperial vs Orks",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "501",
+ "manual": true
+}

@@ -1,0 +1,64 @@
+{
+ "code": "10073",
+ "title": "The Fall of Great Armada",
+ "id": "nem-great-armada",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 105,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-great-armada.md",
+ "source": "Book of Nemesis · printed p.48-49 (PDF p.50-51)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 20 120 Chaos",
+  "h 20 60 100 60",
+  "p 125 60 Valeis"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20,
+  80
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-great-armada.png",
+   "state": "labels consistent",
+   "cm": [
+    80.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Planet radius and standby circle not established. Arrow ends at Imperial zone boundary, not planet centre.",
+ "sourceRules": {
+  "Forces": "- Chaos: 1500 points and 8 free Fireships.\n- Imperial Navy: 2500 points.\n- Historical re-fight: Chaos fleet from the Warhost Nemesis fleet list, Admiral Sir Francis Gherkov aboard the Blasphemer class fast battleship Revenge, with the Heretic class light cruiser Triumph and the Hades class heavy cruiser Nonpareil. Imperial fleet led by Admiral Sedina Nidonia (profile and cost of an Imperial Admiral with Ld9 and 1 extra re-roll), flagship the Apocalypse class battleship Sao Sanguinius, with the Dominion class battlecruiser Santiago III, the Lunar class cruiser El Sanson and the Dauntless class Falcon Blanco Mediano.",
+  "Battlezone and set-up": "- One small planet (Valeis) with no moons; other phenomena from the Outer Reaches generator.\n- The Imperial forces start on stand-by, except D3 escort squadrons or light cruisers, which may be placed anywhere no closer than 30cm from the Chaos deployment zone.\n- Chaos deploys second, no closer than 80cm from the Imperial deployment zone. Each Fireship may be deployed D6x10cm closer (roll for each).\n- No diagram is printed; the deployment zones are not drawn or measured.",
+  "First turn": "The Chaos forces have the first turn.",
+  "Special rules": "- Imperial forces cannot go on Special Orders in the first D3 turns.\n- Imperial forces have a -1 Ld modifier for activating ships in the first turn.\n- Chaos scores bonus points for Imperial vessels leaving by the Chaos table edge (see Victory conditions).",
+  "Game length and end": "The game lasts eight turns.",
+  "Victory conditions": "Victory points as normal. In addition the player gains points equal to 50% (10% if crippled) of the ship's value for every Imperial vessel which leaves the table by the Chaos table edge.",
+  "Diagram": "- Image: diagrams/nem-great-armada.png (PDF page 50, landscape page; printed page 48).\n- Orientation: as printed, the Chaos zone is on the left edge and the Imperial zone is on the right. No table size or edge names are printed.\n- Left: a vertical grey band running the full height of the picture at the left edge, labelled (rotated) \"Chaos Deployment Zone\". Beneath it, at the bottom left, a short horizontal double-headed arrow across the band is labelled \"20 cm\".\n- Right: a planet (the label \"Valeis\" is not printed) in a circle of lighter grey, about 70% of the way across and slightly below the middle, labelled \"Imperial Deployloment Zone\" (as printed, sic) above the circle.\n- A horizontal dash-dot double-headed arrow, from the inner edge of the Chaos band to the left edge of the Imperial circle, is labelled \"80 cm\".\n- A short vertical dash-dot double-headed arrow just right of the planet, from the planet's lower edge area to the circle's outer edge, is labelled \"15 cm (ships on standby)\". Which two points it measures is uncertain.\n- Scattered small asteroid-like specks fill the background. They are not labelled.\n- No legend or caption.",
+  "Unclear text": "- Earlier note said no diagram; a diagram is printed on PDF p.50.\n- The diagram shows a 20cm Chaos zone depth and a 15cm \"ships on standby\" ring round the planet. The text gives neither figure (the text gives 80cm between the zones and 30cm for the D3 escorts/light cruisers). The diagram does not show the 30cm.\n\n- \"The player gains\" is not named; reading: the Chaos player (the source says \"the player\"). Whether it means a ship leaving by the Chaos edge counts as a loss for the Imperial player or a gain for Chaos.\n- Size and position of the deployment zones and the table are not printed.\n- Whether the Imperial player can voluntarily disengage by the Imperial edge and how that scores.\n- \"Stand-by\" is not defined in the text (reading: reserves).\n- Where the Chaos \"table edge\" is relative to the Imperial deployment zone.\n- Whether the Fireships' \"D6*10cm closer\" is measured towards the Imperial deployment zone (reading yes) and whether they may overlap the Imperial 30cm exclusion.\n- Re-fight Ld9 admiral cost is left to the reader (\"profile and points cost of an Imperial Admiral\").\n- \"Admiral Gherkov\" has no profile given."
+ },
+ "roster": "Imperial vs Chaos",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard",
+ "mapReference": "no printed zones; minimum separation 80"
+}

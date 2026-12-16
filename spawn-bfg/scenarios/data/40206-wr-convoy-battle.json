@@ -1,0 +1,61 @@
+{
+ "code": "40206",
+ "title": "Convoy Battle",
+ "id": "wr-convoy-battle",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 62,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-convoy-battle.md",
+ "source": "Warp Rift 19 (Void Stalker) · PDF p. 29-30",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 30 120 A",
+  "a 150 0 30 120 B"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-convoy-battle.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Imperial convoy: military vessels from the Imperial Navy, Adeptus Astartes, Rogue Trader or Adeptus Mechanicus lists, plus transports with at least 1.5 transport capacity points per 100 points of military vessels (e.g. 2000 points needs 30 capacity points, as 15 freighters or 3 heavy barges). Transport upgrades count within the points total.\n- Attacker: the same points as the Imperial convoy, split into attack group A (25% to 50% of the fleet by points) and attack group B (the rest).",
+  "Battlezone and set-up": "- Anywhere, even in orbit of the destination or departure point, often deep space on leaving the warp. Celestial phenomena by mutual agreement. Table size not stated.\n- Order: attacker deploys group B, then the Imperial convoy, then attacker group A.\n- Groups A and B deploy up to 30cm from their own short table edge. The convoy deploys anywhere on the table, not within 30cm of the enemy. All ships in each zone face the same direction (as the map).\n- Diagram: a table with the short edges at the left and right. \"Attacker Group A\" in the left 30cm zone with an arrow pointing right (into the table); \"Attacker Group B\" in the right 30cm zone with an arrow pointing left; \"Defender Convoy\" in the centre, with an arrow pointing left. 30cm is printed at the top and bottom of each end zone.",
+  "First turn": "Each player rolls a die; the higher score chooses to go first or second.",
+  "Special rules": "- Transports in the Imperial convoy may disengage only if crippled. A transport that disengages is assumed to have made it to safety. All other ships on either side may disengage as normal.\n- Surviving transports are calculated as a percentage of transport capacity points; a crippled transport counts as having lost half its capacity points, rounding down.",
+  "Game length and end": "Until either fleet has disengaged or been destroyed.",
+  "Victory conditions": "Percentage of surviving transport capacity points: 0% annihilated (attacker complete victory); 30% attackers victorious, not fully; 60% convoy reaches destination with most supplies; 90% critical attacker defeat.",
+  "Diagram": "- Image: diagrams/wr-convoy-battle.png (PDF p.29, bottom right of the page, under the Battlezone text).\n- Orientation: the short table edges are at the left and right of the printed image; the long edges are at the top and bottom. No table size is printed.\n- The map is divided into five vertical bands from left to right: a light grey zone, a dark band, a light grey zone, a dark band, a light grey zone.\n- Left light grey zone: \"Attacker Group A\", with a white arrow pointing right. A double-headed arrow labelled \"30 cm\" runs across this zone near the top edge.\n- Left dark band: a double-headed arrow labelled \"30 cm\" across it near the bottom edge.\n- Centre light grey zone: \"Defender Convoy\", with a white arrow pointing left. No dimension is printed on this zone.\n- Right dark band: a double-headed arrow labelled \"30 cm\" across it near the bottom edge.\n- Right light grey zone: \"Attacker Group B\", with a white arrow pointing left. A double-headed arrow labelled \"30 cm\" runs across this zone near the top edge.\n- The dark bands carry no name. Reading: they are the 30cm gaps between the attacker zones and the convoy (the text says the convoy may not deploy within 30cm of the enemy).\n- No legend or caption is printed. The band widths in the image are not all equal, so the picture is not exactly to scale (the 30cm arrows are the only dimensions).",
+  "Unclear text": "- Victory bands: only four values (0%, 30%, 60%, 90%) are printed; what applies at values between them (e.g. 45%) is not stated.\n- Table size is not given.\n- Map: the arrows show A at the left and B at the right, convoy moving left; the text says B is chased into A's jaws. The text says nothing on which short edge is which for the attacker choice.\n- Whether the Imperial player's military vessels may disengage normally is covered by \"All other ships on either side may disengage as normal\".\n- Whether the percentage includes transports that are neither crippled nor destroyed but have disengaged (crippled ones, which \"made it to safety\"): reading: they count at half (rounded down) if crippled."
+ },
+ "roster": "Imperial convoy (defender) vs any attacker",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "402",
+ "manual": true
+}

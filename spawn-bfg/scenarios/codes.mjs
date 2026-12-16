@@ -48,7 +48,20 @@ const famOf = r => {
   return bn >= 2 ? best : FAMILIES.at(-1)
 }
 // The rulebook's own scenarios anchor the families by hand.
-const ANCHOR = { 
+const ANCHOR = {
+  'privateer-s1-wolf-packs':[40,0],
+  'privateer-s2-tau-space-tau-trade':[40,0],
+  'm19-evacuation-sylkell':[60,0],
+  'nem-longest-travel':[30,0],
+  'm16-bairsten-prime':[60,5],
+  'm16-laurentix':[60,2],
+  'm16-belis-corona-battle':[60,5],
+  'dd-ch1-m4':[40,1],
+  'dd-ch1-m6':[30,5],
+  'wr-solblade-do-not-falter':[60,2],
+  'star-1-dark-crescent':[30,1],
+  'star-7-prophecy':[30,1],
+
   'wr-commerce-raiders':[40,2],
   'wr-fleet-engagement-variant':[10,0],
   'tp-b3-unexpected-encounter':[10,1],

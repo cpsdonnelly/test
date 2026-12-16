@@ -1,0 +1,60 @@
+{
+ "code": "90056",
+ "title": "C5 Shepard Moon",
+ "id": "tp-c5-shepard-moon",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 24,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c5-shepard-moon.md",
+ "source": "BFG Tournament Mission Pack · PDF p.20",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  20.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c5-shepard-moon.png",
+   "state": "labels consistent",
+   "cm": [
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated (page 2 of the pack: 1250 or 1500 points, official fleet list). An \"Auxiliary Fleet\" is mentioned in the Secondary Objective and not defined.",
+  "Battlezone and set-up": "- Terrain set by tournament staff: two large rings crossing the map perpendicular to each other, centred in the middle of the map; 5 asteroid fields, 4 gas clouds, 1 small planetoid (the Shepard Moon).\n- Fleets deploy within 20 cm of the long board edge. Diagram: \"20cm Deployment Zone\" callouts at both long edges.",
+  "First turn": "After all ships are deployed both players roll a D6; the higher score chooses whether to take the first or second action.",
+  "Special rules": "- The Shepard Moon is a small planetoid. A player takes control of it by declaring a boarding action and boarding it as a ship, then rolls a D6 on the effects table (1 Tyranid Infestation: D6 Tyranid boarding torpedoes leave the moon and move towards/board the nearest ship; 2-3 Robotic Fighters: D6 Eldar fighter markers controlled by the player controlling the moon; 4-5 Robotic Bombers: D6 Eldar bomber markers controlled by the controlling player; 6 That's no Moon!: the moon becomes a basic Kroot Warsphere under the control of the boarding player). On results 1-5 the moon stays a moon/planetoid.\n- Once boarded and a result generated, the moon cannot be stolen or retaken. Boarding and controlling the Moon is worth 345 VP.",
+  "Game length and end": "8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "Victory conditions": "Primary: standard victory conditions, plus 345 VP for boarding and controlling the moon. Secondary (Shepard Moon): Controlling the Moon First 1 point; Having Your Auxiliary Fleet Control the Moon 1 point.",
+  "Diagram": "- Image: diagrams/tp-c5-shepard-moon.png (PDF p.20, left column).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"20cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. The moon and other terrain are not drawn. Legend or caption: none.",
+  "Unclear text": "- \"Auxiliary Fleet\" is not defined.\n- The Shepard Moon's position is not stated: it is a small planetoid but the Celestial Phenomena text only places two rings, asteroid fields, gas clouds and the planetoid with no coordinates.\n- \"Boarding action ... as you would a ship\": the moon's hits and turret values for defensive boarding are not given.\n- The \"super gas giant\" in the overview is not listed among the phenomena (the large rings may represent it).\n- How Tyranid boarding torpedoes \"board the nearest ship\" (strength, speed) and what happens to the fighters and bombers after launch (return to the moon?) is not stated.\n- \"Controlling the Moon First\" (1 point) is not defined further."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true,
+ "turns": 8
+}

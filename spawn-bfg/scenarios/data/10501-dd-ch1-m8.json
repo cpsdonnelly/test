@@ -1,0 +1,56 @@
+{
+ "code": "10501",
+ "title": "Chapter Eight, Mission Eight (The Art of Command pt.1)",
+ "id": "dd-ch1-m8",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 135,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m8.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 30-33",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 60 0 60 30 60",
+  "b 0 0 30 120 -",
+  "b 150 0 30 120 -",
+  "b 30 90 120 30 -",
+  "h 90 30 90 48",
+  "h 90 112 90 94",
+  "h 5 77 23 59",
+  "h 175 77 157 59"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Roll the Fleet Engagement matrix after choosing formations. A shown only.",
+ "sourceRules": {
+  "Forces": "- Novamarines: Horizon's Edge (Master of the Fleet Lonan Dunhir, leadership 10, 2 re-rolls), 4 Strike Cruisers, 2 x 2 Nova frigates, 3 Gladius frigates, 3 Hunter destroyers. Random leadership for the rest.\n- Tau: Explorer (launch bay variant, Kor'el Or'nri, Ld 8, 1 re-roll), 2 Heroes (ion cannon variant), 2 Emissaries (standard Forgeworld variant), 2 Merchants (ion cannon variant), 3 Castellan Frigates (standard Forgeworld variant), 3 Defender frigates, 2 Messengers. Random leadership for the rest.\n- No points given.",
+  "Battlezone and set-up": "- 180cm x 120cm, Outer Biosphere. Celestial phenomena as wished; one long table edge marked as sunward.\n- Played as a standard Fleet Engagement, formation chosen as usual (deployment per that scenario).\n- No diagram printed.",
+  "First turn": "Per the standard Fleet Engagement.",
+  "Special rules": "None printed. The Horizon's Edge entry has a link to stats (\"<link: stats>\"), not reproduced.",
+  "Game length and end": "Per the standard Fleet Engagement.",
+  "Victory conditions": "Endtime: Standard Victory Conditions Apply.",
+  "Unclear text": "- \"Standard Fleet Engagement\" is not defined in the text (which rulebook version).\n- \"Random leadership\" for the unnamed ships: how rolled is not described.\n- Stats for Horizon's Edge sit behind a link that is not on the page; the ship design is not given here.\n- \"Forgeworld variant\" and \"ion cannon variant\" refer to variants defined elsewhere.\n- No points totals, so balance cannot be checked."
+ },
+ "roster": "Tau (Empire) vs Novamarines",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "105",
+ "manual": true
+}

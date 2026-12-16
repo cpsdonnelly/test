@@ -1,0 +1,63 @@
+{
+ "code": "60503",
+ "title": "Battle 4: Belis Corona",
+ "id": "m16-belis-corona-battle",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 129,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-belis-corona-battle.md",
+ "source": "BFG Magazine 16 · PDF 31–33; Chaos Space Hulk profile PDF 34",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 60 0 60 30 Fort",
+  "a 0 105 180 15 Assault"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0,
+  60.0,
+  90.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-belis-corona-battle.png",
+   "state": "scale conflict",
+   "cm": [
+    60.0,
+    30.0,
+    15.0
+   ]
+  }
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Agree a points limit; ideally all ships from both campaign fleets. Defender may use a Ramilies star fort if available; if so, the attacker may use a Chaos Space Hulk plus up to 200 points of free reinforcements at Ld -1 (minimum Ld6).\n- Defender: extra D6x10 points of planetary defences per 500 points (or part) of the attacker's fleet, plus 3D6 more.\n- Attacker: two free transports or one free heavy transport per 500 points of the defender's fleet list (including the star fort); two transports before each further heavy. Convoy variants cost points.",
+  "Battlezone and set-up": "- Medium planet touching the centre of one long table edge (moon optional). Roll sunward edge and Primary Biosphere phenomena, ignoring planet results. Separate low-orbit table.\n- Defender first, in a deployment area 30cm deep from his long table edge and 60cm wide, centred on the planet. Star fort anywhere in it; other defences normally. Attacker within 15cm of the opposite long edge, any heading; Space Hulk at least 90cm from the Star Fort. The Space Hulk may not enter low orbit.\n- Diagram (reading): defender's deployment area 30cm deep by 60cm wide with the planet circle inside; attacker's deployment area 15cm deep strip at the bottom.",
+  "First turn": "Both roll a D6; the highest chooses first or second turn.",
+  "Special rules": "Planetary assault rules (rulebook p.76) apply. Chaos Space Hulk rules as above.",
+  "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+  "Victory conditions": "As normal for planetary assaults (rulebook p.76). Plus: Star Fort destroyed +1 to the attacker, or +2 if boarded (only a Space Hulk may board it). Space Hulk destroyed: defender +1 renown, or +2 renown for winning a boarding action against it (including if it loses a boarding action against the star fort).",
+  "Diagram": "- Image: diagrams/m16-belis-corona-battle.png (BFG Magazine 16, PDF p.31, printed p.29).\n- Orientation: landscape table; the long edges are top and bottom. The defender's zone is at the top, the attacker's strip at the bottom. No table size is printed.\n- \"Defender's Deployment Area\": a rectangle at the top, 30cm deep (\"30cm\", vertical arrow on its left side) and 60cm wide (\"60cm\", horizontal arrow under it). It is placed left of centre (its left side about a fifth of the table width from the left edge; the picture shows no distance for this). Label in its upper left.\n- Planet: white circle (no label) inside the rectangle, right of its centre, touching the top edge.\n- \"Attacker's Deployment Area\": a strip along the whole bottom long edge, depth \"15cm\" (vertical arrow at its left end).\n- No legend.",
+  "Unclear text": "- Attacker's transports are \"per 500 points on the defender's fleet list\" here, but \"attacker's fleet list\" in Battles #2 and #3. Possibly a printing slip; kept as printed.\n- \"Belis Corona is set far in the primary biosphere\" reads oddly; kept as printed.\n- Victory points \"+1\" and \"+1 renown\" are mixed wording (VP versus renown); the source does not say how the +1 and +2 relate to the standard assault points.\n- \"Ld8 (9)\" for the star fort and \"Ld6 (8)\" for Treacherous: meaning of the bracket not explained.\n- Space Hulk statistics (hits, shields, armour, armament) are on PDF p.34-35 and not transcribed. Its points cost and the boarding rules against it are not given in the text read.\n- The Space Hulk's stat block cost is not printed in the rules text above; the free reinforcement size and the cost of the hulk to the attacker are unclear.\n- Deployment diagram: 30cm and 60cm callouts and the 15cm attacker strip read from the picture."
+ },
+ "roster": "Imperial (defender, Star Fort) vs Chaos (attacker)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "605",
+ "manual": true
+}

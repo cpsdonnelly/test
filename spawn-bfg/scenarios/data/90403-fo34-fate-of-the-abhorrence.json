@@ -1,0 +1,49 @@
+{
+ "code": "90403",
+ "title": "The Fate of the Abhorrence",
+ "id": "fo34-fate-of-the-abhorrence",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 107,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md",
+ "source": "Fanatic Online 34 (The Fate of the Abhorrence) · Fanatic Online file 34fota, PDF p.1-2",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 8 Planet",
+  "v 0 12 105 T5",
+  "v 180 12 105 T5",
+  "l 0 120 180 Abhorrence"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Low orbit. Relief may enter any of the other three edges on turn 5.",
+ "sourceRules": {
+  "Forces": "Imperial: Undeniable (Vengeance grand cruiser, Ld9), Crown of Steel (Tyrant cruiser, Ld8), a Gothic cruiser, a Lunar cruiser, a Dictator cruiser, a Dauntless light cruiser, four Cobras, three Swords, three Firestorms.\nEldar: Shrouded (Shadow cruiser, Ld9), an Eclipse cruiser, six Hellbores, three Acconites, six Nightshades, three Hemlocks.\nAbhorrence: Desolator battleship (the objective).\nPoints match: allowed, but the Abhorrence must be included (no points figure printed).",
+  "Battlezone and set-up": "Entirely in low orbit. The Abhorrence sets up opposite the planet edge. Imperials: Crown of Steel, Gothic cruiser, Lunar cruiser and Swords set up; the rest enter from any of the three table edges on turn five.",
+  "First turn": "The Eldar.",
+  "Special rules": "- Towing: only ships in base contact; battleship or grand cruiser tows at half speed; one cruiser at quarter speed; two cruisers (same speed) at full speed; two escorts of the same type at half speed, three at full speed; four escorts at full speed. Towing never reduces the distance a ship must move before turning.\n- Abhorrence: Desolator battleship with critical hits (port and starboard armaments, prow armament, shields collapse, engine room, thrusters); four damage points; may not repair criticals except those received in battle. From turn six it fires at the closest ship in range after both players' turns.",
+  "Game length and end": "Ends when the Abhorrence drifts into the planet or is towed away, or either side is destroyed.",
+  "Victory conditions": "Towing the Abhorrence off your table edge is worth 500 VPs. No other VP rules are given.",
+  "Unclear text": "- Table size, deployment depths and which edge is the planet edge are not printed.\n- \"Abhorrence ... four damage points\" and the listed criticals: whether the four damage points are remaining or taken is not stated (reading: she has taken four damage).\n- How the Abhorrence moves (drift speed and direction) is not given.\n- Which weapons the Abhorrence fires with, given all armaments are damaged, is not stated.\n- Whether the Imperial 500 VPs apply to \"your table edge\" for both sides is as printed.\n- \"Tow\" with mixed ship types is not covered.\n- Eldar fleet: the \"Eclipse class cruiser\" Ld not given.\n- Ships to revisit: Undeniable, Crown of Steel, Shrouded.\n- Victory condition if neither side wins by tow or destruction is not stated; the VP basis for the rest is not stated.\n- \"Turn five\" entry for the rest of the Imperial fleet: edge choice per ship is \"any of the three table edges\" (assuming the planet edge excluded)."
+ },
+ "roster": "Imperial vs Eldar (fight over the crippled Chaos battleship Abhorrence)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "904",
+ "manual": true
+}

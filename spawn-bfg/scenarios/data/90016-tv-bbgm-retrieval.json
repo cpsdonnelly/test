@@ -1,0 +1,57 @@
+{
+ "code": "90016",
+ "title": "Retrieval (BBGM version)",
+ "id": "tv-bbgm-retrieval",
+ "approved": false,
+ "reviewOnly": true,
+ "source": "Tactica Voidis, printed p.81 (PDF p.82), scenario 48",
+ "sheet": 205,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-retrieval.md",
+ "table": [
+  180,
+  120
+ ],
+ "terrain": "roll",
+ "turns": 6,
+ "stated": [
+  30
+ ],
+ "rulings": [
+  "Claude ruling R-1"
+ ],
+ "sides": {
+  "a": {
+   "points": 1000
+  },
+  "d": {
+   "points": 1000
+  }
+ },
+ "order": {
+  "first": "choice"
+ },
+ "map": [
+  "r 30 30 120 60 Derelict_area"
+ ],
+ "objectives": [
+  {
+   "kind": "capture",
+   "side": "a",
+   "target": "artefact",
+   "vp": 1
+  },
+  {
+   "kind": "capture",
+   "side": "d",
+   "target": "artefact",
+   "vp": 1
+  }
+ ],
+ "code_rules": [
+  "retrieval610",
+  "alternateDerelicts",
+  "alternateDeploymentRollOff",
+  "turnChoiceRollOff",
+  "edgePickupNeedsReview"
+ ]
+}

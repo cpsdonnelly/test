@@ -1,0 +1,50 @@
+{
+ "code": "50501",
+ "title": "Pirates (new scenario, Magazine 1)",
+ "id": "m01-pirates",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 208,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-pirates.md",
+ "source": "BFG Magazine 1 · Magazine 1, printed p.30-31 (PDF p.32-33)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": [
+  "Subsector • 10–14 suggested",
+  "Pirates → secret base",
+  "Imperials → public start",
+  "Deploy per selected battle"
+ ],
+ "notes": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+ "sourceRules": {
+  "Forces": "- Imperial player: 2000 point fleet roster.\n- Pirate player: 1500 points to begin with (typically Orks or Eldar; a small Chaos fleet is possible).\n- Pirate Base defences in Planetary Assault and Exterminatus: D6x10 points per 500 points or part of the pirate force; doubled at Renown 25+, tripled at Renown 40+. Up to 10% of the pirate points used may also go on extra defences, at most 150 points on any one item.",
+  "Battlezone and set-up": "- Campaign set-up: a normal subsector, 10-14 planets suggested. The pirate player secretly chooses the system for the pirate base; the Imperial player openly announces the planet where he starts.\n- No battlezone, table or deployment rules (battles use the standard campaign scenarios). No diagram.",
+  "First turn": "Not applicable; battles use the standard scenarios.",
+  "Special rules": "- Imperial Domination: before every game the Imperial player may automatically claim any one system linked to one he already owns.\n- Initiative: the pirate player has a permanent +1 to Initiative when determining the attacker (typically +2 net with the Imperial planet advantage). Lost once the base has been found.\n- Receive Orders: an Imperial attacker with Renown 21+ who rolls higher than the pirate may choose a Battle. Otherwise only Raids or Major Raids; on the Incoming Orders table a Major Raid on D6 5-6, a Raid on 1-4.\n- Space Marines (optional): Strike Cruisers or a Battle Barge from the Appeals table are not free for the next game; they join the Imperial roster and may be used repeatedly, paying their points each game.\n- The Pirate Base: located as on rulebook p.151; the Imperial player must own the system to attack it. If the base is not destroyed the first time, the Imperial player may attack it again only if he becomes the attacker on initiative, and then may automatically choose a Battle using Planetary Assault or Exterminatus.\n- Sub-plots are highly recommended.\n- Aftermath: the pirate player gains 1 Renown at the end of each game.",
+  "Game length and end": "The campaign ends when one fleet is completely annihilated or the pirate base has been destroyed; either player may concede. If the pirate player accumulates over 50 Renown, he counts as a successful pirate king.",
+  "Victory conditions": "- Imperial: destroy the pirate base or annihilate the pirate fleet.\n- Pirate: survive and accumulate over 50 Renown.",
+  "Unclear text": "- The source is a campaign variant, not a single battle scenario; there is no table-level set-up.\n- Does the pirate player's +1 initiative bonus apply when the Imperial player is the one who \"gets to choose his orders\"? The text says the bonus is \"permanent\" until the base is found.\n- \"Regardless of whether the base is destroyed, once it has been found, the pirate player loses his normal +1 Initiative bonus\": reading is that the bonus ends when the base is found.\n- Relies on the original BFG rulebook campaign rules (p.151, Incoming Orders, Appeals tables), which are not reproduced."
+ },
+ "roster": "Imperial vs pirates (Orks, Eldar or a small Chaos fleet)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "505",
+ "manual": true,
+ "mapReference": "sector only"
+}

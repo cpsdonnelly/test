@@ -1,0 +1,56 @@
+{
+ "code": "80106",
+ "title": "The Chart",
+ "id": "inv-chart",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 48,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-chart.md",
+ "source": "Battlefleet Gothic Invasion · printed p.2 (PDF p.4)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "r 0 52.5 180 15 Asteroids",
+  "a 0 0 180 52.5 Attack",
+  "b 0 67.5 20 52.5 Def",
+  "h 24 90 125 90"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  50.0
+ ],
+ "diagram": null,
+ "notes": "257 · Invasion 4 — Prose centreline belt short-to-short, about 15 cm; offset inset remains conflicting. Defender opposite side from attacker, within 20 of a short edge (not necessarily left); keep ≥50 from enemy. High D6 places first then alternate. | Earlier note (superseded where inconsistent): Text puts the belt on the centreline, about 15 cm wide. Picture offsets it. Left edge shown as pictured, not compulsory. Apply 50 cm enemy separation after choosing positions.",
+ "sourceRules": {
+  "Forces": "- Both sides chosen to an equal points value (no figure given).\n- Attacker and Defender decided by agreement or a dice-off before the battle.",
+  "Battlezone and set-up": "- One asteroid field, about 15 cm wide, along the centreline of the table, running from short edge to short edge.\n- The Attacker sets up on one side of the field. The Defender sets up on the other side, within 20 cm of a short table edge.\n- Each player rolls a D6; the higher scorer sets up a ship or squadron first, then players alternate until all are placed. No ship may be within 50 cm of an enemy ship.\n- Diagram: a strip of asteroids across the middle labelled with ATTACKER above it and DEFENDER at the left short edge, with an arrow from the Defender's edge pointing along the field. No measurements are printed on it.",
+  "First turn": "The Attackers get the first turn.",
+  "Special rules": "- The asteroid field follows the rulebook asteroid field rules (p. 44 of the BFG rulebook).\n- Attacking ships may reroll failed Leadership tests for navigating the field; the second roll stands. Escorts, which can already reroll these tests, gain no additional advantage.",
+  "Game length and end": "8 turns, or until a fleet is destroyed or disengages, whichever comes first.",
+  "Victory conditions": "Standard Victory Points (rulebook p. 66). The Defender also receives bonus Victory Points equal to half the value of any of his ships that exit the table edge opposite his deployment zone.",
+  "Diagram": "- Image: diagrams/inv-chart.png (PDF page 4, small inset in the Set up section).\n- Orientation: the picture is a table in landscape. The \"ATTACKER\" label sits in a grey band along the top edge; the \"DEFENDER\" label, rotated 90 degrees to read bottom to top, sits in a grey band down the left edge. Which table edges these are is not printed. No table size and no dimension callouts are printed.\n- Asteroid field: a single row of white asteroid icons runs across the top of the black area, directly under the \"ATTACKER\" band, from the left Defender band to beyond the right edge of the picture. It is about 1/5 of the picture height from the top edge. At its left end it meets the corner of the \"DEFENDER\" band.\n- Arrow: one white arrow in the middle of the black area, pointing right (away from the \"DEFENDER\" band, parallel to the asteroid row). It has no label.\n- Caption or legend: none.\n- Ambiguous: the picture is a schematic. The asteroid row lies along the top, not on a centreline, and there is no second side shown beyond the arrow area. The Defender band is shown on the short (left) edge only.",
+  "Unclear text": "- The diagram places the asteroid row at the top of the picture, next to the \"ATTACKER\" band, while the rules text says the field is on the centreline of the table. Both readings are recorded; the picture is probably only schematic (uncertain).\n- The points value is not given.\n- The Defender's deployment zone is \"within 20 cm of a short table edge\" but the diagram shows the Defender at the left and gives no choice of edge; which short edge is not stated.\n- Whether \"disengages\" ends the game when only one ship disengages: the source says \"a fleet is destroyed or disengages\"."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "801",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

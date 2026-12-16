@@ -1,0 +1,60 @@
+{
+ "code": "90173",
+ "title": "The Eisner Incident (Event Horizon)",
+ "id": "wr-eisner-incident",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 53,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/the-eisner-incident.md",
+ "source": "Warp Rift 43 · PDF p. 57-58 (printed 57-58); the Event Horizon's special rules are on PDF p. 58",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 10 10 A",
+  "o 170 10 B",
+  "p 90 95 Horizon"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  7.0,
+  15.0,
+  25.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-eisner-incident.png",
+   "state": "no scale",
+   "cm": []
+  }
+ ],
+ "notes": "Illustrated offsets only. 257 · WR43 57–58 — Ring widths ARE printed: 5 and 7 cm, offsets 15 and 25 respectively from planet rim. Which part of each ring is measured remains open. Stationary Event Horizon between planet and nearer ring; centre wording conflicts with low inset. High roll chooses corner, not explicitly attacker role. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Adeptus Mechanicus: up to 750 points, at most two normal cruisers.\n- Inquisition: up to 750 points, led by an Inquisitor Lord of the Ordo Xenos or Ordo Malleus. No Grey Knights, Black Ships or Adeptus Mechanicus reserves. Alternatively one or two Rogue Trader fleets of 750 points.\n- The Event Horizon: Cruiser/10, speed 20cm, turns 45 degrees, shields Special, armour 6+, turrets 0 (see Special rules).",
+  "Battlezone and set-up": "- Deep Space. A large planet as shown on the map, with two gas/dust rings: one 15cm from the planet's edge and 5cm wide, the second 25cm from the planet's edge and 7cm wide. Each player may set up two asteroid fields, D3 x 5cm wide and D3 x 5cm long.\n- Both players roll a dice; the higher roll picks the corner the fleet deploys in.\n- Event Horizon placed between the planet and the closest dust/gas ring, in the centre of the table.\n- Diagram (read from the image): two diagonal arrows labelled \"deployment\" point to the two top corners of the table; the Event Horizon is marked beside a planet near the bottom centre, ringed by two circles. No table dimensions are printed.",
+  "First turn": "The attacker takes the first turn.",
+  "Special rules": "- Boarding the Event Horizon: a ship in base contact makes a leadership test on 3D6, discarding the lowest dice. Several ships of the same fleet in the same boarding action: lower the highest dice by 1 per extra ship. If the opponent moves into a boarding action, the highest dice is raised by 1 per opposing ship. Each success gives the player an Event Horizon point.\n- Players may shoot the Event Horizon to deny the opponent points.\n- The Event Horizon stays in place and does not move.\n- Mirrors: each time the Event Horizon takes a hit roll a D6; on 3+ the shot is deflected at the firing ship (resolve as an attack against it). Ordnance attack negated on a 3+; roll once per wave of attack craft or torpedoes.\n- Warp bound: reduced to 2 hit points, it begins to slip back into the warp; roll a D6 in each end phase, on 4+ it is removed.\n- Horrors of the Warp (each end phase, roll a dice): 1-2 every enemy ship within 15cm takes D3+1 hits, shields no effect; 3-4 every enemy within 15cm cannot take special orders or make leadership checks, including Brace For Impact, in its next turn; 5-6 roll a D6 for each enemy ship within 15cm, on 4+ it is under daemon command next turn, must turn towards the closest celestial phenomenon and move at full speed, and may do nothing else.\n- Spectral: while spectral, reduces the Leadership of every ship within 15cm by 1 (regular games). Horrors of the Warp apply only once it has materialised.",
+  "Game length and end": "When one fleet is destroyed or has completely disengaged, the other fleet gets D3 turns to try to score Event Horizon points; then the Event Horizon falls back into the warp. The game continues until the Event Horizon is removed.",
+  "Victory conditions": "The player with the most Event Horizon points wins. If the points are tied, the usual victory points decide.",
+  "Diagram": "- Image: diagrams/the-eisner-incident.png (PDF p.57, middle column).\n- Orientation: no edge is named. The picture is a rectangle on a nebula background with the longer side horizontal; reading: the long edges are at the top and bottom. No table size or distance is printed.\n- Top left and top right corners: a white double-headed diagonal arrow in each corner, each with the word \"deployment\" beside it (top left: \"deployment\" under the arrow; top right: \"deployment\" to its left). Reading: the two deployment areas are the top corners.\n- Near the bottom, just left of the horizontal centre: a white disc (reading: the large planet) with two thin orange concentric circles around it (reading: the two gas/dust rings; the inner ring is close to the disc and the outer ring is wider). A small yellow dot sits just above the disc inside the inner ring, with a callout \"Event Horizon\" pointing to it. Reading: the yellow dot is the Event Horizon marker.\n- The rings are drawn as thin lines, not as 5cm and 7cm bands, and the picture is not to scale.\n- No asteroid fields are drawn. No legend or caption is printed.",
+  "Unclear text": "- Earlier note said the map marked \"the Event Horizon beside a planet near the bottom centre\". The text says to place the Event Horizon \"in the centre of the table\"; the map draws it near the bottom centre, not the middle. Both readings are given; which applies is not stated.\n\n- Whether the Event Horizon is spectral or materialised in this scenario: the Horrors of the Warp rules apply \"only when the ship is materialised\" (regular-games box), but Mirrors, Warp bound and Horrors of the Warp are listed in the scenario's own Notes. Question for the owner: do the Horrors of the Warp roll every end phase in this scenario?\n- The \"daemonship\" rules referred to (\"all basic rules for capital ships and being a daemonship\") are not in this issue.\n- Table size and where the planet and the rings sit: the map shows the planet near the bottom centre; no distances are printed.\n- Who is \"the attacker\" for the first turn: no attacker or defender is named. Question: does the player who picked the deployment corner take the first turn?\n- \"Roll a leadership test on 3D6 and discard the lowest dice\": whether a test succeeds against the ship's leadership value on the sum of the two remaining dice, and whether a failed test costs anything.\n- The shields value is printed \"Special\" with no description.\n- \"The vessel must turn towards the closest celestial phenomena\": whether it moves under the 45 degree turn limit."
+ },
+ "roster": "Adeptus Mechanicus vs Inquisition (or Rogue Trader fleets as an alternative), with the Event Horizon",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

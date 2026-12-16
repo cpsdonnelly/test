@@ -1,0 +1,55 @@
+{
+ "code": "80501",
+ "title": "Battle Over Kotol (five-battle campaign)",
+ "id": "fo53-battle-over-kotol",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 130,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo53-battle-over-kotol.md",
+ "source": "Fanatic Online 53 (Battle Over Kotol) · Fanatic Online file 53bok, PDF p.1-5",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 30 0 120 30 Defenders",
+  "b 30 90 120 30 Attackers"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  30.0,
+  60.0,
+  90.0
+ ],
+ "diagram": null,
+ "notes": "Five encounters. Example B1: leave 30 cm at flanks; defenders disperse 15 cm.",
+ "sourceRules": {
+  "Forces": "Per battle (attacker / defender points): B1 750 / 500; B2 750 / 750; B3 1000 / 1000; B4 1000 / 1250; B5 1500 / 1500. Defenders are the Imperial Navy; the attacker may be any of the Imperium's enemies. No fleet lists given.",
+  "Battlezone and set-up": "B1, B2: deep space, no scenery. B3: a moon nearer the defender's edge, with an airbase (defender only). B4: a moon nearer the attacker's edge. B5: 6' by 4' board, planet, two battle stations, three orbital platforms near the defender's edge. Attackers: 30cm onto the board and 30cm from flank edges (all battles). Defenders: B1 30cm onto the board, dispersed (no ship within 15cm of another ship or squadron), 30cm from flanks; B2 30cm from flanks, between 20cm and 60cm onto the board, with the attacker able to re-face three ships or squadrons via a scatter dice; B3 30cm onto the board, with three vessels in the centre facing away from the enemy; B4 30cm onto the board; B5 90cm onto the board, no less than 30cm, 30cm from flanks.",
+  "First turn": "D6 for B1-B4 (highest chooses; as printed \"decided by whoever rolls highest\"). B5: the attackers go first.",
+  "Special rules": "Per-battle pre-battle damage and ordnance conditions (see text above), defence points (3/3/2/1/2 for B1 to B5 defender wins; B2 is 3 as printed), airbase (B3 and B4 as printed), and the B5 defences. Sunward edge always to the left of the defender's deployment zone.",
+  "Game length and end": "6 turns in each battle.",
+  "Victory conditions": "Victory points as normal for each battle. A defensive victory gives the defender defence points (B1 3, B2 3, B3 2, B4 1, B5 2); an attacking victory advances the attacker to the next battle. The first attacker to win Battle 5 is the winning attacker; the defender with the most defence points then wins.",
+  "Unclear text": "- \"Victory point conditions\" are not described; reading: normal VPs and the standard victory conditions (the highest VP total wins).\n- B2 defender deployment: \"between 60cm onto the board but no less than 20cm\" reads as between 20cm and 60cm onto the board; image reading.\n- B2: the D3 damage cap (a hit short of crippling) is as printed; \"Attacker can choose 3 ships/squadrons that he can change the facing direction of with a scatter dice\" is as printed.\n- B3: \"All retreating defending ships (deployed in center of board) are crippled if a cruiser or have no shields and armour value 3+ if an escort\": as printed. Whether the \"3 vessels\" in the centre are the same as the \"retreating ships\" is not stated (reading: same).\n- B3 \"Airbase\" \"Hangers - 8 squadrons\": hangars; no weapons given. B4 \"The Airbase counts as destroyed\": as printed.\n- B5 \"Deployment for the defenders is 90cm onto the board, no less than 30cm onto the board\": read as up to 90cm onto the board.\n- B5 defences: \"Orbital Weapons Platform: Battery strength 5 Range 45cm\": whether range is the printed value or per the ship table is not stated.\n- Scoring \"Defence points\" table is on \"results sheet\" not included; the points per battle are from the Game Requirements lines.\n- The meaning of \"Hit points - 2 / Turrets 2\" for defences when both \"Shields 1/Armour 5+\" apply: as printed.\n- The campaign has no balance for a fifth-battle draw.\n- \"Sunward edge is always to the left of the defenders deployment zone\" (reading: the left-hand short edge when viewed from the defender's side).\n- Fleet composition choice and fleet lists are not specified; ships to revisit: Avenger, Valentine, Defiance, Indomitable, White Pride (names only)."
+ },
+ "roster": "Imperial Navy defenders vs any attacker",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "805",
+ "manual": true,
+ "turns": 6,
+ "baseVP": "standard"
+}

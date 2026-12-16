@@ -1,0 +1,48 @@
+{
+ "code": "60005",
+ "title": "Scenario Two: Evacuation of Sy'Lklell",
+ "id": "m19-evacuation-sylkell",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 91,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-evacuation-sylkell.md",
+ "source": "BFG Magazine 19 (Damocles Gulf Crusade) · Magazine 19, printed p.12-13 (PDF p.14-15)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 In",
+  "p 145 60 Planet",
+  "p 152 42 Dock"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Planetary Assault. Dock inside defender zone. Merchant transports over world.",
+ "sourceRules": {
+  "Forces": "- Attacker: any ships from his available fleet list (including replacements and reinforcements), except up to 750 points of cruisers, light cruisers and escorts set aside for Scenario #3. Must use Blade Of Woe (Retribution battleship) as flagship with the ships needed to field it (minimum three cruisers or light cruisers), plus at least two Space Marine strike cruisers. Two transports per 500 points of Imperial Navy vessels; heavy transport may replace two regular transports for 30 points each.\n- Defender: limited to the vessels that survived Scenario #1 (hits and critical damage repaired); one free orbital dock (rulebook p.144), no other high-orbit defences; D6x10 points of standard low-orbit defences per 500 points of attacker's fleet; one Ke'lshan Merchant without Orca escort per 500 points of the attacker's fleet as a heavy transport (Ld -1; may be squadroned together only).",
+  "Battlezone and set-up": "Medium planet as for planetary assault (rulebook p.76), moon optional; Primary Biosphere phenomena ignoring planet results; separate low-orbit table. Defender sets up first by p.76 rules but may choose placement of all defending vessels; dock anywhere in the deployment area; transport Merchants set atop the planet template. Attacker sets up normally.",
+  "First turn": "Both roll a D6; highest chooses.",
+  "Special rules": "Rulebook p.76 rules apply. Merchant transports start on standby (cannot move or shoot; shields, turrets and special orders work). Before the Tau movement phase each turn after the first roll a D6; a 6 activates one Merchant transport (needing 5+ in Turn 3, 4+ in Turn 4, and so on). It may leave the planet if not in a squadron with an inactive Merchant. The defending fleet cannot freely disengage until the transport Merchants are activated. Admiral Jallaque (200 points): Ld10, two re-rolls, +1 initiative when D6 decides first turn, Disciplined Crew, +1 boarding modifier.",
+  "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+  "Victory conditions": "As normal for planetary assaults (rulebook p.76). Defender gets 150 VPs per transport Merchant that disengages (75 if crippled).",
+  "Unclear text": "- The activation roll in Turn 2 is unspecified (the 6 roll starts \"after the first turn\"; the sequence 5+ in Turn 3 implies 6 in Turn 2).\n- Dossier: only the rules paragraph is copied; the biography is flavour. \"Iron Hands Space Marines\" honour bond: unclear whether the company of Marines is an extra or part of the ship's complement.\n- \"Initiative\" +1 is not defined in the rulebook text; read as the D6 for first turn.\n- Whether Scenario #1's Tau survivors include Orca gunships is not stated.\n- Scenario #3 (the 750 points set aside) is not in this bundle.\n- The Ke'lshan Merchant stats are not given here (ship to revisit)."
+ },
+ "roster": "Imperial (attacker) vs Tau (defender)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "600",
+ "manual": true
+}

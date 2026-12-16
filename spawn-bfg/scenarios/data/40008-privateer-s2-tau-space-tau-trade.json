@@ -1,0 +1,53 @@
+{
+ "code": "40008",
+ "title": "Privateer Scenario II: Tau Space, Tau Trade",
+ "id": "privateer-s2-tau-space-tau-trade",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 41,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s2-tau-space-tau-trade.md",
+ "source": "Fanatic Magazine 7 (Privateer); Fanatic Online 04 (Privateer Part 2): same article · PDF 5; shared rules pp1–3",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 45 60 30 Defence",
+  "b 90 0 90 45 Contacts",
+  "b 90 75 90 45 Contacts"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  45.0,
+  60.0,
+  90.0
+ ],
+ "diagram": null,
+ "notes": "Sun left. Defenders ≥45 from long edges; opposing contacts ≥90 from sun edge.",
+ "sourceRules": {
+  "Forces": "Agreed points for the defender; attacker up to that total plus 50%. Both fleets escorts only.",
+  "Battlezone and set-up": "Primary or inner biosphere; phenomena by agreement; choose a sunward short table edge. Defender sets up within 60cm of the sunward table edge and at least 45cm from either long table edge. The attacker places one Contact marker per escort, squadron or attack craft marker, at least 90cm from the sunward table edge and no more than 45cm from a long table edge.",
+  "First turn": "Both roll a dice; the highest chooses first or second.",
+  "Special rules": "Privateer rules; Contact markers as in Scenario I (activation within 30cm, voluntary activation with 5 or 6 giving the defender a bonus re-roll).",
+  "Game length and end": "Until the last defending ship has left the table or is destroyed.",
+  "Victory conditions": "Defenders cannot disengage. Defender scores the cost of each ship leaving via the short edge opposite the sunward edge; attacker scores the cost of each defending ship destroyed. No other VPs. Highest total wins.",
+  "Unclear text": "- \"The defenders set-up within 60cm of the sunward table\": read as the sunward short table edge.\n- Attackers are described as picking \"up to this total plus an additional +50%\": read as 150% of the defender's points.\n- Whether the attacker's escorts that disengage count for anything is not stated (no VPs awarded for disengagement).\n- No deployment diagram is printed."
+ },
+ "roster": "Privateer defenders vs Tau Commerce Protection Fleets (escort-only, Privateer scale)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true
+}

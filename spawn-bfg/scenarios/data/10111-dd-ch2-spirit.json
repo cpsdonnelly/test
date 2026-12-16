@@ -1,0 +1,52 @@
+{
+ "code": "10111",
+ "title": "Chapter Four, Spirit Within, Spirit Without",
+ "id": "dd-ch2-spirit",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 139,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-spirit.md",
+ "source": "Project Distant Darkness Chapter II: Distant Sun · pdf p. 22-27",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "v 60 0 120 -",
+  "l 0 60 120 -",
+  "p 60 60 Port",
+  "c 60 60 30 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "D3 + 2 fields per quarter. Two Onslaught squadrons within 30 cm of station.",
+ "sourceRules": {
+  "Forces": "- Tau Hunter fleet: 1 Protector Class Cruiser (Kor'el Nua'ta).\n- Ork fleet: Kill Kroozer (Ld 7); 2 Onslaught escorts (Ld 5); 2 Onslaught escorts (Ld 6).\n- No points given.",
+  "Battlezone and set-up": "- Inner Biosphere, 120cm x 120cm; a randomly decided table edge is sunward. Divide the table into four quarters; place D3 + 2 randomly generated asteroid fields in each quarter.\n- One asteroid build space station in the centre of the table.\n- The Kill Kroozer is stationed at the station as if in low orbit; it must pass a leadership check to leave the station.\n- The two Onslaught squadrons: at most 30cm from the station, facing any direction.\n- No diagram printed.",
+  "First turn": "The Tau fleet takes the first turn; Nua'ta may enter from any table edge on turn 1.",
+  "Special rules": "- The Ork fleet has a leadership modifier of -1 for the first three turns.\n- The Kill Kroozer must pass a leadership check to leave the station.",
+  "Game length and end": "Ends if one fleet is destroyed or has disengaged completely.",
+  "Victory conditions": "If the Tau vessel is destroyed the game is lost to them. If all Orks are destroyed it is a major Tau victory.",
+  "Unclear text": "- \"Stationed as if in low orbit\": the exact low orbit rule and the ship's placement are not given.\n- When the leadership check to leave the station is taken (each turn?) and what happens on a failure.\n- Whether a draw is possible (Tau disengage, or Orks survive) is not stated.\n- The station's profile is not given.\n- \"Two Onslaught squadrons\" with different leadership values: each pair is a squadron (reading)."
+ },
+ "roster": "Tau vs Orks",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "101",
+ "manual": true
+}

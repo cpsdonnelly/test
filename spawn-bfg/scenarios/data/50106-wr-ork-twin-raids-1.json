@@ -1,0 +1,51 @@
+{
+ "code": "50106",
+ "title": "Ork Twin Raids One",
+ "id": "wr-ork-twin-raids-1",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 81,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-1.md",
+ "source": "Warp Rift 29 (The Spreading War pt.2, fifth entry: Rebellion) · PDF p. 26-27",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 30 0 120 Orks",
+  "p 142 60 World",
+  "o 110 60 Port"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  60.0
+ ],
+ "diagram": null,
+ "notes": "Planet only. Orks begin 30 cm in from far short edge.",
+ "sourceRules": {
+  "Forces": "- Each player (Ork and Imperial) writes two fleet rosters: one of 1,200 points and one of 1,500 points. Orks: up to 3 ships with launch bays in the larger force, 2 in the smaller. Imperial: up to 2 ships with launch bays in each force.\n- Selection: each roster goes in its own envelope; add two envelopes with blank sheets, so each player has four envelopes in a shallow box. Each player draws envelopes until one contains a force sheet (or stops if the first choice is a fleet roster). That is the force for this battle. (Reading of the printed procedure: see Unclear text.)\n- If the first battle is unequal, the second reverses the imbalance.\n- Crew skills: each of the Imperial player's capital ships has one Crew Skill from the Blue Rulebook Campaign list (skills need not be the same). Escorts may have one only if in squadrons of 3 or more; no lone escorts. For the Orks, only the flagship of each Ork force has one Crew Skill.\n- Planet defences, scenario one: 1 airbase protected by 2 laser silos, and 2 orbital weapons platforms (Blue Rulebook pages 142 and 146).",
+  "Battlezone and set-up": "- Blue Rulebook page 76 set-up, planet feature only. No other terrain (asteroids etc.) recommended.\n- A marker on the planet marks the bases. A marker or model just outside a medium planet's gravity well represents the orbital platforms.\n- The Ork force is placed 30cm into the table from the short edge farthest from the planet. That edge is the Ork entry point.\n- No deployment diagram.",
+  "First turn": "The Orks have the first turn.",
+  "Special rules": "- Imperial entry: the Imperial player chooses one long table edge. Turn one: roll 1D6; on 5+ the Imperial force enters 30cm along that long edge, measured from the Ork entry edge. If not, turn two: roll 1D6; on 3+ it enters 60cm in from the Ork entry edge along the same long edge. If it has still not entered, it enters automatically on turn three at 60cm from the Ork entry edge along that long edge.\n- The Orks are on an all-out attack, not an ambush.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "All planetary installations and ships have victory points equal to their points cost. If the Orks fail to destroy any planetary installation or orbital platform, the Imperial player receives a bonus equal to that installation's points cost, in addition to points for destroying and crippling enemy ships. The Orks' targets are the planet's installations.",
+  "Unclear text": "- The envelope draw procedure is hard to follow: \"Each player keeps choosing an envelope until one contains a force sheet, or stops choosing if the first choice is a fleet roster.\" How each player ends with a force, and which of the Imperial or Ork forces is the larger in each battle, is not settled.\n- Points cost of airbase, laser silos and orbital platforms (for victory points) are from Blue Rulebook pages 142 and 146 (not reproduced).\n- Game length is not given.\n- \"Entering 30cm along the long edge, measured from the Ork entry edge\": which point (and what depth) the Imperial fleet enters at after the distance is not stated beyond that.\n- Whether entering on turn three at 60cm means the same as turn two's position: both print 60cm.\n- The bonus for undestroyed installations: whether crippling counts as destroyed is not stated."
+ },
+ "roster": "Imperial vs Orks (the rebels and their allies may also appear, per the source's note)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "501",
+ "manual": true
+}

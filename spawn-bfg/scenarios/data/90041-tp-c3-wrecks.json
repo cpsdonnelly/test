@@ -1,0 +1,58 @@
+{
+ "code": "90041",
+ "title": "C3 Wrecks O' Plenty",
+ "id": "tp-c3-wrecks",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 201,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c3-wrecks.md",
+ "source": "Tournament Mission Pack PDF pp.2, 18",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B",
+  "p 90 60 Gas_giant"
+ ],
+ "stated": [
+  20
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "fields": 5,
+  "gas": 4,
+  "planetoids": 1,
+  "giants": 1,
+  "wrecks": 7,
+  "offset": 10,
+  "secondary": [
+   "wrecks"
+  ]
+ },
+ "review": "Auxiliary fleet undefined. No asteroid movement imported from C2. Planet radius and ring template required.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ]
+}

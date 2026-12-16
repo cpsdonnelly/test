@@ -1,0 +1,59 @@
+{
+ "code": "40126",
+ "title": "Execution Hour",
+ "id": "m08-execution-hour",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 71,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-execution-hour.md",
+ "source": "BFG Magazine 8 · Magazine 8, printed p.21-23 (PDF p.23-25)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 75 60 Belatis"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  45.0,
+  75.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m08-execution-hour.png",
+   "state": "labels consistent",
+   "cm": [
+    45.0,
+    75.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Imperial: the ships listed above (Lord Solar Macharius Ld 7; Drachenfels Ld 9; Graf Orlock Ld 8; Borodino Ld 8; Inviolable Retribution Ld 9; Pegasus and Achilles Ld 7), 15 Imperial Transports, 1 Orbital Dock, 2 Space Stations, 2 Orbital Laser Platforms, 2 Orbital Weapon Platforms, and 150 points of Imperial Escort vessels with random leadership.\n- Chaos: arrivals per turn as listed above, plus 3 defence laser silos and 3 defence missile silos, and 300 points of Chaos Escorts (random Leadership) arriving on turn 5.\n- The Adeptus Arbites Strike Cruiser counts as the Space Marine equivalent, carrying assault boats instead of Thunderhawks.",
+  "Battlezone and set-up": "- A medium planet (Belatis) 75cm from the Chaos table edge, in the centre of the board (reading: centred across the table width). No other celestial phenomena. Table size not stated.\n- All Imperial ships except Pegasus and Achilles start in low orbit. Pegasus and Achilles deploy no more than 45cm from the Chaos table edge.\n- Chaos ships arrive on the turns noted, moving on from their table edge.\n- Diagram (read from the page image): a table with \"Imperial Table Edge\" on the left and \"Chaos Table Edge\" on the right. Belatis is shown left of centre with a horizontal arrow labelled 75cm running from the planet to the Chaos table edge. A dashed vertical line near the right edge has a horizontal arrow labelled 45cm from the line to the Chaos edge, with \"Achilles and Pegasus\" labelled between them.",
+  "First turn": "The Chaos fleet takes the first turn.",
+  "Special rules": "- The Imperial transports cannot leave orbit until Turn 3.\n- The Planet Killer must destroy Belatis before moving past it (Exterminatus scenario, BFG rulebook). After it does, roll a D6; after that many turns replace the planet with an asteroid field.\n- For the first three turns Imperial ships are not affected by gravity.\n- The Harbinger of Doom may not attempt to exterminate the planet and is immune to the 'You have failed me for the last time...' rule.\n- Defence laser silos may start firing from Turn 2 and cannot be attacked until they have opened fire. Defence missile silos (arriving turn 3) may only fire once.\n- Subplot One: on turn 5 the Inviolable Retribution and Macharius must attempt to retrieve Captain Semper by sending an attack craft wave to the surface, where it waits for one turn and returns to base contact with either ship. If all the attack craft are destroyed coming back, Semper is killed and you fail. The two ships count as a squadron during this; if the Captain is recovered, the Captain of the Macharius becomes Ld 8.\n- Subplot Two: if in range, the Virulent must fire any weapons in arc at the Macharius, and may fire others at other targets.\n- Subplot Three: the Macharius has a Plaguebearer on board. At the end of turn 4 roll a D6; on a 1 or 2 the ship suffers engines damaged, thrusters damaged and shield collapse criticals, with no extra damage, all of which may be repaired including the shields.",
+  "Game length and end": "The game lasts until all the Imperial transports have left the board or have been destroyed.",
+  "Victory conditions": "By the table above, cross-referencing the number of transports that escape with the state of Belatis and the Planet Killer.",
+  "Diagram": "- Image: diagrams/m08-execution-hour.png (BFG Magazine 8, PDF page 24, printed p.22, lower right of the page). No caption or legend printed.\n- Orientation: landscape rectangle (a little taller than the other maps in this bundle), long edges at top and bottom. \"Imperial Table Edge\" is printed rotated along the left short edge; \"Chaos Table Edge\" is printed rotated along the right short edge. Table size not printed.\n- \"Belatis\": a planet picture, label above it, left of centre horizontally (about 55% of the width from the left, about 40% down from the top edge).\n- Dimension callout: horizontal double arrow labelled \"75cm\" running from the planet's right side to the Chaos (right) table edge.\n- A dashed vertical line near the right edge (about 81% of the width from the left, running the full height). To its right: a horizontal double arrow labelled \"45cm\" near the top, with \"Achilles and Pegasus\" (the ship names in italics) under it. The arrow runs from the dashed line to the Chaos table edge.\n- No other objects.",
+  "Unclear text": "- Table size is not stated.\n- \"Imperial ships ... start in low orbit\": whether the Space Stations, Orbital Dock and platforms are in low orbit of Belatis is assumed. Low orbit distance is not given.\n- The defence silos: the OCR printed them under the Chaos \"From Turn 2\" and \"Arriving on Turn 3\" headings; read as Chaos (captured by the cultists), not as Imperial. Their stats, how many turns they remain, and where they are placed are not given.\n- \"may start firing from Turn 2. They may not be attacked until they have opened fired\": reading, the laser silos cannot be targeted until they have fired.\n- Escort \"random leadership\" is not explained (reading: roll on the rulebook Leadership table).\n- Imperial transports leave how: the transports escape via which table edge is not stated (reading: the Imperial table edge, as shown in the diagram).\n- \"Planet Killer destroyed\" column: whether destroyed with Belatis destroyed also counts, and the Draw at \"11-15 transports escape / Belatis destroyed\" are as printed in the table.\n- \"Subplot One ... return to base contact with either ship\": the wave returns to base contact with the Macharius or Inviolable Retribution. Whether the wave may leave and return in the same turn is not stated.\n- Abaddon's name is printed \"Abbadon\" in the unit list and \"Abaddon\" in the text; \"Abaddon\" used.\n- Subplot Three: \"End of turn 4 roll\", the Plaguebearer rule is not explained further."
+ },
+ "roster": "Imperial evacuation fleet vs Chaos (Planet Killer fleet)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "401",
+ "manual": true
+}

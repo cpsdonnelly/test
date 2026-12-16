@@ -1,0 +1,57 @@
+{
+ "code": "20116",
+ "title": "Special Surprise Attack Scenario (Limante)",
+ "id": "wr-special-surprise-attack-limante",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 194,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-special-surprise-attack-limante.md",
+ "source": "Warp Rift 23 (Battlefleet Limante) · PDF p. 13",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 90 0 120 -",
+  "l 0 40 180 -",
+  "l 0 80 180 -",
+  "r 40 14 15.24 7.62 -",
+  "p 45 60 Planet",
+  "o 135 60 Moon",
+  "r 40 93 12.7 10.16 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  10.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Six sectors, orientation illustrative. Rocks 6 × 3 in; gas 5 × 4 in.",
+ "sourceRules": {
+  "Forces": "- Ork (historical): Kill Kroozer with a Warboss (Dagooztuffs, Mega armoured Boarding Nobz, Ld 7); Terror ship with a Warboss (Movitmagots, looted torpedoes, Maniac Gunners, Ld 8); Brute squadrons: SMASH! 3 vessels Ld 7, KILL! 3 vessels Ld 6, What? 2 vessels Ld 8, Where? 2 vessels Ld 7; Ravager squadron Squeee! 5 vessels Ld 7.\n- Imperial (historical, no overall commander): Lunar cruiser Divine Judgement (Ld 10, Nova cannon); Dauntless cruiser Aarwa's Bane (Ld 8, torpedo variant); 4 heavy transports Red 5 (Ld 6); 2 Cobra destroyers Tac Patrol (Ld 8); 3 Cobra destroyers Scrubbers (Ld 9, sensor array upgrade 'Widowmaker'); 3 escort carriers Detio (Ld 8).",
+  "Battlezone and set-up": "- 6x4 board (180 x 120cm) divided into 6 parts: top left a 6\"x3\" asteroid field; top right empty; middle left the abandoned planet Imego V; middle right the planet's only satellite and the dock to which the transports start attached; bottom left a 5\"x4\" gas cloud; bottom right empty. A random solar flare is possible.\n- Imperial ships start as above (transports at the dock). Ork ships enter from the planet's edge and the top right corner from behind the asteroids; the Ravagers go to cut off the escape point in the lower right corner (history).\n- No diagram.",
+  "First turn": "Not stated.",
+  "Special rules": "- Transports must pass an Ld 6 test to leave the dock (skeleton crews).\n- All defending ships start on stand down status except the transports. The rest of the fleet must pass its Ld test to come to battle stations and load weapons. On stand down, ships may Brace and make a single 45 degree turn, count as defences, and do not move.\n- Divine Judgement has a Reactor Leak: whenever it moves more than 10cm in a turn it places a blast marker every 5cm of the move and one on its base at the end; a successful repair ends the effect.\n- Resilient: all Ork ships get a 5+ save against all non-boarding damage, including attack craft and torpedoes.\n- Both sides take -1 Ld every turn they reload ordnance.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Not stated. The narrative says the historical outcome was an Imperial retreat with the loss of both cruisers.",
+  "Unclear text": "- No game length, victory conditions, first turn, or Ork points are given.\n- \"Both players take -1 Ld every turn they reload ordnance\": what \"discount\" means in terms of the existing Reload Ordnance special order is not stated.\n- Where \"the planet's edge\" is in terms of the 6-part table is not stated; reading: the middle left, where the planet sits.\n- The solar flare mechanic is not defined.\n- \"Stand down\" is not defined elsewhere.\n- Which player controls the transports' escape point (jump point) is not stated; history says the transports head for the jump point.\n- Ork \"Warboss\" upgrade names and fleet entries are historical flavour names."
+ },
+ "roster": "Imperial vs Orks",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "201",
+ "manual": true,
+ "blocked": "No victory conditions printed; retreat is narrative only."
+}

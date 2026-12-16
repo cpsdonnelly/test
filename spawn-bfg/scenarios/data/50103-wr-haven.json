@@ -1,0 +1,51 @@
+{
+ "code": "50103",
+ "title": "The Haven (Eldar Haven, scenario two)",
+ "id": "wr-haven",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 181,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven.md",
+ "source": "Warp Rift 16 (A Linked Pair of Scenarios to Introduce the Haven) · PDF p. 49 (printed 49); Haven Spire rules PDF p. 47",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "c 90 60 45 -",
+  "c 90 60 30 -",
+  "p 90 60 Haven"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0
+ ],
+ "diagram": null,
+ "notes": "Inner clearing to 30 cm. Asteroids extend another 15. Searchers start outside.",
+ "sourceRules": {
+  "Forces": "- Both fleets use the uncrippled ships from scenario one. The Eldar also have the Haven Spire (500 points on its datasheet).",
+  "Battlezone and set-up": "- The Haven is at the centre of an asteroid field. The nearest asteroids are 30cm away; the rest of the field is a ring 15cm thick around that clearing.\n- Uncrippled searcher ships may be placed at any point outside the ring on any facing. Their first move is into the field, starting with leadership tests for collision damage.\n- Surviving Eldar ships from scenario one are set up anywhere in the inner clearing. They and the Haven may have any CAP (combat air patrol) deployed.\n- Table size not stated. No deployment diagram.",
+  "First turn": "The searchers' first move is the move into the field. Who moves first is not stated.",
+  "Special rules": "- All asteroid field rules apply (re-rolls are advised).\n- Searchers take leadership tests for collision damage on their first move into the field.\n- The Haven Spire's own rules (page 47) apply: see the note in the verbatim text.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "- Searchers win if they destroy the Haven or force it to disengage.\n- The Eldar win a minor victory if they prevent this.",
+  "Unclear text": "- Game length, first turn and table size are not stated.\n- Which side moves first is not stated; the text says only that the searchers' first move is into the field.\n- \"CAP\" is not expanded (reading: combat air patrol, i.e. ordnance already launched).\n- \"Force it to disengage\" is not defined for the Haven (speed 5cm, \"Special\" turns).\n- Whether the Haven's ring of 15cm thickness is measured from the 30cm clearing edge is not stated (reading: yes).\n- Whether the \"asteroid field rules\" are the BFG rulebook ones is not stated.\n- The Haven datasheet's damage line (\"after 12 points of damage the Haven would be Shields 2. Turrets 2. ...\") is the author's own scale; it is not transcribed."
+ },
+ "roster": "any searcher vs Eldar (Experimental Eldar MMS rules)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "501",
+ "manual": true
+}

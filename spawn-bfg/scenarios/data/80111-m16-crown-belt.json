@@ -1,0 +1,64 @@
+{
+ "code": "80111",
+ "title": "Battle 1: The Crown Belt",
+ "id": "m16-crown-belt",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 124,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-crown-belt.md",
+ "source": "BFG Magazine 16 · Magazine 16, printed p.21-22 (PDF p.23-24)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 120 0 60 Field",
+  "o 120 90 Dock",
+  "h 120 60 120 90"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0,
+  45.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-crown-belt.png",
+   "state": "scale conflict",
+   "cm": [
+    30.0,
+    15.0,
+    15.0
+   ]
+  }
+ ],
+ "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Equal points both sides. The defender allocates 90 points of his fleet total to the orbital dock being defended, and may spend up to D6x30 points of his fleet total on planetary defences within 15cm of the dock at the start.\n- Fleet commanders may take part in either Battle 1 or 2 of the campaign, not both.\n- Historical forces as listed above.",
+  "Battlezone and set-up": "- Outer reaches of the Belis Corona system. An asteroid field is placed 1/3 of the way along the table from one short edge, D6x5cm wide, stretching halfway across the short width of the table. The sun edge (defender's table edge) is the short edge nearest the asteroid field. Other celestial phenomena rolled normally, none within 45cm of the asteroid field, extra asteroid field results ignored, planet results ignored (may be replaced by one battered moon at most).\n- Both fleets deploy within 15cm of their own short table edges. The orbital dock is placed the same distance from the short table edge as the asteroid field and no more than 30cm from the asteroid field itself; planetary defences within 15cm of the dock.\n- Diagram: landscape table, \"Attacker's Table Edge\" on the left and \"Defender's Table Edge\" on the right, each marked with a 15cm callout (deployment depth). The \"Radioactive Asteroid Field\" is a block hanging from the top long edge, near the right (defender's) edge; a 30cm arrow runs from the asteroid field down to the \"Orbital Dock\", which lies below it at the same distance from the right edge.",
+  "First turn": "Both players roll a D6; the highest may take the first or second turn.",
+  "Special rules": "- Asteroid field: ships and escort squadrons crossing it suffer -1 leadership. Attack craft markers travelling through it are removed on 5+ instead of 6. When torpedoes strike the field, attack craft markers within it are removed or ships travelling through it take hits, roll a D6; on a 6 all ordnance markers within 3D6cm are removed and all ships within that distance take D3 fire criticals.\n- Orbital dock: a critical hit on the rulebook table (p.36) that gives Orbit Lost instead drifts the station 1D6cm toward the asteroid field until repaired.",
+  "Game length and end": "Until one fleet is destroyed or disengages, or the orbital dock is destroyed.",
+  "Victory conditions": "Victory points as normal. Attackers also win if the station is destroyed; defenders also win if the attacking fleet is driven off and the station remains intact (even if crippled).",
+  "Diagram": "- Image: diagrams/m16-crown-belt.png (BFG Magazine 16, PDF p.23, printed p.21).\n- Orientation: landscape table; the long edges are top and bottom, the short edges left and right. No table size is printed.\n- Left short edge strip: \"Attacker's Table Edge\" (rotated), \"15cm\" arrow across its width at the bottom.\n- Right short edge strip: \"Defender's Table Edge\" (rotated), \"15cm\" arrow across its width at the bottom.\n- \"Radioactive Asteroid Field\": a rectangular block (label rotated) hanging from the top long edge, about two thirds of the way across the table from the left (nearer the defender's edge). Its depth and width are not given in the picture.\n- \"30cm\": a vertical double-headed arrow from the bottom of the asteroid field block straight down to the \"Orbital Dock\".\n- \"Orbital Dock\": a white double circle directly below the asteroid field, in the lower part of the table, labelled to its right.\n- No legend.",
+  "Unclear text": "- \"Any time torpedoes strike the asteroid field, attack craft markers within it are removed or ships travelling through it take hits, roll a D6\" is printed as one run-on sentence; reading: whenever any of these three events happens, roll a D6, and on a 6 the 3D6cm effect applies.\n- \"Whoever scores the highest may take either the first or second turn\" (source wording).\n- Who is attacker and who is defender at the table level: the defender is the one holding the orbital dock and the sun edge; who chooses is not stated (the source lists Imperial and Chaos historically).\n- Whether the victory conditions \"both fleets score victory points as normal\" and \"attackers win if the station is destroyed\" combine as a tie-breaker or override is not stated.\n- Whether the orbital dock's points (90) are scored as VPs when destroyed: not stated.\n- Orbital dock stat line: the historical forces call it an \"orbital weapons battery platform\"; no stats printed in this scenario.\n- \"The asteroid field ... stretching halfway across the short width of the table\": from which long edge is shown only in the diagram (reading: from the top long edge)."
+ },
+ "roster": "Imperial vs Chaos (historical; campaign battle 1)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "801",
+ "manual": true,
+ "baseVP": "standard"
+}

@@ -1,0 +1,57 @@
+{
+ "code": "10146",
+ "title": "A6 The Black Hole",
+ "id": "tp-a6-black-hole",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 198,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a6-black-hole.md",
+ "source": "Tournament Mission Pack PDF pp.2, 9",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "o 90 60 Rift"
+ ],
+ "stated": [
+  30
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "pull": "turnD6",
+  "secondary": [
+   "headhunt",
+   "escort",
+   "break"
+  ],
+  "deployment": "high rating chooses first deployer, alternate",
+  "hours": 2
+ },
+ "review": "Short edge by organiser.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ]
+}

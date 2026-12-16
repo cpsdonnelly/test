@@ -18,5 +18,5 @@ for(const id of ['tv-bbgm-convoy','tv-bbgm-blockade-run','tv-bbgm-raiders']){
  }:{stated:[15,60],sides:{a:{points:750},d:{points:1000}},order:{deploy:['d','a'],first:'choice'},turns:8,
  objectives:[{side:'a',kind:'exit',edge:'top',vp:'50%',crippledVP:'25%'}],
  code_rules:['rollThirdPerSquadron','normalVPAndDisengagement','fleetGone','outerOrDeepSpace']})}
- r.rulings=['Claude ruling R-1'];r.compactDimensions=({185:[60,15],187:[45],193:[30]})[m.sheet];const c=compile(r);assert(c.hooks.length);fs.writeFileSync(`scenarios/data/${b.code}-${id}.json`,JSON.stringify(r,null,1)+'\n')
+ r.rulings=['Claude ruling R-1'];const c=compile(r);assert(c.hooks.length);fs.writeFileSync(`scenarios/data/${b.code}-${id}.json`,JSON.stringify(r,null,1)+'\n')
 }

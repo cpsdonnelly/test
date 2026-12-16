@@ -1,0 +1,66 @@
+{
+ "code": "10077",
+ "title": "Into Darkness",
+ "id": "dd-into-darkness",
+ "approved": false,
+ "reviewOnly": true,
+ "sheet": 79,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-into-darkness.md",
+ "source": "Project Distant Darkness Main (Revival) · pdf p. 29",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 60 40 Corsair",
+  "o 100 60 Nuata"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  40.0,
+  60.0,
+  100.0,
+  120.0,
+  180.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-into-darkness.png",
+   "state": "scale conflict",
+   "cm": [
+    40.0,
+    60.0,
+    60.0,
+    100.0
+   ]
+  }
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Tau: Kor'vre Nua'ta (Marauder Class Emissary), Kor'vre L'ikei (Mantis Class Emissary).\n- Dark Eldar: 1 Corsair Class Escort with Weapon Batteries, 1 Corsair Class Escort with Torpedoes.\n- Colony city target: counts as a 4 hits, 5+ armour ground defence, no turrets or shields.",
+  "Battlezone and set-up": "- 180cm x 120cm, Inner Biosphere. One medium planet and a moon as shown on the map.\n- Map: planet and moon at the left. Dark Eldar Corsair about 60cm from the left edge and 40cm from the top edge. Kor'vre Nua'ta about 100cm from the left edge and 60cm from the top edge. L'ikei is not on the map; she enters at the start of turn 2 with stealth.",
+  "First turn": "Kor'vre Nua'ta has the first turn.",
+  "Special rules": "- At the start of turn 2 Kor'vre L'ikei may enter using the Mantis's special stealth rules.\n- Once the Dark Eldar are destroyed, Nua'ta must enter low orbit at the earliest opportunity and use the Marauder's special missiles to bomb the colony target.\n- If L'ikei is within 15cm of Nua'ta after the Dark Eldar are destroyed she may roll 2d6; 9 or higher means she talks him down and the mission succeeds.\n- L'ikei may fire on Nua'ta to cripple his ship and he may return fire, but Nua'ta may not initiate a firefight. If either Tau ship is crippled, or takes damage when already crippled, in that fight, Nua'ta stands down and the mission is a success for L'ikei.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "- Tau Victory: both Tau ships survive and L'ikei prevents Nua'ta destroying the colony.\n- Dark Eldar Victory: both Tau ships destroyed or disengaged and at least one Dark Eldar escort in play.\n- Tau Defeat: one Tau ship destroyed, or the city destroyed.",
+  "Diagram": "- Image: diagrams/dd-into-darkness.png (PDF p.29, the map at the right of the page below the Victory Points text). The crop starts at the map's top edge line.\n- Orientation: landscape as printed, long edge running left to right (180cm x 120cm per the text; no size printed on the map). No edge labels.\n- Medium planet: large, at the left edge, unlabelled.\n- \"Dark Eldar Corsair\": a green ellipse just right of the planet. A vertical line from the top edge down to it is labelled \"40 cm\", and a horizontal line from the left edge across the planet to it is labelled \"60 cm\".\n- \"Kor'vre Nua'ta\": cyan dot at about 70% across and about 70% down. A vertical line from the top edge down to it is labelled \"60 cm\", and a horizontal line from the left edge to it is labelled \"100 cm\".\n- A small crescent-like dark body sits immediately left of \"Kor'vre Nua'ta\". It is unlabelled and may be the moon.\n- No L'ikei marker is drawn.",
+  "Unclear text": "- The map shows the moon only as an unlabelled small body next to \"Kor'vre Nua'ta\" (uncertain); the planet's size and the moon's position are not given in numbers.\n\n- Game length is not stated.\n- Map measurements: the drawing shows 60cm, 40cm, 60cm and 100cm callouts; the scale is not consistent with the numbers, so my reading of which edge each measures from (left edge and top edge) is not certain.\n- The Mantis's \"special stealth rules\" and the Marauder's \"special missiles\" are not in this scenario.\n- Whether the Dark Eldar Corsair positions are single ship points or both ships start in the same area (one green oval is drawn).\n- Whether \"talking him down\" needs L'ikei to be within 15cm each turn and how many attempts are allowed per turn is not stated.\n- Whether the mission is also a Tau success if the Dark Eldar are destroyed and the 2d6 or crippling conditions are not met but the city survives.\n- Whether Nua'ta must attack the colony if L'ikei interposes (the background story)."
+ },
+ "roster": "Tau vs Dark Eldar",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true
+}
