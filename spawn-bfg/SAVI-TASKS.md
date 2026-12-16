@@ -32,6 +32,8 @@ Each of these fixed a real failure. If you rewrite the code around one, keep wha
 
 ## Fan scenarios: rules only, no AI experiments (Claude, 16 Dec)
 
+**thepangaean, 16 Dec: scenarios before AI.** Building the fan scenarios' rules, correctly, is your main job until it is finished. All AI work (search setting runs in D, tuning in C, data in E) waits until then.
+
 The 720 tie is answered in audit/savi-guesses.md: keep your even draw.
 
 Stop running AI tactic trials per scenario (the 723 formation spreads, the rear-first vs leadership-first order trial, the 60/160-seed before/after counts). A narrative mission being lopsided is often how it is written, and AI play is tuned later by the bench across all scenarios at once. Per scenario: build the printed setup, forces, special rules and victory conditions, write one line in savi-guesses.md for anything you had to guess, move to the next. A per-scenario AI tweak is fine only if the AI otherwise does something illegal or senseless (ignores its only objective, flies off the table); no measurement runs for it.
@@ -313,6 +315,8 @@ earlier, fresh seeds). If that shows `improving:false` too, the run is done: run
 If it says improving, keep going and check again 50 steps later. Any restart after a rules change starts a new count.
 
 ## D. Search settings (bench only)
+
+**Order (thepangaean, 16 Dec): after the fan scenarios.** Getting more scenarios in and right comes before any AI work. Do not start these runs until every fan scenario's rules are built.
 
 The search is now about 2.5 times faster (41s a game). Run the five settings from the 14 Dec list again on the new
 code (`SEARCH=8,4,3,0.5` ... `SEARCH=12,4,3,1`, 200 games each, `MATCHES` as before) and paste the five result

@@ -2404,7 +2404,7 @@ async function comet731(){G.phase='terrain';G.ter={zone:5,mode:'random',step:'ro
  for(const u of G.units){const c=u.ships[0].cls,h=c==='trader62',tau=u.team===ATK();placeUnit(u,{yaw:tau?Y_RIGHT:Y_LEFT,div:0,spots:u.ships.map((s,i)=>{if(h){s.name='Dal’yth Merchant';s.hide731=true;G.contact731=s}if(c==='emissary'){s.name='Nua’ta · Marauder';G.mara731=s}return {s,x:h?x*.49:tau?-8.72:8.72,z:h?z*.49:c==='sword'?(i<2?i-2:i-1)*.52:0}})})}
  say('Comet · '+n+'cm tail','Nua’ta first · come within 10cm for data transfer · escape both ships');play('warp',.6);await sleep(1.6);await turnStart();if(G.first)enemyTurn();else startTurn()}
 function reveal731(){const t=G.contact731;if(!t?.hide731)return;t.hide731=false;G.undo=null;play('click',.7);float(t,'CONTACT IDENTIFIED','#ffdc94')}
-function scan731(s,x,z){const t=G.contact731;if(!t||s===t||!alive(t)||s.dead||segDist(x,z,s.x,s.z,t.x,t.z)>1.00001)return;reveal731();if(s===G.mara731)link731()}
+function scan731(s,x,z){const t=s===G.contact731?G.mara731:G.contact731;if(!t||!alive(t)||s.dead||segDist(x,z,s.x,s.z,t.x,t.z)>1.00001)return;reveal731();if(s===G.mara731||s===G.contact731)link731()}
 function link731(){if(G.link731||G.try731===G.turn)return;G.try731=G.turn;G.undo=null;const a=d6(),b=d6(),ld=ldNow(G.mara731),hit=a+b<=ld;G.link731=hit;G.dice=[{v:a,hit},{v:b,hit}];play('dice',.7);say('Encrypted packet · '+a+' + '+b+' vs Ld '+ld,hit?'Transfer complete · escape both Tau ships':'Failed · retry next turn within 10cm');float(G.mara731,hit?'DATA RECEIVED':'TRANSFER FAILED',hit?'#89ffbc':'#ffab77')}
 function end731(){const tau=[G.mara731,G.contact731],enemy=G.ships.filter(q=>q.team===DEF()),win=G.link731&&tau.every(q=>!q.dead)&& (tau.every(q=>q.escaped)||enemy.every(q=>q.dead)&&tau.every(q=>alive(q)||q.escaped));return {win,done:win||tau.some(q=>q.dead||q.disengaged&&(!G.link731||!q.escaped))||!enemy.some(alive)&&!enemy.every(q=>q.dead)&&!tau.some(alive)}}
 
@@ -10577,7 +10577,7 @@ const frame = (now, dt) => {
   // ships ride their stands, bobbing; a ship just deployed flies in to its place
   for (const s of G.ships) {
     if (!s.thing) { if (s.tag && (s.gone || s.off)) put(s.tag, "text", ""); continue; }
-    if(s.hide731&&s.thing&&s.tag){s.thing.at.y=-50;s.tag.at.x=s.x;s.tag.at.z=s.z;put(s.tag,'text',s.team?'◇ CONTACT':'◇ MERCHANT · HIDDEN');continue}
+    if(s.hide731&&s.thing&&s.tag){s.thing.at.y=-50;s.tag.at.x=s.x;s.tag.at.y=.55;s.tag.at.z=s.z;put(s.tag,'text',s.team?'◇ CONTACT':'◇ MERCHANT · HIDDEN');continue}
     if (s.arrive) {
       const A = s.arrive, k = clamp((clock - A.t0) / A.dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
       s.thing.at.x = A.from[0] + (s.x - A.from[0]) * e; s.thing.at.y = A.from[1] + (SHIP_Y - A.from[1]) * e; s.thing.at.z = A.from[2] + (s.z - A.from[2]) * e; s.thing.rotation.y = s.yaw;
