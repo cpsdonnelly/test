@@ -1,4 +1,4 @@
-// The table: a black-velvet starfield mat 120 x 80 cm (12 x 8 m in the world, 1 cm = 0.1 m), a faint 10 cm grid,
+// The table: a black-velvet starfield mat 180 x 120 cm (18 x 12 m in the world, 1 cm = 0.1 m), a faint 10 cm grid,
 // nebula drifts, and what the game marks on it: ship bases, the move fan of a selected ship, its fire arcs.
 export const schema = "bool";
 export const local = true;
@@ -53,7 +53,7 @@ fn fragment(c: VertexOutput) -> vec4f {
     col += vec3f(.05, .04, .06) * smoothstep(.012, 0., min(g.x, g.y)) + vec3f(.012, .01, .015) * smoothstep(.04, 0., min(g2.x, g2.y));
   } else { col *= .3; }
   // Keep tactical marks on top; the star mat itself would hide the table below it.
-  if (camera.at.x-camera.forward.x*camera.at.y/camera.forward.y>9. && p.x>=13. && p.x<18.3 && abs(p.y)<=4.) { col=orbitMat(c.at).rgb; }
+  if (camera.at.x-camera.forward.x*camera.at.y/camera.forward.y>12. && p.x>=16. && p.x<21.3 && abs(p.y)<=6.) { col=orbitMat(c.at).rgb; }
   let edge = max(abs(p.x) - hw, abs(p.y) - hd);
   col += vec3f(.55, .22, .04) * smoothstep(.03, 0., abs(edge)) + vec3f(.08, .03, .005) * smoothstep(.4, 0., abs(edge));
   // the nova cannon's template / the warp rift's exit reach (row 7)

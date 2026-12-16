@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2627,
-  "updatedAt": "2026-12-16T07:58:13.600Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play and a separate shared Fleet Duel. `game.js` owns local fleets, combat, scenarios, campaign and interface; hull renderers, rules helpers, records and awards support it. `academy586.js` supplies practice-only naval lessons on the solo table, while `learned/` and offline scripts evaluate recorded games rather than live battle state.",
+  "basedOnSpecVersion": 2635,
+  "updatedAt": "2026-12-16T08:09:24.111Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play and a separate shared Fleet Duel. `game.js` owns local fleets, combat, scenarios, campaign and interface; hull renderers, rules helpers, records and awards support it. `learned/` and offline scripts evaluate recorded games rather than live battle state.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -14,18 +14,18 @@
     "`online.js` - Fleet Duel menus, matchmaking, roster fitting, orders, simulation, results and device fleet/map libraries; exports `duel` and opens academy through a game callback",
     "`cabinet.js` - trophy and local-honour cabinet shown through `online.js`; `medallist.js` defines award titles and descriptions",
     "`sharpbench.mjs` / `curriculum.mjs` / `mega.mjs` / `evolve.mjs` - offline Sharp search, scenario curriculum, worker batches and policy evolution",
-    "`sharpbench.mjs` `SNAP` and `learned/` - recorded-position encoding, dataset splits, learned model, training, baselines and parity checks; `learned/features.mjs` and audit scripts validate feature inputs",
-    "`ribbons.js` / `honours.js` - per-player award tool and record/grant logic; `world.config.yaml` maps achievement IDs to trophy files; `audit/*.mjs` and `scenarios/*.mjs` are standalone review/regression tools"
+    "`sharpbench.mjs` `SNAP` and `learned/` - recorded-position encoding, dataset splits, learned model, training, baselines and parity checks; features are VERSION 10",
+    "`audit/*.mjs` and `scenarios/*.mjs` - standalone review/regression tools; `audit/compact604.mjs` tests a review-only compact-table projection, not live game setup"
   ],
   "shared": [
     "`board.js` - local bool board mesh, shader and GPU buffers `marks`/`tmarks`; `game.js` fills and uploads tactical marks, beacon records and Academy gate/course overlays",
     "`lib/sound` - ordered world tool imported by `game.js`; `sound()` plays music and battle/event effects",
     "`signal.js` - local `route` plus duel backup schema; `online.js` persists paired roster/orders, `rules391`/`steps391`, `u16[100]` orders, `u16[70]` `sweep208`, `u8[750]` `air276`, and `u8[11]` fit",
     "`fittings253.js` - `base253`, `yard253`, `genes253`, `draw253`, `fit255`, `valid255`, `broods253`; imported by `game.js`, `online.js` and `chronicle.js` for equipment-to-hull display identities",
-    "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command/muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`; `tauEmpire.js` includes Nicassar, Kroot Warspheres and Demiurg entries",
+    "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command/muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`; Tau module includes Nicassar, Kroot Warspheres and Demiurg entries",
     "`bases.js` / `heraldry.js` / `helm.js` / `capitalHelm.js` - base footprints, fittings and course controls used by battle UI; `bases.js` gives Haven/holo spires 30cm footprints",
     "`station272.js` - Ramilies/Fortress-monastery quadrant profile, turn, damage, control, docking and catastrophe helpers; `game.js` applies them to Planetary Assault forts",
-    "`learned/features.mjs` - `VERSION` 9, `openingPoints`, `encode`, `RULE_AXES`, context codes, ordnance/mine entities, craft-kind and weapon-trait/arc features; `learned/model.mjs` and export/training scripts consume the representation"
+    "`learned/features.mjs` - VERSION 10 encoder for ship and ordnance state; `learned/model.mjs`, `export.mjs` and training scripts consume its representation"
   ],
   "notableExports": [
     "`online.js` - `schema`, `duel`; shared order book includes `rules391`, `steps391`, `orders`, `sweep208`, `air276`",
@@ -35,7 +35,7 @@
     "`academy586.js` - `lessons586`, `gates586`, `group586`, `fleets586`, `position586`, `card586`; practice lesson definitions, setup and card rendering",
     "`fittings253.js` - `base253`, `yard253`, `genes253`, `draw253`, `fit255`, `valid255`, `broods253`; `eligibility249.js` - `role249`, `pick249`, `warning256`, `hand256`",
     "`honours.js` - record/grant/medal/rating and solo/friend/settle/profile/sink/kill helpers; `citations.js` - citation/scenario/campaign tables; `cabinet.js`/`medallist.js` - cabinet and award definitions",
-    "`missions.js` - mission, zone, setup/scoring, cargo/charter/claim, return and port helpers; `freight500.js` - `freight500`, `book500`; `demi499.js` - `commerce499`, `charge499`; `charter526.js` - `charter526`, `rules526`, `zones526`"
+    "`missions.js` - mission, zone, setup/scoring, cargo/charter/claim, return and port helpers; `freight500.js` - `freight500`, `book500`; `charter526.js` - `charter526`, `rules526`, `zones526`; `flights.js` - `craftSaves` plus flight/interception helpers"
   ],
   "ownership": [
     "`game.js` - local G battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state and `CLASSES` ship profiles; consumes `charter526` fleet and deployment records",
@@ -44,29 +44,29 @@
     "`game.js` - convoy cargo scoring and treasure reveal/haul (`G.treasure`, `G.revealed167`); `G.hard193` selects opponent-only Hard AI; `G.opening363` snapshots starting fleet material; Aspect ships store `legend443` reroll state",
     "`game.js` - solo fleet-builder validation/copy and table editor terrain (`G.map109`); `G.clear207` holds local interactive free-blast selection; `G.holds517` sets convoy capacity and Gauntlet side budgets; `G.academy586` owns lesson progress",
     "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario-specific limits feed platforms, allied wings and station defence",
-    "`game.js` - campaign records retain `flag576`, the registered flagship; presence of that registered hull governs the campaign commander's battle command and rerolls; Sharp evaluation derives fleet-content features from ship weapons and mines",
-    "`breaker.js` - Line Breaker platform setup and `G.barrierCount553`/result count; platform count is supplied from the attack fleet's points limit"
+    "`game.js` - campaign records retain `flag576`, the registered flagship; presence of that hull governs campaign command and rerolls; Sharp features derive fleet-content values from ships and ordnance",
+    "`breaker.js` - Line Breaker platform setup and `G.barrierCount553`/result count; platform count comes from attack fleet points limit"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderers; planet, rocks, rift and tactical marks → scene",
     "`game.js` uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, and `cinematic.cinematic` gates updates",
     "`game.js` brace/re-roll prompts set `G.prompt.braceTarget`; `click(p)` can set `peek`/`expanded` for inspection without changing selection or brace target",
-    "Fleet-builder UI/records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js` validation/instantiation; service records feed refits and earned upgrades; retained `flag576` identifies the campaign command seat",
-    "`game.js` imports hull/profile modules → `CLASSES`; render properties draw hulls; Chaos and Craftworld variant profiles retain their own combat attributes while reusing shared geometry",
-    "`game.js` profiles for `haven292`/`tormentor290` and orbital stations → combat; `station272.js` owns fortress quadrant mechanics, while `docks.js` supplies docking placement, station critical and reinforcement handling",
-    "`game.js`/`online.js` equipped hull records → `fittings253.js` `yard253`/`genes253`/`draw253` → fitted variant skins or `broodFit253`; replay aliases resolve displays to base hulls",
-    "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` reads it for combined-wave ace status; `va480` is excluded from the Marine native-flight/hawk treatment",
+    "Fleet-builder UI/records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js` validation/instantiation; service records feed refits/upgrades; retained `flag576` identifies campaign command seat",
+    "`game.js` imports hull/profile modules → `CLASSES`; render properties draw hulls; faction variants retain combat profiles while reusing shared geometry",
+    "`game.js` profiles for `haven292`/`tormentor290` and orbital stations → combat; `station272.js` owns fortress quadrant mechanics; `docks.js` supplies docking, station critical and reinforcement handling",
+    "`game.js`/`online.js` equipped hull records → `fittings253.js` `yard253`/`genes253`/`draw253` → fitted skins or `broodFit253`; replay aliases resolve display to base hulls",
+    "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` `craftSaves` centralizes native/ace/trained/MMS save eligibility for interception and snapshots",
+    "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing the new ordnance fields are skipped by `learned/export.mjs`",
     "`online.js` stores fitted duel ships in `signal.js`/duel books; snapshot metadata carries `skin79` and validated `fit255` → `chronicle.js` recreates fitted replay geometry",
     "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`",
-    "`charter526.js` `rules526` supplies fleet/raid/blockade limits and deployment flags to `game.js`; `zones526` converts cm map records to deployment zones, with scenario choices resolved in battle setup",
-    "`online.js` home LEARN action → `game.js` academy callback → `academy586.js` lesson/setup/card data; recorded games → `learned/features.mjs` v9 `encode` → `learned/model.mjs`/`export.mjs`/training; audit scripts validate that schema and Sharp fleet features"
+    "`charter526.js` `rules526` supplies fleet/raid/blockade limits and deployment flags to `game.js`; `zones526` converts cm map records to deployment zones; `scenarios/compact604.mjs` projects tagged booklet data for offline review only"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
     "`capitals85.js` supplies Emperor, Oberon, Retribution, Apocalypse and Despoiler profiles; `astra354` reuses Emperor geometry, while `memperor472.js`/`moberon472.js` profile Mechanicus aliases and `ark473.js` renders Omnissiah's Victory",
     "`arm396.js` and `arm396Nova244.js` - Armageddon Battlecruiser variants; `exorcist396.js`, `vengeance396.js`, `avenger396.js` - Grand Cruiser hulls with `*Fish280.js` prow skins; `dominator.js` `navy244` builds shared geometry",
     "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` and Mechanicus aliases reuse hulls; combat profiles stay in `game.js`; Tau variants share `tauYard2530.js` geometry",
-    "`ruin249.js` builds Chaos hulls; `desecrator.js`, `relictor.js`, `retaliator.js`, `nephilim.js`, `executor.js`, `hecate.js`, `wage482.js`, `slav486.js`, `est485.js`, `scion484.js` and `*Fish280.js` select hull/variant forms; profiles live in `game.js`",
+    "`ruin249.js` builds Chaos hulls; `desecrator.js`, `relictor.js`, `retaliator.js`, `nephilim.js`, `executor.js`, `hecate.js`, `wage482.js`, `slav486.js`, `est485.js`, `scion484.js` and `*Fish280.js` select hull/variant forms",
     "`sunweave253.js` - shared detailed Eldar/Craftworld, Dark Eldar and fitted cargo geometry; faction renderers select rigs; `wyrmKeel440.js`, `hunter430.js` and `tube446.js` provide fit variants",
     "`relics480.js` profiles Marine relic battle barges; `ultima476` and `va480`–`vf480` are Chapter-specific ship types/renderers using shared `reliquary2532.js` geometry",
     "`brood2531.js` - shared Tyranid creature mesh used by local bool properties `duct5.js`, `edrone.js`, `kraken.js`, `scylla.js`, `vdrone.js` and `proteus506.js`; `fra509.js` and `stry509.js` locally draw Fra’al and Stryxis hulls"
@@ -77,11 +77,11 @@
   ],
   "migrationNotes": [
     "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; half-extents are 6m × 4m.",
-    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`; records 60–63 hold beacon data, with record 63 also drawing Conquest's gold orbit ring.",
+    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`; records 60–63 hold beacon data, record 63 also draws Conquest's gold orbit ring.",
     "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`.",
     "Fortress `s.f304` quadrants are authoritative via `station272.js`; `sync304` mirrors quadrant health and weapons/bays. Alternate activation stages per-quadrant damage until settlement; standard activation resolves immediately.",
-    "`charter526.js` map coordinates are cm from upper-left of a 120×80 cm table; `zones526` converts them to game x/z meters. Raid and blockade deployment share data but retain scenario-specific alert, target and defender-third handling.",
-    "Academy sessions use normal local battle simulation but set practice state and bypass award/replay capture; `record585` logs rolls without consuming dice or simulating turns. Learned features are VERSION 9: preserve active ships and ordnance when encoding (MAX_ENT is a soft floor, not a cap), include mines, per-kind craft waves, weapon traits and exact arc-combination guns/lances; the model pools per-side mean, max and sum. `learned/export.mjs` skips new-format recordings missing mine/trait data."
+    "`charter526.js` map coordinates are cm from upper-left of a 120×80 cm table; `zones526` converts them to game x/z meters. Compact604 review scaling applies to tagged source sheets only; it must not be applied twice or treated as live setup.",
+    "`learned/features.mjs` is VERSION 10: retain source faction, weapon traits, resilient craft saves, flags and ordnance kind in the added ordnance feature slots; older snapshots without these fields are excluded from learned export."
   ],
-  "basedOnManifest": "976ea0d5a6773c80f8ddb639b46c1e01c1fb70fa93110931d9b289781101a91b"
+  "basedOnManifest": "73f8f17ba6f90b1959667279da4a8441561b593c76cd59aa21c42001e483c2ab"
 }

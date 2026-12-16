@@ -4,8 +4,8 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 10   // 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
-const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
+export const VERSION = 11   // 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+const HW = 9, HD = 6, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
 // vocabularies seen in the data; anything else falls in the last slot

@@ -53,5 +53,12 @@
   "normalVPAndDisengagement",
   "fleetGone",
   "outerOrDeepSpace"
+ ],
+ "rulings": [
+  "Claude ruling R-1"
+ ],
+ "compactDimensions": [
+  60,
+  15
  ]
 }

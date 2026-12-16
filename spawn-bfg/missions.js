@@ -1,5 +1,5 @@
 // XR 14_scenarios, rearguard (p97), tournament games pp117-122.
-// Printed depths where specified; compact corners and Rearguard still scaled.
+// All zones at XR's printed sizes on the 180 x 120 cm table (HW 9, HD 6 meters).
 const even={atk:1000,def:1000}, raid={atk:500,def:1000};
 export const missions={
  navigate:{name:'NAVIGATE THE STORM',turns:0,limits:{atk:750,def:1000},atkDeploy:true,sub:'16 rifts · use marked exit.\nSave 5 cargo + 25% fleet vs 8 kills + 50% VP.'},
@@ -20,20 +20,21 @@ export const missions={
  rescue:{name:'RESCUE',turns:0,limits:even,defFirst:true,defMoves:true,
  sub:'1000 each. Defenders act first. Save the lone flagship at centre.\nNo flagship orders on turn one. It can only flee over its home short edge.\nDestroyed or wrong exit: double its value to the enemy. Most VP wins.'}
 };
+const HW=9,HD=6;
 export function missionZones(key,team,def){
- const edge=(a,b)=>[{x0:-6,x1:6,z0:team?a-4:4-b,z1:team?b-4:4-a,yaw:team?Math.PI:0,div:0}];
- const lateral=(right,a,b,z=4)=>({x0:right?6-b:a-6,x1:right?6-a:b-6,z0:-z,z1:z,yaw:right?Math.PI/2:-Math.PI/2,div:0});
- if(key==='navigate')return [team===def?{x0:-4.67,x1:0,z0:0,z1:4,yaw:-2.15,div:0}:{x0:0,x1:4.67,z0:-3.33,z1:0,yaw:1,div:0}];
+ const edge=(a,b)=>[{x0:-HW,x1:HW,z0:team?a-HD:HD-b,z1:team?b-HD:HD-a,yaw:team?Math.PI:0,div:0}];
+ const lateral=(right,a,b,z=HD)=>({x0:right?HW-b:a-HW,x1:right?HW-a:b-HW,z0:-z,z1:z,yaw:right?Math.PI/2:-Math.PI/2,div:0});
+ if(key==='navigate')return [team===def?{x0:-HW+2,x1:0,z0:0,z1:HD,yaw:-2.15,div:0}:{x0:0,x1:HW-2,z0:-HD+1,z1:0,yaw:1,div:0}];
  if(key==='spaceport')return edge(0,3);
  if(key==='storm')return [-1,1].map((a,i)=>{
    const b=team===def?a:-a;
-   return {x0:a<0?-6:3,x1:a<0?-3:6,z0:b<0?-4:1,z1:b<0?-1:4,yaw:Math.atan2(a,b),div:i+1};
+   return {x0:a<0?-HW:HW-3,x1:a<0?-HW+3:HW,z0:b<0?-HD:HD-3,z1:b<0?-HD+3:HD,yaw:Math.atan2(a,b),div:i+1};
  });
  if(key==='convoy')return team===def?edge(0,3):edge(1.5,4.5);
  if(key==='clashline')return edge(0,3);
  if(key==='rescue')return [lateral(!!team,0,3)];
- if(key==='rear'&&team===def)return [lateral(true,4,12,2)];
- if(key==='ambush'&&team!==def)return [...edge(0,3),...edge(5,8).map(z=>({...z,yaw:team?0:Math.PI})),lateral(true,0,3),lateral(false,0,3)];
+ if(key==='rear'&&team===def)return [lateral(true,6,2*HW,HD-3)];
+ if(key==='ambush'&&team!==def)return [...edge(0,3),...edge(2*HD-3,2*HD).map(z=>({...z,yaw:team?0:Math.PI})),lateral(true,0,3),lateral(false,0,3)];
 }
 export function prepMission(G,def,place){
  const line=G.units.filter(u=>u.team===def&&!u.orbit507);
@@ -59,16 +60,16 @@ export function cargoReport(G){
  let capacity=0;for(const s of G.ships)if(s.transport){if(s.escaped&&!s.noCredit501)capacity+=s.transport*(!s.escort&&s.hp<=s.maxHp/2?.5:1);if(s.unit?.late372)live++;else if(s.escaped){if(!s.noCredit501)saved++}else if(s.dead||s.disengaged||s.off)lost++;else live++;}
  return {saved,lost,live,capacity:Math.floor(capacity),line:`Cargo: ${saved} through (+${100*saved}) · ${lost} lost (+${50*lost})`};
 }
-// XR p125–126: 180x120 diagrams fitted to our 120x80 mat. Capture radius stays 15cm.
+// XR p125–126: the 180x120 diagrams at their printed size. Capture radius 15cm.
 export function charter67(n){
- const top=[[-6,-4,6,-2]],left=[[-6,-4,-3,4]];
+ const top=[[-9,-6,9,-3]],left=[[-9,-6,-4.5,6]];
  const [zones,spots]=[
- [top,[[-4,0],[0,0],[4,0]]],
- [[[-6,-4,2,-2]],[[4,-2],[0,0],[-4,2]]],
- [[[-6,2,-3,4],[-6,1,-4,2]],[[-4,-2],[0,-2],[0,2],[4,2]]],
- [top,[[-3,0],[3,0],[0,-1],[0,1]]],
- [left,[[0,-2],[2,-2],[-2,2],[0,2]]],
- [left,[[0,-3],[0,0],[0,3]]]
+ [top,[[-6,0],[0,0],[6,0]]],
+ [[[-9,-6,3,-3]],[[6,-3],[0,0],[-6,3]]],
+ [[[-9,3,-4.5,6],[-9,1.5,-6,3]],[[-6,-3],[0,-3],[0,3],[6,3]]],
+ [top,[[-4.5,0],[4.5,0],[0,-1.5],[0,1.5]]],
+ [left,[[0,-3],[3,-3],[-3,3],[0,3]]],
+ [left,[[0,-4.5],[0,0],[0,4.5]]]
  ][n-1];
  return {n,points:[0,0],last:[0,0],spots:spots.map(([x,z])=>({x,z})),zones:[1,-1].map(k=>zones.map(([a,b,c,d])=>({x0:k===1?a:-c,x1:k===1?c:-a,z0:k===1?b:-d,z1:k===1?d:-b,yaw:n>=5?-k*Math.PI/2:n===3?(k===1?0:Math.PI):k===1?Math.PI:0,div:0})))};
 }

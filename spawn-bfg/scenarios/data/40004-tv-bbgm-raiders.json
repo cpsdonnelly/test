@@ -110,5 +110,11 @@
   "tauHooksException",
   "hideUntilFire",
   "fleetDisengaged"
+ ],
+ "rulings": [
+  "Claude ruling R-1"
+ ],
+ "compactDimensions": [
+  30
  ]
 }

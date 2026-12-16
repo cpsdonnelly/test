@@ -4,7 +4,7 @@ thepangaean asked Claude to settle Savi's open questions. These are rulings for 
 
 ## General rulings (apply to every booklet scenario unless a specific ruling below says otherwise)
 
-**R1 · Table scale.** Booklet scenarios assume a 180 x 120 cm table; this game's table is 120 x 80. Scale every distance that describes the table itself by 2/3: zone sizes, deployment strips, distances from a table edge or corner, gaps between zones, objective placements measured on the map. Do **not** scale distances between pieces: weapon ranges, movement, "within X cm of a ship/marker/planet" triggers, contact and detection ranges. This matches the existing XR adaptation (Blockade Run's 60 cm from the runners' edge is 40 here). Where scaled zones still overlap, shrink the later-placed zone until they touch, and record it.
+**R1 · Table scale (revised 16 Dec at thepangaean's request).** The game's table is now XR's standard 180 x 120 cm, so booklet and XR scenarios use their printed distances unchanged: zone sizes, strips, distances from edges, gaps and objective placements all go in as printed. The earlier 2/3 scaling is withdrawn. Retire `scenarios/compact604.mjs`'s projection: the tagged drafts are already 180 x 120 source sheets.
 
 **R2 · Text against diagram.** The text governs what it states plainly (who, how many, which edge when it names one unambiguously, results). The diagram governs geometry the text leaves out. Where the text is ambiguous (for example "the long edge" when two long edges exist) and the dimensioned diagram is self-consistent, follow the diagram.
 
@@ -31,17 +31,17 @@ thepangaean asked Claude to settle Savi's open questions. These are rulings for 
 - **Q8 Belis Corona (Bairsten Prime and Laurentix):** modifiers apply to the die, not the target number (BFG convention). Your test case: turn 3, enemy only, base 5, needs a raw 3+. No automatic six.
 - **Q9 Kill the Hive:** the scenario ends after the first boarding action resolves, or when the Solblade is destroyed. The Imperials win if the boarding destroys the Hive Ship or inflicts a boarding critical; otherwise (failed boarder survives) the Tyranids win, since the attack failed. No carry-over bonuses. Solblade destroyed and Hive killed by the same action: R6, draw.
 - **Q10 Defence of Macragge:** blocked until the Magazine 10 profiles are transcribed; do not substitute generic Tyranids.
-- **Q11 Commerce Raiders:** accept your best reading (contiguous 30 x 15 boxes centred on the left edge, Convoy first, Leaders ahead; cumulative long-edge entry measured from the right), then scale by R1.
-- **Q12a Points of Interest:** accept your symmetric layout (middle y 75, pairs at x 67.5 and 112.5, y 55 and 95), then scale by R1.
+- **Q11 Commerce Raiders:** accept your best reading (contiguous 30 x 15 boxes centred on the left edge, Convoy first, Leaders ahead; cumulative long-edge entry measured from the right), at printed size (revised R1).
+- **Q12a Points of Interest:** accept your symmetric layout (middle y 75, pairs at x 67.5 and 112.5, y 55 and 95), at printed size (revised R1).
 - **Q12b Patrol War:** accept your layout. One arrival-edge roll per remaining reserve division.
 - **Q13 Corribra:** accept: exclude the unmarked summary; links apply once as you list them.
 
 ## Blueprint notes, 16 Dec BBGM comparison
 
-- **185 BBGM Blockade:** keep the BBGM exit credit (50% intact, 25% crippled) for the BBGM version only; the XR version keeps XR's. 60 cm becomes 40 here (R1).
-- **187 BBGM Convoy:** 45 cm from each long edge becomes 30 (R1), so the exclusions no longer overlap on the 80 cm table.
+- **185 BBGM Blockade:** keep the BBGM exit credit (50% intact, 25% crippled) for the BBGM version only; the XR version keeps XR's. 60 cm stays 60 (revised R1).
+- **187 BBGM Convoy:** 45 cm from each long edge stays 45 (revised R1); on the 120 cm table the exclusions leave a 30 cm lane.
 - **188 Escalating Engagement:** equal limits (R5). Later divisions arrive by the scenario's arrival rule, not the starting 10 cm placement.
-- **193 BBGM Raiders:** 30 cm from all edges becomes 20 (R1). Accept your capacity reading.
+- **193 BBGM Raiders:** 30 cm from all edges stays 30 (revised R1). Accept your capacity reading.
 - **195 BBGM Bait:** the 25% reinforcement award is scored when earned and kept even if the ship is later destroyed (R6: events in order).
 
 For the remaining editorial notes in blueprint-questions.md: apply R1-R8 when each family is built and list any question they don't settle in that family's commit. Claude reviews each family before it joins training, as already agreed.

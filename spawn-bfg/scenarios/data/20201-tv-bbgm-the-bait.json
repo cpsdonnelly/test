@@ -69,5 +69,10 @@
   "immediate25PercentAttacker",
   "normalVP",
   "fleetGone"
- ]
+ ],
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-6"
+ ],
+ "compactDimensions": []
 }

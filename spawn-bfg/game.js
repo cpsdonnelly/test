@@ -20,7 +20,7 @@ import {exit98,count98,field98,clear98} from './storm98.js';
 import {open73,divide71,call71,enter71} from './contacts.js';
 import {merchant62,combine62,caste62,systems62,hulls62,outfit62} from './tauEmpire.js';
 import { man, trade, ledger, delta, captain, fitTrade, refRule, yardMenu } from './expedition.js';
-import {breach,lineZone,lineOK,barrier,status58} from './breaker.js';
+import {breach,lineZone,lineOK,barrier,status58,lineSpots} from './breaker.js';
 import { choices57,check57,profile57,morph62,fee62,why62,fit62 } from './biofit.js';
 import { tactics } from "./tactics.js";
 import { dock } from "./docks.js";
@@ -39,7 +39,7 @@ import { fullMuster, commands, planetaryCosts, planetary, genericMine, pylonProf
 import { marks, tmarks } from "./board.js";
 
 const CM = 0.1;               // meters of the world per game centimeter
-const HW = 6, HD = 4;          // the table's half width and depth, meters (120 x 80 cm)
+const HW = 9, HD = 6;          // the table's half width and depth, meters: the rulebook's standard 6' x 4' (180 x 120 cm, XR core s.37)
 const BASE = 0.16;             // a small (32mm) base's radius, meters; a large (60mm) base is LARGE
 const LARGE = 0.3;
 const BM = 0.07;               // a blast marker's radius, meters
@@ -47,7 +47,7 @@ const TR = 0.11;              // a torpedo marker's reach, meters (the booklet's
 const TURNS = 8;               // turns in a battle (the cruiser clash: eight turns each)
 const SHIP_Y = 0.24;           // how high the hulls stand over the mat on their flight stands
 const COHERE = 15 * CM;        // squadron coherency (core s.8): each ship within 15cm of another, stem to stem
-const ZONE_DEPTH = 15;         // deployment zones: 15cm from each long edge (my pick for this 80cm-deep table)
+const ZONE_DEPTH = 30;         // deployment zones: within 30cm of each long edge (the rulebook's usual depth, as Confrontation)
 const PIECES = 3;               // in place-anywhere set-up, each admiral puts down this many phenomena (my pick)
 
 // GUNNERY TABLE (gunnery_table.csv): dice by firepower 1..20 and column A..E
@@ -868,7 +868,7 @@ const SCENS = {
     sub: "raiders, 500 points, strike a 1000-point fleet at anchor\nthe defender sets up first: every ship facing one edge, 20cm from the edges, squadrons 13cm apart\nthe raiders come on from any table edge and move first · the defenders are -1 Ld for the first D6 turns\n8 turns · victory points: the raiders can die to a ship and still win" },
   daemon131:{name:'DAEMON BLOCKADE',turns:6,limits:{atk:500,def:900},defFirst:true,sub:'500 vs Chaos 900 + ten daemon mines.\nBreak through · +10 VP per mine cleared.'},
   blockade: { name: "BLOCKADE RUN", ...rules526('blockade'),
-    sub: "500 points must break through a 1000-point blockade\nthe blockade rolls a D6 per ship or squadron: left, middle or right third, not within 40cm of the runners' edge\nthe runners set up within 15cm of their edge · a roll-off for the first turn\n6 turns · victory points, and a runner off the blockade's edge scores its full points (a quarter if crippled)" },
+    sub: "500 points must break through a 1000-point blockade\nthe blockade rolls a D6 per ship or squadron: left, middle or right third, not within 60cm of the runners' edge\nthe runners set up within 15cm of their edge · a roll-off for the first turn\n6 turns · victory points, and a runner off the blockade's edge scores its full points (a quarter if crippled)" },
   // Chance Encounter (14_scenarios.md, printed p.88): the invader's flagship is the Activated Blackstone Fortress
   chance: { name: "CHANCE ENCOUNTER", turns: 6, limits: { atk: 1250, def: 1000 }, chance: true,
     sub: "invader: 13+ hits or 500+ incl. command and fits, else Blackstone · patrol: senior flagship and 2 cruisers\nonly the flagship may be a battleship · the flagship sets up first, 10cm in from the middle of its long edge · then each side places a ship or squadron in turn\nthe defender picks who goes first · 6 turns · the defender wins if the flagship is crippled (destroyed: a heroic victory)\nthe invader wins if the flagship and another capital ship fly off the defender's long edge · else victory points" },
@@ -877,7 +877,7 @@ const SCENS = {
     sub: "1000 points each · the attacker brings 4 free transports\nthe defender: a planet, D6x10 pts of defences per 500, ships on alert or patrol\nenter low orbit, assault from 30cm of the planet edge, or land\n10 assault points ends it · the victory table" },
   parol132:{name:'PAROL’S BAIT',turns:0,limits:{atk:500,def:750},defFirst:true,defMoves:true,sub:'500 Orks chase Navy lights.\nOrks score mines + half arriving reserves.'},
   bait: { name: "THE BAIT", turns: 0, limits: { atk: 500, def: 750 }, defFirst: true, defMoves: true,
-    sub: "one ship or squadron, 250 points at most (the defender's first unit), flees across the table\n500 points of pursuers set up more than 40cm behind it; the rest of the 750 wait off the table\nthe fleeing side moves first and calls its reinforcements in on any turn, from the short edge ahead\n(each turn after the first, up to 30cm further along the long edges) · until a fleet is destroyed or disengages" },
+    sub: "one ship or squadron, 250 points at most (the defender's first unit), flees across the table\n500 points of pursuers set up more than 60cm behind it; the rest of the 750 wait off the table\nthe fleeing side moves first and calls its reinforcements in on any turn, from the short edge ahead\n(each turn after the first, up to 30cm further along the long edges) · until a fleet is destroyed or disengages" },
   ...missions,
  surprise136:{name:'SURPRISE ATTACK',turns:0,limits:{atk:1000,def:1000},sub:'Raid a sleeping fleet. D3 units on alert.\nStandby crews test Leadership each turn.'},
  alien135:{name:'ALIEN INTERVENTION',turns:8,limits:{atk:1000,def:750},sub:'Attacker 1000 vs defenders 750 + allies 250.\nAllies roll to enter from turn two.'},
@@ -964,7 +964,7 @@ const ROSTER = new Proxy([], { get: (o, k) => {
   return ROSTERS[k]; } });
 const invasion=()=>G?.scen==='snake'||G?.scen==='conquest';
 const maxTurns = () => (G.limit112??(G.mode?5:10))||Infinity;
-// deployment zones: rects in cm on the rulebook's 180 x 120 table, scaled by 2/3 to this 120 x 80 one; facing as a yaw.
+// deployment zones: rects in cm on the rulebook's 180 x 120 table (this table); facing as a yaw.
 // a set-up's "top" side is drawn on the far edge; when you are that side it's mirrored so you're on the near edge
 const Y_DOWN = Math.PI, Y_UP = 0, Y_RIGHT = -Math.PI / 2, Y_LEFT = Math.PI / 2;
 const SETUPS = {
@@ -978,19 +978,19 @@ function zonesOf(team, u, std) {
   const S2 = std ? null : G?.scen, home = team ? Math.PI : 0;
   if(!std&&invasion()){
     const edge=((G.edge963??0)+2*team)%4;
-    return [[{x0:-6,x1:6,z0:1,z1:4,yaw:0}],[{x0:-6,x1:-3,z0:-4,z1:4,yaw:Y_RIGHT}],[{x0:-6,x1:6,z0:-4,z1:-1,yaw:Math.PI}],[{x0:3,x1:6,z0:-4,z1:4,yaw:Y_LEFT}]][edge];
+    return [[{x0:-HW,x1:HW,z0:HD-3,z1:HD,yaw:0}],[{x0:-HW,x1:-HW+3,z0:-HD,z1:HD,yaw:Y_RIGHT}],[{x0:-HW,x1:HW,z0:-HD,z1:-HD+3,yaw:Math.PI}],[{x0:HW-3,x1:HW,z0:-HD,z1:HD,yaw:Y_LEFT}]][edge];
   }
-  if(S2==='purge')return [u?.edge76||(team===ATK()?{x0:-6,x1:-4.5,z0:-4,z1:4,yaw:Y_RIGHT}:{x0:-3,x1:3,z0:-1,z1:1,yaw:Y_LEFT})];
+  if(S2==='purge')return [u?.edge76||(team===ATK()?{x0:-HW,x1:-HW+1.5,z0:-HD,z1:HD,yaw:Y_RIGHT}:{x0:-HW+3,x1:HW-3,z0:-HD+3,z1:HD-3,yaw:Y_LEFT})];
   if(S2==='strike')return [{x0:team===ATK()?-HW:HW-4.5,x1:team===ATK()?-HW+3:HW,z0:-HD,z1:HD,yaw:team===ATK()?Y_RIGHT:Y_LEFT,div:0}];
-  if(S2==='escalation')return [u?.zone71||G.units.find(q=>q.team===team&&q.zone71)?.zone71||{x0:-4,x1:4,z0:-2,z1:2,yaw:home}];
+  if(S2==='escalation')return [u?.zone71||G.units.find(q=>q.team===team&&q.zone71)?.zone71||{x0:-HW+3,x1:HW-3,z0:-HD+3,z1:HD-3,yaw:home}];
   if(G?.relay67)return G.relay67.zones[Number(team!==ATK())];
   if(S2==='breaker')return lineZone(team,ATK(),u);
   if(S2==="docks"&&G.dockPlanet)return dock.zone(G,team,u);
   if ((S2==="iyanden"||S2 === "assault") && G.apl) {
     const P = G.apl, tm = u?.team ?? team;
-    if (tm === ATK()) return [{ x0: -HW + .1, x1: -HW + 1.0, z0: -HD + .1, z1: HD - .1, yaw: Y_RIGHT, div: 0 }];
+    if (tm === ATK()) return [{ x0: -HW + .1, x1: -HW + 1.5, z0: -HD + .1, z1: HD - .1, yaw: Y_RIGHT, div: 0 }];
     const W = { x0: P.x - P.r - P.well + .05, x1: HW - .1, z0: Math.max(-HD + .1, P.z - P.r - P.well), z1: Math.min(HD - .1, P.z + P.r + P.well), yaw: Y_LEFT, div: 0 };
-    const Pt = { x0: -HW + 2, x1: HW - 2, z0: -HD + 2, z1: HD - 2, yaw: Y_LEFT, div: 0 };
+    const Pt = { x0: -HW + 3, x1: HW - 3, z0: -HD + 3, z1: HD - 3, yaw: Y_LEFT, div: 0 };
     return !u ? [W, Pt] : u.alert ? [W] : [Pt];
   }
   if (G?.reinf && team === DEF() && !std) {   // the Bait's reinforcements: the short edge ahead, then up the long edges
@@ -1002,25 +1002,25 @@ function zonesOf(team, u, std) {
   const mz = !G?.reinf && missionZones(S2,S2==='spaceport'?Number(team===DEF()?G.north65:!G.north65):team,DEF()); if(mz) return mz;
   if(S2==='raid'||S2==='blockade'&&!G.setup||S2==='fleet'&&!G.setup)return zones526(S2,team,DEF(),u?(G.blockCol?.get(u)??1):null);
   if (["rear","ambush"].includes(S2)) {
-    if (team === DEF()) return [{ x0: -HW + 2, x1: HW - 2, z0: -HD + 2, z1: HD - 2, yaw: home, div: 0 }];
+    if (team === DEF()) return [{ x0: -HW + 3, x1: HW - 3, z0: -HD + 3, z1: HD - 3, yaw: home, div: 0 }];
     return [{ x0: -HW + .1, x1: HW - .1, z0: -HD + .1, z1: -HD + .8, yaw: Math.PI, div: 0 }, { x0: -HW + .1, x1: HW - .1, z0: HD - .8, z1: HD - .1, yaw: 0, div: 0 },
       { x0: -HW + .1, x1: -HW + .8, z0: -HD + .1, z1: HD - .1, yaw: Y_RIGHT, div: 0 }, { x0: HW - .8, x1: HW - .1, z0: -HD + .1, z1: HD - .1, yaw: Y_LEFT, div: 0 }];
   }
   if ((S2 === "blockade"||S2==="daemon131") && team === DEF()) {
-    // not within 40cm of the runners' edge: the half of the table away from them, cut in three along its length
-    const z0 = ATK() === 0 ? -HD + .1 : .05, z1 = ATK() === 0 ? -.05 : HD - .1, cols = [[-HW + .1, -2], [-2, 2], [2, HW - .1]];
+    // not within 60cm of the runners' edge (XR14 Blockade Run): the half of the table away from them, cut in three along its length
+    const z0 = ATK() === 0 ? -HD + .1 : HD - 6 + .05, z1 = ATK() === 0 ? -HD + 6 - .05 : HD - .1, cols = [[-HW + .1, -3], [-3, 3], [3, HW - .1]];
     const pick = u ? [G.blockCol?.get(u) ?? 1] : [0, 1, 2];
     return pick.map((c) => ({ x0: cols[c][0], x1: cols[c][1], z0, z1, yaw: wrap(home + Math.PI), div: 0 }));
   }
   if(S2==="parol132"&&team===DEF())return [{x0:-.55,x1:.55,z0:-2,z1:2,yaw:Y_RIGHT,div:0}];
   if (S2 === "bait"||S2==="parol132") {
     if (team === DEF()) return [{ x0: -.6, x1: .6, z0: -.6, z1: .6, yaw: Y_RIGHT, div: 0 }];
-    return [{ x0: -HW + .1, x1: -4.2, z0: -HD + .1, z1: HD - .1, yaw: Y_RIGHT, div: 0 }];
+    return [{ x0: -HW + .1, x1: -6.1, z0: -HD + .1, z1: HD - .1, yaw: Y_RIGHT, div: 0 }];   // more than 60cm behind the pursued ship (XR14 The Bait)
   }
   if (G?.setup && !std) {
     const S = SETUPS[G.setup.key], topTeam = G.setup.top, mine = team === topTeam ? S.top : S.bot, flip = topTeam === 0;
     return mine.map((q) => {
-      let [x0, z0, x1, z1] = q.r.map((v) => v * 2 / 3 * CM); x0 -= HW; x1 -= HW; z0 -= HD; z1 -= HD; let yaw = q.yaw;
+      let [x0, z0, x1, z1] = q.r.map((v) => v * CM); x0 -= HW; x1 -= HW; z0 -= HD; z1 -= HD; let yaw = q.yaw;
       if (flip) { [x0, x1] = [-x1, -x0]; [z0, z1] = [-z1, -z0]; yaw += Math.PI; }
       return { x0: x0 + .03, x1: x1 - .03, z0: z0 + .03, z1: z1 - .03, yaw: wrap(yaw), div: q.div ?? 0 };
     });
@@ -3308,7 +3308,7 @@ function layout(u, p) {
   for (const sp of spots) if (Math.abs(sp.x) > HW - sp.s.base || Math.abs(sp.z) > HD - sp.s.base) ok = false;
   for (const sp of spots) for (const q of G.ships) if (!q.off && Math.hypot(q.x - sp.x, q.z - sp.z) < q.base + sp.s.base + .01) ok = false;
   // the Raiders: each defending ship or squadron at least 13cm (the rulebook's 20, scaled to this table) from the next
-  if (["raid","rear","ambush"].includes(G.scen) && u.team === DEF()) for (const sp of spots) for (const q of G.ships) if (!q.off && q.team === u.team && q.unit !== u && Math.hypot(q.x - sp.x, q.z - sp.z) - q.base - sp.s.base < (G.scen==="rear"?6.67:13) * CM) ok = false;
+  if (["raid","rear","ambush"].includes(G.scen) && u.team === DEF()) for (const sp of spots) for (const q of G.ships) if (!q.off && q.team === u.team && q.unit !== u && Math.hypot(q.x - sp.x, q.z - sp.z) - q.base - sp.s.base < (G.scen==="rear"?10:20) * CM) ok = false;
   for (const sp of spots) for (const T of terr()) if ((isRocks(T) || T.kind === "rift") && inT(T, sp.x, sp.z, sp.s.base)) ok = false;
   if(invasion())for(const sp of spots){if(G.ships.some(q=>!q.off&&q.team!==u.team&&Math.hypot(q.x-sp.x,q.z-sp.z)<4.999999)||terr().some(t=>isPlanet(t)&&Math.hypot(sp.x-t.x,sp.z-t.z)<t.r+sp.s.base))ok=false}
   return { spots, ok, yaw: Z.yaw, div: Z.div };
@@ -3399,14 +3399,14 @@ async function deployPhase() {
    const fleet=G.units.filter(u=>u.team===DEF()&&!u.orbit507);let room=500;
    for(const u of fleet){if(u.escort||kindOf(u.ships[0].cls)==='lc')u.bait=true;else {u.reserve=true;u.parol132=true;room-=u.pts}}
    let n=Math.max(0,Math.min(6,Math.floor(room/5)));while(n&&!isAI(DEF())&&!await ask({title:'Orbital mines · '+n,body:'Orks earn '+5*n+' VP immediately.',yes:'LAY MINES',no:'ONE LESS'}))n--;
-   G.pMines=5*n;for(let j=0;j<n;j++)orbitalMine(DEF(),2+1.5*(j%2),(j%2?-1:1)*(.6+Math.floor(j/2)*1.15),'orbmine');
+   G.pMines=5*n;for(let j=0;j<n;j++)orbitalMine(DEF(),3+2.25*(j%2),(j%2?-1:1)*(.9+Math.floor(j/2)*1.7),'orbmine');
   }
   if (G.scen === "bait") G.units.filter((u) => u.team === DEF()&&!u.orbit507).forEach((u, i) => { if (i) u.reserve = true; else u.bait = true; });
   if(G.scen==='spaceport'){const s=G.port65;placeUnit(s.unit,{spots:[{s,x:0,z:G.north65?-1:1}],yaw:G.north65?Math.PI:0,div:0});s.moved=true;}
   if(missions[G.scen])prepMission(G,DEF(),placeUnit);
   if(G.scen==='breaker')await barrier(G,{count:Math.ceil(LIMIT_(ATK())/200),isAI,ask,musterUnit});
   if (G.exe76||G.strike75 || (G.iy||G.scen === "assault")) await assaultSetup();
-  if ((G.scen === "blockade"||G.scen==="daemon131")) { if(G.scen==='daemon131'){const ns=[0,0,0];G.daemonVP=0;for(let i=0;i<10;i++){const col=Math.floor((d6()-1)/2),j=ns[col]++;orbitalMine(DEF(),(col-1)*4+((j%5)-2)*.68,(ATK()?1:-1)*(2.3+.46*Math.floor(j/5)),'daemon')}}G.blockCol = new Map(); const nm = ["left", "middle", "right"], said = []; for (const u of G.units.filter((q) => q.team === DEF())) { const v = d6(), c = Math.floor((v - 1) / 2); G.blockCol.set(u, c); said.push(`${u.name} ${v}: ${nm[c]}`); } say("The blockade rolls for its stations", said.join(" · ")); await sleep(1.6); }
+  if ((G.scen === "blockade"||G.scen==="daemon131")) { if(G.scen==='daemon131'){const ns=[0,0,0];G.daemonVP=0;for(let i=0;i<10;i++){const col=Math.floor((d6()-1)/2),j=ns[col]++;orbitalMine(DEF(),(col-1)*6+((j%5)-2)*1,(ATK()?1:-1)*(HD-1.5-1.5*Math.floor(j/5)),'daemon')}}G.blockCol = new Map(); const nm = ["left", "middle", "right"], said = []; for (const u of G.units.filter((q) => q.team === DEF())) { const v = d6(), c = Math.floor((v - 1) / 2); G.blockCol.set(u, c); said.push(`${u.name} ${v}: ${nm[c]}`); } say("The blockade rolls for its stations", said.join(" · ")); await sleep(1.6); }
   const [a, b] = SC().defFirst || SC().atkDeploy || SC().chance ? [0, 0] : await rollOff("Deployment roll");
   let first;
   if(invasion()){
@@ -3442,7 +3442,7 @@ async function deployPhase() {
     if (left.length) {
       if (isAI(G.dep.turn)) { await sleep(.5);
         const platform=left.find(u=>u.barrier58);
-        if(platform){const L=[-3,-1.5,0,1.5,3].map(x=>layout(platform,[x,0])).find(q=>q.ok);if(L)placeUnit(platform,L);else aiPlace([platform],G.dep.turn)}else if(aiPlace(left,G.dep.turn)===false&&invasion()){say('No legal formation','Redeploying from opposite edges');for(const u of G.units){u.placed=false;for(const s of u.ships)s.off=true}G.edge963=(G.edge963+1)%4;} await sleep(1.2); }
+        if(platform){const L=lineSpots.map(p=>layout(platform,p)).find(q=>q.ok);if(L)placeUnit(platform,L);else aiPlace([platform],G.dep.turn)}else if(aiPlace(left,G.dep.turn)===false&&invasion()){say('No legal formation','Redeploying from opposite edges');for(const u of G.units){u.placed=false;for(const s of u.ships)s.off=true}G.edge963=(G.edge963+1)%4;} await sleep(1.2); }
       else {
         if (!left.includes(G.dep.pick)) G.dep.pick = left[0];
         if(G.scen==='storm')say('Warp Storm · '+G.dep.pick.name,'Split capitals and escort groups evenly. Tap a highlighted corner.');else if(G.dep.pick.barrier58)say('Place a defence platform','Central zone · over 10 cm apart, outside phenomena');else if(invasion())say('Your deployment','Tap orange · stay 50 cm from every enemy');else say("Your deployment", "click in your orange zone to place the unit marked ▶ on the right, or pick another");
@@ -3492,8 +3492,8 @@ async function machStart(){
  const sides=[];const fleet=(side,list,c)=>({side,list,units:c.map((k,i)=>({name:'Line '+(i+1),ships:[[k,NAMES[k][0]+' '+(i+1)]]}))});
  sides[DEF()]=fleet('IMPERIAL NAVY','gothic',['gothic','dictator','gothic','lunar','lunar','lunar','lunar','gothic','gothic','tyrant','tyrant']);
  sides[ATK()]=fleet('CHAOS','incursion',['desolator','devastation','murder','murder','murder','murder','slaughter','slaughter','pk102']);
- muster(sides);G.phase='enemy';G.first=DEF();G.terrain=[];G.riftShut=clock;G.mach=addPiece(makePiece('planet','medium'),-5,0);G.pk=G.ships.find(s=>s.cls==='pk102');
- for(const t of [0,1])G.units.filter(u=>u.team===t).forEach((u,i)=>{const s=u.ships[0],navy=t===DEF();if(s===G.pk){u.reserve=true;return}const x=navy?(i<2?-.45:-4.02):5.18,z=navy&&i<2?(i?1:-1):(i%2?-1:1)*(.65+.58*Math.floor(i/2));placeUnit(u,{yaw:navy?-Math.PI/2+.55*Math.sign(z):Math.PI/2,spots:[{s,x,z}]})});
+ muster(sides);G.phase='enemy';G.first=DEF();G.terrain=[];G.riftShut=clock;G.mach=addPiece(makePiece('planet','medium'),-HW+1,0);G.pk=G.ships.find(s=>s.cls==='pk102');
+ for(const t of [0,1])G.units.filter(u=>u.team===t).forEach((u,i)=>{const s=u.ships[0],navy=t===DEF();if(s===G.pk){u.reserve=true;return}const x=navy?(i<2?-.3:-HW+1.6):HW-.5,z=navy?(i<2?(i?1.5:-1.5):(i%2?-1:1)*(2.6+.7*Math.floor((i-2)/2))):(i%2?-1:1)*(1+.9*Math.floor(i/2));/* XR14 Macharia: the main fleet within 20cm of the planet's short edge, the vanguard within 5cm of the centreline, Chaos within 10cm of the other short edge */placeUnit(u,{yaw:navy?-Math.PI/2+.55*Math.sign(z):Math.PI/2,spots:[{s,x,z}]})});
  say('Macharia · last stand','Cripple the Planet Killer before the third charge');await sleep(1);await turnStart();if(G.first)enemyTurn();else startTurn()
 }
 function recharge129(s,what,a,b){
@@ -3519,7 +3519,7 @@ async function regular129(team,s=G.pk){
  if(L<9)for(let i=d6();i>0;i--)G.blasts.push(blastAt(X+(i-3)*.08,Z));
  for(const q of targets){const n=offset(q)<q.base+NOVA_HOLE?d6():1,was=crippled(q);await braceChance(q,s,n);const res=await receive76(q,n,{shields:true,from:s});await afterDamage(q,s,res,was)}
 }
-async function charge102(){const s=G.pk;if(!s||s.count102===G.turn)return;s.count102=G.turn;if(s.unit.reserve){s.unit.reserve=false;placeUnit(s.unit,{yaw:Math.PI/2,spots:[{s,x:5.55,z:0}]});return}
+async function charge102(){const s=G.pk;if(!s||s.count102===G.turn)return;s.count102=G.turn;if(s.unit.reserve){s.unit.reserve=false;placeUnit(s.unit,{yaw:Math.PI/2,spots:[{s,x:HW-.45,z:0}]});return}
  if(!alive(s)||s.cool102||s.spent129||s.broken129)return;
  if(!s.charging){const begin=isAI(s.team)?true:await ask({title:'Armageddon Gun',body:'Charge for three turns? +2 shields. Straight ahead only, no orders or lances.',yes:'CHARGE',no:'WAIT'});if(!begin)return;s.shields+=2;s.charging=0}
  s.charging++;say('Armageddon Gun · '+s.charging+'/3','60cm straight ahead on charge three');await sleep(.65)
@@ -3577,11 +3577,11 @@ async function surprise136(builds){
  for(let j=0;j<count;j++){let k=0;if(!isAI(d))while(!await ask({title:'Full alert · '+(j+1)+' / '+count,body:pick[k].name,yes:'ALERT',no:'NEXT'}))k=(k+1)%pick.length;pick.splice(k,1)}
  const used=G.ships.filter(q=>!q.off);for(const [i,u] of guards.entries()){
  const sleep=pick.includes(u),angle=i*Math.PI*2/guards.length,r=P.r+.65;
- const x=sleep?r*Math.cos(angle):[-2.6,0,2.6][i%3],z=sleep?r*Math.sin(angle):-.75;
+ const x=sleep?r*Math.cos(angle):[-3.9,0,3.9][i%3],z=sleep?r*Math.sin(angle):-1.1;
  for(const q of u.ships)q.standby136=sleep;
  placeUnit(u,{yaw:sleep?-angle:Math.PI,spots:u.ships.map((s,j)=>({s,...safeEntry(x+(j-(u.ships.length-1)/2)*.38,z,s.base,used)}))})}
  let e=Math.floor(Math.random()*4);if(!isAI(a))while(!await ask({title:'Surprise attack',body:'Enter from the '+['north','east','south','west'][e]+' edge?',yes:'ENTER',no:'NEXT'}))e=(e+1)%4;
- const yaw=[Math.PI,Math.PI/2,0,-Math.PI/2][e];G.units.filter(u=>u.team===a).forEach((u,i)=>placeUnit(u,{yaw,spots:u.ships.map((s,j)=>{const h=clamp((i-2)*1.25+(j-(u.ships.length-1)/2)*.38,-(e%2?3.55:5.55),e%2?3.55:5.55);return {s,...safeEntry(e%2?(e===1?5.6:-5.6):h,e%2?h:e?3.6:-3.6,s.base,used)}})}));
+ const yaw=[Math.PI,Math.PI/2,0,-Math.PI/2][e];G.units.filter(u=>u.team===a).forEach((u,i)=>placeUnit(u,{yaw,spots:u.ships.map((s,j)=>{const h=clamp((i-2)*1.25+(j-(u.ships.length-1)/2)*.38,-(e%2?HD-.45:HW-.45),e%2?HD-.45:HW-.45);return {s,...safeEntry(e%2?(e===1?HW-.4:-HW+.4):h,e%2?h:e?HD-.4:-HD+.4,s.base,used)}})}));
  say('Surprise attack · '+count+' on alert','Standby crews may brace and use turrets');await sleep(1);await turnStart();if(a)enemyTurn();else startTurn()
 }
 async function wake136(){if(G.wake136===G.turn)return;G.wake136=G.turn;
@@ -3654,18 +3654,18 @@ async function alien135(builds){
   const line=[];
   for(const u of formations.slice().sort((a,b)=>b.ships.length-a.ships.length)){
    let spots=null;
-   for(const z of [.55,2.22,-1.12,-2.7,1.95,.15,-.6,...Array.from({length:28},(_,i)=>-2.75+i*.2)]){
+   for(const z of [.55,2.22,-1.12,-2.7,3.4,-4.1,1.95,.15,-.6,...Array.from({length:54},(_,i)=>-5.3+i*.2)]){// XR14 Alien Intervention: the defender within 30cm of the centre line
     for(let col=0;col<=40&&!spots;col++){
-     const x=-3.7+col*.185,trial=[];
+     const x=-2.95+col*.15,trial=[];
      for(const ship of u.ships){const j=trial.length,p={s:ship,x:x+(j%3)*.36,z:z+Math.floor(j/3)*.36,base:ship.base};
-      if(p.x+p.base>3.98||Math.abs(p.z)+p.base>3||Math.hypot(p.x+1.2,p.z-2)<.2+p.base||terr().some(o=>touchT(o,p))||line.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<1+q.base+p.base-1e-6)||trial.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.base+p.base))break;
+      if(p.x+p.base>3||Math.abs(p.z)+p.base>HD-.05||Math.hypot(p.x+1.2,p.z-2)<.2+p.base||terr().some(o=>touchT(o,p))||line.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<1+q.base+p.base-1e-6)||trial.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.base+p.base))break;
       trial.push(p)
      }
      if(trial.length===u.ships.length)spots=trial
     }
     if(spots)break
    }
-   if(!spots)spots=u.ships.map(s=>({s,...safeEntry(0,0,s.base,used,3.7)}));else used.push(...spots);
+   if(!spots)spots=u.ships.map(s=>({s,...safeEntry(0,0,s.base,used,3)}));else used.push(...spots);
    line.push(...spots);placeUnit(u,{yaw:0,spots})
   }
   continue
@@ -3673,13 +3673,13 @@ async function alien135(builds){
  formations.forEach((u,i)=>{
   const west=flank==='west'||flank==='split'&&i%2===0,sign=west?-1:1,spots=[];
   for(const ship of u.ships){let best=null,score=Infinity;
-   for(let col=0;col<5;col++)for(let row=0;row<22;row++){
-    const p={s:ship,base:ship.base,x:sign*(4.22+col*.38),z:(row-10.5)*.35};
-    if(Math.abs(p.x)<4+p.base||Math.abs(p.x)>HW-p.base||Math.abs(p.z)>HD-p.base||used.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.base+p.base+.01))continue;
-    const target=spots[0]||{x:sign*4.85,z:clamp((i-2)*1.28,-3.4,3.4)},v=Math.hypot(target.x-p.x,target.z-p.z);
+   for(let col=0;col<5;col++)for(let row=0;row<32;row++){
+    const p={s:ship,base:ship.base,x:sign*(7.22+col*.38),z:(row-15.5)*.35};// the attacker within 20cm of a short edge
+    if(Math.abs(p.x)<7+p.base||Math.abs(p.x)>HW-p.base||Math.abs(p.z)>HD-p.base||used.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.base+p.base+.01))continue;
+    const target=spots[0]||{x:sign*7.85,z:clamp((i-2)*1.28,-5.2,5.2)},v=Math.hypot(target.x-p.x,target.z-p.z);
     if(v<score){score=v;best=p}
    }
-   if(best){used.push(best);spots.push(best)}else spots.push({s:ship,...safeEntry(sign*5,0,ship.base,used,.65)})
+   if(best){used.push(best);spots.push(best)}else spots.push({s:ship,...safeEntry(sign*8,0,ship.base,used,.65)})
   }placeUnit(u,{yaw:west?-Math.PI/2:Math.PI/2,spots})
  })}
  const wreck=musterUnit(sides[d],d,{name:'Derelict',ships:[['lunar','Lost Reliquary']]});const h=wreck.ships[0];placeUnit(wreck,{yaw:-Math.PI/2,spots:[{s:h,x:-1.2,z:2}]});h.dead=true;h.hulk='drifting';h.hp=h.pts=wreck.pts=0;
@@ -3697,7 +3697,7 @@ async function allies135(){const u=G.alien135;if(!u?.reserve||G.turn<2||G.roll13
  const need=G.turn>=6?1:Math.max(2,6-G.turn),r=await arrival426(G.wingUnits255||[u],need,DEF());if(r<need){say('Allies delayed · '+r+' / '+need+'+','Roll again next turn');await sleep(.55);return}
  const north=isAI(DEF())?G.ships.filter(s=>alive(s)&&s.team===ATK()).reduce((v,s)=>v+s.z,0)<0:await ask({title:'Allies · '+r+' / '+need+'+',body:'Choose a long edge for '+(G.wingUnits255?.length>1?G.wingUnits255.length+' allied units':u.name),yes:'NORTH',no:'SOUTH'});
  const used=G.ships.filter(alive),group=G.wingUnits255||[u];let x=-group.reduce((n,q)=>n+q.ships.length*.49+.28,0)/2;
- for(const q of group){const spots=q.ships.map(s=>{x+=.49;return {s,...safeEntry(x,north?-3.7:3.7,s.base,used)}});q.reserve=false;placeUnit(q,{yaw:north?Math.PI:0,spots});x+=.28}await sleep(.65)
+ for(const q of group){const spots=q.ships.map(s=>{x+=.49;return {s,...safeEntry(x,north?-HD+.3:HD-.3,s.base,used)}});q.reserve=false;placeUnit(q,{yaw:north?Math.PI:0,spots});x+=.28}await sleep(.65)
 }
 // Human scenario detachments. Validate the completed roster, not the order in which it was bought.
 function check558(b,pel,cap,fields){
@@ -3749,11 +3749,11 @@ async function pel83(){
  const fleet=[];fleet[ATK()]={side:'ORKS',list:'greentide',units:[]};fleet[DEF()]=guard;
  muster(fleet);G.phase='enemy';G.first=ATK();G.riftShut=clock;G.terrain=[];addPiece(makePiece('planet','medium'),0,0);
  for(let i=0;i<fields;i++)layMinefield(DEF(),i,fields);
- G.units.forEach((u,i)=>{placeUnit(u,{yaw:0,spots:[{s:u.ships[0],x:i%4*2-3,z:i<4?-1:1}]})});
+ G.units.forEach((u,i)=>{placeUnit(u,{yaw:0,spots:[{s:u.ships[0],x:(i%7)*2-6,z:Math.floor(i/7)%2?2:-2}]})});// XR14: 30cm from every edge, 20cm apart, all facing one edge
  say('Pelucidar · hold the line','Imperial target: 2000 VP ahead');await sleep(2);await turnStart();if(G.first)enemyTurn();else startTurn();
 }
 async function pelEntry83(){
- if(G.pelTurn===G.turn)return;G.pelTurn=G.turn;const total=d6()+G.turn,edge=d6(),x=edge===1?-5.7:edge===6?5.7:0,z=x?0:edge<4?-3.7:3.7,yaw=Math.atan2(x,z),team=ATK(),cls=total>=15?'levi96':total>=13?'hammer74':total>=11?'killkroozer':'ravager',count=total===12?2:total>=11?1:total>=10?3:total>=7?2:1;
+ if(G.pelTurn===G.turn)return;G.pelTurn=G.turn;const total=d6()+G.turn,edge=d6(),x=edge===1?-HW+.3:edge===6?HW-.3:0,z=x?0:edge<4?-HD+.3:HD-.3,yaw=Math.atan2(x,z),team=ATK(),cls=total>=15?'levi96':total>=13?'hammer74':total>=11?'killkroozer':'ravager',count=total===12?2:total>=11?1:total>=10?3:total>=7?2:1;
  if(total<5){const t=G.ships.find(q=>q.team===DEF()&&alive(q));if(!t)return;const o={team,x,z,yaw,name:'Fighta-Bommerz',base:0,crit:{},weapons:[{name:'Wave',bays:4,loaded:true}],faction:'support'};const w=launchCraft(o,['O','O','O','O'],{ship:t});if(w){w.x=x;w.z=z}}
  else {const used=G.ships.filter(alive);for(let j=0;j<count;j++){const name='Mob '+G.turn+'-'+(j+1),u=musterUnit(G.fleets[team],team,{name,ships:Array.from({length:cls==='ravager'?d6():1},(_,i)=>[cls,name+' '+(i+1)])});placeUnit(u,{yaw,spots:u.ships.map((s,i)=>({s,...safeEntry(x+(z?1:0)*(i*.36+j*2-2),z+(x?1:0)*(i*.36+j*2-2),s.base,used)}))})}}
  say('Pelucidar · D6 + turn = '+total,total<5?'Four Fighta-Bommerz':count+' × '+CLASSES[cls].title);await sleep(.6)
@@ -3801,7 +3801,7 @@ function enter372(late){
  const start=-G.runDir,used=late?G.ships.filter(s=>!s.off&&!s.dead&&!s.unit.reserve).map(s=>({x:s.x,z:s.z,base:s.base})):[];
  let n=0;for(const [i,u] of G.units.entries()){
  if(u.team!==DEF()||!!u.late372!==late||u.placed)continue;
- placeUnit(u,{yaw:start*Math.PI/2,spots:u.ships.map((s,j)=>({s,...safeEntry(start*(late?5.65:i<2?5:5.65),(i%2?1:-1)*(.22+j*.35),s.base,used,.85)}))});
+ placeUnit(u,{yaw:start*Math.PI/2,spots:u.ships.map((s,j)=>({s,...safeEntry(start*(late?HW-.35:i<2?HW-1:HW-.35),(i%2?1:-1)*(.22+j*.35),s.base,used,.85)}))});
  u.reserve=false;u.late372=false;n+=u.ships.length;
  }return n;
 }
@@ -3834,9 +3834,9 @@ async function gauntlet521(){G.phase='enemy';const d=DEF(),a=ATK(),fs=[];let n=6
  while(!G.auto){const r=await ask({title:'Gauntlet · '+n+' capacity',body:`Navy ${Math.floor(n/2)*100} pts · Orks ${Math.ceil(n/2)*100} pts\nDeliver three holds`,yes:'CONFIRM',no:'MORE',alt:'LESS'});if(r===true)break;n=r==='alt'?(n===3?10:n-1):(n===10?3:n+1)}
  G.holds517=n;fs[d]=await squad521(false,Math.floor(n/2)*100,isAI(d));fs[a]=await squad521(true,Math.ceil(n/2)*100,isAI(a));muster(await freight510(fs,d,n,fs[d].left));G.terrain=[];G.riftShut=clock;G.first=a;G.echo=[];
  const dir=G.runDir=isAI(d)||await ask({title:'Navy deployment',body:'Sail across to the opposite edge',yes:'FROM LEFT',no:'FROM RIGHT'})?1:-1;let row=0,used=[];
- for(const u of G.units.filter(u=>u.team===d)){for(const s of u.ships)if(s.transport)s.runDir=dir;placeUnit(u,{yaw:-dir*Math.PI/2,spots:u.ships.map((s,j)=>({s,...safeEntry(-dir*(5.4-.54*Math.floor(row/2)),(row%2?1:-1)*(.3+.39*j),s.base,used)}))});row++}
- for(const u of G.units.filter(u=>u.team===a)){let x=0,z=row++%2?3.65:-3.65;if(!isAI(a)){G.echoHint357=u.name+' · tap either long edge to enter';const p=await new Promise(res=>G.dockTap=p=>{G.dockTap=null;res(p)});x=clamp(p[0],-5,5);z=p[1]>0?3.65:-3.65;G.echoHint357=''}placeUnit(u,{yaw:z>0?0:Math.PI,spots:edge525(x,z,u.ships,used)})}
- G.exitTag=spawn({label:true,at:[1,dir*5.85,.1,0],text:'EXIT · 3',style:'font:bold 14px Georgia;color:#63ffd5;background:#082527;padding:4px;'});say('The Gauntlet · Orks first','Deliver three holds · '+exitHint());await sleep(1);await turnStart();if(!over()){if(a)enemyTurn();else startTurn()}
+ for(const u of G.units.filter(u=>u.team===d)){for(const s of u.ships)if(s.transport)s.runDir=dir;placeUnit(u,{yaw:-dir*Math.PI/2,spots:u.ships.map((s,j)=>({s,...safeEntry(-dir*(HW-.6-.54*Math.floor(row/2)),(row%2?1:-1)*(.3+.39*j),s.base,used)}))});row++}
+ for(const u of G.units.filter(u=>u.team===a)){let x=0,z=row++%2?HD-.35:-HD+.35;if(!isAI(a)){G.echoHint357=u.name+' · tap either long edge to enter';const p=await new Promise(res=>G.dockTap=p=>{G.dockTap=null;res(p)});x=clamp(p[0],-HW+1,HW-1);z=p[1]>0?HD-.35:-HD+.35;G.echoHint357=''}placeUnit(u,{yaw:z>0?0:Math.PI,spots:edge525(x,z,u.ships,used)})}
+ G.exitTag=spawn({label:true,at:[1,dir*(HW-.15),.1,0],text:'EXIT · 3',style:'font:bold 14px Georgia;color:#63ffd5;background:#082527;padding:4px;'});say('The Gauntlet · Orks first','Deliver three holds · '+exitHint());await sleep(1);await turnStart();if(!over()){if(a)enemyTurn();else startTurn()}
 }
 async function hiddenRun(){
  G.phase='enemy';G.holds517=G.auto||globalThis.bfgBench?6:await capacity517();G.rolls517=2+Math.floor(G.holds517/2);
@@ -3870,7 +3870,7 @@ async function hiddenRun(){
  for(const g of guides)destroy(g);G.echoHint357='';paintEcho();
  const start=d6()>3?1:-1,dir=-start;G.runDir=dir;
  await hold372(d,dir);enter372(false);
- G.exitTag=spawn({label:true,at:[1,dir*5.85,.1,0],text:'EXIT',style:'font:bold 13px Georgia;color:#63ffd5;background:#082527;padding:4px;'});
+ G.exitTag=spawn({label:true,at:[1,dir*(HW-.15),.1,0],text:'EXIT',style:'font:bold 13px Georgia;color:#63ffd5;background:#082527;padding:4px;'});
  say(G.holds517+' capacity · '+exitHint(),'2 through to win · contacts flip at 30cm');await sleep(2);await turnStart();if(!over()){if(d)enemyTurn();else startTurn();}
 }
 function exitHint(){return canvas.width<canvas.height*.9?(G.runDir>0?'exit ↓':'exit ↑'):(G.runDir>0?'exit →':'exit ←');}
@@ -3945,7 +3945,7 @@ async function formationPhase() {
   await sleep(2);
 }
 // ---- setting the battlefield (bfgxr core s.39-40): pick a battlezone, then either roll the phenomena (a D6 for each
-// 60 x 40 cm quarter of this 120 x 80 table, 4+ holds something from the zone's table) or take turns putting pieces
+// 60cm square of this 180 x 120 table, 4+ holds something from the zone's table) or take turns putting pieces
 // down anywhere. The sunward edge is rolled first; every field and cloud lies with its long side along it.
 const ZONES = ["Flare Region", "Mercurial Zone", "Inner Biosphere", "Primary Biosphere", "Outer Reaches", "Deep Space"];
 const PHEN = [
@@ -3963,8 +3963,8 @@ const SUNWARD = (v) => v === 1 ? { x: -1, z: 0, name: "the left short edge" } : 
 function makePiece(kind, size) {
   const along = G.sun && G.sun.x !== 0 ? Math.PI / 2 : 0; // long side parallel to the sunward edge
   if (kind === "planet") {
-    // small 0-15cm across (gravity well 10cm), medium 16-25 (15cm), large 26-50 (30cm); my pick: large up to 40 on this table
-    const dia = size === "large" ? 26 + Math.random() * 14 : size === "medium" ? 16 + Math.random() * 9 : 9 + Math.random() * 6;
+    // small 0-15cm across (gravity well 10cm), medium 16-25 (15cm), large 26-50 (30cm); printed sizes, XR core s.39
+    const dia = size === "large" ? 26 + Math.random() * 24 : size === "medium" ? 16 + Math.random() * 9 : 9 + Math.random() * 6;
     return { kind, size, r: dia / 2 * CM, well: (size === "large" ? 30 : size === "medium" ? 15 : 10) * CM, hue: [20, 200, 300, 45, 160][Math.floor(Math.random() * 5)] };
   }
   if (kind === "moon") return { kind, size: "small", r: 2.5 * CM, well: 10 * CM };
@@ -3976,7 +3976,7 @@ function makePiece(kind, size) {
 function pieceOK(P, x, z) {if(G.strike75&&isPlanet(P))return false;
   if(G?.scen==="docks"&&G.dockPlanet&&P.kind==="rocks")return dock.fieldOK(G,P,x,z);
   const R = extent(P);if(G.relay67?.spots.some(p=>Math.hypot(p.x-x,p.z-z)<1.5+R))return false;if(G.scen==='spaceport'&&Math.hypot(x,z-(G.north65?-1:1))<R+1.17)return false;
-  if(G.scen==='breaker'&&[-3,-1.5,0,1.5,3].some(a=>Math.hypot(a-x,z)<R+.26))return false;
+  if(G.scen==='breaker'&&lineSpots.slice(0,7).some(([a,c])=>Math.hypot(a-x,c-z)<R+.26))return false;
   if (Math.abs(x) > HW - R * .3 || Math.abs(z) > HD - R * .3) return false;
   if ([0, 1].some((tm) => zonesOf(tm, null, true).some((q) => inZone(q, x, z)))) return false;
   for (const T of terr()) if (T.kind !== "ring" && Math.hypot(T.x - x, T.z - z) < extent(T) + R + .05) return false;
@@ -4023,11 +4023,13 @@ async function rollSun() {
   await sleep(1.3);
 }
 async function randomTerrain() {
-  const areas = [[-HW, 0, -HD, 0], [0, HW, -HD, 0], [-HW, 0, 0, HD], [0, HW, 0, HD]], names = ["far left", "far right", "near left", "near right"];
+  // XR core s.39: the table in 60cm squares, so 3 x 2 on this 180 x 120 table
+  const areas = [], names = [];
+  for (const [zi, zn] of [[0, "far"], [1, "near"]]) for (const [xi, xn] of [[0, "left"], [1, "centre"], [2, "right"]]) { areas.push([-HW + xi * 6, -HW + xi * 6 + 6, -HD + zi * 6, -HD + zi * 6 + 6]); names.push(`${zn} ${xn}`); }
   const zone = G.ter.zone; let planet = !!G.strike75;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < areas.length; i++) {
     const v = d6(); G.dice = [{ v, hit: v >= 4 }]; play("dice", .6);
-    if (v < 4) { say(`The ${names[i]} quarter: ${v}, empty space`, "a 4+ holds celestial phenomena"); await sleep(.9); continue; }
+    if (v < 4) { say(`The ${names[i]} square: ${v}, empty space`, "a 4+ holds celestial phenomena"); await sleep(.9); continue; }
     let r, key;
     for (;;) { r = d6(); key = PHEN[zone][r - 1]; if (!/planet|moon/.test(key) || !planet) break; }
     G.dice = [{ v, hit: true }, { v: r, hit: true }]; play("dice", .6);
@@ -4052,10 +4054,10 @@ async function randomTerrain() {
         await sleep(.35);
       }
     }
-    say(`The ${names[i]} quarter: ${v}, then ${r} on the ${ZONES[zone]} table: ${PHEN_NAME[key]}`, found.join(" · "));
+    say(`The ${names[i]} square: ${v}, then ${r} on the ${ZONES[zone]} table: ${PHEN_NAME[key]}`, found.join(" · "));
     await sleep(1.4);
   }
-  if (!G.terrain.length && !G.effects.flares && !G.effects.bursts) say("Open space: nothing on the table", "every quarter rolled under 4");
+  if (!G.terrain.length && !G.effects.flares && !G.effects.bursts) say("Open space: nothing on the table", "every square rolled under 4");
 }
 // place anywhere: a roll-off, the winner picks first or second, then a piece at a time, PIECES each
 async function placeTerrain() {
@@ -4095,12 +4097,13 @@ function aiPiece() {
 async function field137(){
  G.phase='terrain';G.terrain=[];G.ter={zone:3,step:'rolling'};await rollSun();G.ter=null;
  for(let i=0;i<16;i++){
- const team=i%2?DEF():ATK(),p=field98(G.terrain);
- let spot=p;if(!isAI(team)&&!await ask({title:'Rift '+(i+1)+' of 16',body:'10 × 5cm · leave 10cm clear',yes:'AUTO PLACE',no:'I’LL PLACE'})){
- spot=await new Promise(res=>{G.dockTap=([x,z])=>{if(clear98(G.terrain,x,z)){G.dockTap=null;res([x,z])}else say('Too close','20cm apart · leave space for remaining rifts')}})}
- addPiece({kind:'rift',a:.5,b:.25,rot:0,dims:'10 × 5cm'},...spot);say('Rift '+(i+1)+' / 16','Convoy · follow the green exit');await sleep(.35)}
- for(let i=0;i<9;i++)spawn({label:true,glowbar:0,at:[1,5.99,.06,-.18-i*.45],size:[.09,.04,.31],color:[.92,.19,145],rotation:[0,0,0]});
- spawn({label:true,at:[1,4.15,.34,-1.7],text:canvas.width<canvas.height*.9?'EXIT ↓':'EXIT ▸',style:'font:bold 22px Georgia;color:#91ffc6;text-shadow:0 1px 3px black;'});
+ const team=i%2?DEF():ATK();let P=makePiece('rift'),p=field98(G.terrain,P);for(let k=0;!p&&k<20;k++){P=makePiece('rift');p=field98(G.terrain,P)}
+ if(!p){P={kind:'rift',a:.5,b:.25,rot:0,dims:'10 x 5cm'};p=field98(G.terrain,P)}if(!p)break;
+ let spot=p;if(!isAI(team)&&!await ask({title:'Rift '+(i+1)+' of 16',body:P.dims+' · 10cm from other rifts',yes:'AUTO PLACE',no:'I’LL PLACE'})){
+ spot=await new Promise(res=>{G.dockTap=([x,z])=>{if(clear98(G.terrain,x,z,P)){G.dockTap=null;res([x,z])}else say('Too close','10cm from every other rift')}})}
+ addPiece(P,...spot);say('Rift '+(i+1)+' / 16','Convoy · follow the green exit');await sleep(.35)}
+ for(let i=0;i<13;i++)spawn({label:true,glowbar:0,at:[1,HW-.01,.06,-.18-i*.45],size:[.09,.04,.31],color:[.92,.19,145],rotation:[0,0,0]});
+ spawn({label:true,at:[1,HW-1.85,.34,-HD/2],text:canvas.width<canvas.height*.9?'EXIT ↓':'EXIT ▸',style:'font:bold 22px Georgia;color:#91ffc6;text-shadow:0 1px 3px black;'});
 }
 async function warp137(){for(const s of G.ships)if(s.team===ATK()&&s.lost&&!s.dead){
  const a=G.ships.filter(t=>alive(t)&&!t.escort&&!t.fixed&&!t.phase137);if(!a.length)continue;let j=0;
@@ -4121,11 +4124,11 @@ async function terrainPhase() {if(G.convoy98)return field137();
   for (;;) {
     if(G.map109&&G.scen==="fleet")G.ter.mode="custom";else if (globalThis.bfgBench) G.ter.mode = "random"; else await new Promise((res) => { G.ter.go = res; }); G.ter.go = null; G.ter0 = { zone: G.ter.zone, mode: G.ter.mode };
     G.ter.step = "rolling"; G.terrain = []; G.effects = { flares: 0, bursts: 0, flareDone: false };
-    say(`Battlezone: ${ZONES[G.ter.zone]}`, G.ter.mode === "random" ? "a D6 for each quarter of the table: 4+ holds phenomena" : `you and Chaos put down ${PIECES} pieces each`);
+    say(`Battlezone: ${ZONES[G.ter.zone]}`, G.ter.mode === "random" ? "a D6 for each 60cm square of the table: 4+ holds phenomena" : `you and Chaos put down ${PIECES} pieces each`);
     await sleep(1);
     await rollSun();if(G.scen==='strike'){const p=makePiece('planet','large');G.strike75=addPiece(p,HW-4.5+p.r,0);}
     if(G.scen==='fleet'&&Array.isArray(G.map109)){for(const q of G.map109)addPiece(q,q.x,q.z,true);break}
-    if(G.scen==='fleet'&&G.map109){for(let i=0;i<24;i++)if(G.map109&(1<<i))addPiece({kind:'rocks',a:.72,b:.44,rot:0,dims:'14 × 9cm'},(i%8-3.5)*1.42,Math.floor(i/8)*1.45-1.45,true);break}
+    if(G.scen==='fleet'&&G.map109){for(let i=0;i<24;i++)if(G.map109&(1<<i))addPiece({kind:'rocks',a:.72,b:.44,rot:0,dims:'14 × 9cm'},(i%8-3.5)*2.13,Math.floor(i/8)*2.18-2.18,true);break}
     if (G.ter.mode === "random") await randomTerrain(); else await placeTerrain();
     if (G.ter.mode !== "random") break;
     G.ter.step = "review"; say("The battlefield is set", `${G.terrain.filter((T) => T.kind !== "ring").length} pieces${G.effects.flares ? ` · ${G.effects.flares} solar flare${G.effects.flares > 1 ? "s" : ""}` : ""}${G.effects.bursts ? ` · ${G.effects.bursts} radiation burst${G.effects.bursts > 1 ? "s" : ""}` : ""}`);
@@ -6802,7 +6805,7 @@ function unsafeSprint104(m){const f=fwd(m.yaw),d=speedM(m)+(m.faction==='necrons
 function intercept105(s,x,z,yaw){
  if(s.low||(G.pk?s.team!==DEF():s.team!==ATK()))return 0;
  let t=G.pk;
- if(t){if(t.unit.reserve)t={x:5.55,z:0};else if(!alive(t)||crippled(t))return 0;}
+ if(t){if(t.unit.reserve)t={x:HW-.45,z:0};else if(!alive(t)||crippled(t))return 0;}
  else if(G.port65&&alive(G.port65)&&G.port65.team!==s.team)t=G.port65;
  else if(G.scen==='breaker'||G.scen==='convoy'||G.convoy98){let d=Infinity;for(const q of G.ships){if(q.team===s.team||!alive(q)||q.unit.reserve||!(G.scen==='breaker'?q.unit.barrier58:q.transport))continue;const r=distCm(s,q);if(r<d){d=r;t=q}}}
  if(!t)return 0;
@@ -6821,7 +6824,7 @@ function bestMoves(s) {if(s.retreat508&&!s.low&&!s.dead){const p=exit508(s);retu
     for(let n=-steps;n<=steps;n++){const h=n*Math.PI/12,cap=R.speeds?R.speeds[sailAspect(s,s.yaw-h)]:R.max;
       for(const frac of cap>0&&R.speeds?[0,.5,1]:[1]){
         const p=stepPath43(s,h,cap*frac,R);if(!p.valid||p.off&&!runs(s,p))continue;
-        let v=(sc(s,p.x,p.z,p.yaw)-risk104(s,p))+(G.convoy98&&s.team===DEF()?-95*Math.hypot(6.4-p.x,-1.6-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70))+(p.off?1000:0);for(const t of terr())if((t.kind==='rift'||isRocks(t))&&pathCross(p.pts,t,s.base))v-=t.kind==='rift'?40:s.spd&&s.escort?0:2;
+        let v=(sc(s,p.x,p.z,p.yaw)-risk104(s,p))+(G.convoy98&&s.team===DEF()?-95*Math.hypot(HW+.4-p.x,-HD/2-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70))+(p.off?1000:0);for(const t of terr())if((t.kind==='rift'||isRocks(t))&&pathCross(p.pts,t,s.base))v-=t.kind==='rift'?40:s.spd&&s.escort?0:2;
         if(v>bv){best=p;bv=v}if(!n&&v>sv){sv=v;st=p}
       }
     }
@@ -6832,7 +6835,7 @@ function bestMoves(s) {if(s.retreat508&&!s.low&&!s.dead){const p=exit508(s);retu
   }
   if (R.free) {
     for (let a = 0; a < 360; a += 30) for (const fr of [0, .5, 1]) { const rad = a * Math.PI / 180, p = pathFor(s, s.x + Math.cos(rad) * R.max * fr, s.z + Math.sin(rad) * R.max * fr); if (!p.valid || (p.off && !runs(s, p))) continue;
-      let v = (sc(s, p.x, p.z, p.yaw)-risk104(s,p)) + (G.convoy98&&s.team===DEF()?-95*Math.hypot(6.4-p.x,-1.6-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70)) + (p.off ? 1000 : 0); for (const T of terr()) if (T.kind === "rift" && pathCross(p.pts, T, s.base)) v -= 40; if (v > bv) { bv = v; best = p; } }
+      let v = (sc(s, p.x, p.z, p.yaw)-risk104(s,p)) + (G.convoy98&&s.team===DEF()?-95*Math.hypot(HW+.4-p.x,-HD/2-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70)) + (p.off ? 1000 : 0); for (const T of terr()) if (T.kind === "rift" && pathCross(p.pts, T, s.base)) v -= 40; if (v > bv) { bv = v; best = p; } }
     best ??= pathFor(s, s.x, s.z); return { best, bv, st: null, sv: -1e9 };
   }
   if(s.shadow5&&!s.order){for(let a=-deg;a<=deg;a+=15)for(const fr of [0,.25]){const p=stepPath43(s,a*Math.PI/180,R.max*fr,R);if(!p.valid||p.off)continue;let v=(sc(s,p.x,p.z,p.yaw)-risk104(s,p));if(v>bv){best=p;bv=v}}}
@@ -6843,7 +6846,7 @@ function bestMoves(s) {if(s.retreat508&&!s.low&&!s.dead){const p=exit508(s);retu
     const first=fr<0?len:R.piv,rest=fr<0?0:Math.max(.05,len-first);
     const tx=s.x+f[0]*first+(f[0]*Math.cos(rad)+r[0]*Math.sin(rad))*rest,tz=s.z+f[1]*first+(f[1]*Math.cos(rad)+r[1]*Math.sin(rad))*rest;
     const p=pathFor(s,a===0?s.x+f[0]*len:tx,a===0?s.z+f[1]*len:tz,fr<0?rad:undefined);if(!p.valid||(p.off&&!runs(s,p))||trial?.duplicate(p))continue;
-    let v = (sc(s, p.x, p.z, p.yaw)-risk104(s,p)) + (G.convoy98&&s.team===DEF()?-95*Math.hypot(6.4-p.x,-1.6-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70)) + (p.off ? 1000 : 0);
+    let v = (sc(s, p.x, p.z, p.yaw)-risk104(s,p)) + (G.convoy98&&s.team===DEF()?-95*Math.hypot(HW+.4-p.x,-HD/2-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70)) + (p.off ? 1000 : 0);
     for (const T of terr()) if (T.kind === "rift" && pathCross(p.pts, T, s.base)) v -= 40; else if (isRocks(T) && pathCross(p.pts, T, s.base)) v -= 2.5 + (crippled(s) ? 3 : 0) + (s.escort ? 2 : 0);
     if (v > bv) { bv = v; best = p; }
     const straight=!p.pivot && Math.abs(wrap(p.yaw - s.yaw)) < .01;
@@ -9099,7 +9102,8 @@ function fleetText(team) {
   return [`${F.side} · ${tot} pts`, F.cmd ? `${F.cmd.title} (Ld ${F.cmd.ld}, ${F.cmd.rerolls} re-roll) ${F.cmd.pts} · aboard ${F.cmd.aboard}` : "no fleet commander",
     ...us.map((u) => `${u.placed ? "✓" : "·"} ${u.name}: ${[...new Set(u.ships.map((s) => s.title.split("-")[0]))].map((c) => { const k = u.ships.filter((s) => s.title.startsWith(c + "-")).length; return `${k > 1 ? `${k}× ` : ""}${c}`; }).join(" + ")} · ${u.pts - (u.ships.some((s) => s.cmd) ? F.cmd.pts : 0)}`)].join("\n");
 }
-let pinchGap=0,touchGuide=false,spin227=0,twist227=0;
+let pinchGap=0,touchGuide=false,spin227=0,twist227=0,mid227=null;
+const TILT0=-1.12,tiltTo=v=>{tilt=Math.max(-1.5,Math.min(-.45,v))};   // the camera's pitch: -1.5 nearly straight down, -.45 low along the table
 function chartTouch(){
   if(!hud.chart&&(!pointer.touch&&canvas.width>=700||!/^(deploy|move|shoot|enemy|ordnance|end)$/.test(G.phase)))return;
   const boxes=hud.chart??=Array.from({length:6},()=>spawn({text:'',style:'display:none;',press:{}}));
@@ -9109,10 +9113,10 @@ function chartTouch(){
   boxes.forEach((b,i)=>{
     if(!live||i===0&&!active||i===5&&!touchGuide){put(b,'style','display:none;');return;}
     const x=[0,0,43,86,135][i];
-    put(b,'text',['NEXT SHIP','−','+','FIT','?',`CHART CONTROLS\nDrag to pan · pinch to zoom\nTwist to rotate · FIT resets\nTap a ship, then a destination or target.\nChoose orders before moving.\nTap an aim button again to cancel.\nNEXT SHIP centres an available vessel.\nTap here to close`][i]);
+    put(b,'text',['NEXT SHIP','−','+','FIT','?',`CHART CONTROLS\nDrag to pan · pinch to zoom\nTwist to rotate · two fingers up/down tilt\nRight-drag rotates and tilts · FIT resets\nTap a ship, then a destination or target.\nChoose orders before moving.\nTap an aim button again to cancel.\nNEXT SHIP centres an available vessel.\nTap here to close`][i]);
     put(b,'style',PLATE+`position:absolute;left:calc(env(safe-area-inset-left) + ${i===5?12:x+8}px);bottom:calc(env(safe-area-inset-bottom) + ${i===5?116:i===0?14:canvas.width<700?canvas.height-122:113}px);font:bold ${i===5?13:i===1||i===2?20:12}px Georgia;line-height:1.5;text-align:center;white-space:pre;color:#a4e2ff;`+(i===5?'padding:14px;':`width:${[canvas.width<700?canvas.width*.25:102,40,40,46,40][i]}px;height:41px;line-height:37px;`));
     if(!globalThis.deckPress1046(b))return;
-    if(i===0)keyNext();else if(i===3){cam.x=cam.z=0;cam.d=1;spin227=0;}else if(i>=4)touchGuide=!touchGuide;else cam.d=Math.min(2,Math.max(.3,cam.d*(i===1?1.25:.8)));
+    if(i===0)keyNext();else if(i===3){cam.x=cam.z=0;cam.d=1;spin227=0;tilt=TILT0;}else if(i>=4)touchGuide=!touchGuide;else cam.d=Math.min(2,Math.max(.3,cam.d*(i===1?1.25:.8)));
   });
 }
 function shallow(){return canvas.height<540&&canvas.width>=600}
@@ -9576,7 +9580,7 @@ function recordFlight(){
   for(const w of G.waves)if(w.sq.length)add(w,(w.cap?'CAP ':'')+craftShort(w.sq));
   for(const sv of G.salvos)if(sv.str)add(sv,'◆ S'+sv.str);
   for(const c of G.echo??[])if(c.tag.text)add(c,c.tag.text);
-  if(G.exitTag)add(G.exitRecord??={x:G.runDir*5.85,z:0,team:DEF()},'EXIT');
+  if(G.exitTag)add(G.exitRecord??={x:G.runDir*(HW-.15),z:0,team:DEF()},'EXIT');
   for(const m of G.mines??[])add(m,'✦ MINE');
   return ord;
 }
@@ -9933,6 +9937,7 @@ const frame = (now, dt) => {
   if (K) {
     const kr = (K.pr?.held ? 1 : 0) - (K.pl?.held ? 1 : 0), kf = (K.pf?.held ? 1 : 0) - (K.pb?.held ? 1 : 0);
     if(K.spinL?.held||K.spinR?.held)spin227=wrap(spin227+dt*1.6*(Number(!!K.spinR?.held)-Number(!!K.spinL?.held)));
+    if(K.tiltU?.held||K.tiltD?.held)tiltTo(tilt+dt*.8*(Number(!!K.tiltU?.held)-Number(!!K.tiltD?.held)));
     if (kr || kf) { const m = view.at.y * .9 * dt, rx = Math.cos(yaw), rz = -Math.sin(yaw), ux = Math.sin(yaw), uz = Math.cos(yaw); cam.x += (rx * kr - ux * kf) * m; cam.z += (rz * kr - uz * kf) * m; cam.x = Math.max(-TBL_HW(), Math.min(TBL_HW(), cam.x)); cam.z = Math.max(-HD - 1, Math.min(HD + 1, cam.z)); }
     if (K.zin?.held) cam.d = Math.max(.3, cam.d * (1 - dt * 1.2)); if (K.zout?.held) cam.d = Math.min(2, cam.d * (1 + dt * 1.2));
     if (KP("help")) showKeys = !showKeys;
@@ -9952,10 +9957,11 @@ const frame = (now, dt) => {
     const gap=Math.max(15,Math.hypot(pointer.x-second.x,pointer.y-second.y));
     const ang227=Math.atan2(pointer.y-second.y,pointer.x-second.x);
     if(pinchGap&&gap>24&&pinchGap>24)spin227=wrap(spin227+wrap(ang227-twist227));twist227=ang227;
+    const my=(pointer.y+second.y)/2;if(pinchGap&&mid227!=null&&Math.abs(gap-pinchGap)<6)tiltTo(tilt+(my-mid227)*.004);mid227=my;   // two fingers dragged up or down together: tilt
     if(pinchGap)cam.d=Math.min(2,Math.max(.3,cam.d*pinchGap/gap));
     pinchGap=gap;dragged=true;
-  }else pinchGap=0;
-  if(pointer.down&&dragged&&!pointer.touch&&pointer.buttons===2)spin227=wrap(spin227+(pointer.dx||0)*.007);else if (pointer.down && dragged&&!pinchGap&&G.drag585==null) { const m = view.at.y * 1.0 / canvas.height, rx = Math.cos(yaw), rz = -Math.sin(yaw), ux = Math.sin(yaw), uz = Math.cos(yaw), ddx = pointer.dx || 0, ddy = (pointer.dy || 0) * 1.6; cam.x -= (rx * ddx + ux * ddy) * m; cam.z -= (rz * ddx + uz * ddy) * m; cam.x = Math.max(-TBL_HW(), Math.min(TBL_HW(), cam.x)); cam.z = Math.max(-HD - 1, Math.min(HD + 1, cam.z)); }
+  }else{pinchGap=0;mid227=null}
+  if(pointer.down&&dragged&&!pointer.touch&&pointer.buttons===2){spin227=wrap(spin227+(pointer.dx||0)*.007);tiltTo(tilt+(pointer.dy||0)*.004)}else if (pointer.down && dragged&&!pinchGap&&G.drag585==null) { const m = view.at.y * 1.0 / canvas.height, rx = Math.cos(yaw), rz = -Math.sin(yaw), ux = Math.sin(yaw), uz = Math.cos(yaw), ddx = pointer.dx || 0, ddy = (pointer.dy || 0) * 1.6; cam.x -= (rx * ddx + ux * ddy) * m; cam.z -= (rz * ddx + uz * ddy) * m; cam.x = Math.max(-TBL_HW(), Math.min(TBL_HW(), cam.x)); cam.z = Math.max(-HD - 1, Math.min(HD + 1, cam.z)); }
   const tap186=!pointer.down&&wasDown&&downAt&&!dragged?p:null;
   if (!pointer.down && wasDown && downAt && !dragged && (G.dockTap || G.clear207 || G.prompt?.hive485 || watching205() || G.prompt?.braceTarget || /deploy|move|shoot|terrain/.test(G.phase) || G.riftPick || G.tbAim || G.nav)) click(p);
   if(!pointer.down&&wasDown&&dragged&&G.drag585!=null&&p&&G.sel===G.drag585&&G.phase==='move'&&!G.prompt&&!G.busy){const s=G.ships[G.sel],path=pathFor(s,...p);if(path?.valid){const arcs=G.arcs;G.arcs=true;click(p);G.arcs=arcs}}
@@ -9966,8 +9972,8 @@ const frame = (now, dt) => {
   else if (pointer.wheel) cam.d = Math.max(.3, Math.min(2, cam.d * (1 + pointer.wheel / 1000)));
   // the eye: fit the table to the glass, then the hand's zoom and pan
   const aspect = canvas.width / canvas.height, upright = aspect < .9; yaw = (upright ? Math.PI / 2 : 0)+spin227;
-  const lw = tbl === "low" ? (LO.x1 - LO.x0) + .8 : 12.6;   // planetary assault: the low orbit table is framed on its own
-  const th = Math.tan(fov / 2), across = upright ? 8.6 : lw, deep = upright ? lw : 8.6;
+  const lw = tbl === "low" ? (LO.x1 - LO.x0) + .8 : 2 * HW + .6;   // planetary assault: the low orbit table is framed on its own
+  const th = Math.tan(fov / 2), across = upright ? 2 * HD + .6 : lw, deep = upright ? lw : 2 * HD + .6;
   const Dd = cam.d * 1.12 * Math.max(across / (2 * th * aspect), deep * .95 / (2 * th)), sh = cam.shake || 0; cam.shake = Math.max(0, sh - dt * .2);
   if(Math.abs(view.camera-fov)>.00001)view.camera = fov; view.rotation.x = tilt; view.rotation.y = yaw;
   const ox = TBL_C() + cam.x + Math.sin(yaw) * Math.cos(tilt) * Dd, oz = cam.z + Math.cos(yaw) * Math.cos(tilt) * Dd;
@@ -10195,7 +10201,7 @@ async function purge76(){
 }
 async function patrol76(team){if(team!==DEF())return;for(const u of reserves(team)){if(u.portal294)continue;
  const speed=Math.min(...u.ships.map(q=>q.speed)),need=speed<=20?5:speed<30?4:3,v=await arrival426([u],need,team);say('Patrol · '+u.name,'D6 '+v+' · needs '+need+'+');if(v<need)continue;
- const e=d6();u.edge76=e===1?{x0:-6,x1:-5,z0:-4,z1:4,yaw:Y_RIGHT}:e===6?{x0:5,x1:6,z0:-4,z1:4,yaw:Y_LEFT}:e<=3?{x0:-6,x1:6,z0:-4,z1:-3,yaw:Math.PI}:{x0:-6,x1:6,z0:3,z1:4,yaw:0};
+ const e=d6();u.edge76=e===1?{x0:-HW,x1:-HW+1,z0:-HD,z1:HD,yaw:Y_RIGHT}:e===6?{x0:HW-1,x1:HW,z0:-HD,z1:HD,yaw:Y_LEFT}:e<=3?{x0:-HW,x1:HW,z0:-HD,z1:-HD+1,yaw:Math.PI}:{x0:-HW,x1:HW,z0:HD-1,z1:HD,yaw:0};
  if(aiPlace([u],team)===false){say(u.name+' · edge blocked','Remain on patrol');continue}u.reserve=false;await sleep(.4)
 }}
 function ap138(n){const gain=G.iy?stop138(G.fort138,n,d6):n;G.ap=(G.ap||0)+gain;return gain}
@@ -10439,7 +10445,7 @@ function layMinefield(team, k, of,kind='mines') {
    if(Math.abs(a)+rad>HW||Math.abs(b)+rad>HD||terr().some(t=>t!==P&&(isPlanet(t)?Math.hypot(a-t.x,b-t.z)<t.r+(t.well||0)+rad:inT(t,a,b,rad+(t.kind==='rift'?3:0)))))continue;
    x=a;z=b;break
   }
-  const T = G.scen==='pelu'?addPiece(M,k<2?-4:4,k%2?-2:2):addPiece(M, x, z); T.mines = team; T.mineKind=kind; T.phage=kind==="spores";
+  const T = G.scen==='pelu'?addPiece(M,k<2?-6:6,k%2?-3:3):addPiece(M, x, z); T.mines = team; T.mineKind=kind; T.phage=kind==="spores";
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, rr = .6 + (i % 2) * .3; T.things.push(spawn({ glowball: 3, label: true, at: [1, T.x + Math.cos(a) * T.a * rr, SHIP_Y, T.z + Math.sin(a) * T.b * rr], size: [.035, .035, .035], color: [.6, .24, 25] })); }
   T.things.push(spawn({ label: true, text: T.phage?"SPORE FIELD":kind==="seeds"?"DEATHSEEDS":"MINEFIELD", at: [1, T.x, .25, T.z - T.b - .12], style: "font: 800 12px Georgia, serif; color: #ff9a7a; letter-spacing: .15em; text-shadow: 0 1px 3px #000; pointer-events: none; white-space: nowrap;" }));
   return T;

@@ -12,7 +12,7 @@
 // 20: XR14 Chance and tournament Convoy zones.
 // 21: Chance Encounter flagship position.
 // 22: XR variable limits for four additional missions.
-export const RULES_EPOCH = 27   // 25: Daemon Blockade escort escapes scored as in Blockade Run; Exterminatus at the turn limit decided by VP unless the field is held. 24: Chance fill adds capital+escort pairs (Tyranids); Dark Eldar patrol allowed where its 1520-point minimum fits
+export const RULES_EPOCH = 28   // 28: the full 180 x 120 table with XR's printed deployment distances. 25: Daemon Blockade escort escapes scored as in Blockade Run; Exterminatus at the turn limit decided by VP unless the field is held. 24: Chance fill adds capital+escort pairs (Tyranids); Dark Eldar patrol allowed where its 1520-point minimum fits
 // 26: ordinary planets retain the selected battlezone for Haven and Tormentor eligibility.
 
 // 27: registered campaign flagship attendance; commander benefits withheld if absent.

@@ -1,14 +1,18 @@
-// Tournament p118; zones and separation scaled to the 120x80 mat like other missions.
+// XR14 Line Breaker on the 180 x 120 table: defender within 60cm of its long edge, attacker within 15cm of the
+// other, platforms more than 30cm from every edge and more than 15cm from each other.
 export const breach={name:'LINE BREAKER',turns:0,limits:{atk:1000,def:850},defFirst:true,atkFirst:true,
  sub:'1000 each. Defenders reserve 150 for five satellites.\nClear every platform and exit a capital ship across\nthe opposite long edge. Attackers move first.'};
+const HW=9,HD=6;
+// the AI's platform spots: 20cm apart along the centre line, then rows 15cm either side
+export const lineSpots=[0,-1.5,1.5].flatMap(z=>[0,-2,2,-4,4,-6,6].map(x=>[x,z]));
 export function lineZone(team,atk,u){
- const platform=u?.barrier58,depth=team===atk?1:4;
- return [{x0:platform?-3.99:-6,x1:platform?3.99:6,z0:platform?-1.99:team?-4:4-depth,z1:platform?1.99:team?depth-4:4,yaw:team?Math.PI:0,div:0}];
+ const platform=u?.barrier58,depth=team===atk?1.5:6;
+ return [{x0:platform?-HW+3.01:-HW,x1:platform?HW-3.01:HW,z0:platform?-HD+3.01:team?-HD:HD-depth,z1:platform?HD-3.01:team?depth-HD:HD,yaw:team?Math.PI:0,div:0}];
 }
 export function lineOK(G,u,spots,touch){
  for(const p of spots){
   if(u.barrier58&&G.terrain.some(t=>touch(t,p)))return false;
-  if(u.barrier58&&G.ships.some(q=>q.unit.barrier58&&!q.off&&Math.hypot(q.x-p.x,q.z-p.z)<=1))return false;
+  if(u.barrier58&&G.ships.some(q=>q.unit.barrier58&&!q.off&&Math.hypot(q.x-p.x,q.z-p.z)<=1.5))return false;
  }
  return true
 }

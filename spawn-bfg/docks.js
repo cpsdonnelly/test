@@ -1,4 +1,5 @@
-// BFG:XR 14_scenarios p99, 06_support-assets; src/destroy_docks.py.
+// BFG:XR 14_scenarios p99, 06_support-assets; src/destroy_docks.py. The 180 x 120 table, in 10cm units.
+const HW=9,HD=6;
 // Intentionally NOT in missions: the normal deployment and VP victory don't apply.
 const spec={name:'DESTROY THE DOCKS',turns:8,limits:{atk:1500,def:750},
  sub:'Pincer 1500 vs 750 reserves (no battleships) + defences.\n8 turns: destroy both stations, dock, four inner\nplatforms and 25% of reserve points.'};
@@ -47,12 +48,12 @@ function finish(G,winName){
 function zone(G,team,u){
  const rect=(x0,x1,z0,z1,yaw)=>({x0,x1,z0,z1,yaw,div:0});
  if(team===G.atk){
-  const l=rect(-6,-5,-4,4,-Math.PI/2),r=rect(5,6,-4,4,Math.PI/2);
+  const l=rect(-HW,-HW+1,-HD,HD,-Math.PI/2),r=rect(HW-1,HW,-HD,HD,Math.PI/2);
   return !u?[l,r]:u.dockSide<0?[l]:[r];
  }
- if(u?.dockRole==='reserve')return [rect(-6,6,-4,-3,Math.PI)];
- const edge=u?.dockRole==='outer'?6:G.dockPlanet.r+G.dockPlanet.well;
- return [rect(-edge,edge,-4,4,team?Math.PI:0)];
+ if(u?.dockRole==='reserve')return [rect(-HW,HW,-HD,-HD+1,Math.PI)];
+ const edge=u?.dockRole==='outer'?HW:G.dockPlanet.r+G.dockPlanet.well;
+ return [rect(-edge,edge,-HD,HD,team?Math.PI:0)];
 }
 function valid(G,u,spots){
  const P=G.dockPlanet;
@@ -64,7 +65,7 @@ function valid(G,u,spots){
  return true;
 }
 function fieldOK(G,P,x,z){
- return Math.abs(x)<=6-P.a&&Math.abs(z)<=4-P.b&&
+ return Math.abs(x)<=HW-P.a&&Math.abs(z)<=HD-P.b&&
   Math.hypot(x,z)>=G.dockPlanet.r+G.dockPlanet.well+P.a&&
   !G.terrain.some(t=>t.kind==='rocks'&&Math.hypot(x-t.x,z-t.z)<t.a+P.a);
 }
@@ -73,13 +74,13 @@ async function field(G,a,team){
  if(a.isAI(team)){
   // Keep the fields outside the entire well.
   const sign=team===G.atk?1:-1;
-  for(const x of [5.15*sign,-5.15*sign])for(const z of [-2.8,2.8]){
+  for(const x of [7.7*sign,-7.7*sign])for(const z of [-4.2,4.2]){
    if(fieldOK(G,P,x,z)){a.addPiece(P,x,z);return;}
   }
  }else{
   G.ter.piece=P;G.ter.turn=0;
   const sites=[];
-  for(const x of [-5.12,5.12])for(const z of [-2.95,2.95])if(fieldOK(G,P,x,z)){
+  for(const x of [-7.7,7.7])for(const z of [-4.4,4.4])if(fieldOK(G,P,x,z)){
    const tag=spawn({label:true,at:[1,x,.25,z],text:'✧',style:'font:bold 52px Georgia; color:#ffdb78; text-shadow:0 0 10px #ffa322; pointer-events:none;'});
    sites.push({x,z,tag})
   }
@@ -149,7 +150,7 @@ async function assets(G,a,D){
 function position(G,a,u,i){
  const zone0=zone(G,u.team,u)[0],role=u.dockRole;
  if(role&&role!=='reserve'){
-  const ring={station:1.3,dock:1.3,inner:2.2,outer:4.85,monitor:3.4,escort:3.4};
+  const ring={station:1.3,dock:1.3,inner:2.2,outer:7.3,monitor:3.4,escort:3.4};
   const angle={station:2*Math.PI*i/3,dock:0,inner:(i+.5)*Math.PI/2,outer:[.49,Math.PI-.49,Math.PI+.49,-.49][i],monitor:0,escort:Math.PI}[role];
   const r=ring[role],spot=a.layout(u,[r*Math.cos(angle),r*Math.sin(angle)]);
   if(spot.ok)return spot;
@@ -157,14 +158,14 @@ function position(G,a,u,i){
  // Arrive at the long edge, stacked from the centre as in scenarios.place_arrival_at.
  if(role==='reserve'){
   for(let k=0;k<15;k++){
-   const L=a.layout(u,[Math.ceil(k/2)*(k%2?-.8:.8),-4]);
+   const L=a.layout(u,[Math.ceil(k/2)*(k%2?-.8:.8),-HD]);
    if(L.ok)return L;
   }
  }
  let best=null,score=Infinity;
  for(let x=zone0.x0+.2;x<=zone0.x1-.19;x+=.3)for(let z=zone0.z0+.2;z<=zone0.z1-.19;z+=.3){
   const L=a.layout(u,[x,z]);if(!L.ok)continue;
-  const v=role==='reserve'?10*(z+4)+Math.abs(x):role?Math.hypot(x,z):Math.abs(z+1.55)+Math.abs(Math.abs(x)-5.35)*.35;
+  const v=role==='reserve'?10*(z+HD)+Math.abs(x):role?Math.hypot(x,z):Math.abs(z+2.3)+Math.abs(Math.abs(x)-HW+.65)*.35;
   if(v<score){score=v;best=L;}
  }
  return best;
@@ -215,7 +216,7 @@ async function setup(G,a){
  // Offer an automatic mine ring or the defender's choice of eight sites.
  const ring=a.isAI(D)||await a.ask({title:'Eight orbital mines',body:'Place an automatic ring, or pick eight spots inside the gravity well.',yes:'RING',no:'CUSTOM'});
  const clear=(x,z)=>Math.hypot(x,z)>=G.dockPlanet.r+.05&&Math.hypot(x,z)<=G.dockPlanet.r+G.dockPlanet.well&&
-  Math.abs(z)<=3.95&&Math.abs(x)<=5.95&&!G.ships.some(s=>!s.off&&Math.hypot(s.x-x,s.z-z)<s.base+.07)&&
+  Math.abs(z)<=HD-.05&&Math.abs(x)<=HW-.05&&!G.ships.some(s=>!s.off&&Math.hypot(s.x-x,s.z-z)<s.base+.07)&&
   !(G.mines||[]).some(m=>Math.hypot(m.x-x,m.z-z)<.12);
  if(!ring){
   let n=8;

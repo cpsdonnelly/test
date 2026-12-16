@@ -2,7 +2,7 @@ import {VERSION,encode,ENT_N,ARC_SETS,TRAITS} from '../learned/features.mjs'
 import assert from 'node:assert/strict'
 import {gunzipSync} from 'node:zlib'
 import fs from 'node:fs'
-assert.equal(VERSION,9)
+assert.equal(VERSION,10)
 const arc=['front','left','right','rear'],len=ARC_SETS.length+1
 const ship={team:0,id:0,hp:8,maxHp:8,x:0,z:0,pts:100}
 const snap={after:1,turn:1,max:10,g:{atk:0},ships:[ship],mines:[{team:1,x:2,z:3}],blasts:[],salvos:[],waves:[]}
