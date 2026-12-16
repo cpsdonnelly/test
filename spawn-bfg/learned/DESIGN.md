@@ -132,7 +132,9 @@ combination, so the network gets no credit for knowing what the rules alone pred
 
 The network gets each piece's own numbers and works out fleet-level quantities itself, rather than being handed a
 list of hand-made totals. Each ship row has its battery firepower, lance strength and best range per arc (front, left,
-right, rear), torpedo strength, launch-bay strength, armour, shields, turrets, speed, hits and the special rules of its
+right, rear; a weapon counted in every arc it covers, which is what can fire at a ship in that arc), the same
+firepower and lance strength again by exact arc combination (front, left, right, rear, left/front, right/front,
+left/front/right, left/right, all round, other: one left/front/right battery of 6 is not three batteries of 6), torpedo strength, launch-bay strength, armour, shields, turrets, speed, hits and the special rules of its
 weapons (`TRAITS`: nova, warp, pulsar, random firepower and so on, 26 today). Torpedo salvos and attack-craft waves in
 flight, blast markers and mines are pieces of their own. Each side is then pooled three ways: mean, max, and sum / 10.
 The sum is what lets totals through (all torpedo strength, all bays, all mines): with only mean and max, a fleet of

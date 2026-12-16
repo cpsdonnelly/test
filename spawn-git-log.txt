@@ -1,3 +1,4 @@
+0d7ef7c1 2026-12-16 Claude Learned evaluation: guns and lances by exact arc combination (overlapping arcs no longer read as extra guns)
 58d29519 2026-12-16 Claude Fleet contents: weapon special rules, mines and sum pooling in the learned evaluation; torpedo, bay, salvo and mine totals in sharp's fleet features
 25c48dcf 2026-12-16 savi edited pages582
 3f800bb5 2026-12-16 savi Recorded the blockade setup discrepancy and verified pilot labels in all four turn modes
@@ -397,4 +398,3 @@ d04b6a9d 2026-12-15 platform edited architecture
 278a2ea5 2026-12-15 savi edited hulls471, mistakes196 and design
 ea792a8d 2026-12-15 savi edited prices212, relic480, flights, game, relics480, reliquary2532, va480, vb480, vc480, vd480, ve480 and vf480
 ee01a0bd 2026-12-15 savi edited relic480
-4a0e2ff7 2026-12-15 savi edited progress470

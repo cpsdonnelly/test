@@ -207,6 +207,9 @@ Fixed-force scenarios keep their sizes: Cruiser Clash, The Bait, Parol's Bait, N
 Macharia's End, Pelucidar, the Gauntlet, Hidden Convoy. The four H4 missions now scale as reviewed above. `LIMDEBUG=1` prints each side's limit and
 mustered points. The builder now builds the drawn list at any size (the game's defaultBuild only does so up to 1000).
 
+**Arc combinations (16 Dec, Claude).** Ship rows also give firepower and lances by exact arc set (features.mjs
+`ARC_SETS`), so overlapping arcs aren't counted as extra guns; feature version 7, re-export.
+
 **Fleet contents (16 Dec, Claude).** Sharp's fleet features gain totals per 1000 points, ours and the enemy's:
 torpedo strength (`tors`), launch-bay strength (`bays`), salvos launchable at once (`salv`, a squadron counting once)
 and mines on the table (`mine`); each weight gets a learned slope on each, starting at 0, so play is unchanged until
