@@ -138,3 +138,15 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 - 16 Dec 09:10 · Rath's Last Stand draft: automatic scoring counted the Hive as Imperials despite the Navy zone on side A. Corrected the survival check and recorded Hive first, eight turns. Irregular deployment now checks every ship stem instead of terrain placement alone.
 
 - 695 · Tau Space escape checked after movement; previously compared destination with itself during mirrored setup development.
+- 16 Dec · Sharp608 stopped during control922/10/3. Fixed Gothic preset inherited random 500 cap, rejected at 980. Pin Gothic checkpoint only to 1000; retain sampled sizes for varied training. No completed checkpoint score.
+- 718 · Equal placeholder budgets hid side selection for fixed battles coded 1xxxx. Use explicit roles, not budget equality.
+- 719 · Ork player could only face the Onslaughts, not position them. Check human deployment separately from presets.
+- 721 · Drone pursuit needs mkPath for travel, not just destination coordinates.
+
+- 722 · Repeated small drone volleys defeated the generic single-volley brace threshold. In Mission Six only, attempt brace at the first opportunity.
+
+- 724 · Both Hunters originally drove into the crowded centre, forced failed disengagement before boarding. Move freight to outer column facing Sheva’s and seek contact at minimum first move.
+
+- 724 · Supply and Demand initially dispatched seat zero regardless of Hunter side. Dispatch G.first after turnStart.
+726 · Fixed forces used any as a builder bypass. Do not equate that to open fleet choice or count a zero placeholder as small.
+729 · Fixed fleet muster printed zero limits and generic sides before fleet assignment. Use role tags instead.

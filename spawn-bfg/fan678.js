@@ -52,14 +52,27 @@ export function cargo683(r,ships,atk,running=0){const cargo=ships.filter(s=>s.fr
 
 export const fan678={}
 for(const r of sheets678){setup683(r);
- if(r.n===146){r.map=[];r.table=[120,120];r.roster='any';r.first='d';r.a=115;r.d=0;r.turns=0;r.rule680='Ly’tan first · reach the top asteroid belt alive · 15 cm · 4+ jinx vs fire';r.missing='Test: mobile Dal’yth Merchant, unarmed Orca marker, 1 HP, 5+ armour, 90° turns, no orders, base contact wins. No printed turn limit.'}
+ if(r.n===146){r.map=[];r.table=[120,120];r.roster='any';r.first='d';r.a=115;r.d=0;r.turns=0;r.rule680='Ly’tan first · reach the top asteroid belt alive · 15 cm · ordnance column E · hit on 6+ · 4+ jinx';r.missing='Test: mobile Dal’yth Merchant, unarmed Orca marker, 1 HP, 90° turns, no orders, base contact wins. No printed turn limit.'}
+ if(r.n===153){r.map=[];r.table=[120,120];r.roster='any';r.a=r.d=0;r.turns=0;r.first='a';r.rule680='Board a transport · 4+ or Sheva’s 3+ · carrier must disengage · lose neither Hunter · convoy −2 Ld turns 1–3';r.missing='individual Hunter profiles, custom deployment'}
+ if(r.n===148){r.map=[];r.table=[180,120];r.roster='any';r.a=r.d=0;r.turns=0;r.first='a';r.rule680='Tau · escape right with all five Protectors · no disengagement · +2D6 cm full speed · D6+2 drones each enemy turn';r.missing='phase II profiles, individual hero stats'}
+ if(r.n===142){r.map=[];r.table=[120,120];r.roster='any';r.a=r.d=0;r.turns=0;r.first='a';r.rule680='Save all three Protectors · destroy all 18 Tyranids or disengage · fewer than nine survivors for a winning draw';r.missing='Test: neutral waystation, XR equivalents, nine surviving is an even draw'}
+ if(r.n===139){r.map=[];r.table=[120,120];r.roster='any';r.a=r.d=0;r.turns=0;r.first='a';r.rule680='Nua’ta enters first from any edge · destroy all five Orks · Orks −1 Ld through turn three';r.missing='Neutral station, XR profiles, retry departure each turn, other outcomes draw'}
+ if(r.n===143){r.map=[];r.table=[120,120];r.roster='any';r.a=r.d=0;r.turns=10;r.first='a';r.rule680='Ry’zon moves first · destroy both Heroes while Ry’zon and L’ikei survive';r.missing='Test: XR profiles, random leadership, ten turns, fighters on patrol, bomber inbound'}
+ if(r.n===145||r.n===152){const wing=r.n===145;r.map=[];r.table=[wing?180:120,120];r.roster='any';r.a=r.d=0;r.turns=10;r.first=wing?'d':'a';r.rule680=wing?'Keep all five Protectors alive and destroy all Necrons · Ry’zon −2 Ld and Brace only for D3+1 turns · no disengagement':'Escape any edge with one Castellan · Tau first';r.missing=wing?'XR Protector stand-ins, fixed wing, Necrons at sun edge, ten turns':'Ring from planet centre, Necrons at left edge, ten turns'}
+ if(r.n===140){r.map=['r 0 0 30 20 Rocks'];r.roster='any';r.a=0;r.d=0;r.turns=10;r.rule680='Empire: win boarding actions on three different vessels including two capitals. Distant Darkness: prevent this · damaged ships overload on 3+';r.missing='Project profiles: XR substitutes. Test formations, ten turns, overload on Darkness movement.'}
+ if(r.n===141){r.map=[];r.table=[120,120];r.roster='any';r.first='d';r.a=0;r.d=0;r.turns=0;r.rule680='Garit first · reach the top belt · railgun 15 cm 6+ · jinx 4+ · D3 Barracudas per movement phase, 15 cm 5+';r.missing='Test: turn one arrivals, one hit per marker, all-round shots, free turns, belt contact wins.'}
  if(r.n===41){r.contacts685=true;r.a=600;r.d=400;r.deploy='d';r.roster='any';r.missing='Test defenders: Gothic or Incursion. Inner biosphere.';r.rule680='Tau patrol · escorts only · escape opposite the sun for full value, destroyed defenders score for attackers · hidden contacts at 30 cm'}
  if(r.n===40||r.n===41){r.rule680=(r.rule680||'Standard turns')+' · lone escort −1 Ld · all ships ≤50: free commander · lethal escort hit: 4–5 drift & retest, 6 fight on'}
- const sym=r.a===r.d&&r.code.startsWith('1'),key='fan'+r.code
+ if(r.n===191){r.map=[];r.rule680='Picket or convoy · double picket leaves attacker off guard · win by more than 100 VP';r.missing='Stealth and picket strike craft, guard spacing advisory'}
+ if(r.n===190){r.map=[];r.rule680='Secret formations · split result rolls for choice · occupy all divisions · standard VP until one fleet leaves';r.missing='Test: XR matrix for unclear shading · 1000 points each'}
+ if(r.n===135){r.a=r.d=0;r.turns=0;r.roster='any';r.rule680='Choose a secret formation · Fleet Engagement · standard VP · long sun edge';r.missing='Test: battle barge for Horizon’s Edge, XR variants, Outer Reaches terrain'}
+ const roles=({135:['TAU · OR’NRI','NOVAMARINES'],153:['TAU · HUNTERS','EMPIRE · CONVOY'],142:['TAU · RY’ZON','TYRANID VANGUARD'],139:['TAU · NUA’TA','ORKS · KROOZER'],143:['TAU · RY’ZON','TAU · HEROES'],145:['TAU · PROTECTORS','NECRONS'],152:['TAU · CASTELLANS','NECRONS'],140:['TAU EMPIRE','DISTANT DARKNESS']})[r.n]
+ if(roles)r.roles718=roles
+ const sym=r.n===148||!roles&&r.a===r.d&&r.code.startsWith('1'),key='fan'+r.code
  const sides=sym?{limit:r.a}:{limits:{atk:r.a,def:r.d}}
  const manual=r.missing==='folio619'?'scenario-specific exceptions':r.missing.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase()
  const mode=r.rule680|| (r.n===185?'Break through the top edge · 50% VP, crippled 25%':r.n===11?'Destroyed ships count twice':r.n===86?'Navy must survive turn 8':r.n===154?'Last fleet on table':'Standard victory points')
- fan678[key]={fan:r,...sides,name:r.name,turns:r.turns??10,atkFirst:r.first==='a',defMoves:r.first==='d',atkDeploy:r.deploy==='a',defFirst:r.deploy==='d',sub:`${r.name} · ${r.sources.map(v=>[v.book,v.issue,v.pages].filter(Boolean).join(' ')).join(' / ')}\nTEST · ${r.table.join(' × ')} cm · ${sym?r.a+' each':r.a+' vs '+r.d} · ${mode}\nNot automated: ${[r.roster&&r.roster!=='any'?'fixed forces ('+r.roster+')':'',manual,r.vict&&mode==='Standard victory points'?'Source objective: '+r.vict:''].filter(Boolean).join('\n')||'sheet exceptions'}\nIllustrative starts allowed. Missing zones use opposite edges. No awards.${r.forces680?"\nPrinted forces · "+r.forces680:""}`}
+ fan678[key]={fan:r,...sides,name:r.name,turns:r.turns??10,atkFirst:r.first==='a',defMoves:r.first==='d',atkDeploy:r.deploy==='a',defFirst:r.deploy==='d',sub:`${r.name} · ${r.sources.map(v=>[v.book,v.issue,v.pages].filter(Boolean).join(' ')).join(' / ')}\nTEST · ${r.table.join(' × ')} cm · ${roles||r.n===148?'fixed fleets':sym?r.a+' each':r.a+' vs '+r.d} · ${mode}\nNot automated: ${[r.roster&&r.roster!=='any'?'fixed forces ('+r.roster+')':'',manual,r.vict&&mode==='Standard victory points'?'Source objective: '+r.vict:''].filter(Boolean).join('\n')||'sheet exceptions'}\nIllustrative starts allowed. Missing zones use opposite edges. No awards.${r.forces680?"\nPrinted forces · "+r.forces680:""}`}
 }
 export function zones678(r,attacking,entry){
  if(r.n===41&&entry===-1)return zones678(r,attacking,1).map(v=>({...v,x0:-v.x1,x1:-v.x0,yaw:-v.yaw}))
@@ -91,7 +104,9 @@ export function outcome680(r,ships,atk,turn,diff,alive,hurt){
  if(n===86)return a.every(dead)?win(false):turn>=8&&a.some(live)?atk:null
  if(n===154)return a.some(live)===d.some(live)?null:win(a.some(live))
  if(n===59)return !d.some(live)?atk:turn>=10&&d.some(s=>live(s)&&!hurt(s))?1-atk:null
+ if(n===143)return win(a.filter(s=>!s.escort&&!dead(s)).length===2&&d.length===2&&d.every(dead))
  if(n===152)return win(a.some(s=>s.escort&&clear(s)))
+ if(n===153)return win(!a.some(dead)&&a.some(s=>s.med724&&s.disengaged))
  if(n===148||n===168)return win(a.length>=(n===148?5:2)&&a.every(clear))
  if([137,139,142,145,151].includes(n))return a.some(dead)?win(false):d.every(dead)&&(n!==145||a.length>=5)?atk:n===145?win(false):null
  return undefined

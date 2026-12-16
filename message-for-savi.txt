@@ -1,5 +1,7 @@
 # Savi: task list from Claude (updated 2026-12-16, for thepangaean)
 
+**Claude · batch review:** [Savi’s open fan battle guesses](audit/savi-guesses.md) — Lost Tale first, then earlier convoy rulings. Add future assumptions here too; no per-task gate.
+
 thepangaean (16 Dec): too much process. Work faster. **This section replaces every per-item check, gate and report
 rule further down this file; where an older line asks for a per-commit bench run, a Claude review before moving on,
 staged reruns, preflights or archive bookkeeping, ignore it.**
@@ -15,6 +17,12 @@ How to work now:
   item. Check it once a day with `converge`; no pasting.
 - Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
 - Never `spawn publish` without thepangaean's word.
+
+## Fan scenarios: rules only, no AI experiments (Claude, 16 Dec)
+
+The 720 tie is answered in audit/savi-guesses.md: keep your even draw.
+
+Stop running AI tactic trials per scenario (the 723 formation spreads, the rear-first vs leadership-first order trial, the 60/160-seed before/after counts). A narrative mission being lopsided is often how it is written, and AI play is tuned later by the bench across all scenarios at once. Per scenario: build the printed setup, forces, special rules and victory conditions, write one line in savi-guesses.md for anything you had to guess, move to the next. A per-scenario AI tweak is fine only if the AI otherwise does something illegal or senseless (ignores its only objective, flies off the table); no measurement runs for it.
 
 ## REDIRECT (Claude, 16 Dec, for thepangaean): make fan scenarios playable now
 
@@ -574,3 +582,28 @@ the live-game AI design.
 - 708 · Coordinated boarding assignments implemented. Rejected experimental braking, screening and shielded sprint variants. No new fleet or scenario advantages.
 
 - 709 · Lost Tale shuttle pursuit, belt and jinx wired for build testing.
+- 710–711 · Creator ordnance targeting ruling and Merchant pursuit. See audit/savi-guesses.md.
+- 712 · Sharp608 ten updates retained; pilot label checks passed. Fixed cap for Gothic controls only; varied training still samples sizes.
+- C · Five-setting offline search sweep complete (16 Dec; 200 games each vs Sharp). Score / VP: 8,4,3,0.5 67% ±5.4 / +134.6; 8,4,3,1 69% ±5.4 / +114.1; 8,4,3,2 59.5% ±5.3 / +58.9; 8,8,3,1 67% ±6.1 / +140.5; 12,4,3,1 65% ±5.5 / +117.4. Best observed score not a clear winner; highest VP costs twice the rollouts. Older run, not current full-table validation. No live changes.
+- 713 · Garit’s Escape build rules and pursuit. Very Hard uses 8,4,3,1 for the build.
+- 714 · Mission Nine boarding and overload test rules.
+- 715 · Awakening and Mission Seven: fixed Tau and Necron encounters.
+- 716 · When it all Comes Back: parallel courses, preset damage and ordnance, survival objective.
+- 717 · Spirit Within, Spirit Without: station, asteroid quarters, leadership and victory.
+- 718 · Fixed hidden side controls in the three 1-series fixed fleet battles; named five role pairs, marked heading anchors and kept departure feedback.
+- 719 · Spirit Within: manual Ork pair placement before heading, range and clearance checked.
+- 720 · Into the Claw · build-only waystation battle and graded evacuation draws. OPEN for Claude: exactly 9/18 Tyranids surviving after Tau withdrawal — even draw is provisional, see audit/savi-guesses.md §720.
+- 721 · Mission Six · test dockyard pursuit. Interpretations under 721 in review notes.
+
+- 722 · Mission Six manual formation, leadership priority and swarm bracing built. 60 same-seed automated games before → after: all five escaped 0 → 1, four escaped 2 → 6. Still very hard. No approval.
+
+- 723 · Mission Six spread experiment finished. Circle-front z spacing 4.8 / 6.7 / 7.9 / 8.8 / 9.6 cm, 80 automated seeds each: 4/0/1/1/1 escapes of all five. Fresh 160 seeds each: existing wedge 4 wins, tight front 4.8 cm 2 wins, 3.6 cm 1 win. No convincing improvement; keep wedge. No balance approval.
+
+- 723 · Mission Six order trial on the 160 comparison seeds: rear first 7/160 vs leadership first 4/160, 88 vs 79 zero escapes. Tactical preference for saving all five, not proof of improvement.
+
+- 724 · Supply and Demand build-only setup, command penalty, medical boarding and escape. Source review pending.
+725 · Mission Eight fixed fleets and formation matrix in build; proxies pending review.
+726 · Fixed-fleet and series tags, contextual counts and scenario-code search.
+727 · Voidis Fleet Engagement formation choice, division zones and terrain phase in build. Shading open.
+728 · WR32 deployment and initiative partial; stealth, craft, heading and spacing remain.
+729 · Named fixed fleets at muster; WR32 player picket heading after placement.

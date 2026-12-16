@@ -198,7 +198,7 @@ if(!isMainThread){
   const sid=o=>{const i=o?a.G.ships.indexOf(o):-1;return i<0?null:i}
   const flagsOf=o=>Object.keys(o).filter(k=>o[k]===true).sort()
   let weightsTag=null
-  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){
+  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922,controlCap}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
     // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
     if(match==='?pool'){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});const ok=[];for(const id of Object.keys(a.LISTS)){let good=true
@@ -217,7 +217,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       // Chance Encounter: XR14 "works best between 750 and 1,000"; below 750 almost no list can field its minimum forces
       // (the Blackstone fallback alone is 750), so it draws only from the sizes of 750 and up
       const limPool=(process.env.LIMITS||String(process.env.LIMIT||1000)).split(' ').map(Number),chancePool=limPool.filter(x=>x>=750)
-      const pool=scen==='chance'?(chancePool.length?chancePool:[1000]):limPool,LIM=pool[Math.floor(seed('limit/'+key)()*pool.length)]
+      const pool=scen==='chance'?(chancePool.length?chancePool:[1000]):limPool,LIM=controlCap??pool[Math.floor(seed('limit/'+key)()*pool.length)]
       // points per XR's Forces paragraph: only scenarios that say "agree on a points limit" take the drawn limit L,
       // split between the sides as that scenario says; scenarios with fixed forces keep them (Cruiser Clash, The Bait, ...)
       if(!globalThis.bfgLim0)globalThis.bfgLim0=Object.fromEntries(Object.entries(a.SCENS).map(([k,v])=>[k,{limit:v.limit,limits:v.limits&&{...v.limits}}]))
@@ -334,7 +334,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
     for(const only of SCEN_LIST){const jobs=fixtures('pool922',1).map(f=>({...f,minds:['sharp','heur'],varied:true,only}));await run(jobs);console.log('ok',only)}
   }
   async function gothic(k,weights,ledger){
-    const jobs=[];for(let j=0;j<20;j++)for(const bot of ['normal','default','tuned'])jobs.push({match:'gothic,gothic',key:'control922/'+k+'/'+j,minds:[bot==='normal'?'heur':'sharp','heur'],weights:bot==='tuned'?weights:null,seat922:j%2,only:'fleet',varied:false})
+    const jobs=[];for(let j=0;j<20;j++)for(const bot of ['normal','default','tuned'])jobs.push({match:'gothic,gothic',key:'control922/'+k+'/'+j,minds:[bot==='normal'?'heur':'sharp','heur'],weights:bot==='tuned'?weights:null,seat922:j%2,only:'fleet',controlCap:1000,varied:false})
     const res=await run(jobs);const wdl=[0,1,2].map(i=>[1,.5,0].map(score=>res.filter((q,j)=>j%3===i&&q.score===score).length).join('-'))
     const row={games:k*2000,normal:wdl[0],stock:wdl[1],sharp:wdl[2]};appendFileSync(ledger+'.checks',JSON.stringify({...row,res})+'\n');console.log('CHECKPOINT',JSON.stringify(row))
   }

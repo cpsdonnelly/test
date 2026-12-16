@@ -918,3 +918,26 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 16 Dec · Stolen Goods: allocate available AI boarders across the most distinct reachable unchecked freighters, no knowledge of cargo. Retain original pursuit after testing alternatives.
 
 16 Dec · 709 The Lost Tale (sheet 146): shuttle first, 15 cm, 4+ jinx vs fire. Test choices: mobile Dal’yth Merchant facing marker 30cm ahead, Orca marker 1 HP 5+ 90° no orders, intact base reaching 10 cm strip wins; otherwise pursuer wins. Build only.
+
+16 Dec 2026 · Lost Tale, creator ruling: replace assumed escort column and 5+ armour with ordnance column E and 6+ to hit for batteries and lances because the scenario calls the shuttle a marker. Printed 4+ jinx follows. Retain shuttle first turn.
+
+16 Dec · Lost Tale Merchant AI: choose a legal straight pursuit when that brings the shuttle into 30 cm ion range. Tactical preference only.
+
+16 Dec · Garit’s Escape: 20 cm shuttle, 25 cm Barracudas. Marker shooting per p38 overrides normal ordnance targeting. Test rulings in audit/savi-guesses.md.
+16 Dec · Very Hard: try K=4 instead of 3 per older search sweep, C=8/top=3/z=1 unchanged. No measured advantage over K=3 claimed.
+16 Dec · Mission Nine 714: fixed Tau fleets, 3 boarding wins including two capitals, 3+ self-destruct at Darkness movement. Test choices logged in audit/savi-guesses.md.
+16 Dec · 715: Awakening and Mission Seven use fixed test fleets. Any Castellan escapes / five Protectors survive and wipe out Necrons. Assumptions in audit/savi-guesses.md.
+16 Dec · 716: When it all Comes Back opens mid-fight with pre-existing damage and craft. Kill both Heroes without losing Ry’zon or L’ikei. Test readings in audit/savi-guesses.md.
+16 Dec · 717: Spirit Within, Spirit Without. Five Orks vs Nua’ta; leadership delay and rolls to leave port. Test assumptions in audit/savi-guesses.md.
+- 2026-12-16 · Spirit Within: player chooses each Onslaught pair centre then heading instead of a preset centre, respecting the 30 cm setup radius.
+- 2026-12-16 · Into the Claw: fixed forces, Tau first, one Protector lost ends battle, destroy all 18 or draw on withdrawal. See guesses 720.
+- 2026-12-16 · Mission Six build test: all five Protectors exit right before drones destroy one; automatic pursuit. See guesses 721.
+
+- 2026-12-16 · 722 Mission Six: manual Tau formation or wedge, facing right; AI prioritises high leadership for thrust and braces against drone fire. No stat changes.
+
+- 2026-12-16 · 723 Mission Six: keep wedge, order the trailing Protector first (leadership breaks ties) because later captains risk losing their thrust attempt. No changes to player orders or stats.
+
+- 2026-12-16 · 724 Supply and Demand build: Hunters first. Board cargo, disengage carrier before losing either Hunter. See guesses 724.
+2026-12-16 · 725 Mission Eight uses fixed 15 vs 15, secret XR formations and standard VP. Test substitutions in audit/savi-guesses.md.
+2026-12-16 · 727 Voidis Fleet Engagement shares XR formation picks, uses full-width B per blueprint. Provisional matrix.
+2026-12-16 · 728 WR32 picket and convoy, guard down on matching pickets, leadership/speed/escort roll, strict >10% VP. Partial.

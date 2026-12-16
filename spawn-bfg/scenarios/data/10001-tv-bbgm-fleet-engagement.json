@@ -31,6 +31,7 @@
   }
  },
  "agreeEqual": true,
+ "rulings": ["727: test XR matrix for unreadable shading, 1000 points each and full-width set-up B per record."],
  "order": {
   "first": "choice"
  },

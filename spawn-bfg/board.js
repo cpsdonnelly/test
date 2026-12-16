@@ -119,7 +119,7 @@ fn fragment(c: VertexOutput) -> vec4f {
     if (ghost > .5) { col += select(vec3f(.4, 1., .5), vec3f(1., .15, .1), ghost > 1.5) * (tedge * 1.5 + .06) * (.75 + .25 * sin(t * 6.)); }
   }
   // Brass astrolabes. Split orange/violet sectors when both fleets contest.
-  if(tmarks[63].w>8.){col+=vec3f(1.,.62,.13)*ring(length(p),3.,.036);}
+  if(tmarks[63].w>8.){col+=vec3f(1.,.62,.13)*ring(length(p-tmarks[63].xy),tmarks[63].z,.036);}
   if(tmarks[60].w>.5){
     for(var ix=60;ix<64;ix++){
       let o=tmarks[ix];if(o.w<.5){break;}
