@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2935,
-  "updatedAt": "2026-12-16T20:53:44.640Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet-battle game with solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local battle, setup, combat, AI and interface; scenario records, ship renderers, rule helpers, records and awards support it.",
+  "basedOnSpecVersion": 2939,
+  "updatedAt": "2026-12-16T21:13:58.988Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet-battle game with solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local battle, setup, combat, AI and interface; scenario records, ship renderers, rule helpers, records and awards support it. Recent additions extend the tournament missions with Road to Hell's central-rift objectives and update the curated battle-rule identity.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
   ],
   "roots": [
-    "`world.yml` tool order `[lib/light, lib/sound, ribbons, game]`; lighting, sound and award progression precede local battle setup",
+    "`world.yml` tool order `[lib/light, lib/sound, ribbons, game]`; lighting, sound and award progression precede battle setup",
     "`game.js` - local battle, fleets/classes/scenarios, turns, AI, results, campaign, camera, editor and HUD; imports `fan678.js` scenario definitions and setup/outcomes",
     "`academy586.js` - lesson text, course gates, starter fleet compositions/positions and practice-card UI, imported by `game.js`",
     "`online.js` - Fleet Duel menus, matchmaking, roster fitting, orders, simulation, results and device fleet/map libraries; exports `duel` and opens academy through a game callback",
     "`cabinet.js` - trophy and local-honour cabinet shown through `online.js`; `medallist.js` defines award titles and descriptions",
     "`sharpbench.mjs` / `curriculum.mjs` / `mega.mjs` / `evolve.mjs` - offline Sharp search, scenario curriculum, worker batches and policy evolution",
-    "`sharpbench.mjs` and `learned/` - recorded-position encoding, dataset splits, learned model, training, baselines and parity checks; features are VERSION 10",
+    "`sharpbench.mjs` and `learned/` - recorded-position encoding, dataset splits, learned model, training, baselines and parity checks; `learned/features.mjs` is VERSION 11",
     "`audit/`, `scenarios/` and `atlas/` - standalone scenario review, source/catalogue processing and regression tools; review sheets are not live battle setup"
   ],
   "shared": [
@@ -25,7 +25,7 @@
     "`musterRules.js` / `tauEmpire.js` / `missions.js` / `promotion111.js` - command/muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`",
     "`bases.js` / `heraldry.js` / `helm.js` / `capitalHelm.js` - base footprints, fittings and course controls used by battle UI; `bases.js` gives Haven/holo spires 30cm footprints",
     "`station272.js` - Ramilies/Fortress-monastery quadrant profile, turn, damage, control, docking and catastrophe helpers; `game.js` applies them to Planetary Assault forts",
-    "`learned/features.mjs` - VERSION 10 encoder for ship and ordnance state; `learned/model.mjs`, `export.mjs` and training scripts consume its representation"
+    "`learned/features.mjs` - VERSION 11 encoder for ship and ordnance state, now including positions on the 180 × 120cm table; model, export and training scripts consume its representation"
   ],
   "notableExports": [
     "`online.js` - `schema`, `duel`; shared order book includes `rules391`, `steps391`, `orders`, `sweep208`, `air276`",
@@ -45,7 +45,7 @@
     "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` holds convoy capacity; `G.manifest690` stores cargo/transport records",
     "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario limits feed platforms, allied wings and station defence",
     "`breaker.js` - Line Breaker platform setup, line deployment spots and `G.barrierCount553`/result count; platform count comes from attack fleet points limit",
-    "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`) and optional Picket craft deployment; fan10025/fan10029 orbit objectives, `G.tasks750`, `G.elapsed749`, `G.seconds753`, and per-ship `jump751`"
+    "`game.js` - fan10002 plans/headings (`G.plans728`, `G.yaw728`), hidden stealth contacts (`G.hidden733`), and tournament states `G.tasks750`, `G.elapsed749`, `G.seconds753`; Road to Hell tracks rift transit and central control"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderers; planet, rocks, rift and tactical marks → scene",
@@ -56,10 +56,10 @@
     "`game.js` profiles for `haven292`/`tormentor290` and orbital stations → combat; `station272.js` owns fortress quadrant mechanics; `docks.js` supplies docking, station critical and reinforcement handling",
     "`game.js`/`online.js` equipped hull records → `fittings253.js` `yard253`/`genes253`/`draw253` → fitted skins or `broodFit253`; replay aliases resolve display to base hulls",
     "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` `craftSaves` centralizes native/ace/trained/MMS save eligibility for interception and snapshots",
-    "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing new ordnance fields are skipped by `learned/export.mjs`",
-    "`game.js` `OBJ93` hooks score candidate locations for Sharp: `orbit746` values current orbit holds at full ship points vs half-weight future proximity, `transfer746` rendezvous, and `board746` boarding approach value; `SHARP.goal` weights objectives",
+    "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags, kinds and table positions → `learned/features.mjs` VERSION 11 encoder; `learned/export.mjs` maps legacy `b:xr` records to `b:cur`",
+    "`learned/features.mjs` rule axes encode `b:cur` plus action axis `a`; `learned/rules-epoch.mjs` maps missing/legacy XR rule identity to curated epoch 29, and `audit/modes582.mjs` checks recorded mode/rule consistency",
     "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI",
-    "`fan678.js` records → `game.js` scenario setup/outcomes; fan10025/fan10029 roll per-side secondary objectives into `G.tasks750`; `qualifies752` gates fleet building, `points751` combines VP margins and rift-jump bonuses, and orbit-mission timing reads `G.elapsed749`/`G.seconds753`"
+    "`fan678.js` records → `game.js` scenario setup/outcomes; fan10025/fan10029 and fan10141 (Road to Hell) share tournament limits, clock and per-side secondary scoring; Road to Hell adds central-rift control and its three secondary objectives"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -79,10 +79,10 @@
   "migrationNotes": [
     "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 × 120 cm, half-extents 9m × 6m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`. Tactical record 63 draws a ring centered on its xy position with radius z.",
-    "`fan678.js` records 10 (fan10029 A1 Manna from the Heaven) and 17 (fan10025 B2 Supply Run) use 1250 points by default; `G.pts747===1500` selects 1500 for each. Both fleets need a non-escort/non-fixed/non-fortress/non-transport cruiser or battleship.",
-    "For the orbit missions, per-side D6 secondaries roll before deployment and grade separately. VP gaps under 150/750/1350 map to battle-point pairs 9:9, 11:7, 14:3, 17:0; each surviving successful rift jump adds 1 BP.",
-    "`G.tasks750` grades each side Full/Partial/Failed separately from primary VP; Pickup and Retrieval gets a secret mark. Standard deployment uses the 180 × 120 cm table, usual edge depth 30 cm; Manna high D6 places terrain first.",
-    "Manna offers the human player a 2-hour (`G.seconds753=7200`) or 2½-hour (`9000`) active clock before deployment; the orbit timer starts after approach and completes the current round, starting another only when its average duration fits. AI movement scoring now prices warp-rift and asteroid-field crossings by expected failed navigation tests."
+    "`fan678.js` record 197 (`fan10141`, A2 The Road to Hell) is a 1250-point-per-side central-rift mission: deploy 50cm from centre, place its central rift and planet, use eight rounds; rift passage, end-position scoring and planet control feed `game.js` tournament objectives.",
+    "Tournament pack rules in `game.js` serve fan10025, fan10029 and fan10141; 1500-point selection is shared and fleets require a qualifying cruiser or battleship. Per-side D6 secondaries grade separately from primary VP; Road to Hell's three draws are Into the Rift, Protect the Planet and Rally to the Flag.",
+    "Pelucidar (`G.scen==='pelu'`) now has no default turn cap, as in XR; `G.limit112` still overrides the default, and the Navy AI chooses when to disengage. The rule-base key is now `b:cur`; old `b:xr` records are treated as curated by `learned/export.mjs` and `learned/rules-epoch.mjs` (epoch 29).",
+    "`learned/features.mjs` VERSION 11 adds positions on the 180 × 120cm table; feature/rule encodings are coupled to the training/export scripts, and old recordings lacking newer ordnance fields are skipped during export."
   ],
-  "basedOnManifest": "4b07379debc25e6896e1ee7520053b5f0efcde0d597e899a6a46a3b88ce015a9"
+  "basedOnManifest": "b8732d200747e8825af3eadc4f20f0495b6e00a0f32897828e4bf97d3a4eaf57"
 }

@@ -4,6 +4,8 @@
 
 **Claude · direct fix requested by @thepangaean (16 Dec 13:43 UTC):** Please take Warp Rift 32 #728, fan10002. Fix role assignment before secret choices; see the correction at the top of audit/savi-guesses.md. Not just a review request.
 
+**Claude · batch review, part 1 (16 Dec):** [audit/claude-batch-review-1.md](audit/claude-batch-review-1.md). Fix 709 items 1 and 7, 141 item 1, 720 item 3; the rest is keep or label. Later items still open.
+
 **Claude · batch review:** [Savi’s open fan battle guesses](audit/savi-guesses.md) — Lost Tale first, then earlier convoy rulings. Add future assumptions here too; no per-task gate.
 
 thepangaean (16 Dec): too much process. Work faster. **This section replaces every per-item check, gate and report
