@@ -66,3 +66,5 @@ These are the implementations to verify, **not** a claim that every detail below
 738 · WR32 own means local ship/squadron pool, not fleet even when carrying admiral. Crew skills apply as normal. Check exotic exceptions.
 740 · supersedes 732 timing: single deployment selectable on any own placement. All skipped means no deployment consumed, no further craft this setup. AI chooses last.
 741 · WR32 interpretation: shuffled private numbering stays fixed; owner chooses placement order, not forced ascending. AI keeps shuffled order.
+742 · WR32 owner chooses compact, abreast or column on reveal if room. Preset geometry, folded ranks and stem measurement are implementation choices. Packed fallback needs review.
+743 · WR32 crowded reveal: retry compact ranks on shifted grids. No fit keeps marker, retries at owner turn and after drift; retains forced surprise. Provisional timing, not printed.

@@ -2483,16 +2483,65 @@ async function test733(s,title,own){
  }
  const target=ld-Number(retry&&!!s.pirate509)
  say(title+' · '+a+' vs Ld '+target,(retry?'Re-roll · ':'')+(a<=target?'Passed':'Failed'));play('dice',.6);await sleep(.65);return a<=target}
-async function show733(c,forced){G.undo=null;G.hidden733=G.hidden733.filter(q=>q!==c);destroyFx(c.tag);play('warp',.55);say('Contact '+c.id,c.name)
- const spots=[];for(const s of c.ss){let best=null
- for(let i=0;i<=400;i++){const r=Math.sqrt(i/400),x=c.x+r*Math.cos(i*2.4),z=c.z+r*Math.sin(i*2.4);if(Math.abs(x)>9-s.base||Math.abs(z)>6-s.base||spots.some(p=>Math.hypot(p.x-x,p.z-z)<p.s.base+s.base)||G.ships.some(q=>alive(q)&&Math.hypot(q.x-x,q.z-z)<q.base+s.base))continue;best={s,x,z};break}
- spots.push(best||{s,x:c.x,z:c.z})}
+function ranks742(c,column){
+ const n=c.ss.length,base=Math.max(...c.ss.map(s=>s.base)),gap=base*2+.025
+ const [fx,fz]=fwd(c.yaw),rx=-fz,rz=fx
+ // Centre each rank independently. Try the widest clear front first, then fold it.
+ for(let width=Math.min(n,1+Math.floor(2/gap));width>=1;width--){
+  const depth=Math.ceil(n/width)
+  if((depth-1)*gap>2)break
+  for(let k=0;k<=200;k++){
+   const dx=Math.sqrt(k/200)*Math.cos(k*2.4),dz=Math.sqrt(k/200)*Math.sin(k*2.4),out=[]
+   for(let i=0;i<n;i++){
+    const s=c.ss[i],row=Math.floor(i/width),a=(i%width-(Math.min(width,n-row*width)-1)/2)*gap,b=((depth-1)/2-row)*gap
+    const x=c.x+dx+rx*(column?b:a)+fx*(column?a:b),z=c.z+dz+rz*(column?b:a)+fz*(column?a:b)
+    if(Math.hypot(x-c.x,z-c.z)>1.0000001||Math.abs(x)>9-s.base||Math.abs(z)>6-s.base||G.ships.some(q=>alive(q)&&Math.hypot(q.x-x,q.z-z)<q.base+s.base))break
+    out.push({s,x,z})
+   }
+   if(out.length===n)return out
+  }
+ }
+ return null
+}
+function compact743(c){
+ const order=c.ss.slice().sort((a,b)=>b.base-a.base),nearby=G.ships.filter(q=>alive(q)&&Math.hypot(q.x-c.x,q.z-c.z)<=1+q.base+order[0].base)
+ // Retry on shifted hex grids: a centre-first spiral can strand a whole rank by an edge.
+ const gap=order[0].base*2+.001
+ for(let pass=0;pass<=24;pass++){
+  const slots=[]
+  if(!pass){for(let i=0;i<=400;i++){const r=Math.sqrt(i/400);slots.push([r*Math.cos(i*2.4),r*Math.sin(i*2.4)])}}
+  else{
+   const theta=(pass%6)*Math.PI/18,cs=Math.cos(theta),sn=Math.sin(theta),n=Math.ceil(1.2/gap)+1
+   for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){
+    const u=(i+(j%2)*.5+((pass-1)%4)*.25)*gap,v=(j+Math.floor((pass-1)/6)*.25)*gap*.866025404
+    if(u*u+v*v<=1)slots.push([u*cs-v*sn,u*sn+v*cs])
+   }
+   slots.sort((a,b)=>a[0]**2+a[1]**2-b[0]**2-b[1]**2)
+  }
+  const out=[]
+  for(const [dx,dz] of slots){const s=order[out.length],x=c.x+dx,z=c.z+dz
+   if(Math.abs(x)>9-s.base||Math.abs(z)>6-s.base||out.some(p=>Math.hypot(p.x-x,p.z-z)<p.s.base+s.base)||nearby.some(q=>Math.hypot(q.x-x,q.z-z)<q.base+s.base))continue
+   out.push({s,x,z});if(out.length===order.length)return c.ss.map(ship=>out.find(p=>p.s===ship))
+  }
+ }
+ return null
+}
+async function show733(c,forced){G.undo=null;forced=!!(forced||c.forced743)
+ let spots=c.ss.length?compact743(c):[]
+ if(c.ss.length>1&&(!isAI(c.team)||!spots)){
+  const line=ranks742(c,false),column=ranks742(c,true)
+  spots??=line||column
+  if(!isAI(c.team)&&(line||column)){const choice=await ask({title:'Contact '+c.id+' · '+c.ss.length+' escorts',body:'All stems within 10cm, facing with the marker. Long formations fold into ranks.',yes:line?'ABREAST':'COLUMN',no:'COMPACT',...(line&&column?{alt:'COLUMN'}:{})})
+   if(choice===true)spots=line||column;else if(choice==='alt')spots=column}
+ }
+ if(!spots){c.forced743=forced;c.retry743=true;say('Contact '+c.id+' · no clear formation','Retry after drift · '+c.name);await sleep(.6);return false}
+ G.hidden733=G.hidden733.filter(q=>q!==c);destroyFx(c.tag);play('warp',.55);say('Contact '+c.id,c.name)
  if(spots.length){const s=c.ss[0];placeUnit(s.unit,{spots,yaw:c.yaw,div:0});if(forced&&s.shadow5){say('Mimic engines · '+s.name,'Surprise automatically passed');float(s,'MIMIC · AUTO PASS','#73f3ec')}else if(forced&&!await test733(s,'Surprise · '+s.name,true))for(const q of c.ss){q.blind733=true;float(q,'NO SHIELDS OR TURRETS','#ff9770')}}await sleep(.5)}
 async function turn733(team){for(const s of G.ships)if(s.team===team)s.blind733=false
- const drift=[];for(const c of [...G.hidden733])if(c.team===team){const open=isAI(team)?G.turn>=2||G.ships.some(s=>s.team!==team&&alive(s)&&distCm(c,s)<=45):await ask({title:'Contact '+c.id+' · '+c.name,body:'Reveal now to act normally, or move under stealth without firing.',yes:'REVEAL',no:'STAY HIDDEN'});if(open)await show733(c,false);else drift.push(c)}
+ const drift=[];for(const c of [...G.hidden733])if(c.team===team){const open=c.retry743?true:isAI(team)?G.turn>=2||G.ships.some(s=>s.team!==team&&alive(s)&&distCm(c,s)<=45):await ask({title:'Contact '+c.id+' · '+c.name,body:'Reveal now to act normally, or move under stealth without firing.',yes:'REVEAL',no:'STAY HIDDEN'});if(!open||await show733(c,false)===false)drift.push(c)}
  for(const c of drift){const [dx,dz]=fwd(c.yaw),limit=Math.min(1.5,...[[dx,c.x,9],[dz,c.z,6]].map(([d,v,b])=>Math.abs(d)<.001?99:(b-Math.sign(d)*v)/Math.abs(d)))
  let length=limit;if(!isAI(team)&&limit>.75){const v=await ask({title:'Contact '+c.id+' · speed',body:'Cruiser · turn up to 45° after 15cm',yes:'FULL',no:'HALF',alt:'CHOOSE'});if(v==='alt'){G.echoHint357='Tap distance along bearing · 7.5 to 15cm';length=await new Promise(res=>G.dockTap=p=>{if(p){G.dockTap=null;res(clamp((p[0]-c.x)*dx+(p[1]-c.z)*dz,.75,limit))}});G.echoHint357=''}else if(!v)length=.75}
- c.x+=dx*length;c.z+=dz*length;if(length>=1.499&&!isAI(team)){const t=await ask({title:'Contact '+c.id+' · facing',body:'15cm travelled',yes:'STRAIGHT',no:'LEFT 45°',alt:'RIGHT 45°'});c.yaw+=t===true?0:t==='alt'?-Math.PI/4:Math.PI/4}ink733(c);play('engine',.35);await sleep(.2)}}
+ c.x+=dx*length;c.z+=dz*length;if(length>=1.499&&!isAI(team)){const t=await ask({title:'Contact '+c.id+' · facing',body:'15cm travelled',yes:'STRAIGHT',no:'LEFT 45°',alt:'RIGHT 45°'});c.yaw+=t===true?0:t==='alt'?-Math.PI/4:Math.PI/4}ink733(c);play('engine',.35);await sleep(.2);if(c.retry743)await show733(c,false)}}
 async function sense733(s,w,seen){if(!s||!alive(s)||s.low)return;for(const c of [...G.hidden733])if(c.team!==s.team&&!seen?.has(c)&&Math.hypot(c.x-(w||s).x,c.z-(w||s).z)<=(w?WR+.15:s.fixed?5:3)){
  seen?.add(c);if(!isAI(s.team)&&!await ask({title:'Contact '+c.id+' · '+s.name,body:'Attempt a sensor leadership test?',yes:'SCAN',no:'PASS'}))continue;G.undo=null;if(await test733(s,'Scan '+c.id,false))await show733(c,true)}}
 async function pick728(){
@@ -7582,21 +7631,21 @@ function leafValue(team){
   const v=globalThis.bfgLeaf?.(G,team);if(v!=null)return v;
   const lead=vp(team)-vp(1-team);let m=lead;const w=W('wear',team);
   for(const s of G.ships)if(!s.fixed&&alive(s)&&!crippled(s)&&s.maxHp)m+=(s.team===team?-1:1)*w*(s.pts||0)*(1-Math.max(0,s.hp)/s.maxHp);
-  // scenario objectives: ask the scenario who would win if the battle ended here. Where its verdict agrees with the VP
-  // lead nothing changes (pure VP battles are untouched); where an objective overrides VP (a convoy through, a flagship
-  // crippled, a station held) the gap is worth obj x half the fleets' points, scaled up as the turn limit nears and full
-  // once the copy's battle is over. Measured 16 Dec without it: Normal won 14/160 on objectives against VERY HARD.
+  // scenario objectives: ask the scenario who would win if the battle ended here with VP set level (judge93), so only
+  // its objectives can decide; a battle settled by VP alone answers stalemate and nothing changes. A win by objective (a
+  // convoy through, a flagship crippled, a station held) is worth obj x half the fleets' points, scaled up as the turn
+  // limit nears and full once the copy's battle is over. Measured 16 Dec without it: Normal won 14/160 on objectives against VERY HARD.
   const k=(globalThis.bfgSearch??EXPERT_CFG).obj??1;
   if(k){const j=judge93(team),end=G.phase==='over'||G.turn>=maxTurns(),T=maxTurns(),f=end?1:.25+.75*Math.min(1,G.turn/(isFinite(T)?T:10));
-    const half=G.ships.reduce((a,s)=>a+(s.fixed?0:s.pts||0),0)/2;if(j!==null)m+=k*half*f*(j-Math.sign(lead))}
+    const half=G.ships.reduce((a,s)=>a+(s.fixed?0:s.pts||0),0)/2;if(j)m+=k*half*f*j}
   return m;
 }
-// who wins if the battle ended now, from team's side: 1, -1, 0 for a stalemate, null if it can't tell. Runs finish() on
+// who wins on objectives if the battle ended now (VP set level), from team's side: 1, -1, 0 for a stalemate, null if it can't tell. Runs finish() on
 // the search's copy, which is thrown away after the leaf (FORK.judge lets finish past its fork guard; benchDone, sounds,
 // moments, prompts and contact markers are all fenced off for forks).
 function judge93(team){
   if(!FORK)return null;const auto=G.auto;
-  try{FORK.judge=true;G.auto=false;G.phase='end';G.result=null;G.busy=false;finish(false)}catch{return null}finally{FORK.judge=false;G.auto=auto}
+  try{FORK.judge=true;FORK.flat=true;G.auto=false;G.phase='end';G.result=null;G.busy=false;finish(false)}catch{return null}finally{FORK.judge=false;FORK.flat=false;G.auto=auto}
   const r=String(G.result||'');if(/STALEMATE|DRAW/.test(r)||!r)return /STALEMATE|DRAW/.test(r)?0:null;
   const w0=/VICTORY/.test(r)?1:/DEFEAT/.test(r)?-1:null,j=w0===null?null:team===0?w0:-w0;
   if(globalThis.bfgSearch?.log)console.error('judge93',G.scen,G.turn,team,r,j,vp(team)-vp(1-team));return j;
@@ -7621,8 +7670,8 @@ function cloneG(g){
   return cp(g)
 }
 async function forkPlay(team,resume,seed){
-  const real=G,realR=Math.random,realC=clock,realFx=fx.length,copy=cloneG(G);
-  FORK={ended:null,seed};G=copy;forkSeed('start'+team);
+  const stk=stakes93(),real=G,realR=Math.random,realC=clock,realFx=fx.length,copy=cloneG(G);
+  FORK={ended:null,seed,stk};G=copy;forkSeed('start'+team);
   try{
     await aiTurn(team,undefined,resume);
     if(G.phase!=='over'&&!over()){
@@ -7745,7 +7794,7 @@ function evScore(s, x, z, yaw) {
 // them: that is worth SHARP.threat x the VP those guns could take from this fleet next turn (its real weapons, after
 // it moves, against our most exposed ship), plus the older SHARP.guns x its points if that is set.
 // globalThis.bfgMind = ["sharp", ...] picks it; globalThis.bfgSharp overrides the weights. No dice are rolled while it thinks.
-const SHARP=Object.assign({wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5},globalThis.bfgSharp);
+const SHARP=Object.assign({wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5,stake:1},globalThis.bfgSharp);
 // The weights adapt to the fleets: each weight is its base value plus, for every fleet feature k, the weight's own
 // slope SHARP[name+'_'+k] x that feature, plus an optional per-faction offset SHARP[name+'@'+faction]; never below 0.
 // Features (the fleets as mustered, per side): car / esc = share of points on carriers / escorts, lan = lances' share
@@ -7837,8 +7886,46 @@ function sharpVolley(m,t){let pool=[1];for(const q of m.unit||m.out||m.solo?crew
 // losses and the enemy's are priced with the same weights; outside a decision, the side that would inflict it
 function sharpBy(t){return G.sharpBy??1-t.team}
 function sharpVP(t,hp,lost){
-  if(t.escort){const sq=t.unit.ships,n=sq.length,p=sq.reduce((a,q)=>a+shipPts(q),0);return unitVP(p,n,lost,false)+lost*p/n*W('wear',sharpBy(t))}
-  const p=shipPts(t);return (hp<=0?p:hp<=t.maxHp/2?p/4:0)+(t.maxHp-Math.max(0,hp))*p/t.maxHp*W('wear',sharpBy(t))}
+  if(t.escort){const sq=t.unit.ships,n=sq.length,p=sq.reduce((a,q)=>a+shipPts(q),0);return unitVP(p,n,lost,false)+lost*p/n*W('wear',sharpBy(t))+stakeOf93(t,0,lost)}
+  const p=shipPts(t);return (hp<=0?p:hp<=t.maxHp/2?p/4:0)+(t.maxHp-Math.max(0,hp))*p/t.maxHp*W('wear',sharpBy(t))+stakeOf93(t,hp,0)}
+// ---- scenario stakes (HARD and VERY HARD's rollouts): what losing a ship would do to the scenario's verdict, beyond
+// its VP. Once per turn (and again whenever a ship dies or is crippled) each ship is crippled, then destroyed, on a
+// throwaway copy and the scenario is asked who would win if the battle ended there (judge93) with VP set level,
+// so only objectives decide; how far that answer moves against the ship's side is its stake. A flagship whose crippling ends Chance Encounter, a station,
+// the Macharia, a Planet Killer get one; in a battle decided by VP alone every stake is 0. sharpVP adds stake x
+// SHARP.stake x half the fleets' points, so the same number prices both shooting at it and keeping it out of harm.
+const STAKES93=new WeakMap();
+function verdictOn93(copy){
+  const real=G,realR=Math.random,realC=clock,realFx=fx.length,realF=FORK;FORK={ended:null,seed:1};G=copy;Math.random=rng32(0x9e3779b9);
+  try{return judge93(0)}catch{return null}
+  finally{G=real;Math.random=realR;clock=realC;FORK=realF;fx.length=Math.min(fx.length,realFx)}
+}
+function stakes93(){
+  if(FORK)return FORK.stk??null;
+  const key=G.turn+'/'+G.ships.map(q=>q.dead?2:crippled(q)?1:q.escaped||q.disengaged?3:0).join('');let e=STAKES93.get(G);if(e?.key===key)return e;
+  e={key,half:G.ships.reduce((a,q)=>a+(q.fixed?0:q.pts||0),0)/2,dead:[],crip:[],esc:[]};STAKES93.set(G,e);
+  const pts=c=>{const real=G;G=c;try{return [vp(0),vp(1)]}finally{G=real}},b=pts(G),base=verdictOn93(cloneG(G));
+  // the loss to q's side of a change to q, in VP: what the enemy gains over what q's side gains, plus the objective
+  // verdict's swing against q's side x half the fleets' points
+  const loss=(i,q,f)=>{const c=cloneG(G);f(c.ships[i]);const v=pts(c),o=q.team,j=base===null?null:verdictOn93(c);
+    return (v[1-o]-b[1-o])-(v[o]-b[o])+(j===null?0:(j-base)*(o===0?-1:1)*e.half)};
+  G.ships.forEach((q,i)=>{if(q.dead||!q.maxHp||q.escaped||q.disengaged)return;const p=shipPts(q);
+    // destroyed/crippled: only the part beyond the standard VP sharpVP already counts (a rescue ship's double value, a
+    // station's 250, a flagship whose crippling ends Chance Encounter); escaped: what getting q off the table is worth
+    // to its side (a blockade runner, a convoy transport), so q heads for the far edge and the enemy pays to stop it
+    const d=loss(i,q,r=>{r.hp=0;r.dead=true})-p;if(Math.abs(d)>1)e.dead[i]=d;
+    if(!q.escort&&!crippled(q)){const c=loss(i,q,r=>{r.hp=Math.floor(r.maxHp/2)})-p/4;if(Math.abs(c)>1)e.crip[i]=c}
+    if(!q.fixed){const x=-loss(i,q,r=>{r.escaped=true});if(x>1)e.esc[i]=x}});
+  return e;
+}
+// the stake sharpVP adds for t at hp (or `lost` of its squadron): the extra VP and objective value beyond the standard
+// count, x SHARP.stake. Destroying a ship also denies its escape.
+function stakeOf93(t,hp,lost){const e=stakes93();if(!e)return 0;const k=W('stake',sharpBy(t));if(!k)return 0;
+  if(t.escort){if(!lost)return 0;const sq=t.unit.ships,m=sq.reduce((a,q)=>{const i=G.ships.indexOf(q);return a+(e.dead[i]||0)+(e.esc[i]||0)},0)/sq.length;return k*m*lost}
+  const i=G.ships.indexOf(t);return k*Math.max(-shipPts(t),hp<=0?(e.dead[i]||0)+(e.esc[i]||0):hp<=t.maxHp/2?e.crip[i]||0:0)}
+// a ship whose escape is worth something to its side and that no scenario rule already steers (runner) heads for the
+// far edge: its escape value x the share of the table it closes this move, x SHARP.stake
+function escPull93(s,x,z){if(runner(s))return 0;const e=stakes93(),v=e?.esc[G.ships.indexOf(s)];if(!v)return 0;const dir=s.team===0?-1:1;return W('stake',s.team)*v*dir*(z-s.z)/(2*HD)}
 // the chance a hit past the shields is saved: Brace 4+ (a Necron reactive hull 2+), else the reactive hull or
 // Tyranid exo-plating (facSave)
 const sharpSave=(t,braced)=>t.pilot709?.5:braced?(t.rh?5/6:.5):t.faction==='necrons'&&t.rh?(7-t.rh)/6:t.exo?.5:0;
@@ -8019,7 +8106,7 @@ function sharpLead(m,t){G.sharpBy=m.team;const sp=(m.faction==='tau'?40:m.factio
 // SHARP.run x its points x the share of the table it closes toward its exit this move
 function pull681(s,x,z){if(G.run698&&s.team===DEF())return -Math.abs(x*G.run698-2)-Math.abs(z)*.25;const dir=escape681(s);return !dir?0:dir===2?-z:dir===3?-Math.min(HW-Math.abs(x),HD-Math.abs(z)):dir*x}
 const sharpExits=s=>runner(s)||cargoShip(s)||!!s.rescue;
-function sharpObj(s,x,z){if(!runner(s))return 0;return W('run',s.team)*shipPts(s)*(runPull(s,z,x)-runPull(s,s.z))/(2*HD)}
+function sharpObj(s,x,z){const e=escPull93(s,x,z);if(!runner(s))return e;return e+W('run',s.team)*shipPts(s)*(runPull(s,z,x)-runPull(s,s.z))/(2*HD)}
 // attack craft for the sharp mind: each legal mix of the carrier's bays against each enemy it could reach, in expected
 // VP. Bombers' hits go through no shields (sharpHits less the shields), assault boats are raids worth SHARP.raid of a
 // hull hit each, a strike that lands a turn later is discounted by SHARP.far per turn, and an enemy that other waves
@@ -8680,6 +8767,7 @@ function greed7(s){return !!s.shadow5&&!s.dead&&!s.escaped&&!s.landed&&!hurt(s)&
 function parolVP(){return (G.pMines||0)+Math.floor(G.units.filter(u=>u.parol132&&!u.reserve).reduce((a,u)=>a+u.pts,0)/2)}
 function relicScore480(s,dead){if(G.scen==='convoy'&&s.transport&&s.escaped)return 0;if(dead&&s.demi499&&(pure499(s)||orks499(s)))return s.premium499;const p=shipPts(s),f=fallen79(s);if(!s.venerable480)return officer79(p,f,dead,hurt(s),s.disengaged);return dead?Math.floor(p*1.25):hurt(s)?f+Math.floor((p-f)/2):officer79(p,f,false,false,s.disengaged)}
 function vp(team,baseOnly=false) {
+ if(FORK?.flat)return 0;   // judge93's objectives-only verdict: VP set level so only the scenario's objectives decide
  if(G.scen==='fan40007')return G.ships.reduce((v,s)=>v+(s.freight683&&(team===ATK()?s.dead||s.disengaged&&!s.escaped:s.escaped&&!s.dead)?s.cargo690:0),0)
   if(!baseOnly&&G.scen==='conquest')return orbit963(team);
   if(G.echo)return team===DEF()?Math.max(G.cleared266?6:0,cargoReport(G).capacity*2):G.scen==='gauntlet'?5:3;
@@ -8761,7 +8849,7 @@ function finish(surrender) {
    stormReturn921(game).then(()=>{if(G===game){G.returning921=false;finish(false)}});return;
   }
   const dmgPts = (team) => G.ships.filter((q) => q.team !== team).reduce((a, q) => a + (q.maxHp - Math.max(0, q.hp)) + (q.dead ? 3 : crippled(q) ? 1 : 0), 0);
-  const clash = G.scen === "clash", mine = G.relay67?G.relay67.points[0]:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:clash ? dmgPts(1) : vp(1);
+  const clash = G.scen === "clash", mine = G.relay67?G.relay67.points[0]:FORK?.flat?0:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:FORK?.flat?0:clash ? dmgPts(1) : vp(1);
   if(!FORK)G.prompt?.res(false); G.riftPick = null;
   G.aaDone=null;G.phase = "over"; G.result = surrender ? "SURRENDER" : G.auto ? (mine > theirs ? `${winName(0)} WINS` : mine < theirs ? `${winName(1)} WINS` : "STALEMATE") : mine > theirs ? "VICTORY" : mine < theirs ? "DEFEAT" : "STALEMATE";
   if(SC().fan){const r=SC().fan,freight=r.cargo&&cargo683(r,G.ships,ATK(),G.run698),w=r.n===136?(end731().win?ATK():DEF()):r.n===140?(prizes714().win?ATK():DEF()):(r.n===146||r.n===141)?(G.safe709?DEF():ATK()):freight&&freight.winner!==undefined?freight.winner:outcome680(r,G.ships,ATK(),G.turn,mine-theirs,alive,hurt);

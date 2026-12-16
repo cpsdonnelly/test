@@ -155,3 +155,4 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 734 · temporary shield/turret suppression initially missed boarding bonus, supporting turret and holofield paths.
 738 · WR32 sensor rerolls could spend main fleet pool instead of allied wing. Match source of eligibility to spend.
 739 · WR32 “may” had been treated as mandatory for decoys.
+743 · WR32 exhausted placement previously stacked remaining escorts at marker centre. Require a complete non-overlapping formation.

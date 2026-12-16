@@ -952,3 +952,5 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 739 WR32 p10–11: choose zero to floor(real contacts/3) decoys before numbering. AI takes maximum.
 2026-12-16 · 740 WR32 craft may take any one deployment slot, including before carriers. All skipped does not cost a ship placement.
 2026-12-16 · 741 Stealth deployment order is the player’s choice, without renumbering or spending extra placements to browse.
+2026-12-16 · 742 WR32 reveal: player may pick abreast or column instead of automatic compact grouping, retaining marker facing and 10cm radius.
+2026-12-16 · 743 WR32 no stacking on reveal. If no formation fits, keep contact and retry before and after drift with surprise owed.

@@ -636,3 +636,5 @@ the live-game AI design.
 739 · WR32 optional decoy count instead of mandatory maximum. Forced reveal now announces mimic auto-pass.
 740 · WR32 replaces final-only wings with choice on any own deployment. AI still takes last. Off-table carriers use normal capacity for this window only.
 741 · WR32 choose any remaining numbered ship, squadron or decoy per placement. Numbers stay bound to the private roster.
+742 · WR32 escort reveal formation choice added. Compact remains default for automated fleets.
+743 · WR32 crowded contact placement and retry; blocked timing provisional.
