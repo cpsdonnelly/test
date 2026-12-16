@@ -63,6 +63,7 @@ for(const r of sheets678){setup683(r);
  if(r.n===141){r.map=[];r.table=[120,120];r.roster='any';r.first='d';r.a=0;r.d=0;r.turns=0;r.rule680='Garit first · reach the top belt · railgun 15 cm 6+ · jinx 4+ · D3 Barracudas per movement phase, 15 cm 5+';r.missing='Test: turn one arrivals, one hit per marker, all-round shots, free turns, belt contact wins.'}
  if(r.n===41){r.contacts685=true;r.a=600;r.d=400;r.deploy='d';r.roster='any';r.missing='Test defenders: Gothic or Incursion. Inner biosphere.';r.rule680='Tau patrol · escorts only · escape opposite the sun for full value, destroyed defenders score for attackers · hidden contacts at 30 cm'}
  if(r.n===40||r.n===41){r.rule680=(r.rule680||'Standard turns')+' · lone escort −1 Ld · all ships ≤50: free commander · lethal escort hit: 4–5 drift & retest, 6 fight on'}
+ if(r.n===197){r.rule680='Deploy 50cm from centre · finish within 20cm of the central rift for ship cost in VP if not crippled · D6 secondary · 8 rounds';r.missing='Test planet to right · centre distances · 3 terrain pieces each'}
  if(r.n===10||r.n===17){r.a=r.d=1250;r.rule680='Cruiser or battleship required · hold central gravity well for both player turns · earn ship cost once · Burn Retros only, no Brace'+(r.n===17?' · non-crippled only':' · deploy 50cm from centre');if(r.n===10)r.rule680+=' · high D6 starts alternating terrain · 2h or 2½h';r.missing=r.n===10?'Test medium planet and up to 3 pieces each':'Pack upgrade rolls under review';r.rule680+=' · D6 secondary · 150/750/1350 VP margins · survive a rift +1 BP';if(r.n===17)r.rule680+=' · 2h active battle · next turn needs average turn time'}
  if(r.n===191){r.map=[];r.rule680='Stealth, picket or convoy · roles first · lead by more than 10% ('+(r.a/10)+' VP) to win; ties at the threshold draw';r.missing='Exotic sensor exceptions'}
  if(r.n===190){r.map=[];r.rule680='Secret formations · split result rolls for choice · occupy all divisions · standard VP until one fleet leaves';r.missing='Test: XR matrix for unclear shading · 1000 points each'}
@@ -89,6 +90,7 @@ export function zones678(r,attacking,entry){
  return [{x0:1-w/20,x1:w/20-1,z0:bottom?h/20-2:-h/20+.1,z1:bottom?h/20-.1:2-h/20,yaw:bottom?0:Math.PI,div:0}]
 }
 export function field678(r,make,add){
+ if(r.n===197){add({...make('rift'),central754:true},0,0,true);add(make('planet','medium'),5,0,true);return}
  for(const row of r.map){const [op,a,b,c,d,label]=row.split(' '),x=(+a-r.table[0]/2)/10,z=(+b-r.table[1]/2)/10
  if(op==='p'&&/planet|world|circe|moon|earth|terra/i.test(c))add(make(/moon/i.test(c)?'moon':'planet',r.n===86?'large':'medium'),x,z,true)
  if(op==='r'&&/rock|asteroid|cloud|gas|rift|dust/i.test(label)&&+c>0&&+d>0){const p=make(/cloud|gas|dust/i.test(label)?'cloud':/rift/i.test(label)?'rift':'rocks');add({...p,a:+c/20,b:+d/20,rot:0,dims:c+' × '+d+'cm'},x+c/20,z+d/20,true)}

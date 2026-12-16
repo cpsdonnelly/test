@@ -964,3 +964,4 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 751 A1/B2 Tournament Pack p2: 9/9, 11/7, 14/3, 17/0 across 150/750/1350 VP gaps. Last fleet alone turns 2–5 gets 1000/750/500/250 VP. One BP per fleet surviving a rift jump. Higher BP wins (interpretation). Secondary grades only.
 2026-12-16 · 752 A1/B2 fleet validation now requires at least one cruiser-family or battleship profile per fleet, not escorts alone.
 2026-12-16 · 753 A1 tournament clock 120/150 minutes selected before deployment. Watch defaults 120. B2 fixed 120.
+2026-12-16 · A2 Road to Hell now uses pack setup and BP. Score each surviving non-crippled ship within 20cm of central rift at finish only; three secondary grades separate. Test interpretations 754.

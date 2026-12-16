@@ -705,3 +705,4 @@ How, when the time comes:
 4. Ask thepangaean for the two Remastered PDFs (or their text) when starting: they are not stored in the repos, since
    cpsdonnelly/test is public. Do not work from memory of these books.
 5. Tuning and the learned evaluation pick the new set up through its `b:` key; it needs its own share of training games.
+754 · Road to Hell A2 pack setup, central control, secondary grades and Hard objective built. See guesses; source review and batch checks open.
