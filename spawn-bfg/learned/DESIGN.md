@@ -106,6 +106,28 @@ Measured on this machine (4 cores), one training step of the planned network (64
 
 **Prior designs this follows:** AlphaStar (StarCraft II) encoded units as a list with continuous positions through a transformer, plus a coarse spatial map; OpenAI Five (Dota 2) encoded units as rows pooled per side; Leela Chess Zero and KataGo are the open search, self-play and learned-evaluation loop for later; Stockfish's NNUE shows how to keep an evaluation cheap inside a deep search.
 
+## Rule sets and their combinations (2026-12-16)
+
+Games record their rule set as one key per axis (game.js `rulesKeys`): `b:` base rules (xr today) and `a:` turn
+structure (std, bag, init, adj). The network reads them three ways, so it can learn each rule's effect and what a
+particular combination does beyond the sum of its parts:
+
+- **Main effects:** each axis has a block of slots in the global row (8 per axis, spares kept so a new rule set takes a
+  free slot without changing the input layout).
+- **Combinations:** each combination of axis values (8 x 8 = 64 today) has its own learned code (`combo_E`), like the
+  scenario's. It starts at 0 and an L2 pull (`COMBO_L2`, 0.01) keeps it near 0 unless the data supports it, so a
+  combination with few games leans on its axes' main effects, and an unseen one uses the main effects alone.
+- **Context reaches the whole board reading:** the global row, scenario code and combination code pass through two
+  layers (with a skip) into a context vector. It is added to every piece, gates each piece's features (1 + tanh), and
+  shifts the hidden layer that reads each pair of pieces. So "in range of that cruiser" can mean something different
+  under Dice Bag, where the enemy may act before you, than under Standard turns; and the two layers let it learn
+  scenario x rules interactions.
+
+Checks: the parity test covers all three paths (worst difference 9e-8 on a trained network with non-zero combination
+codes). `HOLDRULES=a:init` (or `b:xr+a:adj`) exports games of a combination to the holdout split: train without them and
+see whether the network still plays that combination well. The scenario baseline now keys on scenario x role x rule
+combination, so the network gets no credit for knowing what the rules alone predict.
+
 ## How to run it
 
 ```

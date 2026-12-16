@@ -1,3 +1,4 @@
+import {mode582,axis582} from './modes582.mjs'
 // Verify a completed export against the individual saved battles. Do not treat paired perturbations as independent fixtures.
 import {loadAll} from '../learned/data.mjs'
 import {MINDS,SCENARIOS} from '../learned/features.mjs'
@@ -23,11 +24,11 @@ for(const sp of ['train','val','test','holdout']){
 }
 for(const file of fs.readdirSync(src).filter(f=>f.endsWith('.ndjson.gz')).sort()){
  const lines=createInterface({input:fs.createReadStream(src+'/'+file).pipe(createGunzip()),crlfDelay:Infinity})
- for await(const line of lines){if(!line.trim())continue;const rec=JSON.parse(line);if(rec.key.startsWith('control922/')){controls++;continue}const id=g++,key=rec.key+'/'+rec.side;assert.equal(rec.rules,RULES_EPOCH);assert(rec.minds.length===2&&rec.minds.every(m=>MINDS.includes(m)));seen.add(rec.scen);policies.add(key+'/'+rec.weights)
+ for await(const line of lines){if(!line.trim())continue;const rec=JSON.parse(line);if(rec.key.startsWith('control922/')){controls++;continue}const mode=mode582(rec);const id=g++,key=rec.key+'/'+rec.side;assert.equal(rec.rules,RULES_EPOCH);assert(rec.minds.length===2&&rec.minds.every(m=>MINDS.includes(m)));seen.add(rec.scen);policies.add(key+'/'+rec.weights)
   if(!rec.snaps.length){empty++;assert(!owner.has(id));continue}
   const {sp,rows}=owner.get(id);if(groups.has(rec.key))assert.equal(groups.get(rec.key),sp,'same seed across splits');groups.set(rec.key,sp)
   assert.equal(rows.length,Math.min(D.meta.PER_GAME||Infinity,rec.snaps.length));const a=D[sp]
-  for(const i of rows){const x=a.globRow(i);assert(x.every(Number.isFinite));assert.equal(SCENARIOS[a.scen[i]],rec.scen);const seat=x[6]===1?0:1; // fixed attacker 0 in Sharp
+  for(const i of rows){const x=a.globRow(i);assert(x.every(Number.isFinite));assert.equal(SCENARIOS[a.scen[i]],rec.scen);axis582(x,mode);const seat=x[6]===1?0:1; // fixed attacker 0 in Sharp
    assert(rec.snaps.every(s=>(s.g?.atk??1)===0));for(let j=0;j<2;j++)for(let k=0;k<=MINDS.length;k++)assert.equal(x[7+j*(MINDS.length+1)+k],Number(MINDS[k]===rec.minds[seat^j]));
    const win=/^SEAT([01]) WINS/.exec(rec.result);assert.equal(a.result[i],win?(seat===+win[1]?0:2):1);checked++;if(rec.minds[0]!==rec.minds[1])mixed++
    if(sp==='train')trainShips+=a.off[i+1]-a.off[i]

@@ -22,6 +22,15 @@ export const MINDS = ['sharp', 'heur']
 // anything unlisted. A game saved before rule sets were recorded is XR, standard turns
 export const RULE_AXES = [['b', ['xr'], 8], ['a', ['std', 'bag', 'init', 'adj'], 8]]
 export const RULES_N = RULE_AXES.reduce((n, [, , k]) => n + k, 0)
+// the combination of rule-set values as one index (8 x 8 = 64 today), read back from the global row's slots; the network
+// gives each combination its own small learned code on top of the per-axis ones, so it can learn what a pairing does
+// beyond the sum of its parts. New axes multiply the count: COMBOS grows with RULE_AXES
+export const COMBOS = RULE_AXES.reduce((n, [, , k]) => n * k, 1)
+export function ruleIndex(glob) {
+  let off = glob.length - RULES_N, idx = 0
+  for (const [, , k] of RULE_AXES) { let a = 0; for (let i = 1; i < k; i++) if (glob[off + i] > glob[off + a]) a = i; idx = idx * k + a; off += k }
+  return idx
+}
 function ruleHot(keys) {
   const o = []
   for (const [ax, vals, k] of RULE_AXES) {

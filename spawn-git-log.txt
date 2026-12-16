@@ -1,3 +1,6 @@
+62841f47 2026-12-16 Claude Learned evaluation: rule-combination codes, two-layer context, context-gated pieces and pair reading; HOLDRULES holdout; rules in scenario baseline
+accd437e 2026-12-16 savi edited control582
+c5460386 2026-12-16 savi Verify both pilots and the effective turn mode independently in every training position
 e0dc29ba 2026-12-16 Claude Rule-set axes for the AI: per-mode weight offsets, MODES draws, rule set in saved games and learned-eval input, per-rule-set epochs; alternate-mode snapshots; tutorial unblocked
 38177fbf 2026-12-16 platform edited architecture
 5a244970 2026-12-16 Claude Tutorial: add the Starter Kit's three battles and its differences from XR
@@ -395,6 +398,3 @@ ed63b534 2026-12-15 savi edited mistakes196, original468 and design
 9e063115 2026-12-15 savi edited bio467
 aab3a20d 2026-12-15 savi Carnivores choose two different thorax organs, Guardians mix flanks and thorax, claws and tendrils both attack
 3e1329b4 2026-12-15 platform edited architecture
-db7cfbaf 2026-12-15 savi edited pairs467
-6e27e26a 2026-12-15 savi edited parents462 and progress458
-7820a09a 2026-12-15 savi edited mistakes196 and design

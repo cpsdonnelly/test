@@ -2,11 +2,12 @@
 // here for training; test.mjs checks the two agree. Offline only: `cd learned && npm i` first.
 //   node learned/train.mjs <exportDir> <outDir>
 // Env: D (width, 96), H (heads, 4), L (attention layers, 4; 0 = the no-attention baseline), E (scenario code, 16),
-// EPOCHS (10), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu).
+// EPOCHS (10), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu), COMBO_L2 (0.01: how hard a
+// rule combination's own code is pulled to 0, so a combination with few games leans on its axes' main effects).
 // Writes <outDir>/net.json (the best epoch on validation, for model.mjs) and <outDir>/report.json.
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { loadAll } from './data.mjs'
-import { pairs as pairRelations, PAIR_N, SCENARIOS } from './features.mjs'
+import { pairs as pairRelations, PAIR_N, SCENARIOS, COMBOS, ruleIndex } from './features.mjs'
 import { groups, PAIR_HIDDEN } from './model.mjs'
 
 const BACKEND = process.env.BACKEND || 'node'
@@ -20,7 +21,12 @@ export function makeNet(cfg, seed = 1) {
   const normal = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd())
   const mat = (name, r, c, scale = 1 / Math.sqrt(r)) => { w[name] = tf.variable(tf.tensor2d(Float32Array.from({ length: r * c }, () => normal() * scale), [r, c]), true) }
   const vec = (name, n, v = 0) => { w[name] = tf.variable(tf.fill([n], v), true) }
-  mat('in_W', F, D); vec('in_b', D); mat('scen_E', SCEN, E, .1); mat('g_W', GLOB_N + E, D); vec('g_b', D)
+  mat('in_W', F, D); vec('in_b', D); mat('scen_E', SCEN, E, .1); w.combo_E = tf.variable(tf.zeros([COMBOS, E]), true)
+  // the context: the global row (which holds each rule axis's slots), the scenario's code and the rule combination's code,
+  // through two layers, so it can learn interactions (this scenario under these rules), not only the sum of main effects
+  mat('g_W', GLOB_N + 2 * E, D); vec('g_b', D); mat('g2_W', D, D, .5 / Math.sqrt(D)); vec('g2_b', D)
+  // the context also steers how pairs of pieces are read (pair_C) and gates each piece's features (gate_W)
+  mat('pair_C', D, PAIR_HIDDEN, .1 / Math.sqrt(D)); mat('gate_W', D, D, .1 / Math.sqrt(D))
   mat('pair_W1', PAIR_N, PAIR_HIDDEN); vec('pair_b1', PAIR_HIDDEN); mat('pair_W2', PAIR_HIDDEN, H, .1); vec('pair_b2', H)
   for (let l = 0; l < L; l++) {
     const p = 'l' + l + '_'; vec(p + 'ln1_g', D, 1); vec(p + 'ln1_b', D)
@@ -44,8 +50,9 @@ export function batch(S, idx, cfg) {
   return {
     B, N, x: tf.tensor3d(x, [B, N, F]), real: tf.tensor2d(real, [B, N]), ours: tf.tensor2d(ours, [B, N]), theirs: tf.tensor2d(theirs, [B, N]),
     pairs: tf.tensor4d(pr, [B, N, N, PAIR_N]), glob: tf.tensor2d(glob, [B, cfg.GLOB_N]), scen: tf.tensor1d(Int32Array.from(idx, i => S.scen[i]), 'int32'),
+    combo: tf.tensor1d(Int32Array.from(idx, i => ruleIndex(S.globRow(i))), 'int32'),
     margin: tf.tensor2d(Float32Array.from(idx, i => S.margin[i]), [B, 1]), result: tf.oneHot(tf.tensor1d(Int32Array.from(idx, i => S.result[i]), 'int32'), 3),
-    dispose() { for (const k of ['x', 'real', 'ours', 'theirs', 'pairs', 'glob', 'scen', 'margin', 'result']) this[k].dispose() },
+    dispose() { for (const k of ['x', 'real', 'ours', 'theirs', 'pairs', 'glob', 'scen', 'combo', 'margin', 'result']) this[k].dispose() },
   }
 }
 
@@ -55,10 +62,12 @@ const lin = (x, W, b) => { const s = x.shape, o = tf.matMul(x.reshape([-1, s[s.l
 // the same network as model.mjs evaluate(), for a batch
 export function forward(net, t) {
   const { D, H, L } = net.cfg, w = net.w, dh = D / H, { B, N } = t
-  const g = tf.relu(lin(tf.concat([t.glob, tf.gather(w.scen_E, t.scen)], 1), w.g_W, w.g_b))
-  let e = tf.relu(lin(t.x, w.in_W, w.in_b)).add(g.expandDims(1))
+  const g1 = tf.relu(lin(tf.concat([t.glob, tf.gather(w.scen_E, t.scen), tf.gather(w.combo_E, t.combo)], 1), w.g_W, w.g_b))
+  const g = g1.add(tf.relu(lin(g1, w.g2_W, w.g2_b)))
+  let e = tf.relu(lin(t.x, w.in_W, w.in_b)).mul(tf.tanh(lin(g, w.gate_W)).add(1).expandDims(1)).add(g.expandDims(1))
   if (L > 0) {
-    const bias = lin(tf.relu(lin(t.pairs, w.pair_W1, w.pair_b1)), w.pair_W2, w.pair_b2).transpose([0, 3, 1, 2])
+    const pc = lin(g, w.pair_C).reshape([B, 1, 1, -1])
+    const bias = lin(tf.relu(lin(t.pairs, w.pair_W1, w.pair_b1).add(pc)), w.pair_W2, w.pair_b2).transpose([0, 3, 1, 2])
     const keyMask = t.real.sub(1).mul(1e9).reshape([B, 1, 1, N]), heads = x => x.reshape([B, N, H, dh]).transpose([0, 2, 1, 3])
     for (let l = 0; l < L; l++) {
       const P = k => w['l' + l + '_' + k], h = norm(e, P('ln1_g'), P('ln1_b'))
@@ -74,7 +83,8 @@ export function forward(net, t) {
   return { margin: lin(z, w.m_W, w.m_b), logits: lin(z, w.r_W, w.r_b) }
 }
 
-export const lossOf = (o, t) => tf.losses.huberLoss(t.margin, o.margin, undefined, .25).add(tf.losses.softmaxCrossEntropy(t.result, o.logits))
+const COMBO_L2 = +(process.env.COMBO_L2 ?? .01)
+export const lossOf = (o, t, net) => { const l = tf.losses.huberLoss(t.margin, o.margin, undefined, .25).add(tf.losses.softmaxCrossEntropy(t.result, o.logits)); return net && COMBO_L2 ? l.add(net.w.combo_E.square().sum().mul(COMBO_L2 / COMBOS)) : l }
 
 export function save(net) { return { cfg: net.cfg, w: Object.fromEntries(Object.entries(net.w).map(([k, v]) => [k, { shape: v.shape, data: Array.from(v.dataSync()) }])) } }
 
@@ -103,7 +113,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     const order = Array.from({ length: Dd.train.n }, (_, i) => i).sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
     for (let k = 0; k < order.length; k += BATCH) {
       const t = batch(Dd.train, order.slice(k, k + BATCH), cfg)
-      const l = opt.minimize(() => lossOf(forward(net, t), t), true); sum += l.dataSync()[0]; l.dispose(); t.dispose(); nb++
+      const l = opt.minimize(() => lossOf(forward(net, t), t, net), true); sum += l.dataSync()[0]; l.dispose(); t.dispose(); nb++
     }
     const val = measure(net, Dd.val, 128), row = { epoch: ep, trainLoss: +(sum / nb).toFixed(4), val, secs: +((Date.now() - t0) / 1000).toFixed(1) }
     const v = val.rmse ** 2 + val.logloss

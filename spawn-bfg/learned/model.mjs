@@ -10,7 +10,7 @@
 //   final layer norm, then pooled: mean and max over our pieces (ships and ordnance), and over theirs
 //   head: relu([pools, g] W_h + b) -> margin (one number) and win/draw/loss logits (three)
 // With L = 0 it is a pooled per-entity network without attention: baseline (c) of the design.
-import { pairs as pairRelations, PAIR_N, T_SHIP, T_SALVO, T_WAVE } from './features.mjs'
+import { pairs as pairRelations, PAIR_N, T_SHIP, T_SALVO, T_WAVE, ruleIndex } from './features.mjs'
 
 export const PAIR_HIDDEN = 16
 
@@ -50,14 +50,19 @@ function norm(X, n, D, g, b, out) {
 // net: { cfg: {F, GLOB_N, D, H, L, E, SCEN}, w: { name: Float32Array } } as loaded by load()
 export function evaluate(net, ents, glob, scen, rel = null) {
   const { F, GLOB_N, D, H, L, E } = net.cfg, w = net.w, n = ents.length, dh = D / H, sq = Math.sqrt(dh)
-  const gin = new Float64Array(GLOB_N + E); for (let i = 0; i < GLOB_N; i++) gin[i] = glob[i]; for (let i = 0; i < E; i++) gin[GLOB_N + i] = w.scen_E[scen * E + i]
-  const g = relu(matmul(gin, 1, GLOB_N + E, w.g_W, D, w.g_b, new Float64Array(D)))
+  // the context (train.mjs makeNet): global row + scenario code + rule-combination code, two layers with a skip
+  const combo = ruleIndex(glob), gin = new Float64Array(GLOB_N + 2 * E); for (let i = 0; i < GLOB_N; i++) gin[i] = glob[i]
+  for (let i = 0; i < E; i++) { gin[GLOB_N + i] = w.scen_E[scen * E + i]; gin[GLOB_N + E + i] = w.combo_E[combo * E + i] }
+  const g = relu(matmul(gin, 1, GLOB_N + 2 * E, w.g_W, D, w.g_b, new Float64Array(D))), g2 = relu(matmul(g, 1, D, w.g2_W, D, w.g2_b, new Float64Array(D)))
+  for (let j = 0; j < D; j++) g[j] += g2[j]
+  const gate = matmul(g, 1, D, w.gate_W, D, null, new Float64Array(D)); for (let j = 0; j < D; j++) gate[j] = 1 + Math.tanh(gate[j])
   const X = new Float64Array(n * F); for (let i = 0; i < n; i++) for (let j = 0; j < F; j++) X[i * F + j] = ents[i][j]
   const e = relu(matmul(X, n, F, w.in_W, D, w.in_b, new Float64Array(n * D)))
-  for (let i = 0; i < n; i++) for (let j = 0; j < D; j++) e[i * D + j] += g[j]
+  for (let i = 0; i < n; i++) for (let j = 0; j < D; j++) e[i * D + j] = e[i * D + j] * gate[j] + g[j]
   if (L > 0 && n) {
     rel ??= pairRelations(ents)
-    const nn = n * n, hid = relu(matmul(rel, nn, PAIR_N, w.pair_W1, PAIR_HIDDEN, w.pair_b1, new Float64Array(nn * PAIR_HIDDEN)))
+    const pc = matmul(g, 1, D, w.pair_C, PAIR_HIDDEN, null, new Float64Array(PAIR_HIDDEN)), pb = Float64Array.from(w.pair_b1, (v, j) => v + pc[j])
+    const nn = n * n, hid = relu(matmul(rel, nn, PAIR_N, w.pair_W1, PAIR_HIDDEN, pb, new Float64Array(nn * PAIR_HIDDEN)))
     const bias = matmul(hid, nn, PAIR_HIDDEN, w.pair_W2, H, w.pair_b2, new Float64Array(nn * H))
     const h = new Float64Array(n * D), q = new Float64Array(n * D), k = new Float64Array(n * D), v = new Float64Array(n * D), att = new Float64Array(n * D)
     const o = new Float64Array(n * D), f1 = new Float64Array(n * 2 * D), s = new Float64Array(n)

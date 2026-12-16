@@ -53,7 +53,7 @@ The document has three parts: the first draft as written, the flaws found when r
 
 **One feature extractor (flaw 3).** `learned/features.mjs` is plain JavaScript with no game imports: snapshot in, arrays out. The exporter uses it to write training arrays, and the game will use the same file for live inference. Python only reads the arrays and never computes features. A parity test checks that the JavaScript forward pass matches PyTorch on the same inputs.
 
-**Entities (cap 64 per position, padded with a mask).**
+**Entities (target 64 per position, always retain all live ships, padded with a mask).**
 - Ships alive and on the table, from the perspective side: ours or theirs; position ÷ half-table; sin and cos of heading; hull fraction; max hull; shields now; shields down; crippled; braced; escort; squadron ships alive; special order (one-hot); crits (multi-hot over a fixed list); low orbit; fixed; class stats from the static record; guns per arc (battery strength, lances, maximum range); torpedoes; bays; points ÷ fleet points; faction (one-hot); kind (one-hot).
 - Torpedo salvos and attack-craft waves: side, position, heading, strength.
 - Blast markers: position.
@@ -105,6 +105,28 @@ Measured on this machine (4 cores), one training step of the planned network (64
 **In the game,** the network runs as a small hand-written forward pass in plain JavaScript (`learned/model.mjs`) over the exported weights: no TensorFlow in the game's download. Its one parity test is JavaScript against JavaScript: the same positions through TensorFlow.js and through model.mjs must give the same outputs. Pair relations come from `pairs()` in features.mjs for both, so the `pairs.py` copy and its test are gone.
 
 **Prior designs this follows:** AlphaStar (StarCraft II) encoded units as a list with continuous positions through a transformer, plus a coarse spatial map; OpenAI Five (Dota 2) encoded units as rows pooled per side; Leela Chess Zero and KataGo are the open search, self-play and learned-evaluation loop for later; Stockfish's NNUE shows how to keep an evaluation cheap inside a deep search.
+
+## Rule sets and their combinations (2026-12-16)
+
+Games record their rule set as one key per axis (game.js `rulesKeys`): `b:` base rules (xr today) and `a:` turn
+structure (std, bag, init, adj). The network reads them three ways, so it can learn each rule's effect and what a
+particular combination does beyond the sum of its parts:
+
+- **Main effects:** each axis has a block of slots in the global row (8 per axis, spares kept so a new rule set takes a
+  free slot without changing the input layout).
+- **Combinations:** each combination of axis values (8 x 8 = 64 today) has its own learned code (`combo_E`), like the
+  scenario's. It starts at 0 and an L2 pull (`COMBO_L2`, 0.01) keeps it near 0 unless the data supports it, so a
+  combination with few games leans on its axes' main effects, and an unseen one uses the main effects alone.
+- **Context reaches the whole board reading:** the global row, scenario code and combination code pass through two
+  layers (with a skip) into a context vector. It is added to every piece, gates each piece's features (1 + tanh), and
+  shifts the hidden layer that reads each pair of pieces. So "in range of that cruiser" can mean something different
+  under Dice Bag, where the enemy may act before you, than under Standard turns; and the two layers let it learn
+  scenario x rules interactions.
+
+Checks: the parity test covers all three paths (worst difference 9e-8 on a trained network with non-zero combination
+codes). `HOLDRULES=a:init` (or `b:xr+a:adj`) exports games of a combination to the holdout split: train without them and
+see whether the network still plays that combination well. The scenario baseline now keys on scenario x role x rule
+combination, so the network gets no credit for knowing what the rules alone predict.
 
 ## How to run it
 
@@ -175,3 +197,7 @@ improves on sharp's choice for one squadron at a time (the rollout algorithm). S
 and the later squadrons too (MCTS with progressive widening), and stage 3 replaces the VP leaf with the learned
 evaluation and the random candidates with a learned move ranker.
 
+
+16 Dec · Bench protocol 575 and epoch 27. Quarantine 563 and 572 in full, including partial ledger updates. Keep both seats of a fixture together: placement uses key, sampler uses key plus seat. Training records include both drawn lists and actual lists, and prelaunch budgets separate from deployed totals (including scenario extras). No pre-bought Ork side at Pelucidar. An unrevealed Hidden Convoy hand can legitimately show zero deployed attackers. Budget checks apply to lists, not to convoy cargo, earned positions or free arrivals. Require measured nonempty game count, whole convoy holdout and test overlap checks before learning. A mirror controls implementation symmetry, not strength. Separate search uses its original protocol.
+
+16 Dec · Version 3 numeric contract: raw end totals are diagnostics only. Normalise by opening non-fixed hull points as reconstructed from the first recorded position (retain destroyed and departed ships and reserves). Pelucidar and Hidden Convoy start the attacker with zero ship points: count no later random arrivals in that denominator, even if revealed before the first snapshot. Encode actual ships as they arrive. Raw games stay epoch 27; re-export before fitting. Test prefix-only encoding with altered final totals, results and VP (audit/causal580.mjs); those changes must not affect inputs. One fixed fixture split per key. Validate 20k nonempty games before any fit, and keep all convoy-family holdouts out of selection.

@@ -9,8 +9,8 @@ grep -q "RULES_EPOCH = 27" learned/rules-epoch.mjs || { echo superseded; exit 0;
 test -e eval580/node_modules || ln -s ../deps559/node_modules eval580/node_modules
 export NODE_PATH="$PWD/deps559/node_modules" BACKEND=wasm
 HOLD=convoy,hidden,gauntlet node eval580/export.mjs snaps arrays27
-node -e "let m=require('./arrays27/meta.json'); if(m.rules!==27||m.version!==3||!(m.usable>=20000)||m.oldRules||m.skipped||!m.splits.holdout.positions)throw Error('check data before training')"
-node ../world/audit/seats581.mjs snaps
+node -e "let m=require('./arrays27/meta.json'); if(m.rules!==27||m.version!==4||!(m.usable>=20000)||m.oldRules||m.skipped||!m.splits.holdout.positions)throw Error('check data before training')"
+FULL565=1 node ../world/audit/seats581.mjs snaps
 node ../world/audit/causal580.mjs snaps
 FULL565=1 node ../world/audit/split565.mjs snaps arrays27
 node eval580/test.mjs arrays27

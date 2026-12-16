@@ -16,6 +16,10 @@ import { RULES_EPOCH, epochOf } from './rules-epoch.mjs'
 const [src, out] = process.argv.slice(2)
 if (!src || !out) { console.error('usage: node learned/export.mjs <snapsDir> <outDir>'); process.exit(1) }
 const PER_GAME = +(process.env.PER_GAME ?? 4), CODES = process.env.CODES ? process.env.CODES.split(',') : null, HOLD = (process.env.HOLD || '').split(',').filter(Boolean)
+// HOLDRULES (comma-separated; each entry one or more rule keys joined by +, e.g. "a:init" or "b:xr+a:adj") moves games
+// played under that combination to the holdout split too: does the network play a rule combination it never trained on?
+const HOLDRULES = (process.env.HOLDRULES || '').split(',').filter(Boolean).map(e => e.split('+'))
+const heldRules = rec => HOLDRULES.some(ks => ks.every(k => (rec.ruleset || ['b:xr', 'a:std']).includes(k)))
 const hash = s => { let n = 2166136261; for (const c of s) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return n >>> 0 }
 const rng = s => { let n = hash(s) || 1; return () => ((n = Math.imul(n ^ (n >>> 15), 2246822519) ^ Math.imul(n ^ (n >>> 13), 3266489917)) >>> 0) / 4294967296 }
 
@@ -45,7 +49,7 @@ class Split {
   close() { for (const fd of Object.values(this.f)) closeSync(fd) }
 }
 
-const splits = { train: new Split('train'), val: new Split('val'), test: new Split('test'), ...(HOLD.length ? { holdout: new Split('holdout') } : {}) }
+const splits = { train: new Split('train'), val: new Split('val'), test: new Split('test'), ...(HOLD.length || HOLDRULES.length ? { holdout: new Split('holdout') } : {}) }
 const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {} }
 let gi = 0
 for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()) {
@@ -62,7 +66,7 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
     if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m))) throw Error('invalid pilot or scenario '+rec.key)
     if (rec.snaps.length) stats.usable++
     const id = rec.key + '/' + rec.side, u = hash('split/' + rec.key) % 100
-    const sp = HOLD.includes(rec.scen) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
+    const sp = HOLD.includes(rec.scen) || heldRules(rec) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
     let ks = rec.snaps.map((_, k) => k)
     if (PER_GAME > 0 && ks.length > PER_GAME) { const r = rng('pick/' + id); ks = ks.map(k => [r(), k]).sort((a, b) => a[0] - b[0]).slice(0, PER_GAME).map(x => x[1]).sort((a, b) => a - b) }
     for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi); stats.positions++ }

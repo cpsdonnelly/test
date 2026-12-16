@@ -6,6 +6,7 @@
 //           the scenario and role as indicators, so the network is not credited with knowing the scenario
 //   node learned/baselines.mjs <exportDir>
 import { loadAll } from './data.mjs'
+import { COMBOS, ruleIndex } from './features.mjs'
 
 const root = process.argv[2]
 if (!root) { console.error('usage: node learned/baselines.mjs <exportDir>'); process.exit(1) }
@@ -74,7 +75,7 @@ const evalSets = ['val', 'test', 'holdout'].filter(s => D[s])
 { const m = T.margin.reduce((a, b) => a + b, 0) / T.n, f = [0, 0, 0]; for (const r of T.result) f[r]++; const p = f.map(v => (v + 1) / (T.n + 3))
   out.const = Object.fromEntries(evalSets.map(s => [s, score(Array(D[s].n).fill(m), Array(D[s].n).fill(p), D[s])])) }
 // scen
-{ const c = {}, key = (S, i) => S.scen[i] * 2 + (S.globRow(i)[6] ? 1 : 0), cm = {}
+{ const c = {}, key = (S, i) => (S.scen[i] * 2 + (S.globRow(i)[6] ? 1 : 0)) * COMBOS + ruleIndex(S.globRow(i)), cm = {}   // scenario x role x rule combination
   for (let i = 0; i < T.n; i++) { const k = key(T, i); (c[k] ??= [1, 1, 1])[T.result[i]]++; (cm[k] ??= [0, 0]); cm[k][0] += T.margin[i]; cm[k][1]++ }
   const pm = (S, i) => { const v = cm[key(S, i)]; return v ? v[0] / v[1] : 0 }, pr = (S, i) => { const f = c[key(S, i)] ?? [1, 1, 1], z = f[0] + f[1] + f[2]; return f.map(v => v / z) }
   out.scen = Object.fromEntries(['train', ...evalSets].map(s => [s, score(Array.from({ length: D[s].n }, (_, i) => pm(D[s], i)), Array.from({ length: D[s].n }, (_, i) => pr(D[s], i)), D[s])])) }

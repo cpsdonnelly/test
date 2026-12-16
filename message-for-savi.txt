@@ -248,7 +248,8 @@ Your tfjs-node install failed. Train with the fallback: `BACKEND=wasm` (slower, 
 BACKEND=wasm D=64 L=2 EPOCHS=10 node learned/train.mjs arrays nets/a
 node learned/test.mjs arrays nets/a/net.json
 ```
-Hold out whole scenario families for the test split as well as whole games (`HOLD=` with a family's scenarios), so
+Hold out one rule combination too (`HOLDRULES=a:init`) in a second export, to check the network generalises to a
+rule combination it never trained on (learned/DESIGN.md, Rule sets). Hold out whole scenario families for the test split as well as whole games (`HOLD=` with a family's scenarios), so
 we learn whether it generalises to scenarios it hasn't seen. Re-export from the new snaps once C has run on the new
 scenarios. Your 20k baselines (linear 0.823 val) are the numbers to beat.
 
