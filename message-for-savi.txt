@@ -507,3 +507,10 @@ the live-game AI design.
 - 16 Dec (Claude) · VERY HARD difficulty (was EXPERT): press HARD a second time. HARD's tuned mind plus the move search on each squadron (about 0.75 s per squadron on this machine, up to 1.7 s; the page keeps drawing between rollouts). Not in Destroy the Docks or Hidden Contacts. Bench: HARD's weights beat Normal 55.4% / +101 VP over 240 games on the new table (default sharp weights: 51.7% / +55). Played live once to turn 2 with no errors. No task for you.
 - 674–676 · Review only: irregular stem placement, diagonal rehearsal by explicit choice, branching Gork’s Pay and Pirates campaign controls. Inferred Mission III requires confirmation. No added playable missions.
 - 677 · Corrected Rath survival side, Tau entry marker, actual exit tracking and Corribra parent results. Keep draft-only until the creator overrides the no-guessed-scenarios instruction.
+- 678–679 · Owner approved build tests. 211 entries in picker, partial automation; scenario-specific objectives, roster restrictions, campaign logic and source matching remain incomplete. No fan training or publication.
+- A0 · 680 Build-only scoring: fleet margins, carriers, flagship, exits and survival. Role proxies, missing forces and special rules remain.
+- A0 · 681 AI edge routes for eight test scenarios.
+- 682 · Keep fan muster separate from campaign enlistment and service records.
+- A0 · 683 Nine test convoy setups, cargo outcomes and AI routing. Conventional ships, illustrative entry zones, no hidden contacts.
+- 684 · Mark convoy exits with a delivered transport counter.
+- 685 · 187/40 hidden roster contacts, rolled short edge, voluntary and forced reveals, Wolf Pack bonus re-rolls. Standard turns. 30 corrected raider zones. Random hands, delayed entry, exact rosters still open.

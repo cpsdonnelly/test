@@ -7,7 +7,7 @@ export async function load636(table=[180,120]){
  Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'review'}})
  let src=readFileSync('game.js','utf8').replace('=>typeof id===','=>id.units?id:typeof id===').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
  const patch=(a,b)=>{if(!src.includes(a))throw Error(a);src=src.replace(a,b)}
- patch('const HW = 9, HD = 6;',`const HW = ${table[0]/20}, HD = ${table[1]/20};`)
+ patch('let HW = 9, HD = 6;',`let HW = ${table[0]/20}, HD = ${table[1]/20};`)
  patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
  patch('if (p.off && !s.dead && alive(s)) {', `if (p.off && !s.dead && alive(s)) {
  const dx=HW-Math.abs(p.x),dz=HD-Math.abs(p.z);s.exit676=dx<dz?(p.x<0?'left':'right'):(p.z<0?'top':'bottom');`)
