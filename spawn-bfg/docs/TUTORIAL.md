@@ -34,8 +34,37 @@ unless stated; both are in the game's Cruiser Clash roster.
 | 9 | Winning | Play the scripted Murder to the end | Victory points: destroyed, crippled, disengaged; the turn limit | Game ends |
 | 10 | Cruiser Clash | Two Lunars against two Chaos cruisers, normal AI on Easy | Everything above together | Game ends |
 
-After lesson 10 the menu suggests the next step: Fleet Engagement at 750 points, which adds escorts,
-ordnance and terrain, each with a one-screen tip the first time it appears.
+After lesson 10 the player moves on to the three Starter Kit battles below, each adding one layer, with
+a one-screen tip the first time a new rule appears.
+
+## The Starter Kit battles (added 16 Dec, from the community BFG Starter Kit)
+
+The community Starter Kit ("How To - Starter Kit", BFG Remastered) teaches through three consecutive games
+with fixed fleets. Its progression fits the lesson plan above, so the tutorial ends with these three:
+
+| Battle | Imperial Navy | Chaos | New layer |
+|---|---|---|---|
+| First Battle | 2 Lunar, 1 Dauntless | 2 Murder, 1 Slaughter | Cruisers only; **4-turn limit** (the kit's advice: small fleets rarely destroy a ship) |
+| Second Battle | + Fleet-Admiral (Ld 8), 5 Firestorm, 3 Cobra | + Chaos Lord (Ld 8), 3 Idolator, 3 Infidel | Commanders and re-rolls, escort squadrons |
+| Third Battle | + Mars battlecruiser | + Styx heavy cruiser | Carriers, fighters and bombers |
+
+The game keeps its XR profiles and points for these ships. The Starter Kit uses BFG Remastered, which
+differs from XR in a few places that touch these rosters:
+
+| Item | Starter Kit (Remastered) | XR (the game) |
+|---|---|---|
+| Firestorm frigate | 40 pts | 35 pts |
+| Mars battlecruiser | 270 pts | 260 pts |
+| Infidel raider | 1 turret | 2 turrets |
+| Murder lance variant | at most 2 per started 750 pts | no limit |
+| Ld 8 Chaos commander | called "Warmaster" | Chaos Lord (a Warmaster is Ld 9, 75 pts) |
+| Improved thrusters | "+5D6 on All Ahead Full" | "+D6cm on All Ahead Full" (the same: 4D6 + D6) |
+
+Everything else on these ten ships matches. None of the differences change how the battles teach, so the
+tutorial uses the game's XR values and names, without a separate rules mode.
+
+This also answers the second open question below: First Battle pairs Murders with a Slaughter, so the
+player meets two kinds of Chaos cruiser straight away.
 
 ## What the game needs for it
 
@@ -54,5 +83,4 @@ ordnance and terrain, each with a one-screen tip the first time it appears.
 
 - Should the tutorial teach the turn limit and victory points before the first real game, or leave
   scoring to lesson 10's summary screen?
-- Lesson 10's opponent: two Murders, or Murder and Slaughter (faster, closer range) to show that
-  Chaos ships differ?
+- ~~Lesson 10's opponent~~ settled by the Starter Kit: Murder and Slaughter (see above).
