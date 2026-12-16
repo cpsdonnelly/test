@@ -4,13 +4,14 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 4   // 4: rule-set slots in the global row
+export const VERSION = 5   // 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
 // vocabularies seen in the data; anything else falls in the last slot
 const ORDERS = ['aaf', 'ctnh', 'retros', 'lock', 'reload', 'brace']
 const CRITS = ['prow', 'engine', 'thrusters', 'fire', 'starboard', 'port', 'dorsal', 'bridge', 'shields', 'bulkhead', 'thorax', 'spores', 'link', 'sail', 'strain', 'keel']
+import { SCEN_FAM } from '../scenfam.js'
 const FACS = ['imperial', 'chaos', 'orks', 'eldar', 'darkeldar', 'tau', 'necrons', 'tyranids', 'marines', 'inquisition', 'mechanicus', 'rogue', 'support']
 const KINDS = ['bb', 'bc', 'gc', 'cr', 'lc', 'cv', 'vc', 'rok', 'rtf', '']
 const ARCS = ['front', 'left', 'right', 'rear']
@@ -113,7 +114,7 @@ export function encode(rec, k) {
   const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))
   const final = rec.vp || [0, 0], m = /^SEAT([01]) WINS/.exec(rec.result || '')
   const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1 }   // 0 win, 1 draw, 2 loss
-  return { ents: kept, glob, scen, label, overflow: ents.length - kept.length }
+  return { ents: kept, glob, scen, ctx: context(rec, p), label, overflow: ents.length - kept.length }
 }
 export const GLOB_N = 7 + (MINDS.length + 1) * 2 + RULES_N
 
@@ -138,4 +139,24 @@ export function pairs(ents) {
     out[o + 13] = a[GEO.ours] === b[GEO.ours] ? 1 : 0
   }
   return out
+}
+
+// Context codes (CTX_N per position, export.mjs ctx.u16), each an index into a learned table in the network. The network
+// adds codes that nest, so a rare level leans on its parent: scenario = family (FF of the scenario code FFSVV, scenfam.js)
+// + sub-family (FFS) + the scenario itself; side = faction + fleet list. Role (attacker or not) is in the global row, and
+// the context layers learn how it combines with the rest. Tables are sized well past today's levels (CTX_SIZES); new
+// lists and factions are appended to their vocabularies, never inserted, so existing indices keep their meaning.
+// Index 0 is "unknown" in every table
+export const LIST_VOCAB = ['', 'gothic', 'armageddon', 'bastion', 'bakka', 'explorator', 'crusade', 'wolf509', 'expedition', 'banisher',
+  'banishergk', 'greentide', 'harvest', 'corsair', 'hivefleet', 'crusade13', 'kororvesh', 'renegades', 'incursion', 'kabal5', 'dynasty',
+  'merchantfleet', 'craftworld', 'vanguard4', 'gestating']
+export const LIST_FAC = { gothic: 'imperial', armageddon: 'imperial', bastion: 'imperial', bakka: 'imperial', explorator: 'mechanicus',
+  crusade: 'marines', wolf509: 'rogue', expedition: 'rogue', banisher: 'inquisition', banishergk: 'inquisition', greentide: 'orks',
+  harvest: 'necrons', corsair: 'eldar', hivefleet: 'tyranids', crusade13: 'chaos', kororvesh: 'tau', renegades: 'chaos', incursion: 'chaos',
+  kabal5: 'darkeldar', dynasty: 'necrons', merchantfleet: 'tau', craftworld: 'eldar', vanguard4: 'tyranids', gestating: 'tyranids' }
+export const CTX_N = 6, CTX_SIZES = { fam: 100, sub: 1000, fac: 32, list: 256 }
+export function context(rec, p) {
+  const code = SCEN_FAM[rec.scen] || '', fam = code ? +code.slice(0, 2) : 0, sub = code ? +code : 0
+  const side = t => { const id = rec.lists?.[t], li = LIST_VOCAB.indexOf(id), f = FACS.indexOf(LIST_FAC[id] ?? '') + 1; return [f, li < 0 ? 0 : li] }
+  return [fam, sub, ...side(p), ...side(1 - p)]
 }

@@ -207,6 +207,13 @@ Fixed-force scenarios keep their sizes: Cruiser Clash, The Bait, Parol's Bait, N
 Macharia's End, Pelucidar, the Gauntlet, Hidden Convoy. The four H4 missions now scale as reviewed above. `LIMDEBUG=1` prints each side's limit and
 mustered points. The builder now builds the drawn list at any size (the game's defaultBuild only does so up to 1000).
 
+**Fleet lists and the code hierarchy (16 Dec, Claude).** The sharp weights now also have an offset per fleet list,
+nested under its faction (`name@Lgothic` under `name@imperial`; `!L` for the enemy's list), for factions with more
+than one list trained; the tuner centres each faction's lists and moves their mean into the faction offset. The learned
+evaluation reads the same hierarchy as context codes (features.mjs `context`, export `ctx.u16`): scenario = family +
+sub-family + scenario, each side = faction + list, plus the rule combination; children start at 0 under an L2 pull
+(`CODE_L2`). Re-export any arrays (feature version 5). Lists are appended to `LIST_VOCAB`, never inserted.
+
 **Rule sets and turn modes (16 Dec, Claude).** `MODES="std bag init adj"` makes each game draw its turn structure
 (Standard, Dice Bag, Initiative, Adjusted Dice Bag; scenarios that force Standard keep it). The AI learns an offset per
 mode for every weight (`name%a:bag` etc.), centred like the faction offsets, and saved games record their rule set

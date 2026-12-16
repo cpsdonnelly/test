@@ -1,3 +1,4 @@
+import {lessons586,card586,gates586,fleets586,position586} from './academy586.js'
 import {charter526,rules526,zones526} from './charter526.js'
 import {freight500,book500} from './freight500.js'
 import {commerce499,charge499} from './demi499.js'
@@ -2982,6 +2983,85 @@ function share411(s){if(!s||s.wing255||s.ally66)return null;
 function spend511(c){c.rerolls--;if(c.pirate516||c.ship?.pirate509)c.lastPirate511=turnKey()}
 const rerollOK = (team, s) => {if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
 
+function start586(n=1,page='intro'){
+ newGame();const a=G.academy586={n,page,tab:Math.floor((n-1)/5),early:n<=8,gate:0,history:[],keys:[],hits:0}
+ Object.assign(G,{phase:'setup',scen:n===10?'clash':'fleet',atk:0,auto:false,mode:0,limit112:n===11?4:10,practice385:true,riftShut:clock,arcs:true})
+ if(page)return
+ muster(fleets586(n,CMDS,NAMES));G.practice385=true;G.bless384=true
+ for(const team of [0,1]){const units=G.units.filter(u=>u.team===team)
+ units.forEach((u,i)=>{const [x,z,yaw]=position586(n,u,i,units.length);placeUnit(u,{yaw,spots:u.ships.map((s,j)=>({s,x,z:z+(j-(u.ships.length-1)/2)*s.base*2}))});for(const s of u.ships)s.arrive=null})}
+ G.log=[];G.sel=0;G.phase=n>=3&&n<=6?'shoot':'move';G.arcs=n===2
+ if(n>=3&&n<=6)G.ships[1].noOrder66=99
+ cam.d=canvas.width<canvas.height?.87:.91
+}
+function done586(note){const a=G.academy586;a.page='done';a.report=note;G.busy=false;G.head=null;G.plan=null;G.phase='setup';play('win',.62)}
+function tap586(p){const a=G.academy586;if(!a||!a.page&&!a.early)return false;if(!p||G.busy||a.page||G.prompt)return true
+ const s=G.ships[0],t=G.ships[1],n=a.n
+ if(n===6){a.aim=p;play('click',.5);return true}
+ if(n>=3&&n<=5&&Math.hypot(p[0]-t.x,p[1]-t.z)<.46){act586('fire');return true}
+ if(n<=2){const g=gates586[a.gate],q=n===1&&Math.hypot(p[0]-g[0],p[1]-g[1])<.48?g:p;a.path=pathFor(s,...q);G.head={s,path:a.path,locked:true,exact:true,h:a.path.h||0,sp:a.path.span||{lo:0,hi:0}};play('click',.5)}
+ return true
+}
+async function act586(key){const a=G.academy586,n=a.n;if(key==='block'||G.busy)return;play('click',.5)
+ if(key==='home')return home225();if(key==='tab'){a.tab=(a.tab+1)%Math.ceil((lessons586.length-1)/5);return}
+ if(key==='list')return start586(n,'index');if(key.startsWith('pick'))return start586(+key.slice(4));if(key==='next')return start586(n+1)
+ if(key==='begin'||key==='retry')return start586(n,'')
+ const s=G.ships[0],t=G.ships[1]
+ if(key==='back'){a.detail='';if(a.path){a.path=G.head=null;return}const u=a.history.pop();if(!u)return start586(n,'');Object.assign(s,u.s);a.gate=u.gate;G.turn=u.turn;return}
+ if(key==='torps'){
+   if(!a.aim||!launch(s,a.aim))return;G.busy=true;G.phase='ordnance';a.note='Target crossing · next, the ordnance phase';const h=t.hp
+   await moveShip(t,pathFor(t,-1,0));G.actor=0;G.phase='ordnance';await ordnancePhase();G.busy=false
+   if(a.pd)done586(a.pd+'\n'+(a.torp||'All intercepted.')+'\n'+(h-t.hp)+' hull lost. Standard torpedoes bypass shields.')
+   else done586('The salvo missed. Aim where the cruiser will be when the torpedoes reach its course.')
+   return
+ }
+ if(key==='order'){
+   const k=a.lock?'ctnh':'lock';await giveOrder(s,k);if(!G.dice.length)return
+   const result=G.dice.map(d=>d.v).join(' + ')+' vs Ld '+cmdLd(s)+' · '+(s.order===k?'passed':'failed')
+   if(a.lock)return done586('Lock On: '+a.lock+'\nNew Heading: '+result+'\nA failure ends that turn’s orders.')
+   a.lock=result;a.detail='Lock On · '+result+'\nNext turn, a fresh check.';s.order=null;G.failed=[false,false];G.turn++;G.dice=[];return
+ }
+ if(key==='incoming'){
+   G.actor=1;G.phase='enemy';G.busy=true;a.note='Murder closing · brace when prompted';await moveShip(t,pathFor(t,0,1.3));G.busy=true;await fire(t,s);G.busy=false
+   const result=a.volley?.text||'No hits.'
+   if(a.attempt)return done586((s.braced?'Braced · 4+ save, next volley halved.':'Brace check failed.')+'\n'+result)
+   a.page='done';a.report='You took the hits. Retry and choose Brace for Impact.';a.repeat=true;return
+ }
+ if(key==='fire'){
+   const useL=n===5&&a.battery;for(const w of s.weapons)w.fired=false
+   const shots=s.weapons.filter(w=>(useL?w.lance:w.fp)&&bears(s,w,t)).map(w=>({m:s,w}))
+   if(!shots.length){a.detail='No valid broadside · reset to try again.';return}
+   await fire(s,t,shots);const v=a.volley;if(!v)return;a.hits+=v.hits;a.battery=true;G.turn++
+   a.detail=v.text
+   if(n===5&&useL)done586(v.text+'\nBatteries used the table. Lances ignored armour.')
+   if(n===4&&v.dmgT>0&&shieldsNow(t)===0)done586(v.text+'\nShield screen breached.')
+   if(n===3&&a.hits>=2)done586(v.text+'\nTwo hits reached · shields absorb hits before hull.')
+   return
+ }
+ if(key==='fly'){
+   const p=a.path;if(!p?.valid||p.off)return;a.history.push({s:{x:s.x,z:s.z,yaw:s.yaw},gate:a.gate,turn:G.turn});G.busy=true;a.path=G.head=null
+   await moveShip(s,p);s.moved=false;reset43(s);G.turn++;G.busy=false
+   if(n===2){const side=arcOf(bearing(s,t.x,t.z)),d=distCm(s,t);if(side==='left'&&d<=30.00001)return done586();a.detail=`${side.toUpperCase()} · ${d.toFixed(1)} cm. Try moving ahead, or step back.`;return}
+   const g=gates586[a.gate];if(p.pts.slice(1).some((q,j)=>segDist(...p.pts[j],...q,...g)<.32)){
+   a.gate++;if(a.gate===3)return done586();play('clank',.8,1.3);a.detail='Gate '+a.gate+' clear · choose the next ring'}else a.detail='Missed the gate. Step back and aim for its centre.'
+ }
+}
+function school586(){const a=G.academy586,boxes=hud.school586??=[];let action=''
+ if(a&&!a.page&&a.early){const s=G.ships[0],t=G.ships[1],n=a.n;a.keys=[]
+ if(n>=3&&n<=5){a.note=`Port batteries · ${a.hits} / 2 hits\nTap the Murder. Match its armour (5+) to hit.`;a.keys.push(['FIRE BATTERIES','fire'])}
+ if(n===5){a.note=a.battery?'Now use port lances. Each die needs 4+.':'Fire port batteries first. Watch the armour roll.';if(a.battery)a.keys[0][0]='FIRE LANCES'}
+ if(n===4)a.note=`${shieldsNow(t)} / ${t.shields} shields · ${G.blasts.length} blast markers\nKeep firing to damage the hull.`
+ if(n===6&&!G.busy){a.note='Tap ahead of the Murder. The gold ring is its crossing point.';if(a.aim){a.keys.push(['LAUNCH','torps']);a.detail='Prow · strength 6 · 30 cm run'}}
+ if(n===7){a.note=a.lock?'New Heading · a second turn at half firepower.':'Lock On · reroll misses but hold course.';a.keys.push([a.lock?'NEW HEADING':'LOCK ON','order'])}
+ if(n===8&&!G.busy){a.note='Receive one broadside. Choose Brace for Impact.';a.keys.push(['FACE FIRE','incoming'])}
+ if(n===1)a.note=`Gate ${a.gate+1} / 3   ·   Tap the bright ring.\n10–20 cm per move · turn up to 45° after 10 cm.`
+ if(n===2)a.note='Move straight ahead. Keep the Murder inside the port wedge at 30 cm or less.'
+ if(n<=2&&a.path){const p=a.path;a.detail=(p.len*10).toFixed(1)+' cm  ·  '+Math.round(Math.abs(wrap(p.yaw-s.yaw))*180/Math.PI)+'°'+(p.off?' · off table':'');if(n===2)a.detail+='\n'+({left:'Port',right:'Starboard',front:'Prow',rear:'Aft'})[arcOf(bearing(p,t.x,t.z))]+' · '+distCm(p,t).toFixed(1)+' cm';if(p.valid&&!p.off)a.keys.push(['SET COURSE','fly'])}
+ if(!G.busy)a.keys.unshift(['↶  STEP BACK','back']);else a.keys=[]
+ }
+ card586(a,boxes,put,PLATE,k=>action=k);if(action)act586(action)
+}
+
 function home225(){newGame();G.home225=true;G.introT=2;hud.sheetKeyC=null}
 function newGame() {
   G?.clear207?.cancel();
@@ -3177,7 +3257,14 @@ async function buildPhase() {
 }
 const TAG_STYLE = (team, small) => `font: 600 ${small ? 11 : 13}px Georgia, serif; color: ${team ? "#e9b8f2" : "#ffd9a0"}; white-space: pre; text-align: center; letter-spacing: .04em; text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none;`;
 
-function say(line, sub) { G.log.unshift({ line, sub, at: clock }); if (G.log.length > 4) G.log.length = 4; recTick(); }
+// A small local roll book. Never consume dice to explain them, and never write a simulated turn.
+function record585(title,details){
+ if(!G||FORK||globalThis.bfgBench)return
+ const book=G.book585??=[];book.unshift('T'+G.turn+'   '+title+'\n'+details);if(book.length>36)book.pop()
+}
+function check585(label,v,need){if(!globalThis.bfgBench&&!FORK)record585(label,`${v} vs ${need}+  ·  ${v>=need?'passed':'failed'}`);return v}
+function faces585(rows){return rows.map(r=>(r.retry?r.first+'→':'')+r.v+(r.hit?'✓':'×')).join('  ')}
+function say(line, sub) { if(!globalThis.bfgBench&&!FORK&&G.dice?.length&&G.last585!==G.dice){G.last585=G.dice;record585(line,faces585(G.dice)+(sub?'\n'+sub:''))} G.log.unshift({ line, sub, at: clock }); if (G.log.length > 4) G.log.length = 4; recTick(); }
 // with no frame loop (bench, search forks) nothing prunes fx, so expired visual effects pile up and every blast clear
 // scans them all (31% of search time). sleep drops the expired ones that have no done callback: pure visuals
 const pruneFx=()=>{if(fx.length>64)for(let i=fx.length-1;i>=0;i--){const f=fx[i];if(!f.done&&clock>=f.until)fx.splice(i,1)}}
@@ -4602,7 +4689,8 @@ async function command(s, what) {if(s.demi499&&!s.moved&&/ahead full|lock on|bur
       say(`The ${c.title}'s re-roll: ${a + b} vs Ld ${retryLd}`, ok ? "passed" : "fails again"); await sleep(.5);
     }
   }
-  if (ok) { say(`${who}: ${what}! ${a + b} vs Ld ${ld}`, ""); for (const m of mates(s)) float(m, what, "#ffb35a"); play("clank", .9, 1.2); }
+  if(!globalThis.bfgBench&&!FORK)record585(who+' · '+what,`${uo.three?'Best two of three':'2D6'}: ${a} + ${b} = ${a+b}  ·  need ≤ ${retried51?retryLd:ld}  ·  ${ok?'passed':'failed'}`)
+  if (ok) { say(`${who}: ${what}! ${a + b} vs Ld ${retried51?retryLd:ld}`, ""); for (const m of mates(s)) float(m, what, "#ffb35a"); play("clank", .9, 1.2); }
   else {for(const m of mates(s))if(m.ghost53){m.hold53=G.mode||G.actor===m.team?2:1;float(m,'NEXT TURN · MOVE ONLY','#a7efef')}
     await ownGoal94(mates(s));if(what!=="BRACE FOR IMPACT"){G.failed[s.team]=true;for(const m of mates(s))m.mobFail44=m.knightFail367=turnKey()} say(`${who} fails its command check: ${a + b} vs Ld ${ld}`, what==="BRACE FOR IMPACT"?"Brace failed against this attacker":s.faction==='orks'?"Other mobs may still test":"no more special orders for this fleet this turn"); float(s, "ORDERS FAILED", "#ff8a7a"); }
   await sleep(.45); return ok;
@@ -4649,6 +4737,7 @@ async function braceChance(t, by, threat, line) {
       body: `${line ? "" : `${threat} dice coming · `}brace: pass 2D6 ≤ ${braceLd43(t)} to save each hit on ${t.rh?"2+ (armour drops to 4+)":"4+"},\nbut half guns until the end of your next turn${sq.length > 1 ? "\nthe whole squadron braces together" : ""}`, yes: "BRACE FOR IMPACT", no: "TAKE THE HITS" });
   }
   if (!want) return;
+  if(G.academy586?.n===8&&!t.team)G.academy586.attempt=true;
   for (const m of sq) m.braceTried.add(by);
   let faces=null
   if(t.f304){faces=[];const live=t.f304.q.map((q,i)=>i).filter(i=>t.f304.q[i].hp&&!t.f304.q[i].until311);if(!isAI(t.team)&&live.length>1&&await ask({title:'Brace quadrants',body:'Choose a group or protect the whole fort.',yes:'SPLIT',no:'ALL'})){for(const i of live)if(await ask({title:faces311[i],body:'Include in brace group?',yes:'INCLUDE',no:'SKIP'}))faces.push(i)}else faces=live;if(!faces.length)return}
@@ -5309,8 +5398,8 @@ function* hitSteps76(t, hits, { shields, from, stop, noBlast, critOn = 6, ghost5
   for (let i = 0; i < hits; i++) {
     used++;
     if (shields && shieldsNow(t,from) - (noBlast ? absorbed : 0) > 0) { absorbed++; if (!noBlast) addBlast(t, from); continue; }
-    if ((t.braced||t.f304&&active311(t,quadrant304(t,from),"brace")) && !t.dead && d6() >= (t.faction === "necrons" ? 2 : 4)) { saved++; continue; }
-    const fs = t.dead && !(t.hulk&&t.rh) ? 0 : facSave(t, bypass); if (fs && d6() >= fs) { saved++; continue; }
+    if ((t.braced||t.f304&&active311(t,quadrant304(t,from),"brace")) && !t.dead && check585(t.name+' · brace save',d6(),t.faction==='necrons'?2:4) >= (t.faction === "necrons" ? 2 : 4)) { saved++; continue; }
+    const fs = t.dead && !(t.hulk&&t.rh) ? 0 : facSave(t, bypass); if (fs && check585(t.name+' · save',d6(),fs) >= fs) { saved++; continue; }
     threat48(t,from?.from||from);
     if(from?.kind==='leech'){
       // Xenos p.5: skip the target's critical table, even for escorts. Never inflict hull damage.
@@ -5322,7 +5411,7 @@ function* hitSteps76(t, hits, { shields, from, stop, noBlast, critOn = 6, ghost5
     if(t.f304){const c=d6()>=critOn?d6()+d6():0;dmg+=damage304(t,1,from,c);if(c)names.push('Quadrant critical '+c);continue}
     dmg++;
     if(!t.dead&&t.escort&&t.maxHp>1&&d6()>=critOn){dmg++;names.push("Small target −1")}
-    if (!t.dead && !t.escort && d6() >= critOn && (!foresight||d6()>=critOn)) { const c = choice262?critRoll(t,yield d6()+d6(),from?.from??from,hasUp(t,'skull73')&&!isAI(t.team)):critRoll(t,undefined,from?.from??from); dmg += c.extra; names.push(c.name); if (shields && from?.faction === "tyranids") { aaShadow(t).crit.fire++; names.push("pyro-acid FIRE"); } }   // pyro-acid: a critical adds a Fire (the shielded path is the batteries')
+    if (!t.dead && !t.escort && check585(t.name+' · critical check',d6(),critOn) >= critOn && (!foresight||check585(t.name+' · foresight',d6(),critOn)>=critOn)) { const c = choice262?critRoll(t,yield d6()+d6(),from?.from??from,hasUp(t,'skull73')&&!isAI(t.team)):critRoll(t,undefined,from?.from??from); dmg += c.extra; names.push(c.name); if (shields && from?.faction === "tyranids") { aaShadow(t).crit.fire++; names.push("pyro-acid FIRE"); } }   // pyro-acid: a critical adds a Fire (the shielded path is the batteries')
     if (stop && !t.dead && dmg >= t.hp) break;
   }
   if (!t.dead&&!t.f304) hullLoss(t,dmg,false,from);
@@ -5601,20 +5690,21 @@ async function fire(s, t, allocated=null) {if(t.phase137||s.phase137||t.spectral
   let nb = 0; const parts = [];
   for (const g of groups.values()) { g.f = g.fp + halve(g.esc, g.hv); g.n = gunDice(g.f, g.col); nb += g.n; if (g.f) parts.push(`${g.bomb ? "bombardment " : ""}FP${g.f} ${COLS[g.col]} col: ${g.n} dice vs ${g.armor}+`); }
   await braceChance(t, s.unit, nb + lances);if(t.rh&&t.braced)for(const g of groups.values())g.armor=4;
+  parts.length=0;for(const g of groups.values())if(g.f)parts.push(`${g.bomb?'Bombardment ':''}FP${g.f} · column ${COLS[g.col]} → ${g.n} dice vs ${g.armor}+`)
   const rolls = [], lock = crew.some((m) => !m.f304&&m.order === "lock");
-  for (const g of groups.values()) for (let i = 0; i < g.n; i++) { let v = d6(); if ((lock||g.retry334&&i<gunDice(Math.min(g.retry334,g.f),g.col)) && v < g.armor) v = d6(); rolls.push({ v, hit: v >= g.armor, bomb:!!g.bomb, lance: false }); }
+  for (const g of groups.values()) for (let i = 0; i < g.n; i++) { let v = d6(),first=v,retry=false; if ((lock||g.retry334&&i<gunDice(Math.min(g.retry334,g.f),g.col)) && v < g.armor) {v = d6();retry=true} rolls.push({ v,first,retry,need:g.armor, hit: v >= g.armor, bomb:!!g.bomb, lance: false }); }
   // Eldar holofields: a 5+ save over 30cm, 6+ at 15-30cm, per lance hit (not through warp cannons or particle whips);
   // pulsar lances (the last pulsL of the lances) attack again on each hit, up to three attacks
   if(G.tracking63&&shadowNeed(t)&&rolls.some(r=>r.hit)&&shots.some(x=>x.w.fp&&!x.w.closing))mark5(t,crew[0]);
   const hd = Math.min(...crew.map((m) => distCm(m, t))); let holoN = 0;
   const bioFar = crew.some((m) => m.faction === "tyranids") && hd > 15;   // Tyranid bio-plasma (their only warp lances): past 15cm only 6s hit
   for (let i = 0; i < lances; i++) {let retried=false;for (let k = 0; k < (i >= lances - Math.min(pulsL, lances) ? 3 : 1); k++) {
-    let v = d6(); if ((lock||lockDice334[i]) && v < (testL[i]?.flaw===6||bioFar&&i<warpL?6:zz?5:4) && !retried){v=d6();retried=true;} const warp = (testL[i]?.boon===6&&v===6)||i < warpL || (i < warpL + whipL && v === 6);
+    let v = d6(),first=v,retry=false; if ((lock||lockDice334[i]) && v < (testL[i]?.flaw===6||bioFar&&i<warpL?6:zz?5:4) && !retried){v=d6();retried=true;retry=true;} const warp = (testL[i]?.boon===6&&v===6)||i < warpL || (i < warpL + whipL && v === 6);
     
     const rangeH=fieldRanges[i]??hd, hs=shadowNeed(t)||(t.holo&&!t.shieldsGone&&!t.dead?(rangeH>30?5:rangeH>=15?6:0):0);
     if(phantom338[i]&&v>=phantom338[i]){const saved=hs&&d6()>=hs;if(saved){holoN++;if(shadowNeed(t))addBlast(t,crew[0])}rolls.push({v,hit:!saved,lance:true,warp:false})}
     let hit = v >= (testL[i]?.flaw===6?6:zz?5:4); if (warp && bioFar && v < 6) hit = false; if (hit && hs && (!warp || crew.some(m=>m.faction==="tyranids")) && d6() >= hs) { hit = false; holoN++;if(shadowNeed(t))addBlast(t,crew[0]); }
-    rolls.push({ v, hit, lance: true, warp }); if (v < 4) break; }}
+    rolls.push({ v, hit, first,retry,need:testL[i]?.flaw===6||warp&&bioFar?6:zz?5:4,lance: true, warp }); if (v < 4) break; }}
   if (pulsL) why.add("pulsars: each hit strikes again"); if (holoN) why.add(`holofields saved ${holoN} lance hit${holoN > 1 ? "s" : ""}`);
   if(lead.cls==='fra509'&&shots.some(q=>q.w.ether509)){
    const only=shots.filter(q=>q.w.lance).length===1,ether=rolls.filter(r=>r.lance).slice(only?0:Math.min(lances,output(lead,3,halves(lead))));
@@ -5650,6 +5740,13 @@ async function fire(s, t, allocated=null) {if(t.phase137||s.phase137||t.spectral
   if (!out.length) float(t, "MISS", "#c9b9cf");
   if (absT) play("shield", .8); if (dmgT) play("hit", 1);
   const who = crew.length > 1 ? `${s.unit.name} (${crew.length} ships)` : lead.name, tgt = out.length > 1 ? `${t.unit.name}` : `${t.name}${t.dead ? "'s hulk" : ""}`;
+  if(G.academy586){const a=G.academy586;a.volley={hits,dmgT,absT,text:(parts.length?parts.join(' · ')+(why.size?' · '+[...why].join(', '):''):'Lances · 4+ regardless of armour')+'\n'+faces585(rolls)+` · ${hits} hits · ${absT} shields · ${dmgT} hull`}}
+  if(!globalThis.bfgBench&&!FORK){
+    G.last585=rolls;const rows=[];let i=0
+    for(const g of groups.values())if(g.f){rows.push(`FP ${g.f} · column ${COLS[g.col]} → ${g.n} dice · need ${g.armor}+\n`+(faces585(rolls.slice(i,i+g.n))||'No dice'));i+=g.n}
+    const ln=rolls.filter(r=>r.lance);for(const k of new Set(ln.map(d=>d.need)))rows.push((k?'Lances · '+k+'+ before saves':'Phantom extra hits')+'\n'+faces585(ln.filter(d=>d.need===k)))
+    record585(who+' → '+tgt,[hd.toFixed(1)+' cm · '+[...why].join(' · '),...rows,`${hits} hits   /   ${absT} shields   /   ${savT} saved   /   ${dmgT} ${G.pending?'pending':'hull'}`,...crits].join('\n'))
+  }
   say(`${who} → ${tgt}: ${hits} hit${hits === 1 ? "" : "s"}, ${absT} on shields${savT ? `, ${savT} saved` : ""}, ${dmgT} damage`,
     `${parts.join(" + ")}${parts.length && lances ? " · " : ""}${lances ? `${lances} lance${lances > 1 ? "s" : ""} at ${zz?5:4}+` : ""} · ${[...why].join(", ")}${out.length > 1 ? ` · hits nearest first: ${out.map(({ q, res }) => `${q.name} ${res.dmg}`).join(", ")}` : ""}${crits.length ? " · CRITICAL: " + crits.join(", ") : ""}`);
   if (crits.length) { play("hit", .8, .7); await sleep(.5); }
@@ -5886,6 +5983,7 @@ function flak(t,o,type,help,roll=d6){
   const special=hasUp(t,'pth492')&&!t.dead&&!t.crit.prow?roll():0;
   const dice=sources.map((q,i)=>{q.reveal8=true;q.trackPhase=key;q.trackType=type;let v=roll();const need=q===t&&i<lost44?6:turNeed(q,o),retry=v<need&&(q.boon===3||tracked(q)),first=v;if(retry)v=roll();return {first,retry,v,need,hit:v>=need,lance:true}});
   if(special)dice.unshift({v:special,first:special,need:6,hit:special===6,lance:true});
+  if(dice.length&&!globalThis.bfgBench&&!FORK)record585(t.name+' · turrets',dice.map(d=>d.need+'+ : '+faces585([d])).join('   '))
   const massed=Math.max(0,sources.length-tv);
   if(massed) float(t,`MASSED TURRETS +${massed}`,'#9fd8ff');
   const text=blocked?`turrets tracking ${t.trackType}`:`turrets ${dice.map(d=>(d.retry?d.first+'→':'')+d.v+(d.hit?'✓':'')).join(' ')||'none'}${massed?' (+'+massed+' massed)':''}`;
@@ -5909,12 +6007,15 @@ async function torpAttack(sv, t) {if(t.phase137)return;
   const was0 = G.busy; G.busy = true;
   if(sv.kind!=="boarding")await braceChance(t, sv, sv.str);
   const pd=await defend(t,sv,'torps/mines',`S${sv.str} torpedoes`),tur=pd.tur,shot=Math.min(sv.str,pd.kills); sv.str -= shot; trimParts(sv);
+  if(G.academy586?.n===6)G.academy586.pd=`Turrets ${turNeed(t,sv)}+: ${faces585(pd.dice)} · ${shot} down`;
   if (tur) { play(voiceOf([t],"turret"), .8); for (let i = 0; i < 6; i++) glow("glowball", t.x + (Math.random() - .5) * .3, SHIP_Y, t.z + (Math.random() - .5) * .3, [.02, .02, .02], [.9, .1, 80], 6, .25 + i * .05, () => {}); await sleep(.5); }
   if (sv.str <= 0) { G.dice=pd.dice; say(`${t.name}'s turrets shoot down every torpedo`,pd.text); dropSalvo(sv, "TURRETS!"); G.busy = was0; return; }
   const front = arcOf(bearing(t, sv.x, sv.z)) === "front", armor = Math.min(6,facingArmour(t,arcOf(bearing(t,sv.x,sv.z)))+Number(hasUp(t,'mucous62'))), rolls = [];
   for (let i = 0; i < sv.str; i++) { const first=d6(),retry=first<armor&&(sv.from?.faction==='eldar'||sv.from?.shadow5&&(!sv.kind||sv.kind==='standard')),v=retry?d6():first; rolls.push({ first,retry,v, hit: v >= armor&&!evades5(t,sv), lance: false }); }
   G.dice = rolls; play("dice", .7);
   const hits = rolls.filter((d) => d.hit).length, was = crippled(t);
+  if(G.academy586?.n===6)G.academy586.torp=`Armour ${armor}+: ${faces585(rolls)}`
+  if(!globalThis.bfgBench&&!FORK)record585(t.name+' · torpedo attack',`Armour ${armor}+ · ${sv.kind==='barrage'?'shields apply':'bypasses shields'}\n`+faces585(rolls))
   if (sv.kind === "boarding") {if(hits)await braceChance(t,sv,hits,"Boarding raids");
     const raids = []; let dmg = 0;
     for (let i = 0; i < hits && !t.dead; i++) { if(sv.from?.shadow5){const x=await raid7(sv.from,t);raids.push(x.line);dmg+=x.dmg;continue}const v = await skull75(t,await raidV(sv.from?.torp34?{...sv.from,company34:true}:sv.from, t));
@@ -6302,6 +6403,7 @@ async function attackRun(w, t) {
   w.from=origin18(w,0);
   const pd=await defend(t,w,'craft',craftShort(w.sq)),tur=pd.tur,shot=w.sq.splice(0,pd.kills);w.saved?.splice(0,shot.length);
   for(const k of shot){const piece=w.parts.shift();if(piece)destroy(piece);}
+  if(G.academy586?.n===6)G.academy586.pd=`Turrets ${turNeed(t,sv)}+: ${faces585(pd.dice)} · ${shot} down`;
   if (tur) { play(voiceOf([t],"turret"), .8); for (let i = 0; i < 6; i++) glow("glowball", t.x + (Math.random() - .5) * .3, SHIP_Y, t.z + (Math.random() - .5) * .3, [.02, .02, .02], [.9, .1, 80], 6, .25 + i * .05, () => {}); await sleep(.5); }
   if(w.sq.length)w.from=origin18(w,0);
   // §24: choose one role for all surviving Thunderhawks, after turret losses.
@@ -6935,9 +7037,11 @@ function W0(name,team,S){let v=S[name];if(SHARP_F.some(k=>S[name+'_'+k])){const 
   // family (#F) and sub-family (#S) offsets from the scenario's code add to the scenario's own: log W = w + family + sub +
   // scenario + factions. A scenario with few games leans on its kin, and a new one starts from its family's values
   const sk=name+'#'+G.scen,ro=team===ATK()?':a':':d',fc=SCEN_FAM[G.scen],h=fc?(S[name+'#F'+fc.slice(0,2)+ro]||0)+(S[name+'#S'+fc+ro]||0):0
-  let x=(S[sk+ro]??S[sk]??0)+h+f+e;for(const k of rulesKeys())x+=S[name+'%'+k]||0;if(SHARP_SIGNED.includes(name))return v+x;if(x)v*=Math.exp(x);return Math.max(0,v)}
+  // fleet-list offsets nest under the faction ones (name@Lgothic under name@imperial): a list with few games leans on its faction
+  const lu=sharpList(team),lt=sharpList(1-team);let x=(S[sk+ro]??S[sk]??0)+h+f+e+(lu?S[name+'@L'+lu]||0:0)+(lt?S[name+'!L'+lt]||0:0);for(const k of rulesKeys())x+=S[name+'%'+k]||0;if(SHARP_SIGNED.includes(name))return v+x;if(x)v*=Math.exp(x);return Math.max(0,v)}
 // a side's faction for the sharp weights: the faction of the list it mustered, by musterUnit's own rule (the list's fac,
 // else Imperial or Chaos by the list's side), so allies, support ships and looted hulks don't decide it; else by team
+function sharpList(team){return G.sharpLists?.[team]??G.build?.lists?.[team]?.list??G.fleets?.[team]?.list}
 function sharpFac(team){const c=(G.sharpFac??={})[team];if(c)return c;const L=LISTS[G.sharpLists?.[team]??G.build?.lists?.[team]?.list];
   const s=G.ships.find(q=>q.team===team&&!q.fixed&&q.faction);const _r=G.sharpFac[team]=L?(L.fac||(L.side?'chaos':'imperial')):s?.faction||(team?'chaos':'imperial');return _r}
 function sharpShields(t){if(t.dead||t.shieldsGone||t.crit.spores)return 0;let n=cystPower62(t,t.shields+((hasUp(t,'kff')||hasUp(t,'kffBig'))&&t.fieldTurn!==G.turn?1:(t.fieldRoll||0)));for(const b of G.blasts)if(Math.hypot(b.x-t.x,b.z-t.z)<t.base+BM+.00001)n--;return Math.max(0,n-clouds47(t)-(t.spd?0:cloudsOn(t)))}
@@ -8092,7 +8196,7 @@ function navUI(){
  }
  if(m&&s?.spd&&G.head?.path?.cap43!=null){const p=G.head.path;msg=sunDial45(G.sun)+' · '+label43(s)+' · '+['INTO SUN','AWAY','ABEAM'][p.aspect43]+' · '+(p.len*10).toFixed(1)+' / '+Math.round(p.cap43*10)+' cm'}
  if(m&&!G.head&&!G.tbAim&&s&&!s.team&&!s.moved&&s.order==='ctnh'&&moveRules(s).turns===2){const R=moveRules(s);if(R.max+1e-6>=R.piv)add('PLOT TURNS',()=>doubleCourse(s));msg=R.max+1e-6<2*R.piv?'Need '+(20*R.piv)+' cm for two turns · speed '+(10*R.max)+' cm':R.piv?'Move '+(10*R.piv)+' cm before each turn':'Turn twice within your speed'}
- if(G.practice385&&!G.head&&!G.tbAim&&!G.wsel&&!G.aim&&G.actor===0&&!G.step385)add('AI STEP',step385);
+ if(G.practice385&&!G.academy586&&!G.head&&!G.tbAim&&!G.wsel&&!G.aim&&G.actor===0&&!G.step385)add('AI STEP',step385);
  if(m&&!G.tbAim)add(G.arcs?'ARCS ✓':'ARCS',()=>G.arcs=!G.arcs);
  if(!G.tbAim&&!G.head&&!G.wsel&&s&&alive(s)&&!s.team&&(!m||!s.moved))add(m?'AI MOVE':'AI AIM',()=>advise(s));
  if(!m&&!G.tbAim&&!G.aim&&!G.wsel&&s&&alive(s)&&!s.team)add('AUTO NEAREST',()=>{const t=nearest230(s);if(!t)return float(s,'NO LIVE TARGET','#ffd071');G.plan={s,t,nearest230:true,kind:G.aim,phase:G.phase,mix:G.craftPick,combine:G.combine}});
@@ -8124,6 +8228,7 @@ function enemy229(g){return !!g&&!g.auto&&!RP&&!g.prompt&&!g.clear207&&g.actor==
 function watching205(){return G?.auto&&!RP&&!G.prompt&&/^(enemy|ordnance|move|shoot|end|deploy)$/.test(G.phase)}
 function viewed205(){return watching205()&&inspect205&&G.ships.includes(inspect205)&&alive(inspect205)&&!inspect205.off?inspect205:null}
 function click(p) {
+  if(tap586(p))return;
   if(G.prompt?.hive485&&p){let best=Infinity,distance=0;for(const l of G.prompt.hive485){const k=clamp(((p[0]-l.x)*l.dx+(p[1]-l.z)*l.dz)/(l.len*l.len),0,1),gap=Math.hypot(p[0]-l.x-l.dx*k,p[1]-l.z-l.dz*k);if(gap<best){best=gap;distance=l.start+k*l.len}}G.prompt.res({distance});return}
   if(G.clear207){if(p){const q=G.clear207;let best=null,d=pointer.touch?.39:.24;for(const [i,b] of q.free.entries()){const r=Math.hypot(b.x-p[0],b.z-p[1]);if(r<d&&q.tags[i].style!=='display:none;'){best=b;d=r}}if(best)q.take(best)}return}
   if(p&&watching205()){let q=G.ships[shipAt(p)];inspect205=q===inspect205?null:q;play('click',.55);return}
@@ -9026,16 +9131,24 @@ function setupPanels(phone){
 }
 function turrets236(t){if(t.cls==='decoy502'&&!t.open502&&!t.dead)return 1;return t.dead||cystLoss(t)?0:cystPower62(t,t.turrets||0)}
 function battleMenu387(){
+ if(hud.rolls585)put(hud.rolls585,'style','display:none;')
  const boxes=hud.battle387??=[];for(const t of boxes)t.style='display:none;'
  const button=(i,text,css)=>{let t=boxes[i];if(!t){t=boxes[i]=spawn({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(t)}put(t,'text',text);put(t,'style',PLATE+'position:absolute;z-index:92;color:#ffdfa3;background:#21192afa;display:flex;align-items:center;justify-content:center;font:bold 13px Georgia;'+css);return t.press.pressed}
  if(!G.options387){if(!RP&&!G.prompt&&!G.clear207&&/^(move|shoot|deploy|ordnance|enemy|end)$/.test(G.phase)&&button(0,'⚙',`left:calc(env(safe-area-inset-left) + 9px);top:45px;width:42px;height:35px;font-size:20px;`)){G.options387=true;deckOpen1046=false;play('click',.5)}return}
  button(1,'','inset:0;background:#080711de;border:none;z-index:91;');const w=Math.min(346,canvas.width-80),d=Math.min(49,(canvas.height-42)/7),row=(i,title)=>button(i+2,title,`left:${(canvas.width-w)/2-10}px;top:${(canvas.height-7*d)/2+d*i}px;width:${w}px;height:${d-3}px;font-size:${Math.min(14,d*.44,w/(i===0?24:19))}px;`)
+ if(G.bookOpen585){
+   const panel=hud.rolls585??=spawn({style:'display:none;',text:'',scroll:{}})
+   if(!globalThis.bfgBoxes.includes(panel))globalThis.bfgBoxes.push(panel)
+   put(panel,'text',G.book585?.join('\n\n')||'No rolls yet.')
+   put(panel,'style',PLATE+`position:absolute;z-index:94;top:10%;bottom:20%;left:calc(50% - ${w/2+10}px);width:${w}px;padding:16px;font:14px/1.5 Georgia;color:#fce2b1;white-space:pre-wrap;overflow-y:auto;background:#14121c`)
+   if(button(11,'ROLL LOG   ·   BACK',`top:81%;height:42px;left:${(canvas.width-w)/2-10}px;width:${w}px;`)){G.bookOpen585=false;play('click',.5)}return
+ }
  row(0,'BATTLE SETTINGS  ·  '+['Standard','Dice Bag','Initiative','Adjusted Dice Bag'][G.mode||0])
  if(!G.auto&&row(1,'VOLLEY  ·  '+(select380?'SELECT SYSTEMS':'FAST FIRE')+'  ↻')){toggle380();play('click',.6)}
  if(row(2,'AI SPEED  ·  ×'+(G.speed||1))){G.speed=(G.speed||1)>=8?1:(G.speed||1)*2;play('click',.6)}
  if(row(3,'SHIP STATS  ·  '+(helm.compact236?'COMPACT':'FULL'))){helm.compact236=!helm.compact236;play('click',.6)}
  if(row(4,'MUSIC  ·  '+(quiet387?'OFF':'ON'))){quiet387=!quiet387;if(music&&music!==1)music.gain=quiet387?0:.35;play('click',.6)}
- row(5,G.practice385?'ASSISTED  ·  NO AWARDS':'Turn mode and assist locked')
+ if(row(5,'ROLL LOG   ›'+(G.practice385?'   ·   NO AWARDS':''))){if(hud.rolls585)hud.rolls585.scroll.y=0;G.bookOpen585=true;play('click',.6)}
  if(row(6,'BACK TO BATTLE')){G.options387=false;for(const t of boxes)t.style='display:none;';play('click',.6)}
 }
 let quiet387=false
@@ -9426,6 +9539,13 @@ function writeMarks() {
     }
     if(G.plot&&G.plot!==true){const t=G.plot,R=moveRules(t);marks.set([t.x,t.z,t.yaw,1],0);marks.set([R.min,Math.max(R.max,.001),R.piv,R.turns*R.tm],4);marks.set([R.turns,R.tm,0,0],8);}
   }
+  // Project the destination, never another target. The last deployment slot is unused in movement.
+  if(!RP&&!G.auto&&G.phase==='move'&&s&&!s.moved&&!s.team&&!G.prompt&&!G.busy){
+    const p=G.head?.path||G.plan?.path||(!pointer.touch||pointer.down?hoverP&&pathFor(s,...hoverP):null)
+    if(p?.valid)marks.set([p.x,p.z,p.yaw,-585],220)
+  }
+  const drill=G.academy586;if(drill?.n===6&&!drill.page&&!G.busy&&s){marks.set([-1,0,.21,3],208);if(drill.aim){const aim=torpAim(s,drill.aim);if(aim?.end)marks.set([s.x,s.z,aim.end.x,aim.end.z],192)}}
+  if(drill?.n===1&&!drill.page)gates586.forEach((p,i)=>marks.set([...p,.32,i===drill.gate?3:i<drill.gate?4:5],208+4*i))
   gpu.writeBuffer(marks);
 }
 
@@ -9638,7 +9758,7 @@ function deckFrame1046(keys){
  if(keys?.deck.pressed){deckOpen1046=!deckOpen1046;deckPage1046=0;showKeys=false}
  if(keys?.menu.pressed)deckOpen1046=false;
  if(pointer.touch){
-  const on=G&&!RP&&!G.prompt&&/^(move|shoot|enemy|ordnance|deploy|end)$/.test(G.phase)&&!G.clear207&&!G.auto
+  const on=G&&!G.academy586?.early&&!RP&&!G.prompt&&/^(move|shoot|enemy|ordnance|deploy|end)$/.test(G.phase)&&!G.clear207&&!G.auto
   if(!on)deckOpen1046=false
   const w=Math.min(310,canvas.width-64),dy=Math.min(46,(canvas.height-195)/8),x=8
   const key=(i,title,style)=>{const t=thumb217[i]??=spawn({text:'',style:'display:none',press:{}});put(t,'text',title);put(t,'style',PLATE+'position:absolute;z-index:69;color:#ffdc98;background:#1a1327fa;text-align:center;overflow:hidden;font:bold 12px Georgia;display:flex;align-items:center;justify-content:center;'+style);return t.press.pressed}
@@ -9807,9 +9927,13 @@ const frame = (now, dt) => {
   // the hand: a click picks, a drag pans, the wheel zooms
   if(G.clear207)draw207(G.clear207);
   const p = pick(); hoverP = p;
-  if (pointer.down && !wasDown) { downAt = [pointer.x, pointer.y]; dragged = false; }
+  if (pointer.down && !wasDown) { downAt = [pointer.x, pointer.y]; dragged = false;
+    G.drag585=null
+    if(p&&!G.busy&&!G.prompt&&!G.auto&&!RP&&G.phase==='move'&&!G.head&&!G.plan&&pointer.buttons!==2){const i=shipAt(p),q=G.ships[i];if(q&&!q.team&&!q.moved&&alive(q)&&(!G.aaUnit||G.aaUnit===q.unit))G.drag585=i}
+  }
   if (pointer.down && downAt && (Math.abs(pointer.x - downAt[0]) + Math.abs(pointer.y - downAt[1]) > 8 || pointer.buttons === 2)) dragged = true;
   const second=pointers[1];
+  if(G.drag585!=null&&pointer.down&&dragged){if(second?.down||pointer.buttons===2)G.drag585=null;else G.sel=G.drag585}
   if(pointer.touch&&pointer.down&&second?.down){
     const gap=Math.max(15,Math.hypot(pointer.x-second.x,pointer.y-second.y));
     const ang227=Math.atan2(pointer.y-second.y,pointer.x-second.x);
@@ -9817,10 +9941,11 @@ const frame = (now, dt) => {
     if(pinchGap)cam.d=Math.min(2,Math.max(.3,cam.d*pinchGap/gap));
     pinchGap=gap;dragged=true;
   }else pinchGap=0;
-  if(pointer.down&&dragged&&!pointer.touch&&pointer.buttons===2)spin227=wrap(spin227+(pointer.dx||0)*.007);else if (pointer.down && dragged&&!pinchGap) { const m = view.at.y * 1.0 / canvas.height, rx = Math.cos(yaw), rz = -Math.sin(yaw), ux = Math.sin(yaw), uz = Math.cos(yaw), ddx = pointer.dx || 0, ddy = (pointer.dy || 0) * 1.6; cam.x -= (rx * ddx + ux * ddy) * m; cam.z -= (rz * ddx + uz * ddy) * m; cam.x = Math.max(-TBL_HW(), Math.min(TBL_HW(), cam.x)); cam.z = Math.max(-HD - 1, Math.min(HD + 1, cam.z)); }
+  if(pointer.down&&dragged&&!pointer.touch&&pointer.buttons===2)spin227=wrap(spin227+(pointer.dx||0)*.007);else if (pointer.down && dragged&&!pinchGap&&G.drag585==null) { const m = view.at.y * 1.0 / canvas.height, rx = Math.cos(yaw), rz = -Math.sin(yaw), ux = Math.sin(yaw), uz = Math.cos(yaw), ddx = pointer.dx || 0, ddy = (pointer.dy || 0) * 1.6; cam.x -= (rx * ddx + ux * ddy) * m; cam.z -= (rz * ddx + uz * ddy) * m; cam.x = Math.max(-TBL_HW(), Math.min(TBL_HW(), cam.x)); cam.z = Math.max(-HD - 1, Math.min(HD + 1, cam.z)); }
   const tap186=!pointer.down&&wasDown&&downAt&&!dragged?p:null;
   if (!pointer.down && wasDown && downAt && !dragged && (G.dockTap || G.clear207 || G.prompt?.hive485 || watching205() || G.prompt?.braceTarget || /deploy|move|shoot|terrain/.test(G.phase) || G.riftPick || G.tbAim || G.nav)) click(p);
-  if (!pointer.down) downAt = null;
+  if(!pointer.down&&wasDown&&dragged&&G.drag585!=null&&p&&G.sel===G.drag585&&G.phase==='move'&&!G.prompt&&!G.busy){const s=G.ships[G.sel],path=pathFor(s,...p);if(path?.valid){const arcs=G.arcs;G.arcs=true;click(p);G.arcs=arcs}}
+  if (!pointer.down) {downAt = null;G.drag585=null}
   wasDown = pointer.down;
   if(G.head&&!G.busy&&!G.prompt){if(KP("port"))trimHeading(G.head,-5,turnPath);if(KP("star"))trimHeading(G.head,5,turnPath)}
   if (pointer.wheel && G.head && !G.busy && !G.prompt) trimHeading(G.head,pointer.wheel/20,turnPath);
@@ -9835,9 +9960,12 @@ const frame = (now, dt) => {
   view.at.x = ox + Math.sin(now*151)*.5*sh; view.at.y = -Math.sin(tilt) * Dd; view.at.z = oz + Math.sin(now*207)*.5*sh;
   // planetary assault: the view goes to the table the selected ship is on
   if (G.apl && G.sel !== lastSel) { lastSel = G.sel; const q = G.ships[G.sel]; if (q && onTable(q) && !q.arrive) setTbl(q.low ? "low" : "main"); }
-  if (duel({scenarios187,tap186,preview186:spawnPiece,centre186(){cam.x=cam.z=0;cam.d=1.14},homeKey185:KP,raw181:keyThing?.keys,g:G,refresh109(){hud.sheetKeyC=null},owners:owners101,ownerFleet,treeOf,buildPts,defaults:(id)=>defaultBuild(0,id,true),lists:LISTS,editor(){G.edit109=true;G.phase='build';G.build={side:0,lists:[ownerFleet(0,'gothic'),ownerFleet(1,'crusade13')]};G.old109=G.scen;G.scen='fleet'},menu:G.phase==="scenario" && !G.prompt&&!opened()&&!RP,build(team){const sc=G.scen;G.scen="fleet";const b=defaultBuild(team);G.scen=sc;return b},fleet:fleetOf,quota:B=>{const n={cls:{},cr:0,lc:0,bc:0,hc:0,gc:0,bb:0,esc:0};for(const u of B.units)for(const c of u.ships){n[kindOf(c)]++;n.cls[c]=(n.cls[c]||0)+1}return LISTS[B.list].rule(n,1000,B)},classes:CLASSES,sizes:SIZES,points:POINTS,arc:arcOf,bearing,arcs:arcsOf,dice:gunDice,play,beam,marks,pick,clear(){if(hud.aa)hud.aa.style="display:none;";for(const b of globalThis.bfgBoxes)put(b,"style","display:none;");tmarks.fill(0);gpu.writeBuffer(tmarks)}},dt))return;
+  if (duel({school586(){start586(1,'index')},scenarios187,tap186,preview186:spawnPiece,centre186(){cam.x=cam.z=0;cam.d=1.14},homeKey185:KP,raw181:keyThing?.keys,g:G,refresh109(){hud.sheetKeyC=null},owners:owners101,ownerFleet,treeOf,buildPts,defaults:(id)=>defaultBuild(0,id,true),lists:LISTS,editor(){G.edit109=true;G.phase='build';G.build={side:0,lists:[ownerFleet(0,'gothic'),ownerFleet(1,'crusade13')]};G.old109=G.scen;G.scen='fleet'},menu:G.phase==="scenario" && !G.prompt&&!opened()&&!RP,build(team){const sc=G.scen;G.scen="fleet";const b=defaultBuild(team);G.scen=sc;return b},fleet:fleetOf,quota:B=>{const n={cls:{},cr:0,lc:0,bc:0,hc:0,gc:0,bb:0,esc:0};for(const u of B.units)for(const c of u.ships){n[kindOf(c)]++;n.cls[c]=(n.cls[c]||0)+1}return LISTS[B.list].rule(n,1000,B)},classes:CLASSES,sizes:SIZES,points:POINTS,arc:arcOf,bearing,arcs:arcsOf,dice:gunDice,play,beam,marks,pick,clear(){if(hud.aa)hud.aa.style="display:none;";for(const b of globalThis.bfgBoxes)put(b,"style","display:none;");tmarks.fill(0);gpu.writeBuffer(tmarks)}},dt))return;
   recTick();
-  if(!opened()&&!RP?.film){drawHud();navUI();battleMenu387();}else {
+  if(G.academy586&&(G.academy586.page||G.academy586.early)&&!G.prompt){
+    for(const b of globalThis.bfgBoxes)if(!hud.school586?.includes(b))put(b,'style','display:none;');school586();writeMarks();return
+  }
+  if(!opened()&&!RP?.film){drawHud();navUI();battleMenu387();school586();}else {
     cover(hud,put,RP);
     if(RP?.film){put(hud.banner,'text',RP.banner);put(hud.banner,'style','position:absolute;top:38px;left:50%;transform:translateX(-50%);font:bold 15px Georgia;color:#ffd071;white-space:nowrap;');const l=RP.log[0];put(hud.log[0],'text',l?[l.line,l.sub].filter(Boolean).join('\n'):'');put(hud.log[0],'style',`position:absolute;bottom:calc(env(safe-area-inset-bottom) + ${canvas.width<475?151:110}px);`+'left:5%;width:85%;font:bold 14px Georgia;text-align:center;color:#ffeecb;white-space:pre-line;text-shadow:0 2px 4px black;pointer-events:none;');}
   }

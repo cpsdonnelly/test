@@ -15,11 +15,12 @@ export function loadSplit(dir, meta) {
   const buf = (f, T) => { const b = readFileSync(dir + '/' + f); return new T(b.buffer, b.byteOffset, b.byteLength / T.BYTES_PER_ELEMENT) }
   const off = buf('off.u32', Uint32Array), n = off.length - 1
   return {
-    n, off, ents: buf('ents.f16', Uint16Array), glob: buf('glob.f32', Float32Array), scen: buf('scen.u8', Uint8Array),
+    n, off, ents: buf('ents.f16', Uint16Array), glob: buf('glob.f32', Float32Array), scen: buf('scen.u8', Uint8Array), ctx: existsSync(dir + '/ctx.u16') ? buf('ctx.u16', Uint16Array) : null,
     margin: buf('margin.f32', Float32Array), result: buf('result.u8', Uint8Array), game: buf('game.u32', Uint32Array),
     ENT_N: meta.ENT_N, GLOB_N: meta.GLOB_N,
     // the entity rows of position i, as arrays of numbers (what features.encode returned)
     rows(i) { const out = [], F = this.ENT_N; for (let r = this.off[i]; r < this.off[i + 1]; r++) { const row = new Array(F); for (let j = 0; j < F; j++) row[j] = HALF[this.ents[r * F + j]]; out.push(row) } return out },
+    ctxRow(i) { return this.ctx ? Array.from(this.ctx.subarray(i * 6, i * 6 + 6)) : [0, 0, 0, 0, 0, 0] },
     globRow(i) { return Array.from(this.glob.subarray(i * this.GLOB_N, (i + 1) * this.GLOB_N)) },
   }
 }

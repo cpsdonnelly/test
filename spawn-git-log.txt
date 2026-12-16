@@ -1,3 +1,16 @@
+841c518d 2026-12-16 Claude Nested context codes: fleet-list offsets under factions in the sharp weights and tuner; learned evaluation reads scenario family/sub-family/scenario and faction+list per side (feature version 5)
+c918396b 2026-12-16 savi Lesson 08: face a closing Murder, brace against its broadside and read the damage result
+fa74ed56 2026-12-16 savi Lesson 07: try Lock On and Come to New Heading with separate leadership checks
+3378d006 2026-12-16 savi Lesson 06: lead a crossing Murder, then watch the salvo meet turret fire
+b41ce164 2026-12-16 savi Lesson 05: compare the Lunar’s battery dice with armour-independent lance rolls
+aabbd511 2026-12-16 savi Lesson 04: see blast markers lower shields and land a hull hit. Keep lesson cards clear of the phone rail
+f7d527b8 2026-12-16 savi Lesson 03: shoot until the batteries land two hits. Keep practice clear of the actions menu
+064e6a64 2026-12-16 savi Lesson 02: line up the Lunar’s port broadside within 30 cm
+02ae54ec 2026-12-16 wisp Record printed BBGM sources, diagram conflicts, fragment coverage and remaining blockers
+07de0e25 2026-12-16 savi Flight school 01: steer the Lunar through three practice gates on the battle table
+180cce20 2026-12-16 wisp Check BBGM blockade and convoy fragments against printed deployment, contact, arrival and ending rules without unlocking either draft
+26bc22cc 2026-12-16 savi Trace volleys, armour, saves, command checks and torpedoes in Battle Settings. Show the projected hull while plotting a move
+8c0a469c 2026-12-16 savi Keep initiative and convoy testing independent, with separate models, baselines and pilot checks
 62841f47 2026-12-16 Claude Learned evaluation: rule-combination codes, two-layer context, context-gated pieces and pair reading; HOLDRULES holdout; rules in scenario baseline
 accd437e 2026-12-16 savi edited control582
 c5460386 2026-12-16 savi Verify both pilots and the effective turn mode independently in every training position
@@ -385,16 +398,3 @@ bfb0d0b5 2026-12-15 savi edited hulls471, mistakes196, prices212, design, game, 
 43bea681 2026-12-15 savi edited hulls471
 a9027c9e 2026-12-15 savi edited mistakes196, original468, progress470 and design
 aa3c4d43 2026-12-15 savi edited hecate471, hulls471 and game
-bb94a5ab 2026-12-15 savi edited hulls471
-18219550 2026-12-15 savi edited progress470
-016bb581 2026-12-15 savi edited limits253
-94f123be 2026-12-15 savi edited prices212
-254c80a2 2026-12-15 savi edited front470
-224b980e 2026-12-15 savi edited repair469, brood2531 and fittings253
-ed63b534 2026-12-15 savi edited mistakes196, original468 and design
-0e30eaf9 2026-12-15 savi edited node468, biofit and game
-66b75c0d 2026-12-15 savi edited bio467 and game
-10b93e7e 2026-12-15 savi edited mistakes196 and design
-9e063115 2026-12-15 savi edited bio467
-aab3a20d 2026-12-15 savi Carnivores choose two different thorax organs, Guardians mix flanks and thorax, claws and tendrils both attack
-3e1329b4 2026-12-15 platform edited architecture

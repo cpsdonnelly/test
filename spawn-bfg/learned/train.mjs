@@ -2,12 +2,13 @@
 // here for training; test.mjs checks the two agree. Offline only: `cd learned && npm i` first.
 //   node learned/train.mjs <exportDir> <outDir>
 // Env: D (width, 96), H (heads, 4), L (attention layers, 4; 0 = the no-attention baseline), E (scenario code, 16),
-// EPOCHS (10), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu), COMBO_L2 (0.01: how hard a
-// rule combination's own code is pulled to 0, so a combination with few games leans on its axes' main effects).
+// EPOCHS (10), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu), CODE_L2 (0.01: how hard the
+// codes below a parent are pulled to 0: a rule combination, a sub-family, a scenario, a fleet list. A level with few
+// games leans on its parent: the axes' main effects, the family, the faction).
 // Writes <outDir>/net.json (the best epoch on validation, for model.mjs) and <outDir>/report.json.
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { loadAll } from './data.mjs'
-import { pairs as pairRelations, PAIR_N, SCENARIOS, COMBOS, ruleIndex } from './features.mjs'
+import { pairs as pairRelations, PAIR_N, SCENARIOS, COMBOS, ruleIndex, CTX_SIZES } from './features.mjs'
 import { groups, PAIR_HIDDEN } from './model.mjs'
 
 const BACKEND = process.env.BACKEND || 'node'
@@ -21,10 +22,14 @@ export function makeNet(cfg, seed = 1) {
   const normal = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd())
   const mat = (name, r, c, scale = 1 / Math.sqrt(r)) => { w[name] = tf.variable(tf.tensor2d(Float32Array.from({ length: r * c }, () => normal() * scale), [r, c]), true) }
   const vec = (name, n, v = 0) => { w[name] = tf.variable(tf.fill([n], v), true) }
-  mat('in_W', F, D); vec('in_b', D); mat('scen_E', SCEN, E, .1); w.combo_E = tf.variable(tf.zeros([COMBOS, E]), true)
+  mat('in_W', F, D); vec('in_b', D)
+  // nested codes (features.mjs context): parents start random, children at 0 and stay near it under CODE_L2
+  const zeros = (name, r) => { w[name] = tf.variable(tf.zeros([r, E]), true) }
+  mat('fam_E', CTX_SIZES.fam, E, .1); zeros('sub_E', CTX_SIZES.sub); zeros('scen_E', SCEN); zeros('combo_E', COMBOS)
+  mat('fac_E', CTX_SIZES.fac, E, .1); zeros('list_E', CTX_SIZES.list)
   // the context: the global row (which holds each rule axis's slots), the scenario's code and the rule combination's code,
   // through two layers, so it can learn interactions (this scenario under these rules), not only the sum of main effects
-  mat('g_W', GLOB_N + 2 * E, D); vec('g_b', D); mat('g2_W', D, D, .5 / Math.sqrt(D)); vec('g2_b', D)
+  mat('g_W', GLOB_N + 4 * E, D); vec('g_b', D); mat('g2_W', D, D, .5 / Math.sqrt(D)); vec('g2_b', D)
   // the context also steers how pairs of pieces are read (pair_C) and gates each piece's features (gate_W)
   mat('pair_C', D, PAIR_HIDDEN, .1 / Math.sqrt(D)); mat('gate_W', D, D, .1 / Math.sqrt(D))
   mat('pair_W1', PAIR_N, PAIR_HIDDEN); vec('pair_b1', PAIR_HIDDEN); mat('pair_W2', PAIR_HIDDEN, H, .1); vec('pair_b2', H)
@@ -50,9 +55,9 @@ export function batch(S, idx, cfg) {
   return {
     B, N, x: tf.tensor3d(x, [B, N, F]), real: tf.tensor2d(real, [B, N]), ours: tf.tensor2d(ours, [B, N]), theirs: tf.tensor2d(theirs, [B, N]),
     pairs: tf.tensor4d(pr, [B, N, N, PAIR_N]), glob: tf.tensor2d(glob, [B, cfg.GLOB_N]), scen: tf.tensor1d(Int32Array.from(idx, i => S.scen[i]), 'int32'),
-    combo: tf.tensor1d(Int32Array.from(idx, i => ruleIndex(S.globRow(i))), 'int32'),
+    combo: tf.tensor1d(Int32Array.from(idx, i => ruleIndex(S.globRow(i))), 'int32'), ctx: tf.tensor2d(Int32Array.from(idx.flatMap(i => S.ctxRow(i))), [B, 6], 'int32'),
     margin: tf.tensor2d(Float32Array.from(idx, i => S.margin[i]), [B, 1]), result: tf.oneHot(tf.tensor1d(Int32Array.from(idx, i => S.result[i]), 'int32'), 3),
-    dispose() { for (const k of ['x', 'real', 'ours', 'theirs', 'pairs', 'glob', 'scen', 'combo', 'margin', 'result']) this[k].dispose() },
+    dispose() { for (const k of ['x', 'real', 'ours', 'theirs', 'pairs', 'glob', 'scen', 'combo', 'ctx', 'margin', 'result']) this[k].dispose() },
   }
 }
 
@@ -62,7 +67,10 @@ const lin = (x, W, b) => { const s = x.shape, o = tf.matMul(x.reshape([-1, s[s.l
 // the same network as model.mjs evaluate(), for a batch
 export function forward(net, t) {
   const { D, H, L } = net.cfg, w = net.w, dh = D / H, { B, N } = t
-  const g1 = tf.relu(lin(tf.concat([t.glob, tf.gather(w.scen_E, t.scen), tf.gather(w.combo_E, t.combo)], 1), w.g_W, w.g_b))
+  const col = k => tf.gather(t.ctx, k, 1).reshape([-1]), E_ = (tab, ix) => tf.gather(w[tab], ix)
+  const sc = E_('fam_E', col(0)).add(E_('sub_E', col(1))).add(E_('scen_E', t.scen))
+  const us = E_('fac_E', col(2)).add(E_('list_E', col(3))), them = E_('fac_E', col(4)).add(E_('list_E', col(5)))
+  const g1 = tf.relu(lin(tf.concat([t.glob, sc, tf.gather(w.combo_E, t.combo), us, them], 1), w.g_W, w.g_b))
   const g = g1.add(tf.relu(lin(g1, w.g2_W, w.g2_b)))
   let e = tf.relu(lin(t.x, w.in_W, w.in_b)).mul(tf.tanh(lin(g, w.gate_W)).add(1).expandDims(1)).add(g.expandDims(1))
   if (L > 0) {
@@ -83,8 +91,8 @@ export function forward(net, t) {
   return { margin: lin(z, w.m_W, w.m_b), logits: lin(z, w.r_W, w.r_b) }
 }
 
-const COMBO_L2 = +(process.env.COMBO_L2 ?? .01)
-export const lossOf = (o, t, net) => { const l = tf.losses.huberLoss(t.margin, o.margin, undefined, .25).add(tf.losses.softmaxCrossEntropy(t.result, o.logits)); return net && COMBO_L2 ? l.add(net.w.combo_E.square().sum().mul(COMBO_L2 / COMBOS)) : l }
+const CODE_L2 = +(process.env.CODE_L2 ?? process.env.COMBO_L2 ?? .01), CHILD = ['combo_E', 'sub_E', 'scen_E', 'list_E']
+export const lossOf = (o, t, net) => { const l = tf.losses.huberLoss(t.margin, o.margin, undefined, .25).add(tf.losses.softmaxCrossEntropy(t.result, o.logits)); return net && CODE_L2 ? CHILD.reduce((a, k) => a.add(net.w[k].square().sum().mul(CODE_L2 / net.w[k].shape[0])), l) : l }
 
 export function save(net) { return { cfg: net.cfg, w: Object.fromEntries(Object.entries(net.w).map(([k, v]) => [k, { shape: v.shape, data: Array.from(v.dataSync()) }])) } }
 

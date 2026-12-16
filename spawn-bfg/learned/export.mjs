@@ -35,7 +35,7 @@ function half(v) {
 class Split {
   constructor(name) {
     const d = out + '/' + name; mkdirSync(d, { recursive: true }); this.d = d; this.rows = 0; this.n = 0
-    this.f = Object.fromEntries(['ents.f16', 'off.u32', 'glob.f32', 'scen.u8', 'margin.f32', 'result.u8', 'game.u32'].map(k => [k, openSync(d + '/' + k, 'w')]))
+    this.f = Object.fromEntries(['ents.f16', 'off.u32', 'glob.f32', 'scen.u8', 'ctx.u16', 'margin.f32', 'result.u8', 'game.u32'].map(k => [k, openSync(d + '/' + k, 'w')]))
     writeSync(this.f['off.u32'], new Uint32Array([0]))
   }
   add(e, gi) {
@@ -43,7 +43,7 @@ class Split {
     for (const r of e.ents) for (let j = 0; j < F.ENT_N; j++) h[i++] = half(r[j] ?? 0)
     writeSync(this.f['ents.f16'], h); this.rows += e.ents.length; this.n++
     writeSync(this.f['off.u32'], new Uint32Array([this.rows])); writeSync(this.f['glob.f32'], new Float32Array(e.glob))
-    writeSync(this.f['scen.u8'], new Uint8Array([e.scen])); writeSync(this.f['margin.f32'], new Float32Array([e.label.margin]))
+    writeSync(this.f['scen.u8'], new Uint8Array([e.scen])); writeSync(this.f['ctx.u16'], Uint16Array.from(e.ctx)); writeSync(this.f['margin.f32'], new Float32Array([e.label.margin]))
     writeSync(this.f['result.u8'], new Uint8Array([e.label.result])); writeSync(this.f['game.u32'], new Uint32Array([gi]))
   }
   close() { for (const fd of Object.values(this.f)) closeSync(fd) }
@@ -74,7 +74,7 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
   }
 }
 for (const s of Object.values(splits)) s.close()
-const meta = { rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD,
+const meta = { rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, CTX_N: F.CTX_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD, HOLDRULES,
   splits: Object.fromEntries(Object.entries(splits).map(([k, s]) => [k, { positions: s.n, rows: s.rows }])), ...stats }
 writeFileSync(out + '/meta.json', JSON.stringify(meta, null, 1))
 console.log(JSON.stringify({ games: stats.games, usable:stats.usable, positions: stats.positions, skipped: stats.skipped, oldRules: stats.oldRules || 0, overflow: stats.overflow, splits: meta.splits }))

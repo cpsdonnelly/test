@@ -15,3 +15,7 @@ export function trial(r,options={}){
  function score(states=[]){need(turn,'not started');const m=new Map;for(const s of states){need(ids.has(s.id)&&!m.has(s.id),'unknown or duplicate result');m.set(s.id,s)}const state={turn,end,entry:options.entry,units:units.map(u=>({...u,...m.get(u.id),side:u.side,points:u.points,type:u.type,manifest:u.manifest,capacity:u.capacity}))};const vp=c.score(state);return c.outcome?{vp,...c.outcome(state)}:{vp,winner:end?c.result(vp):null}}
  return {setup,deploy,advance,status,entry,score,finish(){need(active,'no turn');end=true;active=null}}
 }
+
+// Deliberately separate from trial(): fragments cannot authorize a full rehearsal.
+import {hooks583} from './bbgm583.mjs'
+export function review583(r){return hooks583(r,compile(r))}

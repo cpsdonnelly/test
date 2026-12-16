@@ -1,7 +1,7 @@
 import {mode582,axis582} from './modes582.mjs'
 // Verify a completed export against the individual saved battles. Do not treat paired perturbations as independent fixtures.
 import {loadAll} from '../learned/data.mjs'
-import {MINDS,SCENARIOS} from '../learned/features.mjs'
+import {MINDS,SCENARIOS,ruleIndex} from '../learned/features.mjs'
 import {RULES_EPOCH} from '../learned/rules-epoch.mjs'
 import {SCEN_FAM} from '../scenfam.js'
 import fs from 'node:fs'
@@ -10,7 +10,9 @@ import {createInterface} from 'node:readline'
 import assert from 'node:assert/strict'
 const [src,dir]=process.argv.slice(2),D=loadAll(dir),owner=new Map,groups=new Map,policies=new Set,seen=new Set
 const convoy=SCENARIOS.filter(s=>SCEN_FAM[s]?.startsWith('40'))
-assert.deepEqual(new Set(D.meta.HOLD),new Set(convoy))
+const initiative=!!D.meta.HOLDRULES?.length
+assert.deepEqual(D.meta.HOLDRULES||[],initiative?[["a:init"]]:[])
+assert.deepEqual(new Set(D.meta.HOLD),new Set(initiative?[]:convoy))
 assert.equal(D.meta.skipped+(D.meta.oldRules||0),0)
 let g=0,checked=0,mixed=0,empty=0,controls=0,trainShips=0,zero=0
 for(const sp of ['train','val','test','holdout']){
@@ -18,7 +20,7 @@ for(const sp of ['train','val','test','holdout']){
  for(let i=0;i<a.n;i++){
   const id=a.game[i];if(!owner.has(id))owner.set(id,{sp,rows:[]});const q=owner.get(id);assert.equal(q.sp,sp);q.rows.push(i)
   assert(Number.isFinite(a.margin[i])&&a.result[i]<3)
-  assert.equal(sp==='holdout',convoy.includes(SCENARIOS[a.scen[i]]))
+  assert.equal(sp==='holdout',initiative?ruleIndex(a.globRow(i))===2:convoy.includes(SCENARIOS[a.scen[i]]))
   if(a.off[i]===a.off[i+1])zero++
  }
 }

@@ -192,6 +192,10 @@ fn fragment(c: VertexOutput) -> vec4f {
   for (var i = 50; i < 56; i++) {
     if(i==50 && marks[51].w == -227.){continue;} let gh = marks[i]; if (gh.w < -.5) { continue; }
     let d = length(p - gh.xy);
+    if(gh.w>=3.){
+      let tone=select(select(vec3f(.12,.8,.49),vec3f(.18,.32,.45),gh.w>4.5),vec3f(1.,.68,.12),gh.w<3.5);
+      col+=tone*(ring(d,gh.z,.04)+select(0.,ring(d,gh.z+.09+.04*sin(t*5.),.022)+.22*smoothstep(.34,.0,d),gh.w<3.5));continue;
+    }
     col += select(vec3f(1., .12, .1), vec3f(1., .85, .25), gh.w > .5) * (ring(d, gh.z, .02) + .15 * smoothstep(gh.z, 0., d));
   }
   for (var i = 8; i < 48; i++) {
@@ -217,6 +221,16 @@ fn fragment(c: VertexOutput) -> vec4f {
       let arrow=abs(along+.98*side-.73);
       col+=vec3f(.31,.96,1.)*(.78*ring(r,.29,.035)+1.4*smoothstep(.041,.012,stem)+1.5*smoothstep(.054,.015,arrow)*smoothstep(.21,.16,side));
     }
+  }
+  // Cyan hull plan, by its own fore/aft axis. The pointer still hits only live pieces.
+  let course585=marks[55];
+  if(course585.w == -585.){
+    let f=vec2f(-sin(course585.z),-cos(course585.z));let v=p-course585.xy;
+    let h=dot(v,f);let x=abs(dot(v,vec2f(-f.y,f.x)));
+    let len=clamp(R*2.25,.29,.56);let u=h/len;
+    let beam=len*max(.05,min(.35,min(.26+(u+.6)*.3,(1.-u)*.91)));
+    let sd=max(x-beam,abs(h)-len);
+    col+=ice*(.26*(1.-smoothstep(.0,.014,sd))+.95*(1.-smoothstep(.004,.027,abs(sd)))+.5*ring(length(v),R,.019));
   }
   let pk227=marks[50];let dv227=pk227.zw-pk227.xy;
   if(marks[51].w == -227. && dot(dv227,dv227)>.00001 && (ac.w>0. || mode==2.)){

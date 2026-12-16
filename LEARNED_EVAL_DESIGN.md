@@ -128,6 +128,25 @@ codes). `HOLDRULES=a:init` (or `b:xr+a:adj`) exports games of a combination to t
 see whether the network still plays that combination well. The scenario baseline now keys on scenario x role x rule
 combination, so the network gets no credit for knowing what the rules alone predict.
 
+## The context code (2026-12-16)
+
+One position's context is a set of nested codes, each a row in a learned table; the network adds a child to its
+parent, so a level with few games starts from, and is pulled back to, its parent (`CODE_L2` on the child tables):
+
+| Part | Code | Nesting | Table size |
+|---|---|---|---|
+| Scenario | family FF, sub-family FFS (scenfam.js), scenario | family + sub-family + scenario | 100 / 1000 / 256 |
+| Role | attacker or not | global row; the context layers learn its interactions | - |
+| Our side | faction, fleet list | faction + list | 32 / 256 |
+| Their side | the same tables, read for the enemy | faction + list | shared |
+| Rules | base rules, turn mode, and their combination | axis slots + combination code | 8 per axis, 64 combinations |
+| Size and state | points, VP, turn, fleet make-up | numbers in the global row and ship rows | - |
+
+They are kept as separate parts, not merged into one number per combination: scenario x role x 2 factions x 2 lists
+x rules is millions of cells, almost all never played, and one number per cell would share nothing between them.
+Separate parts let every game inform each part it touches, and the two context layers learn the interactions the data
+supports. The rule combination is the one place with an explicit combined code, because it has only 64 cells.
+
 ## How to run it
 
 ```

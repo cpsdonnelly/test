@@ -1040,13 +1040,14 @@ function front110(h){
  element('tag110','Void warfare in the grimdark future',row(.245,.04)+'color:#ebddd1;font-style:italic;')
  const step=Math.min(78,H*.16,(H-(y+w*.36)-6)/5,Math.max(46,w*.161)),base=y+w*.36
  for(let i=0;i<3;i++){
-  const bw=w*.74,bh=step*.83
-  if(element('gate110'+i,['SINGLE PLAYER','MULTIPLAYER','EDITOR'][i],`left:${x+(w-bw)/2}px;top:${base+i*step}px;width:${bw}px;height:${bh}px;font-size:${Math.max(13,bh*.32)}px;line-height:${bh-2}px;letter-spacing:.12em;font-weight:bold;color:#ffebbe;border:1px solid #c49551;background:linear-gradient(90deg,#151f31,#213046,#151f31);box-shadow:0 3px 14px #000a,inset 0 0 0 3px #100c17,inset 0 0 0 4px #896437;text-shadow:0 2px 4px black;&:hover{filter:brightness(1.45);}&:active{transform:scale(.97);}`,true)){
+  const bw=w*(i===2?.36:.74),bh=step*.83
+  if(element('gate110'+i,['SINGLE PLAYER','MULTIPLAYER','EDITOR'][i],`left:${x+(i===2?w*.13:(w-bw)/2)}px;top:${base+i*step}px;width:${bw}px;height:${bh}px;font-size:${Math.max(13,bh*.32)}px;line-height:${bh-2}px;letter-spacing:.12em;font-weight:bold;color:#ffebbe;border:1px solid #c49551;background:linear-gradient(90deg,#151f31,#213046,#151f31);box-shadow:0 3px 14px #000a,inset 0 0 0 3px #100c17,inset 0 0 0 4px #896437;text-shadow:0 2px 4px black;&:hover{filter:brightness(1.45);}&:active{transform:scale(.97);}`,true)){
    h.play('click',.6);home110=false
    if(i===1){selecting=true;mineTab=false;const r=logbook();if(r)r.route=0}
    if(i===2){page109='editor';notice109=''}
   }
  }
+ if(element('training586','LEARN',`left:${x+w*.51}px;top:${base+2*step}px;width:${w*.36}px;height:${step*.83}px;line-height:${step*.83-2}px;font-weight:bold;font-size:${Math.max(13,step*.26)}px;letter-spacing:.12em;color:#ffdf93;border:1px solid #c49551;background:#27202b;`,true)){home110=false;h.play('click',.6);h.school586()}
  if(element('replays188','REPLAYS',`left:${x+w*.51}px;top:${base+4*step}px;width:${w*.36}px;height:${step*.86}px;line-height:${step*.86}px;font-size:13px;letter-spacing:.12em;color:#efdaab;background:#101928;border:1px solid #896437;`,true))page109='replays188'
  if(element('prefs181','SETTINGS',`left:${x+w*.13}px;top:${base+4*step}px;width:${w*.36}px;height:${step*.86}px;line-height:${step*.86}px;font-size:13px;letter-spacing:.12em;color:#efdaab;background:#101928;border:1px solid #896437;`,true)){preferences181=true;h.play('click',.6)}
  for(let i=0;i<2;i++)if(element('honour'+i,i?'MEDALS':'TROPHIES',`left:${x+w*(.13+.38*i)}px;top:${base+3*step}px;width:${w*.36}px;height:${step*.86}px;line-height:${step*.86}px;font-size:13px;font-weight:bold;color:${i?'#9ae4ff':'#ffdb90'};border:1px solid #866848;background:#101928;`,true)){showCabinet(i);inCase=true}

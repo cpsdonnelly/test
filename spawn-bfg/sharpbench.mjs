@@ -84,9 +84,14 @@ const MODES=(process.env.MODES||'std').split(' ').filter(Boolean),ACT_ALL=['std'
 if(MODES.some(m=>!ACT_ALL.includes(m)))throw Error('MODES must be from: '+ACT_ALL.join(' '))
 const RULEW=MODES.length>1?MODES.flatMap(m=>Object.keys(SPACE).map(n=>facParam(n,n+'%a:'+m))):[]
 const FACW=FACS.length>1?FACS.flatMap(f=>Object.keys(SPACE).flatMap(n=>[facParam(n,n+'@'+f),facParam(n,n+'!'+f)])):[]
+// fleet-list offsets under each faction (name@L<list> as, name!L<list> against), for factions with more than one list
+// trained; centred within the faction, the mean moving into the faction's offset (as scenarios into their sub-family)
+const LISTS_T=isMainThread?(RANDN?POOL:[...new Set(MATCHES.flatMap(m=>m.split(',')))]).filter(id=>LIST_FAC[id]):[]
+const LIST_GROUPS=FACS.map(f=>[f,LISTS_T.filter(id=>LIST_FAC[id]===f)]).filter(([,ls])=>ls.length>1)
+const LISTW=LIST_GROUPS.flatMap(([,ls])=>ls.flatMap(id=>Object.keys(SPACE).flatMap(n=>[facParam(n,n+'@L'+id),facParam(n,n+'!L'+id)])))
 if(isMainThread&&process.argv[2]==='tune'&&FACS.length>1){const miss=ALL_FACS.filter(f=>!FACS.includes(f));if(miss.length)console.error('factions with no offsets (no MATCHES list flies them):',miss.join(' '))}
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
-  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW).concat(RULEW)
+  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW).concat(LISTW).concat(RULEW)
   .concat(BUILDW?BKIND.map(k=>({k:'b_'+k+'_lim',lo:-2,hi:2,scale:4,v0:0})):[])
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
@@ -337,6 +342,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       for(const [p,xs] of by(coded,s=>'#S'+SCEN_FAM[lev(s)]+role(s)))groups.push({m:xs.map(s=>'#'+s),p})
       for(const [p,xs] of by(SUB_LEVELS,s=>'#F'+s.slice(1,3)+role(s)))groups.push({m:xs.map(s=>'#'+s),p})
       groups.push({m:[...FAM_LEVELS.map(s=>'#'+s),...loose.map(s=>'#'+s)],p:null})}
+    for(const [f,ls] of LIST_GROUPS){groups.push({m:ls.map(id=>'@L'+id),p:'@'+f});groups.push({m:ls.map(id=>'!L'+id),p:'!'+f})}
     if(FACW.length){groups.push({m:FACS.map(f=>'@'+f),p:null});groups.push({m:FACS.map(f=>'!'+f),p:null})}
     if(RULEW.length)groups.push({m:MODES.map(m=>'%a:'+m),p:null})
     for(const {m:g,p:par} of groups)for(const n of Object.keys(SPACE)){const xs=g.map(s=>idx[n+s]).filter(i=>i!=null);if(!xs.length)continue

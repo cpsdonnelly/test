@@ -21,7 +21,7 @@ for (const L of file ? [null] : [0, 2]) {
   const t = batch(S, idx, tnet.cfg), o = forward(tnet, t), m = o.margin.dataSync(), lg = o.logits.dataSync()
   let worst = 0
   idx.forEach((i, b) => {
-    const r = evaluate(jnet, S.rows(i), S.globRow(i), S.scen[i])
+    const r = evaluate(jnet, S.rows(i), S.globRow(i), S.scen[i], null, S.ctxRow(i))
     worst = Math.max(worst, Math.abs(r.margin - m[b]), ...r.logits.map((v, c) => Math.abs(v - lg[b * 3 + c])))
   })
   const ok = worst < 1e-3; if (!ok) failed++

@@ -48,12 +48,16 @@ function norm(X, n, D, g, b, out) {
 }
 
 // net: { cfg: {F, GLOB_N, D, H, L, E, SCEN}, w: { name: Float32Array } } as loaded by load()
-export function evaluate(net, ents, glob, scen, rel = null) {
+export function evaluate(net, ents, glob, scen, rel = null, ctx = null) {
   const { F, GLOB_N, D, H, L, E } = net.cfg, w = net.w, n = ents.length, dh = D / H, sq = Math.sqrt(dh)
   // the context (train.mjs makeNet): global row + scenario code + rule-combination code, two layers with a skip
-  const combo = ruleIndex(glob), gin = new Float64Array(GLOB_N + 2 * E); for (let i = 0; i < GLOB_N; i++) gin[i] = glob[i]
-  for (let i = 0; i < E; i++) { gin[GLOB_N + i] = w.scen_E[scen * E + i]; gin[GLOB_N + E + i] = w.combo_E[combo * E + i] }
-  const g = relu(matmul(gin, 1, GLOB_N + 2 * E, w.g_W, D, w.g_b, new Float64Array(D))), g2 = relu(matmul(g, 1, D, w.g2_W, D, w.g2_b, new Float64Array(D)))
+  // ctx (features.mjs context): [family, sub-family, our faction, our list, their faction, their list]; nested codes add
+  const c = ctx ?? [0, 0, 0, 0, 0, 0], combo = ruleIndex(glob), gin = new Float64Array(GLOB_N + 4 * E); for (let i = 0; i < GLOB_N; i++) gin[i] = glob[i]
+  for (let i = 0; i < E; i++) {
+    gin[GLOB_N + i] = w.fam_E[c[0] * E + i] + w.sub_E[c[1] * E + i] + w.scen_E[scen * E + i]; gin[GLOB_N + E + i] = w.combo_E[combo * E + i]
+    gin[GLOB_N + 2 * E + i] = w.fac_E[c[2] * E + i] + w.list_E[c[3] * E + i]; gin[GLOB_N + 3 * E + i] = w.fac_E[c[4] * E + i] + w.list_E[c[5] * E + i]
+  }
+  const g = relu(matmul(gin, 1, GLOB_N + 4 * E, w.g_W, D, w.g_b, new Float64Array(D))), g2 = relu(matmul(g, 1, D, w.g2_W, D, w.g2_b, new Float64Array(D)))
   for (let j = 0; j < D; j++) g[j] += g2[j]
   const gate = matmul(g, 1, D, w.gate_W, D, null, new Float64Array(D)); for (let j = 0; j < D; j++) gate[j] = 1 + Math.tanh(gate[j])
   const X = new Float64Array(n * F); for (let i = 0; i < n; i++) for (let j = 0; j < F; j++) X[i * F + j] = ents[i][j]
