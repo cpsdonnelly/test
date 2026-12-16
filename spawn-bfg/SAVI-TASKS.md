@@ -321,7 +321,7 @@ Do this after everything else. Build it in small working pieces; each piece is u
 
 ## Phone testing (16 Dec)
 
-Stop building and testing phone layouts for now. Keep the existing phone code; don't remove it.
+Shelved by thepangaean: no phone layout work and no phone tests of any kind, simulated phone frames included (no --glass phone runs, no phone screenshots). Keep the existing phone code; don't remove it. Test on desk only.
 
 Why, and a request to pass to Spawn (thepangaean asks you to send this to the Spawn team through whatever channel you have):
 - thepangaean's Samsung Galaxy A56 (Xclipse 540 GPU, Android 17, Chrome 159) shows "Play this on a computer".
