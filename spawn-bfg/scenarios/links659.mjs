@@ -1,8 +1,10 @@
+import {gork675} from "./gork675.mjs"
 // A campaign supplies the result of the last encounter, never a historical outcome.
 import {corribra629,belis629,elaysion632,renown632,antioc630} from './campaign623.mjs'
 import {star640} from './star640.mjs'
 import {order651} from './next651.mjs'
 export function campaign659(deck,name){
+ if(name==="gork")return gork675()
  const order=order651[name],bySheet=new Map([...deck.ids.values()].map(r=>[r.sheet,r])),past=[]
  if(!order)throw Error('unknown campaign')
  const cor=corribra629(),star=star640(),appeals={imperial:belis629('imperial'),chaos:belis629('chaos')}

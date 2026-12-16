@@ -11,6 +11,13 @@ export async function load636(table=[180,120]){
  patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
  patch('function newGame() {','function newGame() { clock=0;')
  patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
+ patch('return { spots, ok, yaw: Z.yaw, div: Z.div };',`if(globalThis.bfgBench.review635 && spots.some(v=>!globalThis.bfgBench.inside(u.team,10*(v.x+HW),10*(v.z+HD))))ok=false;
+ return { spots, ok, yaw: Z.yaw, div: Z.div };`)
+ patch('  placeUnit(u, best);',`  if(globalThis.bfgBench.review635 && globalThis.bfgBench.restricted && !best.ok){
+ for(const q of zonesOf(team,u))for(let x=q.x0;x<=q.x1;x+=.05)for(let z=q.z0;z<=q.z1;z+=.05){const fit=layout(u,[x,z]);if(fit.ok){globalThis.bfgBench.placed?.(u.team,fit.spots.map(v=>({x:10*(v.x+HW),y:10*(v.z+HD)})));placeUnit(u,fit);return}}
+ throw Error('no legal deployment in supplied region');}
+ globalThis.bfgBench.placed?.(u.team,best.spots.map(v=>({x:10*(v.x+HW),y:10*(v.z+HD)})));placeUnit(u, best);`)
+ patch('const inZone = (q, x, z, pad = 0) =>','const inZone = (q, x, z, pad = 0) => (q.team==null || globalThis.bfgBench.inside(q.team,10*(x+HW),10*(z+HD))) &&')
  patch('function zonesOf(team, u, std) {','function zonesOf(team, u, std) {if(globalThis.bfgBench?.review635)return globalThis.bfgBench.zones.filter(z=>z.team===team);')
  patch('const maxTurns = () =>','const maxTurns = () => globalThis.bfgBench?.review635 ? (globalThis.bfgBench.turnLimit||Infinity) :')
  patch('G.first = c > d ? 0 : 1;', 'G.first = globalThis.bfgBench.first;')

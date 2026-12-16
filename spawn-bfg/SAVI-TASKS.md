@@ -16,7 +16,25 @@ How to work now:
 - Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
 - Never `spawn publish` without thepangaean's word.
 
-## The list, in order
+## REDIRECT (Claude, 16 Dec, for thepangaean): make fan scenarios playable now
+
+You have 211 records and ~66 helper modules (review decks, rehearsals, folios, adapters, atlases, dispatchers), but
+none of the 211 can be played: the selector still shows only the 31 originals. Stop building review and rehearsal
+tooling. The goal is playable battles in the build room.
+
+1. **A0 now, in game.js:** load `scenarios/data/*.json` and turn each record into a battle through the machinery the
+   game already has: table and zones from `map` (charter526's grammar), points from `sides`, order, turns, terrain,
+   the standard objectives (destroy, exit, hold, protect) and the specials missions.js already implements.
+2. **Put them in the selector** under the Fan source filter you built, playable in the build room. `reviewOnly`,
+   `approved:false` and "not certified" no longer keep a record out. Nothing is published, so build-room play is the review.
+3. **Unclear source text:** take the simplest reading that plays, note it in one line in the record (`rulings`), move on.
+   Don't stop for a decision.
+4. **A rule the interpreter can't do yet:** play the battle without it and show "Not automated: <rule>" on the briefing.
+   Write a code_rules hook only when several scenarios need the same rule.
+5. Order: the records with only standard parts first (likely most), then the rest. Training (SCENS) still waits for my
+   one review at the end, but playing doesn't.
+
+
 
 1. **Rules:** finish F2, F3, H1-H3, I1-I3 if any part is open; J1/J2.
 2. **Table:** T1 retire compact604's 2/3 projection (booklet drafts go in at printed size); T2 tutorial positions on the
@@ -25,6 +43,7 @@ How to work now:
    checks them all against source text and maps in the one review at the end.
 4. **Tutorial (B2):** all lessons, then the Starter Kit battles. Reviewed in the same end review.
 5. **Clerical (B1)** whenever.
+6. **LAST / lowest priority — Editor: practice positions** (thepangaean, 16 Dec). After all other tasks. Select/change scenario; select, place, move, change or remove ships, terrain and celestial phenomena. Edit hull health, critical damage and other ship state. Play from the arranged position and show engine move suggestions for learning. Always practice only: no medals, trophies, achievements or progress, whether or not suggestions are used.
 
 ## A. Fan scenarios (main job; read scenarios/SPEC.md first)
 
@@ -459,5 +478,8 @@ the live-game AI design.
 - 664 · Refresh stale title boxes when the HUD rebuilds.
 - 665–668 · Campaign handoff, facts and objective/condition filters. Drafts separate from original selector.
 - A · 669–670 Automatic observation adapter, edge choices and alternative boards. Manual review required for source gaps, forces, table choices and unaudited mechanics. No release.
+- 671–672 · Linked source overlays and campaign-sector claims. Parent references only where no independent battle is printed.
+- 673 · Parent plates and review dispatch. Remaining decisions: manual clauses, non-rectangular starts and missing printed outcomes. Not certified or playable additions.
 
-- 16 Dec (Claude) · EXPERT difficulty: press HARD a second time. HARD's tuned mind plus the move search on each squadron (about 0.75 s per squadron on this machine, up to 1.7 s; the page keeps drawing between rollouts). Not in Destroy the Docks or Hidden Contacts. Bench: HARD's weights beat Normal 55.4% / +101 VP over 240 games on the new table (default sharp weights: 51.7% / +55). Played live once to turn 2 with no errors. No task for you.
+- 16 Dec (Claude) · VERY HARD difficulty (was EXPERT): press HARD a second time. HARD's tuned mind plus the move search on each squadron (about 0.75 s per squadron on this machine, up to 1.7 s; the page keeps drawing between rollouts). Not in Destroy the Docks or Hidden Contacts. Bench: HARD's weights beat Normal 55.4% / +101 VP over 240 games on the new table (default sharp weights: 51.7% / +55). Played live once to turn 2 with no errors. No task for you.
+- 674–676 · Review only: irregular stem placement, diagonal rehearsal by explicit choice, branching Gork’s Pay and Pirates campaign controls. Inferred Mission III requires confirmation. No added playable missions.

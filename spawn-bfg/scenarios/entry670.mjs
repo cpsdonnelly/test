@@ -1,6 +1,6 @@
 // Resolve parent plates and explicit choices before dispatch. No new defaults for absent maps.
 export function entry670(r,o){
- const w=r.table[0],h=r.table[1],edges={left:[0,0,1,h],right:[w-1,0,1,h],top:[0,0,w,1],bottom:[0,h-1,w,1]}
+ const [w,h]=o.table??(o.alternate?r.alternateTable:r.table),edges={left:[0,0,1,h],right:[w-1,0,1,h],top:[0,0,w,1],bottom:[0,h-1,w,1]}
  if(o.layout)return o.layout
  if(o.edges){return ['a','b'].flatMap(side=>o.edges[side].map(edge=>{if(!edges[edge])throw Error('entry edge');return side+' '+edges[edge].join(' ')+' Entry'}))}
  if(o.alternate&&r.alternateMap)return r.alternateMap

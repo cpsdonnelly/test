@@ -22,7 +22,7 @@ export function end622(n,x){
  case 154:return end?first(x.shipsA>0,x.shipsD>0):null
  case 155:return first(x.orkBoarded,x.imperialsGone,'imperial','ork')??(end?'draw':null)
  case 156:return first(x.orksDestroyed,x.orkVictory,'imperial','ork')
- case 157:return first(x.gorkDestroyed,x.imperialsGone,'imperial','ork')
+ case 157:if(x.gutztoofDisengaged)return "draw";return first(x.gorkDestroyed,x.imperialsGone,'imperial','ork')
  case 158:return first(x.palaceRoll>=4,x.attackersGone||x.governorAlive&&x.turn===6&&end)
  case 163:return end?x.escapedValue*2>=x.initialValue?'tyranid':'solblade':null
  case 164:return x.lowOrbit?'a':end?'d':null

@@ -1,4 +1,4 @@
-export {sector671} from './sector671.mjs'
+export {sector671,pirates676} from './sector671.mjs'
 export {campaign659} from './links659.mjs'
 export {references659} from './parents659.mjs'
 export {chain651,order651} from './next651.mjs'
