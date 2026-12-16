@@ -18,12 +18,14 @@ export function director631(record,session){
    case 40:case 41:x.convoy=(record.sheet===40?cargo:d).map(u=>({...u,cost:u.points,opposite:!!e.escapeEdge&&u.exit===e.escapeEdge}));break
    case 55:if(d.some(u=>u.target))x.targetsGone=d.filter(u=>u.target).every(u=>u.dead||u.forcedOff);break
    case 80:if(cargo.length){x.escaped=tally(cargo,u=>u.exit==='right');x.noImperialWarships=!other.some(u=>!u.transport);if(on.some(u=>u.ryzon&&cargo.some(t=>live(t)&&near(u,t,45))))x.objectiveActive=true}break
-   case 86:if(d.length){x.allImperialsDead=d.every(u=>u.dead);x.shipsOnTable=other.length}break
+   case 86:if(a.length){x.allImperialsDead=a.every(u=>u.dead);x.shipsOnTable=on.length}break
    case 91:x.merchants=d.filter(u=>u.merchant).map(u=>({...u,disengaged:u.off}));break
    case 124:x.stationDestroyed=d.some(u=>u.station&&u.dead);x.attackersGone=a.length>0&&a.every(u=>u.dead||u.off);break
    case 138:x.escapedTransports=tally(cargo,u=>!!u.exit);break
    case 148:if(e.escapeEdge)x.oppositeEscapes=tally(a,u=>u.protector&&u.exit===e.escapeEdge);break
    case 152:x.castellanEscaped=a.some(u=>u.castellan&&u.exit);break
+   case 155:case 157:{const naval=units.filter(u=>u.imperial);if(naval.length)x.imperialsGone=!naval.some(live);if(record.sheet===157&&units.some(u=>u.gork))x.gorkDestroyed=units.some(u=>u.gork&&u.dead);break}
+   case 156:{const orks=units.filter(u=>u.ork);if(orks.length)x.orksDestroyed=orks.every(u=>u.dead);break}
    case 154:x.shipsA=on.length;x.shipsD=other.length;break
    case 167:x.boardedCentre=d.some(u=>u.centre&&u.boardedBy==='a');x.disengaged=tally(a,u=>u.off);break
    case 176:x.grandCruisersDestroyed=tally(d,u=>u.grandCruiser&&u.dead);break

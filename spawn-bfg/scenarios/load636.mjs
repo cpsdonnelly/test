@@ -9,6 +9,8 @@ export async function load636(table=[180,120]){
  const patch=(a,b)=>{if(!src.includes(a))throw Error(a);src=src.replace(a,b)}
  patch('const HW = 9, HD = 6;',`const HW = ${table[0]/20}, HD = ${table[1]/20};`)
  patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
+ patch('if (p.off && !s.dead && alive(s)) {', `if (p.off && !s.dead && alive(s)) {
+ const dx=HW-Math.abs(p.x),dz=HD-Math.abs(p.z);s.exit676=dx<dz?(p.x<0?'left':'right'):(p.z<0?'top':'bottom');`)
  patch('function newGame() {','function newGame() { clock=0;')
  patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
  patch('return { spots, ok, yaw: Z.yaw, div: Z.div };',`if(globalThis.bfgBench.review635 && spots.some(v=>!globalThis.bfgBench.inside(u.team,10*(v.x+HW),10*(v.z+HD))))ok=false;

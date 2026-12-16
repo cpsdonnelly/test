@@ -8,10 +8,11 @@
 <text x="276" y="304" font-family="DejaVu Sans" font-weight="bold" font-size="16" text-anchor="middle" dominant-baseline="middle">IMPERIAL</text>
 <line x1="756" y1="64" x2="756" y2="544" stroke="#000" stroke-width="3"/>
 <text x="742" y="304" font-family="DejaVu Sans" font-weight="bold" font-size="12" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 742 304)">ESCAPE</text>
+<line x1="36" y1="504" x2="396" y2="504" stroke="#000" stroke-width="2" marker-end="url(#hd)"/>
 <line x1="216" y1="255" x2="336" y2="255" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <rect x="254" y="247" width="44" height="16" fill="#fff"/>
 <text x="276" y="255" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">30cm</text>
 <line x1="207" y1="264" x2="207" y2="344" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <rect x="185" y="296" width="44" height="16" fill="#fff"/>
 <text x="207" y="304" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">20cm</text>
-</svg>
+<path d="M384,544 a12,12 0 0 1 24,0" fill="none" stroke="#777" stroke-dasharray="3 2"/><text x="414" y="530" font-size="12">TAU ENTRY · SYMBOL ONLY</text></svg>

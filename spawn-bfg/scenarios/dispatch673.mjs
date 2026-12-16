@@ -7,7 +7,7 @@ export function dispatch673(){
  function request(n,o){const plan=f.outline(n),r=plan.record
   if(plan.blocked)return {pending:plan.blocked}
   if(o.frames)return null
-  const need=[];if(!o.lists)need.push('rosters');if(![0,1].includes(o.first)&&!r.first)need.push('initiative');if(!o.layout&&!o.regions?.length&&!o.edges&&r.illustrationOnly&&!o.confirmLayout&&!plan.base)need.push('setup');if(r.tournament&&!r.limits.includes(o.setup?.limit))need.push('pack points')
+  const need=[];if(!o.lists)need.push('rosters');if(![0,1].includes(o.first)&&!r.first)need.push('initiative');if(!o.layout&&!o.regions?.length&&!(n===80&&o.entryRadius>0)&&!o.edges&&r.illustrationOnly&&!o.confirmLayout&&!plan.base)need.push('setup');if(r.tournament&&!r.limits.includes(o.setup?.limit))need.push('pack points')
   if(need.length)return {pending:need,source:r.text}
   return null
  }

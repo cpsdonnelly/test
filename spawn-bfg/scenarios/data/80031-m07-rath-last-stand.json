@@ -49,5 +49,6 @@
  "objectives": [],
  "family": "800",
  "manual": true,
- "turns": 8
+ "turns": 8,
+ "first": "d"
 }

@@ -483,3 +483,4 @@ the live-game AI design.
 
 - 16 Dec (Claude) · VERY HARD difficulty (was EXPERT): press HARD a second time. HARD's tuned mind plus the move search on each squadron (about 0.75 s per squadron on this machine, up to 1.7 s; the page keeps drawing between rollouts). Not in Destroy the Docks or Hidden Contacts. Bench: HARD's weights beat Normal 55.4% / +101 VP over 240 games on the new table (default sharp weights: 51.7% / +55). Played live once to turn 2 with no errors. No task for you.
 - 674–676 · Review only: irregular stem placement, diagonal rehearsal by explicit choice, branching Gork’s Pay and Pirates campaign controls. Inferred Mission III requires confirmation. No added playable missions.
+- 677 · Corrected Rath survival side, Tau entry marker, actual exit tracking and Corribra parent results. Keep draft-only until the creator overrides the no-guessed-scenarios instruction.

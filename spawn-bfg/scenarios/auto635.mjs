@@ -18,8 +18,11 @@ export async function fight635(a,id,options){
   globalThis.bfgBench=B;globalThis.bfgAtk=0;globalThis.bfgMind=['heur','heur'];globalThis.bfgSnap=null
   a.setup({scen:base,auto:true,atk:0});B.lists=B.lists.map((v,i)=>typeof v==='string'?a.defaultBuild(i,v,true):v);a.G.build={lists:B.lists};for(const [i,v] of B.lists.entries()){v.team=i;if(!v.units?.length||a.buildWhy(v))throw Error('invalid draft roster '+i)}
   a.newGame();await a.scenarioPhase();await new Promise(resolve=>setTimeout(resolve,0));if(!B.done)throw Error('incomplete battle')
-  const g=B.games.at(-1),units=a.G.ships.map((s,i)=>({...options.tags?.[i],id:s.id??String(i),side:s.team?'d':'a',x:cx+10*s.x,y:cy+10*s.z,points:s.pts,dead:s.dead,off:!!(s.disengaged||s.off),damaged:s.hp<s.maxHp,transport:s.transport||options.tags?.[i]?.transport,crippled:a.crippled(s)}))
+  const g=B.games.at(-1),units=a.G.ships.map((s,i)=>({...options.tags?.[i],id:s.id??String(i),side:s.team?'d':'a',x:cx+10*s.x,y:cy+10*s.z,points:s.pts,exit:s.exit676??options.tags?.[i]?.exit,opposite:s.exit676?options.escapeEdge===s.exit676:options.tags?.[i]?.opposite,disengaged:!!s.disengaged,dead:s.dead,off:!!(s.disengaged||s.off),damaged:s.hp<s.maxHp,transport:s.transport||options.tags?.[i]?.transport,crippled:a.crippled(s)}))
   const review=deck.start(r.id);const points={a:g.vpImp,d:g.vpChaos}
+  const seat=/^SEAT([01]) WINS/.exec(a.G.result||'')
+  const parentWinner=seat?(seat[1]==='0'?'a':'d'):a.G.result==='STALEMATE'?'draw':null
+  if(options.native&&parentWinner&&[128,160,178,179,180,182].includes(r.sheet))options={...options,facts:{...options.facts,baseWinner:parentWinner}}
   const adjudicate=options.adjudicate??(()=>adapter669(r,review,units,points,g.turns,options))
   return {id:r.id,units,points,turns:g.turns,reviewOnly:true,winner:adjudicate?adjudicate({review,units,points,record:r}):null}
  }finally{a.setup(before);globalThis.bfgBench=prior;[globalThis.bfgAtk,globalThis.bfgMind,globalThis.bfgSnap,globalThis.bfgScen,globalThis.bfgAuto]=settings}

@@ -13,13 +13,15 @@
  ],
  "map": [
   "b 45 50 30 20 Imperial",
-  "v 180 0 120 Escape"
+  "v 180 0 120 Escape",
+  "h 0 110 90 110"
  ],
  "illustrationOnly": false,
  "stated": [
-  30,
   20,
-  60
+  30,
+  60,
+  90
  ],
  "diagram": [
   {
@@ -34,7 +36,7 @@
    ]
   }
  ],
- "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "notes": "Q2: right edge for escape. Bottom semicircle marks the Tau entry centre only; radius not printed.",
  "sourceRules": {
   "Forces": "- Tau: 1 Phase II Protector Class Cruiser (Kor'O Ry'zon), 4 Castellan Class Escorts.\n- Imperial Navy convoy: Endeavour Class Light Cruiser (Captain Murinsk, Leadership 8, 1 re-roll), Endurance Class Light Cruiser, Defiant Class Light Cruiser, Firestorm Class Escort, 3 Sword Class Escorts, 6 Cargo Freighters (transports).",
   "Battlezone and set-up": "- 120cm x 180cm, Outer Reaches of the Nurinor system, celestial phenomena per usual.\n- Map (landscape, 180cm wide by 120cm tall as drawn): Imperial fleet deployment is a green block 30cm wide and 20cm deep, with a 60cm line down from the top edge and a 60cm line from the left edge meeting at about its centre. Imperial Navy Escape Zone is a full-height strip along the right-hand edge. Tau Entry Zone is at the bottom edge, with a 90cm callout along the bottom from the left corner.",
@@ -56,5 +58,11 @@
  ],
  "objectives": [],
  "family": "400",
- "manual": true
+ "manual": true,
+ "first": "a",
+ "escapeEdge": "right",
+ "entryCentre": [
+  90,
+  120
+ ]
 }

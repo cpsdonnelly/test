@@ -11,7 +11,7 @@ export function flow661(){
  function outline(n){const r=sheets.get(n);if(!r)throw Error('sheet');const ref=parent634[n],parent=typeof ref==='number'?sheets.get(ref):null
   return {record:r,base:ref,geometry:parent?.map??r.map,atlas:deck.atlas(parent??r),rule:r.sourceRules,blocked:ref?null:r.blocked}}
  async function play(n,orders){const plan=outline(n),r=plan.record;if(plan.blocked)return {pending:plan.blocked}
-  if(n===11&&orders.confirmLayout&&orders.topTeam!=null)orders={...orders,regions:diagonal674(r,orders.topTeam)};if(orders.regions?.length)orders={...orders,confirmLayout:true};if(orders.frames)return process644(deck,r.id,orders.frames)
+  if(n===80&&orders.entryRadius>0)orders={...orders,escapeEdge:r.escapeEdge,regions:[{team:0,x:r.entryCentre[0],y:r.entryCentre[1],r:orders.entryRadius}]};if(n===11&&orders.confirmLayout&&orders.topTeam!=null)orders={...orders,regions:diagonal674(r,orders.topTeam)};if(orders.regions?.length)orders={...orders,confirmLayout:true};if(orders.frames)return process644(deck,r.id,orders.frames)
   if(orders.baseWinner&&typeof plan.base==='string')return {winner:orders.baseWinner,base:plan.base}
   const parent=n===36?pirate663(orders.roll,orders.raiders,orders.convoy):use662[n]||procedure670(n,orders);if(!orders.lists||!parent&&!orders.regions&&!orders.edges&&!orders.layout&&!plan.geometry.length)return {pending:r.text}
   const config={parent,native:!!parent,...orders,layout:entry670({...r,map:plan.geometry},orders),table:orders.table??(orders.alternate?r.alternateTable:r.table)};if(!parent&&r.illustrationOnly&&!orders.edges&&!orders.layout&&!orders.confirmLayout)return {pending:r.text}

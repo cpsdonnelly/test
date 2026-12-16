@@ -2,7 +2,7 @@
 import {facts667} from './auto667.mjs'
 import {director631} from './director631.mjs'
 export function adapter669(record,review,units,points,turn,options){
- const sheet=record.sheet,obs=options.facts??{},facts=facts667(sheet,units,obs)
+ const sheet=record.sheet,obs=options.facts??{},facts=facts667(sheet,units,{turn,...obs})
  if(!record.manual)return options.facts?review.settle({...points,units,turn,...facts}):null
  if([184,203,191].includes(sheet)&&!options.facts)return null
  if(sheet>=136&&sheet<=153&&!options.facts)return null
