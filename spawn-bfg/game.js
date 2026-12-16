@@ -3881,20 +3881,42 @@ async function hiddenRun(){
 }
 function exitHint(){return canvas.width<canvas.height*.9?(G.runDir>0?'exit ↓':'exit ↑'):(G.runDir>0?'exit →':'exit ←');}
 // Keep mustered squadrons intact (including command, upgrades and losses).
+// TV45: eligibility follows the list, not the rolled hand.
+function payload689(list){
+ const fleet=G.fleets[ATK()],l=LISTS[list]??(/CHAOS/i.test(fleet.side)?LISTS.incursion:/IMPERIAL/i.test(fleet.side)?LISTS.gothic:{ships:G.units.filter(u=>u.team===ATK()).flatMap(u=>u.ships.map(s=>s.cls))}),craft=new Set();let torp=false
+ for(const cls of l.ships){const h=CLASSES[cls];if(!h?.weapons)continue
+ if(h.weapons.some(w=>w.torp))torp=true
+ if(!h.weapons.some(w=>w.bays))continue
+ for(const mix of PRESETS(2,{...h,cls,faction:l.fac,ups:[]}))for(const k of mix)if(['B','F','A'].includes(k))craft.add(k)
+ }
+ if(l.fac==='imperial'&&craft.size)craft.add('A')
+ return {torp,craft:['B','F','A'].filter(k=>craft.has(k))}
+}
+async function cluster689(n,options){
+ if(isAI(ATK()))return [Array(n).fill(options[0])]
+ const waves=[[]],labels={B:'BOMBER',F:'FIGHTER',A:'ASSAULT BOAT'}
+ for(let i=0;i<n;i++){
+ const wave=waves[waves.length-1],pick=options.length===1?true:await ask({title:'Contact · '+(i+1)+' / '+n,body:'Wave '+waves.length+' · '+(wave.join(' + ')||'choose craft'),yes:labels[options[0]],no:labels[options[1]],alt:labels[options[2]]})
+ wave.push(options[pick==='alt'?2:pick?0:1]);if(i<n-1&&!await ask({title:craftName(wave),body:(n-i-1)+' left',yes:'JOIN WAVE',no:'NEW WAVE'}))waves.push([])
+ }return waves
+}
 async function roll687(stock){
+ const options=payload689(G.fleets[ATK()].list)
  const faces=Array.from({length:3+Math.ceil(d6()/2)},()=>d6()),draw=hand687(stock,faces),hand=[]
- for(const u of stock)u.reserve=true
+ for(const u of stock){u.reserve=true;for(const s of u.ships)s.off=true}
  G.dice=isAI(ATK())?[]:faces.map(v=>({v,hit:v>=4}));play('dice',.7)
  say(isAI(ATK())?'Unknown signals':'Raider rolls · '+faces.length+' dice',isAI(ATK())?'Hidden contacts':draw.map(q=>q.roll===q.face?q.roll:q.roll+'→'+q.face).join(' · '));await sleep(1.2)
  for(const q of draw){if(q.u){hand.push(q.u);continue}
- for(let i=0;i<q.count;i++){const torp=isAI(ATK())?d6()>3:await ask({title:'Roll '+q.roll+(q.roll===q.face?'':' → '+q.face)+' · '+(i+1)+' / '+q.count,body:'Choose a payload from your fleet list. Deadfall: D6+2. Attack craft: D3+1.',yes:'DEADFALL',no:'ATTACK CRAFT'})
- hand.push({payload687:true,name:torp?'Deadfall':'Attack craft'})}}
+ for(let i=0;i<q.count;i++){
+ if(!options.torp&&!options.craft.length){if(!isAI(ATK()))say('No eligible payload','No standard torpedoes or clusters on this list');continue}
+ const torp=!options.craft.length?true:!options.torp?false:isAI(ATK())?d6()>3:await ask({title:'Roll '+q.roll+(q.roll===q.face?'':' → '+q.face)+' · '+(i+1)+' / '+q.count,body:'Choose a payload from your fleet list. Deadfall: D6+2. Attack craft: D3+1.',yes:'DEADFALL',no:'ATTACK CRAFT'})
+ hand.push({payload687:true,options689:options.craft,name:torp?'Deadfall':'Attack craft'})}}
  return hand
 }
 async function delay687(){
  const d=DEF(),units=G.units.filter(u=>u.team===d&&!u.reserve),lead=units.find(u=>u.ships.some(s=>s.freight683))
  if(isAI(d)||!await ask({title:'Convoy entry',body:'Lead transports enter now. Hold other squadrons until turn two? A blocked arrival is lost in the warp.',yes:'CHOOSE',no:'ALL NOW'}))return
- for(const u of units)if(u!==lead&&await ask({title:u.name,body:'Enter now or follow the convoy next turn?',yes:'TURN 2',no:'NOW'}))u.reserve=u.late687=true
+ for(const u of units)if(u!==lead&&await ask({title:u.name,body:'Enter now or follow the convoy next turn?',yes:'TURN 2',no:'NOW'})){u.reserve=u.late687=true;for(const s of u.ships)s.off=true}
 }
 function enter687(){const used=G.ships.filter(alive),dir=G.entry685,anchor=G.entryPoint687??0;let arrived=0,lost=0
  for(const u of G.units.filter(q=>q.late687)){const spots=[];u.late687=u.reserve=false
@@ -3904,7 +3926,7 @@ function enter687(){const used=G.ships.filter(alive),dir=G.entry685,anchor=G.ent
  if(Math.abs(z)>HD-4.5||terr().some(t=>touchT(t,p))||used.some(q=>Math.hypot(q.x-x,q.z-z)<s.base+q.base+.01))continue
  spot=p}
  if(spot){spots.push(spot);used.push(spot);arrived++}else{s.off=s.disengaged=s.lost687=true;lost++}}
- if(spots.length)placeUnit(u,{yaw:-dir*Math.PI/2,spots});else u.placed=true}
+ if(spots.length){placeUnit(u,{yaw:-dir*Math.PI/2,spots});for(const p of spots)scanEcho(p.s,-dir*HW,p.z)}else u.placed=true}
  say('Second convoy entry · '+arrived+' arrived',lost?lost+' lost in the warp':'All reserves through');play('warp',.6)
 }
 async function seed685(r){
@@ -3921,7 +3943,7 @@ async function seed685(r){
  const d=q=>Math.hypot(x-q.x,z-q.z);p=open.sort((l,h)=>d(l)-d(h))[0]
  }else{const val=q=>Math.abs(q.z)+Math.random()*4;p=open.map(q=>[q,val(q)]).sort((l,h)=>l[1]-h[1])[0][0]}
  p.n++;u.reserve=true
- const c={existing685:u.payload687?null:u,id:G.fog685.length+1,type:u.name,x:p.x,z:p.z,team:a};G.fog685.push(c)
+ const c={options689:u.options689,existing685:u.payload687?null:u,id:G.fog685.length+1,type:u.name,x:p.x,z:p.z,team:a};G.fog685.push(c)
  c.tag=spawnFx({label:true,at:[1,c.x,.28,c.z],text:'',style:'font:bold 16px Georgia;color:#ffdb8c;background:#201532ef;border:1px solid #eaae55;border-radius:12px;padding:4px 7px;white-space:pre;text-align:center;pointer-events:none;'})
  paintEcho();play('click',.5)}
  for(const p of cells)if(p.tag)destroyFx(p.tag);G.echoHint357=''
@@ -3944,10 +3966,11 @@ async function revealEcho(voluntary){
  yaw=await new Promise(res=>{G.dockTap=([x,z])=>{G.dockTap=null;res(Math.atan2(c.x-x,c.z-z))}});G.echoHint357='';
  }const dir=fwd(yaw);
  destroyFx(c.tag);list.splice(list.indexOf(c),1);paintEcho();
+ if(G.fog685){say('Contact '+c.id+' · '+c.type,voluntary?'Raider activation':'Convoy detected');play('click',.7)}
  if(c.existing685||c.U){const u=c.existing685??musterUnit(G.fleets[ATK()],ATK(),c.U),spots=[];u.reserve=false;placeUnit(u,{yaw,spots:line357(u.ships,c,t,targets,HW,HD)??u.ships.map((s,i)=>({s,...safeEntry(c.x-dir[0]*.34*i,c.z-dir[1]*.34*i,s.base,spots)}))});}
  else {const o={team:ATK(),x:c.x,z:c.z,yaw,name:c.type,base:0,crit:{},weapons:[{name:'Cluster',bays:4,loaded:true}],faction:'support'};
  if(c.type==='Deadfall'){emitSalvo(o,{grp:[o],o,dir,yaw},d6()+2,'');Object.assign(G.salvos[G.salvos.length-1],{x:c.x,z:c.z});}
- else{const flights=await contactWings266(1+Math.ceil(d6()/2),isAI(ATK()),ask);for(const mix of flights){o.weapons[0].loaded=true;const w=launchCraft(o,mix,{ship:t});w.x=c.x;w.z=c.z;}}}
+ else{const count=1+Math.ceil(d6()/2),flights=c.options689?await cluster689(count,c.options689):await contactWings266(count,isAI(ATK()),ask);for(const mix of flights){o.weapons[0].loaded=true;const w=launchCraft(o,mix,{ship:t});if(w){w.x=c.x;w.z=c.z;}}}}
  await sleep(.5);
  }}
 async function scenarioPhase() {

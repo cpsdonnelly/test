@@ -99,6 +99,7 @@
  ],
  "rulings": [
   "Claude ruling R-1",
+  "Contact payloads use standard profiles across the fleet list. Skip unsupported payloads when neither type is available; optional refits unresolved.",
   "Build test: draw whole mustered squadrons in roll order; preserve triples on 4 where possible. First convoy group enters now, reserves follow its entry lane on turn two."
  ]
 }

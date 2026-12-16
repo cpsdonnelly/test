@@ -19,7 +19,7 @@ function setup683(r){const n=r.n,v=fleets683[n];if(!v)return
  if(n===40)r.roster='Wolf Packs vs Privateer convoy'
  if(n===30)r.roster='Raiders vs Imperial convoy'
  if(n===154||n===30||n===80||n===40)r.turns=0
- if(n===187||n===40){r.contacts685=true;r.deploy='a';r.rule680+=' · hidden contacts · standard turns';r.missing=r.missing.replace('stackWhenFull, entryRollAndLostInWarp, revealAfterMovement, ','late arrivals, ');if(n===187){r.missing='Fleet-list ordnance restrictions. Test: whole squadrons only, lead convoy enters now; remaining units can follow turn two.';r.rule680+=' · D3+3 rolls from roster'}if(n===40)r.missing='Test cargo 10 each, not secret. Privateer fleet restrictions and escort rules.'}
+ if(n===187||n===40){r.contacts685=true;r.deploy='a';r.rule680+=' · hidden contacts · standard turns';r.missing=r.missing.replace('stackWhenFull, entryRollAndLostInWarp, revealAfterMovement, ','late arrivals, ');if(n===187){r.missing='Optional refit-only ordnance. Test: stock list payloads, whole squadrons only, lead convoy enters now; remaining units can follow turn two.';r.rule680+=' · D3+3 rolls from roster'}if(n===40)r.missing='Test cargo 10 each, not secret. Privateer fleet restrictions and escort rules.'}
  if(n===30){r.map=['a 120 0 60 45 Raiders','a 120 75 60 45 Raiders','b 0 45 20 30 Convoy'];return}
  if(n===154)return
  const zones=n===138?['a 0 0 15 120 Necrons','b 45 45 30 30 Convoy']:n===196?['a 0 0 125 15 Orks','a 0 105 125 15 Orks','b 135 0 45 120 Imperial']:n===165?['a 155 0 25 25 Orks','a 155 95 25 25 Orks','b 0 0 20 120 Navy']:n===80?['a 130 0 30 120 Tau','b 45 50 30 20 Imperial']:['a 35 0 120 25 Raiders','a 35 95 120 25 Raiders','b 0 45 20 30 Convoy']
@@ -71,8 +71,6 @@ export function outcome680(r,ships,atk,turn,diff,alive,hurt){
  const win=ok=>ok?atk:1-atk
  if(n===191)return Math.abs(diff)<=r.a*.1?null:diff>0?0:1
  if(n===86)return a.every(dead)?win(false):turn>=8&&a.some(live)?atk:null
- if(n===187||n===40){r.contacts685=true;r.deploy='a';r.rule680+=' · hidden contacts · standard turns';r.missing=r.missing.replace('stackWhenFull, entryRollAndLostInWarp, revealAfterMovement, ','late arrivals, ');if(n===187){r.missing='Fleet-list ordnance restrictions. Test: whole squadrons only, lead convoy enters now; remaining units can follow turn two.';r.rule680+=' · D3+3 rolls from roster'}if(n===40)r.missing='Test cargo 10 each, not secret. Privateer fleet restrictions and escort rules.'}
- if(n===30){r.map=['a 120 0 60 45 Raiders','a 120 75 60 45 Raiders','b 0 45 20 30 Convoy'];return}
  if(n===154)return a.some(live)===d.some(live)?null:win(a.some(live))
  if(n===59)return !d.some(live)?atk:turn>=10&&d.some(s=>live(s)&&!hurt(s))?1-atk:null
  if(n===152)return win(a.some(s=>s.escort&&clear(s)))

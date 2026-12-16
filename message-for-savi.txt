@@ -321,7 +321,14 @@ Do this after everything else. Build it in small working pieces; each piece is u
 
 ## Phone testing (16 Dec)
 
-Stop building and testing phone layouts for now. thepangaean's phone (Samsung Galaxy A56) gets Spawn's "Play this on a computer" screen, so nobody can play the phone version today. Keep the existing phone code; don't remove it.
+Stop building and testing phone layouts for now. Keep the existing phone code; don't remove it.
+
+Why, and a request to pass to Spawn (thepangaean asks you to send this to the Spawn team through whatever channel you have):
+- thepangaean's Samsung Galaxy A56 (Xclipse 540 GPU, Android 17, Chrome 159) shows "Play this on a computer".
+- chrome://gpu on that phone: WebGL hardware accelerated and working; WebGPU "Blocklisted - crbug.com/40643150: Limited support / testing currently available on Android". The chip itself supports WebGPU (shader-f16, subgroups, timestamp-query, ...); Chrome blocks it on Xclipse for now.
+- Request to Spawn: a WebGL fallback for Android devices where Chrome blocklists WebGPU. This game is a top-down tabletop game and doesn't need WebGPU-only features.
+- Workaround for players meanwhile: chrome://flags, "Unsafe WebGPU Support", Enabled, restart Chrome (applies to every site; experimental).
+If thepangaean reports the game loads with the workaround, phone layout work resumes.
 
 ## Not for you (Claude does these)
 
@@ -529,3 +536,4 @@ the live-game AI design.
 - 685 · 187/40 hidden roster contacts, rolled short edge, voluntary and forced reveals, Wolf Pack bonus re-rolls. Standard turns. 30 corrected raider zones. Random hands, delayed entry, exact rosters still open.
 - 687 · BBGM Convoy: D3+3 rolls, stock fallback, ordnance markers, reserves and warp loss. Fleet-list payload checks open.
 - 688 · Hide raider dice and roster during concealed deployment.
+- 689 · BBGM contacts: stock list ordnance, reserve detection and reveal messages. Optional refits open.
