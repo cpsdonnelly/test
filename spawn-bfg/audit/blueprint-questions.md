@@ -2902,3 +2902,9 @@ Compare separately with `ann-sm-scenarios`.
 - "1RR" and "left gun shift" are not explained here.
 - Which Chaos ships join and when "later in the campaign" is only given in the narrative cut as flavour.
 - Ship statistics were not transcribed (to revisit).
+
+### 16 December · BBGM comparison, not release approval
+- 185: thirds assigned to defender, runner strip attacker, 60cm to the table edge, 15cm strip. Exit credit 50% intact, 25% crippled, unlike XR14:404. Upper edge is the tested orientation, not a ruling on other disengagements. Normal VP still separate.
+- 187: entry on the short edge, 45cm from each long edge. Count actual transports, not XR capacity. No printed table size. On the local 80cm-deep table the two exclusions overlap. The illustration is not permission to change that table.
+- 193: 30cm from all edges; three draws. Strictly more than half of **apparent** capacity by real destroyed capacity. If impossible, destroy all. The printed example is 7/4. Attack entry and secret reveal timing are still hooks.
+- 188: no point value given; ask for equal limits in a future implementation. Later divisions do not automatically inherit starting 10cm placement. 195: 25% reinforcement award is immediate, its accounting after destruction not resolved. These score/edge rehearsals do not settle missing rules.

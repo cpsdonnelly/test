@@ -1,13 +1,13 @@
 import {awards} from './medallist.js'
 import {citations,scenarios} from './citations.js'
 import {count269,factionGoal,killGoal,killsFor,recordOf,winLine} from './honours.js'
-// Atlas in world.config achievement order, rendered from the configured voxel files.
+// Preserve the original icon coordinates. Per-scenario wins are medals, never trophy slots.
 const atlasSlots=["admiral", null, null, "ai_iyanden", "ai_clash", "ai_fleet", "ai_engage", "ai_raid", "ai_daemon131", "ai_blockade", "ai_chance", "ai_assault", "ai_parol132", "ai_bait", "ai_surprise136", "ai_alien135", "ai_purge", "ai_strike", "ai_escalation", "ai_mach", "ai_pelu", "ai_hidden", "ai_navigate", "ai_domination", "ai_storm", "ai_convoy", "ai_clashline", "ai_ambush", "ai_rear", "ai_spaceport", "ai_rescue", "ai_docks", "ai_breaker", null, null, null, null, "conquer", "veteran", "virus", "friend", "friendly", "dog", "modder", "onlinewin", "rank_chaos", "rank_navy", "rank_mech", "rank_necron", "rank_eldar", "rank_dark", "rank_tau", "rank_hive", "rank_ork", "rank_marine", "rank_trader", "rank_inq", "build0", "build1", "build2", "kill0", "kill1", "kill2", "kill3", "kill4", "kill5", "sacrifice", "woops", "campaign_chaos", "campaign_navy", "campaign_mech", "campaign_necron", "campaign_eldar", "campaign_dark", "campaign_tau", "campaign_hive", "campaign_ork", "campaign_marine", "campaign_trader", "campaign_inq"]
-const cups=['magician',...atlasSlots.filter(Boolean).flatMap(k=>k==="conquer"?[k,"bane"]:[k])]
+const cups=['magician',...atlasSlots.filter(k=>k&&!k.startsWith("ai_")).flatMap(k=>k==="conquer"?[k,"bane"]:[k])]
 const localKeys=Object.keys(awards).filter(k=>!cups.includes(k))
-const groups=['Career','Multiplayer','Fleet builds','Weapons','Factions','Scenarios','Campaign victories']
+const groups=['Career','Multiplayer','Fleet builds','Weapons','Factions','Campaign victories']
 const factions=['Chaos','Imperial Navy','Mechanicus','Necrons','Eldar','Dark Eldar','Tau','Tyranids','Orks','Marines','Rogue Traders','Inquisition']
-const bins=groups.map((_,i)=>cups.filter(k=>i===(['virus','friend','friendly','dog','onlinewin'].includes(k)?1:k.startsWith('build')?2:k.startsWith('kill')?3:k.startsWith('rank')?4:k.startsWith('ai_')?5:k.startsWith('campaign_')?6:0)))
+const bins=groups.map((_,i)=>cups.filter(k=>i===(['virus','friend','friendly','dog','onlinewin'].includes(k)?1:k.startsWith('build')?2:k.startsWith('kill')?3:k.startsWith('rank')?4:k.startsWith('campaign_')?5:0)))
 const wars=localKeys.filter(k=>k.startsWith('war_'))
 let tab=0,section=0,pageNo=0
 export function showCabinet(which){tab=which;section=0;pageNo=0}
@@ -31,7 +31,8 @@ export function cabinet(box){
   const status=s?(tab?'Awarded':s===3?'Acknowledged':'Earned · syncing'):'Locked'
   const a=atlasSlots.indexOf(k),size=W<370?54:72,pad=tab?8:size+9
   box('award'+j,'',pos(0,top,W,row-5),false,accent,'border-color:'+(s?accent:'#48394d')+';background:linear-gradient(115deg,#2b202d,#141321);')
-  if(k==='dog')box('art'+j,'',pos(4,top+(row-size-5)/2,size,size),false,gold,'padding:0;border:none;box-shadow:none;background: url("cdn/value.8babe4c55ff778defcb0d25e9258f7c3b7bee5804a2ee83a63cbdfd76e2d0132.png") center / contain no-repeat;')
+  if(k==='conquer')box('art'+j,'',pos(4,top+(row-size-5)/2,size,size),false,gold,'padding:0;border:none;box-shadow:none;background:url("cdn/value.7097d60cada376c58611696528a0e56431a1410187ae957600a77f9aeb4fd3e6.png") center / contain no-repeat;')
+  else if(k==='dog')box('art'+j,'',pos(4,top+(row-size-5)/2,size,size),false,gold,'padding:0;border:none;box-shadow:none;background: url("cdn/value.8babe4c55ff778defcb0d25e9258f7c3b7bee5804a2ee83a63cbdfd76e2d0132.png") center / contain no-repeat;')
   else
   if(k==='bane')box('art'+j,'',pos(4,top+(row-size-5)/2,size,size),false,gold,'padding:0;border:none;box-shadow:none;background:url("cdn/value.00617a81726f086635ab1358090d230c0333473953cf4391ea16cbc84cf5b999.png") center / contain no-repeat;')
   else if(k==='magician')box('art'+j,'',pos(4,top+(row-size-5)/2,size,size),false,gold,'padding:0;border:none;box-shadow:none;background: url("cdn/value.27b4e44354469ec7aa95abd7db78eb7c6fe9e09b72225b6b43fb13103b79716b.png") center / contain no-repeat;opacity:'+(s?1:.74)+';')

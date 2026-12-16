@@ -24,7 +24,7 @@ without thepangaean's word.
    evaluation (E) once 20,000 games of the current RULES_EPOCH are saved. Run the search settings (D) in the same window.
 **4. Fan scenarios (A):** A0 interpreter first, A3 map fixes before those sheets, then A1/A2 a family at a time, A4.
    Adding a new scenario or list does not bump RULES_EPOCH (old games still play the same); see learned/rules-epoch.mjs.
-**5. Clerical (B1)** in quiet moments. B2 (tutorial) waits for thepangaean's two answers.
+**5. Clerical (B1)** in quiet moments. **6. B2, the tutorial** (both questions answered 16 Dec), after A's first families.
 
 Already done, no action: 1.1-1.13 (Claude checked 1.1-1.11 against XR), F1 Wolf-Pack (checked, see I), F4 (Claude),
 F5 (your defences504 and supply507), F6 (checked, see H), F7 (answered; copy the answer into blueprint-questions.md).
@@ -57,7 +57,9 @@ B1. audit/SHIP_AUDIT.md lists 120 upgrade names in game shorthand. Add each one'
     audit's table, so the next audit can match them by machine.
 B3. (superseded by F) audit/SHIP_AUDIT.md ends with 22 XR units that have no game class. For each: say whether it exists under
     another name; if not, add it from XR (Chaos Space Hulk first: it uses the Space Hulk critical table already in critRoll).
-B2. docs/TUTORIAL.md is the new-player tutorial plan. Build it only after thepangaean answers its two questions.
+B2. docs/TUTORIAL.md is the new-player tutorial plan; both questions are answered (16 Dec). Build it in order: the dice
+    explanations, move ghost and arc wedges first (every player gets them), then lessons 1-10, then the three Starter Kit
+    battles. Use the game's XR stats; the First Battle has a 4-turn limit. One commit per lesson; Claude reviews.
 
 ## F. Units, support assets and transports (Claude's checklist, 15 Dec; you're already on most of this)
 
@@ -191,9 +193,9 @@ Restart from your 300k ledger on the new code. The new code has family and sub-f
 strength between similar scenarios) and runs about 1.3 times faster; play is otherwise identical.
 
 ```
-FROM=<your 300k ledger> OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" SCENS=all MATCHES=random:100 WINW=3 WORKERS=4 \
+FROM=<your 300k ledger> OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" MODES="std bag init adj" SCENS=all MATCHES=random:100 WINW=3 WORKERS=4 \
   node sharpbench.mjs tune 1000 5 sharp-fam.ndjson
-OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-fam.ndjson
+OPP=mix SHARP922=1 VARIED=1 BUILD=1 LIMITS="500 750 1000 1500 2000" MODES="std bag init adj" SCENS=all WINW=3 node sharpbench.mjs holdout 20 sharp-fam.ndjson
 ```
 
 Restart again (FROM its own ledger) after each priority-1 item and each new scenario family, so the changes train too.
@@ -204,6 +206,15 @@ scenario says (both sides L; Raiders, Blockade, Ambush, Rearguard L/2 against L;
 Fixed-force scenarios keep their sizes: Cruiser Clash, The Bait, Parol's Bait, Navigate the Storm, Destroy the Docks,
 Macharia's End, Pelucidar, the Gauntlet, Hidden Convoy. The four H4 missions now scale as reviewed above. `LIMDEBUG=1` prints each side's limit and
 mustered points. The builder now builds the drawn list at any size (the game's defaultBuild only does so up to 1000).
+
+**Rule sets and turn modes (16 Dec, Claude).** `MODES="std bag init adj"` makes each game draw its turn structure
+(Standard, Dice Bag, Initiative, Adjusted Dice Bag; scenarios that force Standard keep it). The AI learns an offset per
+mode for every weight (`name%a:bag` etc.), centred like the faction offsets, and saved games record their rule set
+(`rec.ruleset`, e.g. `["b:xr","a:bag"]`); alternate-mode games now save one position per round. The rule set is keyed by
+independent axes (game.js `rulesKeys`): `b:` base rules (only `xr` today) and `a:` turn structure. A future rule set
+(e.g. Remastered) is a new `b:` value with its own RULES_EPOCH entry (learned/rules-epoch.mjs EPOCHS); a future house
+rule is a new axis. Combinations need no code: their offsets add. Restart from the current ledger with MODES added:
+the mode offsets start at 0. `converge` reports each mode as its own group ("rules a:bag").
 
 **Points limits and the fleet builder (16 Dec).** `LIMITS="500 750 1000 1500 2000"` makes each seed draw its points
 limit (scenarios with their own limits keep them); the weights see fleet size through the new `pts`/`epts` features.
@@ -364,3 +375,25 @@ the live-game AI design.
 - 16 Dec · C epoch 22 first try aborted before first update on unequal cruiser counts, Crusade vs Banisher Grey Knights. Paired fleet validation added to Sharp bench, preserving Tyranid exclusion. 10 pairs with both orientations of those factions, Normal vs Normal 50%, zero VP margin. Retrying step 519, no SNAP. Previous convergence before BUILD not transferable. Await review.
 - 16 Dec · H4 accepted with bdac5c4 top-up. 350 valid combinations rechecked, 314 gained; 80 defaults and Cadia checks passed. Epoch 22 ended after two updates; warm start epoch 23 sharp557. No SNAP or adoption. Docks report 2560 checks passed. No live release.
 - 16 Dec · C Chance control after bdac5c4: 40 Normal vs Normal games, Gothic/Incursion in both orientations, 10 pairs per orientation, five sampled budget options, 50.0% ±0.0, VP margin 0.0 ±0.0. Not evidence for Sharp.
+- 16 Dec · after fd72589 · J1/J2 player roster checks ready for independent review. XR14:848 and :488, detachment558 and check558. Menu test Armageddon + four fields, one battleship with three supporting ships, single unsupported Emperor rejected, Green Tide 3–10 and Gothic 2–6 tested. Simulated phone Armageddon Tyrant deployed and three Cobras reached Gauntlet review. AI presets unchanged. No campaign reward or human play claim.
+- C / 2b · epoch 23 superseded with five rows (51 needed). Sharp558 epoch 25 FROM step 526 carrying 5054 weights, after Claude's sweep. SNAP active. First 125 games per worker: 500, all 31 scenarios, 6295 pilot encodings (3244 with differing pilots) matched. No convergence claim. D independent 5-setting run started. 40 Normal Chance controls on 4 matchup pairs 50%, zero margin, not evidence of strength. Top557 352 legal, 316 gained ships. Chance255 corrected expected Kabal rejection (520 over 1000).
+- A0 · trial559: 24 setup/turn/reserve/result rehearsals, not playing a new scenario. Geo559 all 18 illustrated rings inside frame, 211 unique codes. 99 grid source texts found, 45 distance flags. No approvals or publication.
+- 16 Dec · E preflight, epoch 25. Convoy family holdout (convoy/hidden/gauntlet): 500 games exported, 1952 positions, 116 held out. The 64-row hard cut lost active ships in 46 of 6295 original positions. Made 64 a soft budget for ships; labels and live counts tested across all 6295, fresh L0/L2 WASM parity on 24 largest training examples through 74 rows, differences below 7e-8. 213 of 1952 selected positions still truncate non-ship rows. Not a trained network. Defector test now separates hired Demiurg from defecting Navy; 392 thresholds passed.
+- A3 · #86 example diameter 30cm (XR00 large 26–50), 10 from rim and 30 gravity, clipped to table frame. Corrected an older medium-size example. Existing 152 uses illustrated centre +25/+30 (origin unconfirmed). 91/118/127/150 have no false 25cm ring. No activation.
+
+- A4 · 16 Dec source scoring check [('tv-star-fort-assault', '10057', '50002'), ('tv-bbgm-escalating-engagement', '70201', '10202')]. Standard VP with reinforcing fleets; 200/100 VP per destroyed/crippled enemy fort quadrant. Review only. No addition.
+- Epoch 26 after fd72589: ordinary defence purchases retained G.ter0.zone but spire eligibility only consulted G.apZone. Fixed per XR08:187/09:290. Zone563 36 checks across 6 zones × 3 lists × manual/AI, garrison546 and multi543 passed. Warm start sharp563 from sharp558, epoch 25 snapshots excluded. Separate search remains the epoch 25 study. Please verify spire fix independently before adoption.
+
+- 16 Dec A4 BBGM [('tv-bbgm-chance-encounter', '10005', '90002'), ('tv-bbgm-raiders', '50031', '40004')]: subplots completed and real transport capacity destroyed, not ordinary Chance or fixed targets. Existing game IDs unchanged. No approvals.
+- 16 Dec 06:50 UTC · C/E epoch 26 two ledger updates, not yet eligible for convergence. 902 collected games / 10,875 positions including 5,480 mixed pilots verified pre-export. Separate 959-record export sample: 19 no positions, 3,707 positions checked, 378 whole-family convoy holdouts, no seed crossed splits. 397 truncated non-ship rows or groups (positions affected); no adoption. Added gate for 20k nonempty games and separate frozen holdout scoring. Epoch 26 independent recheck requested as before.
+- D epoch 25 search 8,4,3,0.5: search vs sharp: 200 games, score 67.0% ±5.4, VP margin 134.6 ±31.6 (paired 95% normal intervals). First of five settings. Not an epoch 26 tuning comparison.
+- A0/A3 16 Dec · draft-only records #185, #187, #193. through565: 640 six-transport escape states, 128 blockade exit bonuses, 65703 cm grid tests. decoy566: 85184 casualty masks including threshold and fallback; printed visible 7 / real 4. Each draft blocked by named remaining hooks; no approvals. 44/99 maps flagged after recheck. No release.
+
+- 16 Dec A4 review-only moves from family565, rule citations there; active IDs unchanged: inv-conquest 10033→90003, wr-solblade-ahbtospars-folly 10037→60002, wr-solblade-master-node 10041→60003, dd-barrage 10045→60004, wr-cat-and-mouse 10049→80002, wr-down-the-slot 10065→40005, wr-diversions 10081→90004, ws-torpedo-run 10089→30002, dd-ch2-abandon 10106→90102, dd-silent-strike 10116→50102, nem-gunnery-practice 10121→80102, wr-who-goes-there 10126→70102, wr-haven 10156→50103, dd-ch1-m2 10161→30102, dd-ch1-m9 10166→90103, m01-corribra-4 10176→70103, star-6-unravelling 10181→90104, nem-kravertus 10186→90106, m13-murder 10221→50202, m05-cadian-line 10226→30202, dd-ch1-m10 10271→90201, wr-the-corpse 10406→90402, fo34-fate-of-the-abhorrence 10411→90403, dd-ch1-m3 10521→90502, wr-commerce-raiders 50206→40202, wr-fleet-engagement-variant 80011→10002, tp-b3-unexpected-encounter 90109→10102, tp-c2-brace-for-impact 90137→10103. No approvals.
+- 16 Dec B1 · 139 upgrade citations: 61 exact single pages, three exact multiples, 75 still with ranges, including ten corrected Ork citations in the 139. See pages565. Campaign: 24 staged restarts, 33 Other grants, 12 simulated acknowledgements, not server receipts. Occupied567 covered all 24 lists; invasion567 finished both forts both seats.
+- 16 Dec C/E · DO NOT USE sharp563 data or updates. 18/53 Iyanden records among 1195 games had 0-point opposing fleets. Forced scenario fallback bypassed validation and produced empty Incursion instead of Eldar on 1500/2000. Fixed bench only, unchanged game/epoch. 8 Normal mirror battles each at 500,750,1000,1500,2000: 50%, margin zero, Craftworld present. Added pre/post guards and export rejection. Restart sharp572 from sharp558 step 528 before both faulty updates; keep earlier epoch 25 study separate. Please recheck multi-size forced rosters independently. No evaluation/adoption.
+- Dec 16 – 573–575. Discard sharp572 too: broad bench muster preflight found 58 invalid seats excluding the explicit Pelucidar Ork special. Fallback now revalidates BOTH fleets, builds same faction first where possible and respects Order vs Chaos in study Daemon Blockade. All 7,440 sampled seat checks passed on the fixed bench. Nine old Iyanden seed pairs replayed with Normal twice, no missing defenders; two attacking Wolf-Pack draws use Expedition (same faction). Rescue, Escalation, Daemon Blockade each 20 Normal mirror controls at 50%, mean margin zero. No claim about competitive strength. Record draw vs actual deployment, caps and pre-deployment muster for data quality; group by fixture even if both seats sampled. Historical epochs excluded.
+- A0/3/4 B1: 28 anchor moves verified against cited spans, 233 unique codes. Checked five previously unverified anchors in XR14; Chance is a flagship/exit objective, flag for classification review before changing training weights. Three additional BBGM review-only records, four setup diagrams (46/53), #189 corrected defender letter. Eight blocked drafts, not approved. Upgrade index regenerated to identical bytes, 75 original page ranges remain. See audit/atlas576.md.
+- 16 Dec · XR15:45–49 campaign flag576. 511 subsets checked, 33 legal below 990, maximum 570 as printed. Genuine error: another ship received the commander's rerolls after the flagship was omitted. Corrected attendance, 24 lists reordered / absent / replacement-choice checks and all 24 staged restarts, 33 Other probes. New RULES_EPOCH 27, C from pre-fault step 528 only. No public release. D remains separate (fixed epoch 25). No claim of convergence or trained model.
+- 16 Dec 07:09 · Sharp576 from 528 epoch 27, 7440-seat preflight repeated. 25 recordings, 16 scenarios, all 271 pilot encodings verified, including 146 mixed and 40 Iyanden. 32 regression scripts and 16 more staged runs pass. New draft #192 adds 216 assault probes and two diagrams; 9 BBGM drafts blocked. 16 parent groups retained (checklist451), unresolved questions and dependencies in approval577. No new release or scenario approval.
+- 16 Dec 07:20 C/E · 267 epoch-27 records, 251 fixture keys, 31 scenarios, 3187 positions. Both pilot labels verified independently against the mixed-opponent schedule including 139 reversed seats. 134 vs Normal, 133 vs frozen Sharp (both Sharp policies share the Sharp label). Future reinforcement totals corrected in feature version 3, re-export required; 1050 positions passed the split check including 108 convoy-family holdouts. Synthetic inserted checkpoint control excluded with all four splits byte identical. WASM and JS on fresh networks agreed within 6.34e-8 for 24 positions. Not a fit or strength result. 20k nonempty gate retained plus independent seat check; zero public changes. Current ordering in audit/order581.md.

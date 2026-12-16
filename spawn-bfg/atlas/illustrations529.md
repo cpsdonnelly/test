@@ -1,5 +1,5 @@
 # Distances for review, not player rules
-45 of 99 grid sketches have unstated distances. Only explicit text establishes a measurement. A numeric match alone is not proof of a specific offset.
+44 of 99 grid sketches have unstated distances. Only explicit text establishes a measurement. A numeric match alone is not proof of a specific offset.
 
 ### 42 · [Raiders (new scenario, Magazine 1)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-raiders.md)
 Illustration only: marker offset 50cm (I), marker offset 37cm (I), marker offset 50cm (II), marker offset 37cm (II)
@@ -118,9 +118,6 @@ Illustration only: ring radius 45cm
 ### 182 · [The Liberation of Phillipa II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-liberation.md)
 Illustration only: zone size 30cm (60), zone width 30cm, zone width 30cm, zone size 30cm, zone offset 30cm, zone offset 30cm
 
-### 187 · [Convoy (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-convoy.md)
-Illustration only: marker offset 5cm (1–3), marker offset 5cm (4–6)
-
 ### 188 · [Escalating Engagement (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-escalating-engagement.md)
 Illustration only: marker offset 4cm (1), marker offset 4cm (2–3), marker offset 4cm (4–5), marker offset 4cm (6)
 
@@ -134,6 +131,4 @@ Illustration only: marker offset 50cm (I), marker offset 37cm (I), marker offset
 Illustration only: marker offset 30cm (I), marker offset 30cm (II)
 
 ### 207 · [Convoy Run Variants (with Eldar rules and variant convoy ships)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-convoy-variants.md)
-Illustration only: zone offset 45cm (Convoy), marker offset 5cm (1–3), marker offset 5cm (4–6)
-
-Ring review: Nest Raid specifies diameter 15cm; Corpse specifies base 60mm. Haven's outer 45cm is inferred from 30cm clearing + 15cm thick. Sheet 152's outer 30cm assumes 25cm from centre + 5cm width; centre versus rim remains unresolved. Both remain illustrative.
+Illustration only: zone offset 45cm (Convoy entry)

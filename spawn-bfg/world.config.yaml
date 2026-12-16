@@ -3,41 +3,10 @@ description: "Built by a heretical abominable intelligence. Master fleet combat 
 engine:
   core: 2
 achievements:
-  magician: { name: "The Magician", description: "Win on points without losing a ship. Starting with more fleet points makes you ineligible.", trophy: trophies/magician.json }
+  magician: { name: "The Magician", description: "Win on points without losing a ship. You must start with no more fleet points than the enemy.", trophy: trophies/magician.json }
   admiral: { name: "Lord of the Line", description: "Command a fleet to victory against the computer.", trophy: trophies/admiral.json }
-  ai_iyanden: {"name": "Craftworld Assault • Victor", "description": "Beat the machine in Craftworld Assault.", "trophy": "trophies/ai_iyanden.json"}
-  ai_clash: {"name": "Cruiser Clash • Victor", "description": "Beat the machine in Cruiser Clash.", "trophy": "trophies/ai_clash.json"}
-  ai_fleet: {"name": "Fleet Battle • Victor", "description": "Beat the machine in Fleet Battle · 1000 Pts.", "trophy": "trophies/ai_fleet.json"}
-  ai_engage: {"name": "Fleet Engagement • Victor", "description": "Beat the machine in Fleet Engagement.", "trophy": "trophies/ai_engage.json"}
-  ai_raid: {"name": "The Raiders • Victor", "description": "Beat the machine in The Raiders.", "trophy": "trophies/ai_raid.json"}
-  ai_daemon131: {"name": "Daemon Blockade • Victor", "description": "Beat the machine in Daemon Blockade.", "trophy": "trophies/ai_daemon131.json"}
-  ai_blockade: {"name": "Blockade Run • Victor", "description": "Beat the machine in Blockade Run.", "trophy": "trophies/ai_blockade.json"}
-  ai_chance: {"name": "Chance Encounter • Victor", "description": "Beat the machine in Chance Encounter.", "trophy": "trophies/ai_chance.json"}
-  ai_assault: {"name": "Planetary Assault • Victor", "description": "Beat the machine in Planetary Assault.", "trophy": "trophies/ai_assault.json"}
-  ai_parol132: {"name": "Parol’S Bait • Victor", "description": "Beat the machine in Parol’S Bait.", "trophy": "trophies/ai_parol132.json"}
-  ai_bait: {"name": "The Bait • Victor", "description": "Beat the machine in The Bait.", "trophy": "trophies/ai_bait.json"}
-  ai_surprise136: {"name": "Surprise Attack • Victor", "description": "Beat the machine in Surprise Attack.", "trophy": "trophies/ai_surprise136.json"}
-  ai_alien135: {"name": "Alien Intervention • Victor", "description": "Beat the machine in Alien Intervention.", "trophy": "trophies/ai_alien135.json"}
-  ai_purge: {"name": "Exterminatus • Victor", "description": "Beat the machine in Exterminatus.", "trophy": "trophies/ai_purge.json"}
-  ai_strike: {"name": "Planet Strike • Victor", "description": "Beat the machine in Planet Strike.", "trophy": "trophies/ai_strike.json"}
-  ai_escalation: {"name": "Escalation • Victor", "description": "Beat the machine in Escalation.", "trophy": "trophies/ai_escalation.json"}
-  ai_mach: {"name": "Macharia’S End • Victor", "description": "Beat the machine in Macharia’S End.", "trophy": "trophies/ai_mach.json"}
-  ai_pelu: {"name": "Pelucidar • Victor", "description": "Beat the machine in Pelucidar.", "trophy": "trophies/ai_pelu.json"}
-  ai_gauntlet: {"name":"Gauntlet Runner", "description":"Beat the machine in The Gauntlet.","trophy":"trophies/ai_gauntlet.json"}
-  ai_hidden: {"name": "Hidden Convoy • Victor", "description": "Beat the machine in Hidden Convoy.", "trophy": "trophies/ai_hidden.json"}
-  ai_navigate: {"name": "Navigate The Storm • Victor", "description": "Beat the machine in Navigate The Storm.", "trophy": "trophies/ai_navigate.json"}
-  ai_domination: {"name": "Domination • Victor", "description": "Beat the machine in Domination.", "trophy": "trophies/ai_domination.json"}
-  ai_storm: {"name": "Warp Storm • Victor", "description": "Beat the machine in Warp Storm.", "trophy": "trophies/ai_storm.json"}
-  ai_convoy: {"name": "Convoy • Victor", "description": "Beat the machine in Convoy.", "trophy": "trophies/ai_convoy.json"}
-  ai_clashline: {"name": "Confrontation • Victor", "description": "Beat the machine in Confrontation.", "trophy": "trophies/ai_clashline.json"}
-  ai_ambush: {"name": "Ambush • Victor", "description": "Beat the machine in Ambush.", "trophy": "trophies/ai_ambush.json"}
-  ai_rear: {"name": "Rearguard Attack • Victor", "description": "Beat the machine in Rearguard Attack.", "trophy": "trophies/ai_rear.json"}
-  ai_spaceport: {"name": "Space Assault • Victor", "description": "Beat the machine in Space Assault.", "trophy": "trophies/ai_spaceport.json"}
-  ai_rescue: {"name": "Rescue • Victor", "description": "Beat the machine in Rescue.", "trophy": "trophies/ai_rescue.json"}
-  ai_docks: {"name": "Destroy The Docks • Victor", "description": "Beat the machine in Destroy The Docks.", "trophy": "trophies/ai_docks.json"}
-  ai_breaker: {"name": "Line Breaker • Victor", "description": "Beat the machine in Line Breaker.", "trophy": "trophies/ai_breaker.json"}
-  bane: {"name":"Bane of the Machine","description":"Beat 30 different scenarios on Hard","trophy":"trophies/bane.json"}
-  conquer: {"name": "Graduate of the Academy", "description": "Beat 30 different scenarios", "trophy": "trophies/conquer.json"}
+  bane: {"name":"Bane of the Machine","description":"Win 30 different scenarios on Hard. Repeats count once.","trophy":"trophies/bane.json"}
+  conquer: {"name": "Graduate of the Academy", "description": "Win 30 different scenarios on any difficulty. Repeats count once.", "trophy": "trophies/conquer.json"}
   veteran: {"name": "Veteran", "description": "Win 5 battles across any modes.", "trophy": "trophies/veteran.json"}
   virus: {"name": "Heretek's Virus", "description": "Defeat an infected player.", "trophy": "trophies/virus.json"}
   friend: {"name": "Battle Brothers", "description": "Play 5 multiplayer battles with Spawn friends.", "trophy": "trophies/friend.json"}

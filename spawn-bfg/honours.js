@@ -2,7 +2,7 @@ import { citations, scenarios } from './citations.js'
 export const schema={slot:'u16',name:'text',step:'u32',done:'bool',error:'text'}
 export const job={milestone:true}
 export function recordOf(p){for(const t of having('ribbons','player'))if(t.player===p)return t.ribbons}
-export function grant(r,name){const i=citations.indexOf(name);if(r&&i>=0&&!r.flags[i]){r.flags[i]=1;r.pending=true}}
+export function grant(r,name){const i=citations.indexOf(name);if(r&&i>=0&&!r.flags[i]){if(name.startsWith('ai_'))r.flags[i]=3;else{r.flags[i]=1;r.pending=true}}}
 export function medal(name){grant(recordOf(me),name)}
 export function rating(){return recordOf(me)?.elo||1000}
 export function seedCarrier(){return !me.guest&&me.name?.toLowerCase().replace(/^@/, '')==='thepangaean'}

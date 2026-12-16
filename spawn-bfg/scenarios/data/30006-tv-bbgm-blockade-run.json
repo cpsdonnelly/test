@@ -1,0 +1,57 @@
+{
+ "code": "30006",
+ "title": "Blockade Run (BBGM version)",
+ "id": "tv-bbgm-blockade-run",
+ "approved": false,
+ "reviewOnly": true,
+ "source": "Tactica Voidis, printed p.80 (PDF p.81), scenario 47",
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-blockade-run.md",
+ "sheet": 185,
+ "table": [
+  180,
+  120
+ ],
+ "illustrativeTable": true,
+ "map": [
+  "b 0 0 60 60 1–2",
+  "b 60 0 60 60 3–4",
+  "b 120 0 60 60 5–6",
+  "a 0 105 180 15 Runner"
+ ],
+ "terrain": "roll",
+ "stated": [
+  15,
+  60
+ ],
+ "sides": {
+  "a": {
+   "points": 750
+  },
+  "d": {
+   "points": 1000
+  }
+ },
+ "order": {
+  "deploy": [
+   "d",
+   "a"
+  ],
+  "first": "choice"
+ },
+ "turns": 8,
+ "objectives": [
+  {
+   "side": "a",
+   "kind": "exit",
+   "edge": "top",
+   "vp": "50%",
+   "crippledVP": "25%"
+  }
+ ],
+ "code_rules": [
+  "rollThirdPerSquadron",
+  "normalVPAndDisengagement",
+  "fleetGone",
+  "outerOrDeepSpace"
+ ]
+}

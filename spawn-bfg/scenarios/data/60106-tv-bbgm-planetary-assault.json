@@ -1,0 +1,153 @@
+{
+ "code": "60106",
+ "title": "Planetary Assault (BBGM version)",
+ "id": "tv-bbgm-planetary-assault",
+ "reviewOnly": true,
+ "approved": false,
+ "sheet": 192,
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "r 0 0 180 60 Low_orbit",
+  "v 30 60 60 -",
+  "v 60 60 60 -",
+  "v 90 60 60 -",
+  "v 120 60 60 -",
+  "v 150 60 60 -",
+  "a 0 105 180 15 Transport"
+ ],
+ "illustrativeTable": true,
+ "source": "Tactica Voidis, printed p.89-90 (PDF p.90-91), scenario 54",
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-planetary-assault.md",
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "order": {
+  "deploy": [
+   "d",
+   "a"
+  ],
+  "first": "a"
+ },
+ "turns": 0,
+ "stated": [
+  15,
+  30,
+  60
+ ],
+ "objectives": [
+  {
+   "kind": "bombard",
+   "side": "a",
+   "vp": 1
+  }
+ ],
+ "land": {
+  "range": 45,
+  "rolls": {
+   "ordinary": [
+    "three",
+    "three",
+    "three",
+    "heavy",
+    "heavy",
+    "high"
+   ],
+   "ork": [
+    "three",
+    "three",
+    "three",
+    "three",
+    "landa",
+    "rok"
+   ],
+   "tau": [
+    "threeTau",
+    "threeTau",
+    "threeTau",
+    "threeTau",
+    "merchant",
+    "warsphere"
+   ]
+  },
+  "rows": {
+   "capital": {
+    "ap": 1,
+    "once": true
+   },
+   "transport": {
+    "ap": 1
+   },
+   "heavy": {
+    "ap": 2,
+    "crippled": 1
+   },
+   "merchant": {
+    "ap": 2,
+    "crippled": 1
+   },
+   "high": {
+    "ap": 4,
+    "crippled": 2
+   },
+   "pods": {
+    "ap": 2,
+    "crippled": 1
+   },
+   "warsphere": {
+    "ap": 4,
+    "landed": true
+   },
+   "landa": {
+    "ap": 2,
+    "crippled": 1
+   },
+   "landaLanded": {
+    "ap": 4,
+    "once": true,
+    "landed": true
+   },
+   "rok": {
+    "ap": 4
+   },
+   "rokLanded": {
+    "ap": 6,
+    "once": true,
+    "landed": true
+   },
+   "hulk": {
+    "ap": 10,
+    "once": true,
+    "landed": true
+   },
+   "spore": {
+    "ap": 1,
+    "once": true
+   },
+   "bomber": {
+    "ap": 1,
+    "once": true,
+    "landed": true
+   }
+  }
+ },
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "planetaryDefenceTable",
+  "landingCriteria",
+  "falling",
+  "firstTurnTransportOnly",
+  "fleetSpecificAllowances",
+  "contactDepth",
+  "terminationAboveTen",
+  "remainingPotential"
+ ]
+}

@@ -53,7 +53,7 @@ The document has three parts: the first draft as written, the flaws found when r
 
 **One feature extractor (flaw 3).** `learned/features.mjs` is plain JavaScript with no game imports: snapshot in, arrays out. The exporter uses it to write training arrays, and the game will use the same file for live inference. Python only reads the arrays and never computes features. A parity test checks that the JavaScript forward pass matches PyTorch on the same inputs.
 
-**Entities (cap 64 per position, padded with a mask).**
+**Entities (target 64 per position, always retain all live ships, padded with a mask).**
 - Ships alive and on the table, from the perspective side: ours or theirs; position ÷ half-table; sin and cos of heading; hull fraction; max hull; shields now; shields down; crippled; braced; escort; squadron ships alive; special order (one-hot); crits (multi-hot over a fixed list); low orbit; fixed; class stats from the static record; guns per arc (battery strength, lances, maximum range); torpedoes; bays; points ÷ fleet points; faction (one-hot); kind (one-hot).
 - Torpedo salvos and attack-craft waves: side, position, heading, strength.
 - Blast markers: position.
@@ -175,3 +175,7 @@ improves on sharp's choice for one squadron at a time (the rollout algorithm). S
 and the later squadrons too (MCTS with progressive widening), and stage 3 replaces the VP leaf with the learned
 evaluation and the random candidates with a learned move ranker.
 
+
+16 Dec · Bench protocol 575 and epoch 27. Quarantine 563 and 572 in full, including partial ledger updates. Keep both seats of a fixture together: placement uses key, sampler uses key plus seat. Training records include both drawn lists and actual lists, and prelaunch budgets separate from deployed totals (including scenario extras). No pre-bought Ork side at Pelucidar. An unrevealed Hidden Convoy hand can legitimately show zero deployed attackers. Budget checks apply to lists, not to convoy cargo, earned positions or free arrivals. Require measured nonempty game count, whole convoy holdout and test overlap checks before learning. A mirror controls implementation symmetry, not strength. Separate search uses its original protocol.
+
+16 Dec · Version 3 numeric contract: raw end totals are diagnostics only. Normalise by opening non-fixed hull points as reconstructed from the first recorded position (retain destroyed and departed ships and reserves). Pelucidar and Hidden Convoy start the attacker with zero ship points: count no later random arrivals in that denominator, even if revealed before the first snapshot. Encode actual ships as they arrive. Raw games stay epoch 27; re-export before fitting. Test prefix-only encoding with altered final totals, results and VP (audit/causal580.mjs); those changes must not affect inputs. One fixed fixture split per key. Validate 20k nonempty games before any fit, and keep all convoy-family holdouts out of selection.

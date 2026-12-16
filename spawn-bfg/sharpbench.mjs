@@ -77,10 +77,16 @@ const ALL_FACS=[...new Set(Object.values(LIST_FAC))].sort(),FACS=isMainThread?(R
 const PAIRINGS=FACS.flatMap((f,i)=>FACS.slice(i).map(g=>[f,g]))
 const drawMatches=tag=>{const r=seed('draw/'+tag),pick=a=>a[Math.floor(r()*a.length)],of=f=>POOL.filter(id=>LIST_FAC[id]===f);return Array.from({length:RANDN},()=>{let [f,g]=pick(PAIRINGS);if(r()<.5)[f,g]=[g,f];return pick(of(f))+','+pick(of(g))})}
 const facParam=(n,k)=>{const r=SPACE[n][1]-SPACE[n][0];return SIGNED.includes(n)?{k,lo:-r/2,hi:r/2,scale:r,v0:0}:{k,lo:-1,hi:1,scale:2,v0:0}}
+// MODES="std bag init adj": each game draws its turn structure (game.js ACT_KEYS; seeded by the game's key). With more
+// than one, every weight gets an offset per mode (name%a:mode), centred like the faction offsets. Scenarios that force
+// the standard turn sequence keep it whatever is drawn
+const MODES=(process.env.MODES||'std').split(' ').filter(Boolean),ACT_ALL=['std','bag','init','adj']
+if(MODES.some(m=>!ACT_ALL.includes(m)))throw Error('MODES must be from: '+ACT_ALL.join(' '))
+const RULEW=MODES.length>1?MODES.flatMap(m=>Object.keys(SPACE).map(n=>facParam(n,n+'%a:'+m))):[]
 const FACW=FACS.length>1?FACS.flatMap(f=>Object.keys(SPACE).flatMap(n=>[facParam(n,n+'@'+f),facParam(n,n+'!'+f)])):[]
 if(isMainThread&&process.argv[2]==='tune'&&FACS.length>1){const miss=ALL_FACS.filter(f=>!FACS.includes(f));if(miss.length)console.error('factions with no offsets (no MATCHES list flies them):',miss.join(' '))}
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
-  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW)
+  .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW).concat(RULEW)
   .concat(BUILDW?BKIND.map(k=>({k:'b_'+k+'_lim',lo:-2,hi:2,scale:4,v0:0})):[])
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
@@ -95,7 +101,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   // SEARCH=C,K[,top[,z]]: the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -219,15 +225,43 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       // patrols below 2000), play the smallest larger size where both can, rather than swapping a faction
       if(scen==='chance'&&varied){const can=(t,id)=>[id,...Object.keys(a.LISTS).filter(k=>k!==id&&facOf(k)===facOf(id))].some(k=>{let b=null;try{b=a.chanceList235(t,k)}catch{}return b&&a.buildPts(b)<=a.LIMIT_(t)&&(b.team=t,!a.buildWhy(b))})
         for(const Lc of [LIM,...chancePool.filter(x=>x>LIM).sort((x,y)=>x-y)]){a.SCENS.chance.limits={atk:Lc+250,def:Lc};a.setup({scen,atk:0,auto:true});if([L0,L1].every((id,t)=>can(t,id)))break}}
-      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=scen==='chance'&&varied?chanceSide(t,id,r):mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
-        // a scenario that fixes a side's faction or points (the muster check refuses the list): that side flies the
-        // scenario's own fleet, so every scenario trains, and the list search skips the seed (below)
-        if(!(a.LIMIT_(t)>0)){own[t]=true;return {team:t,cmd:false,units:[],adm:null}}   // a side with no points (Pelucidar's Orks arrive by the scenario's own rules)
-        if(process.env.LIMDEBUG&&b){b.team=t;const w=a.buildWhy(b);if(w)console.error('WHY',scen,t,id,a.buildPts(b),w)}
-        if(!b||(b.team=t,a.buildWhy(b))){   // the drawn list is not allowed here: build the scenario's own faction at its size
-          const alt=scen==='iyanden'&&t!==a.ATK()?'craftworld':scen==='daemon131'&&t!==a.ATK()?'incursion':t?'incursion':'gothic'
-          let c=null;if(varied&&!(mega&&a.SCENS[scen].limits&&scen!=='assault'))try{c=build(t,alt,r,prefsFor(t));if(c){c.team=t;if(a.buildWhy(c))c=null}}catch{c=null}
-          b=c||a.defaultBuild(t,null,true);own[t]=true}if(b.list!==id)own[t]=true;return b}).map(copy);   // the scenario chose this side's fleet (Cruiser Clash's fixed cruisers and the like)
+      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;
+        // XR14 Craftworld Assault. Force the locked defender BEFORE drawing a squadron,
+        // even above 1,000 where defaultBuild's general fallback is not a Craftworld roster.
+        if(scen==='iyanden'&&t!==a.ATK()){
+          own[t]=true
+          const list='craftworld',cap=a.LIMIT_(t)
+          const legal=q=>q&&q.list===list&&q.units?.length&&a.buildPts(q)>0&&a.buildPts(q)<=cap&&!a.buildWhy(q)
+          if(!varied||cap<=1000)b=a.defaultBuild(t,list,true)
+          if(varied||!legal(b)){
+            try{const candidate=muster922(t,list,r,scen);if(legal(candidate))b=candidate}catch(err){if(process.env.LIMDEBUG)console.error(String(err))}
+          }
+          if(!legal(b))b=build(t,list,r,prefsFor(t))
+          if(!legal(b))throw Error('missing legal Iyanden defender '+key+' '+cap)
+          return b
+        }
+        try{b=scen==='chance'&&varied?chanceSide(t,id,r):mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
+        // Bench-only. A failed draw is not permission to use a flat 1000-point preset.
+        // Pelucidar has no pre-bought Ork roster, its attacks arrive by special rule.
+        const cap=a.LIMIT_(t)
+        if(scen==='pelu'&&t===a.ATK()&&cap===0){own[t]=true;return {list:'greentide',team:t,cmd:false,units:[],adm:null}}
+        const fits=q=>{if(!q?.units?.length)return false;q.team=t
+          if(scen==='daemon131'&&(t===a.ATK()?!['gothic','bastion','bakka','armageddon','explorator','crusade','banisher','banishergk','corsair','craftworld'].includes(q.list):!['incursion','crusade13'].includes(q.list)))return false
+          return a.buildPts(q)>0&&a.buildPts(q)<=cap&&!a.buildWhy(q)}
+        if(!fits(b)){
+          own[t]=true
+          const alt=t?'incursion':'gothic'
+          if(varied&&scen!=='chance'&&scen!=='clash'){
+            for(const list of [...new Set([id,...Object.keys(a.LISTS).filter(k=>facOf(k)===facOf(id)).sort(),alt])]){
+              if(scen==='daemon131'&&t!==a.ATK()&&!['incursion','crusade13'].includes(list))continue
+              try{const q=muster922(t,list,r,scen);if(fits(q)){b=q;break}}catch(e){if(!String(e).includes('no legal roster'))throw e}
+            }
+          }
+          if(!fits(b))b=a.defaultBuild(t,null,true)
+          if(!fits(b)&&varied){for(const list of [alt,'gothic','incursion']){const q=build(t,list,r,null);if(fits(q)){b=q;break}}}
+        }
+        if(!fits(b))throw Error('no valid '+scen+' seat '+t+' '+key+' '+cap+' '+(b?a.buildWhy(b):'empty'))
+        if(b.list!==id)own[t]=true;return b}).map(copy);
       if(process.env.LIMDEBUG)console.error('LIM',scen,LIM,[0,1].map(t=>a.LIMIT_(t)+'/'+a.buildPts(lists[t])+(own[t]?'*':'')+':'+lists[t].list+'<'+[L0,L1][t]).join(' '))
       if(fixed){const f=copy(fixed);f.team=0;if(a.buildWhy(f))return {skip:true};lists[0]=f}if(fixed)lists[0]=copy(fixed);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
       // XR14:221. Independently legal draws can have different counts. Leave the Tyranid exception to buildWhy.
@@ -238,7 +272,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         for(const b of lists){const why=a.buildWhy(b);if(why)throw Error('paired Clash: '+why)}
       }
       if(mega){for(const [i,b] of lists.entries()){
-        const why=a.buildWhy(b);if(why&&!own[i]||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)
+        const why=a.buildWhy(b);if(scen==='iyanden'&&(!b.units?.length||why||i!==a.ATK()&&b.list!=='craftworld'))throw Error('invalid Iyanden '+i+' '+key+' '+why);if((why||!b.units.length||a.buildPts(b)>a.LIMIT_(i))&&!(scen==='pelu'&&i===a.ATK()&&a.LIMIT_(i)===0)||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)
       }}
       Math.random=seed(key)
       // SNAP=<dir>: keep positions for training a learned evaluation later. One game in SNAPRATE (default 4, chosen by
@@ -246,13 +280,14 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       // end the final VP is attached and the game is appended to <dir>/<worker>.ndjson.gz. Reading only: play is unchanged
       const snaps=SNAP&&key!=='warm'&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
       globalThis.bfgSnap=snaps?team=>snaps.push(snapshot(team)):null
-      const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0]};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
+      const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0],mode:ACT_ALL.indexOf(MODES[Math.floor(seed('mode/'+key)()*MODES.length)])};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
       if(!B.done)throw Error('unfinished '+key)
+      if(scen==='iyanden'&&(!a.G.ships.some(s=>s.team===1&&!s.fixed)||a.G.fleets?.[1]?.list!=='craftworld'))throw Error('empty or wrong deployed defenders: '+key)
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
       if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
-      if(snaps){globalThis.bfgSnap=null;const rec={v:2,rules:RULES_EPOCH,code:CODE,key,side,scen:a.G.scen,lists:lists.map(l=>typeof l==='string'?l:l?.list??null),
+      if(snaps){globalThis.bfgSnap=null;const rec={v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i)),bench:575,
         minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),snaps}
         appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}
     }
@@ -303,6 +338,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       for(const [p,xs] of by(SUB_LEVELS,s=>'#F'+s.slice(1,3)+role(s)))groups.push({m:xs.map(s=>'#'+s),p})
       groups.push({m:[...FAM_LEVELS.map(s=>'#'+s),...loose.map(s=>'#'+s)],p:null})}
     if(FACW.length){groups.push({m:FACS.map(f=>'@'+f),p:null});groups.push({m:FACS.map(f=>'!'+f),p:null})}
+    if(RULEW.length)groups.push({m:MODES.map(m=>'%a:'+m),p:null})
     for(const {m:g,p:par} of groups)for(const n of Object.keys(SPACE)){const xs=g.map(s=>idx[n+s]).filter(i=>i!=null);if(!xs.length)continue
       const m=xs.reduce((a,i)=>a+u[i]*PARAMS[i].scale,0)/xs.length;if(!m)continue
       for(const i of xs)u[i]-=m/PARAMS[i].scale
@@ -363,7 +399,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
     // every side of every scenario, and each faction (as and against), settles on its own: a defender can find its best
     // play long before the attacker does. Group the weights (common; scenario:a attacker / :d defender; !fac playing as;
     // @fac playing against) and require every group to settle in the last two windows, not just the average.
-    const grp=k=>k.includes('#')?'scenario '+k.split('#')[1]:k.includes('!')?'as '+k.split('!')[1]:k.includes('@')?'vs '+k.split('@')[1]:'common'
+    const grp=k=>k.includes('#')?'scenario '+k.split('#')[1]:k.includes('%')?'rules '+k.split('%')[1]:k.includes('@')?'as '+k.split('@')[1]:k.includes('!')?'vs '+k.split('!')[1]:'common'
     const groups={};PARAMS.forEach((p,i)=>(groups[grp(p.k)]??=[]).push(i))
     const gstat=(e,i)=>{const b=e-W,path=rows.slice(b+1,e+1).reduce((a,x,j)=>a+Math.abs(x.u[i]-rows[b+j].u[i]),0)/R[i],net=Math.abs(rows[e].u[i]-rows[b].u[i])/R[i];return {path,net}}
     const unsettled=[];for(const [g,ix] of Object.entries(groups)){let bad=false

@@ -25,7 +25,7 @@
    "title": "Fleet Engagement (BBGM version)"
   },
   "tv-bbgm-chance-encounter": {
-   "code": "10005",
+   "code": "90002",
    "title": "Chance Encounter (BBGM version)"
   },
   "bk-fleet-engagement": {
@@ -53,23 +53,23 @@
    "title": "A1 Manna from the Heaven"
   },
   "inv-conquest": {
-   "code": "10033",
+   "code": "90003",
    "title": "Conquest"
   },
   "wr-solblade-ahbtospars-folly": {
-   "code": "10037",
+   "code": "60002",
    "title": "Ahbtospar's Folly (Solblades, scenario five)"
   },
   "wr-solblade-master-node": {
-   "code": "10041",
+   "code": "60003",
    "title": "The Master Node (Solblades, scenario one)"
   },
   "dd-barrage": {
-   "code": "10045",
+   "code": "60004",
    "title": "Barrage"
   },
   "wr-cat-and-mouse": {
-   "code": "10049",
+   "code": "80002",
    "title": "Cat and Mouse"
   },
   "nem-tearing-flanks": {
@@ -77,7 +77,7 @@
    "title": "Tearing the Flanks"
   },
   "tv-star-fort-assault": {
-   "code": "10057",
+   "code": "50002",
    "title": "Star Fort Assault"
   },
   "tp-c4-neutron-star": {
@@ -85,7 +85,7 @@
    "title": "C4 Neutron Star"
   },
   "wr-down-the-slot": {
-   "code": "10065",
+   "code": "40005",
    "title": "Down the 'Slot' (First Scenario of the Black Star Express set)"
   },
   "wr-death-and-glory": {
@@ -101,7 +101,7 @@
    "title": "Into Darkness"
   },
   "wr-diversions": {
-   "code": "10081",
+   "code": "90004",
    "title": "Diversions"
   },
   "m13-cold-passage": {
@@ -109,7 +109,7 @@
    "title": "The Battle of the Cold Passage"
   },
   "ws-torpedo-run": {
-   "code": "10089",
+   "code": "30002",
    "title": "Torpedo Run"
   },
   "nem-titan-clash": {
@@ -121,7 +121,7 @@
    "title": "Chapter Three, Nightmares"
   },
   "dd-ch2-abandon": {
-   "code": "10106",
+   "code": "90102",
    "title": "Chapter Six, Abandon All Hope"
   },
   "dd-ch2-spirit": {
@@ -129,15 +129,15 @@
    "title": "Chapter Four, Spirit Within, Spirit Without"
   },
   "dd-silent-strike": {
-   "code": "10116",
+   "code": "50102",
    "title": "Silent Strike"
   },
   "nem-gunnery-practice": {
-   "code": "10121",
+   "code": "80102",
    "title": "Gunnery Practice"
   },
   "wr-who-goes-there": {
-   "code": "10126",
+   "code": "70102",
    "title": "Who Goes There?"
   },
   "wr-minor-engagement": {
@@ -161,15 +161,15 @@
    "title": "The Black Hole"
   },
   "wr-haven": {
-   "code": "10156",
+   "code": "50103",
    "title": "The Haven (Eldar Haven, scenario two)"
   },
   "dd-ch1-m2": {
-   "code": "10161",
+   "code": "30102",
    "title": "Chapter Two, Mission Two (Awakening in the Labyrinth)"
   },
   "dd-ch1-m9": {
-   "code": "10166",
+   "code": "90103",
    "title": "Chapter Nine, Mission Nine (Cruiser Clash)"
   },
   "tp-c6-hide-seek": {
@@ -177,15 +177,15 @@
    "title": "C6 Hide n' Seek"
   },
   "m01-corribra-4": {
-   "code": "10176",
+   "code": "70103",
    "title": "Corribra: Mission IV, Destroy the Gork's Pay!"
   },
   "star-6-unravelling": {
-   "code": "10181",
+   "code": "90104",
    "title": "Starblade VI: Unravelling Visions"
   },
   "nem-kravertus": {
-   "code": "10186",
+   "code": "90106",
    "title": "Incident at Kravertus II"
   },
   "pk-corribra-eldar-enter": {
@@ -205,11 +205,11 @@
    "title": "The Belis Corona Mini-Campaign"
   },
   "m13-murder": {
-   "code": "10221",
+   "code": "50202",
    "title": "They Come Only to Murder"
   },
   "m05-cadian-line": {
-   "code": "10226",
+   "code": "30202",
    "title": "Cadian Line"
   },
   "m06-ahriman": {
@@ -245,7 +245,7 @@
    "title": "An Unexpected Encounter"
   },
   "dd-ch1-m10": {
-   "code": "10271",
+   "code": "90201",
    "title": "Chapter Ten, Mission Ten (For the Greater Good)"
   },
   "dd-ch1-m7": {
@@ -261,11 +261,11 @@
    "title": "Cruiser Clash"
   },
   "wr-the-corpse": {
-   "code": "10406",
+   "code": "90402",
    "title": "The Corpse"
   },
   "fo34-fate-of-the-abhorrence": {
-   "code": "10411",
+   "code": "90403",
    "title": "The Fate of the Abhorrence"
   },
   "inv-deadline": {
@@ -289,7 +289,7 @@
    "title": "Chapter One, Mission One (When it all Comes Back)"
   },
   "dd-ch1-m3": {
-   "code": "10521",
+   "code": "90502",
    "title": "Chapter Three, Mission Three (The Truth of Scheming)"
   },
   "pk-corribra-liberation": {
@@ -497,7 +497,7 @@
    "title": "Raiders (new scenario, Magazine 1)"
   },
   "tv-bbgm-raiders": {
-   "code": "50031",
+   "code": "40004",
    "title": "Raiders (BBGM version)"
   },
   "inv-defensive-ring": {
@@ -537,7 +537,7 @@
    "title": "Pelucidar"
   },
   "wr-commerce-raiders": {
-   "code": "50206",
+   "code": "40202",
    "title": "Commerce Raiders"
   },
   "m18-elaysion-battle-3-centris": {
@@ -669,7 +669,7 @@
    "title": "Antioc 2: Desperate Search"
   },
   "tv-bbgm-escalating-engagement": {
-   "code": "70201",
+   "code": "10202",
    "title": "Escalating Engagement (BBGM version)"
   },
   "ws-callavell": {
@@ -705,7 +705,7 @@
    "title": "Privateer Scenario I: The Wolf Packs"
   },
   "wr-fleet-engagement-variant": {
-   "code": "80011",
+   "code": "10002",
    "title": "Fleet Engagement Variant"
   },
   "bk-rearguard-attack": {
@@ -849,7 +849,7 @@
    "title": "B1 Sink the Bismark"
   },
   "tp-b3-unexpected-encounter": {
-   "code": "90109",
+   "code": "10102",
    "title": "B3 An Unexpected Encounter"
   },
   "adv-road-to-hell": {
@@ -877,7 +877,7 @@
    "title": "Take the Stations!"
   },
   "tp-c2-brace-for-impact": {
-   "code": "90137",
+   "code": "10103",
    "title": "C2 Brace for Impact"
   },
   "adv-brace-for-impact": {

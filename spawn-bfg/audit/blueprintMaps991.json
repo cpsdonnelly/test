@@ -3770,10 +3770,10 @@
    "legend": "illustrative frame • 180 × 120 cm",
    "review": "PDF 81 recheck: 60 cm is measured to the bottom table edge, including the 15 cm strip, not in addition to it.",
    "drawing": [
-    "a 0 0 60 60 1–2",
-    "a 60 0 60 60 3–4",
-    "a 120 0 60 60 5–6",
-    "b 0 105 180 15 Runner"
+    "b 0 0 60 60 1–2",
+    "b 60 0 60 60 3–4",
+    "b 120 0 60 60 5–6",
+    "a 0 105 180 15 Runner"
    ],
    "frame": [
     180,
@@ -3814,9 +3814,9 @@
    "legend": "illustrative frame • 180 × 120 cm",
    "review": "45 cm above and below convoy entry corridor. Entry side by die.",
    "drawing": [
-    "a 0 45 180 30 Convoy",
-    "o 5 60 1–3",
-    "o 175 60 4–6"
+    "b 0 45 180 30 Convoy_entry",
+    "v 0 45 30 1–3",
+    "v 180 45 30 4–6"
    ],
    "frame": [
     180,
@@ -3855,8 +3855,8 @@
    "review": "Surface left. Patrol in reserve. Defender faces the attacker; no low-orbit start.",
    "drawing": [
     "r 0 0 60 120 Low_orbit",
-    "a 60 30 90 60 Defender",
-    "b 165 0 15 120 -"
+    "b 60 30 90 60 Defender",
+    "a 165 0 15 120 Attacker"
    ],
    "frame": [
     180,
@@ -3926,7 +3926,7 @@
     "v 90 60 60 -",
     "v 120 60 60 -",
     "v 150 60 60 -",
-    "b 0 105 180 15 Transport"
+    "a 0 105 180 15 Transport"
    ],
    "frame": [
     180,
@@ -3943,7 +3943,7 @@
    "legend": "illustrative frame • 180 × 120 cm",
    "review": "Every defender ≥30 from edges, ≥20 between units. Common facing.",
    "drawing": [
-    "a 30 30 120 60 Defenders"
+    "b 30 30 120 60 Defenders"
    ],
    "frame": [
     180,
@@ -4226,11 +4226,11 @@
    "pages": "Annual printed p.68-69 (PDF p.70-71); Warp Storm part 1 PDF p.20-21",
    "pageReview": null,
    "legend": "illustrative frame • 180 × 120 cm",
-   "review": "XR Convoy reference, not tournament Convoy. Roll which short edge.",
+   "review": "No printed diagram (Annual 68–69); XR14:443 reference only, not a confirmed 1999 deployment. No die bands inferred.",
    "drawing": [
-    "a 0 45 180 30 Convoy",
-    "o 5 60 1–3",
-    "o 175 60 4–6"
+    "b 0 45 180 30 Convoy_entry",
+    "v 0 45 30 -",
+    "v 180 45 30 -"
    ],
    "frame": [
     180,

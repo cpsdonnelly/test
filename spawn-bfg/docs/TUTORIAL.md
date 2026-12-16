@@ -81,6 +81,6 @@ player meets two kinds of Chaos cruiser straight away.
 
 ## Open questions for thepangaean
 
-- Should the tutorial teach the turn limit and victory points before the first real game, or leave
-  scoring to lesson 10's summary screen?
+- ~~Scoring before the first real game?~~ Yes (thepangaean, 16 Dec): lesson 9 teaches victory points and the turn
+  limit before lesson 10, and the First Battle's 4-turn limit is explained when it starts.
 - ~~Lesson 10's opponent~~ settled by the Starter Kit: Murder and Slaughter (see above).

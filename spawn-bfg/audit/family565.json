@@ -1,0 +1,198 @@
+[
+  {
+    "id": "wr-commerce-raiders",
+    "from": "50206",
+    "prefix": "402",
+    "reason": "Only transport destruction earns attacker VP; corridor exits score for defender.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_shortlist/commerce-raiders.md:32-38"
+  },
+  {
+    "id": "wr-fleet-engagement-variant",
+    "from": "80011",
+    "prefix": "100",
+    "reason": "Normal fleet VP with a winning margin above 10% of battle size, not a holdout.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-fleet-engagement-variant.md:47-51"
+  },
+  {
+    "id": "tp-b3-unexpected-encounter",
+    "from": "90109",
+    "prefix": "101",
+    "reason": "Standard VP primary; random missions secondary.",
+    "sourceLines": "BFG-main/scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md:29-31"
+  },
+  {
+    "id": "tp-c2-brace-for-impact",
+    "from": "90137",
+    "prefix": "101",
+    "reason": "Standard primary; auxiliary survival and first blood secondary.",
+    "sourceLines": "BFG-main/scenarios/fanzine/tournament_advanced/tp-c2-brace-for-impact.md:27-30"
+  },
+  {
+    "id": "inv-conquest",
+    "from": "10033",
+    "prefix": "900",
+    "reason": "Only intact ship value within 20 cm of the planet decides control. No assault or kill VP.",
+    "sourceLines": "BFG-main/scenarios/fanzine/invasion_storm_tv/inv-conquest.md:26-27"
+  },
+  {
+    "id": "wr-solblade-ahbtospars-folly",
+    "from": "10037",
+    "prefix": "600",
+    "reason": "Successful planetfall requires at least one ship and a test based on landed points.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md:25-30"
+  },
+  {
+    "id": "wr-solblade-master-node",
+    "from": "10041",
+    "prefix": "600",
+    "reason": "Successful planetary drop wins; feeding affects grade.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-solblade-master-node.md:24-36"
+  },
+  {
+    "id": "dd-barrage",
+    "from": "10045",
+    "prefix": "600",
+    "reason": "Destroy planetary Reliquary from low orbit and retain a capital ship.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-barrage.md:41-44"
+  },
+  {
+    "id": "wr-cat-and-mouse",
+    "from": "10049",
+    "prefix": "800",
+    "reason": "Diasporex must survive to turn 11; patrol must wipe them out sooner.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_a/wr-cat-and-mouse.md:27-28"
+  },
+  {
+    "id": "wr-down-the-slot",
+    "from": "10065",
+    "prefix": "400",
+    "reason": "Renegades traverse the table protecting Iconoclast transports valued at an extra 25 VP. No escape award inferred.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-down-the-slot.md:19-25"
+  },
+  {
+    "id": "wr-diversions",
+    "from": "10081",
+    "prefix": "900",
+    "reason": "Board the Metis; destruction only draws.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-diversions.md:50-51"
+  },
+  {
+    "id": "ws-torpedo-run",
+    "from": "10089",
+    "prefix": "300",
+    "reason": "Opposite-edge escape decides result; crippling affects grade.",
+    "sourceLines": "BFG-main/scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md:17-23"
+  },
+  {
+    "id": "dd-ch2-abandon",
+    "from": "10106",
+    "prefix": "901",
+    "reason": "Mine deployment or Tau casualty ends mission. Range conflict unresolved.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-ch2-abandon.md:44-50"
+  },
+  {
+    "id": "dd-silent-strike",
+    "from": "10116",
+    "prefix": "501",
+    "reason": "Destroy at least three fixed depots or protect them.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-silent-strike.md:33-35"
+  },
+  {
+    "id": "nem-gunnery-practice",
+    "from": "10121",
+    "prefix": "801",
+    "reason": "Survive undamaged through turn six and destroy at least one asteroid.",
+    "sourceLines": "BFG-main/scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md:18-24"
+  },
+  {
+    "id": "wr-who-goes-there",
+    "from": "10126",
+    "prefix": "701",
+    "reason": "Scan disguised contacts and destroy hidden Hulk. No Ork outcome inferred.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_a/wr-who-goes-there.md:17"
+  },
+  {
+    "id": "wr-haven",
+    "from": "10156",
+    "prefix": "501",
+    "reason": "Destroy or force away the central Haven installation at a known location.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-haven.md:15-28"
+  },
+  {
+    "id": "dd-ch1-m2",
+    "from": "10161",
+    "prefix": "301",
+    "reason": "One Castellan must escape via a table edge.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-ch1-m2.md:12"
+  },
+  {
+    "id": "dd-ch1-m9",
+    "from": "10166",
+    "prefix": "901",
+    "reason": "Successfully board three vessels including two capitals.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-ch1-m9.md:27-28"
+  },
+  {
+    "id": "m01-corribra-4",
+    "from": "10176",
+    "prefix": "701",
+    "reason": "Hunt the hidden Gork’s Pay in its asteroid refuge; proximity permits reveal, destruction wins.",
+    "sourceLines": "BFG-main/scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md:12-16"
+  },
+  {
+    "id": "star-6-unravelling",
+    "from": "10181",
+    "prefix": "901",
+    "reason": "Capture the captain with a hit and run before leaving by any edge.",
+    "sourceLines": "BFG-main/scenarios/fanzine/nemesis_starblade/star-6-unravelling.md:24-25"
+  },
+  {
+    "id": "nem-kravertus",
+    "from": "10186",
+    "prefix": "901",
+    "reason": "Custom ladder combines Event Horizon escape or loss with named ship, station and patrol outcomes.",
+    "sourceLines": "BFG-main/scenarios/fanzine/nemesis_starblade/nem-kravertus.md:29-49"
+  },
+  {
+    "id": "m05-cadian-line",
+    "from": "10226",
+    "prefix": "302",
+    "reason": "Percentage of Chaos ships escaping determines all grades.",
+    "sourceLines": "BFG-main/scenarios/fanzine/bfg_magazine_a/m05-cadian-line.md:41-45"
+  },
+  {
+    "id": "m13-murder",
+    "from": "10221",
+    "prefix": "502",
+    "reason": "Explicit raid: hit and run attacks on planet or defences add 50 VP each without damage; crippled raiders must withdraw.",
+    "sourceLines": "BFG-main/scenarios/fanzine/bfg_magazine_b/m13-murder.md:28-35"
+  },
+  {
+    "id": "dd-ch1-m10",
+    "from": "10271",
+    "prefix": "902",
+    "reason": "Destroy or rescue Ly’tan specifically; heroes must survive.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-ch1-m10.md:10-17"
+  },
+  {
+    "id": "wr-the-corpse",
+    "from": "10406",
+    "prefix": "904",
+    "reason": "Harvesting VP alone decide even if overall VP are lower.",
+    "sourceLines": "BFG-main/scenarios/fanzine/warp_rift_b/wr-the-corpse.md:39-40"
+  },
+  {
+    "id": "fo34-fate-of-the-abhorrence",
+    "from": "10411",
+    "prefix": "904",
+    "reason": "Recovery by towing Abhorrence off own edge earns 500 VP.",
+    "sourceLines": "BFG-main/scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md:16-18"
+  },
+  {
+    "id": "dd-ch1-m3",
+    "from": "10521",
+    "prefix": "905",
+    "reason": "Maintain decloaked dockyard contact for a full turn and depart leaving it intact.",
+    "sourceLines": "BFG-main/scenarios/fanzine/distant_darkness/dd-ch1-m3.md:15"
+  }
+]

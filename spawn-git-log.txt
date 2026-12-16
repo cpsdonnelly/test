@@ -1,3 +1,91 @@
+e0dc29ba 2026-12-16 Claude Rule-set axes for the AI: per-mode weight offsets, MODES draws, rule set in saved games and learned-eval input, per-rule-set epochs; alternate-mode snapshots; tutorial unblocked
+38177fbf 2026-12-16 platform edited architecture
+5a244970 2026-12-16 Claude Tutorial: add the Starter Kit's three battles and its differences from XR
+abec0008 2026-12-16 savi Keep benchmark controls out of learned evaluation and require independent pilot checks before fitting
+312f3b46 2026-12-16 savi edited order581
+7f8f8c85 2026-12-16 savi Sharp’s pilot checks now compare each crew with its original seat assignment
+aa88d4ef 2026-12-16 savi Pelucidar and Hidden Convoy training can no longer see future arrivals in fleet totals
+11c1e644 2026-12-16 platform edited architecture
+ee637418 2026-12-16 savi edited approval577 and pages565
+bd9222af 2026-12-16 savi edited SAVI TASKS
+c207e112 2026-12-16 savi edited next578
+1e970c19 2026-12-16 savi Long faction names fit both muster tabs on phones
+3b33d0c0 2026-12-16 savi edited approval577 and mistakes196
+8ceed7d7 2026-12-16 savi edited 192 tv bbgm planetary assault, contacts577, draw and grid577
+cd908684 2026-12-16 savi edited approval577 and atlas576
+0e8c45d0 2026-12-16 savi edited approval577 and atlas576
+4800751a 2026-12-16 savi edited 189 tv bbgm exterminatus, 192 tv bbgm planetary assault, draw, blueprintMaps991, land577, 60106 tv bbgm planetary assault, 60206 tv bbgm exterminatus and parts531
+656ad045 2026-12-16 savi edited SAVI TASKS, schema577 and DESIGN
+5acfd58a 2026-12-16 savi edited SAVI TASKS
+ec69fb4f 2026-12-16 savi Campaign commanders stay with their registered flagship and grant no rerolls while absent
+f09920f3 2026-12-16 savi edited atlas576 and mistakes196
+ba6ca883 2026-12-16 savi edited flag576
+52bf0766 2026-12-16 savi edited validate575
+ece6366d 2026-12-16 savi edited 189 tv bbgm exterminatus, draw, blueprintMaps991, 60206 tv bbgm exterminatus and parts531
+38efe7f4 2026-12-16 savi edited output575 and planet576
+4eac39b3 2026-12-16 savi edited flag576
+0b0dce34 2026-12-16 savi edited bbgm575 A, bbgm575 B, bbgm575 C, bbgm575 D, draw, bench575, prepare560, split574 and export
+acab3807 2026-12-16 savi edited bbgm575 A, bbgm575 B, bbgm575 C, bbgm575 D, draw, formations575, 10001 tv bbgm fleet engagement, 90002 tv bbgm chance encounter and parts531
+bbec80e0 2026-12-16 savi edited sharpbench
+5b4077f9 2026-12-16 savi edited career565, defences504, family565, mistakes196 and sweep574
+21565347 2026-12-16 savi edited references574
+42437ab8 2026-12-16 savi edited iyanden573
+d0b561dc 2026-12-16 savi edited sample574
+f9a04e2c 2026-12-16 savi edited references574
+62c0a4fb 2026-12-16 savi edited prepare560, split574 and export
+b9247139 2026-12-16 savi edited detachment573
+5aa4f19b 2026-12-16 savi Recheck the original failed Iyanden seeds at each budget and keep the mirror results separate
+85418223 2026-12-16 savi Record which draft families, ship pages, campaign grants and training batches have been checked
+bb2ef148 2026-12-16 savi Separate the rejected training data and protect future exports from missing defenders
+d1a2e51b 2026-12-16 savi Spell out both 30-different-scenario goals. Test repeat wins, changing difficulty and crossing each threshold
+5838d386 2026-12-16 wisp changed career565
+9a7d3c08 2026-12-16 wisp changed career565
+8ee5fcf0 2026-12-16 savi Guard Sharp’s Iyanden games against empty or non-Craftworld defenders before collecting snapshots
+9dc34a2c 2026-12-16 savi Reclassify 28 draft scenarios by their stated victory conditions; preserve unrelated numbers
+79c25e5d 2026-12-16 savi Check Tau waystation costs and legal module combinations without inventing missing ship stats
+e6ea2ff0 2026-12-16 wisp changed family565
+ad423cbd 2026-12-16 wisp Record objective evidence for D/E and family 10 without changing codes
+d3f775e6 2026-12-16 savi Prepare the combined evidence checklist and separate published trophies from the development cabinet
+aa76f0e4 2026-12-16 wisp Correct Ork rule pages and distinguish exact XR citations from unresolved section references in the upgrade audit
+3bb794d8 2026-12-16 savi Check five-division reserves, friendly-edge overrides and the Bait’s growing entry front on review sheets
+65892c98 2026-12-16 savi Show the new Academy trophy in Career, on the same unlock as Silence the Machine
+33dbf999 2026-12-16 savi Give Graduate of the Academy a navy mortarboard, gold tassel and open book, keeping existing wins
+0f0d1114 2026-12-16 savi Move individual scenario wins to medals, preserve both 30-win trophies, and spell out The Magician’s fleet-point restriction
+b599c63e 2026-12-16 savi Run the 2,000-point Proteus invasion against both types of fortress in both seats
+8f533273 2026-12-16 wisp edited career565
+e571108b 2026-12-16 savi Check occupied defence placement for all 24 fleet lists and keep the battle records separate
+9aa3b428 2026-12-16 savi Record the retired page trailer, Sharp’s first separate search comparison, and blueprint corrections
+a5bfe658 2026-12-16 savi Validate occupied orbits with existing ships before and after both defence shops
+04cb766d 2026-12-16 savi Mark Annual convoy geometry as inherited, not printed, and redraw the Raiders’ 30cm inset
+fe08a92e 2026-12-16 savi Check concealed cargo, Q-ships and decoy transports in the BBGM Raiders blueprint
+eb83e6ed 2026-12-16 savi Validate pilot and outcome labels after export and evaluate the frozen network on held-out games separately
+8c5b6f02 2026-12-16 savi Stop mistaking quoted die rolls for inches on the scenario maps
+4ece6d4d 2026-12-16 savi Check both convoy edges, all six ships and the separate blockade-run scoring table
+f6b224f6 2026-12-16 savi Keep draft mission scores separate from playable encounters. Add ship-count thresholds, opposing exits and variable escape credit
+c0dfa622 2026-12-16 savi Separate held-out convoy battles and count repeated seeds, pilot labels and dropped pieces
+ea6512cf 2026-12-16 savi Correct the convoy entry corridor and blockade deployment sides on the review maps
+03b54a21 2026-12-16 platform edited architecture
+778961fa 2026-12-16 savi edited SHIP AUDIT and status559
+35c3a58e 2026-12-16 savi edited proteus564
+df0810fc 2026-12-16 savi edited SAVI TASKS, coverage532, evidence535 and codes
+364c8640 2026-12-16 savi edited SAVI TASKS, mistakes196 and status559
+da5f097d 2026-12-16 savi edited pilots558, prepare560, zone563, design, game and rules epoch
+c0a2f02b 2026-12-16 savi edited SHIP AUDIT, alias526, status559 and upgrade index
+d5b64a1c 2026-12-16 savi edited SAVI TASKS, coverage532, evidence535 and codes
+386a87af 2026-12-16 savi edited status559
+751b4357 2026-12-16 savi edited hired508
+29b0ba33 2026-12-16 savi edited SAVI TASKS and status559
+14239178 2026-12-16 savi edited mistakes196 and status559
+73d83c2f 2026-12-16 savi edited 086 m07 rath last stand and orbits483
+31cff9c2 2026-12-16 savi edited 086 m07 rath last stand and orbits483
+86790052 2026-12-16 savi edited SAVI TASKS, mistakes196 and prepare560
+1109a03c 2026-12-16 savi edited pilots558 and DESIGN
+cb248bca 2026-12-16 savi edited defect282, pilots558 and features
+1c07a6ec 2026-12-16 savi edited SAVI TASKS, mistakes196, status559 and design
+8f36ea80 2026-12-16 savi edited geo559 and rings559
+4d20c819 2026-12-16 savi edited trial559 and placement543
+dfbaf39b 2026-12-16 savi edited pilots558
+0ed68651 2026-12-16 savi Choose a Navy list at Pelucidar and squadron size at the Gauntlet. Review checks fleet rules before deployment
 fd725898 2026-12-16 Claude Scenario sweep passed: Daemon Blockade escort escapes as Blockade Run; Exterminatus turn limit decided by VP; epoch 25
 f58e89b5 2026-12-16 savi edited chance255
 5d974ead 2026-12-16 Claude Review of the eight rule tasks: six accepted; J1 Pelucidar and J2 Gauntlet player fleets need list checks
@@ -310,91 +398,3 @@ aab3a20d 2026-12-15 savi Carnivores choose two different thorax organs, Guardian
 db7cfbaf 2026-12-15 savi edited pairs467
 6e27e26a 2026-12-15 savi edited parents462 and progress458
 7820a09a 2026-12-15 savi edited mistakes196 and design
-bab16c79 2026-12-15 savi edited dispatch466 and game
-868bcf01 2026-12-15 savi edited mistakes196 and design
-91086ae5 2026-12-15 savi edited dispatch466 and game
-1d388320 2026-12-15 savi edited game
-1571b85a 2026-12-15 savi edited dispatch466
-f0da6319 2026-12-15 savi edited progress458
-0356c254 2026-12-15 savi edited orders465 and game
-c9fd3661 2026-12-15 savi edited mistakes196 and design
-2a6453d0 2026-12-15 savi edited game
-060cd738 2026-12-15 savi edited orders465
-1ec62ffc 2026-12-15 savi edited parents462 and progress458
-93e15b22 2026-12-15 savi edited organ464
-dbfc29bb 2026-12-15 savi edited mistakes196 and design
-79c05919 2026-12-15 savi edited organ464, brood2531 and game
-3e2aebeb 2026-12-15 savi edited parents462 and progress458
-90d6c11b 2026-12-15 savi edited mistakes196 and design
-fe40d521 2026-12-15 savi edited swarm463 and game
-0aed2653 2026-12-15 savi edited parents462 and progress458
-ce475405 2026-12-15 savi edited parent462
-e5739fb4 2026-12-15 savi edited parents462
-84bbec57 2026-12-15 savi edited progress458
-66a77141 2026-12-15 savi edited mistakes196 and design
-d4af3adb 2026-12-15 savi edited chaos461 and game
-f433f75b 2026-12-15 savi edited plates455 and progress458
-75a5c42c 2026-12-15 savi edited plates455
-1b8d1b17 2026-12-15 savi edited convoy460
-64dc1930 2026-12-15 savi edited progress458
-cc7cbf46 2026-12-15 savi edited restart459
-230797b4 2026-12-15 savi edited restart459
-a80a13e1 2026-12-15 savi edited plates455 and progress458
-0b85043c 2026-12-15 savi edited plates455 and progress458
-9f9865f9 2026-12-15 savi edited rank458
-c16b2007 2026-12-15 savi edited rank458
-abb2217d 2026-12-15 savi edited mind457
-c8712ff4 2026-12-15 savi edited mistakes196, plates455 and design
-f406045e 2026-12-15 savi edited mind457 and game
-412a777a 2026-12-15 savi edited geometry457
-4d071576 2026-12-15 savi edited node456
-eb1794df 2026-12-15 savi edited mistakes196 and design
-25d9ce22 2026-12-15 savi edited alien240, allied343, limits253, locks249, node456 and game
-39428277 2026-12-15 savi edited mistakes196, plates455 and design
-df89f638 2026-12-15 savi edited flag455
-a3934d73 2026-12-15 savi edited flag455 and game
-0f99c347 2026-12-15 platform edited architecture
-270a8fbf 2026-12-15 savi edited receipt445
-15f01056 2026-12-15 savi edited bridge178, mistakes196, named443, design and game
-59ae533f 2026-12-15 savi edited score159
-08b94fd9 2026-12-15 savi edited priority452 and receipt445
-87a58638 2026-12-15 savi edited field454, mistakes196, design and game
-c04578f5 2026-12-15 savi edited priority452
-23424f5e 2026-12-15 savi edited priority452 and receipt445
-efc95000 2026-12-15 savi edited pools257
-22a7a9c9 2026-12-15 savi edited priority452
-58308fab 2026-12-15 savi edited checklist451
-6741caf3 2026-12-15 savi edited receipt445 and game
-873d3b8e 2026-12-15 savi edited receipt445
-95b2f33a 2026-12-15 savi edited limits253
-fc12bf15 2026-12-15 savi edited alien240, allied343, limits253, locks249, mistakes196, design and game
-8e2bd222 2026-12-15 savi edited receipt445
-836a354f 2026-12-15 savi edited original450
-3a0a0bdd 2026-12-15 savi edited anchors386
-4e7575d1 2026-12-15 savi edited contact449
-5ffd50ea 2026-12-15 savi edited anchors386 and contact449
-606ea050 2026-12-15 savi edited mistakes196 and receipt445
-ccd76479 2026-12-15 savi edited receipt445 and game
-7efe9bf8 2026-12-15 savi edited corsair446
-24f43a0d 2026-12-15 savi edited corsair446, mistakes196, design, fittings253, game, sunweave253 and tube446
-6d8508d3 2026-12-15 savi edited anchors386
-25db6366 2026-12-15 savi edited receipt445
-d4e4543f 2026-12-15 savi edited anchors386
-514d76f5 2026-12-15 savi edited mistakes196, named443, design and game
-11bdfa3d 2026-12-15 savi edited review414
-9d96c3fb 2026-12-15 savi edited anchors386
-8b32951b 2026-12-15 savi edited named443
-ee1b7313 2026-12-15 savi edited named443, biel4, design, flame4, game, sunweave253 and wild4
-192dcf35 2026-12-15 platform edited architecture
-b9aca3f8 2026-12-15 savi edited receipt430
-6bc796b1 2026-12-15 savi edited mistakes196, design and game
-6738cb96 2026-12-15 savi edited point442, design, game, sunweave253 and ulthwe4
-972759f9 2026-12-15 savi edited anchors386 and receipt430
-361c0b44 2026-12-15 savi edited receipt430
-cf22fe46 2026-12-15 savi edited sword441
-9a8cb85b 2026-12-15 savi edited anchors386
-2e801836 2026-12-15 savi Sword of Eldanesh joins Craftworld muster as a single 80-point escort
-27624f67 2026-12-15 savi edited receipt430
-52f691df 2026-12-15 savi edited fit253 and review414
-31ef4594 2026-12-15 savi edited wyrm440, design, fittings253, game, sunweave253, wyrm4 and wyrmKeel440
-90305e57 2026-12-15 savi edited receipt430

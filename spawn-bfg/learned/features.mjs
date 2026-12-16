@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 2
+export const VERSION = 4   // 4: rule-set slots in the global row
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -17,6 +17,19 @@ const ARCS = ['front', 'left', 'right', 'rear']
 const TERRAIN = ['planet', 'moon', 'rocks', 'cloud', 'rift', 'ring']
 export const SCENARIOS = 'iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
 export const MINDS = ['sharp', 'heur']
+// the rule set (game.js rulesKeys): one block of slots per axis, base rules then turn structure. Each block keeps spare
+// slots so a new rule set or mode takes a free slot without changing the input layout; the block's last slot catches
+// anything unlisted. A game saved before rule sets were recorded is XR, standard turns
+export const RULE_AXES = [['b', ['xr'], 8], ['a', ['std', 'bag', 'init', 'adj'], 8]]
+export const RULES_N = RULE_AXES.reduce((n, [, , k]) => n + k, 0)
+function ruleHot(keys) {
+  const o = []
+  for (const [ax, vals, k] of RULE_AXES) {
+    const v = (keys || []).find(x => x.startsWith(ax + ':'))?.slice(ax.length + 1) ?? vals[0], i = vals.indexOf(v), b = Array(k).fill(0)
+    b[i < 0 ? k - 1 : i] = 1; o.push(...b)
+  }
+  return o
+}
 
 const hot = (list, v) => { const o = Array(list.length + 1).fill(0); const i = list.indexOf(v ?? ''); o[i < 0 ? list.length : i] = 1; return o }
 const many = (list, vs) => { const o = Array(list.length + 1).fill(0); for (const v of vs || []) { const i = list.indexOf(v); o[i < 0 ? list.length : i] = 1 } return o }
@@ -56,9 +69,23 @@ export const ENT_N = SHIP_N + 4                           // the widest row (shi
 function pad(row) { while (row.length < ENT_N) row.push(0); return row }
 function blank(type, ours, x, z, yaw) { const r = [type, ours, x / HW, z / HD, Math.sin(yaw), Math.cos(yaw)]; while (r.length < SHIP_N) r.push(0); return r }
 
-// one position of a saved game, from the side about to act: entity rows (at most MAX_ENT), the global row, and labels
+// The recorder totals ships at the END of play. Do not feed future reinforcements to
+// earlier positions. The first snapshot keeps dead/out ships and reserves, too.
+// Pelucidar and Hidden Convoy start without attacker hulls: arrivals (including
+// any before the first snapshot) are not part of the opening fleet.
+export function openingPoints(rec) {
+  const first = rec.snaps[0], points = [0, 0]
+  const rolling = rec.scen === 'pelu' || rec.scen === 'hidden'
+  for (const q of first.ships) {
+    if (q.fixed || (rolling && q.team === first.g.atk)) continue
+    points[q.team] += q.pts ?? rec.fleet[q.id]?.pts ?? 0
+  }
+  return points
+}
+
+// one position of a saved game, from the side about to act: entity rows (MAX_ENT or all surviving ships), the global row, and labels
 export function encode(rec, k) {
-  const snap = rec.snaps[k], p = 1 - snap.after, totalPts = Math.max(1, (rec.pts?.[0] || 0) + (rec.pts?.[1] || 0)), ents = []
+  const snap = rec.snaps[k], p = 1 - snap.after, points = openingPoints(rec), totalPts = Math.max(1, points[0] + points[1]), ents = []
   for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
   for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
   for (const w of snap.waves) { const [x, z] = view(p, w.x, w.z, 0); const r = blank(T_WAVE, w.team === p ? 1 : 0, x, z, 0); r.push((w.n || 1) / 8, 0, 0, 0); ents.push(pad(r)) }
@@ -68,18 +95,18 @@ export function encode(rec, k) {
     const k2 = TERRAIN.indexOf(t.kind); r.push((t.r ?? 0) / 2, (t.a ?? 0) / 2, (t.b ?? 0) / 2, (k2 < 0 ? TERRAIN.length : k2) / TERRAIN.length); ents.push(pad(r))
   }
   const ships = ents.filter(r => r[0] === T_SHIP), rest = ents.filter(r => r[0] !== T_SHIP)
-  const kept = ships.concat(rest).slice(0, MAX_ENT)          // ships first: if a position overflows, markers are dropped
-  const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = rec.pts?.[p] ?? 0, ptsThem = rec.pts?.[1 - p] ?? 0
+  const kept = ships.concat(rest.slice(0, Math.max(0, MAX_ENT - ships.length)))  // soft budget: never truncate a fleet
+  const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = points[p], ptsThem = points[1 - p]
   // bfgMind already in team order
   const mindUs = rec.minds?.[p], mindThem = rec.minds?.[1 - p]
   const glob = [snap.turn / Math.max(1, snap.max), (snap.max - snap.turn) / Math.max(1, snap.max), vpUs / totalPts, vpThem / totalPts, ptsUs / totalPts, ptsThem / totalPts,
-    (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem)]
+    (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem), ...ruleHot(rec.ruleset)]
   const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))
   const final = rec.vp || [0, 0], m = /^SEAT([01]) WINS/.exec(rec.result || '')
   const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1 }   // 0 win, 1 draw, 2 loss
   return { ents: kept, glob, scen, label, overflow: ents.length - kept.length }
 }
-export const GLOB_N = 7 + (MINDS.length + 1) * 2
+export const GLOB_N = 7 + (MINDS.length + 1) * 2 + RULES_N
 
 // pair relations for the attention bias, from the GEO columns only. pairs.py computes the same in the trainer
 // (storing them would cost 64 x 64 rows per position); test_parity checks the two agree

@@ -7,11 +7,11 @@ Sheet 190 · Grid sketch
 - Initiative L32: FIRST TURN Once all Ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or the second turn. 
 - Objective L39: Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total wins.
 
-## 10005 · [Chance Encounter (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-chance-encounter.md)
-Sheet 186 · Grid sketch
-- Deployment L4: Extraction notes: OCR text layer; the matrix table and four set-up maps were read from the page images. Spelling made British. Art cut. The set-up map zone shading (dark grey, white) could not be read as a rule; see Unclear text.
-- Initiative L34: FIRST TURN Once all Ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or the second turn. 
-- Objective L41: The player who completes the most Sub-plots is the winner. If the number of completed Sub-plots is equal then the Game is a draw. If the Sub-plot requires to win the Game to complete it then the player may count it as completed if he scored more Victory Points than his opponent.
+## 10002 · [Fleet Engagement Variant](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fleet-engagement-variant.md)
+Sheet 191 · Archive redraw
+- Deployment L4: Extraction notes: text layer; column order re-assembled and the picket deployment diagram read from the page image. Spelling made British ("ordinance" corrected to "ordnance"). The text layer breaks mid-sentence in the stealth section; the full sentence was read from the page image. Alternate rules for the Fleet Engagement scenario (which the booklet has).
+- Initiative L44: FIRST TURN After deployment both players roll a d6. The player with the highest leadership admiral receives a +1 bonus to this roll. The player with the most escorts receives a +1 bonus, and the player with the fastest ship receives a +1 bonus. The winner of the dice roll may choose whether they go first or second. Re-roll ties. 
+- Objective L51: Both fleets score victory points as normal. To win, a player must get more than 10% of the game size in points than their opponent. E.g. in a 1500 point engagement, you must score over 150 points more than your opponent to win.
 
 ## 10021 · [C1 Protect the Salvage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c1-protect-salvage.md)
 Sheet 22 · Archive redraw
@@ -31,53 +31,17 @@ Sheet 10 · Archive redraw
 - Initiative L53: ## First turn  Each player rolls a d6; high roll chooses to go first or second.
 - Objective L21: Calculate victory points as normal. In addition, each ship that spends one full game turn (i.e. both player turns) within the gravity well of the planet earns a VP bonus equal to the cost of the ship. To gain this bonus, the ship must NOT be on special orders (including "Brace for Impact"), with the exception of "Burn Retros" at any point during that turn. This bonus may only be gained once per sh
 
-## 10037 · [Ahbtospar's Folly (Solblades, scenario five)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md)
-Sheet 116 · Archive redraw
-- Deployment L15: This battle can take place in the Primary Biosphere. Place a medium sized planet on the table as shown on the map (30cm away from a short table edge). The planet has a 5cm thick gas ring at 10cm distance of the planet's edge. Set-up further celestial phenomena according the rulebook or in mutual agreeable fashion.
-- Initiative L22: FIRST TURN The Solblade takes the first turn. 
-- Objective L30: The Tyranid player wins if the Solblade is destroyed.
-
-## 10041 · [The Master Node (Solblades, scenario one)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-master-node.md)
-Sheet 183 · Archive redraw
-- Deployment L15: This battle is most likely to take place in the inner or primary biosphere of a system. Place one medium sized planet in the centre of the table. Determine one of the long table edges to be the sunward side. Furthermore, place D3-1 asteroid fields and D3-1 gas clouds randomly in each 60cm x 60cm quadrant. Alternatively, you may set up the celestial phenomena in a mutually agreeable fashion.
-- Initiative L20: FIRST TURN The Solblade takes the first turn. 
-- Objective L35: The Solblade wins if the drop has been a success. It would be a major victory if the Tyranid fleet failed to reach the feeding threshold.
-
-## 10045 · [Barrage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-barrage.md)
-Sheet 56 · Archive redraw
-- Deployment L57: - Map: the Chaos Deployment Zone is a circle around the planet in the top left corner. Callouts: 10cm at the top left of the planet, a 150cm line along the top towards the right, and a 120cm line running down the left. Kor'vre Nua'ta's Tau Entry Zone is a 20cm strip along the right-hand edge.
-- Initiative L37: First Turn The Tau fleet take the first turn. 
-- Objective L44: The Tau win if the Reliquary Structure has been destroyed (from low orbit) and at least one capital ship survived the battle to salvage destroyed Tau vessels. If no cruiser remains it only counts as a draw. If the Reliquary Structure survives it is a Chaos victory.
-
-## 10049 · [Cat and Mouse](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-cat-and-mouse.md)
-Sheet 59 · Grid sketch
-- Deployment L10: The battle takes place in a region of the system dense in celestial phenomena, in any Battlezone apart from the mercurial zone. Phenomena should be set up in a mutually agreed fashion, but ensure that there are sufficient features for a chase to develop around.
-- Initiative L18: First Turn The Diasporex take the first turn. 
-- Objective L28: The Diasporex win if they can survive until the start of turn 11 with any of their ships intact. If they are wiped out before then, the patrol wins.
-
 ## 10053 · [Tearing the Flanks](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-tearing-flanks.md)
 Sheet 4 · Archive redraw
 - Deployment L12: Set up celestial phenomena in any mutually agreed fashion or use tables prepared by organisers.
 - Initiative L17: FIRST TURN Use an Attack Rating roll to determine who starts the battle. 
 - Objective L24: Standard victory points are earned for ships crippled or destroyed.
 
-## 10057 · [Star Fort Assault](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-star-fort-assault.md)
-Sheet 46 · Archive redraw
-- Deployment L4: Extraction notes: text layer present; the two deployment diagrams were read from the page image. Spelling made British. The art is cut.
-- Initiative L19: FIRST TURN Both players roll a D6. The higher scoring player may choose to go first or second. 
-- Objective L29: Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total wins. A Destroyed Enemy quadrant is worth 200 Victory Points, a Crippled quadrant 100.
-
 ## 10061 · [C4 Neutron Star](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c4-neutron-star.md)
 Sheet 23 · Archive redraw
 - Deployment L4: Extraction notes: text layer; page rendered, and the gravity table and layout were checked against the image (the raw text puts the table cells in a different order). Replacement characters for the "ti" ligature repaired. Page-level tournament rules are on PDF p.2. Overview flavour kept. No Advanced Scenarios revision.
 - Initiative L20: FIRST TURN Once all ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or second action. 
 - Objective L43: Primary Objective: Standard Victory Conditions.
-
-## 10065 · [Down the 'Slot' (First Scenario of the Black Star Express set)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot.md)
-Sheet 68 · Grid sketch
-- Deployment L4: Extraction notes: text layer, no scan errors; column order re-assembled by reading flow. Spelling made British; "Ordinance" corrected to "ordnance" and "Iconclast" to "Iconoclast". Cut: the story fiction and the "Introduction" about Captain Fitch (flavour). The page has no deployment diagram; set-up refers to Armada p.136.
-- Initiative L19: Special Rules: Imperial Ordnance is placed near the Renegade entry point as "contact markers". Four numbered markers are used, with a written note to show which numbers are actual placed Ordnance. These can be placed within attack range of the Renegade force, and replaced with the correct ordnance markers, following the first move of the renegade force. If a marker is visible (not behind a planet 
-- Objective L25: Scoring: This battle is best as a repeat battle, where opponents change sides, and replay the scenario, add together the results, then compare scores. Each ship is normal victory points values, plus, the Iconoclasts are worth an extra 25 points each, on top of the normal 30 points.
 
 ## 10069 · [Death and Glory!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-death-and-glory.md)
 Sheet 66 · Grid sketch
@@ -98,23 +62,11 @@ Sheet 79 · Archive redraw
 - Initiative L19: First Turn Kor'vre Nua'ta has the first turn. 
 - Objective L67: - Image: diagrams/dd-into-darkness.png (PDF p.29, the map at the right of the page below the Victory Points text). The crop starts at the map's top edge line.
 
-## 10081 · [Diversions](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-diversions.md)
-Sheet 67 · Grid sketch
-- Deployment L37: After the end phase both players each remove 2 mighty explosion templates and place them in another location as desired. Following the same guidelines as during set-up.
-- Initiative L33: First Turn Jeremiah Crowe has the first turn. 
-- Objective L51: Jeremiah Crowe wins if he boards the Metis Class Light Combat Cruiser. If it is destroyed, he will salvage it, losing precious time: a draw. If he doesn't succeed: he loses!
-
 ## 10085 · [The Battle of the Cold Passage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-cold-passage.md)
 Sheet 102 · Original scan
 - Deployment L4: Extraction notes: OCR, checked against page image (both pages viewed, including the deployment map). Cut as flavour/commentary: the introduction and background narrative, the "Refighting Historical Battles" essay (it holds no rules except the substitution advice, which is kept in short). The Invincible class experimental rules on the following pages are not part of this scenario and not extracted.
 - Initiative L73: - First turn, game length and victory conditions are not given. Most likely standard rules apply, but the source does not say.
 - Objective L73: - First turn, game length and victory conditions are not given. Most likely standard rules apply, but the source does not say.
-
-## 10089 · [Torpedo Run](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md)
-Sheet 112 · Archive redraw
-- Deployment L4: Extraction notes: OCR, checked against the page images (110 dpi). The set-up diagram was read from the image. Spelling made British (including "recesses", "should", "manages" typos fixed). The Background story is cut as flavour, apart from the opening intro lines. Only the diagram labels are kept.
-- Initiative L66: - First turn and who moves first are not printed.
-- Objective L22: VICTORY CONDITIONS If the lone warship leaves the table on the opposite edge without being crippled, then it is a Decisive victory for him. If the ship is crippled but still manages to escape then it is a Marginal victory. If the lone ship is destroyed or immobilised it is a Decisive victory for his opponent. However if the attacker has lost more than half of his original force it is only a Margin
 
 ## 10093 · [Titan Clash](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-titan-clash.md)
 Sheet 51 · Archive redraw
@@ -129,36 +81,23 @@ Unverified geometry: marker offset 43cm (Eldar), marker offset 34cm (Eldar)
 - Initiative L37: First Turn The Tau fleet takes the first turn. 
 - Objective L43: Victory Conditions If any of the Tau vessels or Eldar vessel is destroyed the game is lost to them. If all Tyranids have been destroyed it is a Tau victory. 
 
-## 10106 · [Chapter Six, Abandon All Hope](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-abandon.md)
-Sheet 147 · Grid sketch
-Unverified geometry: zone size 30cm (60), zone width 30cm, zone width 30cm, zone size 30cm, zone offset 30cm, zone offset 30cm
-- Deployment L37: The set-up is done like Map A in the Fleet Engagement scenario from the rulebook. The Tau are deployed in the white box.
-- Initiative L39: First Turn The Tau fleet takes the first turn. 
-- Objective L85: - The mine launch range is given as within 10cm of both squadrons (Special Rules) and within 15cm of the Kraken Group (Victory Conditions). Which applies?
+## 10102 · [B3 An Unexpected Encounter](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md)
+Sheet 199 · Archive redraw
+- Deployment L4: Extraction notes: text layer (ligature "ti" appears as a replacement character in the raw text and was repaired); two-column order reassembled and every table checked against the rendered page image. Page-level tournament rules are on PDF p.2. No flavour cut.
+- Initiative L59: ## First turn  Each player rolls 1d6; the highest chooses whether to go first or second.
+- Objective L5: Cross-reference: revised in BFG Advanced Scenarios, PDF p.7, "An Unexpected Encounter" (see adv-unexpected-encounter.md). Differences visible on the page: Advanced uses six identical square tiles tied to a player (3 per player), a Mandeville Point rule (base contact with one outer edge, aimed perpendicularly), reinforcements on turns 2 and 3 into random tiles, a Foothold rule and Battle Point obje
+
+## 10103 · [C2 Brace for Impact](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c2-brace-for-impact.md)
+Sheet 200 · Archive redraw
+- Deployment L4: Extraction notes: text layer; page rendered and section order checked against the image. Replacement characters for the "ti" ligature repaired. Page-level tournament rules are on PDF p.2. Mission overview flavour kept.
+- Initiative L24: FIRST TURN Once all ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or second action. 
+- Objective L28: Primary Objective: Standard Victory Conditions.
 
 ## 10111 · [Chapter Four, Spirit Within, Spirit Without](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-spirit.md)
 Sheet 139 · Grid sketch
 - Deployment L73: - "Stationed as if in low orbit": the exact low orbit rule and the ship's placement are not given.
 - Initiative L29: The Tau fleet takes the first turn. Nua'ta may enter from any table edge on turn 1.
 - Objective L37: Victory Conditions If the Tau vessel is destroyed the game is lost to them. If all Orks have been destroyed it is a major Tau victory. 
-
-## 10116 · [Silent Strike](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-silent-strike.md)
-Sheet 93 · Archive redraw
-- Deployment L14: 500 points of the fleet is deployed in the patrol zone.
-- Initiative L22: First Turn The Tau fleet take the first turn. 
-- Objective L35: The Imperial Navy wins if they protect the depots.
-
-## 10121 · [Gunnery Practice](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md)
-Sheet 31 · Archive redraw
-- Deployment L14: SET-UP You are playing on a table around 120cm * 120cm square. Nominate the asteroids' entry edge and divide it into 10 equal entry zones. Place your cruiser in the middle of the table and determine its facing by rolling a scatter dice. 
-- Initiative L39: ## First turn  Not stated (solo scenario).
-- Objective L58: Win if the cruiser is on the table and undamaged at the end of turn 6 and at least one asteroid has been destroyed.
-
-## 10126 · [Who Goes There?](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-who-goes-there.md)
-Sheet 114 · Archive redraw
-- Deployment L30: - Fig. 1: table outline 180cm by 120cm with "Imperial deployment on baseline" along the left short edge; a large planet and a small planet in the left-centre area; asteroid fields at the right (rear) end, in a group top right and a group lower right-centre; dimension marks "80 cm" and "60 cm" along the top, and "120cm" on the right side.
-- Initiative L67: - First turn, game length, and the Ork player's force composition are not given.
-- Objective L48: ## Victory conditions  Victory is achieved by the Imperials with the destruction of the Hulk.
 
 ## 10131 · [Minor Engagement](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-minor-engagement.md)
 Sheet 34 · Archive redraw
@@ -190,50 +129,11 @@ Sheet 47 · Archive redraw
 - Initiative L29: Gravity Pull: at the beginning of each Game Turn, roll xD6, where x is the number of the current Game Turn (first turn included). All ships are pulled that distance in cm perpendicularly towards the Black Hole edge.
 - Objective L34: Score Victory Points as normal. The following Secondary Objectives can be completed for bonus Battle Points.
 
-## 10156 · [The Haven (Eldar Haven, scenario two)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven.md)
-Sheet 181 · Grid sketch
-Unverified geometry: ring radius 45cm
-- Deployment L25: Any surviving Eldar ships from scenario one may be set up anywhere in the inner clearing and they and the Haven may have any CAP deployed.
-- Initiative L24: The uncrippled searchers ships can be placed at any point outside the ring on any facing and their first move is the move into the field starting with leadership tests for collision damage!!
-- Objective L28: The searchers win if they destroy the Haven or force it to disengage. The Eldar have a minor victory if they prevent this.
-
-## 10161 · [Chapter Two, Mission Two (Awakening in the Labyrinth)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m2.md)
-Sheet 152 · Grid sketch
-Unverified geometry: marker offset 40cm (Planet), marker offset 40cm (Planet), ring radius 30cm, marker offset 58cm (Tau), marker offset 58cm (Tau)
-- Deployment L20: ## Battlezone and set-up  - 120cm x 120cm, Outer Biosphere. A medium planet in one quarter of the table with an asteroid ring 5cm wide at 25cm distance around the planet. No other celestial phenomena.
-- Initiative L10: Place the three Castellans in the middle of the table, just outside the asteroid ring facing the Necron edge. Tas'ka has first turn.
-- Objective L39: ## Victory conditions  Endtime: One Castellan needs to escape from a table edge.
-
-## 10166 · [Chapter Nine, Mission Nine (Cruiser Clash)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m9.md)
-Sheet 140 · Grid sketch
-Unverified geometry: zone offset 45cm (I), zone offset 45cm (I), zone offset 45cm (II), zone offset 45cm (II)
-- Deployment L9: This engagement takes place in the Outer Reaches on a 180cm x 120cm table. Place an asteroid field of 20cm by 30cm in a corner, this is the Distant Darkness deployment zone. Place other celestial phenomena as you wish but there are no planets on the table.
-- Initiative L42: ## First turn  Per the standard Cruiser Clash.
-- Objective L54: ## Victory conditions  Endtime: The Empire fleet must successfully board (thus win) three vessels of the Distant Darkness fleet, including two Capital ships.
-
 ## 10171 · [C6 Hide n' Seek](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c6-hide-seek.md)
 Sheet 25 · Archive redraw
 - Deployment L4: Extraction notes: text layer; replacement characters for the "ti" ligature repaired; page image checked 2026-12-11 against the text layer. Page-level tournament rules are on PDF p.2. Overview flavour kept. The header prints "Mission 2" for this C6 mission (C3 and C5 also print "Mission 2"); kept as a note. No Advanced Scenarios revision.
 - Initiative L28: FIRST TURN Once all ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or second action. 
 - Objective L32: Primary Objective: Standard Victory Conditions.
-
-## 10176 · [Corribra: Mission IV, Destroy the Gork's Pay!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md)
-Sheet 157 · Grid sketch
-- Deployment L13: Set-Up: The Imperial fleet sets up anywhere within 30cm of its table edge. The Gork's Pay is not placed on the table at the start of the game. If any Imperial ship is within 15cm of the asteroid field at the end of any Imperial turn, the Ork player may place the Gork's Pay anywhere within the asteroid field, on any heading and immediately take his turn. Gutztoof knows this asteroid field like he k
-- Initiative L14: First Turn: The Imperial player goes first.
-- Objective L16: Victory Conditions: If the Imperials manage to destroy the Gork's Pay, then Captain Leigh has fulfilled all his orders and may return in triumph to the Corribra Sector. If the Gork's Pay manages to destroy or drive back the entire Imperial fleet, then surely he is destined for great things. Orks will come from light years to gather under his banner and the Imperials have a very real danger of watc
-
-## 10181 · [Starblade VI: Unravelling Visions](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-6-unravelling.md)
-Sheet 174 · Grid sketch
-- Deployment L9: 180cm x 120cm. Generate celestial phenomena as usual but place at least one asteroid field within 20cm of the Eldar deployment zone, positioned between the Eldar and the Tau Orbital City.
-- Initiative L18: First Turn The Eldar take first turn. 
-- Objective L24: Victory Conditions The Eldar must make a successful hit and run attack (assault boats may be used as well) on the Rogue Trader's cruiser to capture its captain. Then they must leave the board from any table edge. 
-
-## 10186 · [Incident at Kravertus II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-kravertus.md)
-Sheet 78 · Archive redraw
-- Deployment L18: The battle took place in the outer reaches near Kravertus II (medium planet, no moons, one asteroid belt). Roll on the outer reaches generator to determine celestial phenomena on the table (re-roll if a planet is generated). Place an Imperial ship (Arbitrum) 60cm from the planet and the Imperial orbital station in orbit. The Chaos player determines one point within 20cm of the Arbitrum and moves i
-- Initiative L21: Chaos player has the first turn. In the first turn no ship may use special orders other than BFI.
-- Objective L78: ## Victory conditions  Add the points listed under Verbatim text and compare with the table: 0 or less Imperial major victory; 1 Imperial minor victory; 2 Draw; 3 Chaos minor victory; 4 or more Chaos major victory.
 
 ## 10201 · [The Eldar Enter the War](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-eldar-enter.md)
 Sheet 180 · Grid sketch
@@ -241,6 +141,13 @@ Unverified geometry: zone size 30cm (I), zone offset 45cm (I), zone offset 45cm 
 - Deployment L24: ## Battlezone and set-up  None printed; follows the rulebook's Cruiser Clash scenario. No diagram.
 - Initiative L28: ## First turn  None printed.
 - Objective L42: No scenario victory conditions are printed. Campaign result: if Chaos wins, no change to the campaign; if the Eldar win, the Chaos player loses 200 points from his force in Escalation.
+
+## 10202 · [Escalating Engagement (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-escalating-engagement.md)
+Sheet 188 · Grid sketch
+Unverified geometry: marker offset 4cm (1), marker offset 4cm (2–3), marker offset 4cm (4–5), marker offset 4cm (6)
+- Deployment L15: At the start of Battle, each player has only one division on the tabletop: the others arrive as reinforcements later. Each player randomly chooses one Contact Marker for their starting force. Roll to see who places their marker first. A marker may be placed anywhere on the table that is not within 30cm of a table edge or within 60cm of an Enemy marker. Once both markers have been placed, deploy th
+- Initiative L17: FIRST TURN Once all Ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or second turn. 
+- Objective L33: Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total at the end of the Battle wins.
 
 ## 10206 · [Escalation](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-escalation.md)
 Sheet 160 · Grid sketch
@@ -260,18 +167,6 @@ Sheet 210 · Reference tree
 - Deployment L10: Somewhere in the Belis Corona sub-sector the Chaos fleet has taken possession of a vast Space Hulk. Containing a trove of ship hulls, some dating back to before the Great Heresy, it has enabled the Chaos forces to retrofit various pieces of archaeotech to their ships. Adjacent to the vast orbital shipyards of Belis Corona are fields of decommissioned or derelict ships. While many of these are rapi
 - Initiative L29: ## First turn  Not applicable.
 - Objective L14: As Chaos will be calling in any xenos alliances they can to take such a vital system, Chaos can petition for Dark Eldar reinforcements with a D6 at the end of each battle if they get an Appeal result of Other (5+) provided the player has the appropriate models. Any roll of 3+ results in up to D6x75 points of reinforcements. Note that though Chaos can get more reinforcements than Imperial can under
-
-## 10221 · [They Come Only to Murder](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-murder.md)
-Sheet 9 · Distance study
-- Deployment L15: The defender deploys his fleet first. Before deploying he must declare how ships will be squadroned, and then roll 1 dice for each ship or squadron to determine where it can be set up and its state of readiness.
-- Initiative L20: 4-5: The ship may be placed anywhere within 60cm of the planet. The ship suffers a -1 penalty to its leadership during the first turn due to its low state of readiness.
-- Objective L29: The Dark Eldar player may make Hit & Run attacks against the planet, or any planetary defences, exactly as if they were ships. Each successful Hit & Run on such an object causes no damage, but nets the Dark Eldar an additional +50 victory points.
-
-## 10226 · [Cadian Line](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m05-cadian-line.md)
-Sheet 3 · Archive redraw
-- Deployment L4: Extraction notes: OCR, checked against page image including the deployment map. Background story and the pilgrimage quotation cut as flavour. The ordering of the Chaos fleet and the first column on printed p.14 had to be re-read from the image. British spelling.
-- Initiative L98: - Table size and first turn are not stated.
-- Objective L41: VICTORY CONDITIONS If 75-100% of the Chaos ships escape then it is a Chaos major victory. If 50-74% (rounding down) of the Chaos ships escape then it is a Chaos minor victory.
 
 ## 10231 · [Ahriman's Arrival](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m06-ahriman.md)
 Sheet 117 · Archive redraw
@@ -315,30 +210,11 @@ Sheet 15 · Archive redraw
 - Initiative L50: ## First turn  Each player rolls a die; the highest chooses to go first or second.
 - Objective L35: Score Victory Points as normal. The following Secondary Objectives can be completed for bonus Battle Points.
 
-## 10271 · [Chapter Ten, Mission Ten (For the Greater Good)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m10.md)
-Sheet 149 · Grid sketch
-- Deployment L39: - Pre-set damage and orders as listed in the set-up.
-- Initiative L33: ## First turn  Not stated.
-- Objective L46: ## Victory conditions  Endtime: The Empire fleet must successfully destroy Ly'tan. The heroes must survive the battle and try to rescue Ly'tan.
-
 ## 10276 · [Chapter Seven, Mission Seven](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m7.md)
 Sheet 145 · Grid sketch
 - Deployment L10: Deploy the 5 Tau Protectors phase II, in a wing formation, each one commanded by one of our heroes, 60cm away from a short table edge facing the other short table edge.
 - Initiative L12: Two Necron Scythes, two Shrouds, three Jackals and three dirges enter the board on turn one from the sunward table edge, no closer then 80cm to the Tau fleet. Necron leadership is determined per rulebook. The Necrons have first turn.
 - Objective L43: ## Victory conditions  Endtime: All 5 Protectors must survive and eliminate all Necron vessels.
-
-## 10406 · [The Corpse](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-the-corpse.md)
-Sheet 49 · Grid sketch
-- Deployment L18: Players set up opposite each other along the long table edge. Deployment zones are no further than 20cm from the table edge.
-- Initiative L20: First Turn Players roll off to determine who places first, players then alternate placing a ship. 
-- Objective L26: In the shooting phase you may elect to fire pods of harvest squads at the corpse instead of shooting. When within 10cm of the corpse Roll 1D6: this is the number of squads you have successfully launched at the corpse. For each squad successfully landed you gain 20 victory points and subsequently for each full turn they are on the corpse until they are killed or extracted; if they are extracted you
-
-## 10411 · [The Fate of the Abhorrence](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md)
-Sheet 107 · Grid sketch
-Unverified geometry: zone depth 8cm (Planet)
-- Deployment L4: The scenario is the second part of the battle (the attempted recovery of the Abhorrence) under the heading "Replaying the Battle", with the "Forces", "Set Up" and "Special Rules" headings following it.
-- Initiative L14: Set Up: The battle takes place completely in low orbit. For the Imperials, the Crown of Steel, Gothic cruiser, Lunar cruiser, and Swords set up on the battlefield. The rest enter from any of the three table edges on turn five. The Eldar get the first turn.
-- Objective L24: Abhorrence: Desolator battleship (the objective).
 
 ## 10416 · [Deadline (BFG half)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-deadline.md)
 Sheet 64 · Reference tree
@@ -372,13 +248,6 @@ Unverified geometry: marker offset 24cm (Planet), marker offset 22cm (Planet), m
 - Deployment L4: Extraction notes: text layer, no scan errors. The fiction on pages 6-7 is cut as flavour. No map or diagram is printed; set-up is given in words only.
 - Initiative L11: The Lar'shi'vre Ry'zon assisted by one Castellan Class escorts is deployed in the center of the table facing any direction. Place two Barracuda's launched from the Ry'zon within 20cm. The Ry'zon has one blastmarker in contact. It takes the first turn fully reloaded but has its port weaponry damaged. The Castellan is fully reloaded as well.
 - Objective L46: ## Victory conditions  Endtime: Both Ry'zon and L'ikei must survive and destroy both Lar'shi class vessels.
-
-## 10521 · [Chapter Three, Mission Three (The Truth of Scheming)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m3.md)
-Sheet 150 · Grid sketch
-Unverified geometry: marker offset 40cm (Dock), marker offset 57cm (I), marker offset 40cm (I), marker offset 57cm (II), marker offset 40cm (II)
-- Deployment L22: ## Battlezone and set-up  - 120cm x 120cm, "the Reaches" (as printed). A medium planet in the centre; no other celestial phenomena.
-- Initiative L11: Place the Mantis Emissary on any table edge. L'ikei has the first turn.
-- Objective L43: ## Victory conditions  Endtime: L'ikei must manoeuvre the Mantis, decloaked, into base contact with the Orbital Dockyard for one full turn, then depart without the Dockyard being destroyed.
 
 ## 10526 · [The Liberation of Phillipa II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-liberation.md)
 Sheet 182 · Grid sketch
@@ -437,6 +306,12 @@ Sheet 14 · Archive redraw
 - Initiative L17: FIRST TURN Both sides roll a dice (Attackers add +1 to the result). The side with the highest score may choose whether to go first or second. 
 - Objective L4: Extraction notes: text layer, two columns checked against the page image. Spelling made British, typos fixed ("GGenerate", "purporses", "rembember"). Italic introduction cut as flavour. The Game Length heading repeats the Victory Conditions text in the source; both are given.
 
+## 30002 · [Torpedo Run](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md)
+Sheet 112 · Archive redraw
+- Deployment L4: Extraction notes: OCR, checked against the page images (110 dpi). The set-up diagram was read from the image. Spelling made British (including "recesses", "should", "manages" typos fixed). The Background story is cut as flavour, apart from the opening intro lines. Only the diagram labels are kept.
+- Initiative L66: - First turn and who moves first are not printed.
+- Objective L22: VICTORY CONDITIONS If the lone warship leaves the table on the opposite edge without being crippled, then it is a Decisive victory for him. If the ship is crippled but still manages to escape then it is a Marginal victory. If the lone ship is destroyed or immobilised it is a Decisive victory for his opponent. However if the attacker has lost more than half of his original force it is only a Margin
+
 ## 30006 · [Blockade Run (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-blockade-run.md)
 Sheet 185 · Grid sketch
 - Deployment L16: Divide the table lengthways into thirds, as shown. The Defender then sets up his Fleet. Roll a D6 for each blockading Ship or Squadron to determine which third of the table it is deployed in. Blockading Ships may start facing in any direction, but may not be placed within 60cm of the Attacker's table edge. The Attacker then sets up his force within 15cm of his table edge.
@@ -486,6 +361,13 @@ Sheet 74 · Grid sketch
 - Initiative L25: Imperial ships move first, entering the table on turn one, from the short table edge nearest the gas planet.
 - Objective L23: The Imperial force is supposed to destroy the pirate presence, not knowing how big that force is. Standard Victory Points are used. Only destroyed and crippled vessels count, escaped vessels do not count for either side. The game continues until one side is totally destroyed, or has exited the table.
 
+## 30102 · [Chapter Two, Mission Two (Awakening in the Labyrinth)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m2.md)
+Sheet 152 · Grid sketch
+Unverified geometry: marker offset 40cm (Planet), marker offset 40cm (Planet), ring radius 30cm, marker offset 58cm (Tau), marker offset 58cm (Tau)
+- Deployment L20: ## Battlezone and set-up  - 120cm x 120cm, Outer Biosphere. A medium planet in one quarter of the table with an asteroid ring 5cm wide at 25cm distance around the planet. No other celestial phenomena.
+- Initiative L10: Place the three Castellans in the middle of the table, just outside the asteroid ring facing the Necron edge. Tas'ka has first turn.
+- Objective L39: ## Victory conditions  Endtime: One Castellan needs to escape from a table edge.
+
 ## 30106 · [Chapter Nine, Sub-Mission Nine (Garit's escape)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-sub9.md)
 Sheet 141 · Grid sketch
 - Deployment L35: - The Empire Tau player rolls a D3 at the start of each movement phase; that many Barracudas show up from a randomly decided table edge other than the asteroid field edge.
@@ -503,6 +385,12 @@ Sheet 163 · Archive redraw
 - Deployment L15: This battle can take place in any Battlezone. Setup the celestial phenomena per rulebook. Alternatively, you may set up the celestial phenomena in a mutually agreeable fashion.
 - Initiative L21: FIRST TURN The Tyranid fleet takes the first turn. 
 - Objective L35: The Tyranid fleet wins if it manages to escape the shockwave with at least 50% of its fleet value.
+
+## 30202 · [Cadian Line](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m05-cadian-line.md)
+Sheet 3 · Archive redraw
+- Deployment L4: Extraction notes: OCR, checked against page image including the deployment map. Background story and the pilgrimage quotation cut as flavour. The ordering of the Chaos fleet and the first column on printed p.14 had to be re-read from the image. British spelling.
+- Initiative L98: - Table size and first turn are not stated.
+- Objective L41: VICTORY CONDITIONS If 75-100% of the Chaos ships escape then it is a Chaos major victory. If 50-74% (rounding down) of the Chaos ships escape then it is a Chaos minor victory.
 
 ## 30206 · [Do not falter! (Solblades, scenario six)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-do-not-falter.md)
 Sheet 159 · Archive redraw
@@ -543,9 +431,20 @@ Unverified geometry: marker offset 0cm (I), marker offset 0cm (I), marker offset
 - Initiative L40: The Imperial player moves first (the Orks enter following the first Imperial turn).
 - Objective L24: Imperial force begins 20cm into the table, measured from a short table edge. Ork forces enter from the opposite short table edge, from either corner of the table, following the first Imperial turn. The Ork mission is to attack and destroy all cargo ships. Imperial player gets double victory points for each cargo ship to leave the opposite game table edge. Each cargo ship has a value of 35 points. 
 
+## 40004 · [Raiders (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-raiders.md)
+Sheet 193 · Grid sketch
+- Deployment L13: Set up the table in a mutually agreed fashion or do it randomly using the Battlezone Generator.
+- Initiative L31: The Attacker takes the first turn and moves his Fleet on from one table edge.
+- Objective L47: VICTORY CONDITIONS The Attacker must Destroy the Transports so that the Real Capacity of Destroyed Transports is more than half of the Target Capacity. Due to the random nature of this Scenario it's possible to roll Real Capacity so low that victory is unachievable, in that case the Attacker has to destroy every Transport to win. 
+
+## 40005 · [Down the 'Slot' (First Scenario of the Black Star Express set)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot.md)
+Sheet 68 · Grid sketch
+- Deployment L4: Extraction notes: text layer, no scan errors; column order re-assembled by reading flow. Spelling made British; "Ordinance" corrected to "ordnance" and "Iconclast" to "Iconoclast". Cut: the story fiction and the "Introduction" about Captain Fitch (flavour). The page has no deployment diagram; set-up refers to Armada p.136.
+- Initiative L19: Special Rules: Imperial Ordnance is placed near the Renegade entry point as "contact markers". Four numbered markers are used, with a written note to show which numbers are actual placed Ordnance. These can be placed within attack range of the Renegade force, and replaced with the correct ordnance markers, following the first move of the renegade force. If a marker is visible (not behind a planet 
+- Objective L25: Scoring: This battle is best as a repeat battle, where opponents change sides, and replay the scenario, add together the results, then compare scores. Each ship is normal victory points values, plus, the Iconoclasts are worth an extra 25 points each, on top of the normal 30 points.
+
 ## 40006 · [Convoy (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-convoy.md)
 Sheet 187 · Grid sketch
-Unverified geometry: marker offset 5cm (1–3), marker offset 5cm (4–6)
 - Deployment L22: The convoy could be attacked near a planet, or out in deep space, so set up Celestial Phenomena in any mutually agreed fashion or do it randomly using the Battlezone Generator.
 - Initiative L32: The convoy player takes the first turn. The convoy moves onto the table from the point indicated. Any Ships which do not enter the table on the first turn must move on in the second convoy player's turn. Any convoy Ships which fail to enter play on the second turn are considered to be lost in the warp and do not take part in the game. If by any circumstance no Transports managed to enter play then
 - Objective L52: VICTORY CONDITIONS The success or failure of the convoy depends on the number of Transports which get through. Only Transports which cross the board and move off the opposite short table edge count for victory purposes. 
@@ -584,7 +483,7 @@ Sheet 168 · Grid sketch
 
 ## 40111 · [Convoy Run Variants (with Eldar rules and variant convoy ships)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-convoy-variants.md)
 Sheet 207 · Grid sketch
-Unverified geometry: zone offset 45cm (Convoy), marker offset 5cm (1–3), marker offset 5cm (4–6)
+Unverified geometry: zone offset 45cm (Convoy entry)
 - Deployment L49: As an "attacker" in the Convoy scenario Eldar do not have any Capital Ship up to 200 points. Therefore we allowed them to deploy Shadow Cruiser (210 pts), but after some battles we recognised this ship to be too powerful for this scenario (it - she - is able to destroy 2-3 transport/escort ships in a single turn). Now we allow Eldar players to deploy our "approved" Light/Heavy Cruisers, the one be
 - Initiative L108: ## First turn  None printed.
 - Objective L56: - these Eldar transports are hard-to-catch, and considering their "cargo" is significantly more valuable (Eldar are especially low on Crew/Troops), then we have decided to change victory conditions to:
@@ -619,11 +518,23 @@ Sheet 7 · Archive redraw
 - Initiative L25: The attackers move onto the table from any table edge of their choice in the first turn.
 - Objective L96: - Image: diagrams/m04-treasure-fleet.png (BFG Magazine 4, PDF page 9, printed p.7, top of the left column area, above "Victory Conditions"). No caption or legend printed.
 
+## 40202 · [Commerce Raiders](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/commerce-raiders.md)
+Sheet 184 · Archive redraw
+- Deployment L4: Extraction notes: text layer, no scan errors. Spelling made British. The deployment diagram is on PDF page 31 and was read from the page image.
+- Initiative L29: First Turn The attacker takes the first turn. 
+- Objective L19: Vessels capable of carrying cargo in the defending fleet selected as part of the main fleet list (for example Rogue Trader transports) do not count as transports for the purpose of victory points, only as normal members of the defending fleet. The defending fleet may take Q-ships and deploy them with the rest of the convoy, and fleets which can select cargo-carrying ships as part of their normal f
+
 ## 40206 · [Convoy Battle](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-convoy-battle.md)
 Sheet 62 · Archive redraw
 - Deployment L4: Extraction notes: text layer; the page has a multi-column layout read in order from the page image, and the deployment map on PDF p.29 was read from the image. Spelling made British. Cut as flavour: the italic intro paragraph, the four survival-outcome narrative sentences (the survival bands are kept), the closing "The Emperor protects" lines. "oints" read as "points"; "1,5" is as printed.
 - Initiative L19: First turn Each player rolls a dice and the player with the higher score may choose whether to go first or second. 
 - Objective L23: Some attacking ships are kept in reserve at a distance, hoping to hunt down any fleeing transports that have disengaged and split away. Knowing that their best chances for survival lie in maintaining formation, not even the captains of the Navis Mercantilis will disengage from this battle unless forced. To represent this, the transports in the Imperial convoy may only disengage if they have been c
+
+## 50002 · [Star Fort Assault](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-star-fort-assault.md)
+Sheet 46 · Archive redraw
+- Deployment L4: Extraction notes: text layer present; the two deployment diagrams were read from the page image. Spelling made British. The art is cut.
+- Initiative L19: FIRST TURN Both players roll a D6. The higher scoring player may choose to go first or second. 
+- Objective L29: Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total wins. A Destroyed Enemy quadrant is worth 200 Victory Points, a Crippled quadrant 100.
 
 ## 50011 · [Darkening Technology Raid](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-darkening-technology-raid.md)
 Sheet 28 · Grid sketch
@@ -643,12 +554,6 @@ Unverified geometry: marker offset 50cm (I), marker offset 37cm (I), marker offs
 - Deployment L15: The raiders' forces are chosen from the appropriate fleet list, again at least half of the raiders' points must be spent on escort ships, and no battleships may be included. Once the raider has chosen his forces, he splits them into two groups and numbers them 1 and 2. One of these groups is in dock at the base and the other is out guarding the base or quietly slipping back to it after a raid. In 
 - Initiative L27: FIRST TURN The hunting player gets the first turn. 
 - Objective L45: The hunters and raiders score standard victory points for destroying and crippling ships, but the hunter receives no victory points for raider ships that disengage. Instead the hunter scores bonus VPs equal to the points value of any of his ships which are in low orbit over the raiders' planetoid at the end of the game (they can quickly land and capture the raiders' base). The raiding player score
-
-## 50031 · [Raiders (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-raiders.md)
-Sheet 193 · Grid sketch
-- Deployment L13: Set up the table in a mutually agreed fashion or do it randomly using the Battlezone Generator.
-- Initiative L31: The Attacker takes the first turn and moves his Fleet on from one table edge.
-- Objective L47: VICTORY CONDITIONS The Attacker must Destroy the Transports so that the Real Capacity of Destroyed Transports is more than half of the Target Capacity. Due to the random nature of this Scenario it's possible to roll Real Capacity so low that victory is unachievable, in that case the Attacker has to destroy every Transport to win. 
 
 ## 50036 · [Defensive Ring](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-defensive-ring.md)
 Sheet 29 · Grid sketch
@@ -681,6 +586,19 @@ Unverified geometry: marker offset 70cm (Base)
 - Initiative L16: Entry points: For the second scenario, the Imperial force enters first, from one short table edge, racing for the planet. The Ork player rolls 1D6, where a 5+ means that the Ork fleet enters on one long table edge, selected before the first move. (both players write down their choice, keeping it unknown to their opponent until used) If unsuccessful, the Ork player attempts on turn two, where a 1D6
 - Objective L18: Scoring the scenarios: All the planetary installations and ships have victory points equal to points cost. If the Orks fail to destroy any planetary installations, or orbital platforms, then the Imperial player receives a bonus equal to the points cost of the installation, in addition to any points earned for destroying and crippling enemy ships.
 
+## 50102 · [Silent Strike](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-silent-strike.md)
+Sheet 93 · Archive redraw
+- Deployment L14: 500 points of the fleet is deployed in the patrol zone.
+- Initiative L22: First Turn The Tau fleet take the first turn. 
+- Objective L35: The Imperial Navy wins if they protect the depots.
+
+## 50103 · [The Haven (Eldar Haven, scenario two)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven.md)
+Sheet 181 · Grid sketch
+Unverified geometry: ring radius 45cm
+- Deployment L25: Any surviving Eldar ships from scenario one may be set up anywhere in the inner clearing and they and the Haven may have any CAP deployed.
+- Initiative L24: The uncrippled searchers ships can be placed at any point outside the ring on any facing and their first move is the move into the field starting with leadership tests for collision damage!!
+- Objective L28: The searchers win if they destroy the Haven or force it to disengage. The Eldar have a minor victory if they prevent this.
+
 ## 50106 · [Ork Twin Raids One](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-1.md)
 Sheet 81 · Grid sketch
 Unverified geometry: marker offset 38cm (World), marker offset 70cm (Port)
@@ -700,11 +618,11 @@ Sheet 202 · Archive redraw
 - Initiative L33: The Attacker goes first and rolls a D6 to see which Contact Marker is used to bring his whole Fleet. Ships moving out of the Contact Marker may be facing any direction desired.
 - Objective L38: The Game lasts for 6 turns or until victory conditions are met or the Attacker Disengages.
 
-## 50206 · [Commerce Raiders](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/commerce-raiders.md)
-Sheet 184 · Archive redraw
-- Deployment L4: Extraction notes: text layer, no scan errors. Spelling made British. The deployment diagram is on PDF page 31 and was read from the page image.
-- Initiative L29: First Turn The attacker takes the first turn. 
-- Objective L19: Vessels capable of carrying cargo in the defending fleet selected as part of the main fleet list (for example Rogue Trader transports) do not count as transports for the purpose of victory points, only as normal members of the defending fleet. The defending fleet may take Q-ships and deploy them with the rest of the convoy, and fleets which can select cargo-carrying ships as part of their normal f
+## 50202 · [They Come Only to Murder](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-murder.md)
+Sheet 9 · Distance study
+- Deployment L15: The defender deploys his fleet first. Before deploying he must declare how ships will be squadroned, and then roll 1 dice for each ship or squadron to determine where it can be set up and its state of readiness.
+- Initiative L20: 4-5: The ship may be placed anywhere within 60cm of the planet. The ship suffers a -1 penalty to its leadership during the first turn due to its low state of readiness.
+- Objective L29: The Dark Eldar player may make Hit & Run attacks against the planet, or any planetary defences, exactly as if they were ships. Each successful Hit & Run on such an object causes no damage, but nets the Dark Eldar an additional +50 victory points.
 
 ## 50401 · [Battle 3: Liberation of Centris (Elaysion)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-3-centris.md)
 Sheet 128 · Sector
@@ -736,6 +654,24 @@ Sheet 148 · Grid sketch
 - Deployment L11: Deploy 5 Tau Protectors phase II, each one commanded by one of our heroes, within 20cm of the dockyard. Facing the table edge opposite. The Tau take first turn, due technical circumstances they may not disengage. All Ahead Full special orders are done on 2D6.
 - Initiative L11: Deploy 5 Tau Protectors phase II, each one commanded by one of our heroes, within 20cm of the dockyard. Facing the table edge opposite. The Tau take first turn, due technical circumstances they may not disengage. All Ahead Full special orders are done on 2D6.
 - Objective L45: ## Victory conditions  Endtime: All 5 Protectors must escape from the short table edge opposite the dockyard.
+
+## 60002 · [Ahbtospar's Folly (Solblades, scenario five)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md)
+Sheet 116 · Archive redraw
+- Deployment L15: This battle can take place in the Primary Biosphere. Place a medium sized planet on the table as shown on the map (30cm away from a short table edge). The planet has a 5cm thick gas ring at 10cm distance of the planet's edge. Set-up further celestial phenomena according the rulebook or in mutual agreeable fashion.
+- Initiative L22: FIRST TURN The Solblade takes the first turn. 
+- Objective L30: The Tyranid player wins if the Solblade is destroyed.
+
+## 60003 · [The Master Node (Solblades, scenario one)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-master-node.md)
+Sheet 183 · Archive redraw
+- Deployment L15: This battle is most likely to take place in the inner or primary biosphere of a system. Place one medium sized planet in the centre of the table. Determine one of the long table edges to be the sunward side. Furthermore, place D3-1 asteroid fields and D3-1 gas clouds randomly in each 60cm x 60cm quadrant. Alternatively, you may set up the celestial phenomena in a mutually agreeable fashion.
+- Initiative L20: FIRST TURN The Solblade takes the first turn. 
+- Objective L35: The Solblade wins if the drop has been a success. It would be a major victory if the Tyranid fleet failed to reach the feeding threshold.
+
+## 60004 · [Barrage](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-barrage.md)
+Sheet 56 · Archive redraw
+- Deployment L57: - Map: the Chaos Deployment Zone is a circle around the planet in the top left corner. Callouts: 10cm at the top left of the planet, a 150cm line along the top towards the right, and a 120cm line running down the left. Kor'vre Nua'ta's Tau Entry Zone is a 20cm strip along the right-hand edge.
+- Initiative L37: First Turn The Tau fleet take the first turn. 
+- Objective L44: The Tau win if the Reliquary Structure has been destroyed (from low orbit) and at least one capital ship survived the battle to salvage destroyed Tau vessels. If no cruiser remains it only counts as a draw. If the Reliquary Structure survives it is a Chaos victory.
 
 ## 60011 · [Scenario Four: Assault on Pra'yen](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-assault-on-prayen.md)
 Sheet 88 · Archive redraw
@@ -835,6 +771,18 @@ Unverified geometry: zone size 20cm
 - Initiative L31: First Turn The Tau Hunter fleet takes the first turn. 
 - Objective L80: - Convoy fleet's own victory conditions are not given.
 
+## 70102 · [Who Goes There?](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-who-goes-there.md)
+Sheet 114 · Archive redraw
+- Deployment L30: - Fig. 1: table outline 180cm by 120cm with "Imperial deployment on baseline" along the left short edge; a large planet and a small planet in the left-centre area; asteroid fields at the right (rear) end, in a group top right and a group lower right-centre; dimension marks "80 cm" and "60 cm" along the top, and "120cm" on the right side.
+- Initiative L67: - First turn, game length, and the Ork player's force composition are not given.
+- Objective L48: ## Victory conditions  Victory is achieved by the Imperials with the destruction of the Hulk.
+
+## 70103 · [Corribra: Mission IV, Destroy the Gork's Pay!](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md)
+Sheet 157 · Grid sketch
+- Deployment L13: Set-Up: The Imperial fleet sets up anywhere within 30cm of its table edge. The Gork's Pay is not placed on the table at the start of the game. If any Imperial ship is within 15cm of the asteroid field at the end of any Imperial turn, the Ork player may place the Gork's Pay anywhere within the asteroid field, on any heading and immediately take his turn. Gutztoof knows this asteroid field like he k
+- Initiative L14: First Turn: The Imperial player goes first.
+- Objective L16: Victory Conditions: If the Imperials manage to destroy the Gork's Pay, then Captain Leigh has fulfilled all his orders and may return in triumph to the Corribra Sector. If the Gork's Pay manages to destroy or drive back the entire Imperial fleet, then surely he is destined for great things. Orks will come from light years to gather under his banner and the Imperials have a very real danger of watc
+
 ## 70106 · [Hunter, Prey](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-hunter-prey.md)
 Sheet 203 · Grid sketch
 Unverified geometry: marker offset 50cm (I), marker offset 37cm (I), marker offset 50cm (II), marker offset 37cm (II)
@@ -884,13 +832,6 @@ Sheet 119 · Archive redraw
 - Initiative L18: The first turn can be decided by dice roll as normal or by renown in a campaign.
 - Objective L21: Besides the obvious objective of slugging it out with the opponent, the experimental ship must be located, boarded and escorted off the table.
 
-## 70201 · [Escalating Engagement (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-escalating-engagement.md)
-Sheet 188 · Grid sketch
-Unverified geometry: marker offset 4cm (1), marker offset 4cm (2–3), marker offset 4cm (4–5), marker offset 4cm (6)
-- Deployment L15: At the start of Battle, each player has only one division on the tabletop: the others arrive as reinforcements later. Each player randomly chooses one Contact Marker for their starting force. Roll to see who places their marker first. A marker may be placed anywhere on the table that is not within 30cm of a table edge or within 60cm of an Enemy marker. Once both markers have been placed, deploy th
-- Initiative L17: FIRST TURN Once all Ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or second turn. 
-- Objective L33: Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total at the end of the Battle wins.
-
 ## 70206 · [The Battle of Callavell](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-callavell.md)
 Sheet 100 · Grid sketch
 Unverified geometry: marker offset 55cm (World), marker offset 22cm (World), marker offset 40cm (Moon), marker offset 54cm (Moon)
@@ -935,17 +876,17 @@ Sheet 41 · Grid sketch
 - Initiative L14: First Turn: Both players roll a dice, and the player with the highest score may choose whether to go first or second.
 - Objective L22: Victory Conditions: The defenders are desperately trying to escape, but being so far in system makes it impossible for them to enter warp, and hence they may not disengage. They must instead race away from the sunward edge and get far enough outsystem to jump to warp. The defender receives Victory Points equal to the cost of any of his ships which leave via the short table edge opposite the sunwar
 
+## 80002 · [Cat and Mouse](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-cat-and-mouse.md)
+Sheet 59 · Grid sketch
+- Deployment L10: The battle takes place in a region of the system dense in celestial phenomena, in any Battlezone apart from the mercurial zone. Phenomena should be set up in a mutually agreed fashion, but ensure that there are sufficient features for a chase to develop around.
+- Initiative L18: First Turn The Diasporex take the first turn. 
+- Objective L28: The Diasporex win if they can survive until the start of turn 11 with any of their ships intact. If they are wiped out before then, the patrol wins.
+
 ## 80006 · [Privateer Scenario I: The Wolf Packs](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s1-wolf-packs.md)
 Sheet 40 · Archive redraw
 - Deployment L15: Escorts & Squadrons: Due to the smaller battles represented by these Privateer scenarios, we can assume that escorts are occasionally forced to operate alone, rather than in their customary squadrons. Escorts may operate alone, but suffer a -1 Leadership reduction when doing so. If deployed alone, an escort must remain lone for the entire game - you cannot combine or breakdown squadrons during the
 - Initiative L37: First Turn: The defending player takes the first turn. The defending fleet moves onto the table from the point indicated by the ship already on the table. Ships may move onto the table during either the first or second turn, but the entire defending fleet must be on the table by the end of the defending player's second Movement phase.
 - Objective L27: If you want to use any of the optional transport types outlined in Appendix II of Armada, you can, but you must pay the additional points cost listed in addition to any points given over to their cargo. Make sure you note the costs separately on your fleet roster since the points spent to upgrade a transport do not count for purposes of its cargo or for victory conditions. Heavy transports are als
-
-## 80011 · [Fleet Engagement Variant](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fleet-engagement-variant.md)
-Sheet 191 · Archive redraw
-- Deployment L4: Extraction notes: text layer; column order re-assembled and the picket deployment diagram read from the page image. Spelling made British ("ordinance" corrected to "ordnance"). The text layer breaks mid-sentence in the stealth section; the full sentence was read from the page image. Alternate rules for the Fleet Engagement scenario (which the booklet has).
-- Initiative L44: FIRST TURN After deployment both players roll a d6. The player with the highest leadership admiral receives a +1 bonus to this roll. The player with the most escorts receives a +1 bonus, and the player with the fastest ship receives a +1 bonus. The winner of the dice roll may choose whether they go first or second. Re-roll ties. 
-- Objective L51: Both fleets score victory points as normal. To win, a player must get more than 10% of the game size in points than their opponent. E.g. in a 1500 point engagement, you must score over 150 points more than your opponent to win.
 
 ## 80026 · [Death and Glory 2: Rear Guard Action](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-death-and-glory-2-rear-guard.md)
 Sheet 65 · Grid sketch
@@ -964,6 +905,12 @@ Sheet 133 · Archive redraw
 - Deployment L24: The defending player deploys first. They must pick one of the short table edges and then set up their forces in the area shown below. The fleet must all face the other short table edge and each ship or squadron must be set up at least 20cm apart.
 - Initiative L105: - The attacker enters from any point on the opposite short table edge. After the first turn, at the start of each of its turns the attacker's set-up zone extends 10cm along both long table edges until it reaches halfway down the long edges.
 - Objective L77: Umbros captains the Thousand Sons battleship Legacy of Prospero. He is a Leadership 9 Warmaster with the Mark of Tzeentch. Additionally, as the former Sorcerer-Captain of the Thousand Sons' First Company, he is always accompanied by a large retinue of Chosen and Terminator Chaos Space Marines for boarding actions and teleport attacks, and so counts as having the Mark of Khorne as well. He is consi
+
+## 80102 · [Gunnery Practice](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md)
+Sheet 31 · Archive redraw
+- Deployment L14: SET-UP You are playing on a table around 120cm * 120cm square. Nominate the asteroids' entry edge and divide it into 10 equal entry zones. Place your cruiser in the middle of the table and determine its facing by rolling a scatter dice. 
+- Initiative L39: ## First turn  Not stated (solo scenario).
+- Objective L58: Win if the cruiser is on the table and undamaged at the end of turn 6 and at least one asteroid has been destroyed.
 
 ## 80106 · [The Chart](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-chart.md)
 Sheet 48 · Grid sketch
@@ -1058,6 +1005,18 @@ Sheet 32 · Distance study
 - Initiative L14: To salvage some tech you roll a D6 in the end phase, on a 5+ the first turn you board you've found a valuable piece of tech (or something else useful)! You then announce if you will leave the hulk or search for more tech, (whilst the crew is boarding you cannot fire any weapons or move the boarding ship) if you search for more tech then roll again in the next end phase, on a 5+ you find another pi
 - Objective L3: Source: Warp Rift 28, Drifting Hulks article ("Dry Dock" by S.A.N.G.), Scenario 1, Option A, PDF pages 18-19 (printed 18-19; the Option A text is on p.18 and its victory points run into the top of p.18's last column). Author: S.A.N.G. (as signed).
 
+## 90002 · [Chance Encounter (BBGM version)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-chance-encounter.md)
+Sheet 186 · Grid sketch
+- Deployment L4: Extraction notes: OCR text layer; the matrix table and four set-up maps were read from the page images. Spelling made British. Art cut. The set-up map zone shading (dark grey, white) could not be read as a rule; see Unclear text.
+- Initiative L34: FIRST TURN Once all Ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or the second turn. 
+- Objective L41: The player who completes the most Sub-plots is the winner. If the number of completed Sub-plots is equal then the Game is a draw. If the Sub-plot requires to win the Game to complete it then the player may count it as completed if he scored more Victory Points than his opponent.
+
+## 90004 · [Diversions](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-diversions.md)
+Sheet 67 · Grid sketch
+- Deployment L37: After the end phase both players each remove 2 mighty explosion templates and place them in another location as desired. Following the same guidelines as during set-up.
+- Initiative L33: First Turn Jeremiah Crowe has the first turn. 
+- Objective L51: Jeremiah Crowe wins if he boards the Metis Class Light Combat Cruiser. If it is destroyed, he will salvage it, losing precious time: a draw. If he doesn't succeed: he loses!
+
 ## 90006 · [Looting the Hulk: The Perimeter (Option B)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-perimeter.md)
 Sheet 33 · Distance study
 - Deployment L4: Extraction notes: text layer; three-column layout read in order from the page image. Spelling made British, typos fixed ("steel" for "steal" and "ad" corrected). Option B refers to numbered and coloured deployment areas (1 to 5) and to the "first scenario" rules (Option A) for boarding, tech and towing; no map or diagram with the areas is printed in the issue (PDF p.17-19 checked). Option A's salv
@@ -1143,17 +1102,37 @@ Sheet 12 · Archive redraw
 - Initiative L76: - Game length and who goes first are not given on this page. Question for the owner: do the A1-A3 rules (eight turns, d6 for first turn) apply?
 - Objective L4: Extraction notes: text layer. The two-column layout reads out of order in plain mode; reading order was reassembled (Secondary Objective table interleaved with the Special Rule text). Ligatures repaired. "Ordinance waves" in the Warp Eddies rule corrected to "ordnance waves" (typo). Page-level tournament rules are on PDF p.2.
 
+## 90102 · [Chapter Six, Abandon All Hope](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-abandon.md)
+Sheet 147 · Grid sketch
+Unverified geometry: zone size 30cm (60), zone width 30cm, zone width 30cm, zone size 30cm, zone offset 30cm, zone offset 30cm
+- Deployment L37: The set-up is done like Map A in the Fleet Engagement scenario from the rulebook. The Tau are deployed in the white box.
+- Initiative L39: First Turn The Tau fleet takes the first turn. 
+- Objective L85: - The mine launch range is given as within 10cm of both squadrons (Special Rules) and within 15cm of the Kraken Group (Victory Conditions). Which applies?
+
+## 90103 · [Chapter Nine, Mission Nine (Cruiser Clash)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m9.md)
+Sheet 140 · Grid sketch
+Unverified geometry: zone offset 45cm (I), zone offset 45cm (I), zone offset 45cm (II), zone offset 45cm (II)
+- Deployment L9: This engagement takes place in the Outer Reaches on a 180cm x 120cm table. Place an asteroid field of 20cm by 30cm in a corner, this is the Distant Darkness deployment zone. Place other celestial phenomena as you wish but there are no planets on the table.
+- Initiative L42: ## First turn  Per the standard Cruiser Clash.
+- Objective L54: ## Victory conditions  Endtime: The Empire fleet must successfully board (thus win) three vessels of the Distant Darkness fleet, including two Capital ships.
+
+## 90104 · [Starblade VI: Unravelling Visions](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-6-unravelling.md)
+Sheet 174 · Grid sketch
+- Deployment L9: 180cm x 120cm. Generate celestial phenomena as usual but place at least one asteroid field within 20cm of the Eldar deployment zone, positioned between the Eldar and the Tau Orbital City.
+- Initiative L18: First Turn The Eldar take first turn. 
+- Objective L24: Victory Conditions The Eldar must make a successful hit and run attack (assault boats may be used as well) on the Rogue Trader's cruiser to capture its captain. Then they must leave the board from any table edge. 
+
 ## 90105 · [B1 Sink the Bismark](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b1-sink-bismark.md)
 Sheet 16 · Archive redraw
 - Deployment L15: Prior to deployment, each player should roll a d6 to determine their Secondary Objective (see Objectives).
 - Initiative L52: ## First turn  Each player rolls a die; the highest chooses to go first or second.
 - Objective L15: Prior to deployment, each player should roll a d6 to determine their Secondary Objective (see Objectives).
 
-## 90109 · [B3 An Unexpected Encounter](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md)
-Sheet 199 · Archive redraw
-- Deployment L4: Extraction notes: text layer (ligature "ti" appears as a replacement character in the raw text and was repaired); two-column order reassembled and every table checked against the rendered page image. Page-level tournament rules are on PDF p.2. No flavour cut.
-- Initiative L59: ## First turn  Each player rolls 1d6; the highest chooses whether to go first or second.
-- Objective L5: Cross-reference: revised in BFG Advanced Scenarios, PDF p.7, "An Unexpected Encounter" (see adv-unexpected-encounter.md). Differences visible on the page: Advanced uses six identical square tiles tied to a player (3 per player), a Mandeville Point rule (base contact with one outer edge, aimed perpendicularly), reinforcements on turns 2 and 3 into random tiles, a Foothold rule and Battle Point obje
+## 90106 · [Incident at Kravertus II](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-kravertus.md)
+Sheet 78 · Archive redraw
+- Deployment L18: The battle took place in the outer reaches near Kravertus II (medium planet, no moons, one asteroid belt). Roll on the outer reaches generator to determine celestial phenomena on the table (re-roll if a planet is generated). Place an Imperial ship (Arbitrum) 60cm from the planet and the Imperial orbital station in orbit. The Chaos player determines one point within 20cm of the Arbitrum and moves i
+- Initiative L21: Chaos player has the first turn. In the first turn no ship may use special orders other than BFI.
+- Objective L78: ## Victory conditions  Add the points listed under Verbatim text and compare with the table: 0 or less Imperial major victory; 1 Imperial minor victory; 2 Draw; 3 Chaos minor victory; 4 or more Chaos major victory.
 
 ## 90113 · [The Road to Hell](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-road-to-hell.md)
 Sheet 50 · Archive redraw
@@ -1193,12 +1172,6 @@ Unverified geometry: marker offset 63cm (Dock), marker offset 18cm (Dock)
 - Deployment L4: Extraction notes: text layer, no scan errors; column order re-assembled by reading flow. Spelling made British; "ordinance" corrected to "ordnance". Cut: the story fiction, most of the introduction (flavour) and the "Fighting on another table" 40k advice (not rules for this game; kept as a one-line note below). The set-up gives all measurements in text; no deployment diagram was found in the text.
 - Initiative L92: - Game length and first turn are not given.
 - Objective L44: Mission Complete: Victory points are as normally awarded from the rulebooks, except that each captured ship is worth normal victory points, plus an extra 50% in points. The large station is worth 30 points destroyed, and 60 points captured, the small orbital station is worth 15 points if destroyed, and 30 points if captured. The planet's air base is worth 15 points if captured and only 5 points if
-
-## 90137 · [C2 Brace for Impact](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c2-brace-for-impact.md)
-Sheet 200 · Archive redraw
-- Deployment L4: Extraction notes: text layer; page rendered and section order checked against the image. Replacement characters for the "ti" ligature repaired. Page-level tournament rules are on PDF p.2. Mission overview flavour kept.
-- Initiative L24: FIRST TURN Once all ships have been deployed both players roll a D6 and the player with the higher score has the choice of whether to take the first or second action. 
-- Objective L28: Primary Objective: Standard Victory Conditions.
 
 ## 90141 · [Brace for Impact](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-brace-for-impact.md)
 Sheet 21 · Archive redraw
@@ -1279,12 +1252,31 @@ Sheet 175 · Grid sketch
 - Initiative L16: First Turn The Eldar (Eriel) take first turn. 
 - Objective L25: Victory Conditions The Eldar vessels under command of Eriel must fly off the escape short table edge. Due to the density of the Asteroid Field they may not disengage in any other way. 
 
+## 90201 · [Chapter Ten, Mission Ten (For the Greater Good)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m10.md)
+Sheet 149 · Grid sketch
+- Deployment L39: - Pre-set damage and orders as listed in the set-up.
+- Initiative L33: ## First turn  Not stated.
+- Objective L46: ## Victory conditions  Endtime: The Empire fleet must successfully destroy Ly'tan. The heroes must survive the battle and try to rescue Ly'tan.
+
 ## 90401 · [Corribra: Mission II, Running the Gork's Pay to Ground](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-2.md)
 Sheet 155 · Grid sketch
 Unverified geometry: zone size 30cm (I), zone offset 45cm (I), zone offset 45cm (I), zone size 30cm (II), zone offset 45cm (II), zone offset 45cm (II)
 - Deployment L13: Set-Up: Set up zones are as for Scenario One: Cruiser Clash, in the main rulebook, but the Orks deploy their whole fleet first. Captain Leigh has more than adequate time to gauge their forces.
 - Initiative L14: First Turn: The Imperial player goes first.
 - Objective L16: Victory Conditions: If the Imperial fleet manages to board an Ork ship, they win automatically. The Orks win if they manage to destroy or drive off the entire Imperial fleet. Any other result is a draw. If the Imperials fail to board an Ork ship, go immediately to Mission IV: Destroy the Gork's Pay!
+
+## 90402 · [The Corpse](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-the-corpse.md)
+Sheet 49 · Grid sketch
+- Deployment L18: Players set up opposite each other along the long table edge. Deployment zones are no further than 20cm from the table edge.
+- Initiative L20: First Turn Players roll off to determine who places first, players then alternate placing a ship. 
+- Objective L26: In the shooting phase you may elect to fire pods of harvest squads at the corpse instead of shooting. When within 10cm of the corpse Roll 1D6: this is the number of squads you have successfully launched at the corpse. For each squad successfully landed you gain 20 victory points and subsequently for each full turn they are on the corpse until they are killed or extracted; if they are extracted you
+
+## 90403 · [The Fate of the Abhorrence](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md)
+Sheet 107 · Grid sketch
+Unverified geometry: zone depth 8cm (Planet)
+- Deployment L4: The scenario is the second part of the battle (the attempted recovery of the Abhorrence) under the heading "Replaying the Battle", with the "Forces", "Set Up" and "Special Rules" headings following it.
+- Initiative L14: Set Up: The battle takes place completely in low orbit. For the Imperials, the Crown of Steel, Gothic cruiser, Lunar cruiser, and Swords set up on the battlefield. The rest enter from any of the three table edges on turn five. The Eldar get the first turn.
+- Objective L24: Abhorrence: Desolator battleship (the objective).
 
 ## 90406 · [Scenario One: Cruiser Crash at Hydrass](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-cruiser-crash-hydrass.md)
 Sheet 89 · Grid sketch
@@ -1305,6 +1297,13 @@ Unverified geometry: zone offset 50cm (Tau), zone offset 50cm (Tau)
 - Deployment L29: Use the same celestial phenomena set-up as being used in scenario 6.
 - Initiative L72: - After the first turn, for every Tyranid vessel destroyed a new one of the same profile appears at the centre of a randomly decided table edge at the start of the Tyranid turn. Wait for escorts to form a squadron of 3.
 - Objective L47: Victory Conditions The game ends if Ry'zon, L'ikei or the Eldar vessel are destroyed. If the Eldar vessel makes a successful teleport action to rescue Ry'zon and L'ikei the game is a Tau victory. 
+
+## 90502 · [Chapter Three, Mission Three (The Truth of Scheming)](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m3.md)
+Sheet 150 · Grid sketch
+Unverified geometry: marker offset 40cm (Dock), marker offset 57cm (I), marker offset 40cm (I), marker offset 57cm (II), marker offset 40cm (II)
+- Deployment L22: ## Battlezone and set-up  - 120cm x 120cm, "the Reaches" (as printed). A medium planet in the centre; no other celestial phenomena.
+- Initiative L11: Place the Mantis Emissary on any table edge. L'ikei has the first turn.
+- Objective L43: ## Victory conditions  Endtime: L'ikei must manoeuvre the Mantis, decloaked, into base contact with the Orbital Dockyard for one full turn, then depart without the Dockyard being destroyed.
 
 ## 90506 · [Battle 4: Belis Corona](https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-belis-corona-battle.md)
 Sheet 129 · Archive redraw

@@ -12,4 +12,11 @@
 // 20: XR14 Chance and tournament Convoy zones.
 // 21: Chance Encounter flagship position.
 // 22: XR variable limits for four additional missions.
-export const RULES_EPOCH = 25   // 25: Daemon Blockade escort escapes scored as in Blockade Run; Exterminatus at the turn limit decided by VP unless the field is held. 24: Chance fill adds capital+escort pairs (Tyranids); Dark Eldar patrol allowed where its 1520-point minimum fits
+export const RULES_EPOCH = 27   // 25: Daemon Blockade escort escapes scored as in Blockade Run; Exterminatus at the turn limit decided by VP unless the field is held. 24: Chance fill adds capital+escort pairs (Tyranids); Dark Eldar patrol allowed where its 1520-point minimum fits
+// 26: ordinary planets retain the selected battlezone for Haven and Tormentor eligibility.
+
+// 27: registered campaign flagship attendance; commander benefits withheld if absent.
+// Epochs are per base rule set (game.js rulesKeys, axis b): a fix to XR voids XR games only. A game records its rule
+// set as rec.ruleset; one saved before that is XR. A new base rule set adds its own entry here
+export const EPOCHS = { xr: RULES_EPOCH }
+export const epochOf = rec => EPOCHS[(rec.ruleset || []).find(k => k.startsWith('b:'))?.slice(2) ?? 'xr']

@@ -1,0 +1,64 @@
+{
+ "code": "60206",
+ "title": "Exterminatus (BBGM version)",
+ "id": "tv-bbgm-exterminatus",
+ "reviewOnly": true,
+ "approved": false,
+ "sheet": 189,
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "r 0 0 60 120 Low_orbit",
+  "b 60 30 90 60 Defender",
+  "a 165 0 15 120 Attacker"
+ ],
+ "illustrativeTable": true,
+ "source": "Tactica Voidis, printed p.85-86 (PDF p.86-87), scenario 52",
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-exterminatus.md",
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null,
+   "facing": "right"
+  }
+ },
+ "agreeEqual": true,
+ "order": {
+  "deploy": [
+   "d",
+   "a"
+  ],
+  "first": "choice"
+ },
+ "turns": 0,
+ "stated": [
+  15,
+  30,
+  45,
+  60
+ ],
+ "objectives": [],
+ "planet": {
+  "perExterminator": 1000,
+  "perPatrol": 500,
+  "perGrant": 500,
+  "spend": 0.25,
+  "edge": "left",
+  "range": 45,
+  "need": 4
+ },
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "planetaryDefenceTable",
+  "prowReplacement",
+  "patrolTiming",
+  "patrolSpeedGaps",
+  "arrivalEdgeRoll",
+  "targetPriorityException",
+  "simultaneousEnding"
+ ]
+}

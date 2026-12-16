@@ -16,8 +16,10 @@ for (const row of q) {
   const path = src + '/' + row.url.split(/\/[0-9a-f]{40}\//)[1]
   const text = existsSync(path) ? readFileSync(path, 'utf8') : ''
   // distances the text states: "45cm", "45 cm", "45-cm", "45 centimetres", also inches converted
+  // Strip paired words in quotes before looking for inches. “4-6” is a die band, not six inches.
+  const withoutQuotes = text.replace(/(?:^|[\s(])"([^"\n]+)"/gm, ' $1 ')
   const stated = [...text.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(?:cm|centimet)/gi)].map(m => +m[1])
-    .concat([...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:"|''|inch)/gi)].map(m => +m[1] * 2.54))
+    .concat([...withoutQuotes.matchAll(/(?<![\d.\-–])(\d+(?:\.\d+)?)(?:["″]|''|\s*inch(?:es)?\b)/gi)].map(m => +m[1] * 2.54))
   const radii=[...text.matchAll(/(\d+(?:\.\d+)?)\s*cm\s+diameter\s+circle/gi)].map(m=>+m[1]/2)
   if(row.id==='wr-the-corpse'&&/60mm base/i.test(text))radii.push(60/20)
   const implied = []

@@ -3,67 +3,67 @@
   "rule": "Daemonships",
   "source": "07:37",
   "page": "Imperium 21–22",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "warpGC283": {
   "rule": "Daemonships",
   "source": "07:37",
   "page": "Imperium 21–22",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "warpBB283": {
   "rule": "Daemonships",
   "source": "07:37",
   "page": "Imperium 21–22",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "pir516_1": {
   "rule": "Pirate Captains",
   "source": "05:297",
   "page": "Imperium 128–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "pir516_2": {
   "rule": "Pirate Captains",
   "source": "05:297",
   "page": "Imperium 128–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "pir516_3": {
   "rule": "Pirate Captains",
   "source": "05:297",
   "page": "Imperium 128–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "free509": {
   "rule": "Pirate escort exemption",
   "source": "05:305",
   "page": "Imperium 128–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "pth492": {
   "rule": "Pthuxutl War Cruiser",
   "source": "05:233",
   "page": "Imperium 110–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "fra492": {
   "rule": "Fra’al Raider",
   "source": "05:234",
   "page": "Imperium 110–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "nek492": {
   "rule": "Nekulli Whip",
   "source": "05:235",
   "page": "Imperium 110–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "fish492": {
   "rule": "Xenos Cutter",
   "source": "05:232",
   "page": "Imperium 110–129",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "shell498": {
   "rule": "Kroot Warsphere",
@@ -195,7 +195,7 @@
   "rule": "Gun-Cutters",
   "source": "04:11",
   "page": "Imperium 99–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "cryp70": {
   "rule": "Crypteks",
@@ -212,37 +212,37 @@
  "goff73": {
   "rule": "Goffs",
   "source": "11:105",
-  "page": "Xenos 56",
+  "page": "Xenos 57",
   "precision": "page"
  },
  "sun73": {
   "rule": "Evil Sunz",
   "source": "11:106",
-  "page": "Xenos 56",
+  "page": "Xenos 57",
   "precision": "page"
  },
  "moon73": {
   "rule": "Bad Moons",
   "source": "11:107",
-  "page": "Xenos 56",
+  "page": "Xenos 57",
   "precision": "page"
  },
  "skull73": {
   "rule": "Deathskulls",
   "source": "11:108",
-  "page": "Xenos 56",
+  "page": "Xenos 57",
   "precision": "page"
  },
  "axe73": {
   "rule": "Blood Axes",
   "source": "11:109",
-  "page": "Xenos 56",
+  "page": "Xenos 57",
   "precision": "page"
  },
  "snake73": {
   "rule": "Snakebites",
   "source": "11:110",
-  "page": "Xenos 56",
+  "page": "Xenos 57",
   "precision": "page"
  },
  "krFeed464": {
@@ -297,67 +297,67 @@
   "rule": "Minor Synapse Node",
   "source": "13:238",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "guard5": {
-  "rule": "Guardian",
-  "source": "13:220",
+  "rule": "Guardian · thorax and launch glands",
+  "source": "13:220,232,234",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "guardT5": {
-  "rule": "Guardian",
-  "source": "13:220",
+  "rule": "Guardian · thorax and launch glands",
+  "source": "13:220,232,234",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "gp467": {
-  "rule": "Guardian",
-  "source": "13:220",
+  "rule": "Guardian · thorax spines",
+  "source": "13:220,232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "ga467": {
-  "rule": "Guardian",
-  "source": "13:220",
+  "rule": "Guardian · flank batteries or glands",
+  "source": "13:220,234",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "gg467": {
-  "rule": "Guardian",
-  "source": "13:220",
+  "rule": "Guardian · flank batteries or glands",
+  "source": "13:220,234",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "ad467": {
-  "rule": "Carnivore",
-  "source": "13:226",
+  "rule": "Carnivore · two different thorax options",
+  "source": "13:226,232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "pd467": {
-  "rule": "Carnivore",
-  "source": "13:226",
+  "rule": "Carnivore · two different thorax options",
+  "source": "13:226,232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "at467": {
-  "rule": "Carnivore",
-  "source": "13:226",
+  "rule": "Carnivore · two different thorax options",
+  "source": "13:226,232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "pt467": {
-  "rule": "Carnivore",
-  "source": "13:226",
+  "rule": "Carnivore · two different thorax options",
+  "source": "13:226,232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "dt467": {
-  "rule": "Carnivore",
-  "source": "13:226",
+  "rule": "Carnivore · two different thorax options",
+  "source": "13:226,232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "duct57": {
   "rule": "Charybdis prow",
@@ -375,61 +375,61 @@
   "rule": "Bio-Cruiser prow",
   "source": "13:230",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "cclaw57": {
   "rule": "Bio-Cruiser prow",
   "source": "13:230",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "ctube57": {
   "rule": "Bio-Cruiser thorax",
   "source": "13:232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "feed57": {
   "rule": "Feeder Tendrils · prow",
   "source": "13:230",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "feedC57": {
   "rule": "Feeder Tendrils · prow",
   "source": "13:230",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "throat57": {
   "rule": "Feeder Tendrils · thorax",
   "source": "13:232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "nod57": {
-  "rule": "Port and Starboard",
-  "source": "13:210,234",
-  "page": "Xenos 111–113",
-  "precision": "section or multiple"
+  "rule": "Optional flank sets · Charybdis / Scylla",
+  "source": "13:210,222",
+  "page": "Xenos 111; 112–113",
+  "precision": "section"
  },
  "acid2x": {
   "rule": "Port and Starboard",
   "source": "13:210,234",
-  "page": "Xenos 111–113",
-  "precision": "section or multiple"
+  "page": "Xenos 111; 112–113",
+  "precision": "section"
  },
  "plasma2x": {
   "rule": "Port and Starboard",
   "source": "13:210,234",
-  "page": "Xenos 111–113",
-  "precision": "section or multiple"
+  "page": "Xenos 111; 112–113",
+  "precision": "section"
  },
  "gland2x": {
   "rule": "Port and Starboard",
   "source": "13:210,234",
-  "page": "Xenos 111–113",
-  "precision": "section or multiple"
+  "page": "Xenos 111; 112–113",
+  "precision": "section"
  },
  "acid3x": {
   "rule": "Port and Starboard",
@@ -471,103 +471,103 @@
   "rule": "Dauntless torpedoes",
   "source": "01:51",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "longT": {
   "rule": "Tyrant battery range",
   "source": "01:45",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "longD": {
   "rule": "Dominator battery range",
   "source": "01:42",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "moreAA": {
   "rule": "Overlord extra turrets",
   "source": "01:34",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "mercuryReach257": {
   "rule": "Mercury refits",
   "source": "01:32",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "mercuryTorp257": {
   "rule": "Mercury refits",
   "source": "01:32",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "fish413": {
   "rule": "Inquisitorial Cruiser special refits",
   "source": "04:46",
   "page": "Imperium 102–107",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "bomb413": {
   "rule": "Inquisitorial Cruiser special refits",
   "source": "04:46",
   "page": "Imperium 102–107",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "dal62": {
   "rule": "Merchant · Dal’yth / advanced armour",
   "source": "12:45",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "arm62": {
   "rule": "Merchant · Dal’yth / advanced armour",
   "source": "12:45",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "ion62": {
   "rule": "Emissary configurations and deflector",
   "source": "12:56",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "grav62": {
   "rule": "Emissary configurations and deflector",
   "source": "12:56",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "defl62": {
   "rule": "Emissary configurations and deflector",
   "source": "12:56",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "borKan": {
   "rule": "Explorer Bor’kan Configuration",
   "source": "12:43",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "heroRails": {
   "rule": "Hero railguns",
   "source": "12:44",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "reach62": {
   "rule": "Protector ion range",
   "source": "12:55",
   "page": "Xenos 77–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "tesla67": {
-  "rule": "Reciprocating Tesla Pylons",
-  "source": "10:77",
-  "page": "Xenos 38–51",
-  "precision": "section or multiple"
+  "rule": "Reciprocating Tesla Pylons · Dynasty price 15",
+  "source": "10:77,192",
+  "page": "Xenos 51 (price); 39–41 (rule)",
+  "precision": "section"
  },
  "warShell": {
   "rule": "War Configuration",
@@ -578,25 +578,25 @@
  "kboss": {
   "rule": "Mega Armoured Boarding Parties",
   "source": "11:92",
-  "page": "Xenos 55",
+  "page": "Xenos 56",
   "precision": "page"
  },
  "grab78": {
-  "rule": "Grabbin Klaws",
+  "rule": "Grabbin’ Klaws",
   "source": "11:69",
-  "page": "Xenos 54",
+  "page": "Xenos 55",
   "precision": "page"
  },
  "zzP70": {
   "rule": "Zzapp Gunz",
   "source": "11:46",
-  "page": "Xenos 54",
+  "page": "Xenos 55",
   "precision": "page"
  },
  "zzS70": {
   "rule": "Zzapp Gunz",
   "source": "11:46",
-  "page": "Xenos 54",
+  "page": "Xenos 55",
   "precision": "page"
  },
  "ghost53": {
@@ -609,7 +609,7 @@
   "rule": "Personal Flagship",
   "source": "12:120",
   "page": "Xenos 99–100",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "cad393": {
   "rule": "Cadia Veteran Captains",
@@ -633,19 +633,19 @@
   "rule": "Aspiring Champion",
   "source": "07:230",
   "page": "Imperium 54–61",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "mind457": {
   "rule": "Scylla personal Hive Mind re-rolls",
   "source": "13:279,307",
   "page": "Xenos 118,120",
-  "precision": "section or multiple"
+  "precision": "pages"
  },
  "pair457": {
   "rule": "Scylla personal Hive Mind re-rolls",
   "source": "13:279,307",
   "page": "Xenos 118,120",
-  "precision": "section or multiple"
+  "precision": "pages"
  },
  "alpha456": {
   "rule": "Charybdis synapse",
@@ -657,115 +657,115 @@
   "rule": "Hellebore torpedoes",
   "source": "09:185",
   "page": "MMS 3–28",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "keel440": {
   "rule": "Wyrm keel pulsar",
   "source": "09:194",
   "page": "MMS 3–28",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "hunter430": {
   "rule": "Shadowhunter phantom lance",
   "source": "09:205",
   "page": "MMS 3–28",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "close396": {
   "rule": "Exorcist refit",
   "source": "01:22",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "fish280": {
   "rule": "Grand Cruiser refits",
   "source": "01:22–24;07:73–75",
   "page": "Imperium 63–88; 23–53",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "link280": {
   "rule": "Grand Cruiser refits",
   "source": "01:22–24;07:73–75",
   "page": "Imperium 63–88; 23–53",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "drive280": {
   "rule": "Grand Cruiser refits",
   "source": "01:22–24;07:73–75",
   "page": "Imperium 63–88; 23–53",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "vicTorp250": {
   "rule": "Victory torpedoes",
   "source": "01:15",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "prow85": {
   "rule": "Despoiler refits",
   "source": "07:63",
   "page": "Imperium 23–53",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "spire85": {
   "rule": "Despoiler refits",
   "source": "07:63",
   "page": "Imperium 23–53",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "array83": {
   "rule": "Cobra sensors",
   "source": "01:66",
   "page": "Imperium 63–88",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "lance83": {
   "rule": "Murder refit",
   "source": "07:93",
   "page": "Imperium 23–53",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "plasma83": {
-  "rule": "Mechanicus refits",
-  "source": "02:88,91,97–99",
+  "rule": "Mechanicus plasma-boosted gunnery",
+  "source": "02:88,90,91,97–99",
   "page": "Imperium 6–16",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "dorsal83": {
-  "rule": "Mechanicus refits",
-  "source": "02:88,91,97–99",
+  "rule": "Mechanicus light cruiser dorsal lance swap",
+  "source": "02:97–99",
   "page": "Imperium 6–16",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "carrier5": {
-  "rule": "Charybdis package",
-  "source": "13:206–214",
-  "page": "Xenos 111",
-  "precision": "page"
+  "rule": "Reinforced Carapace and Charybdis armament",
+  "source": "13:146,206,208,210",
+  "page": "Xenos 109,111",
+  "precision": "pages"
  },
  "mine5": {
   "rule": "Emissary with mine launchers",
   "source": "12:56,154",
   "page": "Xenos 77–101; fleet list 99–101",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "spore5": {
   "rule": "Scylla with phage mines",
   "source": "13:222,234,236",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "vents4": {
   "rule": "Extra Discharge Vents",
   "source": "13:144",
-  "page": "Xenos 104–109",
-  "precision": "section or multiple"
+  "page": "Xenos 109",
+  "precision": "page"
  },
  "wingDeck": {
   "rule": "Strike Cruiser launch bays",
   "source": "03:77",
   "page": "Imperium 135–147",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "fang": {
   "rule": "Charybdis prow",
@@ -789,31 +789,31 @@
   "rule": "Bio-Cruiser thorax",
   "source": "13:232",
   "page": "Xenos 112–113",
-  "precision": "section or multiple"
+  "precision": "section"
  },
  "glands": {
   "rule": "Port and Starboard",
   "source": "13:210,234",
-  "page": "Xenos 111–113",
-  "precision": "section or multiple"
+  "page": "Xenos 111; 112–113",
+  "precision": "section"
  },
  "discharge": {
   "rule": "Port and Starboard",
   "source": "13:210,234",
-  "page": "Xenos 111–113",
-  "precision": "section or multiple"
+  "page": "Xenos 111; 112–113",
+  "precision": "section"
  },
  "mineSwap": {
   "rule": "Mine launchers",
   "source": "01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167",
-  "page": "Imperium 89–93,17,149,109,126–127,54–61; Xenos 33–34,99–101",
-  "precision": "section or multiple"
+  "page": "Imperium 89–93,17,149,109,126,127,54–61; Xenos 33–34,99–101,101",
+  "precision": "section"
  },
  "helMine": {
-  "rule": "Hellebore mine option",
-  "source": "09:185,322",
-  "page": "MMS 3–28; Xenos 33–34",
-  "precision": "section or multiple"
+  "rule": "Hellebore mines replacing ordnance",
+  "source": "09:185",
+  "page": "MMS 3–28",
+  "precision": "section"
  },
  "karrier72": {
   "rule": "Assault karriers",
@@ -828,9 +828,9 @@
   "precision": "page"
  },
  "rtfish": {
-  "rule": "Man O’ War prow torpedoes",
-  "source": "05:99",
+  "rule": "Man O’ War · Brig lance / torpedo alternatives",
+  "source": "05:95,99",
   "page": "Imperium 110–129",
-  "precision": "section or multiple"
+  "precision": "section"
  }
 }

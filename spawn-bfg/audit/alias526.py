@@ -9,7 +9,7 @@ tag('warp283 warpGC283 warpBB283','07:37','Daemonships');tag('pir516_1 pir516_2 
 for i,k in enumerate('goff73 sun73 moon73 skull73 axe73 snake73'.split()):tag(k,'11:'+str(105+i),['Goffs','Evil Sunz','Bad Moons','Deathskulls','Blood Axes','Snakebites'][i]);
 for line,ids,name,page in [(244,'krFeed464 krClaw464 krBio464 krDuct464','Kraken',114),(250,'vdFeed464','Vanguard Drone',114),(258,'edFeed464 edBio464 edDuct464','Escort Drone',115),(238,'bare468','Minor Synapse Node','112–113'),(220,'guard5 guardT5 gp467 ga467 gg467','Guardian','112–113'),(226,'ad467 pd467 at467 pt467 dt467','Carnivore','112–113'),(206,'duct57 claw57','Charybdis prow',111),(230,'cduct57 cclaw57','Bio-Cruiser prow','112–113'),(232,'ctube57','Bio-Cruiser thorax','112–113')]:tag(ids,'13:'+str(line),name,'Xenos '+str(page))
 tag("feed57 feedC57","13:230","Feeder Tendrils · prow","Xenos 112–113");tag("throat57","13:232","Feeder Tendrils · thorax","Xenos 112–113");tag("nod57 acid2x plasma2x gland2x","13:210,234","Port and Starboard","Xenos 111–113");tag("acid3x plasma3x gland3x","13:210","Port and Starboard","Xenos 111");tag("raven349","08:147","Burning Scale Pattern · Voidraven","Xenos 9");tag("raven341","08:135","Fiend Ascendant Pattern · Voidraven","Xenos 8");tag("raven340","08:123","Iron Thorn Pattern · Voidraven","Xenos 7")
-tag("dauntFish","01:51","Dauntless torpedoes");tag("longT","01:45","Tyrant battery range");tag("longD","01:42","Dominator battery range");tag("moreAA","01:34","Overlord extra turrets");tag("mercuryReach257 mercuryTorp257","01:32","Mercury refits");tag("fish413 bomb413","04:46","Inquisitorial Cruiser special refits");tag("dal62 arm62","12:45","Merchant · Dal’yth / advanced armour");tag("ion62 grav62 defl62","12:56","Emissary configurations and deflector");tag("borKan","12:43","Explorer Bor’kan Configuration");tag("heroRails","12:44","Hero railguns");tag("reach62","12:55","Protector ion range");tag("tesla67","10:77","Reciprocating Tesla Pylons");tag("warShell","10:135","War Configuration","Xenos 45");tag("kboss","11:92","Mega Armoured Boarding Parties");tag("grab78","11:69","Grabbin Klaws");tag("zzP70 zzS70","11:46","Zzapp Gunz");tag("ghost53","09:232","Ghostships","MMS 20")
+tag("dauntFish","01:51","Dauntless torpedoes");tag("longT","01:45","Tyrant battery range");tag("longD","01:42","Dominator battery range");tag("moreAA","01:34","Overlord extra turrets");tag("mercuryReach257 mercuryTorp257","01:32","Mercury refits");tag("fish413 bomb413","04:46","Inquisitorial Cruiser special refits");tag("dal62 arm62","12:45","Merchant · Dal’yth / advanced armour");tag("ion62 grav62 defl62","12:56","Emissary configurations and deflector");tag("borKan","12:43","Explorer Bor’kan Configuration");tag("heroRails","12:44","Hero railguns");tag("reach62","12:55","Protector ion range");tag("tesla67","10:77,192","Reciprocating Tesla Pylons · Dynasty price 15","Xenos 51 (price); 39–41 (rule)");tag("warShell","10:135","War Configuration","Xenos 45");tag("kboss","11:92","Mega Armoured Boarding Parties");tag("grab78","11:69","Grabbin Klaws");tag("zzP70 zzS70","11:46","Zzapp Gunz");tag("ghost53","09:232","Ghostships","MMS 20")
 tag("searle356","12:120","Personal Flagship","Xenos 99–100");tag("cad393 cadRoll393","01:191","Cadia Veteran Captains","Imperium 91");tag("vetRoll352","01:168","Bakka Veteran Captains","Imperium 93");tag("champR263","07:230","Aspiring Champion");tag("mind457 pair457","13:279","Hive Mind re-rolls");tag("alpha456","13:278","Charybdis synapse");tag("tube446","09:185","Hellebore torpedoes");tag("keel440","09:194","Wyrm keel pulsar");tag("hunter430","09:205","Shadowhunter phantom lance");tag("close396","01:22","Exorcist refit");tag("fish280 link280 drive280","01:22–24;07:73–75","Grand Cruiser refits");tag("vicTorp250","01:15","Victory torpedoes");tag("prow85 spire85","07:63","Despoiler refits");tag("array83","01:66","Cobra sensors");tag("lance83","07:93","Murder refit");tag("plasma83 dorsal83","02:88,91,97–99","Mechanicus refits");tag("carrier5","13:206–214","Charybdis package","Xenos 111");tag("mine5","12:56,154","Emissary with mine launchers");tag("spore5","13:222,234,236","Scylla with phage mines","Xenos 112–113");tag("vents4","13:144","Extra Discharge Vents","Xenos 104–109");tag("wingDeck","03:77","Strike Cruiser launch bays");tag("fang","13:206","Charybdis prow","Xenos 111");tag("spine acid","13:208","Charybdis thorax","Xenos 111");tag("acidS","13:232","Bio-Cruiser thorax","Xenos 112–113");tag("glands discharge","13:210,234","Port and Starboard","Xenos 111–113");tag("mineSwap","01:140;03:175;04:76;09:322;12:154","Mine launchers");tag("helMine","09:185,322","Hellebore mine option");tag("karrier72","11:206","Assault karriers")
 tag('screen472','02:123','Improved defences');tag('rtfish','05:99','Man O’ War prow torpedoes')
 # Printed references from explicit list/section headings. Do not infer individual pages from section order.
@@ -18,14 +18,48 @@ for ids,page in [('alpha456','Xenos 118'),('screen472','Imperium 17'),('cryp70 c
  for id in ids.split():ref[id]['page']=page
 tag("champR263","07:230","Aspiring Champion","Imperium 54–61")
 tag("mineSwap","01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167","Mine launchers","Imperium 89–93,17,149,109,126–127,54–61; Xenos 33–34,99–101")
-import glob,pathlib
+# B1: printed citations in the Companion, NOT a PDF sequence or section-order inference.
+# 11:71,97,122 are trailing credits. The preceding credit closes the previous block.
+tag('grab78','11:69','Grabbin’ Klaws','Xenos 55')
+tag('zzP70 zzS70','11:46','Zzapp Gunz','Xenos 55')
+tag('kboss','11:92','Mega Armoured Boarding Parties','Xenos 56')
+for k in 'goff73 sun73 moon73 skull73 axe73 snake73'.split():ref[k]['page']='Xenos 57'
+tag('vents4','13:144','Extra Discharge Vents','Xenos 109')
+tag('carrier5','13:146,206,208,210','Reinforced Carapace and Charybdis armament','Xenos 109,111')
+tag('helMine','09:185','Hellebore mines replacing ordnance','MMS 3–28')
+tag('rtfish','05:95,99','Man O’ War · Brig lance / torpedo alternatives','Imperium 110–129')
+tag('plasma83','02:88,90,91,97–99','Mechanicus plasma-boosted gunnery','Imperium 6–16')
+tag('dorsal83','02:97–99','Mechanicus light cruiser dorsal lance swap','Imperium 6–16')
+tag('ad467 pd467 at467 pt467 dt467','13:226,232','Carnivore · two different thorax options','Xenos 112–113')
+tag('guard5 guardT5','13:220,232,234','Guardian · thorax and launch glands','Xenos 112–113')
+tag('gp467','13:220,232','Guardian · thorax spines','Xenos 112–113')
+tag('ga467 gg467','13:220,234','Guardian · flank batteries or glands','Xenos 112–113')
+tag('nod57','13:210,222','Optional flank sets · Charybdis / Scylla','Xenos 111; 112–113')
+for k in 'acid2x plasma2x gland2x glands discharge'.split():ref[k]['page']='Xenos 111; 112–113'
+ref['mineSwap']['page']='Imperium 89–93,17,149,109,126,127,54–61; Xenos 33–34,99–101,101'
+import glob,pathlib,hashlib
+# Fail before either generated output changes if any cited source edition changes.
+chapters={}
+digest=hashlib.sha256()
+for f in '01 02 03 04 05 07 08 09 10 11 12 13'.split():
+ path,=pathlib.Path(sys.argv[1]).glob(f+'_*.md')
+ data=path.read_bytes().replace(b'\\r\\n',b'\\n'); digest.update(data)
+ chapters[f]=data.decode().splitlines()
+if digest.hexdigest()!='d81db2af4fab78e4ff422c8e84d3b8dd34b00adf3820c76aaa15eb41a2cb9ce8':
+ raise ValueError('XR source changed; review lines and page credits before regenerating')
 for row in ref.values():
  if not row['page']:
   f,n=row['source'].split(':',1)
   if row['source'] not in ['07:230','01:140;03:175;04:76;09:322;12:154']:
    heading=pathlib.Path(glob.glob(sys.argv[1]+'/'+f+'*md')[0]).read_text().splitlines()[0]
    row['page']=heading.split('(')[-1].rstrip(')').replace('p.','').replace('-','–')
- row['precision']='line only' if not row['page'] else 'section or multiple' if re.search('[–,;]',row['page']) else 'page'
+ for source in row['source'].split(';'):
+  ch,lines=source.split(':')
+  for group in lines.split(','):
+   span=[int(n) for n in group.split('–')]
+   assert 1<=span[0]<=span[-1]<=len(chapters[ch])
+   assert chapters[ch][span[0]-1].strip() and chapters[ch][span[-1]-1].strip()
+ row['precision']='section' if '–' in row['page'] else 'pages' if ',' in row['page'] else 'page'
 assert set(ref)==set(all)
 json.dump(ref,open('audit/upgrade-index.json','w'),ensure_ascii=False,indent=1);print(len(ref),len(all));print(' '.join(i for i in all if i not in ref))
 
@@ -33,5 +67,5 @@ p='audit/SHIP_AUDIT.md'
 header='## Shorthand concordance (generated from XR)' 
 with open(p) as f:body=f.read().split(header)[0].rstrip()
 with open(p,'w') as f:
- print(body+'\n\n'+header+'\n\nRanges are section locators, not claimed individual pages. Source = chapter:lines.\n\nID | Rule | Source | Printed locator | Precision\n---|---|---|---|---',file=f)
+ print(body+'\n\n'+header+'\n\nSource = chapter:lines (one-based). Page / pages = explicit printed citations in the Companion, not independent scans. Section = at least one unresolved range. See [evidence and limits](pages565.md).\n\nID | Rule | Source | Printed locator | Precision\n---|---|---|---|---',file=f)
  for k,q in sorted(ref.items()):print(' | '.join([k,q['rule'],q['source'],q['page'] or 'not stated',q['precision']]),file=f)
