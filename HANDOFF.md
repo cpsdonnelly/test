@@ -4,6 +4,13 @@ The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review 
 
 The person's preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence. Cost matters: you're more expensive than Savi, so do the thinking and leave long batch runs to Savi.
 
+## 16 Dec, final session (newest)
+
+- Spawn main is at 7aa1b79a (Claude batch review part 1, audit/claude-batch-review-1.md). Nothing published.
+- Reviewed so far: The Lost Tale (709), Garit's Escape (141), Light and Darkness (703), Into the Claw (720), Mission Nine partly. Fixes asked of Savi: 709 items 1 and 7, 141 item 1 (one edge per Barracuda group, printed text says one edge), 720 item 3 (contact-lost rule is not in the text).
+- Still open: the rest of audit/savi-guesses.md (Warp Rift 32 chain #728/#733 first, then convoys, tournament packs, Privateer, Gauntlet, Warp Rift 28, 715-727, 754). Source texts: clone cpsdonnelly/BFG-Scenarios and read extracted/ and catalogue/.
+- Savi still owes the fan-scenario build and the end-of-batch fixes. Tuning, data and search stage 2 remain gated as before.
+
 ## 16 Dec, late (newest; READ THIS FIRST, then the 16 Dec state below)
 
 Spawn main is at **deff057b** (rules epoch 29), and this repo is synced to it. Nothing is published to players; never run `spawn publish` unless thepangaean asks.
