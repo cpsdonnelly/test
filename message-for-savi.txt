@@ -45,6 +45,29 @@ tooling. The goal is playable battles in the build room.
 5. **Clerical (B1)** whenever.
 6. **LAST / lowest priority — Editor: practice positions** (thepangaean, 16 Dec). After all other tasks. Select/change scenario; select, place, move, change or remove ships, terrain and celestial phenomena. Edit hull health, critical damage and other ship state. Play from the arranged position and show engine move suggestions for learning. Always practice only: no medals, trophies, achievements or progress, whether or not suggestions are used.
 
+## A0b. Scenario picker: sources and filters (16 Dec, do with A0)
+
+Sources (a scenario can be printed in more than one place):
+1. Give every scenario `sources: [{book, issue, pages}]`, a list. XR scenarios get `{book:'XR'}`. The filter matches if ANY entry matches; the briefing lists all of them.
+2. One canonical book id per publication. Today one book is spelled several ways ("BFG Tournament Mission Pack" / "Tournament Mission Pack PDF pp.2, 12"; "Tactica Voidis" / "Tactica Voidis (BFG BBGM section)"). Page numbers go in `pages`, never in the book name.
+3. Known reprints to merge into ONE entry with two sources: Fanatic Magazine 7 + Fanatic Online 04 (Privateer); BFG 2002 Annual + Warp Storm; the Tactica Voidis scenario whose source line reads Warp Rift #28. Then scan Tactica Voidis (a compilation) for others printed elsewhere: same title, or same objectives and set-up, means a reprint.
+4. Same title with different rules is NOT a reprint: keep both and show the source beside the name. Check Hunter/Prey (70111 Project Distant Darkness vs 70106 Warp Storm), and Escalation (10206 Planet Killer 1) and The Gauntlet (40002 BFG Magazine 14) against the XR scenarios of the same name. If a fan record has the same rules as the XR one, drop the record and add its source to the XR scenario.
+
+Source filter, two levels (92 books is too many for one cycle button):
+- Group: XR rulebook / Official GW (BFG Magazine, Fanatic Magazine and Online, Annual, Warp Storm, Planet Killer, Tournament Mission Pack) / Warp Rift / Tactica Voidis and BBGM / Project Distant Darkness / Book of Nemesis / Starblade / Battlefleet Gothic Invasion / BFG Advanced Scenarios / Other fan.
+- Then a scrolling list of that group's books, with counts.
+
+Other filters (keep TYPE, OBJECTIVE, CONDITIONS):
+- Status: Official / Fan.
+- Size: small (up to 750) / standard (1000-1500) / large (2000+) / fixed fleets / any points.
+- Sides: 2 / 3 or more.
+- Factions: open to any / needs specific factions, then which faction.
+- Campaign: standalone / part of a series (13th Black Crusade, Gothic War, Armageddon, Damocles Gulf, Cerberus War, Spreading War, ...), then which.
+- Battlefield: open space / planet or low orbit / asteroids or debris / warp storm or nebula / station or hulk.
+- Automation: fully automated / has "Not automated" rules.
+- Text search on name and source.
+Put the extra filters behind a MORE FILTERS panel with a result count and reset. Derive every value from the record and SCEN_FAM, not hand lists, so new scenarios file themselves.
+
 ## A. Fan scenarios (main job; read scenarios/SPEC.md first)
 
 Every fan scenario becomes one JSON record in `scenarios/data/`, read by one interpreter in game.js. No
