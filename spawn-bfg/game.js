@@ -7713,7 +7713,7 @@ function vp(team,baseOnly=false) {
   if(G.quest4===9)for(const s of G.cargo4)if(s.dead){if(s.colonyRaid){if(team===1)v+=shipPts(s)}else if(team===s.colonyBy)v-=shipPts(s)}
   // Blockade Run: the runners score their own ships through the blockade: full points, a quarter if crippled
   if ((charter526[G.scen]?.objectives.includes("exit")||G.scen==="daemon131") && team === ATK()) for (const u of G.units) if (u.team === team) {
-    if(u.escort&&G.scen==="blockade"){
+    if(u.escort&&(G.scen==="blockade"||G.scen==="daemon131")){
       const escaped=u.ships.reduce((sum,s)=>sum+(s.escaped&&!s.dead?Math.max(0,shipPts(s)-fallen79(s)):0),0);
       v+=u.ships.filter(s=>s.dead).length*2>=u.ships.length?fractionVP(escaped,4):escaped;
     }
@@ -7763,7 +7763,11 @@ function finish(surrender) {
   if(G.pk&&!surrender){const w=G.machDown?ATK():DEF();G.result=G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY';G.resultSub=G.machDown?'Macharia destroyed':'Planet Killer stopped';G.busy=false;play(w?'lose':'win');try{page.moment(G.resultSub,7,3)}catch{}benchDone(mine,theirs);return}
   if(G.scen==='pelu'&&!surrender){const lead=(mine-theirs)*(DEF()?-1:1),winner=lead>=2000?DEF():ATK();G.result=G.auto?winName(winner)+' WINS':winner?'DEFEAT':'VICTORY';G.resultSub='Pelucidar · Navy margin '+lead+' / 2000 VP';G.busy=false;play(winner?'lose':'win');benchDone(mine,theirs,true);return}
   if(!surrender&&G.pirate326&&(G.pirate326.dead||G.pirate326.hp<=0)){G.result=G.auto?winName(ATK())+' WINS':'VICTORY';G.resultSub='Ork pirate base destroyed';G.busy=false;play('win',.9);if(!globalThis.bfgBench)try{page.moment('Pirate base destroyed',8,3)}catch{}benchDone(mine,theirs);return}
-  if(G.exe76&&!surrender){const team=G.purged76||alive(G.exe76)&&!lost523(G.exe76)?ATK():DEF();G.result=G.auto?winName(team)+' WINS':team?'DEFEAT':'VICTORY';G.resultSub=G.purged76==='edge'?'Planet destroyed · Armageddon strike':lost523(G.exe76)?'Planet Killer disabled':G.purged76?(G.pirate326?'Pirate base destroyed · D6 ':'Planet destroyed · D6 ')+G.purged76:team===ATK()?'Field held':'Exterminator lost';play(team?'lose':'win',.8);if(G.purged76)try{page.moment('Exterminatus · low orbit',8,3)}catch{}G.busy=false;benchDone(mine,theirs);return}
+  if(G.exe76&&!surrender){
+    // XR: planet destroyed = attacker, all Exterminators lost = defender, otherwise whoever holds the field. At the house
+    // turn limit with both fleets still on the table nobody holds it: victory points decide, a tie going to the defender
+    const live=G.purged76||alive(G.exe76)&&!lost523(G.exe76),defUp=G.ships.some(q=>q.team===DEF()&&(alive(q)||q.unit.reserve)),vpA=ATK()?theirs:mine,vpD=ATK()?mine:theirs;
+    const team=G.purged76?ATK():!live?DEF():!defUp?ATK():vpA>vpD?ATK():DEF();G.exeVP76=!G.purged76&&live&&defUp;G.result=G.auto?winName(team)+' WINS':team?'DEFEAT':'VICTORY';G.resultSub=G.purged76==='edge'?'Planet destroyed · Armageddon strike':lost523(G.exe76)?'Planet Killer disabled':G.purged76?(G.pirate326?'Pirate base destroyed · D6 ':'Planet destroyed · D6 ')+G.purged76:G.exeVP76?'Turn limit · victory points '+mine+' / '+theirs:team===ATK()?'Field held':'Exterminator lost';play(team?'lose':'win',.8);if(G.purged76)try{page.moment('Exterminatus · low orbit',8,3)}catch{}G.busy=false;benchDone(mine,theirs);return}
   if(G.strike75&&!surrender){
     const up=t=>G.ships.some(s=>s.team===t&&alive(s)&&!s.fixed),v=result75(G.bp75,up(ATK())&&!up(DEF()),d6),winner=v.win?ATK():DEF();
     G.result=G.auto?winName(winner)+' WINS':winner?'DEFEAT':'VICTORY';if(!winner&&!G.auto)try{page.moment('Planet Strike · '+G.bp75+' bombardment points',8,3)}catch{}G.resultSub=G.bp75+' bombardment points · '+v.line;play(winner?'lose':'win',.9);G.busy=false;benchDone(mine,theirs);return;

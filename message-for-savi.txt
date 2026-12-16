@@ -14,6 +14,11 @@ without thepangaean's word.
 **2. Restart tuning now, alongside 1** (section C, but without `SNAP=`). Weights carry over through `FROM=`; restart from
    the newest ledger after each item of 1 lands. It's background compute, so it doesn't slow your coding.
 **2b. Claude's gate:** when 1 passes Claude's check, Claude sweeps the victory conditions and set-up of every scenario
+   **PASSED 16 Dec (Claude).** All 31 scenarios checked against XR 14: turn order, game length, victory conditions, set-up
+   and special rules. Two fixes, both mine, RULES_EPOCH 25: Daemon Blockade escort escapes now score as in Blockade Run
+   (XR: "same victory conditions"), and Exterminatus at the house turn limit with both fleets on the table goes to VP
+   (XR's "holds the field" can't apply; tie to the defender) where it used to hand the attacker a win. Data gathering may
+   start on epoch 25. J1 and J2 (player fleet menus) don't block it: the AI presets are legal.
    the bench plays (`SCENS=all`). Data gathering starts only after Claude posts that it passed.
 **3. When 1 and 2b are finished: start gathering data** (add `SNAP=snaps` back to the C command), then train the learned
    evaluation (E) once 20,000 games of the current RULES_EPOCH are saved. Run the search settings (D) in the same window.
@@ -146,6 +151,25 @@ I2. **Xenos escort squadrons:** one squadron of 2-6 per capital ship, 1 Fortune 
     Craftworld Eldar), allies of convenience. Only the Xenos Cutter is offered now.
 I3. Check refitted torpedoes (+20) are offered to every torpedo-armed Wolf-Pack capital ship, and pirate escort
     deployment follows the convoy rules where a scenario places convoy ships separately.
+
+## J. Claude's review of the eight rule tasks (16 Dec)
+
+Accepted against XR: F2 Courier (free, 20cm, Railguns 30cm FP1, capacity 1, transport scenarios only), F3 Planet Killer
+(0-1, 13th Black Crusade only, fleet 1000+, flagship, counts as a battleship, not with the Chaos Space Hulk), H3 (the
+Hidden Convoy is XR's Convoy: limit = half the chosen capacity x100), I1 (one captain per started 500 of the fleet, one
+required at 750+, next dearest capital first), I2 (one xenos squadron per capital, one faction per squadron), I3
+(refitted torpedoes offered to torpedo-armed capitals only; escorts refused by stores63 and buildWhy).
+
+J1. **Pelucidar player fleet** (H1 follow-up). pelFleet515 is a fixed Gothic menu with no list checks: four Emperors
+    and no cruisers pass, though the Imperial lists allow one battleship per three cruisers. XR says "Imperial Navy" and
+    this is the Third Armageddon War, so offer the Armageddon list too (Apocalypse, Oberon, Armageddon battlecruiser).
+    Build through buildWhy for the chosen Imperial Navy list, plus the scenario's own limits: cruisers, battlecruisers
+    and battleships only, up to four minefields at 40 inside the 1500. Keep the AI preset (it is legal: 1340 + 160).
+J2. **Gauntlet player fleets** (H2 follow-up). squad521 offers only Gothic ships and fixes squadrons at 2 Navy or 3 Ork
+    escorts. XR: the Imperial player "chooses their fleet normally" (escorts, light cruisers, at most one cruiser) and the
+    Orks take "any number of escorts (in valid squadrons)". Build through buildWhy for the chosen list, with those
+    limits and squadron sizes the list allows. Points and victory rules are already right.
+Neither blocks data collection: the bench flies the AI presets, which are legal.
 
 ## G. Old training data is void (15 Dec; current RULES_EPOCH: see learned/rules-epoch.mjs)
 

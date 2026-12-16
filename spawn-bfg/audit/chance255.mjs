@@ -20,7 +20,8 @@ for(g.atk of [0,1]){
   for(const list of lists){
    const b=a.chanceList235(team,list);assert(b)
    const why=a.buildWhy(b)
-   if(list==='hivefleet'||team!==g.atk&&['bakka','kabal5'].includes(list)){assert.match(why,/No .*starter/);warn++;continue}
+   if(team!==g.atk&&list==='kabal5'){assert.equal(why,'520 points over 1000');warn++;continue}
+   if(list==='hivefleet'||team!==g.atk&&['bakka'].includes(list)){assert.match(why,/No .*starter/);warn++;continue}
    assert.equal(why,'',list);pass++
    assert.equal(a.fleetOf(b).units.length,b.units.length)
    for(const [rank,c] of a.commandMenu(b).entries()){

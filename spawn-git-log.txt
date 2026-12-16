@@ -1,60 +1,400 @@
-3bde8fa5 Chance Encounter: train from 750 up, keep the drawn faction (same-faction list or next size), fill with capital+escort pairs, Dark Eldar patrol where its minimum fits; epoch 24
-247a4f05 edited architecture
-26f0a122 edited SAVI TASKS and status550
-f74f68dd edited SAVI TASKS and status550
-c91f185f edited top557
-bdac5c41 Chance Encounter: top XR's minimum forces up to the limit (chanceFill236); bench fills at random; review of H4; epoch 23
-fde791a5 edited dock556
-f506b436 edited status550
-2351d73c edited port555
-118fa86e edited SAVI TASKS and status550
-a7551320 edited mistakes196
-3618238b edited sharpbench
-61eadfd4 edited status550
-6ac0c125 edited SAVI TASKS
-c23d2e57 edited design, game and rules epoch
-4005836b edited limits553, breaker, game, missions and sharpbench
-277eea01 edited SAVI TASKS and status550
-82e75239 Bench: points limits follow each scenario's XR Forces rule; fixed-force scenarios keep their sizes; builder builds the drawn list at any size; Normal sides build at random; task H4
-90261a5c edited invalid552, parts531 and validate552
-75d59289 edited status550
-35d7eb82 edited SAVI TASKS and mistakes196
-fde717a2 edited sharpbench
-a6480cd5 edited SAVI TASKS and status550
-574f6668 edited stock549
-d5d156e7 edited env550, environment550 and parts531
-5b68d38d edited stock549
-d5986c61 edited SHIP AUDIT, alias526 and upgrade index
-ee337c47 edited SAVI TASKS
-52680232 edited garrison546
-0020e55b edited sharpbench
-f38cc6b2 Bench: per-seed points limits (LIMITS), fleet-size features, context-aware fleet builder preferences tuned by SPSA (BUILD=1); Claude checks every booklet scenario
-015611e4 refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
-c9aec78a edited garrison546
-0ff321db edited garrison546
-5ebdb076 edited garrison546
-37f86ce9 edited garrison546
-fa0433a5 edited status544
-e94b3bd5 edited garrison546
-f6b4b935 edited SAVI TASKS and mistakes196
-c9c76543 edited schema545 and features
-2fac173a edited score273
-2a27d151 edited SAVI TASKS and defences504
-370efd66 edited oracle544
-83930d5d edited status544
-df7d75b9 edited SAVI TASKS
-47c6a8c7 edited placement543 and parts531
-1e90dcc5 edited multi543
-17b3b218 edited SAVI TASKS and mistakes196
-4b67bb1b edited ships vs xr
-cd33ad02 edited SHIP AUDIT, alias526 and blueprint questions
-1183d8a0 edited convoy541
-b30af0a7 edited alias526 and upgrade index
-293ed696 edited SAVI TASKS
-b4ae452e the turn dial and movement log follow the battle limit you chose
-37cda56a edited cadia540
-cd8d4823 edited architecture
-a10ac7a5 edited SAVI TASKS, mistakes196, zone537, design, game and rules epoch
-659a8bf6 edited zone537, design, game and rules epoch
-0ec54e6e edited SAVI TASKS
-ab6b6d8b edited fixed536, design and game
+fd725898 2026-12-16 Claude Scenario sweep passed: Daemon Blockade escort escapes as Blockade Run; Exterminatus turn limit decided by VP; epoch 25
+f58e89b5 2026-12-16 savi edited chance255
+5d974ead 2026-12-16 Claude Review of the eight rule tasks: six accepted; J1 Pelucidar and J2 Gauntlet player fleets need list checks
+3bde8fa5 2026-12-16 Claude Chance Encounter: train from 750 up, keep the drawn faction (same-faction list or next size), fill with capital+escort pairs, Dark Eldar patrol where its minimum fits; epoch 24
+247a4f05 2026-12-16 platform edited architecture
+26f0a122 2026-12-16 savi edited SAVI TASKS and status550
+f74f68dd 2026-12-16 savi edited SAVI TASKS and status550
+c91f185f 2026-12-16 savi edited top557
+bdac5c41 2026-12-16 Claude Chance Encounter: top XR's minimum forces up to the limit (chanceFill236); bench fills at random; review of H4; epoch 23
+fde791a5 2026-12-16 savi edited dock556
+f506b436 2026-12-16 savi edited status550
+2351d73c 2026-12-16 savi edited port555
+118fa86e 2026-12-16 savi edited SAVI TASKS and status550
+a7551320 2026-12-16 savi edited mistakes196
+3618238b 2026-12-16 savi edited sharpbench
+61eadfd4 2026-12-16 savi edited status550
+6ac0c125 2026-12-16 savi edited SAVI TASKS
+c23d2e57 2026-12-16 savi edited design, game and rules epoch
+4005836b 2026-12-16 savi edited limits553, breaker, game, missions and sharpbench
+277eea01 2026-12-16 savi edited SAVI TASKS and status550
+82e75239 2026-12-16 Claude Bench: points limits follow each scenario's XR Forces rule; fixed-force scenarios keep their sizes; builder builds the drawn list at any size; Normal sides build at random; task H4
+90261a5c 2026-12-16 savi edited invalid552, parts531 and validate552
+75d59289 2026-12-16 savi edited status550
+35d7eb82 2026-12-16 savi edited SAVI TASKS and mistakes196
+fde717a2 2026-12-16 savi edited sharpbench
+a6480cd5 2026-12-16 savi edited SAVI TASKS and status550
+574f6668 2026-12-16 savi edited stock549
+d5d156e7 2026-12-16 savi edited env550, environment550 and parts531
+5b68d38d 2026-12-16 savi edited stock549
+d5986c61 2026-12-16 savi edited SHIP AUDIT, alias526 and upgrade index
+ee337c47 2026-12-16 savi edited SAVI TASKS
+52680232 2026-12-16 savi edited garrison546
+0020e55b 2026-12-16 savi edited sharpbench
+f38cc6b2 2026-12-16 Claude Bench: per-seed points limits (LIMITS), fleet-size features, context-aware fleet builder preferences tuned by SPSA (BUILD=1); Claude checks every booklet scenario
+015611e4 2026-12-16 Spawn refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+c9aec78a 2026-12-16 savi edited garrison546
+0ff321db 2026-12-16 savi edited garrison546
+5ebdb076 2026-12-16 savi edited garrison546
+37f86ce9 2026-12-16 savi edited garrison546
+fa0433a5 2026-12-16 savi edited status544
+e94b3bd5 2026-12-16 savi edited garrison546
+f6b4b935 2026-12-16 savi edited SAVI TASKS and mistakes196
+c9c76543 2026-12-16 savi edited schema545 and features
+2fac173a 2026-12-16 savi edited score273
+2a27d151 2026-12-16 savi edited SAVI TASKS and defences504
+370efd66 2026-12-16 savi edited oracle544
+83930d5d 2026-12-16 savi edited status544
+df7d75b9 2026-12-16 savi edited SAVI TASKS
+47c6a8c7 2026-12-16 savi edited placement543 and parts531
+1e90dcc5 2026-12-16 savi edited multi543
+17b3b218 2026-12-16 savi edited SAVI TASKS and mistakes196
+4b67bb1b 2026-12-16 savi edited ships vs xr
+cd33ad02 2026-12-16 savi edited SHIP AUDIT, alias526 and blueprint questions
+1183d8a0 2026-12-16 savi edited convoy541
+b30af0a7 2026-12-16 savi edited alias526 and upgrade index
+293ed696 2026-12-16 savi edited SAVI TASKS
+b4ae452e 2026-12-16 savi the turn dial and movement log follow the battle limit you chose
+37cda56a 2026-12-16 savi edited cadia540
+cd8d4823 2026-12-15 platform edited architecture
+a10ac7a5 2026-12-15 savi edited SAVI TASKS, mistakes196, zone537, design, game and rules epoch
+659a8bf6 2026-12-15 savi edited zone537, design, game and rules epoch
+0ec54e6e 2026-12-15 savi edited SAVI TASKS
+ab6b6d8b 2026-12-15 savi edited fixed536, design and game
+72ab3178 2026-12-15 savi edited SAVI TASKS
+a274d273 2026-12-15 savi edited cadia536
+4319fe62 2026-12-15 savi edited coverage532, evidence535 and codes
+193d8863 2026-12-15 savi edited SAVI TASKS and summary531
+56acce53 2026-12-15 savi edited evidence535 and review535
+4b7c6293 2026-12-15 savi edited regression534
+429e83bf 2026-12-15 savi edited mistakes196 and game
+4e1acd24 2026-12-15 savi edited chance255
+14bf9189 2026-12-15 savi edited min533
+7392b04d 2026-12-15 savi edited SAVI TASKS and summary531
+194e4289 2026-12-15 savi edited verify532
+9af7595c 2026-12-15 savi edited parts531
+328fda1e 2026-12-15 savi edited SAVI TASKS and coverage532
+21c6c0f8 2026-12-15 savi edited parts531
+fb3eb489 2026-12-15 savi edited summary531
+ab369f0c 2026-12-15 savi edited 049 wr the corpse, report, check and illustrations529
+6b947900 2026-12-15 savi edited 035 wr nest raid, report, check, illustrations529 and maps529
+19665208 2026-12-15 savi edited crowd530
+6114f52b 2026-12-15 savi edited SAVI TASKS
+8ca9c825 2026-12-15 savi edited illustrations529 and maps529
+7fa8d694 2026-12-15 Spawn refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)
+7a510d73 2026-12-15 savi edited review529
+94f40378 2026-12-15 savi edited SAVI TASKS and design
+f1c81939 2026-12-15 savi edited SHIP AUDIT, alias526 and upgrade index
+1c685b75 2026-12-15 savi edited target528 and game
+9f3bc333 2026-12-15 savi edited alias526 and upgrade index
+5547e571 2026-12-15 savi edited alias526 and upgrade index
+e2447a66 2026-12-15 savi edited SAVI TASKS, blockade526, fleet526, mistakes196, raid526 and design
+877d0f52 2026-12-15 savi edited alias526 and upgrade index
+06eba83e 2026-12-15 savi edited blockade526, fleet526, raid526 and charter526
+e2cda56d 2026-12-15 savi edited charter526
+52ef7b91 2026-12-15 savi edited SAVI TASKS and SHIP AUDIT
+f6b9696e 2026-12-15 savi edited alias526 and upgrade index
+026fb037 2026-12-15 savi edited charter526 and game
+b946c9af 2026-12-15 savi edited upgrade index
+ebd6d186 2026-12-15 savi edited alias526
+86ef3019 2026-12-15 savi edited SAVI TASKS and mistakes196
+f8b0097c 2026-12-15 savi edited design, game and rules epoch
+661554d6 2026-12-15 savi edited deploy525
+6ea25a2b 2026-12-15 savi edited deploy525
+f250d24d 2026-12-15 savi edited SAVI TASKS
+ac81f791 2026-12-15 savi edited run524
+689af16a 2026-12-15 savi edited edge523, design, game and rules epoch
+a4995c3f 2026-12-15 savi edited mistakes196 and game
+971efbeb 2026-12-15 savi edited check522
+97a5a3b1 2026-12-15 savi changed mistakes196
+21cf9260 2026-12-15 savi edited bane269
+626498a7 2026-12-15 platform edited architecture
+5381ce75 2026-12-15 Claude converge: every scenario side and faction group must settle, not just the average
+02cc5d83 2026-12-15 Claude Tuner: converge (ledger-only settling check) and progress (latest vs earlier weights) modes; Claude's scenario sweep gate before data
+bd7a2aed 2026-12-15 savi Run the Gauntlet as Navy or Orks. Choose capacity, squadrons and entry edges; deliver three holds. Added its victory trophy
+3d7ce197 2026-12-15 savi Add the 505-point Planet Killer to the 13th Black Crusade with normal recharge, separate from Macharia’s overcharge
+a849df2a 2026-12-15 savi edited game, yard519, design and rules epoch
+24aebad0 2026-12-15 savi edited progress510
+57a0ac03 2026-12-15 savi Allow single-faction xenos escort squadrons in the Wolf-Pack and charge one Fortune per squadron
+e7cba149 2026-12-15 savi edited progress510
+5cc0397e 2026-12-15 savi Choose 2–10 cargo capacity before Hidden Convoy. Patrol budget, raider dice and delivered totals follow the choice
+9f2c29cb 2026-12-15 Claude Savi task list: priority order (rules before training data); rules epoch only for changes to existing games
+ef28a4c1 2026-12-15 savi edited progress510
+ef6ed9a8 2026-12-15 Claude Wolf-Pack: pirate escorts follow convoy rules unless exempted for 1 Fortune; refits for Men O' War and the strike cruiser only; Savi task I
+70614e66 2026-12-15 savi Add extra pirate captains on the next most expensive native capital ships with their own rerolls
+0265f089 2026-12-15 savi Build Pelucidar’s fleet before deployment with ships and up to four minefields sharing one 1,500 point budget
+1d4773fb 2026-12-15 savi edited progress510
+d9daad77 2026-12-15 Claude Assault scenarios: 2 convoy capacity per started 500 at any size, squadrons of 1-6; Savi task H from the support-asset and transport check
+b32a5cb5 2026-12-15 savi edited worlds507, design, game and rules epoch
+3310c888 2026-12-15 savi Credit lost mines to the opposing fleet, and prevent duplicate campaign garrisons across planets
+c16ee63a 2026-12-15 savi Roll Business as Usual for solo Wolf-Pack cargo and skip it when the mission already requires transports
+855c33e1 2026-12-15 savi edited progress510
+85fb371e 2026-12-15 savi edited limits253 and proteus512
+ca9c24d5 2026-12-15 savi Check complete 2,000 point Proteus forces and escort requirements in both seats
+615c9368 2026-12-15 savi Check all 99 grids for out-of-bounds marks and compare the orbital dock sightlines with the smallest and largest legal planet
+be60ec12 2026-12-15 savi Limit each pirate captain to one command reroll per turn. Verify fresh turns restore access, not spent dice
+99a88e79 2026-12-15 savi edited progress510
+9721bfe4 2026-12-15 savi edited mistakes196 and progress510
+c44e33ba 2026-12-15 savi Offer paid transport choices before deployment in Hidden Convoy and Navigate the Storm. Apply pirate reroll penalties
+712f3d75 2026-12-15 savi Use a Grand Galleon for the pirate patrol and a Blackstone for the invasion. Check both seats
+46920b6e 2026-12-15 savi Lead the Wolf-Pack from Murder, not the allied Fra’al. Keep Chance patrol warnings
+88534c55 2026-12-15 savi edited hulls471
+250efa78 2026-12-15 savi Muster a Wolf-Pack pirate patrol with Fra’al and Stryxis allies, ether overload and ghost-light fire
+4f710d84 2026-12-15 savi Demiurg hired reserves count against cruiser quotas. Retreating mercenaries steer for the nearest edge after a failed test
+2f310f0f 2026-12-15 Claude Rules: table refits only where XR lists allow them, Chaos hulk ram rules, hero Ld cap; rules epoch 2
+c7187538 2026-12-15 savi Choose zero to four fields at Pelucidar, keep minefields apart from planet records and protect each fleet’s allowance
+1b649eb3 2026-12-15 savi edited defences504 and design
+af7b0849 2026-12-15 savi Check support and transport references on all 211 blueprint records against XR exceptions
+7455cd46 2026-12-15 savi Separate each planet’s bonus, share one fleet allowance and account for paid convoy upgrades
+3bf99d17 2026-12-15 savi changed defences504
+06a153dc 2026-12-15 platform edited architecture
+bc3096d6 2026-12-15 Claude Savi task G: delete pre-fix training data, bump RULES_EPOCH with each rules fix
+19eebe34 2026-12-15 Claude Savi task F: pirate list, courier, Planet Killer purchase, hulk ram, missing support assets, transport checks, ground-bases answer; correct the missing-unit list
+ddbf7909 2026-12-15 Claude Proteus counts 12 required drones in the campaign check and leads the hive fleet; bench LIMIT option and a build-check probe
+5806c752 2026-12-15 savi edited progress499
+3131ae6b 2026-12-15 savi edited hulls471
+b6585dc6 2026-12-15 savi edited primary506, brood2531, design, game, mineFits and proteus506
+26ccccd4 2026-12-15 savi edited defences504
+f344407b 2026-12-15 savi edited support504 and game
+d1e766b6 2026-12-15 savi edited mistakes196, prices212 and progress499
+4731df1f 2026-12-15 savi edited campaign296 and hulls471
+59e4a2f5 2026-12-15 savi edited hulk505
+0757991c 2026-12-15 savi edited defences504
+b9329b31 2026-12-15 Claude Chaos Space Hulk (XR 07, Imperium p.44-45): 650 pts, flagship only, -1 Ld, no Marks, bays doubled for the launch limit; shares the Ork hulk's movement, damage and critical rules
+a6197835 2026-12-15 savi edited support504, design, docks and game
+255f5a29 2026-12-15 savi edited progress499
+08a38509 2026-12-15 savi edited fire503, hulls471, design, game and supportYard255
+4c0168b2 2026-12-15 savi edited progress499
+a1736806 2026-12-15 savi edited decoy502, hulls471, design, freight500 and game
+4203cc97 2026-12-15 savi edited progress499
+a8498c87 2026-12-15 savi edited freight500, hulls471, design, escort501, game and missions
+1a951fe5 2026-12-15 savi edited progress499
+8b2614df 2026-12-15 Claude Rules epoch on saved games; the exporter refuses games played under older rules
+9d3217c6 2026-12-15 savi edited cheap501, design and game
+21313f7f 2026-12-15 savi edited progress499
+cb4e24cc 2026-12-15 savi edited hulls471
+b1e12fc0 2026-12-15 savi edited hulls471 and design
+e4e59605 2026-12-15 savi edited armed500, freight500, bulk500, clip500, game and missions
+1ebc803e 2026-12-15 savi edited progress499
+8f09d835 2026-12-15 savi edited hulls471 and prices212
+e0e7043c 2026-12-15 savi edited hulls471 and design
+b4dc417c 2026-12-15 savi edited commerce499, bases, game, mineFits and tauEmpire
+4c157c70 2026-12-15 savi edited bast499, cit499, demi499, strong499 and tauYard2530
+ba3df4ea 2026-12-15 savi edited progress499
+0ce60d51 2026-12-15 savi edited game
+d15d1959 2026-12-15 savi edited hulls471
+dc4213ca 2026-12-15 savi edited prices212
+6bc048c3 2026-12-15 savi edited mistakes196 and design
+c25edf2e 2026-12-15 savi edited sphere498, game and tauEmpire
+ae124eef 2026-12-15 savi edited hulls471, queue491 and design
+c6719332 2026-12-15 savi edited caravan497, game, tauEmpire and tauYard2530
+390e53cb 2026-12-15 Claude Space Hulk weapons-cluster critical only hits weapons facing the attacker (XR 18); audit Marine, Chaos and star fort tables
+fa64e432 2026-12-15 savi edited city496, hulls471 and game
+02535015 2026-12-15 savi edited mistakes196, queue491 and design
+54f016d6 2026-12-15 savi edited city496, game and tauYard2530
+2882a622 2026-12-15 savi edited prices212 and game
+5f1e805d 2026-12-15 savi Nicassar Rigs take four Dhows each, separate from Tau hooks
+ec251df9 2026-12-15 platform edited architecture
+d0cac155 2026-12-15 savi edited progress484
+1ad27a25 2026-12-15 savi edited design
+42ec5f9c 2026-12-15 savi edited hulls471, nest494, docks, game and yards
+c173f500 2026-12-15 savi edited progress484
+ed32efbe 2026-12-15 savi edited cross493 and queue491
+eb6e755e 2026-12-15 savi edited queue491
+57500794 2026-12-15 savi edited cross493
+024519ff 2026-12-15 savi edited cutter492, cutterFish492, fittings253, game and warrant2535
+47a2a535 2026-12-15 savi edited progress484
+0aaa9f42 2026-12-15 savi edited design
+7163233f 2026-12-15 savi edited cutter492 and game
+571e7fe5 2026-12-15 savi edited queue491
+b8092ce8 2026-12-15 savi edited progress484
+c5ea0f50 2026-12-15 savi edited courier487, mistakes196, design and game
+7f9720b5 2026-12-15 Claude Keep the weight cache bench-only so the live game holds no device-local state; games unchanged
+92d18adc 2026-12-15 savi edited queue491
+701a09b8 2026-12-15 savi edited queue491
+bf92e1ed 2026-12-15 savi edited queue491
+c9572313 2026-12-15 Spawn Merge 2 commits into main
+d8e63e3e 2026-12-15 Claude Savi task list: scenarios by spec first, clerical work, restarts on new code
+e16e950f 2026-12-15 Claude Draft new-player tutorial built on Cruiser Clash
+adb04ee7 2026-12-15 savi edited progress484
+a5030762 2026-12-15 savi edited dormant490 and hulls471
+020b48ae 2026-12-15 savi edited hulls471 and design
+61281dd1 2026-12-15 savi edited dormant490, blackstone, docks and game
+d11703a4 2026-12-15 savi edited progress484
+4b5925cf 2026-12-15 savi edited security489, design, docks and game
+66b3a473 2026-12-15 savi edited progress484
+e9d97c26 2026-12-15 savi edited hulls471
+c685fe02 2026-12-15 savi edited hulls471 and design
+8bf588fe 2026-12-15 savi edited security489 and game
+2286c807 2026-12-15 savi edited security489 and tauYard2530
+5d310e64 2026-12-15 savi edited progress484 and design
+eea03b2a 2026-12-15 savi edited mistakes196 and game
+a7bad35d 2026-12-15 savi edited dhow488, hulls471, design and game
+9adbe34b 2026-12-15 Spawn Merge 1 commit into main
+131963ab 2026-12-15 savi edited prices212
+91ce7907 2026-12-15 Claude Speed: prune bench effects, drop fork effects, memoise W, hoist per-target work; games unchanged
+9041b2ec 2026-12-15 savi edited dhow488, eligibility249, game, tauEmpire and tauYard2530
+27dd2975 2026-12-15 savi edited progress484
+af31ea8d 2026-12-15 savi edited progress484
+c63f3539 2026-12-15 savi edited design
+fa7bcd69 2026-12-15 savi edited courier487, fittings253, game and tauYard2530
+64567eb5 2026-12-15 savi edited progress484
+b22dce75 2026-12-15 savi edited prices212
+b0deef15 2026-12-15 savi edited design
+203df0ca 2026-12-15 savi edited hulls471, slav486, game and ruin249
+b58cc168 2026-12-15 savi edited design
+3bcfb5b4 2026-12-15 savi edited est485 and game
+e4de4b92 2026-12-15 savi edited design
+221ddeb5 2026-12-15 savi edited est485, game and ruin249
+3d18d216 2026-12-15 savi edited progress484 and design
+48fff56a 2026-12-15 savi edited scion484 and game
+6a4b48ed 2026-12-15 savi edited scion484
+f6e24a14 2026-12-15 savi edited scion484
+1e694ce6 2026-12-15 savi edited mistakes196
+cf1db579 2026-12-15 savi edited scion484, game and ruin249
+f035fc80 2026-12-15 savi edited 12 files
+f081d59f 2026-12-15 savi edited 086 m07 rath last stand, 091 m19 evacuation sylkell, 118 m08 antioc 1, 127 m16 laurentix, 150 dd ch1 m3, 152 dd ch1 m2, draw, orbits483 and blueprintMaps991
+4e39a8ad 2026-12-15 savi edited orbits483
+13a0664b 2026-12-15 savi edited orbits483
+7e834d1d 2026-12-15 Claude Ship, upgrade and table audit against XR, with the two audit scripts
+3c3a18a0 2026-12-15 Claude Hierarchical scenario factor: family + sub-family + scenario offsets, centred level by level
+5a61e569 2026-12-15 Claude Scenario codes FFSVV: families by objective, sub-families, similarity-ordered variants
+48e1605e 2026-12-15 Claude Map review: booklet-style to-scale redraws of 99 grid sketches, checker, findings
+d04b6a9d 2026-12-15 platform edited architecture
+87b8c308 2026-12-15 savi edited progress470
+84f4679e 2026-12-15 savi edited hulls471
+28a1ccf6 2026-12-15 savi edited wage482
+4ed52a59 2026-12-15 savi edited prices212, design, game, ruin249 and wage482
+66aaacea 2026-12-15 savi edited wage482
+0eca9145 2026-12-15 savi edited progress470
+6d477f63 2026-12-15 savi edited hulls471
+48bb70da 2026-12-15 savi edited progress470
+278a2ea5 2026-12-15 savi edited hulls471, mistakes196 and design
+ea792a8d 2026-12-15 savi edited prices212, relic480, flights, game, relics480, reliquary2532, va480, vb480, vc480, vd480, ve480 and vf480
+ee01a0bd 2026-12-15 savi edited relic480
+4a0e2ff7 2026-12-15 savi edited progress470
+fd8e6b79 2026-12-15 savi edited mistakes196, shoal479 and contacts
+6a15a846 2026-12-15 savi edited progress470
+217ef736 2026-12-15 savi edited original468
+80b3847c 2026-12-15 savi edited conflicts478
+ce605d83 2026-12-15 savi edited progress470, ultima476, design and game
+f19b40b5 2026-12-15 savi edited mistakes196, ultima476, design and game
+bba6ff0c 2026-12-15 savi edited progress470 and design
+0c5493a2 2026-12-15 savi edited hulls471, prices212, ultima476, game and reliquary2532
+b46d70b6 2026-12-15 savi edited original468
+9ca5a04b 2026-12-15 savi edited original468 and progress470
+e7d04ff2 2026-12-15 savi edited game
+a8932544 2026-12-15 savi edited magi475, mistakes196, design and game
+6fe459ae 2026-12-15 savi edited original468
+c0a580cf 2026-12-15 savi edited original468 and progress470
+115dbb31 2026-12-15 savi edited ark473, hulls471, prices212, design and game
+169e75ab 2026-12-15 savi edited progress470 and game
+bfb0d0b5 2026-12-15 savi edited hulls471, mistakes196, prices212, design, game, memperor472 and moberon472
+3fe257c5 2026-12-15 savi edited forge472
+43bea681 2026-12-15 savi edited hulls471
+a9027c9e 2026-12-15 savi edited mistakes196, original468, progress470 and design
+aa3c4d43 2026-12-15 savi edited hecate471, hulls471 and game
+bb94a5ab 2026-12-15 savi edited hulls471
+18219550 2026-12-15 savi edited progress470
+016bb581 2026-12-15 savi edited limits253
+94f123be 2026-12-15 savi edited prices212
+254c80a2 2026-12-15 savi edited front470
+224b980e 2026-12-15 savi edited repair469, brood2531 and fittings253
+ed63b534 2026-12-15 savi edited mistakes196, original468 and design
+0e30eaf9 2026-12-15 savi edited node468, biofit and game
+66b75c0d 2026-12-15 savi edited bio467 and game
+10b93e7e 2026-12-15 savi edited mistakes196 and design
+9e063115 2026-12-15 savi edited bio467
+aab3a20d 2026-12-15 savi Carnivores choose two different thorax organs, Guardians mix flanks and thorax, claws and tendrils both attack
+3e1329b4 2026-12-15 platform edited architecture
+db7cfbaf 2026-12-15 savi edited pairs467
+6e27e26a 2026-12-15 savi edited parents462 and progress458
+7820a09a 2026-12-15 savi edited mistakes196 and design
+bab16c79 2026-12-15 savi edited dispatch466 and game
+868bcf01 2026-12-15 savi edited mistakes196 and design
+91086ae5 2026-12-15 savi edited dispatch466 and game
+1d388320 2026-12-15 savi edited game
+1571b85a 2026-12-15 savi edited dispatch466
+f0da6319 2026-12-15 savi edited progress458
+0356c254 2026-12-15 savi edited orders465 and game
+c9fd3661 2026-12-15 savi edited mistakes196 and design
+2a6453d0 2026-12-15 savi edited game
+060cd738 2026-12-15 savi edited orders465
+1ec62ffc 2026-12-15 savi edited parents462 and progress458
+93e15b22 2026-12-15 savi edited organ464
+dbfc29bb 2026-12-15 savi edited mistakes196 and design
+79c05919 2026-12-15 savi edited organ464, brood2531 and game
+3e2aebeb 2026-12-15 savi edited parents462 and progress458
+90d6c11b 2026-12-15 savi edited mistakes196 and design
+fe40d521 2026-12-15 savi edited swarm463 and game
+0aed2653 2026-12-15 savi edited parents462 and progress458
+ce475405 2026-12-15 savi edited parent462
+e5739fb4 2026-12-15 savi edited parents462
+84bbec57 2026-12-15 savi edited progress458
+66a77141 2026-12-15 savi edited mistakes196 and design
+d4af3adb 2026-12-15 savi edited chaos461 and game
+f433f75b 2026-12-15 savi edited plates455 and progress458
+75a5c42c 2026-12-15 savi edited plates455
+1b8d1b17 2026-12-15 savi edited convoy460
+64dc1930 2026-12-15 savi edited progress458
+cc7cbf46 2026-12-15 savi edited restart459
+230797b4 2026-12-15 savi edited restart459
+a80a13e1 2026-12-15 savi edited plates455 and progress458
+0b85043c 2026-12-15 savi edited plates455 and progress458
+9f9865f9 2026-12-15 savi edited rank458
+c16b2007 2026-12-15 savi edited rank458
+abb2217d 2026-12-15 savi edited mind457
+c8712ff4 2026-12-15 savi edited mistakes196, plates455 and design
+f406045e 2026-12-15 savi edited mind457 and game
+412a777a 2026-12-15 savi edited geometry457
+4d071576 2026-12-15 savi edited node456
+eb1794df 2026-12-15 savi edited mistakes196 and design
+25d9ce22 2026-12-15 savi edited alien240, allied343, limits253, locks249, node456 and game
+39428277 2026-12-15 savi edited mistakes196, plates455 and design
+df89f638 2026-12-15 savi edited flag455
+a3934d73 2026-12-15 savi edited flag455 and game
+0f99c347 2026-12-15 platform edited architecture
+270a8fbf 2026-12-15 savi edited receipt445
+15f01056 2026-12-15 savi edited bridge178, mistakes196, named443, design and game
+59ae533f 2026-12-15 savi edited score159
+08b94fd9 2026-12-15 savi edited priority452 and receipt445
+87a58638 2026-12-15 savi edited field454, mistakes196, design and game
+c04578f5 2026-12-15 savi edited priority452
+23424f5e 2026-12-15 savi edited priority452 and receipt445
+efc95000 2026-12-15 savi edited pools257
+22a7a9c9 2026-12-15 savi edited priority452
+58308fab 2026-12-15 savi edited checklist451
+6741caf3 2026-12-15 savi edited receipt445 and game
+873d3b8e 2026-12-15 savi edited receipt445
+95b2f33a 2026-12-15 savi edited limits253
+fc12bf15 2026-12-15 savi edited alien240, allied343, limits253, locks249, mistakes196, design and game
+8e2bd222 2026-12-15 savi edited receipt445
+836a354f 2026-12-15 savi edited original450
+3a0a0bdd 2026-12-15 savi edited anchors386
+4e7575d1 2026-12-15 savi edited contact449
+5ffd50ea 2026-12-15 savi edited anchors386 and contact449
+606ea050 2026-12-15 savi edited mistakes196 and receipt445
+ccd76479 2026-12-15 savi edited receipt445 and game
+7efe9bf8 2026-12-15 savi edited corsair446
+24f43a0d 2026-12-15 savi edited corsair446, mistakes196, design, fittings253, game, sunweave253 and tube446
+6d8508d3 2026-12-15 savi edited anchors386
+25db6366 2026-12-15 savi edited receipt445
+d4e4543f 2026-12-15 savi edited anchors386
+514d76f5 2026-12-15 savi edited mistakes196, named443, design and game
+11bdfa3d 2026-12-15 savi edited review414
+9d96c3fb 2026-12-15 savi edited anchors386
+8b32951b 2026-12-15 savi edited named443
+ee1b7313 2026-12-15 savi edited named443, biel4, design, flame4, game, sunweave253 and wild4
+192dcf35 2026-12-15 platform edited architecture
+b9aca3f8 2026-12-15 savi edited receipt430
+6bc796b1 2026-12-15 savi edited mistakes196, design and game
+6738cb96 2026-12-15 savi edited point442, design, game, sunweave253 and ulthwe4
+972759f9 2026-12-15 savi edited anchors386 and receipt430
+361c0b44 2026-12-15 savi edited receipt430
+cf22fe46 2026-12-15 savi edited sword441
+9a8cb85b 2026-12-15 savi edited anchors386
+2e801836 2026-12-15 savi Sword of Eldanesh joins Craftworld muster as a single 80-point escort
+27624f67 2026-12-15 savi edited receipt430
+52f691df 2026-12-15 savi edited fit253 and review414
+31ef4594 2026-12-15 savi edited wyrm440, design, fittings253, game, sunweave253, wyrm4 and wyrmKeel440
+90305e57 2026-12-15 savi edited receipt430
