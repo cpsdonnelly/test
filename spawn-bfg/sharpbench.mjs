@@ -106,7 +106,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {craftSaves,rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {SC,craftSaves,rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   // SEARCH=C,K[,top[,z[,obj]]]: (obj = weight on the scenario's verdict in the leaf, default 1, 0 = VP only)
   // the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
@@ -261,6 +261,8 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         // Bench-only. A failed draw is not permission to use a flat 1000-point preset.
         // Pelucidar has no pre-bought Ork roster, its attacks arrive by special rule.
         const cap=a.LIMIT_(t)
+        // Fan scenarios with printed fleets: the game's buildPhase replaces these lists.
+        if(a.SC()?.fan&&!(cap>0)){own[t]=true;return {list:id,team:t,cmd:false,units:[],adm:null}}
         if(scen==='pelu'&&t===a.ATK()&&cap===0){own[t]=true;return {list:'greentide',team:t,cmd:false,units:[],adm:null}}
         const fits=q=>{if(!q?.units?.length)return false;q.team=t
           if(scen==='daemon131'&&(t===a.ATK()?!['gothic','bastion','bakka','armageddon','explorator','crusade','banisher','banishergk','corsair','craftworld'].includes(q.list):!['incursion','crusade13'].includes(q.list)))return false

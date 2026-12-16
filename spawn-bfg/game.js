@@ -7576,7 +7576,7 @@ function intercept105(s,x,z,yaw){
  return urgency*((distCm(s,t)-range)*.85+Math.min(14,guns)*2.4+(guns?12:0)+(bow?11:0)+(range<16&&guns?4:0));
 }
 function bestMoves(s) {
- if(G.scen==='fan90103'&&s.team===ATK()&&!s.escort){for(const t of G.ships.filter(t=>target714(s,t)).sort((a,b)=>distCm(s,a)-distCm(s,b)+20*(Number(a.escort)-Number(b.escort)))){const p=pathFor(s,t.x,t.z);if(p.valid&&!p.off&&distCm(p,t)<distCm(s,t)-1)return {best:p,bv:100,st:null,sv:-1e9}}}
+ if(G.scen==='fan90103'&&s.team===ATK()&&!s.escort&&mindOf(s.team)!=='sharp'){for(const t of G.ships.filter(t=>target714(s,t)).sort((a,b)=>distCm(s,a)-distCm(s,b)+20*(Number(a.escort)-Number(b.escort)))){const p=pathFor(s,t.x,t.z);if(p.valid&&!p.off&&distCm(p,t)<distCm(s,t)-1)return {best:p,bv:100,st:null,sv:-1e9}}}
  if(s.marker713){const t=s.pilot709?{x:s.x,z:-5.2}:G.ships.find(q=>q.pilot709&&alive(q));if(t){const a=G.ships.indexOf(s)*2.4,dx=s.pilot709?0:.58*Math.sin(a),dz=s.pilot709?0:.58*Math.cos(a);const p=pathFor(s,t.x+dx,t.z+dz);if(p.valid&&!p.off)return {best:p,bv:100,st:null,sv:-1e9}}}
   // Lost Tale: match the shuttle's pace instead of falling behind on turn one.
   if((G.scen==='fan40131'||G.scen==='fan30106')&&s.cls==='trader62'){
@@ -7590,6 +7590,7 @@ function bestMoves(s) {
   const B=globalThis.bfgBench, trial=B?.trials&&B.left>0?tactics(B,G,s,baseMind,baseMind===evScore,alive,pathFor,moveRules,evShot,canOrder,cmdLd):null, raw105=trial?.score??baseMind,sc=(m,x,z,h)=>raw105(m,x,z,h)+intercept105(m,x,z,h)+hunt706(m,x,z);
   let best = null, bv = -1e9, st = null, sv = -1e9;
   const f = fwd(s.yaw), r = right(s.yaw), R = moveRules(s), deg = s.turn;
+  if(!R.min&&protect746([s])){const p=pathFor(s,s.x,s.z);if(p.valid&&!p.len){st=best=p;bv=sv=sc(s,s.x,s.z,s.yaw)-risk104(s,p);COLLECT?.push({p,v:bv,st:true})}}
   if(G.strike75&&s.team===ATK()&&!R.min&&touch75(s)&&G.bp75<31){const p=pathFor(s,s.x,s.z);if(p.valid&&!p.len)return {best:p,st:p,bv:500,sv:500}}
   if(R.step43){
     const steps=Math.floor(R.tm*12/Math.PI+.001);
@@ -7610,9 +7611,9 @@ function bestMoves(s) {
       let v = (sc(s, p.x, p.z, p.yaw)-risk104(s,p)) + (G.convoy98&&s.team===DEF()?-95*Math.hypot(HW+.4-p.x,-HD/2-p.z):s.runDir?p.x*s.runDir*100:(s.rescue?p.x:cargoShip(s)?p.z:0)*(s.team?70:-70)) + (p.off ? 1000 : 0); for (const T of terr()) if (T.kind === "rift" && pathCross(p.pts, T, s.base)) v -= 40; if (v > bv) { bv = v; best = p; } }
     best ??= pathFor(s, s.x, s.z); return { best, bv, st: null, sv: -1e9 };
   }
-  if(G.scen==='fan70101'&&G.turn===1&&s.sheva724){const p=pathFor(s,s.x,-4.83,0);if(p.valid&&G.ships.some(q=>q.cargo724&&alive(q)&&Math.hypot(p.x-q.x,p.z-q.z)<=s.base+q.base+.03))return {best:p,bv:500,st:null,sv:-1e9}}if(G.scen==='fan70101'&&s.team===ATK()||G.scen==='fan40016'&&s.cls==='castellan')for(const t of G.ships)if(alive(t)&&search705(s,t)){
+  if(G.scen==='fan70101'&&G.turn===1&&s.sheva724){const p=pathFor(s,s.x,-4.83,0);if(p.valid&&G.ships.some(q=>q.cargo724&&alive(q)&&Math.hypot(p.x-q.x,p.z-q.z)<=s.base+q.base+.03))return {best:p,bv:500,st:null,sv:-1e9}}if(G.scen==='fan70101'&&s.team===ATK()||G.scen==='fan40016'&&s.cls==='castellan'||G.scen==='fan90103'&&s.team===ATK()&&mindOf(s.team)==='sharp')for(const t of G.ships)if(alive(t)&&(target714(s,t)||search705(s,t))){
     const p=pathFor(s,t.x,t.z);if(!p.valid||p.off)continue
-    const v=sc(s,p.x,p.z,p.yaw)-risk104(s,p);if(v>bv){best=p;bv=v}
+    const v=sc(s,p.x,p.z,p.yaw)-risk104(s,p);COLLECT?.push({p,v,st:false});if(v>bv){best=p;bv=v}
   }
   if(s.shadow5&&!s.order){for(let a=-deg;a<=deg;a+=15)for(const fr of [0,.25]){const p=stepPath43(s,a*Math.PI/180,R.max*fr,R);if(!p.valid||p.off)continue;let v=(sc(s,p.x,p.z,p.yaw)-risk104(s,p));if(v>bv){best=p;bv=v}}}
   const late=mindOf(s.team)!=='old'&&R.turns===1&&R.max>=R.piv&&R.max>0;
@@ -7701,7 +7702,7 @@ async function forkPlay(team,resume,seed){
   }finally{G=real;Math.random=realR;clock=realC;FORK=null;fx.length=Math.min(fx.length,realFx)}   // drop the fork's effects: they belong to a game that never happened
 }
 async function applyPick(lead,ms,old,pick){
-  if(pick.lock&&canOrder(lead)&&await command(lead,"LOCK ON")){for(const m of ms)m.order="lock";G.log[0].sub=`${ms.length>1?"they hold":"it holds"} course and re-roll every miss`}
+  if(pick.lock&&!protect746(ms)&&canOrder(lead)&&await command(lead,"LOCK ON")){for(const m of ms)m.order="lock";G.log[0].sub=`${ms.length>1?"they hold":"it holds"} course and re-roll every miss`}
   await complete43(lead,pick.p,true);await follow(lead,old,ms);await sleep(.25);
 }
 async function searchPick(team,lead,ms,mv,cands,order){
@@ -7711,9 +7712,9 @@ async function searchPick(team,lead,ms,mv,cands,order){
   const pool=[...cands].sort((a,b)=>b.v-a.v),list=[],seen=new Set();
   const add=(c,lock)=>{if(!c||list.length>=C)return;const k=key(c.p,lock);if(seen.has(k))return;seen.add(k);list.push({p:c.p,v:c.v,lock:!!lock})};
   // first: what the sharp mind would do here (Lock On on the straight course, or its best move), the baseline
-  const lockBase=canOrder(lead)&&mv.st&&sharpLock(ms,mv);if(lockBase)add({p:mv.st,v:mv.sv},true);else add({p:mv.best,v:mv.bv});
+  const lockBase=!protect746(ms)&&canOrder(lead)&&mv.st&&sharpLock(ms,mv);if(lockBase)add({p:mv.st,v:mv.sv},true);else add({p:mv.best,v:mv.bv});
   for(const c of pool.slice(0,cfg.top??3))add(c);
-  if(canOrder(lead)&&mv.st)add({p:mv.st,v:mv.sv},true);
+  if(!protect746(ms)&&canOrder(lead)&&mv.st)add({p:mv.st,v:mv.sv},true);
   const turnOf=c=>wrap(c.p.yaw-lead.yaw),lenOf=c=>Math.hypot(c.p.x-lead.x,c.p.z-lead.z),arg=(f,sgn)=>pool.reduce((b,c)=>!b||sgn*f(c)>sgn*f(b)?c:b,null);
   add(arg(turnOf,-1));add(arg(turnOf,1));add(arg(lenOf,-1));add(arg(lenOf,1));
   const rest=pool.filter(c=>!seen.has(key(c.p)));while(list.length<C&&rest.length)add(rest.splice(Math.floor(r()*rest.length),1)[0]);
@@ -8009,7 +8010,43 @@ const prize93=()=>G.ships.reduce((a,q)=>a+(q.fixed?0:q.pts||0),0)/2;
 function near93(s,x,z,px,pz,r){const d=Math.hypot(x-px,z-pz)-r,mv=Math.max(.5,speedM(s));return d<=0?1:Math.max(0,1-d/(4*mv))}
 function ring93(s,x,z,px,pz,R,w=.3){const d=Math.abs(Math.hypot(x-px,z-pz)-R)-w,mv=Math.max(.5,speedM(s));return d<=0?1:Math.max(0,1-d/(4*mv))}
 const late93=()=>{const T=maxTurns();return isFinite(T)?Math.min(1,G.turn/T):.5};
+// A hold already underway is worth the entire award; arrival can only score next round.
+function orbit746(s,x,z){
+ if(!alive(s)||s.fixed||s.low||s.bonus744||G.scen==='fan10025'&&crippled(s))return 0
+ const p=terr().find(t=>isPlanet(t)&&Math.hypot(t.x,t.z)<.01);if(!p)return 0
+ const r=p.r+p.well+s.base,inside=Math.hypot(x-p.x,z-p.z)<=r+1e-6
+ if(s.hold744===G.turn&&in744(s)&&inside)return shipPts(s)
+ if(G.turn>=maxTurns()||s.braced>G.turn)return 0
+ return shipPts(s)*.5*near93(s,x,z,p.x,p.z,r)
+}
+function protect746(ms){return orbit744()&&mindOf(ms[0].team)==='sharp'&&ms.some(m=>m.hold744===G.turn&&!m.bonus744&&in744(m))}
+function transfer746(s,x,z){
+ if(G.link731||s.team!==ATK())return 0
+ const t=s===G.mara731?G.contact731:s===G.contact731?G.mara731:null
+ return t&&alive(t)?prize93()*.5*near93(s,x,z,t.x,t.z,1):0
+}
+function board746(s,x,z){
+ if(s.team!==ATK()||s.fixed||s.med724||s.low)return 0
+ const nine=G.scen==='fan90103',med=G.scen==='fan70101'
+ if(!nine&&!med&&s.cls!=='castellan')return 0
+ let caps=0,wins=0,n=0,best=0
+ for(const t of G.ships)if(t.team!==s.team){
+  if(nine&&t.won714){wins++;if(!t.escort)caps++}
+  if(med&&t.cargo724||!nine&&!med&&t.freight683&&!t.checked705)n++
+ }
+ if(nine&&wins>=3&&caps>=2)return 0
+ for(const t of G.ships){
+  if(t.team===s.team||!alive(t)||t.low||t.hulk)continue
+  if(nine?!target714(s,t):!search705(s,t))continue
+  if(nine&&t.escort&&wins-caps>=1&&caps<2)continue
+  const share=nine?1/3:med?(s.sheva724?4:3)/6:1/Math.max(1,n)
+  best=Math.max(best,share*near93(s,x,z,t.x,t.z,s.base+t.base))
+ }
+ return best*prize93()
+}
 const OBJ93={
+  fan10025:orbit746,fan10029:orbit746,fan70511:transfer746,
+  fan90103:board746,fan70101:board746,fan40016:board746,
   // Planet Strike: a stationary attacker touching the planet adds its hits + capacity in bombardment points each turn;
   // 31 points wins
   strike:(s,x,z)=>!G.strike75||s.team!==ATK()||s.fixed||G.bp75>=31?0:prize93()*(s.hp+capacity75(s))/31*near93(s,x,z,G.strike75.x,G.strike75.z,G.strike75.r+s.base),
@@ -8403,7 +8440,8 @@ async function aiTurn(team,pass,resume,one=false) {
     const near = Math.min(...G.ships.filter((t) => t.team === foe && alive(t)).map((t) => distCm(lead, t)));
     if(pass&&G.mode&&canOrder(lead)&&order43(lead,'brace')&&near<=35&&(lead.rh||!lead.escort&&lead.hp<=3||lead.escort&&near<=12&&ms.length<=2))await brace54(lead);
     const f = fwd(lead.yaw), far = speedM(lead) + 24 * CM, ex = lead.x + f[0] * far, ez = lead.z + f[1] * far;
-    if (!(G.pk&&team===DEF()) && order43(lead,"aaf") && !(doctrine(team) === "def" && ms.some(m=>m.weapons.some(w=>w.bays))) && canOrder(lead) && !lead.crit.drive && (sprint707(lead) || near > 60 || mindOf(team)==='sharp' && !lead.spd && !lead.cool102 && sharpRamAhead(lead)) && !ms.some(unsafeSprint104) && ms.every((m) => !m.crit.engine) && Math.abs(ex) < HW - .5 && Math.abs(ez) < HD - .5 && !terr().some((T) => (isRocks(T) || T.kind === "rift") && crossT(T, lead.x, lead.z, ex, ez, lead.base + .1))) {
+    const keepOrbit746=protect746(ms)
+    if (!keepOrbit746 && !(G.pk&&team===DEF()) && order43(lead,"aaf") && !(doctrine(team) === "def" && ms.some(m=>m.weapons.some(w=>w.bays))) && canOrder(lead) && !lead.crit.drive && (sprint707(lead) || near > 60 || mindOf(team)==='sharp' && !lead.spd && !lead.cool102 && sharpRamAhead(lead)) && !ms.some(unsafeSprint104) && ms.every((m) => !m.crit.engine) && Math.abs(ex) < HW - .5 && Math.abs(ez) < HD - .5 && !terr().some((T) => (isRocks(T) || T.kind === "rift") && crossT(T, lead.x, lead.z, ex, ez, lead.base + .1))) {
       if (await command(lead, "ALL AHEAD FULL")) {
         if(!sprint707(lead))await declareRam(lead);
         const nec = lead.faction === "necrons", r = thrustDice(lead,ms), v = r.reduce((a, b) => a + b, 0) * (nec ? 10 : 1); for (const m of ms) { m.order = "aaf"; m.aaf = v; }
@@ -8412,7 +8450,7 @@ async function aiTurn(team,pass,resume,one=false) {
         await sleep(.25); continue;
       }
     }
-    if (canOrder(lead) && order43(lead,"reload") && ms.some(needsLoad46)) {
+    if (!keepOrbit746 && canOrder(lead) && order43(lead,"reload") && ms.some(needsLoad46)) {
       if (await command(lead, "RELOAD ORDNANCE")) { for (const m of ms) { m.order = "reload"; reload46(m); } G.log[0].sub = "ordnance reloaded"; }
     }
     for (const m of ms) { const od = orbitTurn(m); if (Math.abs(od) > .03 && (mindOf(team) === "ev" ? evScore : score)(m, m.x, m.z, m.yaw + od) > (mindOf(team) === "ev" ? evScore : score)(m, m.x, m.z, m.yaw) + .3) { m.yaw = wrap(m.yaw + od); float(m, "ORBIT TURN", "#9fd8ff"); } }
@@ -8422,7 +8460,7 @@ async function aiTurn(team,pass,resume,one=false) {
     const mv = bestMoves(lead);
     const cands=COLLECT;COLLECT=null;
     if(searching&&cands?.length>1){const pick=await searchPick(team,lead,ms,mv,cands,order.slice(bi));if(pick){await applyPick(lead,ms,old,pick);if(over())return;continue}}
-    if(lead.shadow5&&canOrder(lead)&&order43(lead,'ctnh')){
+    if(!keepOrbit746&&lead.shadow5&&canOrder(lead)&&order43(lead,'ctnh')){
       const R=moveRules(lead),foes=G.ships.filter(t=>alive(t)&&t.team!==team&&!!t.low===!!lead.low);
       let alt=null,value=mv.bv;
       for(const t of foes){const h=bearing(lead,t.x,t.z);if(Math.abs(h)<=R.tm+.001||Math.abs(h)>2*R.tm+.001)continue;
@@ -8432,7 +8470,7 @@ async function aiTurn(team,pass,resume,one=false) {
       }
       if(alt){for(const m of ms)m.order='ctnh';say(lead.name+' · COME TO NEW HEADING','Automatic · half guns');await moveShip(lead,alt);await follow(lead,old,ms);continue}
     }
-    if (!(G.scen==='fan40016'&&lead.cls==='castellan') && canOrder(lead) && order43(lead,"lock") && mv.st && (mindOf(team) === "sharp" ? sharpLock(ms,mv) : mindOf(team) === "ev" ? mv.sv > 3 && mv.sv >= mv.bv - 2 : mv.sv > 1.5 && mv.sv >= mv.bv - .5)) {
+    if (!keepOrbit746 && !(G.scen==='fan40016'&&lead.cls==='castellan') && canOrder(lead) && order43(lead,"lock") && mv.st && (mindOf(team) === "sharp" ? sharpLock(ms,mv) : mindOf(team) === "ev" ? mv.sv > 3 && mv.sv >= mv.bv - 2 : mv.sv > 1.5 && mv.sv >= mv.bv - .5)) {
       if (await command(lead, "LOCK ON")) { for (const m of ms) m.order = "lock"; G.log[0].sub = `${ms.length > 1 ? "they hold" : "it holds"} course and re-roll every miss`; await complete43(lead,mv.st,true); await follow(lead, old, ms); await sleep(.25); if (over()) return; continue; }
     }
     await complete43(lead,mv.best,true); await follow(lead, old, ms); await sleep(.25);
@@ -11006,7 +11044,7 @@ const frame = (now, dt) => {
   writeMarks();
   if(!fan678[G.scen]&&!G.academy586&&!RP&&REC?.final&&!REC.film&&G.phase==='over'&&!globalThis.bfgBench?.left)capture(REC,G,SC().name,winName(0)+' vs '+winName(1));
   replayFrame(dt); chartTouch();if(!G.academy586)archive(G,REC,!!RP,watchFilm,put,KP,(canvas.width<700||shallow())&&!G.appeals?hud.speed:null);
-  if(globalThis.bfgTest?.G!==G||globalThis.bfgTest?.fit55!==fit55)globalThis.bfgTest = {deploy745,zonesOf,start744,end744,watch744,tally744,vp,airTurn740,stealth739,show733,pool738,test733,seed733,battery,pick728,place733,turn733,sense733,screen732,squad521,capacity517,pelFleet515,pair307,fill307,start304,damage304,sync304,dock297,assaultFleets,defenceShop,portal294,stationEnd295,assets295,choices294,choose207,blastAt,braceChance,addBlast,nextShip,rerollOK,daemonMove66,contest66,initiative66,double66,readyFleet66,port65,portPoints65,clash63,launchHazard63,passes63,stores63,install63,torpCost,salvo63,bombard63,filterField63,return63,divides63,commandMenu,runs61,approach61,status58,torpReady,fitDeck45,fitMines46,profile57,fit55,warp55,petition55,brace54,service54,close54,quiet53,canBoard,grounded,fixedReload,focus52,command,boss51,discipline51,bossTry51,novaPick50,dockBonus49,clearBlasts,column50,gunDice,canLeave50,followExit50,disengageTests,dock,reinforce,finish,raidCrit48,split48,arcs48,free48,eligible34,registry31,barrier47,clouds47,marked47,ordReach,priorityOK,facTurn,nodeLd47,targets47,link47,mineN46,huntMines,needsLoad46,range45,flareOrd45,disengageLd,SUNWARD,sunward,sunDial45,shipPts,cmdOf,fitProfile,ammo,mob44,stage43,complete43,reset43,braceLd43,order43,stepPath43,sailAspect,band42,cover41,bestMoves,evThreat,evShot,thinArmour,facingArmour,tracked,flak,allies34,labels34,stash33,resume33,escortSkill30,premium29,saveService,loadLog,trim27,bind27,ready27,fleetLoss27,registerShip,restore26,appeals25,withdraw24,return24,hullLoss,hurt,docks23,repairs23,scars23,select22,assigned22,origin18,combined18,recallFlight,masked8,approach8,pain7,greed7,raid7,mdsFire,shadowNeed,mark5,voiceOf,maul5,lay5,nightmare,nightLocked,ownerFleet,launchOrder,flightLimit,bayN,prepareCraft,ownerOrks,boardStrength,take4,treasureOwner,mission4,score4,appealStep,raidMod,raidV,crewRoll,troop,loot,flySpeed,reservePool,checkReserve,plotStart,plotEnd,thrustDice,records,fleetOf,aftermath,prototypeRoll,upOrder,output,impaired,battery,speedM,cmdLd,canOrder,scanEcho,revealEcho,batteryVoice,starPulse,voiceOf,pylons,inBlast,raidSaved,instinct,hiveOrders,hivePath,disabled,shieldsNow,ldNow,applyUps,UPS,LISTS,startReplay,recTick,afterDamage,explode,advise,navWait,settleBoards,lockBoard,ageMissiles,redirectWing,recordFlight,flightContacts,shipMeetsWaves,orphanPatrol,dogfight,intercept,trackingKey,separateStopped,roundRanks,activationPass,releaseTB,upWhy, splitFlights, settleAA,aaBattle, defenceOptions,defend,musterUnit,bombing,flak,mineStrike,joinPatrol,torpAttack, setTbl, climbOut, mkPath, LO, landOrBurn, doctrine, baysOf, defenceShop, steerSalvo, moveSalvo, ordnancePhase, teleports, canPort, portTargets, buildWhy, defaultBuild, aiBuild, buildPts, ramHit, boardFight, declareBoard, declareRam, launchCraft, moveWave, attackRun, fireAtOrd, PRESETS, G, pieceOK, addPiece, makePiece, terr, riftTest, rockTest, turnStart, blocked, click, novaFire, novaAim, novaReady, endTurn, endMovement, giveOrder, pathFor, moveShip, fire, catastrophe, critRoll, applyHits, endPhase, drift, vp, moveRules, layout, placeUnit, launch, torpAim, torpGroup, undoMove, canHit, crewFor, mates, unitLd, cmdLd };
+  if(globalThis.bfgTest?.G!==G||globalThis.bfgTest?.fit55!==fit55)globalThis.bfgTest = {obj93,protect746,bestMoves,deploy745,zonesOf,start744,end744,watch744,tally744,vp,airTurn740,stealth739,show733,pool738,test733,seed733,battery,pick728,place733,turn733,sense733,screen732,squad521,capacity517,pelFleet515,pair307,fill307,start304,damage304,sync304,dock297,assaultFleets,defenceShop,portal294,stationEnd295,assets295,choices294,choose207,blastAt,braceChance,addBlast,nextShip,rerollOK,daemonMove66,contest66,initiative66,double66,readyFleet66,port65,portPoints65,clash63,launchHazard63,passes63,stores63,install63,torpCost,salvo63,bombard63,filterField63,return63,divides63,commandMenu,runs61,approach61,status58,torpReady,fitDeck45,fitMines46,profile57,fit55,warp55,petition55,brace54,service54,close54,quiet53,canBoard,grounded,fixedReload,focus52,command,boss51,discipline51,bossTry51,novaPick50,dockBonus49,clearBlasts,column50,gunDice,canLeave50,followExit50,disengageTests,dock,reinforce,finish,raidCrit48,split48,arcs48,free48,eligible34,registry31,barrier47,clouds47,marked47,ordReach,priorityOK,facTurn,nodeLd47,targets47,link47,mineN46,huntMines,needsLoad46,range45,flareOrd45,disengageLd,SUNWARD,sunward,sunDial45,shipPts,cmdOf,fitProfile,ammo,mob44,stage43,complete43,reset43,braceLd43,order43,stepPath43,sailAspect,band42,cover41,bestMoves,evThreat,evShot,thinArmour,facingArmour,tracked,flak,allies34,labels34,stash33,resume33,escortSkill30,premium29,saveService,loadLog,trim27,bind27,ready27,fleetLoss27,registerShip,restore26,appeals25,withdraw24,return24,hullLoss,hurt,docks23,repairs23,scars23,select22,assigned22,origin18,combined18,recallFlight,masked8,approach8,pain7,greed7,raid7,mdsFire,shadowNeed,mark5,voiceOf,maul5,lay5,nightmare,nightLocked,ownerFleet,launchOrder,flightLimit,bayN,prepareCraft,ownerOrks,boardStrength,take4,treasureOwner,mission4,score4,appealStep,raidMod,raidV,crewRoll,troop,loot,flySpeed,reservePool,checkReserve,plotStart,plotEnd,thrustDice,records,fleetOf,aftermath,prototypeRoll,upOrder,output,impaired,battery,speedM,cmdLd,canOrder,scanEcho,revealEcho,batteryVoice,starPulse,voiceOf,pylons,inBlast,raidSaved,instinct,hiveOrders,hivePath,disabled,shieldsNow,ldNow,applyUps,UPS,LISTS,startReplay,recTick,afterDamage,explode,advise,navWait,settleBoards,lockBoard,ageMissiles,redirectWing,recordFlight,flightContacts,shipMeetsWaves,orphanPatrol,dogfight,intercept,trackingKey,separateStopped,roundRanks,activationPass,releaseTB,upWhy, splitFlights, settleAA,aaBattle, defenceOptions,defend,musterUnit,bombing,flak,mineStrike,joinPatrol,torpAttack, setTbl, climbOut, mkPath, LO, landOrBurn, doctrine, baysOf, defenceShop, steerSalvo, moveSalvo, ordnancePhase, teleports, canPort, portTargets, buildWhy, defaultBuild, aiBuild, buildPts, ramHit, boardFight, declareBoard, declareRam, launchCraft, moveWave, attackRun, fireAtOrd, PRESETS, G, pieceOK, addPiece, makePiece, terr, riftTest, rockTest, turnStart, blocked, click, novaFire, novaAim, novaReady, endTurn, endMovement, giveOrder, pathFor, moveShip, fire, catastrophe, critRoll, applyHits, endPhase, drift, vp, moveRules, layout, placeUnit, launch, torpAim, torpGroup, undoMove, canHit, crewFor, mates, unitLd, cmdLd };
 };
 globalThis.bfgLive = frame;
 on("frame", frame);

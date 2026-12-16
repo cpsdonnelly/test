@@ -656,3 +656,4 @@ the live-game AI design.
 743 · WR32 crowded contact placement and retry; blocked timing provisional.
 744 · B2 Supply Run and A1 Manna: full-game-turn gravity bonus, A1 deployment distance. Tournament secondaries, setup rolls, 1500 option and clock still open.
 745 · A1 high attack total chooses edge, low places first; B2 high total chooses order. Existing separate first turn choice retained.
+746 · Built six HARD objective hooks: B2/A1, No Way Out, Mission Nine, Supply and Demand, Stolen Goods. Other backfill and tournament rules still open.
