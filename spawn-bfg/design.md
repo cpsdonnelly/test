@@ -957,3 +957,5 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 744 Supply Run and Manna: hold central gravity well both player turns without orders besides Burn Retros to earn cost once. B2 excludes crippled. A1 starts ≥50cm from centre. Test setup 1250.
 2026-12-16 · 745 A1 and B2 roll D6 + attack rating for deployment. A1 winner chooses zone, loser places first. B2 winner chooses placement order. Initiative rolled separately.
 2026-12-16 · 746 Hard and Very Hard value orbit in both tournament missions and skip voluntary offensive orders during a live hold. Rendezvous and boarding position matter in four fan scenarios. No changes to VP or Normal.
+2026-12-16 · 747 Tournament pack p.2 via A1/B2 source notes: choose 1250 (default) or 1500 for both fleets, separate roster slots; no change to other missions.
+2026-12-16 · 748 Manna alternates terrain after the central planet, high D6 first. Provisional standard placement allowance.

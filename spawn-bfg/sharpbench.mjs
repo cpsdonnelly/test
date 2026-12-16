@@ -306,6 +306,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
       if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
+      if(process.env.GAMEDUMP)console.error('GAME',JSON.stringify({scen,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],ships:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).length),dead:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&s.dead).length)}))
       if(snaps){globalThis.bfgSnap=null;const rec={v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i)),bench:575,
         minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),snaps}
         appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}

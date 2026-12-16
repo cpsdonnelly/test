@@ -15,6 +15,9 @@ How to work now:
 - Done log: one short line per task (id, hash, a few words). No result tables, sample counts or seat checks.
 - Tests run once, when the list below is finished: `node --check` on changed files, one mirror run
   (`SCENS=all MATCHES=random:40 node sharpbench.mjs compare heur heur 2 final`, must be 50% +-0), one sharp-vs-Normal run.
+  Plus one pass over every fan scenario, one seeded pair each, Normal mirror then sharp vs Normal
+  (loop SCENS=<code> over `Object.keys(fan678)`; add GAMEDUMP=1 for per-game turns, VP and kills). Claude's 16 Dec pass: all 211
+  ran, mirror 50% +-0 on every one, HARD 56% overall with no errors.
   Fix what fails, then tell Claude in chat; Claude reviews the whole batch once against XR.
 - Bump RULES_EPOCH when a change alters existing games (one line in learned/rules-epoch.mjs). That's the only bookkeeping.
 - Tuning keeps running in the background. Restart it (FROM= the newest ledger) at the end of the batch, not after each
@@ -657,3 +660,5 @@ the live-game AI design.
 744 · B2 Supply Run and A1 Manna: full-game-turn gravity bonus, A1 deployment distance. Tournament secondaries, setup rolls, 1500 option and clock still open.
 745 · A1 high attack total chooses edge, low places first; B2 high total chooses order. Existing separate first turn choice retained.
 746 · Built six HARD objective hooks: B2/A1, No Way Out, Mission Nine, Supply and Demand, Stolen Goods. Other backfill and tournament rules still open.
+747 · Built 1250/1500 points selector and separate 1500 rosters in both orbit missions.
+748 · Manna alternate terrain built. Count and piece rules provisional.
