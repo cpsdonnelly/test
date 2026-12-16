@@ -679,3 +679,5 @@ the live-game AI design.
 748 · Manna alternate terrain built. Count and piece rules provisional.
 749 · Supply Run two-hour active clock and full-turn cutoff built.
 750 · Six secondary objectives built for orbit missions, grades only. BP, rare cases and source review open.
+751 · A1/B2 BP, clear-table and jump bonuses built. Pack fleet restrictions and clock options still open.
+752 · Both sides require a cruiser or battleship in Manna and Supply Run. Profile equivalence review open.
