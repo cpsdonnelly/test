@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2758,
-  "updatedAt": "2026-12-16T09:38:25.582Z",
-  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, an extensive scenario picker, and a separate shared Fleet Duel. `game.js` owns local fleets, combat, scenarios and interface; ship renderers, rules helpers, records and awards support it. `learned/` and the scenario/audit scripts handle recorded-game evaluation and scenario review outside live battle state.",
+  "basedOnSpecVersion": 2797,
+  "updatedAt": "2026-12-16T10:59:55.027Z",
+  "summary": "Battlefleet: Heretek's Simulacra is a Battlefleet Gothic fleet battle with local solo/campaign play, scenario variants and a separate shared Fleet Duel. `game.js` owns local fleets, combat, scenarios, AI and interface; ship renderers, rules helpers, records and awards support it. `fan678.js` defines fan-scenario records and setup/scoring helpers, including Warp Rift, To Find the Light, Light and Darkness, and Stolen Goods.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -33,7 +33,7 @@
     "`controls181.js` - `binding`, `hint181`, `apply181`, `help181`, `settings181`, `select380`, `toggle380`, `assist385`; persisted volley selection and solo AI-assist setting",
     "`board.js` - `schema`, `local`, `marks`, `tmarks`, `buffers`, `mesh`, `shader`; `ribbons.js` - award schema/tool",
     "`academy586.js` - `lessons586`, `gates586`, `group586`, `fleets586`, `position586`, `card586`; practice lesson definitions, setup and card rendering",
-    "`fan678.js` - `sheets678`, `fan678`, `zones678`, `field678`, `edge680`, `outcome680`, `load683`, `cargo683`, `hand687`; fan scenario records, cargo setup/scoring and whole-squadron contact-hand selection",
+    "`fan678.js` - `sheets678`, `fan678`, `zones678`, `field678`, `edge680`, `outcome680`, `load683`, `cargo683`, `hand687`; fan scenarios, cargo setup/scoring, placement zones and whole-squadron contact handling",
     "`fittings253.js` - `base253`, `yard253`, `genes253`, `draw253`, `fit255`, `valid255`, `broods253`; `eligibility249.js` - `role249`, `pick249`, `warning256`, `hand256`",
     "`honours.js` - record/grant/medal/rating and solo/friend/settle/profile/sink/kill helpers; `citations.js` - citation/scenario/campaign tables; `cabinet.js`/`medallist.js` - cabinet and award definitions"
   ],
@@ -42,10 +42,10 @@
     "`game.js` - Conquest scores intact ships orbiting the planet; Head of the Snake assigns flagship, command shock and opposing flagship VP bonus; Haven/Tormentor ships carry installation, damage and mooring state",
     "`game.js` - campaign service/refit records and Tyranid adaptation/squadron state; `G.campaignReport181` and `brood173` stay attached to campaign hull records",
     "`game.js` - convoy cargo scoring and treasure reveal/haul (`G.treasure`, `G.revealed167`); `G.hard193` selects opponent-only Hard AI; `G.opening363` snapshots starting fleet material; Aspect ships store `legend443` reroll state",
-    "`game.js` - solo fleet-builder validation/copy and table editor terrain (`G.map109`); `G.clear207` holds local interactive free-blast selection; `G.holds517` sets convoy capacity and Gauntlet side budgets; Academy state tracks lesson progress",
-    "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario-specific limits feed platforms, allied wings and station defence",
+    "`game.js` - solo fleet-builder validation/copy and table-editor terrain (`G.map109`); `G.clear207` holds local free-blast selection; `G.holds517` sets convoy capacity and `G.manifest690` stores cargo/transport records; `G.fog685` and `G.entry685` carry scenario fog and defender-entry state",
+    "`game.js` - siege/station hunt state and fortress quadrants; `docks.js` owns docking deployment/placement and station operations; scenario limits feed platforms, allied wings and station defence",
     "`breaker.js` - Line Breaker platform setup, line deployment spots and `G.barrierCount553`/result count; platform count comes from attack fleet points limit",
-    "`fan678.js` - fan scenario metadata; `game.js` owns `G.fog685`, `G.entry685`, late-entry and free commander-reroll battle state; fan helpers configure cargo and squadron contact rolls"
+    "`game.js` - Warp Rift/To Find the Light/Light and Darkness/Stolen Goods setup and AI; `G.host703`, `G.captured703`, `G.relief702` and ship `goods705`/`checked705`/`found705` state drive hostage, rescue and secret-cargo rules"
   ],
   "flows": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderers; planet, rocks, rift and tactical marks → scene",
@@ -58,8 +58,8 @@
     "`game.js` combines ordnance waves into flight rows and writes `part.combinedAce356`; `flights.js` `craftSaves` centralizes native/ace/trained/MMS save eligibility for interception and snapshots",
     "`sharpbench.mjs` snapshots ordnance source ships, weapon rules, craft saves, flags and kinds → `learned/features.mjs` VERSION 10 encoder; old recordings missing the new ordnance fields are skipped by `learned/export.mjs`",
     "`online.js` stores fitted duel ships in `signal.js`/duel books; snapshot metadata carries `skin79` and validated `fit255` → `chronicle.js` recreates fitted replay geometry",
-    "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` drops stale UI boxes",
-    "`fan678.js` sheets → `game.js` scenario picker/setup; `load683` makes cargo, `hand687` draws whole mustered squadrons, `zones678` places from `G.entry685`, `field678` builds terrain and `cargo683` scores escapes; `game.js` hides contacts until 30cm scan or activation and enters held convoy squadrons on turn two"
+    "`online.js` reads/writes `signal.js` backup → paired books hold rosters/orders; locked movement books resolve course crossings and asteroid damage before fire orders; duel completion → `honours.js` `settle`; `refresh664` manages duel UI updates",
+    "`fan678.js` scenario sheets → `game.js` preset muster/deployment and combat; `load683` creates convoy ships and `cargo683` scores escapes; in Stolen Goods, `assign708` matches attacking Castellans one-to-one to reachable unchecked freighters via `search705`/`canBoard`, then the boarding loop uses those picks; `boardFight` updates cargo search state"
   ],
   "behaviorFamilies": [
     "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
@@ -77,12 +77,12 @@
     "`contact357.js` - XR14 Convoy grid/contact placement helpers; no import, tool, data-file or spawn use found"
   ],
   "migrationNotes": [
-    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; the tabletop is now 180 x 120 cm, half-extents 9m × 6m.",
+    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; the tabletop is 180 x 120 cm, half-extents 9m × 6m.",
     "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`; records 60–63 hold beacon data, record 63 also draws Conquest's gold orbit ring.",
-    "Standard deployment zones use the 180 × 120 cm table; usual edge depth is 30 cm. Fan contact scenarios roll `G.entry685` to orient the defender's entry edge; hidden markers reveal within 30 cm, and turn-two convoy reserves use the recorded entry lane (blocked arrivals are lost).",
+    "Fan records in `fan678.js` select scenario table and scoring; bespoke IDs include 40003 Warp Rift Raid I, 40011 Light and Darkness, 40016 Stolen Goods, and 40102 To Find the Light. Preserve scenario-specific deployment and scoring rules.",
+    "Standard deployment zones use the 180 × 120 cm table; usual edge depth is 30 cm. Fan contact scenarios use `G.entry685` for defender entry; hidden markers reveal within 30 cm, and turn-two convoy reserves use their recorded entry setup.",
     "Dark Eldar class profiles in `game.js` set `shadow5`; combat, movement, crew and ordnance rules consult that flag, while `*5.js` local bool renderer properties delegate variant geometry to `sunweave253.js`.",
-    "Fortress `s.f304` quadrants are authoritative via `station272.js`; `sync304` mirrors quadrant health and weapons/bays. Alternate activation stages per-quadrant damage until settlement; standard activation resolves immediately.",
-    "`learned/features.mjs` is VERSION 10: retain source faction, weapon traits, resilient craft saves, flags and ordnance kind in the added ordnance feature slots; older snapshots without these fields are excluded from learned export."
+    "Stolen Goods Castellan AAF pursuit is scenario-specific: public unchecked holds must be ahead by more than cruise speed plus 6 cm and within 15 cm laterally; `assign708` preassigns reachable unchecked freighters one-to-one among eligible attacking Castellans (avoiding holds already boarded) before the boarding loop; preserve ordinary command, thrust, safety and contact checks"
   ],
-  "basedOnManifest": "6c09df16c9a49336b8e0404624ab453481a35be2bd812441ba3c8f1b1a192609"
+  "basedOnManifest": "0385bb5672cb78f0ae66ba59b3a199b1ab8849b94859501a7565e674fa785475"
 }

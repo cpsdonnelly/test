@@ -537,3 +537,40 @@ the live-game AI design.
 - 687 · BBGM Convoy: D3+3 rolls, stock fallback, ordnance markers, reserves and warp loss. Fleet-list payload checks open.
 - 688 · Hide raider dice and roster during concealed deployment.
 - 689 · BBGM contacts: stock list ordnance, reserve detection and reveal messages. Optional refits open.
+- 690 · Wolf Packs: escort restrictions, sealed cargoes, second turn entry, cargo-only victory. Optional transports and Privateer damage remain.
+
+- 691 · Privateer escort endurance + Wolf Packs optional XR test fits. Armada prices unverified.
+
+- 692 · Privateer II escort test defaults, defender-first placement, long-edge contacts, right exit, last defender ends.
+
+- 693 · Privateer lone escort penalty, free commander selection.
+
+- 694 · Done: Tau Space Tau defaults and selectable sun edge. Mirrored entry, ambush, AI goal and exit.
+
+- 696 · Privateer damage control forecast; separate bonus pool; spent re-rolls no longer marked lost.
+
+- 697 · Gauntlet fixed board fleets, terrain, turn-one entry. Heavy swaps and Running Battles open.
+
+- 698 · Gauntlet running board and turn-ten scoring. Heavy swaps pending.
+
+- 699 · Done in build: Gauntlet heavy swaps, both modes. Warp Storm profile unverified.
+
+- 700 · Warp Rift Raid I · preset fleets, delayed corner entry, cargo VP. Substitutions open.
+
+- 701 · Done: Raid I Ork escort substitutions. Printed counts, Brutes excluded.
+
+- 702 · To find the Light · preset forces, centre headings, edge ambush, relief cruiser and two escapes.
+
+- 703 · Light and Darkness preset, Murinsk, 45 cm order and hostage finish. Terrain and Phase II profile pending.
+
+- 704 · 703 terrain done · six Outer Reaches sectors. Phase II remains stock until profile found.
+
+16 Dec · 705 Stolen Goods p21 build test. Fixed 180×120 clear inner biosphere, XR proxies (Galleon + turret, Swords, Cutter, Brig, armed freighters), city 130. Secret uniform draw. First valid Castellan boarding searches before fight. Lost goods draw; top escape wins immediately. Printed profiles and map omissions unresolved.
+
+- 706 · Stolen Goods: Castellan pursuit and target selection done. Contact declaration and correct search passed in isolation. Retain full game follow-up.
+
+- 707 · Stolen Goods boarding follow-up done: desktop battle saw two declarations on Cargo 1. First 16 paired AI seeds searched six holds in four battles on either version, no recovered goods. No improvement claimed.
+
+- 708 · Coordinated boarding assignments implemented. Rejected experimental braking, screening and shielded sprint variants. No new fleet or scenario advantages.
+
+- 709 · Lost Tale shuttle pursuit, belt and jinx wired for build testing.

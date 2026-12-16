@@ -3,6 +3,7 @@ export const sheets678=[{"n":190,"name":"Fleet Engagement","code":"10001","book"
 const fleets683={
  30:[10,1,'+10 VP per escape','Ten standard transports. Test escorts replace rolled forces.'],
  40:[2,1,'Only cargo scores · 10 per escape or loss','Test cargo 10 each, not secret.'],
+ 97:[6,2,"Carry the goods north","Fixed formation."],
  80:[6,1,'5 escape to win · 3–4 draw','Using the diagram’s right edge rather than the prose long edge.'],
  138:[5,3,'2 escape to win','Tau convoy defends.'],
  154:[6,0,'Last fleet standing','Imperial convoy defends.'],
@@ -16,28 +17,44 @@ function setup683(r){const n=r.n,v=fleets683[n];if(!v)return
  if(n===196||n===207)r.a=r.d=300
  if(n===138)r.roster='Necrons vs Tau convoy'
  if(n===154||n===196||n===165)r.roster='Orks vs Imperial convoy'
- if(n===40)r.roster='Wolf Packs vs Privateer convoy'
+ if(n===80){r.a=360;r.d=470;r.roster='any';r.rule680='Tau first · Ry’zon receives orders at 45 cm · right exit · 5 escape to win, 3–4 draw';r.missing='Outer Reaches · Test: stock Protector for Phase II, centred Tau entry. Hostages when escorts gone after orders with none escaped. Zero escapes counts for Tau.'}
+ if(n===138){r.a=240;r.d=280;r.first='d';r.deploy='d';r.turns=0;r.roster='any';r.rule680='Tau first · two of five escape any edge · Ry’zon arrives turn two';r.missing='Test profiles: Protector and standard transports. Necron stems pairwise within 10 cm. No printed turn limit.'}
+ if(n===165){r.a=455;r.d=340;r.first='d';r.deploy='d';r.roster='any';r.rule680='Navy first · swap Ork escorts after muster · far corners after Navy turn one · 12 cargo · +70 per escape';r.missing='Test readings: 20 cm deployment strip, Gauntlet terrain, 35 VP per destroyed cargo, ten-turn default. Standard cargo, no troop variants.'}
+ if(n===196){r.deploy='d';r.roster='any';r.rule680='Orks first · intercept six Imperial transports · three escape left to win';r.missing='Test: six ships, free one-for-one XR heavy swaps (Warp Storm p.28 unverified). Running: three must survive turn 10.'}
+ if(n===40){r.first='d';r.roster='Wolf Packs vs Privateer convoy';r.rule680='400 pts · escorts raid · defender reserves 20+ pts for secret cargo · only cargo scores'}
+ if(n===97){r.turns=0;r.first='d';r.roster='any';r.rule680='Traders first · no orders on first turn · escape top with stolen goods or find them by Castellan boarding';r.missing='Test: 180 × 120, clear, XR Galleon + turret, Swords, Cutter, Brig and armed freighters. Boarding contact searches before combat. Lost goods draw.';return}
  if(n===30)r.roster='Raiders vs Imperial convoy'
  if(n===154||n===30||n===80||n===40)r.turns=0
- if(n===187||n===40){r.contacts685=true;r.deploy='a';r.rule680+=' · hidden contacts · standard turns';r.missing=r.missing.replace('stackWhenFull, entryRollAndLostInWarp, revealAfterMovement, ','late arrivals, ');if(n===187){r.missing='Optional refit-only ordnance. Test: stock list payloads, whole squadrons only, lead convoy enters now; remaining units can follow turn two.';r.rule680+=' · D3+3 rolls from roster'}if(n===40)r.missing='Test cargo 10 each, not secret. Privateer fleet restrictions and escort rules.'}
+ if(n===187||n===40){r.contacts685=true;r.deploy='a';r.rule680+=' · hidden contacts · standard turns';r.missing=r.missing.replace('stackWhenFull, entryRollAndLostInWarp, revealAfterMovement, ','late arrivals, ');if(n===187){r.missing='Optional refit-only ordnance. Test: stock list payloads, whole squadrons only, lead convoy enters now; remaining units can follow turn two.';r.rule680+=' · D3+3 rolls from roster'}if(n===40)r.missing='Armada pricing (XR test fits instead). Heavy ships travel separately.'}
  if(n===30){r.map=['a 120 0 60 45 Raiders','a 120 75 60 45 Raiders','b 0 45 20 30 Convoy'];return}
  if(n===154)return
- const zones=n===138?['a 0 0 15 120 Necrons','b 45 45 30 30 Convoy']:n===196?['a 0 0 125 15 Orks','a 0 105 125 15 Orks','b 135 0 45 120 Imperial']:n===165?['a 155 0 25 25 Orks','a 155 95 25 25 Orks','b 0 0 20 120 Navy']:n===80?['a 130 0 30 120 Tau','b 45 50 30 20 Imperial']:['a 35 0 120 25 Raiders','a 35 95 120 25 Raiders','b 0 45 20 30 Convoy']
+ const zones=n===138?['b 45 45 30 30 Convoy']:n===196?['a 0 0 180 5 Orks','a 0 115 180 5 Orks','b 135 0 45 120 Imperial']:n===165?['a 155 0 25 25 Orks','a 155 95 25 25 Orks','b 0 0 20 120 Navy']:n===80?['a 80 115 20 5 Tau','b 45 50 30 20 Imperial']:['a 35 0 120 25 Raiders','a 35 95 120 25 Raiders','b 0 45 20 30 Convoy']
  r.map=zones.concat(r.map.filter(v=>!/^[ab] /.test(v)))
 }
-export function load683(r,team,F,muster){const n=r.n,c=r.cargo;if(!c)return
- for(let i=0;i<c.count;i+=3){const ships=Array.from({length:Math.min(3,c.count-i)},(_,j)=>['transport','Cargo '+(i+j+1)]),u=muster(F,team,{name:'Convoy '+(1+i/3),ships});u.pts=0;for(const s of u.ships){s.freight683=true;s.pts=n===30||n===40?10:n===165?35:0;u.pts+=s.pts;if(n===187)s.ld=['tau','eldar'].includes(F.fac)?7:6}}
+export function load683(r,team,F,muster,manifest){const n=r.n,c=manifest?{count:manifest.length}:r.cargo;if(!c)return
+ for(let i=0,unit=1;i<c.count;unit++){
+ const ships=[];while(ships.length<3&&i+ships.length<c.count){const id=i+ships.length,cls=manifest?.[id]?.cls??'transport';if(cls==='bulk500'&&ships.length)break;ships.push([cls,(n===196&&cls==='bulk500'?'Heavy transport ':'Cargo ')+(id+1)]);if(cls==='bulk500')break}
+ const u=muster(F,team,{name:'Convoy '+unit,ships});u.pts=0
+ for(const s of u.ships){s.freight683=true;if(manifest&&n===40){s.index690=i+u.ships.indexOf(s)+1;const q=manifest[s.index690-1];s.cargo690=q.value??q;s.fit691=q.fee??0}s.pts=n===40&&manifest&&team===0?s.cargo690+s.fit691:n===30||n===40?10:n===165?35:0;u.pts+=s.pts;if(n===187)s.ld=['tau','eldar'].includes(F.fac)?7:6}
+ i+=ships.length
+ }
 }
-export function cargo683(r,ships,atk){const cargo=ships.filter(s=>s.freight683),saved=cargo.filter(s=>s.escaped&&!s.dead).length,lost=cargo.filter(s=>s.dead||s.disengaged&&!s.escaped).length,n=r.n,left=cargo.length-saved-lost
+export function cargo683(r,ships,atk,running=0){const cargo=ships.filter(s=>s.freight683),saved=cargo.filter(s=>s.escaped&&!s.dead).length,lost=cargo.filter(s=>s.dead||s.disengaged&&!s.escaped).length,n=r.n,left=cargo.length-saved-lost
+ if(n===196&&running){const aboard=cargo.filter(s=>!s.dead&&!s.off&&!s.disengaged).length;return {winner:aboard>=3?1-atk:atk,saved:aboard,lost:cargo.length-aboard,line:aboard+'/'+cargo.length+' on table · need 3 after turn 10',done:aboard<3}}
+ if(n===97){const goods=cargo.find(s=>s.goods705);return {saved,lost,winner:goods?.found705?atk:goods?.escaped?1-atk:null,done:!!goods&&(goods.found705||goods.escaped||goods.dead||goods.disengaged||!left),line:goods?.found705?'Goods recovered · '+goods.name:goods?.escaped?'Goods escaped · '+goods.name:goods?.dead||goods?.disengaged?'Goods lost':'Goods hidden · '+saved+' escaped'}}
  let winner,grade='';if(n===196||n===138)winner=saved>=(n===196?3:2)?1-atk:atk
  if(n===80)winner=saved>=5?1-atk:saved>=3?null:atk
+ if(n===40){const a=cargo.reduce((v,s)=>v+(s.dead||s.disengaged&&!s.escaped?s.cargo690:0),0),d=cargo.reduce((v,s)=>v+(s.escaped&&!s.dead?s.cargo690:0),0);winner=a===d?null:a>d?atk:1-atk;grade='Raiders '+a+' · Convoy '+d+' VP'}
  if(n===187){winner=saved>=2?1-atk:atk;grade=saved===1||saved===2?'marginal':'full'}
  if(n===207){winner=saved*100>=cargo.length*66?1-atk:atk;grade=saved*4>=cargo.length*3||saved*2<cargo.length?'full':'marginal'}
- return {saved,lost,winner,line:saved+'/'+cargo.length+' escaped · '+lost+' lost'+(grade?' · '+grade:''),done:!!cargo.length&&(!left&&[30,80,138,187,196,207].includes(n)||n===138&&saved>=2)}
+ return {saved,lost,winner,line:saved+'/'+cargo.length+' escaped · '+lost+' lost'+(grade?' · '+grade:''),done:!!cargo.length&&(!left&&[30,80,138,187,196,207].includes(n)||n===138&&(saved>=2||left+saved<2))}
 }
 
 export const fan678={}
 for(const r of sheets678){setup683(r);
+ if(r.n===146){r.map=[];r.table=[120,120];r.roster='any';r.first='d';r.a=115;r.d=0;r.turns=0;r.rule680='Ly’tan first · reach the top asteroid belt alive · 15 cm · 4+ jinx vs fire';r.missing='Test: mobile Dal’yth Merchant, unarmed Orca marker, 1 HP, 5+ armour, 90° turns, no orders, base contact wins. No printed turn limit.'}
+ if(r.n===41){r.contacts685=true;r.a=600;r.d=400;r.deploy='d';r.roster='any';r.missing='Test defenders: Gothic or Incursion. Inner biosphere.';r.rule680='Tau patrol · escorts only · escape opposite the sun for full value, destroyed defenders score for attackers · hidden contacts at 30 cm'}
+ if(r.n===40||r.n===41){r.rule680=(r.rule680||'Standard turns')+' · lone escort −1 Ld · all ships ≤50: free commander · lethal escort hit: 4–5 drift & retest, 6 fight on'}
  const sym=r.a===r.d&&r.code.startsWith('1'),key='fan'+r.code
  const sides=sym?{limit:r.a}:{limits:{atk:r.a,def:r.d}}
  const manual=r.missing==='folio619'?'scenario-specific exceptions':r.missing.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase()
@@ -45,11 +62,12 @@ for(const r of sheets678){setup683(r);
  fan678[key]={fan:r,...sides,name:r.name,turns:r.turns??10,atkFirst:r.first==='a',defMoves:r.first==='d',atkDeploy:r.deploy==='a',defFirst:r.deploy==='d',sub:`${r.name} · ${r.sources.map(v=>[v.book,v.issue,v.pages].filter(Boolean).join(' ')).join(' / ')}\nTEST · ${r.table.join(' × ')} cm · ${sym?r.a+' each':r.a+' vs '+r.d} · ${mode}\nNot automated: ${[r.roster&&r.roster!=='any'?'fixed forces ('+r.roster+')':'',manual,r.vict&&mode==='Standard victory points'?'Source objective: '+r.vict:''].filter(Boolean).join('\n')||'sheet exceptions'}\nIllustrative starts allowed. Missing zones use opposite edges. No awards.${r.forces680?"\nPrinted forces · "+r.forces680:""}`}
 }
 export function zones678(r,attacking,entry){
+ if(r.n===41&&entry===-1)return zones678(r,attacking,1).map(v=>({...v,x0:-v.x1,x1:-v.x0,yaw:-v.yaw}))
  if(!attacking&&entry===-1)return [{x0:r.table[0]/20-2,x1:r.table[0]/20,z0:-1.5,z1:1.5,yaw:Math.PI/2,div:0}]
  const [w,h]=r.table,rows=r.map.filter(v=>v.startsWith(attacking?'a ':'b ')),out=[]
  for(const row of rows){const [,a,b,c,d]=row.split(' ').map(Number),x0=(a-w/2)/10,x1=(a+c-w/2)/10,z0=(b-h/2)/10,z1=(b+d-h/2)/10
  if(!(c>=5&&d>=5&&a>=0&&b>=0&&a+c<=w&&b+d<=h))continue
- const yaw=r.cargo&&!attacking&&Math.abs(r.cargo.dir)===1?-r.cargo.dir*Math.PI/2:c<d?(x0+x1<0?-Math.PI/2:Math.PI/2):z0+z1<0?Math.PI:0
+ const yaw=r.n===41&&!attacking?-Math.PI/2:r.cargo&&!attacking&&Math.abs(r.cargo.dir)===1?-r.cargo.dir*Math.PI/2:c<d?(x0+x1<0?-Math.PI/2:Math.PI/2):z0+z1<0?Math.PI:0
  out.push({x0,x1,z0,z1,yaw,div:0})}
  if(out.length)return out
  const bottom=attacking!==r.map.some(v=>v.startsWith(attacking?'b ':'a ')&&Number(v.split(' ')[2])>h/2)

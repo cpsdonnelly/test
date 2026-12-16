@@ -882,3 +882,39 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 16 Dec · Creator authorises Claude's build-room fan tests over prior draft-only rule. Pack from scenario records, no release, training, campaign or awards. My test defaults where missing: 1000 per side, 10 turns, opposing long edges, standard VP. Briefings identify unautomated rules.
 - 2026-12-16 · Build tests: Convoy and Wolf Packs use standard turns, random short edge, concealed mustered squadrons on 30 cm grid (my placement aid), forced reveal at 30 cm. Wolf Pack voluntary 5+ grants a defender re-roll. No release.
 - 2026-12-16 · TV 45: rolled raider cards fall back down table. My test convention: whole squadrons, first cargo unit enters now, later arrivals use same lane, blocked ships lost.
+- 2026-12-16 · Privateer I test: 400 per side, standard transports, defender assigns cargo after muster with 10 minimum. Only destroyed/disengaged or delivered cargo scores.
+16 Dec · Privateer I/II lethal escort rolls; my test interpretation: drift replaces movement, repeat 4–5 waits for next movement, 6+ recovers. Wolf Packs optional fits use XR prices pending Armada Appendix II, fees never score. Heavy hulls travel separately.
+
+16 Dec · Tau Space test: my 400 defender vs 600 attacker escort limits, left sun, inner biosphere, attacker contact grid after defenders. Use existing full ship VP.
+
+16 Dec · Privateer both: lone escorts −1 Ld, fleets with no hull above 50 get an assigned no-bonus commander and one reroll unless already commanded.
+
+16 Dec · Tau Space: my 600 pt default is two Castellan groups and three Defenders. Both sunward short edges selectable, CPU vs CPU uses left. Printed escort restriction not a Tau faction lock.
+
+16 Dec · 40002 fixed-table test. Six cargoes, 300 each. Ignore primary planet rolls, stage Ork mobs just inside long edges before first movement. Three left escapes win for Navy.
+
+16 Dec · Gauntlet running option: either heading, shift ships and terrain after Navy phase. My reading: stop once three survivors impossible; D6 6 creates one cloud or asteroid field equally likely. No shift of ordnance or blast markers.
+
+16 Dec · Gauntlet (Magazine 14 p7) permits heavy transports freely, scores ships. Test choice: six hulls, 0–6 one-for-one heavy substitutions using XR profile pending Warp Storm p28. No cargo VP or fleet cost. Both variants count each hull once.
+
+16 Dec · Warp Rift 28 p23. Navy first, Orks reserve until end of Navy turn one. Test: deployment strip 20 cm, nearest clear corner slots, primary biosphere, standard cargo 35 destroyed / 70 delivered, ten turns when unspecified. Printed preset only.
+
+16 Dec · Warp Rift 28 p23 allows replacement Ork escorts, no Ramships. Test ruling: keep 3/3/2/2 and Kill Kroozer, no extra points ceiling; 455 is stock only. Optional changes at muster before deployment.
+
+16 Dec · To find the Light, Chapter I p17–18. Test choices: XR Protector for Ry’zon and five stock freighters, pairwise 10 cm Necron cluster in two ranks, all exits eligible. No timer by default. Stop on second escape or when two become impossible.
+
+16 Dec · Light and Darkness p20, Q2 right edge. Test: Protector, fixed formations, clear Outer Reaches. Check orders at movement completion. Capture survivors with no escape and no escort after 45 cm trigger. Zero escapes Tau per test reading. Protection is an objective not immunity.
+
+16 Dec · Test interpretation: once new orders arrive, freighters leave Tau direct-fire priority and selection. Incidental damage still applies.
+
+16 Dec · Light and Darkness rolls Outer Reaches per usual instead of clear space. Test clearance 2 cm around fixed starts for fields, planets, moons and rings. Phase II stats absent from scenario, keep labelled substitute.
+
+16 Dec · 705 Stolen Goods p21 build test. Fixed 180×120 clear inner biosphere, XR proxies (Galleon + turret, Swords, Cutter, Brig, armed freighters), city 130. Secret uniform draw. First valid Castellan boarding searches before fight. Lost goods draw; top escape wins immediately. Printed profiles and map omissions unresolved.
+
+16 Dec · Stolen Goods AI: prioritise contact, spread Castellan searches, avoid aiming direct fire and missiles at unchecked transports. Search uses public status, not secret roll.
+
+16 Dec · Stolen Goods only: Castellans favour All Ahead Full instead of locking on or ramming during pursuit. My AI thresholds: over 6 cm beyond cruise and under 15 cm sideways. Normal command, thrust, safety and contact tests stand.
+
+16 Dec · Stolen Goods: allocate available AI boarders across the most distinct reachable unchecked freighters, no knowledge of cargo. Retain original pursuit after testing alternatives.
+
+16 Dec · 709 The Lost Tale (sheet 146): shuttle first, 15 cm, 4+ jinx vs fire. Test choices: mobile Dal’yth Merchant facing marker 30cm ahead, Orca marker 1 HP 5+ 90° no orders, intact base reaching 10 cm strip wins; otherwise pursuer wins. Build only.

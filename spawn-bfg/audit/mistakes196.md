@@ -136,3 +136,5 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 16 Dec 08:38 · Full table handoff: Raiders still said 20/13, actual defender anchor and spacing 30/20. Low Orbit beneath rail at 420×280. Corrected copy and right inset. A split with 0 validation positions is NOT a parity pass; rerun with more controls.
 16 Dec · Counted the review atlas index as a plate. 118 SVG files; a second layout is not a second scenario.
 - 16 Dec 09:10 · Rath's Last Stand draft: automatic scoring counted the Hive as Imperials despite the Navy zone on side A. Corrected the survival check and recorded Hive first, eight turns. Irregular deployment now checks every ship stem instead of terrain placement alone.
+
+- 695 · Tau Space escape checked after movement; previously compared destination with itself during mirrored setup development.
