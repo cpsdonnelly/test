@@ -3,7 +3,7 @@ import {ruleIndex,RULES_N,GLOB_N,MINDS,VERSION} from '../learned/features.mjs'
 import {epochOf} from '../learned/rules-epoch.mjs'
 const modes=['std','bag','init','adj'],locked=new Set('purge strike assault navigate iyanden mach surprise136 alien135 pelu gauntlet hidden'.split(' '))
 function draw(key){let n=2166136261;for(const c of 'mode/'+key)n=Math.imul(n^c.charCodeAt(0),16777619);return (Math.imul(n,1664525)+1013904223>>>0)>>>30}
-export function mode582(r){assert.equal(VERSION,5);assert.equal(epochOf(r),27);assert.equal(r.rules,27);let id=r.ruleset&&!locked.has(r.scen)?draw(r.key):0
+export function mode582(r){assert.equal(VERSION,7);assert.equal(epochOf(r),27);assert.equal(r.rules,27);let id=r.ruleset&&!locked.has(r.scen)?draw(r.key):0
  if(r.ruleset)assert.deepEqual(r.ruleset,['b:xr','a:'+modes[id]],r.key)
  for(const [j,s] of r.snaps.entries()){
   assert.equal(s.g.mode??0,id);assert.equal(s.max,id?5:10);assert([0,1].includes(s.after));if(id){assert.equal(s.g.first,s.after);assert.equal(s.turn,j+1)}if(j)assert.notEqual(r.snaps[j-1].after,s.after)

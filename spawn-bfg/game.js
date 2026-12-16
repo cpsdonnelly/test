@@ -7007,10 +7007,12 @@ function sharpFleet(team){const c=(G.sharpF??={})[team];if(c)return c;
     return {car:ships.filter(q=>q.weapons.some(w=>w.bays)).reduce((a,q)=>a+shipPts(q),0)/pts,esc:ships.filter(q=>q.escort).reduce((a,q)=>a+shipPts(q),0)/pts,
       lan:ln/((fp+ln)||1),spd:(ships.reduce((a,q)=>a+(q.speed||0),0)/n-20)/10,rng:(ships.reduce((a,q)=>a+Math.max(0,...q.weapons.map(w=>(w.fp||w.lance)?w.range||0:0)),0)/n-45)/30,
       tor:ships.filter(q=>q.weapons.some(w=>w.torp)).reduce((a,q)=>a+shipPts(q),0)/pts,prow:ships.filter(q=>(q.armorFront||q.armor)>q.armor).reduce((a,q)=>a+shipPts(q),0)/pts,pts:(pts-1000)/1000,
-      // totals per 1000 points: torpedo strength (/30), launch-bay strength (/12), salvos launchable at once (torpedo-armed
-      // units, a squadron firing one combined salvo; /6) and mines on the table (/6)
-      ...(()=>{let tors=0,bays=0;const salv=new Set();for(const q of ships)for(const w of q.weapons){tors+=w.torp||0;bays+=w.bays||0;if(w.torp)salv.add(q.unit)}const per=1000/pts;
-        return {tors:tors*per/30,bays:bays*per/12,salv:salv.size/6,mine:(G.mines||[]).filter(m=>m.team===k).length/6}})()}};
+      // totals per 1000 points: torpedo strength (/30), launch-bay strength (/12: one per attack craft, since a fighter
+      // stops one bomber), the most separate salvos it can launch at once (/6) and mines on the table (/6). Salvos count
+      // per ship, not per squadron: combining is optional (XR core, Combining ordnance) and a fighter removes a whole
+      // salvo, so separate salvos are what an enemy's fighters must stop; a ship of strength 7+ may split its salvo in two
+      ...(()=>{let tors=0,bays=0,salv=0;for(const q of ships){let t=0;for(const w of q.weapons){t+=w.torp||0;bays+=w.bays||0}tors+=t;if(t)salv+=t>=7?2:1}const per=1000/pts;
+        return {tors:tors*per/30,bays:bays*per/12,salv:salv/6,mine:(G.mines||[]).filter(m=>m.team===k).length/6}})()}};
   const a=own(team),b=own(1-team),f={...a};for(const k in b)f['e'+k]=b[k];return G.sharpF[team]=f}
 // each team may fly its own weights (globalThis.bfgSharpT[team], set by the bench to pit tuned weights against a frozen
 // copy); otherwise both read SHARP

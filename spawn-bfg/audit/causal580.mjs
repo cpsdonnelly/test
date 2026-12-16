@@ -4,7 +4,7 @@ import {createReadStream,readdirSync} from 'node:fs'
 import {createGunzip} from 'node:zlib'
 import {createInterface} from 'node:readline'
 import assert from 'node:assert/strict'
-assert.equal(VERSION,5)
+assert.equal(VERSION,7)
 let games=0,rows=0,changed=0,affected=0,mixed=0
 const byScenario={}
 for(const name of readdirSync(process.argv[2]).filter(n=>n.endsWith('.ndjson.gz')).sort()){

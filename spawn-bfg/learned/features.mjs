@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 7   // 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 8   // 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -45,6 +45,7 @@ const hot = (list, v) => { const o = Array(list.length + 1).fill(0); const i = l
 const many = (list, vs) => { const o = Array(list.length + 1).fill(0); for (const v of vs || []) { const i = list.indexOf(v); o[i < 0 ? list.length : i] = 1 } return o }
 
 // entity types
+export const CRAFT_KINDS = ['F', 'B', 'A', 'T', 'O', 'G']   // append new kinds
 export const T_SHIP = 0, T_SALVO = 1, T_WAVE = 2, T_BLAST = 3, T_TERRAIN = 4, T_MINE = 5
 // geometry columns every entity starts with (pairs() and pairs.py read only these): type, ours, x, z, sin, cos,
 // then per arc battery strength and lance strength (ships only), then gun range per arc in cm
@@ -118,7 +119,14 @@ export function encode(rec, k) {
   const snap = rec.snaps[k], p = 1 - snap.after, points = openingPoints(rec), totalPts = Math.max(1, points[0] + points[1]), ents = []
   for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
   for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
-  for (const w of snap.waves) { const [x, z] = view(p, w.x, w.z, 0); const r = blank(T_WAVE, w.team === p ? 1 : 0, x, z, 0); r.push((w.n || 1) / 8, 0, 0, 0); ents.push(pad(r)) }
+  // a wave's craft by kind (game.js CRAFT: F fighter, B bomber, A assault boat, T torpedo bomber, O fighta-bommer, G gun-
+  // cutter), each count / 8 in the slots after the geometry, which ships use for other things: the type column says which.
+  // A fighter removes a whole torpedo salvo but only one bomber, so what a wave holds matters, not just how many
+  for (const w of snap.waves) {
+    const [x, z] = view(p, w.x, w.z, 0), r = blank(T_WAVE, w.team === p ? 1 : 0, x, z, 0), ks = w.sq ? String(w.sq).split(',') : []
+    CRAFT_KINDS.forEach((k, i) => { r[GEO_N + i] = ks.filter(c => c === k).length / 8 }); r[GEO_N + CRAFT_KINDS.length] = ks.filter(c => !CRAFT_KINDS.includes(c)).length / 8
+    r.push((w.n || ks.length || 1) / 8, 0, 0, 0); ents.push(pad(r))
+  }
   for (const m of snap.mines || []) { const [x, z] = view(p, m.x, m.z, 0); ents.push(pad(blank(T_MINE, m.team === p ? 1 : 0, x, z, 0))) }
   for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
   for (const t of rec.terrain) {
