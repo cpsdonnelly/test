@@ -237,3 +237,5 @@ evaluation and the random candidates with a learned move ranker.
 
 ### Waves and salvos (feature version 8)
 Each attack-craft wave row carries counts of each craft kind (F, B, A, T, O, G, other, each /8) as well as its size. One fighter removes a whole torpedo salvo but only one bomber of a bomber wave, so a wave's size alone misstates its effect. The sharp AI's salvo total counts per torpedo-armed ship, and 2 for torpedo strength 7+, because combining salvos is optional and a big salvo may split.
+
+16 Dec · feature version 9, re-export. Variable-length rows retain all active ships, salvos, waves and mines. Only blast markers and terrain can overflow the 64-piece soft budget. Do not fit earlier data missing mine or trait fields.

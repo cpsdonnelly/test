@@ -60,6 +60,7 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
     if (rec.key?.startsWith('control922/')) { stats.controls=(stats.controls||0)+1; continue }
     if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
+    if(rec.rules>=27&&(rec.snaps.some(s=>!Array.isArray(s.mines))||Object.values(rec.fleet).some(s=>s.weapons.some(w=>!Array.isArray(w.tr))))){stats.skipped++;continue}
     if(rec.rules>=27&&rec.bench!==575)throw Error('missing paired budget validation '+rec.key)
     if(rec.rules>=27&&(!rec.caps?.length||!rec.muster?.length||![0,1].every(i=>Number.isFinite(rec.muster[i])&&rec.muster[i]<=rec.caps[i]&&(rec.muster[i]>0||rec.scen==='pelu'&&i===0))))throw Error('invalid paired budget '+rec.key)
     if(rec.scen==='iyanden'&&rec.rules>=26&&(rec.lists?.[1]!=='craftworld'||!(rec.pts?.[1]>0)))throw Error('invalid Craftworld Assault defender '+rec.key)

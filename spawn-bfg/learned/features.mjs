@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 8   // 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 9   // 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -114,7 +114,7 @@ export function openingPoints(rec) {
   return points
 }
 
-// one position of a saved game, from the side about to act: entity rows (MAX_ENT or all surviving ships), the global row, and labels
+// one position of a saved game, from the side about to act: entity rows (MAX_ENT or all active pieces), the global row, and labels
 export function encode(rec, k) {
   const snap = rec.snaps[k], p = 1 - snap.after, points = openingPoints(rec), totalPts = Math.max(1, points[0] + points[1]), ents = []
   for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
@@ -133,8 +133,9 @@ export function encode(rec, k) {
     const [x, z, rot] = view(p, t.x, t.z, t.rot ?? 0), r = blank(T_TERRAIN, 0, x, z, rot)
     const k2 = TERRAIN.indexOf(t.kind); r.push((t.r ?? 0) / 2, (t.a ?? 0) / 2, (t.b ?? 0) / 2, (k2 < 0 ? TERRAIN.length : k2) / TERRAIN.length); ents.push(pad(r))
   }
-  const ships = ents.filter(r => r[0] === T_SHIP), rest = ents.filter(r => r[0] !== T_SHIP)
-  const kept = ships.concat(rest.slice(0, Math.max(0, MAX_ENT - ships.length)))  // soft budget: never truncate a fleet
+  // Ships and ordnance precede blast markers and terrain. Only the latter share a soft budget.
+  const active = ents.length - snap.blasts.length - rec.terrain.length
+  const kept = ents.slice(0, Math.max(MAX_ENT, active))
   const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = points[p], ptsThem = points[1 - p]
   // bfgMind already in team order
   const mindUs = rec.minds?.[p], mindThem = rec.minds?.[1 - p]
