@@ -1,4 +1,4 @@
-import {fan678,zones678,field678,edge680,outcome680,load683,cargo683} from './fan678.js'
+import {fan678,zones678,field678,edge680,outcome680,load683,cargo683,hand687} from './fan678.js'
 import {lessons586,card586,gates586,fleets586,position586} from './academy586.js'
 import {charter526,rules526,zones526} from './charter526.js'
 import {freight500,book500} from './freight500.js'
@@ -3157,6 +3157,7 @@ function musterUnit(F, team, U) {
           const key=U.up.find(cryp70);s.ld=Math.min(10,s.ld+1);
           if(!u.ships.length){s.pts+=UPS[key].pts;u.cryptek={title:'Cryptek',rerolls:Number(key==='crypRoll70')}}
         }
+        if(cls==='transport'&&SC().fan?.n===187&&['tau','eldar'].includes(LL?.fac))convoy75(s,LL.fac);
         if(cls==='transport'&&['convoy','hidden','navigate','strike','assault','iyanden'].includes(G.scen))convoy75(s,LL?.fac);
         if(s.faction==='support'&&!s.looted)s.ld=7;
         if(s.faction==='necrons')s.sleep=powerHull67(s);if(s.faction==='tyranids')G.bio47=true;
@@ -3318,6 +3319,7 @@ function layout(u, p) {
   return { spots, ok, yaw: Z.yaw, div: Z.div };
 }
 function placeUnit(u, L) {
+  if(G.entry685&&u.team===DEF()&&L.spots.length)G.entryPoint687??=L.spots[0].z;
   u.placed = true; u.div = L.div;
   L.spots.forEach(({ s, x, z }, i) => {
     s.x = x; s.z = z; s.yaw = L.yaw; s.off = false;if(u.reserve&&G.turn>1&&s.sleep&&powerHull67(s)){s.sleep=false;s.woke=true;s.reinforced47=true;}
@@ -3879,9 +3881,35 @@ async function hiddenRun(){
 }
 function exitHint(){return canvas.width<canvas.height*.9?(G.runDir>0?'exit ↓':'exit ↑'):(G.runDir>0?'exit →':'exit ←');}
 // Keep mustered squadrons intact (including command, upgrades and losses).
+async function roll687(stock){
+ const faces=Array.from({length:3+Math.ceil(d6()/2)},()=>d6()),draw=hand687(stock,faces),hand=[]
+ for(const u of stock)u.reserve=true
+ G.dice=isAI(ATK())?[]:faces.map(v=>({v,hit:v>=4}));play('dice',.7)
+ say(isAI(ATK())?'Unknown signals':'Raider rolls · '+faces.length+' dice',isAI(ATK())?'Hidden contacts':draw.map(q=>q.roll===q.face?q.roll:q.roll+'→'+q.face).join(' · '));await sleep(1.2)
+ for(const q of draw){if(q.u){hand.push(q.u);continue}
+ for(let i=0;i<q.count;i++){const torp=isAI(ATK())?d6()>3:await ask({title:'Roll '+q.roll+(q.roll===q.face?'':' → '+q.face)+' · '+(i+1)+' / '+q.count,body:'Choose a payload from your fleet list. Deadfall: D6+2. Attack craft: D3+1.',yes:'DEADFALL',no:'ATTACK CRAFT'})
+ hand.push({payload687:true,name:torp?'Deadfall':'Attack craft'})}}
+ return hand
+}
+async function delay687(){
+ const d=DEF(),units=G.units.filter(u=>u.team===d&&!u.reserve),lead=units.find(u=>u.ships.some(s=>s.freight683))
+ if(isAI(d)||!await ask({title:'Convoy entry',body:'Lead transports enter now. Hold other squadrons until turn two? A blocked arrival is lost in the warp.',yes:'CHOOSE',no:'ALL NOW'}))return
+ for(const u of units)if(u!==lead&&await ask({title:u.name,body:'Enter now or follow the convoy next turn?',yes:'TURN 2',no:'NOW'}))u.reserve=u.late687=true
+}
+function enter687(){const used=G.ships.filter(alive),dir=G.entry685,anchor=G.entryPoint687??0;let arrived=0,lost=0
+ for(const u of G.units.filter(q=>q.late687)){const spots=[];u.late687=u.reserve=false
+ for(const s of u.ships){let spot
+ for(let row=0;row<9&&!spot;row++)for(let j=0;j<36&&!spot;j++){
+ const z=anchor+Math.ceil(j/2)*(j%2?-.1:.1),x=-dir*(HW-s.base-.03-row*.18),p={s,x,z,base:s.base}
+ if(Math.abs(z)>HD-4.5||terr().some(t=>touchT(t,p))||used.some(q=>Math.hypot(q.x-x,q.z-z)<s.base+q.base+.01))continue
+ spot=p}
+ if(spot){spots.push(spot);used.push(spot);arrived++}else{s.off=s.disengaged=s.lost687=true;lost++}}
+ if(spots.length)placeUnit(u,{yaw:-dir*Math.PI/2,spots});else u.placed=true}
+ say('Second convoy entry · '+arrived+' arrived',lost?lost+' lost in the warp':'All reserves through');play('warp',.6)
+}
 async function seed685(r){
  if(!r.contacts685)return
- const a=ATK(),units=G.units.filter(u=>u.team===a),cells=[]
+ const a=ATK(),stock=G.units.filter(u=>u.team===a),cells=[];G.phase="enemy";const units=r.n===187?await roll687(stock):stock
  for(let x=3-HW;x<=HW-3;x+=3)for(let z=3-HD;z<=HD-3;z+=3)cells.push({x,z,n:0})
  G.fog685=[];G.phase='enemy'
  const manual=!isAI(a)&&await ask({title:'Hidden contacts',body:'One marker per squadron. Tap a cross to place. Contacts flip within 30 cm.',yes:'PLACE',no:'AUTO'})
@@ -3893,12 +3921,12 @@ async function seed685(r){
  const d=q=>Math.hypot(x-q.x,z-q.z);p=open.sort((l,h)=>d(l)-d(h))[0]
  }else{const val=q=>Math.abs(q.z)+Math.random()*4;p=open.map(q=>[q,val(q)]).sort((l,h)=>l[1]-h[1])[0][0]}
  p.n++;u.reserve=true
- const c={existing685:u,id:G.fog685.length+1,type:u.name,x:p.x,z:p.z,team:a};G.fog685.push(c)
+ const c={existing685:u.payload687?null:u,id:G.fog685.length+1,type:u.name,x:p.x,z:p.z,team:a};G.fog685.push(c)
  c.tag=spawnFx({label:true,at:[1,c.x,.28,c.z],text:'',style:'font:bold 16px Georgia;color:#ffdb8c;background:#201532ef;border:1px solid #eaae55;border-radius:12px;padding:4px 7px;white-space:pre;text-align:center;pointer-events:none;'})
  paintEcho();play('click',.5)}
  for(const p of cells)if(p.tag)destroyFx(p.tag);G.echoHint357=''
- const roll=d6();G.entry685=roll<=3?1:-1
- say('Entry roll · '+roll,'Convoy follows EXIT · contacts flip at 30 cm');await sleep(1.2)
+ const roll=d6();G.entry685=roll<=3?1:-1;G.dice=[{v:roll,hit:true}];play("dice",.65)
+ say('Entry roll · '+roll,'Convoy follows EXIT · contacts flip at 30 cm');await sleep(1.2);if(r.n===187)await delay687()
 }
 function paintEcho(){const list=G.fog685??G.echo;for(const c of list){let group=list.filter(q=>q.x===c.x&&q.z===c.z);c.tag.text=c===group[0]?group.map(q=>q.lit||!ATK()&&!G.auto?q.type:'△ '+q.id).join('\n'):'';c.tag.at.y=c===group[0] ? .28 : -40;}}
 function scanEcho(s,x,z){if(!(G.fog685||G.echo)||s.team!==DEF())return;
@@ -4198,6 +4226,7 @@ async function pier291(team,roll=d6){await dock306(team);
 function pierBonus291(s){if(s.berth306&&alive(s.berth306)&&touching(s,s.berth306))return 4;return (s.moored291&&alive(s.moored291)&&touching(s,s.moored291)||s.spire290&&!s.used291)?2:0}
 async function turnStart(roll=d6) {
  if(G.turn===1&&!G.bless384)await blessings384();
+  if(G.turn===2&&G.units.some(u=>u.late687)){enter687();await sleep(.9)}
   if(G.echo&&G.turn===2&&G.units.some(u=>u.late372)){const count=enter372(true);say('Convoy reserves',count+' ships entered · '+exitHint());play('warp',.6);await sleep(.7)}
   // Snapshot both forces, including reserves, before any casualties or awakened VP multipliers.
   if(!G.opening363)G.opening363=[0,1].map(t=>(G.fleets?.[t]?rage373(G.fleets[t]):0)+G.ships.reduce((v,s)=>v+(s.team===t?(s.pts??POINTS[s.cls]??0)+(s.cmd?.pts||0):0),0));
@@ -9339,7 +9368,7 @@ function drawHud() {
   }
   // the fleet lists, while they deploy
   if ((G.phase === "deploy" || G.phase === "intro") && G.fleets && G.scen!=="docks" && !(phone && (G.prompt || D?.step === "place"))) {
-    put(hud.fleet, "text", phone&&G.auto?`${winName(0)} vs ${winName(1)} · ${G.units.filter(q=>q.placed).length}/${G.units.length} deployed`:`${fleetText(0)}\n\n${fleetText(1)}`);
+    put(hud.fleet, "text", G.fog685?('Convoy · '+G.fog685.length+' hidden contacts\nReveal within 30 cm · follow EXIT'):phone&&G.auto?`${winName(0)} vs ${winName(1)} · ${G.units.filter(q=>q.placed).length}/${G.units.length} deployed`:`${fleetText(0)}\n\n${fleetText(1)}`);
     put(hud.fleet, "style", `${PLATE} position: absolute; left: calc(env(safe-area-inset-left) + 10px); top: ${phone ? 120 : 90}px; padding: 10px 14px; font-size: ${phone ? 10 : 13}px; line-height: 1.5; white-space: pre; pointer-events: none; opacity: .92;`);
   } else put(hud.fleet, "style", "display: none;");
   // Combat selection must not change while consulting someone else's record.
@@ -9549,7 +9578,7 @@ function drawHud() {
   const desk = !phone && !pointer.touch && !watch;
   put(hud.keys, "text", desk && showKeys ? help181() : "");
   put(hud.keys, "style", desk && showKeys ? `${PLATE} position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 22px; font-size: 14px; line-height: 1.6; white-space: pre; pointer-events: none; z-index: 5; &::first-line { color: #ffd23f; font-weight: 700; letter-spacing: .1em; }` : "display: none;");
-  put(hud.keyTip, "text", desk && !showKeys ? binding('help')+' · keys   '+binding('deck')+' · actions' : "");
+  put(hud.keyTip, "text", desk && !G.fog685 && !showKeys ? binding('help')+' · keys   '+binding('deck')+' · actions' : "");
   put(hud.keyTip, "style", desk && !showKeys && G.phase !== "intro" ? `position: absolute; left: calc(env(safe-area-inset-left) + 14px); top: 44px; font: 11px Georgia, serif; color: #8f8296; pointer-events: none; letter-spacing: .08em;` : "display: none;");
   // sundial: a stone dial, a shadow creeping round as the turns pass
   const DD = phone ? 70 : 96, top = phone ? 78 : 12, rx = `calc(${R} + ${phone ? 10 : 70}px)`;

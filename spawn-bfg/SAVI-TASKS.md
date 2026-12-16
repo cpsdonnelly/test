@@ -310,6 +310,19 @@ rule combination it never trained on (learned/DESIGN.md, Rule sets). Hold out wh
 we learn whether it generalises to scenarios it hasn't seen. Re-export from the new snaps once C has run on the new
 scenarios. Your 20k baselines (linear 0.823 val) are the numbers to beat.
 
+## Z. Lowest priority (thepangaean, 16 Dec): position editor, like a chess engine's board setup
+
+Do this after everything else. Build it in small working pieces; each piece is useful alone.
+1. "Play from here": in any battle, a button saves the current position as a named start. Loading it starts a game from exactly that position. Reuse the save format the bench snapshots already use (sharpbench `snapshot`).
+2. Editor screen (next to the map editor): choose or change the scenario, turn, who moves next and phase; place, move, rotate and remove terrain and celestial phenomena (reuse the map editor's tools); place, move, rotate and remove ships from any list; edit each ship's hits, shields up/down, crits, special order, blast markers, and ordnance in flight.
+3. Engine moves: while playing such a game, the existing AI STEP button shows what the AI would do for your side (VERY HARD's search when that difficulty is set), without making the move until you confirm.
+4. No rewards: any game started from an edited or saved position sets practice385, so no trophies, medals, achievements, renown or campaign records. Show "PRACTICE · NO AWARDS" in the banner.
+5. Every edited position must pass the same checks a normal set-up does (ship stats from the lists, no overlapping bases), or say why not.
+
+## Phone testing (16 Dec)
+
+Stop building and testing phone layouts for now. thepangaean's phone (Samsung Galaxy A56) gets Spawn's "Play this on a computer" screen, so nobody can play the phone version today. Keep the existing phone code; don't remove it.
+
 ## Not for you (Claude does these)
 
 Checking your rule fixes and scenario records against the rulebook; the scenario-family input for the learned
@@ -514,3 +527,5 @@ the live-game AI design.
 - A0 · 683 Nine test convoy setups, cargo outcomes and AI routing. Conventional ships, illustrative entry zones, no hidden contacts.
 - 684 · Mark convoy exits with a delivered transport counter.
 - 685 · 187/40 hidden roster contacts, rolled short edge, voluntary and forced reveals, Wolf Pack bonus re-rolls. Standard turns. 30 corrected raider zones. Random hands, delayed entry, exact rosters still open.
+- 687 · BBGM Convoy: D3+3 rolls, stock fallback, ordnance markers, reserves and warp loss. Fleet-list payload checks open.
+- 688 · Hide raider dice and roster during concealed deployment.

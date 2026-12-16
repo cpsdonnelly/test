@@ -881,3 +881,4 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 16 Dec · Picker now also uses the established scenario family and subfamily tags. Cycle only matching options; count clears all. Unapproved sheets remain excluded.
 16 Dec · Creator authorises Claude's build-room fan tests over prior draft-only rule. Pack from scenario records, no release, training, campaign or awards. My test defaults where missing: 1000 per side, 10 turns, opposing long edges, standard VP. Briefings identify unautomated rules.
 - 2026-12-16 · Build tests: Convoy and Wolf Packs use standard turns, random short edge, concealed mustered squadrons on 30 cm grid (my placement aid), forced reveal at 30 cm. Wolf Pack voluntary 5+ grants a defender re-roll. No release.
+- 2026-12-16 · TV 45: rolled raider cards fall back down table. My test convention: whole squadrons, first cargo unit enters now, later arrivals use same lane, blocked ships lost.

@@ -98,6 +98,7 @@
   "endOnLastTransport"
  ],
  "rulings": [
-  "Claude ruling R-1"
+  "Claude ruling R-1",
+  "Build test: draw whole mustered squadrons in roll order; preserve triples on 4 where possible. First convoy group enters now, reserves follow its entry lane on turn two."
  ]
 }
