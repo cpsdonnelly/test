@@ -4,7 +4,41 @@ The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review 
 
 The person's preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence. Cost matters: you're more expensive than Savi, so do the thinking and leave long batch runs to Savi.
 
-## 16 Dec state (newest; READ THIS FIRST, everything below it is history)
+## 16 Dec, late (newest; READ THIS FIRST, then the 16 Dec state below)
+
+Spawn main is at **deff057b** (rules epoch 29), and this repo is synced to it. Nothing is published to players; never run `spawn publish` unless thepangaean asks.
+
+**Done since the 16 Dec state below:**
+- **Objectives for HARD and VERY HARD.** HARD's targeting now includes:
+  - `stakes93`: for each ship, whether crippling or destroying it would change the scenario's verdict. It's checked on a throwaway copy of the battle at level VP, and covers extra VP, escape value and objective verdicts.
+  - `OBJ93` hooks: per-scenario place and action values, for Planet Strike, Planetary Assault, Iyanden, Pelucidar, Conquest and Domination. The Pelucidar, Conquest and Domination hooks have never fired in a test game.
+
+  VERY HARD's look-ahead uses `judge93`, the same level-VP verdict. Both strengths are tunable weights at 1. Savi's task list tells Savi to write a hook for every fan scenario whose objective is a place or an action.
+
+  Measured over 64 games against Normal on the 9 objective-heavy XR scenarios (both gains likely but within noise):
+
+  | AI | Objectives off | Objectives on |
+  |---|---|---|
+  | VERY HARD | 51.6% | 60.9% |
+  | HARD | 46.9% | 50.0% |
+
+- **Macharia's End.** The charge prompt and its reach are fixed (`pkReach102`), as is the AI's charge timing. Macharia's points-based forces are still Savi's task.
+- **Balance sweep.** Every scenario now gets attacker and defender win rates separately, in Savi's end-of-batch checks too. Attackers won 53.5% overall with Normal on both sides.
+  - Five XR scenarios stayed one-sided with HARD on both sides: The Bait, Daemon Blockade, Destroy the Docks, Navigate the Storm and Pelucidar.
+  - All five were checked against XR and match it. Their imbalance is in the rulebook.
+- **Rift and asteroid avoidance (`risk104`).** Movement through warp rifts and asteroid fields is now costed by the exact odds of failing the Leadership test. This was Navigate the Storm's AI flaw: defenders had been losing 8 to 15 ships a game to rifts.
+- **Remastered checked against XR.** thepangaean pasted the Remastered Rulebook v1.10 and the Fleets WIP v0.36. Remastered's Pelucidar target, "at least 2000 VP" after deducting the Navy's own destroyed and disengaged ships, comes out the same as XR's 2000-point lead. thepangaean thought it was much easier; I explained it isn't, quoting the deduction sentence. The books are **not** stored anywhere, because this repo is public.
+- **Rule key.** The base rule key is now `b:cur` (curated). Old `b:xr` records count as `cur`.
+  - The curated set is thepangaean's own: XR, corrected by their booklet in cpsdonnelly/BFG, with MMS Eldar.
+  - Section **Z** of Savi's task list, the lowest priority, is a switchable rule set: Remastered "official", pure XR, maybe per faction. Each would be its own `b:` key with its own epoch.
+- **Pelucidar has no turn limit by default**, as XR has it. The limit button can set one.
+  - The AI Navy leaves through `pelLeave83`: it leaves when its margin after paying the exit cost reaches 2000, or when the margin hasn't grown for 3 turns from turn 9, or at turn 30. Crippled ships at a third of their hits or less leave early.
+  - Test games ended between turns 9 and 14, and the Orks won all 14. The scenario is very hard as XR writes it.
+  - Epoch raised to 29; Savi has been told to restart tuning.
+
+**Open with thepangaean:** nothing is waiting on them right now. Your next jobs are the same as in the 16 Dec state below: the end-of-batch review of Savi's fan scenarios, then tuning and data gathering, then search stage 2.
+
+## 16 Dec state (read after the section above)
 
 **Who and how.** The person is `cpsdonnelly` on GitHub, `thepangaean` on Spawn. Preferences: answer first, say plainly when they are wrong, no sycophancy, no em dashes, prose over label bullets, state confidence. Standing orders: Savi is cheaper and you are smarter, so you plan and review and Savi builds and runs batches; "you do not need to ask for my permission, use your initiative"; rule correctness beats AI strength; **scenarios before AI** (16 Dec); keep this repo synced after every Spawn push; **never `spawn publish`** unless asked; low process: test once at the end of a batch, not per piece. BFG-Scenarios' CLAUDE.md: never edit the simulator's code or `bfgxr/`.
 
