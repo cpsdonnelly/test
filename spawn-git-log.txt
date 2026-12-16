@@ -1,3 +1,8 @@
+3bde8fa5 Chance Encounter: train from 750 up, keep the drawn faction (same-faction list or next size), fill with capital+escort pairs, Dark Eldar patrol where its minimum fits; epoch 24
+247a4f05 edited architecture
+26f0a122 edited SAVI TASKS and status550
+f74f68dd edited SAVI TASKS and status550
+c91f185f edited top557
 bdac5c41 Chance Encounter: top XR's minimum forces up to the limit (chanceFill236); bench fills at random; review of H4; epoch 23
 fde791a5 edited dock556
 f506b436 edited status550
@@ -53,8 +58,3 @@ a10ac7a5 edited SAVI TASKS, mistakes196, zone537, design, game and rules epoch
 659a8bf6 edited zone537, design, game and rules epoch
 0ec54e6e edited SAVI TASKS
 ab6b6d8b edited fixed536, design and game
-72ab3178 edited SAVI TASKS
-a274d273 edited cadia536
-4319fe62 edited coverage532, evidence535 and codes
-193d8863 edited SAVI TASKS and summary531
-56acce53 edited evidence535 and review535

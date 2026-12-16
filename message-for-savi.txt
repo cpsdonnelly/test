@@ -123,6 +123,12 @@ Space Assault (L - 150 + station) and Alien Intervention (25% allies) match XR 1
 built XR's minimum forces and never spent the rest (Chaos patrol 595 of 1000, about 1000 at 2000). Claude added
 chanceFill236, which tops the starting list up to the limit with eligible ships, each step re-checked by buildWhy;
 the bench fills at random for variety. Epoch 23.
+Follow-up (16 Dec, epoch 24): the bench plays Chance Encounter only at 750 and up (XR: "works best between 750 and
+1,000"; at 500 the Blackstone fallback alone is the attacker's whole 750). If a drawn faction cannot field XR's minimum
+it uses another list of the same faction, else moves the game to the next larger size; it never swaps factions. The fill
+adds a capital ship with an escort squadron when no single unit is legal (Tyranid drones). The Dark Eldar patrol refusal
+was a fixed "exceed 1000": it now builds the minimum (Mortalis, 3 cruisers, 12 escorts, 1520) and refuses only above the limit.
+Open for Savi (low): the Hive Fleet list's Chance refusals are also fixed messages; check them against the limit too.
 
 ## I. Claude's check of the Wolf-Pack list (15 Dec)
 
@@ -172,7 +178,7 @@ Add `SNAP=snaps` only once priority 1 is finished (priority 3).
 **Points limits (fixed 16 Dec).** The drawn limit applies only where XR says "agree on a points limit", split as each
 scenario says (both sides L; Raiders, Blockade, Ambush, Rearguard L/2 against L; Daemon Blockade L/2 against L-100).
 Fixed-force scenarios keep their sizes: Cruiser Clash, The Bait, Parol's Bait, Navigate the Storm, Destroy the Docks,
-Macharia's End, Pelucidar, the Gauntlet, Hidden Convoy, and the four in H4. `LIMDEBUG=1` prints each side's limit and
+Macharia's End, Pelucidar, the Gauntlet, Hidden Convoy. The four H4 missions now scale as reviewed above. `LIMDEBUG=1` prints each side's limit and
 mustered points. The builder now builds the drawn list at any size (the game's defaultBuild only does so up to 1000).
 
 **Points limits and the fleet builder (16 Dec).** `LIMITS="500 750 1000 1500 2000"` makes each seed draw its points
@@ -332,3 +338,5 @@ the live-game AI design.
 - 16 Dec · A0 invalid552: reject unsupported special rules, duplicate entry IDs, absent alert dice, malformed objectives. Dead ships cannot score an exit. Tests pass with parts531, placement543, env550, oracle544 and verify532. Blueprint only. sharp551 started from step 515 using final five trial updates, not fresh data. No collection.
 - 16 Dec · H4 ready for Claude review, epoch 22. Enabled all four in XR_LIMITS. 80 default builds at 500/750/1000/1500/2000, both orientations; tested platform victory counts, allied cap, Chance uses admissible fallback presets where standard would exceed cap. Normal vs Normal 20 paired-control games (10 pairs) across four-scenario pool scored 50% VP delta 0. Not exhaustive balance, not a live budget picker. Fresh Sharp warm-start from sharp551 into sharp554 without snapshots. 32 staged regression scripts rerun. Need independent review and sweep.
 - 16 Dec · C epoch 22 first try aborted before first update on unequal cruiser counts, Crusade vs Banisher Grey Knights. Paired fleet validation added to Sharp bench, preserving Tyranid exclusion. 10 pairs with both orientations of those factions, Normal vs Normal 50%, zero VP margin. Retrying step 519, no SNAP. Previous convergence before BUILD not transferable. Await review.
+- 16 Dec · H4 accepted with bdac5c4 top-up. 350 valid combinations rechecked, 314 gained; 80 defaults and Cadia checks passed. Epoch 22 ended after two updates; warm start epoch 23 sharp557. No SNAP or adoption. Docks report 2560 checks passed. No live release.
+- 16 Dec · C Chance control after bdac5c4: 40 Normal vs Normal games, Gothic/Incursion in both orientations, 10 pairs per orientation, five sampled budget options, 50.0% ±0.0, VP margin 0.0 ±0.0. Not evidence for Sharp.

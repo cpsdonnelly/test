@@ -930,7 +930,7 @@ function chanceList235(team,list){
   add('rtcaravel',atk?4:3);
  }
  if(list==='dynasty'&&atk)add('shroud');
- if(list==='kabal5'&&atk)add('fang5',3);
+ if(list==='kabal5'){if(!atk)add(cr);for(let i=0;i<(atk?1:4);i++)add('fang5',3)}   // a Mortalis needs three cruisers; three escorts per capital
  if(list==='gestating'){b.units[atk?1:0].ships=['scylla'];add('edrone',4)}
  return chanceRank255(b);
 }
@@ -943,6 +943,8 @@ function chanceFill236(b,rand){
  const opts=hulls.flatMap(c=>isEsc(c)?[2,3,4].filter(n=>n>=(L?.esc?.[0]||2)&&n<=(L?.esc?.[1]||6)).map(n=>Array(n).fill(c)):[[c]]);
  for(let k=0;k<30;k++){
   const fits=[];for(const ships of opts){const t={...b,units:[...b.units,{ships}]},p=buildPts(t);if(p<=cap&&!buildWhy(t))fits.push([p,t])}
+  // lists whose rules tie escorts to capital ships (Tyranid drones and the like) reject a lone addition: try a pair
+  if(!fits.length)for(const x of opts)if(!isEsc(x[0]))for(const y of opts)if(isEsc(y[0])){const t={...b,units:[...b.units,{ships:x},{ships:y}]},p=buildPts(t);if(p<=cap&&!buildWhy(t))fits.push([p,t])}
   if(!fits.length)break;
   b=rand?fits[Math.floor(rand()*fits.length)][1]:fits.reduce((x,y)=>y[0]>x[0]?y:x)[1];
  }
@@ -2391,7 +2393,7 @@ function buildWhy(B,checkingRank255=false) {
     // rather than showing an endless sequence of contradictory edits.
     if(B.list==='hivefleet')return B.team===DEF()?'No patrol starter · required Hive Ship is a battleship':'No invasion starter · Proteus requires 2000, limit 1250 · Charybdis below flagship minimum';
     if(B.team===DEF()&&B.list==='bakka')return 'No patrol starter · 960 hulls + 50 command = 1010';
-    if(B.team===DEF()&&B.list==='kabal5')return 'No patrol starter · Mortalis, 3 cruisers and 12 escorts exceed 1000';
+    if(B.team===DEF()&&B.list==='kabal5'&&buildPts(chanceList235(B.team,'kabal5')||B)>LIMIT_(B.team))return 'No patrol starter · Mortalis, 3 cruisers and 12 escorts exceed '+LIMIT_(B.team);
     const q=encounter235(B),flag=B.units[B.adm?.u]?.ships[B.adm?.s];
     if(!B.cmd||!q.flags.includes(flag)&&!q.candidates.includes(flag))return 'Assign command to '+q.flags.map(short).join(' or ');
     if(B.team===ATK()){

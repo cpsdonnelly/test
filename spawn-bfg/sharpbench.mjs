@@ -192,7 +192,10 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
       const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
       // LIMITS="500 750 1000 1500 2000": each seed draws its points limit (scenarios with their own limits keep them)
-      const LIM=process.env.LIMITS?+process.env.LIMITS.split(' ')[Math.floor(seed('limit/'+key)()*process.env.LIMITS.split(' ').length)]:+(process.env.LIMIT||1000)
+      // Chance Encounter: XR14 "works best between 750 and 1,000"; below 750 almost no list can field its minimum forces
+      // (the Blackstone fallback alone is 750), so it draws only from the sizes of 750 and up
+      const limPool=(process.env.LIMITS||String(process.env.LIMIT||1000)).split(' ').map(Number),chancePool=limPool.filter(x=>x>=750)
+      const pool=scen==='chance'?(chancePool.length?chancePool:[1000]):limPool,LIM=pool[Math.floor(seed('limit/'+key)()*pool.length)]
       // points per XR's Forces paragraph: only scenarios that say "agree on a points limit" take the drawn limit L,
       // split between the sides as that scenario says; scenarios with fixed forces keep them (Cruiser Clash, The Bait, ...)
       if(!globalThis.bfgLim0)globalThis.bfgLim0=Object.fromEntries(Object.entries(a.SCENS).map(([k,v])=>[k,{limit:v.limit,limits:v.limits&&{...v.limits}}]))
@@ -204,10 +207,19 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       Math.random=seed('muster/'+key)
       // BUILD=1: the tuned side builds with its own preferences, a frozen sharp opponent with the frozen copy's, Normal at random
       const facOf=id=>{const L=a.LISTS[id];return L?.fac||(L?.side?'chaos':'imperial')},ids=[L0,L1]
+      // XR's minimum forces from the drawn list; if that list cannot field them at this size, another list of the same
+      // faction (XR's own fallback, the Blackstone flagship, is already among each list's flagship options)
+      const chanceSide=(t,id,r)=>{const ok=b=>b&&a.buildPts(b)<=a.LIMIT_(t)&&(b.team=t,!a.buildWhy(b))
+        for(const k of [id,...Object.keys(a.LISTS).filter(k=>k!==id&&facOf(k)===facOf(id)).sort()]){let b=null;try{b=a.chanceList235(t,k)}catch{}if(ok(b))return a.chanceFill236(b,r)}
+        return null}
       const prefsFor=t=>{if(!BUILDW)return null;const own=t===side?minds[0]:minds[1];if(own!=='sharp')return null   // Normal builds at random
         const S=t===side||!opp?{...base,...(weights||{})}:{...base,...opp}
         return Object.fromEntries(BKIND.map(k=>[k,pref(S,k,t,scen,a.LIMIT_(t),facOf(ids[t]),facOf(ids[1-t]))]))}
-      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=scen==='chance'&&varied?a.chanceFill236(a.chanceList235(t,id),r):mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
+      // Chance Encounter: if a drawn faction cannot field XR's minimum forces at this size (Necrons at 750, Dark Eldar
+      // patrols below 2000), play the smallest larger size where both can, rather than swapping a faction
+      if(scen==='chance'&&varied){const can=(t,id)=>[id,...Object.keys(a.LISTS).filter(k=>k!==id&&facOf(k)===facOf(id))].some(k=>{let b=null;try{b=a.chanceList235(t,k)}catch{}return b&&a.buildPts(b)<=a.LIMIT_(t)&&(b.team=t,!a.buildWhy(b))})
+        for(const Lc of [LIM,...chancePool.filter(x=>x>LIM).sort((x,y)=>x-y)]){a.SCENS.chance.limits={atk:Lc+250,def:Lc};a.setup({scen,atk:0,auto:true});if([L0,L1].every((id,t)=>can(t,id)))break}}
+      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=scen==='chance'&&varied?chanceSide(t,id,r):mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
         // a scenario that fixes a side's faction or points (the muster check refuses the list): that side flies the
         // scenario's own fleet, so every scenario trains, and the list search skips the seed (below)
         if(!(a.LIMIT_(t)>0)){own[t]=true;return {team:t,cmd:false,units:[],adm:null}}   // a side with no points (Pelucidar's Orks arrive by the scenario's own rules)

@@ -12,4 +12,4 @@
 // 20: XR14 Chance and tournament Convoy zones.
 // 21: Chance Encounter flagship position.
 // 22: XR variable limits for four additional missions.
-export const RULES_EPOCH = 23   // 23: Chance Encounter fleets topped up to the limit (Chaos patrol at 1000 was 595)
+export const RULES_EPOCH = 24   // 24: Chance fill adds capital+escort pairs (Tyranids); Dark Eldar patrol allowed where its 1520-point minimum fits
