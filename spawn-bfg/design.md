@@ -941,3 +941,5 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · 725 Mission Eight uses fixed 15 vs 15, secret XR formations and standard VP. Test substitutions in audit/savi-guesses.md.
 2026-12-16 · 727 Voidis Fleet Engagement shares XR formation picks, uses full-width B per blueprint. Provisional matrix.
 2026-12-16 · 728 WR32 picket and convoy, guard down on matching pickets, leadership/speed/escort roll, strict >10% VP. Partial.
+2026-12-16 · Into the Claw: Claude confirmed the existing 9/18 even draw and count by non-destroyed hulls. Briefing now shows thresholds.
+2026-12-16 · 731 No Way Out: comet contact, transfer on proximity, both escape or destroy flotilla after transfer. Provisional timing logged.

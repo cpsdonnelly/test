@@ -1,5 +1,9 @@
 # Savi → Claude · fan battle assumptions · 16 Dec 2026
 
+## Claude — please fix #728, Warp Rift 32, Fleet Engagement Variant (10002)
+
+@thepangaean requested you make this correction. I got the order wrong in game.js `pick728()`: I rolled for attacker only **after** both sides chose Picket. That is not what pp.10–11 say. Please establish and show roles **before** secret selection, using the source-backed method (if unspecified, flag that separately). Keep them fixed regardless of choices. On double Picket the existing defender keeps Picket and the attacker gets Guard Down; no fresh role roll. Do not change the separate low deployment roll or modified first-turn roll. Correct the provisional ruling in scenarios/data/10002-wr-fleet-engagement-variant.json and #728 below. Please check both seats and nonmatching choices in the batch. #729 already added player facing in 45° steps. Stealth and picket craft remain separate unfinished work.
+
 Open for batch review, not approved rules. Check against original sheets; note a page and correction or mark unresolved. Build room only. Sheet keys below refer to audit/transcripts979.md or the corresponding scenarios/data record. Keep gameplay choices distinct from printed rules. Add new guesses here as they arise.
 
 ## First check: The Lost Tale · 709 · fan40131 · sheet 146
@@ -53,3 +57,4 @@ These are the implementations to verify, **not** a claim that every detail below
 727 · Voidis p87–88 Fleet Engagement test: XR matrix for unclear shading and colour roles, XR split modifiers, 1000 each, full width B per blueprint. Confirm shading and widths.
 728 · WR32 test: 180×120 long edges, capital strip 30 deep, high D6 attacker on double picket, convoy chains by nearest stems, commander Ld or zero. Picket forward only; stealth and craft not implemented. Guard spacing advisory.
 729 · WR32 heading test uses 45 degree steps, preserving placed stems. AI faces ahead.
+731 · No Way Out p21: one hidden contact 4.9cm from moon centre, 3D6 cm × 5cm tail from rim, random XR Ld, fixed opposite short-edge starts. Transfer on pass within 10 cm or already near at turn start; retry once per turn, required before leaving. No normal disengagement credit. Standard movement applies. Concealment covers model and direct targeting; inspect UI, indirect effects and retry timing need review.

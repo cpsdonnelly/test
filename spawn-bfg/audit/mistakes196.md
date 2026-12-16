@@ -150,3 +150,4 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 - 724 · Supply and Demand initially dispatched seat zero regardless of Hunter side. Dispatch G.first after turnStart.
 726 · Fixed forces used any as a builder bypass. Do not equate that to open fleet choice or count a zero placeholder as small.
 729 · Fixed fleet muster printed zero limits and generic sides before fleet assignment. Use role tags instead.
+730 · WR32 #728: assigned attacker only on double picket, after choices, despite printed sequence. Claude asked to fix in shared task list. Keep separate from initiative.

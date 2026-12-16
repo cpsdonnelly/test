@@ -2398,6 +2398,16 @@ function zones728(team,u){const mode=G.plans728[team],zone=(x,a,b)=>({x0:-x,x1:x
 }
 function roll728(){const fleet=[0,1].map(team=>{const ss=G.ships.filter(s=>s.team===team);return [G.cmd[team]?.ld||0,ss.filter(s=>s.escort).length,Math.max(...ss.map(s=>s.speed))]});const bonus=fleet.map((q,i)=>q.filter((v,k)=>v>fleet[1-i][k]).length);let a,b;do{a=d6()+bonus[0];b=d6()+bonus[1]}while(a===b);play('dice',.7);say('First turn · '+a+' vs '+b,'Command, escorts and speed · +'+bonus[0]+' / +'+bonus[1]);return [a,b]}
 
+function fleet731(team){return team===ATK()?{team,list:'kororvesh',cmd:false,units:[{ships:['emissary']},{ships:['trader62'],up:['dal62','arm62']}]}:{team,list:'gothic',cmd:false,units:[{ships:['dauntless']},{ships:Array(4).fill('sword')}]}}
+async function comet731(){G.phase='terrain';G.ter={zone:5,mode:'random',step:'rolling',turn:-1};G.effects={flares:0,bursts:0,flareDone:false};await rollSun();const n=d6()+d6()+d6(),x=-G.sun.x,z=-G.sun.z
+ addPiece({...makePiece('moon'),well:.5},0,0,true);addPiece({kind:'cloud',a:n*.05,b:.25,rot:z?Math.PI/2:0,dims:n+' × 5cm'},x*(.25+n*.05),z*(.25+n*.05),true);await randomTerrain();G.ter=null;G.phase='enemy';G.dep=null;G.first=ATK();G.link731=false;G.try731=-1
+ for(const u of G.units){const c=u.ships[0].cls,h=c==='trader62',tau=u.team===ATK();placeUnit(u,{yaw:tau?Y_RIGHT:Y_LEFT,div:0,spots:u.ships.map((s,i)=>{if(h){s.name='Dal’yth Merchant';s.hide731=true;G.contact731=s}if(c==='emissary'){s.name='Nua’ta · Marauder';G.mara731=s}return {s,x:h?x*.49:tau?-8.72:8.72,z:h?z*.49:c==='sword'?(i<2?i-2:i-1)*.52:0}})})}
+ say('Comet · '+n+'cm tail','Nua’ta first · come within 10cm for data transfer · escape both ships');play('warp',.6);await sleep(1.6);await turnStart();if(G.first)enemyTurn();else startTurn()}
+function reveal731(){const t=G.contact731;if(!t?.hide731)return;t.hide731=false;G.undo=null;play('click',.7);float(t,'CONTACT IDENTIFIED','#ffdc94')}
+function scan731(s,x,z){const t=G.contact731;if(!t||s===t||!alive(t)||s.dead||segDist(x,z,s.x,s.z,t.x,t.z)>1.00001)return;reveal731();if(s===G.mara731)link731()}
+function link731(){if(G.link731||G.try731===G.turn)return;G.try731=G.turn;G.undo=null;const a=d6(),b=d6(),ld=ldNow(G.mara731),hit=a+b<=ld;G.link731=hit;G.dice=[{v:a,hit},{v:b,hit}];play('dice',.7);say('Encrypted packet · '+a+' + '+b+' vs Ld '+ld,hit?'Transfer complete · escape both Tau ships':'Failed · retry next turn within 10cm');float(G.mara731,hit?'DATA RECEIVED':'TRANSFER FAILED',hit?'#89ffbc':'#ffab77')}
+function end731(){const tau=[G.mara731,G.contact731],enemy=G.ships.filter(q=>q.team===DEF()),win=G.link731&&tau.every(q=>!q.dead)&& (tau.every(q=>q.escaped)||enemy.every(q=>q.dead)&&tau.every(q=>alive(q)||q.escaped));return {win,done:win||tau.some(q=>q.dead||q.disengaged&&(!G.link731||!q.escaped))||!enemy.some(alive)&&!enemy.every(q=>q.dead)&&!tau.some(alive)}}
+
 function fleet725(team){const tau=team===ATK(),pair=(c,n)=>Array(n).fill(c)
  const roster=tau?['explorer4','hero4','hero4','emissary','emissary','trader62','trader62',pair('castellan',3),pair('defender62',3),pair('messenger4',2)]:['smbarge',...pair('smstrike',4),pair('nova',2),pair('nova',2),pair('gladius',3),pair('hunter',3)]
  return {team,list:tau?'merchantfleet':'crusade',cmd:false,units:roster.map(c=>({ships:Array.isArray(c)?c:[c],up:c==='trader62'?['dal62']:[]}))}}
@@ -3517,7 +3527,7 @@ async function buildPhase() {
  }
  if(globalThis.bfgBench?.lists)G.build.lists=globalThis.bfgBench.lists.map((id,i)=>typeof id==='string'?defaultBuild(i,id,true):ownerFleet(i,id.list,id.page));
   const cadia=G.scen==='chance'&&!G.auto&&!globalThis.bfgBench&&await ask({title:'Chance Encounter',body:'Custom fleets or the printed Cadia battle?\nChaos Warmaster · Planet Killer vs Fleet Admiral · Mars',yes:'CUSTOM',no:'CADIA'})===false;
-  if(G.scen==='fan10501'){G.phase='setup';G.build.lists=[fleet725(0),fleet725(1)]}else if(G.scen==='fan70101'){G.phase='setup';G.build.lists=[fleet724(0),fleet724(1)]}else if(G.scen==='fan30502'){G.phase='setup';G.build.lists=[fleet721(0),fleet721(1)]}else if(G.scen==='fan10136'){G.phase='setup';G.build.lists=[fleet720(0),fleet720(1)]}else if(G.scen==='fan10111'){G.phase='setup';G.build.lists=[fleet717(0),fleet717(1)]}else if(G.scen==='fan10516'){G.phase='setup';G.build.lists=[fleet716(0),fleet716(1)]}else if(hunt715()){G.phase='setup';G.build.lists=[fleet715(0),fleet715(1)]}else if(G.scen==='fan90103'){G.phase='setup';G.build.lists=[fleet714(0),fleet714(1)]}else if((G.scen==='fan40131'||G.scen==='fan30106')){G.phase='setup';G.build.lists=[tale709(0),tale709(1)]}else if(G.scen==='fan40016'){G.phase='setup';G.build.lists=[goods705(0),goods705(1)]}else if(G.scen==='fan40011'){G.phase='setup';G.build.lists=[dark703(0),dark703(1)]}else if(G.scen==='fan40102'){G.phase='setup';G.build.lists=[light702(0),light702(1)]}else if(cadia)G.build.lists=[cadia536(0),cadia536(1)];else if (!globalThis.bfgBench) await new Promise((res) => { G.build.done = res; });
+  if(G.scen==='fan70511'){G.phase='setup';G.build.lists=[fleet731(0),fleet731(1)]}else if(G.scen==='fan10501'){G.phase='setup';G.build.lists=[fleet725(0),fleet725(1)]}else if(G.scen==='fan70101'){G.phase='setup';G.build.lists=[fleet724(0),fleet724(1)]}else if(G.scen==='fan30502'){G.phase='setup';G.build.lists=[fleet721(0),fleet721(1)]}else if(G.scen==='fan10136'){G.phase='setup';G.build.lists=[fleet720(0),fleet720(1)]}else if(G.scen==='fan10111'){G.phase='setup';G.build.lists=[fleet717(0),fleet717(1)]}else if(G.scen==='fan10516'){G.phase='setup';G.build.lists=[fleet716(0),fleet716(1)]}else if(hunt715()){G.phase='setup';G.build.lists=[fleet715(0),fleet715(1)]}else if(G.scen==='fan90103'){G.phase='setup';G.build.lists=[fleet714(0),fleet714(1)]}else if((G.scen==='fan40131'||G.scen==='fan30106')){G.phase='setup';G.build.lists=[tale709(0),tale709(1)]}else if(G.scen==='fan40016'){G.phase='setup';G.build.lists=[goods705(0),goods705(1)]}else if(G.scen==='fan40011'){G.phase='setup';G.build.lists=[dark703(0),dark703(1)]}else if(G.scen==='fan40102'){G.phase='setup';G.build.lists=[light702(0),light702(1)]}else if(cadia)G.build.lists=[cadia536(0),cadia536(1)];else if (!globalThis.bfgBench) await new Promise((res) => { G.build.done = res; });
   G.appeals=null;G.campaignReport181=null;G.service=null;const [mine, theirs] = G.build.lists;if(SC().fan)mine.service=false;if(mine.service&&!G.auto){const rank=career111(mine),record=records[mine.list];if(rank&&listOf(mine).fac==='orks'&&rank.tier>=2&&record&&!record.chief111){const pick=await ask({title:'Ork promotion',body:'Permanent command path',yes:'BIG MEK',no:'WARBOSS',alt:'FREEBOOTER'});record.chief111=pick==='alt'?'Freebooter':pick?'Big Mek':'Warboss';await saveService()}if(!G.raider91)await initiative66(mine,theirs);await perks111(mine);bind27(mine);G.roster27=JSON.parse(JSON.stringify(mine))} if(!cadia)(globalThis.bfgLists ??= {})[LISTKEY()] = JSON.stringify([mine,G.build.primary91||theirs]); G.build = null;
   if(G.scen==='fan40003'){G.phase='setup';const ork=raid700(ATK());await swap701(ork);Object.assign(ATK()?theirs:mine,ork)}
   if(G.scen==='alien135')return alien135([mine,theirs]);
@@ -3557,7 +3567,7 @@ async function buildPhase() {
    G.terrain=[];G.phase='terrain';G.ter={zone:3,mode:'place',step:'rolling',turn:-1};G.effects={flares:0,bursts:0,flareDone:false};await rollSun();
    if(G.scen==='conquest'){const p=makePiece('planet','medium');p.r=1;addPiece(p,0,0);say('Conquest · gold orbit','End within 20 cm of the rim with intact ships');await sleep(1)}else await placeTerrain();
    G.ter=null;
-  }else if(['fan10001','fan10002'].includes(G.scen)){await terrainPhase();if(G.scen==='fan10002')await pick728();return deployPhase()}else if(G.scen==='fan10501'){
+  }else if(['fan10001','fan10002'].includes(G.scen)){await terrainPhase();if(G.scen==='fan10002')await pick728();return deployPhase()}else if(G.scen==='fan70511'){return comet731()}else if(G.scen==='fan10501'){
     G.phase='terrain';G.ter={zone:4,mode:'random',step:'rolling',turn:-1};G.sun={...SUNWARD(d6()<=3?2:5),hot:true};G.effects={flares:0,bursts:0,flareDone:false};await randomTerrain();G.dice=[];G.ter=null;return deployPhase()
   }else if(SC().fan){G.phase='enemy';G.manifest690=null;G.run698=0;G.shift698=null;if(SC().fan.n===40)await manifest690();if(G.scen==='fan40002')await manifest699();if(G.scen==='fan40016')G.manifest690=Array(6).fill({cls:'armed500'});load683(SC().fan,DEF(),{...G.fleets[DEF()],fac:LISTS[G.fleets[DEF()].list]?.fac},musterUnit,G.manifest690);if(privateer691())await command693();G.phase='terrain';G.ter={zone:3,mode:'place',step:'rolling',turn:-1};if(['fan40131','fan40102','fan40011'].includes(G.scen))G.ter.zone=4;if(G.scen==='fan40016')G.ter.zone=2;if(G.scen==='fan10516')G.ter.zone=2;if(G.scen==='fan70101'){G.ter.zone=4;G.sun={...SUNWARD([1,2,4,6][Math.floor(Math.random()*4)]),hot:true}}else if(G.scen==='fan30502'){G.ter.zone=3;G.sun={...SUNWARD(d6()),hot:true}}else if(G.scen==='fan10136'){G.ter.zone=3;field720()}else if(G.scen==='fan10111'){G.ter.zone=2;G.sun={...SUNWARD([1,2,4,6][Math.floor(Math.random()*4)]),hot:true};rocks717()}else if(G.scen==='fan10276'){G.ter.zone=2;G.sun={...SUNWARD(d6()<=3?2:5),hot:true}}else if(G.scen==='fan40008'){G.ter.zone=2;G.entry685=G.auto||globalThis.bfgBench||await ask({title:'Tau Space · sunward edge',body:'Defenders start on the sunward side and escape across the opposite short edge. Hidden contacts guard the far half.',yes:'SUN LEFT',no:'SUN RIGHT'})?1:-1;G.sun={...SUNWARD(G.entry685===1?1:6),hot:true}}else await rollSun();field678(SC().fan,makePiece,addPiece);if(G.scen==='fan40011'){
  G.ter.mode='random';G.effects={flares:0,bursts:0,flareDone:false};await randomTerrain();G.dice=[]
@@ -4363,7 +4373,7 @@ async function seed685(r){
  say('Entry roll · '+roll,'Convoy follows EXIT · contacts flip at 30 cm');await sleep(1.2);if(r.n===187||r.n===40)await delay687()
 }
 function paintEcho(){const list=G.fog685??G.echo;for(const c of list){let group=list.filter(q=>q.x===c.x&&q.z===c.z);c.tag.text=c===group[0]?group.map(q=>q.lit||!ATK()&&!G.auto?q.type:'△ '+q.id).join('\n'):'';c.tag.at.y=c===group[0] ? .28 : -40;}}
-function scanEcho(s,x,z){if(!(G.fog685||G.echo)||s.team!==DEF())return;
+function scanEcho(s,x,z){if(G.scen==='fan70511')scan731(s,x,z);if(!(G.fog685||G.echo)||s.team!==DEF())return;
  for(const c of G.fog685??G.echo)if(!c.lit&&segDist(x,z,s.x,s.z,c.x,c.z)<=3.00001){c.lit=true;G.undo=null;paintEcho();play('click',.7);say('Contact '+c.id+' · '+c.type,'deploys after movement');}}
 async function revealEcho(voluntary){
  const targets=G.ships.filter(s=>alive(s)&&s.team===DEF());if(!targets.length)return;
@@ -4391,7 +4401,7 @@ async function scenarioPhase() {
   if (globalThis.bfgBench) { G.scen = globalThis.bfgBench.scen ?? "fleet"; G.auto = true; } else await new Promise((res) => { G.scenGo = res; }); G.scenGo = null;
   if(SC().fan){[HW,HD]=SC().fan.table.map(v=>v/20);G.practice385=true;G.limit112??=SC().turns}
   globalThis.bfgScen = G.scen; globalThis.bfgAuto = G.auto; globalThis.bfgAtk = G.atk;
-  if(G.scen==='fan30502')G.atk=0;G.mode=G.scen==='fan10501'||G.scen==='fan70101'||G.scen==='fan30502'||G.scen==='fan10136'||G.scen==='fan10111'||G.scen==='fan10516'||hunt715()||G.scen==='fan90103'||(G.scen==='fan40131'||G.scen==='fan30106')||G.scen==='fan40016'||G.scen==='fan40011'||G.scen==='fan40102'||G.scen==='fan40002'||G.scen==='fan40003'||privateer691()||SC().fan?.contacts685||['purge','strike','assault','navigate','iyanden'].includes(G.scen)?0:(globalThis.bfgBench?.mode??G.mode??0);
+  if(G.scen==='fan30502')G.atk=0;G.mode=G.scen==='fan70511'||G.scen==='fan10501'||G.scen==='fan70101'||G.scen==='fan30502'||G.scen==='fan10136'||G.scen==='fan10111'||G.scen==='fan10516'||hunt715()||G.scen==='fan90103'||(G.scen==='fan40131'||G.scen==='fan30106')||G.scen==='fan40016'||G.scen==='fan40011'||G.scen==='fan40102'||G.scen==='fan40002'||G.scen==='fan40003'||privateer691()||SC().fan?.contacts685||['purge','strike','assault','navigate','iyanden'].includes(G.scen)?0:(globalThis.bfgBench?.mode??G.mode??0);
   if(G.scen==='mach'){G.mode=0;return machStart()}
   if(G.scen==='surprise136')G.mode=0
   if(G.scen==='alien135')G.mode=0
@@ -4473,7 +4483,7 @@ function clear703(x,z,r,inner=0){
  }
  return true
 }
-function pieceOK(P, x, z) {if(!clear703(x,z,extent(P)))return false;
+function pieceOK(P, x, z) {if(G.scen==='fan70511'&&Math.abs(x)+extent(P)>8.3)return false;if(!clear703(x,z,extent(P)))return false;
 if(G.strike75&&isPlanet(P))return false;
   if(G?.scen==="docks"&&G.dockPlanet&&P.kind==="rocks")return dock.fieldOK(G,P,x,z);
   const R = extent(P);if(G.relay67?.spots.some(p=>Math.hypot(p.x-x,p.z-z)<1.5+R))return false;if(G.scen==='spaceport'&&Math.hypot(x,z-(G.north65?-1:1))<R+1.17)return false;
@@ -4669,7 +4679,7 @@ async function pier291(team,roll=d6){await dock306(team);
  }
 }
 function pierBonus291(s){if(s.berth306&&alive(s.berth306)&&touching(s,s.berth306))return 4;return (s.moored291&&alive(s.moored291)&&touching(s,s.moored291)||s.spire290&&!s.used291)?2:0}
-async function turnStart(roll=d6) {if(G.scen==='fan10276'&&G.ships.some(s=>s.shock715===G.turn-1&&alive(s)))say('Ry’zon recovered','Leadership restored · special orders available');
+async function turnStart(roll=d6) {if(G.scen==='fan70511'&&G.mara731&&alive(G.mara731)&&alive(G.contact731)&&distCm(G.mara731,G.contact731)<=10){reveal731();link731()}if(G.scen==='fan10276'&&G.ships.some(s=>s.shock715===G.turn-1&&alive(s)))say('Ry’zon recovered','Leadership restored · special orders available');
  if(G.scen==='fan40102'&&G.turn===2&&G.relief702?.reserve&&!FORK)await rescue702()
  if(G.turn===1&&!G.bless384)await blessings384();
   if(G.turn===2&&G.units.some(u=>u.late687)){enter687();await sleep(.9)}
@@ -5450,7 +5460,7 @@ function stage43(s){return {s,trail485:s.trail485,orbit115:s.orbit115,x:s.x,z:s.
 function order43(s,k){if(shaken715(s)&&k!=='brace')return false;if(s.marker713||s.pilot709)return false;if(G.scen==='fan40016'&&G.turn===1&&s.team===DEF())return false;if((s.cls==='fra509'||s.cls==='pk102')&&k==='ctnh')return false;if(s.cls==='caravan497'&&['aaf','ctnh','retros'].includes(k))return false;if(s.charging||s.cool102&&k!=='reload')return false;if(((s.cls==='rok87'||s.cls==='kroot2530'||s.cls==='stry509')||hulk96(s))&&['ctnh','retros'].includes(k))return false;if(s.cls==='chulk96'&&k==='aaf'&&!ramTarget(s))return false;if(k==='brace')return !!G.mode&&!s.exo&&!quiet53(s);return !mates(s).some(m=>k==='retros'&&m.spd||k==='reload'&&m.faction==='necrons'&&!m.tombComplex||k==='ctnh'&&(m.ponderous||m.crit.engine)||k==='aaf'&&m.crit.drive)}
 function braceLd43(s){if(s.vanguard4)return clamp(Math.max(7,ldNow(s))-slaNear(s),0,10);if(s.faction!=='tyranids')return cmdLd(s);const n=G.ships.filter(q=>q.team===s.team&&q.syn&&!q.crit.link&&alive(q)&&!!q.low===!!s.low&&distCm(q,s)<=q.syn).sort((a,b)=>distCm(a,s)-distCm(b,s))[0];return clamp((n?ldNow(n):7)-slaNear(s),0,10)}
 function label43(s){if(s.spd)return s.sailLeg===2?'FINAL TURN':`SAIL ${(s.sailLeg||0)+1}/${s.crit.sail?1:2}`;return `DRIVE ${Math.round(moveRules(s).run*10)} cm`}
-async function moveShip(s,p){
+async function moveShip(s,p){if(s.hide731&&p.len>.00001){reveal731();if(alive(G.mara731)&&distCm(s,G.mara731)<=10)link731()}
  if(s.retreat508&&!s.low&&!s.dead)p=exit508(s);
  if(hulk96(s)){const h=moveRules(s).turns?clamp(wrap(p.yaw-s.yaw),-Math.PI/4,Math.PI/4):0,ok=Math.abs(h)>.001&&(!(s.crit.jet96)||d6()>s.crit.jet96);p=pathFor(s,p.x,p.z,ok?h:0);if(ok){s.lastTurn96=G.turn;G.undo=null}}
 
@@ -6035,7 +6045,7 @@ const column50=(t,asp)=>t.pilot709?4:stationary50(t)?3:colOf(asp)+(t.escort?1:0)
 const colOf = (asp) => asp === "front" ? 0 : asp === "rear" ? 1 : 2;
 // target priority (core s.13): each weapon fires at the nearest enemy in its arc and range, unless the ship (a squadron:
 // once for all) passes a Ld test this turn, with no Under Fire / Contacts modifiers; ordnance markers don't count
-function protected703(s,t){return G.scen==='fan40011'&&G.host703&&s.team===ATK()&&t?.freight683}
+function protected703(s,t){if(t?.hide731&&s.team!==t.team)return true;return G.scen==='fan40011'&&G.host703&&s.team===ATK()&&t?.freight683}
 function enemy230(s,t){return !!t&&!protected703(s,t)&&t.team!==s.team&&alive(t)&&!t.hulk&&!t.gone&&t.hp>0&&!!s.low===!!t.low}
 function nearest230(s){let best=null,range=Infinity;for(const t of G.ships){if(!enemy230(s,t))continue;for(const m of crewFor(s,t)){const d=distCm(m,t);if(d<range){range=d;best=t}}}return best}
 function nearestFor(m, w) { let best = null, bd = 1e9; for (const q of G.ships) if (enemy230(m,q) && reach(m, w, q)) { const d = distCm(m, q); if (d < bd) { bd = d; best = q; } } return best; }
@@ -6161,7 +6171,7 @@ async function fire(s, t, allocated=null) {if(protected703(s,t))return false;if(
   if(!allocated&&select380&&!isAI(s.team))shots=await choose380(s,t,shots);
   if(!shots.length){G.busy=false;return false}
   if(G.aaUnit)G.aaCommitted=true;
-  const picked380=shots.slice();
+  if(s.hide731)reveal731();const picked380=shots.slice();
   if(!allocated)shots = await priorityOK(s, t, shots);
   if(!shots.length&&!allocated&&ownWreck67(s,t)){
     const fallback=new Map();
@@ -7233,7 +7243,7 @@ function band42(g,t,d){
  const side=arcOf(bearing(t,g.x,g.z)),reply=reach42(t,side,d),closing=reach42(t,side,Math.max(0,d-10));
  return clamp((fire-reply)*.12+(reply===0&&closing>0?.9:0),-1,2);
 }
-function score(s,x,z,yaw){const v=normal75(s,x,z,yaw);if(G.scen==='conquest'&&!crippled(s))return v-(G.turn>=maxTurns()-1?80:14)*Math.abs(Math.hypot(x,z)-2.1);if(G.iy&&G.apl&&s.team===ATK()&&!s.low&&(!s.escort||capacity75(s)))return v-20*Math.abs(Math.hypot(x-G.apl.x,z)-G.apl.r-.55);if(G.scen==='pelu'&&s.team===DEF())return v-15*Math.abs(Math.hypot(x,z)-2.25)-24*Math.abs(Math.hypot(x-2*Math.sin(yaw),z-2*Math.cos(yaw))-2.25);if(!G.strike75||s.team!==ATK()||G.bp75>=31)return v;const d=Math.hypot(x-G.strike75.x,z);return v-8*d+(d<=G.strike75.r+s.base?30:0)}
+function score(s,x,z,yaw){if(G.scen==='fan70511'&&!G.link731&&s.team===ATK()){const q=s===G.mara731?G.contact731:G.mara731;return -50*Math.hypot(x-q.x,z-q.z)}const v=normal75(s,x,z,yaw);if(G.scen==='conquest'&&!crippled(s))return v-(G.turn>=maxTurns()-1?80:14)*Math.abs(Math.hypot(x,z)-2.1);if(G.iy&&G.apl&&s.team===ATK()&&!s.low&&(!s.escort||capacity75(s)))return v-20*Math.abs(Math.hypot(x-G.apl.x,z)-G.apl.r-.55);if(G.scen==='pelu'&&s.team===DEF())return v-15*Math.abs(Math.hypot(x,z)-2.25)-24*Math.abs(Math.hypot(x-2*Math.sin(yaw),z-2*Math.cos(yaw))-2.25);if(!G.strike75||s.team!==ATK()||G.bp75>=31)return v;const d=Math.hypot(x-G.strike75.x,z);return v-8*d+(d<=G.strike75.r+s.base?30:0)}
 function normal75(s, x, z, yaw) {
   const ghost = { ...s, x, z, yaw }; let v = assaultPull(s, x, z), near = 1e9, edge42=0;
   const siege50=G.scen==='docks'&&s.team===ATK();let yard50=0,intercept52=0;
@@ -7309,9 +7319,9 @@ function docScore(s, x, z, near) {
 function mark684(r){if(G.run698)return;const dir=G.entry685??r.cargo?.dir;if(!dir)return;G.exits684=[]
  for(const [x,z] of dir===2?[[3,.5-HD]]:dir===3?[[HW-.5,0],[.5-HW,0],[0,.5-HD],[0,HD-.5]]:[[dir*(HW-.5),canvas.height>canvas.width?HD*.42:0]])G.exits684.push(spawnFx({label:true,at:[1,x,.21,z],text:'EXIT',style:'font:bold 24px Georgia;color:#91ffcb;background:#072224db;border:2px solid #65eab2;padding:5px 8px;border-radius:5px;'}))
 }
-function exit683(s,p){if(G.run698)return false;if(G.scen==='fan40008'&&s.team===DEF())return p.x*G.entry685>=HW-.00001; if(G.scen==='fan40007'&&s.team===DEF())return p.x*G.entry685>=HW-.05;if(!s.freight683)return edge680(SC().fan.n,s.team===ATK(),p.x,p.z,HW,HD);const d=escape681(s);return d===2&&p.z<=-HD+.05||d===3||Math.abs(d)===1&&p.x*d>=HW-.05}
+function exit683(s,p){if(G.scen==='fan70511')return s.team===ATK()&&G.link731&&!!p.off;if(G.run698)return false;if(G.scen==='fan40008'&&s.team===DEF())return p.x*G.entry685>=HW-.00001; if(G.scen==='fan40007'&&s.team===DEF())return p.x*G.entry685>=HW-.05;if(!s.freight683)return edge680(SC().fan.n,s.team===ATK(),p.x,p.z,HW,HD);const d=escape681(s);return d===2&&p.z<=-HD+.05||d===3||Math.abs(d)===1&&p.x*d>=HW-.05}
 function farEdge694(s,x,z){const dir=G.entry685;if(x*dir<HW-.00001||dir*(x-s.x)<=0)return false;const t=(dir*HW-s.x)/(x-s.x);return Math.abs(s.z+(z-s.z)*t)<=HD+.00001}
-function escape681(s){if(s.med724)return 3;if(s.pilot709)return 2;if(G.run698)return 0;if(privateer691()&&s.team===DEF())return G.entry685;if(s.freight683)return G.entry685??SC().fan.cargo.dir;const n=SC().fan?.n;if(!n)return 0;return s.team===ATK()?n===185?2:n===148||n===168?1:n===152&&s.escort?3:0:n===105?-1:n===41||n===48?1:n===85&&!s.transport?3:0}
+function escape681(s){if(G.scen==='fan70511'&&G.link731&&s.team===ATK())return 3;if(s.med724)return 3;if(s.pilot709)return 2;if(G.run698)return 0;if(privateer691()&&s.team===DEF())return G.entry685;if(s.freight683)return G.entry685??SC().fan.cargo.dir;const n=SC().fan?.n;if(!n)return 0;return s.team===ATK()?n===185?2:n===148||n===168?1:n===152&&s.escort?3:0:n===105?-1:n===41||n===48?1:n===85&&!s.transport?3:0}
 const runner = (s) => !!escape681(s)||s.team === ATK() && ((G.scen === "blockade"||G.scen==="daemon131") || (G.scen==='breaker'&&!s.escort&&!G.ships.some(q=>q.team===s.team&&q.escaped)) || (G.scen === "chance" && !s.escort));
 const cargoShip=s=>s.runDir||G.scen==='convoy'&&s.transport;
 const runs = (s, p) => SC().fan?!!escape681(s)&&exit683(s,p):G.convoy98?s.team===DEF()&&exit98(s,p):s.rescue||cargoShip(s)?missionExit(s,p):runner(s) && (ATK() === 0 ? p.z < 0 : p.z > 0);
@@ -8461,6 +8471,7 @@ function over() {
   if (G.phase === "over") return true;
   if (/intro|deploy|build|terrain|scenario|setup/.test(G.phase)) return false;
   const test680=SC().fan?.n;
+  if(test680===136){if(end731().done){finish();return true}return false}
   if(test680===153){const h=G.ships.filter(q=>q.team===ATK());if(h.some(q=>q.dead||q.med724&&q.disengaged)||!h.some(alive)||!G.ships.some(q=>q.team===DEF()&&alive(q))){finish();return true}return false}
   if(test680===148){const wing=G.ships.filter(s=>!s.team);if(wing.some(s=>s.dead||s.disengaged&&!s.escaped)||wing.every(s=>s.escaped)){finish();return true}return false}
   if(test680===139||test680===142){if(test680===142&&G.ships.some(s=>s.team===ATK()&&s.dead)||!G.ships.some(s=>s.team===ATK()&&alive(s))||!G.ships.some(s=>s.team===DEF()&&alive(s))){finish();return true}return false}
@@ -8586,9 +8597,9 @@ function finish(surrender) {
   const clash = G.scen === "clash", mine = G.relay67?G.relay67.points[0]:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:clash ? dmgPts(1) : vp(1);
   G.prompt?.res(false); G.riftPick = null;
   G.aaDone=null;G.phase = "over"; G.result = surrender ? "SURRENDER" : G.auto ? (mine > theirs ? `${winName(0)} WINS` : mine < theirs ? `${winName(1)} WINS` : "STALEMATE") : mine > theirs ? "VICTORY" : mine < theirs ? "DEFEAT" : "STALEMATE";
-  if(SC().fan){const r=SC().fan,freight=r.cargo&&cargo683(r,G.ships,ATK(),G.run698),w=r.n===140?(prizes714().win?ATK():DEF()):(r.n===146||r.n===141)?(G.safe709?DEF():ATK()):freight&&freight.winner!==undefined?freight.winner:outcome680(r,G.ships,ATK(),G.turn,mine-theirs,alive,hurt);
+  if(SC().fan){const r=SC().fan,freight=r.cargo&&cargo683(r,G.ships,ATK(),G.run698),w=r.n===136?(end731().win?ATK():DEF()):r.n===140?(prizes714().win?ATK():DEF()):(r.n===146||r.n===141)?(G.safe709?DEF():ATK()):freight&&freight.winner!==undefined?freight.winner:outcome680(r,G.ships,ATK(),G.turn,mine-theirs,alive,hurt);
    if(!surrender&&w!==undefined)G.result=w===null?'STALEMATE':G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY';
-   G.resultSub='Test · '+(w===undefined||r.n===191?mine+' : '+theirs+' VP · ':'')+(r.n===153?(w===ATK()?'Medical supplies evacuated':G.ships.some(q=>q.team===ATK()&&q.dead)?'Hunter lost':'Supplies not evacuated'):r.n===148?G.ships.filter(s=>!s.team&&s.escaped&&!s.dead).length+'/5 escaped right · '+G.count721+' drones released':r.n===142?verdict720(w):r.n===139?(w===ATK()?'Major Tau victory':w===DEF()?'Nua’ta destroyed':'Contact lost')+' · '+G.ships.filter(s=>s.team===DEF()&&s.dead).length+'/5 Orks destroyed':r.n===143?G.ships.filter(q=>q.team===ATK()&&!q.escort&&!q.dead).length+'/2 commanders survived · '+G.ships.filter(q=>q.team===DEF()&&q.dead).length+'/2 Heroes destroyed':r.n===145?G.ships.filter(s=>s.team===ATK()&&alive(s)).length+'/5 Protectors · '+G.ships.filter(s=>s.team===DEF()&&s.dead).length+'/10 Necrons destroyed':r.n===152?G.ships.filter(s=>s.team===ATK()&&s.escaped&&!s.dead).length+' Castellans escaped':r.n===140?prizes714().text:(r.n===146||r.n===141)?(G.safe709?(r.n===141?'Garit':'Ly’tan')+' reached the belt':'Shuttle failed to reach the belt'):G.captured703?G.captured703+' taken hostage':freight?.line??r.rule680??([86,154].includes(r.n)?'Fleet survival':''))+' · no awards';G.busy=false;play(G.result==='VICTORY'?'win':'lose',.8);if(globalThis.bfgBench)benchDone(mine,theirs);return}
+   G.resultSub='Test · '+(w===undefined||r.n===191?mine+' : '+theirs+' VP · ':'')+(r.n===136?(G.link731?'Packet transferred':'No transfer')+' · '+G.ships.filter(q=>q.team===ATK()&&q.escaped).length+'/2 escaped':r.n===153?(w===ATK()?'Medical supplies evacuated':G.ships.some(q=>q.team===ATK()&&q.dead)?'Hunter lost':'Supplies not evacuated'):r.n===148?G.ships.filter(s=>!s.team&&s.escaped&&!s.dead).length+'/5 escaped right · '+G.count721+' drones released':r.n===142?verdict720(w):r.n===139?(w===ATK()?'Major Tau victory':w===DEF()?'Nua’ta destroyed':'Contact lost')+' · '+G.ships.filter(s=>s.team===DEF()&&s.dead).length+'/5 Orks destroyed':r.n===143?G.ships.filter(q=>q.team===ATK()&&!q.escort&&!q.dead).length+'/2 commanders survived · '+G.ships.filter(q=>q.team===DEF()&&q.dead).length+'/2 Heroes destroyed':r.n===145?G.ships.filter(s=>s.team===ATK()&&alive(s)).length+'/5 Protectors · '+G.ships.filter(s=>s.team===DEF()&&s.dead).length+'/10 Necrons destroyed':r.n===152?G.ships.filter(s=>s.team===ATK()&&s.escaped&&!s.dead).length+' Castellans escaped':r.n===140?prizes714().text:(r.n===146||r.n===141)?(G.safe709?(r.n===141?'Garit':'Ly’tan')+' reached the belt':'Shuttle failed to reach the belt'):G.captured703?G.captured703+' taken hostage':freight?.line??r.rule680??([86,154].includes(r.n)?'Fleet survival':''))+' · no awards';G.busy=false;play(G.result==='VICTORY'?'win':'lose',.8);if(globalThis.bfgBench)benchDone(mine,theirs);return}
   if(G.target528&&!surrender){const winner=target528()?ATK():DEF();G.result=G.auto?winName(winner)+' WINS':winner?'DEFEAT':'VICTORY';G.resultSub=target528()?'Planet Killer crippled':'Planet Killer protected';play(winner?'lose':'win',.8);G.busy=false;benchDone(mine,theirs);return}
   if(G.convoy98&&!surrender){const r=count98(G,shipPts,hurt);G.result=G.auto?winName(r.winner)+' WINS':r.winner?'DEFEAT':'VICTORY';G.resultSub=r.line;G.busy=false;play(r.winner?'lose':'win');benchDone(mine,theirs);return}
   if(G.pk&&!surrender){const w=G.machDown?ATK():DEF();G.result=G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY';G.resultSub=G.machDown?'Macharia destroyed':'Planet Killer stopped';G.busy=false;play(w?'lose':'win');try{page.moment(G.resultSub,7,3)}catch{}benchDone(mine,theirs);return}
@@ -10566,6 +10577,7 @@ const frame = (now, dt) => {
   // ships ride their stands, bobbing; a ship just deployed flies in to its place
   for (const s of G.ships) {
     if (!s.thing) { if (s.tag && (s.gone || s.off)) put(s.tag, "text", ""); continue; }
+    if(s.hide731&&s.thing&&s.tag){s.thing.at.y=-50;s.tag.at.x=s.x;s.tag.at.z=s.z;put(s.tag,'text',s.team?'◇ CONTACT':'◇ MERCHANT · HIDDEN');continue}
     if (s.arrive) {
       const A = s.arrive, k = clamp((clock - A.t0) / A.dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
       s.thing.at.x = A.from[0] + (s.x - A.from[0]) * e; s.thing.at.y = A.from[1] + (SHIP_Y - A.from[1]) * e; s.thing.at.z = A.from[2] + (s.z - A.from[2]) * e; s.thing.rotation.y = s.yaw;

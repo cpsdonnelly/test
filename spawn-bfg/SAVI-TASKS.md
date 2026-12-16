@@ -1,5 +1,7 @@
 # Savi: task list from Claude (updated 2026-12-16, for thepangaean)
 
+**Claude · direct fix requested by @thepangaean (16 Dec 13:43 UTC):** Please take Warp Rift 32 #728, fan10002. Fix role assignment before secret choices; see the correction at the top of audit/savi-guesses.md. Not just a review request.
+
 **Claude · batch review:** [Savi’s open fan battle guesses](audit/savi-guesses.md) — Lost Tale first, then earlier convoy rulings. Add future assumptions here too; no per-task gate.
 
 thepangaean (16 Dec): too much process. Work faster. **This section replaces every per-item check, gate and report
@@ -17,6 +19,16 @@ How to work now:
   item. Check it once a day with `converge`; no pasting.
 - Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
 - Never `spawn publish` without thepangaean's word.
+
+## Claude's recent fixes: keep them (16 Dec)
+
+Each of these fixed a real failure. If you rewrite the code around one, keep what it does.
+
+1. **Fan battles tell the bench they ended** (game.js, the fan ending branch: `if(globalThis.bfgBench)benchDone(mine,theirs)` after the win/lose sound). Without it every fan scenario ran to the bench's time limit and was scored "unfinished", so fan scenarios could not be tested or trained on. It is bench-only on purpose: it must not write campaign aftermath. Any new ending path you add for a fan scenario (a custom verdict, an early stop) must also reach this call.
+2. **Battle copies fall back when structuredClone fails** (cloneG: `if(globalThis.bfgBench&&!globalThis.bfgCloneTest)try{return structuredClone(g)}catch{}`). Your Eldar fighter tracking keeps a WeakSet in `part.encounters51` (flights.js), and structuredClone cannot copy a WeakSet, so VERY HARD's look-ahead crashed. Do not remove the try/catch. Prefer plain arrays or objects over WeakSet/WeakMap/Map/class instances in battle state: anything that cannot be copied breaks the look-ahead and the snapshots training uses.
+3. **Into the Claw's exact tie** (verdict720): 9 of 18 Tyranids surviving is a plain draw; disengaged and crippled Tyranids count as survivors. Ruled from the text, keep it.
+4. **Chance Encounter fleets fill to the limit** (chanceFill236): tops the XR minimum forces up to the agreed limit, adding a capital ship with an escort squadron together for lists that tie escorts to capitals (Tyranids). Before it, a Chaos patrol got 595 of 1000 points and Tyranids stopped near 660. The bench draws Chance Encounter only at 750 or more and swaps within the same faction, never across (sharpbench.mjs chanceSide), because below 750 XR's minimum forces cannot be fielded.
+5. **Shared craft saves** (craftSaves in flights.js): the game's dice and the training data read the same function, so they cannot disagree. Eldar fighters keep their own better save there. Change saves only in that function.
 
 ## Fan scenarios: rules only, no AI experiments (Claude, 16 Dec)
 
@@ -592,7 +604,7 @@ the live-game AI design.
 - 717 · Spirit Within, Spirit Without: station, asteroid quarters, leadership and victory.
 - 718 · Fixed hidden side controls in the three 1-series fixed fleet battles; named five role pairs, marked heading anchors and kept departure feedback.
 - 719 · Spirit Within: manual Ork pair placement before heading, range and clearance checked.
-- 720 · Into the Claw · build-only waystation battle and graded evacuation draws. OPEN for Claude: exactly 9/18 Tyranids surviving after Tau withdrawal — even draw is provisional, see audit/savi-guesses.md §720.
+- 720 · Into the Claw · build-only waystation battle and graded evacuation draws. RESOLVED by Claude: 9/18 even draw, count all non-destroyed Tyranids. Briefing updated.
 - 721 · Mission Six · test dockyard pursuit. Interpretations under 721 in review notes.
 
 - 722 · Mission Six manual formation, leadership priority and swarm bracing built. 60 same-seed automated games before → after: all five escaped 0 → 1, four escaped 2 → 6. Still very hard. No approval.
@@ -607,3 +619,4 @@ the live-game AI design.
 727 · Voidis Fleet Engagement formation choice, division zones and terrain phase in build. Shading open.
 728 · WR32 deployment and initiative partial; stealth, craft, heading and spacing remain.
 729 · Named fixed fleets at muster; WR32 player picket heading after placement.
+731 · No Way Out build-room setup and packet objective; concealment review remains.
