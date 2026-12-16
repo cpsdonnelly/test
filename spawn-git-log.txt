@@ -1,3 +1,15 @@
+bdac5c41 Chance Encounter: top XR's minimum forces up to the limit (chanceFill236); bench fills at random; review of H4; epoch 23
+fde791a5 edited dock556
+f506b436 edited status550
+2351d73c edited port555
+118fa86e edited SAVI TASKS and status550
+a7551320 edited mistakes196
+3618238b edited sharpbench
+61eadfd4 edited status550
+6ac0c125 edited SAVI TASKS
+c23d2e57 edited design, game and rules epoch
+4005836b edited limits553, breaker, game, missions and sharpbench
+277eea01 edited SAVI TASKS and status550
 82e75239 Bench: points limits follow each scenario's XR Forces rule; fixed-force scenarios keep their sizes; builder builds the drawn list at any size; Normal sides build at random; task H4
 90261a5c edited invalid552, parts531 and validate552
 75d59289 edited status550
@@ -46,15 +58,3 @@ a274d273 edited cadia536
 4319fe62 edited coverage532, evidence535 and codes
 193d8863 edited SAVI TASKS and summary531
 56acce53 edited evidence535 and review535
-4b7c6293 edited regression534
-429e83bf edited mistakes196 and game
-4e1acd24 edited chance255
-14bf9189 edited min533
-7392b04d edited SAVI TASKS and summary531
-194e4289 edited verify532
-9af7595c edited parts531
-328fda1e edited SAVI TASKS and coverage532
-21c6c0f8 edited parts531
-fb3eb489 edited summary531
-ab369f0c edited 049 wr the corpse, report, check and illustrations529
-6b947900 edited 035 wr nest raid, report, check, illustrations529 and maps529

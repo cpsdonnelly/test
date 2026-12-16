@@ -142,7 +142,7 @@ export function return63(G,ld,d6,report){
 // XR p121. The mandatory station is part of the budget. Only unspent
 // defence points can buy more platforms. Pick the long edge before terrain.
 export async function port65(g,a){
- const team=1-g.atk,ai=a.isAI(team),budget=850-g.units.reduce((p,u)=>p+(u.team===team?u.pts:0),0);
+ const team=1-g.atk,ai=a.isAI(team),budget=(a.cap??850)-g.units.reduce((p,u)=>p+(u.team===team?u.pts:0),0);
  g.north65=ai?!!team:await a.ask({title:'Station · choose the defending edge',body:'Place the station 30 cm in from a long edge.\nOn the upright chart, north is left.',yes:'NORTH',no:'SOUTH'});
  const assets=[];
  for(let n=budget;n>=30;n-=30){

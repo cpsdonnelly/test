@@ -859,3 +859,4 @@ Dynasty costs 25 more in command. Replace one Jackal with a Dirge to fit 1000; H
 XR14 p89 · 15 Dec 2026: Chance Encounter offers the exact Cadia roster as a separate local setup, preserving normal ratio validation and saved custom fleets.
 2026-12-15 · XR14:311,1103 Chance uses Outer Reaches or Deep Space instead of every battlezone; tournament Convoy always Outer Reaches.
 2026-12-15 · XR14:313 flagship centre 10cm from own long edge, not scaled diagram offset.
+16 Dec 2026 · H4 XR14:305,647,1051,1125: formerly fixed 1000. Bench variable limits now reserve one 30-point platform per started 200, station 150, allied quarter and Chance +250. Standard menu budgets unchanged.

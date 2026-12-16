@@ -16,3 +16,9 @@ Rulings outstanding (checked against XR again 16 Dec):
 3. XR08:189 and XR09:292 special Spire appeals at 11 renown and 5+ conflict with XR15:366 prohibition. Recommend specific over general.
 4. XR05:267 Expedition commander must ride the dearest Man O’ War, no substitute printed if none.
 5. Tutorial: scoring before battle or after, two Murders or Murder and Slaughter. Other source gates and physical tests remain.
+
+Blueprint validation now rejects unsupported special rules, duplicate reserve IDs, malformed scoring rules and missing alert rolls. A destroyed unit cannot earn exit VP. Tests: invalid552, placement543, env550, parts531, verify532, oracle544. Still not a generic playable mission importer. No public release.
+
+H4 update, supersedes earlier protocol. XR14 variable budgets for Line Breaker, Space Assault, Alien Intervention and Chance Encounter now enabled on the bench. Eighty default musters across the five sizes and both orientations passed; two Chance factions at 500 use legal replacements for over-budget standard starters. Fan scenarios remain out. 20 pooled Normal mirror games with the four-scenario pool, 50% and zero mean margin; not evidence of improved play. 32 regression scripts and Gauntlet both seats rerun. Sharp restarted with epoch 22, no snapshots. Must wait for Claude review before data. No game release.
+First epoch 22 job failed before an update on Cruiser Clash equal counts. Fixed joint validation. 20 Normal control games in the affected matchup passed, both orientations. Retrying 519. No strength or convergence conclusion.
+100 extra Space Assault budget and scoring checks passed (port555), including 29, 30, 31 remaining points. 600 staged turn draws passed, plus 1204 campaign presses. No live proof. No release.

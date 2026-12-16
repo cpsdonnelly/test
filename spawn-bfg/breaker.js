@@ -13,10 +13,10 @@ export function lineOK(G,u,spots,touch){
  return true
 }
 export async function barrier(G,a){
- const team=1-G.atk;
- const auto=a.isAI(team)||await a.ask({title:'Line Breaker · 150 pts',body:'Five independent platforms, 30 points each. Two batteries, two laser platforms and one torpedo launcher?',yes:'BALANCED',no:'CUSTOM'});
- for(let i=0;i<5;i++){
-  const pick=auto?[true,false,'alt',false,true][i]:await a.ask({title:'Platform '+(i+1)+' / 5',body:'All round · battery FP6, laser S1 or torpedoes S6',yes:'BATTERY',no:'LASER',alt:'TORPS'});
+ const team=1-G.atk,count=G.barrierCount553=a.count??5;
+ const auto=a.isAI(team)||await a.ask({title:`Line Breaker · ${30*count} pts`,body:'Independent platforms, 30 points each. Use a mixed formation?',yes:'BALANCED',no:'CUSTOM'});
+ for(let i=0;i<count;i++){
+  const pick=auto?[true,false,'alt',false,true][i%5]:await a.ask({title:'Platform '+(i+1)+' / '+count,body:'All round · battery FP6, laser S1 or torpedoes S6',yes:'BATTERY',no:'LASER',alt:'TORPS'});
   const name='Bulwark '+(i+1),key=pick===true?'wplat':pick===false?'lplat':'otorp';
   const u=a.musterUnit({},team,{name,ships:[[key,name]]});u.barrier58=true;u.ships[0].dockTarget=true;
  }
@@ -24,5 +24,5 @@ export async function barrier(G,a){
 export function status58(G){
  let lost=0,exit=false;
  for(const q of G.ships){if(q.unit.barrier58&&q.dead)lost++;if(q.team===G.atk&&!q.escort&&q.escaped&&!q.dead)exit=true}
- return {won:lost===5&&exit,lost,exit,line:'Platforms '+lost+'/5 · Capital '+(exit?'through':'must cross')}
+ return {won:lost===(G.barrierCount553??5)&&exit,lost,exit,line:'Platforms '+lost+'/'+(G.barrierCount553??5)+' · Capital '+(exit?'through':'must cross')}
 }

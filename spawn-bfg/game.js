@@ -893,7 +893,8 @@ const SCENS = {
 const ATK = () => G?.atk ?? 1, DEF = () => 1 - ATK();
 Object.assign(POINTS,{citadel304:875,cloister304:875});
 const SC = () => SCENS[G?.scen ?? "fleet"];
-const LIMIT_ = (team = G?.build?.side ?? 0) => G?.scen==='hidden'&&team===DEF()&&G.holds517?Math.floor(G.holds517/2)*100:fortActive304()?2000:G?.scen==='alien135'&&G.build?.wing255&&team===DEF()?250:G?.scen==='clash'&&brood239(G.build?.lists?.[team])?750:G?.scen==='fleet'&&!G.auto&&(G.build?double66(G.build.lists[0]):G.second66!=null)?1500:SC().limits ? SC().limits[team === ATK() ? "atk" : "def"] : SC().limit;
+const ally553=()=>Math.floor(SCENS.alien135.limits.atk/4);
+const LIMIT_ = (team = G?.build?.side ?? 0) => G?.scen==='hidden'&&team===DEF()&&G.holds517?Math.floor(G.holds517/2)*100:fortActive304()?2000:G?.scen==='alien135'&&G.build?.wing255&&team===DEF()?ally553():G?.scen==='clash'&&brood239(G.build?.lists?.[team])?750:G?.scen==='fleet'&&!G.auto&&(G.build?double66(G.build.lists[0]):G.second66!=null)?1500:SC().limits ? SC().limits[team === ATK() ? "atk" : "def"] : SC().limit;
 const LISTKEY = () => SC().limits ? `${G.scen}:${ATK()}` : G.scen;
 function brood239(B){return B&&LISTS[B.list]?.fac==='tyranids'}
 function clash235(B){if(brood239(B))return LISTS[B.list].ships.filter(c=>!isEsc(c)&&!isFort(c)&&c!=='proteus');return listOf(B).ships.filter(k=>kindOf(k)==='cr'&&costOf(B,k)<=185)}
@@ -932,6 +933,20 @@ function chanceList235(team,list){
  if(list==='kabal5'&&atk)add('fang5',3);
  if(list==='gestating'){b.units[atk?1:0].ships=['scylla'];add('edrone',4)}
  return chanceRank255(b);
+}
+// XR14:307-309 gives the minimum forces; the rest of the limit is the player's choice. Top a legal starting list up to
+// its side's limit with ships the scenario allows (no further battleships, fortresses or hulks), each step re-checked by
+// buildWhy. No rand: largest unit that fits, so presets stay reproducible; rand (the bench): a random unit that fits.
+function chanceFill236(b,rand){
+ if(!b)return b;const cap=LIMIT_(b.team),q=encounter235(b),L=LISTS[b.list];
+ const hulls=[...new Set(q.roster)].filter(c=>!isBB(c)&&!isFort(c)&&!HULK96.has(c));
+ const opts=hulls.flatMap(c=>isEsc(c)?[2,3,4].filter(n=>n>=(L?.esc?.[0]||2)&&n<=(L?.esc?.[1]||6)).map(n=>Array(n).fill(c)):[[c]]);
+ for(let k=0;k<30;k++){
+  const fits=[];for(const ships of opts){const t={...b,units:[...b.units,{ships}]},p=buildPts(t);if(p<=cap&&!buildWhy(t))fits.push([p,t])}
+  if(!fits.length)break;
+  b=rand?fits[Math.floor(rand()*fits.length)][1]:fits.reduce((x,y)=>y[0]>x[0]?y:x)[1];
+ }
+ return b;
 }
 const visitor411=k=>!!UPS[k]?.ordo411;
 const guest411=u=>UPS[u?.up?.find(visitor411)];
@@ -2347,7 +2362,7 @@ function buildWhy(B,checkingRank255=false) {
   const pts = buildPts(B), esc = B.units.filter((u) => isEsc(u.ships[0])), escN = esc.reduce((a, u) => a + u.ships.length, 0);
   if (B.inq && (!hostOK(B) || !B.cmd || !ordos.includes(B.inq.ord))) return "Inquisition requires a Navy, Marine or Mechanicus host";
   if (!B.units.length) return "add some ships";
- if(G?.scen==='breaker'&&B.team===DEF()&&buildPts(B)<=650)return 'Defence · 651–850 pts plus five platforms';
+ if(G?.scen==='breaker'&&B.team===DEF()&&buildPts(B)+30*Math.ceil(LIMIT_(ATK())/200)<=200*(Math.ceil(LIMIT_(ATK())/200)-1))return 'Defence · need over '+200*(Math.ceil(LIMIT_(ATK())/200)-1)+' points including platforms';
  if(G?.scen==='docks'){const why=dock.error(B,ATK(),isBB);if(why)return why}
   if(G?.scen==='rescue'&&B.team===DEF()&&(!B.cmd||!B.adm||B.units[B.adm.u]?.ships.length!==1||isEsc(B.units[B.adm.u]?.ships[0])))return 'Rescue: commander on a lone capital ship';
   if(G?.scen==='rear'&&B.team===DEF()&&B.units.slice(1).reduce((a,u)=>a+u.ships.reduce((x,k)=>x+POINTS[k],0),0)<pts/4)return 'Rearguard: leave at least 25% in units after the first';
@@ -2551,6 +2566,7 @@ function defaultBuild(team, list, full=false) {
  if(!list&&['fleet','domination','purge','strike','escalation'].includes(G?.scen))return defaultBuild(team,team?'incursion':'gothic',true);
  if(!list&&['breaker','spaceport'].includes(G?.scen)){
    if(team===ATK())return defaultBuild(team,team?'incursion':'gothic',true);
+   if(LIMIT_(team)!==850)return patrol238(team,team?'incursion':'gothic');
    // Reproducible 850-point force rather than generating thousands of random builds on the menu press.
    const B={team,list:team?'incursion':'gothic',cmd:true,adm:{u:0,s:0},units:[]};
    const capitals=team?['devastation','carnage','murder','slaughter']:['dictator','dominator','lunar','tyrant'];
@@ -2580,7 +2596,9 @@ function defaultBuild(team, list, full=false) {
 // the patrol: Imperial Mars, Lunar, Dominator, Dictator and two Cobras, 950; Chaos Devastation flagship, two Murders,
 // a Carnage, a Slaughter and an Idolator, 970 of 1000 (Chaos has no battlecruiser here: its dearest cruiser leads)
 function chanceBuild(team) {
-  if(team===DEF()&&team===1)return chanceList235(team,"incursion");
+  if(LIMIT_(DEF())!==1000){for(const id of (team?['incursion','gothic','crusade13','expedition','crusade']:['gothic','incursion','crusade13','expedition','crusade'])){const b=chanceList235(team,id);if(b&&!buildWhy(b))return chanceFill236(b)}}
+
+  if(team===DEF()&&team===1)return chanceFill236(chanceList235(team,"incursion"));
   const B = team === ATK()
     ? { team, cmd: true, units: [{ ships: ["blackstone"] }, ...(team ? [{ ships: ["murder"] }, { ships: ["carnage"] }, { ships: ["infidel", "infidel"] }] : [{ ships: ["lunar"] }, { ships: ["dominator"] }, { ships: ["cobra", "cobra"] }])], adm: { u: 0, s: 0 } }
     : { team, cmd: true, units: team ? [{ ships: ["devastation"] }, { ships: ["murder"] }, { ships: ["murder"] }, { ships: ["carnage"] }, { ships: ["slaughter"] }, { ships: ["idolator"] }] : [{ ships: ["mars"] }, { ships: ["lunar"] }, { ships: ["dominator"] }, { ships: ["dictator"] }, { ships: ["cobra", "cobra"] }], adm: { u: 0, s: 0 } };
@@ -3106,7 +3124,7 @@ async function buildPhase() {
    G.riftShut=clock;await approach8();if(G.mode)return aaBattle();await turnStart();if(over())return;return G.first===0?startTurn():enemyTurn();
   }
   if (G.scen === "engage") await formationPhase();
-  if(G.scen==='spaceport')await port65(G,{isAI,ask,musterUnit,station:dock.station});
+  if(G.scen==='spaceport')await port65(G,{cap:LIMIT_(DEF()),isAI,ask,musterUnit,station:dock.station});
   if(G.scen==='domination'){
     G.relay67=charter67(d6());G.dice=[{v:G.relay67.n,hit:true}];play('dice',.7);
     say('Domination · chart '+G.relay67.n,G.relay67.spots.length+' beacons · hold within 15cm · contested rings score nothing');await sleep(1.1);
@@ -3264,7 +3282,7 @@ async function deployPhase() {
   if (G.scen === "bait") G.units.filter((u) => u.team === DEF()&&!u.orbit507).forEach((u, i) => { if (i) u.reserve = true; else u.bait = true; });
   if(G.scen==='spaceport'){const s=G.port65;placeUnit(s.unit,{spots:[{s,x:0,z:G.north65?-1:1}],yaw:G.north65?Math.PI:0,div:0});s.moved=true;}
   if(missions[G.scen])prepMission(G,DEF(),placeUnit);
-  if(G.scen==='breaker')await barrier(G,{isAI,ask,musterUnit});
+  if(G.scen==='breaker')await barrier(G,{count:Math.ceil(LIMIT_(ATK())/200),isAI,ask,musterUnit});
   if (G.exe76||G.strike75 || (G.iy||G.scen === "assault")) await assaultSetup();
   if ((G.scen === "blockade"||G.scen==="daemon131")) { if(G.scen==='daemon131'){const ns=[0,0,0];G.daemonVP=0;for(let i=0;i<10;i++){const col=Math.floor((d6()-1)/2),j=ns[col]++;orbitalMine(DEF(),(col-1)*4+((j%5)-2)*.68,(ATK()?1:-1)*(2.3+.46*Math.floor(j/5)),'daemon')}}G.blockCol = new Map(); const nm = ["left", "middle", "right"], said = []; for (const u of G.units.filter((q) => q.team === DEF())) { const v = d6(), c = Math.floor((v - 1) / 2); G.blockCol.set(u, c); said.push(`${u.name} ${v}: ${nm[c]}`); } say("The blockade rolls for its stations", said.join(" · ")); await sleep(1.6); }
   const [a, b] = SC().defFirst || SC().atkDeploy || SC().chance ? [0, 0] : await rollOff("Deployment roll");
@@ -3458,7 +3476,7 @@ function wingError255(w,parent){
  if(w.team!==parent.team||w.inq||w.service||w.units.some(u=>u.support66||u.ships.some(k=>!LISTS[w.list].ships.includes(k))))return 'Allies use only their own fleet list';
  if(w.units.some(u=>u.up?.some(k=>!UPS[k]?.types&&!options46[k]&&!morph62[k]&&!choices57[k])))return 'Allies may only take profile refits';
  if(w.cmd&&!w.units[w.adm?.u]?.ships[w.adm?.s])return 'Choose an allied command ship';
- if(buildPts(w)>250)return 'Allies: 250 pts maximum';return buildWhy(w)
+ if(buildPts(w)>ally553())return `Allies: ${ally553()} pts maximum`;return buildWhy(w)
 }
 function wingStart255(team,list){return {list,team,units:[],cmd:false,adm:null}}
 async function editWing255(parent,initial){
@@ -3482,15 +3500,15 @@ function wings240(B){
  let best=null,n=0;
  for(const c of LISTS[list].ships.filter(isEsc))for(let j=2;j<=6;j++){
  const q={list,team:B.team,units:[{ships:Array(j).fill(c)}],cmd:false,adm:null},pts=buildPts(q);
- if(pts<=250&&pts>n&&!buildWhy(q)){best=q;n=pts}}
+ if(pts<=ally553()&&pts>n&&!buildWhy(q)){best=q;n=pts}}
  if(best)pool.push(best)
  }
  for(const list of Object.keys(LISTS)){
   if(fac(list)===fac(B.list))continue;
   const q=wingStart255(B.team,list);let best=null,n=0;
-  for(const c of LISTS[list].ships){if(isEsc(c)||isFort(c))continue;q.units=[{ships:[c]}];const pts=buildPts(q);if(pts>250)continue;
+  for(const c of LISTS[list].ships){if(isEsc(c)||isFort(c))continue;q.units=[{ships:[c]}];const pts=buildPts(q);if(pts>ally553())continue;
    if(pts>n&&!wingError255(q,B)){n=pts;best={...q}}
-   for(const e of LISTS[list].ships.filter(isEsc)){if(pts+costOf(q,e)*2>250)continue;
+   for(const e of LISTS[list].ships.filter(isEsc)){if(pts+costOf(q,e)*2>ally553())continue;
     q.units=[{ships:[c]},{ships:[e,e]}];const v=buildPts(q);if(v>n&&!wingError255(q,B)){n=v;best={...q}}}
   }
   if(best)pool.push(best)
@@ -3503,7 +3521,7 @@ async function alien135(builds){
  sides[a]=fleetOf(builds[a]);
  sides[d]=fleetOf(builds[d]);const choices=wings240(builds[d]);let pick=0;
  let wing=choices[0];const used=[];
- if(!isAI(d)&&choices.length)for(;;){const b=choices[pick],q=b.units.map(u=>u.ships.length+' × '+short(u.ships[0])).join(' + '),v=await ask({title:'Alien allies · '+(pick+1)+' / '+choices.length,body:LISTS[b.list].name+' · '+buildPts(b)+' / 250 pts\n'+q+' · reserve',yes:'ACCEPT',no:'NEXT',alt:'EDIT / NONE'});
+ if(!isAI(d)&&choices.length)for(;;){const b=choices[pick],q=b.units.map(u=>u.ships.length+' × '+short(u.ships[0])).join(' + '),v=await ask({title:'Alien allies · '+(pick+1)+' / '+choices.length,body:LISTS[b.list].name+' · '+buildPts(b)+' / '+ally553()+' pts\n'+q+' · reserve',yes:'ACCEPT',no:'NEXT',alt:'EDIT / NONE'});
  if(v===true){wing=b;break}if(v==='alt'){wing=await editWing255(builds[d],b);break}pick=(pick+1)%choices.length}
  if(wing&&wingError255(wing,builds[d]))throw Error('Invalid allied reserve');
  muster(sides);addPiece(makePiece('planet','small'),0,-2.15);

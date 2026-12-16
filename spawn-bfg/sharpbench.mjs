@@ -32,13 +32,11 @@ const FEAT=['car','esc','lan','spd','rng','tor','prow','pts','ecar','eesc','elan
 // listed have fixed forces and keep the game's own values: clash, bait, parol132, navigate, docks, mach, pelu, and
 // the capacity-sized gauntlet and hidden. [atk, def]
 const half=L=>Math.floor(L/2),same=L=>[L,L]
-const XR_LIMITS={fleet:same,engage:same,escalation:same,iyanden:same,assault:same,domination:same,storm:same,convoy:same,
+const XR_LIMITS={breaker:L=>[L,L-30*Math.ceil(L/200)],spaceport:L=>[L,L-150],alien135:L=>[L,Math.floor(L*.75)],chance:L=>[L+250,L],fleet:same,engage:same,escalation:same,iyanden:same,assault:same,domination:same,storm:same,convoy:same,
   clashline:same,rescue:same,surprise136:same,purge:same,strike:same,
   raid:L=>[half(L),L],blockade:L=>[half(L),L],ambush:L=>[half(L),L],rear:L=>[half(L),L],
   daemon131:L=>[half(L),L-100]}          // Chaos: the limit minus 100, plus ten free mines
-// Space Assault, Line Breaker, Alien Intervention and Chance Encounter (L + 250 against L) are "agree a limit" in XR, but the game sizes their extras for
-// 1000 points only (Line Breaker's 651-850 check and five platforms, Space Assault's 850 + station, the 250-point
-// allies, Chance Encounter's fixed starting fleets), so they stay at 1000 until the game scales them (SAVI-TASKS H4)
+// Chance Encounter: XR's minimum forces (chanceList235) topped up at random to the limit (chanceFill236)
 const BKIND=['car','esc','lan','spd','rng','tor','prow','big','n'],BUILDW=process.env.BUILD==='1'
 const playDefaults = {...BASE} // b_* are bench-only, never gameplay defaults
 if(BUILDW)for(const k of BKIND){SPACE['b_'+k]=[-2,2];BASE['b_'+k]=0}
@@ -97,7 +95,7 @@ if(!isMainThread){
     // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
     patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
   }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {CLASSES,POINTS,ATK,SCENS,LISTS,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
+  writeFileSync(dir+'/a.mjs',src+'\nexport {CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
   const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
   // SEARCH=C,K[,top[,z]]: the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -209,7 +207,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       const prefsFor=t=>{if(!BUILDW)return null;const own=t===side?minds[0]:minds[1];if(own!=='sharp')return null   // Normal builds at random
         const S=t===side||!opp?{...base,...(weights||{})}:{...base,...opp}
         return Object.fromEntries(BKIND.map(k=>[k,pref(S,k,t,scen,a.LIMIT_(t),facOf(ids[t]),facOf(ids[1-t]))]))}
-      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
+      const r=seed('fleet/'+key),own=[false,false],lists=[L0,L1].map((id,t)=>{let b=null;try{b=scen==='chance'&&varied?a.chanceFill236(a.chanceList235(t,id),r):mega&&varied&&a.SCENS[scen].limits&&scen!=='assault'?muster922(t,id,r,scen):varied?build(t,id,r,prefsFor(t)):a.defaultBuild(t,id,true)}catch(e){if(process.env.LIMDEBUG)console.error('THROW',scen,t,id,String(e).slice(0,160))}
         // a scenario that fixes a side's faction or points (the muster check refuses the list): that side flies the
         // scenario's own fleet, so every scenario trains, and the list search skips the seed (below)
         if(!(a.LIMIT_(t)>0)){own[t]=true;return {team:t,cmd:false,units:[],adm:null}}   // a side with no points (Pelucidar's Orks arrive by the scenario's own rules)
@@ -220,6 +218,13 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
           b=c||a.defaultBuild(t,null,true);own[t]=true}if(b.list!==id)own[t]=true;return b}).map(copy);   // the scenario chose this side's fleet (Cruiser Clash's fixed cruisers and the like)
       if(process.env.LIMDEBUG)console.error('LIM',scen,LIM,[0,1].map(t=>a.LIMIT_(t)+'/'+a.buildPts(lists[t])+(own[t]?'*':'')+':'+lists[t].list+'<'+[L0,L1][t]).join(' '))
       if(fixed){const f=copy(fixed);f.team=0;if(a.buildWhy(f))return {skip:true};lists[0]=f}if(fixed)lists[0]=copy(fixed);lists.forEach((b,t)=>b.team=t);a.G.build={lists}
+      // XR14:221. Independently legal draws can have different counts. Leave the Tyranid exception to buildWhy.
+      if(scen==='clash'&&lists.some(b=>a.buildWhy(b)==='Clash · match cruiser counts')){
+        if(fixed)return {skip:true}
+        const n=Math.min(...lists.map(b=>b.units.flatMap(u=>u.ships).length))
+        for(const b of lists){b.units=b.units.flatMap(u=>u.ships).slice(0,n).map(c=>({ships:[c]}));b.cmd=false;b.adm=null}
+        for(const b of lists){const why=a.buildWhy(b);if(why)throw Error('paired Clash: '+why)}
+      }
       if(mega){for(const [i,b] of lists.entries()){
         const why=a.buildWhy(b);if(why&&!own[i]||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)
       }}

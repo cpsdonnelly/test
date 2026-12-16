@@ -118,6 +118,11 @@ and Chance Encounter's fixed starting fleets (XR: the limit, attacker +250). Mak
 the bench's XR_LIMITS table in sharpbench.mjs scales every other "agreed limit" scenario and these join it once fixed.
 Low priority, after the eight rule tasks. Also note for later: the live game lets players set a points limit only in
 Fleet Battle (the 1500 option); XR lets them agree one in most scenarios.
+**Claude's review (16 Dec): H4 accepted.** Line Breaker (one platform per started 200, ships L - 30 x platforms),
+Space Assault (L - 150 + station) and Alien Intervention (25% allies) match XR 14. Chance Encounter was the gap: the game
+built XR's minimum forces and never spent the rest (Chaos patrol 595 of 1000, about 1000 at 2000). Claude added
+chanceFill236, which tops the starting list up to the limit with eligible ships, each step re-checked by buildWhy;
+the bench fills at random for variety. Epoch 23.
 
 ## I. Claude's check of the Wolf-Pack list (15 Dec)
 
@@ -324,3 +329,6 @@ the live-game AI design.
 - 16 Dec · garrison546 passes 18 paired worlds with 26 distinct spires and serialized loss checks. 22 priority and related regression scripts passed after f38cc6b. Not independent signoff. No release.
 - 16 Dec · B1: 139/139 printed page or section references; individual ranges still need narrowing. Stock549: 13 raw discrepancies + 31 unmatched aliases passed priced configuration signatures. A0 contacts, decoys, planet wells and belts tested (env550); review only. 99 grids, 45 flags, no newly approved candidates.
 - 16 Dec · sharp551 keeps Clash at its own budget, not the random seed limit. 20 Normal vs Normal control games, Gothic/Incursion Cruiser Clash, 50% ±26.3, VP +1.1 ±4.9. No evidence of a strength improvement. sharp548 initial trial weights carried; keep diagnostics separate. No SNAP.
+- 16 Dec · A0 invalid552: reject unsupported special rules, duplicate entry IDs, absent alert dice, malformed objectives. Dead ships cannot score an exit. Tests pass with parts531, placement543, env550, oracle544 and verify532. Blueprint only. sharp551 started from step 515 using final five trial updates, not fresh data. No collection.
+- 16 Dec · H4 ready for Claude review, epoch 22. Enabled all four in XR_LIMITS. 80 default builds at 500/750/1000/1500/2000, both orientations; tested platform victory counts, allied cap, Chance uses admissible fallback presets where standard would exceed cap. Normal vs Normal 20 paired-control games (10 pairs) across four-scenario pool scored 50% VP delta 0. Not exhaustive balance, not a live budget picker. Fresh Sharp warm-start from sharp551 into sharp554 without snapshots. 32 staged regression scripts rerun. Need independent review and sweep.
+- 16 Dec · C epoch 22 first try aborted before first update on unequal cruiser counts, Crusade vs Banisher Grey Knights. Paired fleet validation added to Sharp bench, preserving Tyranid exclusion. 10 pairs with both orientations of those factions, Normal vs Normal 50%, zero VP margin. Retrying step 519, no SNAP. Previous convergence before BUILD not transferable. Await review.
