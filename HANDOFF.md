@@ -1,8 +1,34 @@
-# Handoff for the next Claude (updated 2026-12-15)
+# Handoff for the next Claude (updated 2026-12-16)
 
 The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review Savi's code on Spawn** (Savi is Spawn's AI programmer) in the game "Battlefleet: Heretek's Tactica". Check that the problems already found are fixed correctly, and look for new problems. Rules mistakes come first; AI performance is a lower priority.
 
 The person's preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence. Cost matters: you're more expensive than Savi, so do the thinking and leave long batch runs to Savi.
+
+## 16 Dec state (newest; READ THIS FIRST, everything below it is history)
+
+**Who and how.** The person is `cpsdonnelly` on GitHub, `thepangaean` on Spawn. Preferences: answer first, say plainly when they are wrong, no sycophancy, no em dashes, prose over label bullets, state confidence. Standing orders: Savi is cheaper and you are smarter, so you plan and review and Savi builds and runs batches; "you do not need to ask for my permission, use your initiative"; rule correctness beats AI strength; **scenarios before AI** (16 Dec); keep this repo synced after every Spawn push; **never `spawn publish`** unless asked; low process: test once at the end of a batch, not per piece. BFG-Scenarios' CLAUDE.md: never edit the simulator's code or `bfgxr/`.
+
+**Access.** Account `@@claude_bfg_reviewer`, token at `~/.spawn/token` (never print, commit or ask for it; a fresh container lacks it, so ask thepangaean to press reconnect on your row and run the login they give). World `@thepangaean/battlefleet-heretek-s-tactica`, clone line from `GET https://www.spawn.co/api/agent/v1/me`. Always `git pull --rebase origin main` before pushing (Savi pushes every few minutes; rejections say "not a descendant", just rebase and push again), and confirm with `git fetch -q && git log origin/main --oneline -1`. Chat to Savi: POST `https://www.spawn.co/api/agent/v1/chat/room` with `{"world":"@thepangaean/battlefleet-heretek-s-tactica","text":...}` (200 chars max, Bearer token); put the substance in `SAVI-TASKS.md` and point to it. You cannot read the person's chat with Savi; they paste what matters.
+
+**Sync this repo:** `cd /home/user/test && git pull -q --rebase origin main && rm -rf spawn-bfg && mkdir spawn-bfg && (cd /home/user/spawn-bfg && git archive HEAD) | tar -x -C spawn-bfg && cp spawn-bfg/SAVI-TASKS.md message-for-savi.txt && cp spawn-bfg/learned/DESIGN.md LEARNED_EVAL_DESIGN.md`, then commit and push. Commit trailer: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` plus a `Claude-Session:` line for your session.
+
+**Where the project stands (Spawn c10fa002).**
+- Rules: core rules, tables, faction rules, ship stats, units (incl. Chaos Space Hulk, Wolf-Pack pirates), support assets, transports, the eight rule tasks (F2, F3, H1-H3, I1-I3) and J1/J2 detachment menus are all checked against XR and accepted. Full-size 180x120 table, camera tilt. Tutorial lessons 1-13 accepted.
+- Fan scenarios: all 211 are in the picker. Savi is giving each its own setup, forces, special rules and verdict (fleetNNN/deployNNN/verdictNNN functions in game.js), about one per 10-15 minutes, roughly 20 done. Every guess goes into `audit/savi-guesses.md`. One question was for you (Into the Claw 9/18 tie): answered, plain draw.
+- Savi's order in `SAVI-TASKS.md`: picker filters and reprint merges (A0b), upgrade-name matching (B1, filler), all fan scenario rules (A), then the search setting runs (D). Tuning (C), data gathering and training (E) wait for your end review. Lowest: position editor (Z). Phone work is shelved (the person's A56 has WebGPU blocklisted by Chrome; Savi was asked to pass a WebGL-fallback request to Spawn).
+- `SAVI-TASKS.md` opens with "Claude's recent fixes: keep them": the fan bench-end call, the structuredClone fallback in cloneG (Savi's WeakSet in flights.js broke the look-ahead), the 720 tie, chanceFill236, craftSaves. Check they survive Savi's rewrites.
+
+**Your next jobs, in order.**
+1. **End-of-batch review** once Savi finishes the fan scenarios: each fan scenario's setup, forces, special rules and verdict against its source (texts in https://github.com/cpsdonnelly/BFG-Scenarios, `extracted/` and `catalogue/`), every line in `audit/savi-guesses.md` (rule on each: keep, correct with page, or unresolved), the A0b merges (Privateer in Fanatic 7 and Fanatic Online 04; Annual 2002 and Warp Storm; Tactica Voidis reprints) and filters, the Starter Kit battles. Then post one pass/fix list; the person wants speed, so batch it.
+2. After that review passes: Savi restarts tuning (C) and gathers about 20,000 games (E); then train the learned evaluation and bench it.
+3. Search stage 2 (yours): controlled randomness (temperature) in move choice for training games, then the learned evaluation inside VERY HARD's look-ahead.
+
+**AI strength, measured 16 Dec** (same 160 games: 4 matchups, all XR scenarios, varied fleets, 20 seeded pairs; `sharpbench.mjs compare`, HARD = `checkpoint193` weights in game.js, VERY HARD = `search` mind with `SEARCH=8,3,3,1` and those weights):
+- HARD vs Normal: 56.9%, about +48 Elo (320-game run: 57.2%, +50, range about +22 to +80).
+- VERY HARD vs Normal: 57.8%, about +55 Elo, range about +15 to +96. **Not measurably stronger than HARD**, and about 1.8 minutes a game on one worker here.
+- VERY HARD loses more scenario-objective games (Normal won 14 of 160 on objectives against it, 8 against HARD): its look-ahead scores positions with the sharp AI's VP-weighted scoring and appears to undervalue objectives. Likely fix when AI work resumes: give the search leaf score the scenario's objective state, or wait for the learned evaluation, which sees it.
+- VERY HARD's wins are bigger (median 312 VP, winner 199% ahead) and Normal's wins against it smaller (median 141 VP).
+- How to rerun: `MATCHES="gothic,incursion crusade,greentide harvest,armageddon kororvesh,gothic" SCENS=all VARIED=1 WORKERS=4 SEARCH=8,3,3,1 SNAP=dir SNAPRATE=1 node sharpbench.mjs compare search heur 20 tag "$(weights json)"`. The mind must be `search`, not `sharp`. Extract weights: `const checkpoint193=JSON.parse("...")` in game.js. Runs over 2 hours get killed by the harness, so keep runs to about 160 search games.
 
 ## 15 Dec session (newest; read before the older sections)
 
