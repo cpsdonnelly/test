@@ -8,14 +8,24 @@ export const lessons586=[null,
  ['Torpedoes', 'The Murder will cross your prow. Tap ahead of it, then launch. In the ordnance phase each surviving torpedo tests armour after turret fire. Standard torpedoes bypass shields.', 'Salvo resolved.'],
  ['Orders', 'Try Lock On, then Come to New Heading next turn. Roll 2D6 no higher than leadership. Failure ends special orders for that turn.', 'Both orders tried.'],
  ['Brace', 'The Murder closes and fires. Use Brace for Impact. Success gives a 4+ save past shields and halves your guns. Hull damage may cause criticals. At half hull you’re crippled.', 'Brace drill complete.'],
+ ['Winning on points', 'Score full value for destruction, 25% for crippling, 10% for intact withdrawal. Play to the end or turn 10. The Murder uses batteries only.', 'Battle complete.'],
+ ['Cruiser Clash', 'Two Lunars face a Murder and a Slaughter. Normal AI, 10 turns. Here each hull hit earns 1 point, crippling adds 1 and destruction adds 3.', 'Cruiser Clash complete.'],
+ ['First Battle', 'Four turns only. Two Lunars and a Dauntless against two Murders and a Slaughter. Crippling a ship scores a quarter of its value, even if nobody sinks.', 'First Battle complete.'],
+ ['Second Battle', 'Commanders give Ld 8 and one fleet reroll. Five Firestorms and three Cobras join you. Move each squadron together. Chaos adds three Idolators and three Infidels.', 'Second Battle complete.'],
+ ['Third Battle', 'Mars faces Styx. Select your carrier in shooting and choose Launch Attack Craft. Fighters intercept, bombers attack ships. Reload Ordnance before launching again.', 'Third Battle complete.'],
 ]
 export const gates586=[[1.45,0],[-.08,0],[-1.73,.55]]
-export function group586(n){return [[['lunar']],[['murder']]]}
+export function group586(n){
+ if(n>=11){const fleet=[[['lunar'],['lunar'],['dauntless']],[['murder'],['murder'],['slaughter']]]
+ if(n>=12){fleet[0].push(Array(5).fill('firestorm'),Array(3).fill('cobra'));fleet[1].push(Array(3).fill('idolator'),Array(3).fill('infidel'))}
+ if(n>=13){fleet[0].push(['mars']);fleet[1].push(['styx'])}
+ return fleet}
+ if(n===10)return [[['lunar'],['lunar']],[['murder'],['slaughter']]];return [[['lunar']],[['murder']]]}
 export function fleets586(n,cmd,names){return group586(n).map((rows,t)=>{
  const used={};const units=rows.map((row,i)=>{const ships=row.map(c=>{const j=used[c]||0;used[c]=j+1;return [c,names[c]?.[j]||c+' '+(j+1)]});return {name:ships.length>1?ships[0][0].toUpperCase()+' wing':ships[0][1],ships,up:[],slot80:i}})
  return {side:t?'CHAOS':'IMPERIAL NAVY',list:t?'incursion':'gothic',units,cmd:n>=12?{...cmd[t],aboard:units[n===13?units.length-1:0].ships[0][1]}:null}
 })}
-export function position586(n,u,i,N){if(n>=3&&n<=5)return u.team?[0,1.25,0]:[0,-1.25,Math.PI/2];if(n===8)return u.team?[-1.5,1.3,-Math.PI/2]:[0,-1,Math.PI/2];if(n===6)return u.team?[-1,-1.6,Math.PI]:[1.55,0,Math.PI/2];if(n===2)return u.team?[-1.4,1.75,-Math.PI/2]:[2,0,Math.PI/2];return [u.team?-2.5:3,u.team?-2.4:0,Math.PI*(u.team?-.5:.5)]}
+export function position586(n,u,i,N){if(n>=3&&n<=5)return u.team?[0,1.25,0]:[0,-1.25,Math.PI/2];if(n===8)return u.team?[-1.5,1.3,-Math.PI/2]:[0,-1,Math.PI/2];if(n>=12)return [(u.team?-1:1)*(i>=3&&i<=4?2.15:3.75),[-.72,.72,-2.16,-1.15,1.15,2.16][i],Math.PI*(u.team?-.5:.5)];if(n>=9)return [(u.team?-1:1)*(n===9?2.75:3.7),(i-(N-1)/2)*(N>4?1.21:1.5),Math.PI*(u.team?-.5:.5)];if(n===6)return u.team?[-1,-1.6,Math.PI]:[1.55,0,Math.PI/2];if(n===2)return u.team?[-1.4,1.75,-Math.PI/2]:[2,0,Math.PI/2];return [u.team?-2.5:3,u.team?-2.4:0,Math.PI*(u.team?-.5:.5)]}
 export function card586(A,ui,put,plate,action){
  const [ax,ay,W,H]=canvas.safeArea,w=Math.min(418,W-74),l=ax+(W-w-52)/2,small=H<505
  let used=0;const item=(title,y,h,fn=null,x=l,b=w,lit=false,extra='')=>{
@@ -25,16 +35,16 @@ export function card586(A,ui,put,plate,action){
  }
  if(A){const n=A.n,lesson=lessons586[n],base=ay+H-54,half=(w-6)/2
  if(A.page){
-  const full=A.page==='index',done=A.page==='done',y=ay+H/2-(full?142:124)
+  const full=A.page==='index',done=A.page==='done',y=ay+H/2-(full?145:139)
   item('',0,canvas.height,'block',0,canvas.width,false,'background:#060c19cf;border:none;')
   if(full){const from=A.tab*5+1;item('NAVAL ACADEMY    /    PRACTICE',y,40,null,l,w,true)
    for(let j=0;j<5;j++){const k=from+j;if(lessons586[k])item(String(k).padStart(2,'0')+'     '+lessons586[k][0],y+46+j*40,37,'pick'+k,l,w,k===n)}
    const more=lessons586.length>6;item('TITLE',y+251,40,'home',l,more?half:w);if(more)item('PAGE '+(A.tab+1)+' / '+Math.ceil((lessons586.length-1)/5)+'    ›',y+251,40,'tab',l+half+6,half)
   }else{
-   item((done?'✓  ':'')+String(n).padStart(2,'0')+'    /    '+lesson[0].toUpperCase(),y,42,null,l,w,true)
-   item(done?A.report||lesson[2]:lesson[1]+'\n\nPractice only · no medals or wins',y+44,128)
-   item(done&&n===lessons586.length-1?'TITLE':'LESSONS',y+178,47,done&&n===lessons586.length-1?'home':'list',l,half);item(A.repeat?'TRY AGAIN':done?(n+1<lessons586.length?'NEXT   ›':'LESSONS'):'BEGIN   ›',y+178,47,A.repeat?'retry':done?(n+1<lessons586.length?'next':'list'):'begin',l+half+6,half,true)
-   if(done&&!A.repeat)item('↶   RETRY',y+231,36,'retry')
+   item((done&&!A.repeat?'✓  ':'')+String(n).padStart(2,'0')+'    /    '+lesson[0].toUpperCase(),y,42,null,l,w,true)
+   item(done?A.report||lesson[2]:lesson[1]+'\n\nPractice only · no medals or wins',y+44,137,null,l,w,false,'font-size:'+Math.min(small?12:14,w/21)+'px;')
+   item(done&&n===lessons586.length-1?'TITLE':'LESSONS',y+185,44,done&&n===lessons586.length-1?'home':'list',l,half);item(A.repeat?'TRY AGAIN':done?(n+1<lessons586.length?'NEXT   ›':'LESSONS'):'BEGIN   ›',y+185,44,A.repeat?'retry':done?(n+1<lessons586.length?'next':'list'):'begin',l+half+6,half,true)
+   if(done&&!A.repeat)item('↶   RETRY',y+232,39,'retry')
   }
  }else if(A.early){
    const y=ay+5;item('‹  LIST',y,36,'list',l,68);item(n+'   /   '+lesson[0].toUpperCase(),y,36,null,l+71,w-147,true);item('RESET',y,36,'retry',l+w-73,73)

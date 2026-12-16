@@ -15,7 +15,7 @@ for part in family initiative; do
  data=arrays27-$part; nets=nets-$part
  if [ "$part" = family ]; then export HOLD=convoy,hidden,gauntlet HOLDRULES=''; else export HOLD='' HOLDRULES=a:init; fi
 node eval580/export.mjs snaps "$data"
-node -e "let m=require('./$data/meta.json'); if(m.rules!==27||m.version!==4||!(m.usable>=20000)||m.oldRules||m.skipped||!m.splits.holdout.positions)throw Error('check data before training')"
+node -e "let m=require('./$data/meta.json'); if(m.rules!==27||m.version!==5||!(m.usable>=20000)||m.oldRules||m.skipped||!m.splits.holdout.positions)throw Error('check data before training')"
 FULL565=1 node ../world/audit/split565.mjs snaps "$data"
 node eval580/test.mjs "$data"
 D=64 L=2 EPOCHS=10 node eval580/train.mjs "$data" "$nets"/a

@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 5   // 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 6   // 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 6, HD = 4, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -45,7 +45,7 @@ const hot = (list, v) => { const o = Array(list.length + 1).fill(0); const i = l
 const many = (list, vs) => { const o = Array(list.length + 1).fill(0); for (const v of vs || []) { const i = list.indexOf(v); o[i < 0 ? list.length : i] = 1 } return o }
 
 // entity types
-export const T_SHIP = 0, T_SALVO = 1, T_WAVE = 2, T_BLAST = 3, T_TERRAIN = 4
+export const T_SHIP = 0, T_SALVO = 1, T_WAVE = 2, T_BLAST = 3, T_TERRAIN = 4, T_MINE = 5
 // geometry columns every entity starts with (pairs() and pairs.py read only these): type, ours, x, z, sin, cos,
 // then per arc battery strength and lance strength (ships only), then gun range per arc in cm
 export const GEO = { type: 0, ours: 1, x: 2, z: 3, sin: 4, cos: 5, fp: 6, lance: 10, range: 14 }
@@ -70,10 +70,14 @@ function shipRow(rec, snap, q, p, totalPts) {
   return [T_SHIP, q.team === p ? 1 : 0, x / HW, z / HD, Math.sin(yaw), Math.cos(yaw), ...g.fp.map(v => v / 20), ...g.ln.map(v => v / 6), ...g.rg.map(v => v / 60),
     q.hp / Math.max(1, q.maxHp), q.maxHp / 12, crippled ? 1 : 0, q.esc ? 1 : 0, (q.shields ?? 0) / 4, q.down ? 1 : 0, q.braced ? 1 : 0, q.low ? 1 : 0, q.fixed ? 1 : 0, mates / 6,
     (st.speed ?? 0) / 30, (st.armorFront ?? 0) / 6, (st.armor ?? 0) / 6, (st.armorRear ?? st.armor ?? 0) / 6, (st.turrets ?? 0) / 5, (st.shields ?? 0) / 4, (st.pts ?? 0) / Math.max(1, totalPts) * 10,
-    torp / 12, bays / 8,
+    torp / 12, bays / 8, ...many(TRAITS, (st.weapons || []).flatMap(w => w.tr || [])),
     ...hot(ORDERS, q.order), ...many(CRITS, q.crits), ...hot(FACS, st.fac), ...hot(KINDS, st.kind ?? '')]
 }
-const SHIP_N = GEO_N + 10 + 7 + 2 + ORDERS.length + 1 + CRITS.length + 1 + FACS.length + 1 + KINDS.length + 1
+// weapon special rules: the class table's own property names for them (game.js CLASSES weapons), one slot each and a
+// last slot for any not listed; append new names, never insert. A ship's row marks every rule any of its weapons has
+export const TRAITS = ['nova', 'warp', 'bio', 'pulsar', 'bomb', 'phantom290', 'phantom338', 'imp290', 'fpD', 'fpNear', 'randomBay', 'random63',
+  'extra63', 'i304', 'closing', 'allround', 'wide120', 'decks45', 'ether509', 'beam499', 'dual74', 'whip', 'zz70', 'zzBase73', 'cutters', 'pulse']
+const SHIP_N = GEO_N + 10 + 7 + 2 + ORDERS.length + 1 + CRITS.length + 1 + FACS.length + 1 + KINDS.length + 1 + TRAITS.length + 1
 export const ENT_N = SHIP_N + 4                           // the widest row (ships) plus four slots other types use
 
 function pad(row) { while (row.length < ENT_N) row.push(0); return row }
@@ -99,6 +103,7 @@ export function encode(rec, k) {
   for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
   for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
   for (const w of snap.waves) { const [x, z] = view(p, w.x, w.z, 0); const r = blank(T_WAVE, w.team === p ? 1 : 0, x, z, 0); r.push((w.n || 1) / 8, 0, 0, 0); ents.push(pad(r)) }
+  for (const m of snap.mines || []) { const [x, z] = view(p, m.x, m.z, 0); ents.push(pad(blank(T_MINE, m.team === p ? 1 : 0, x, z, 0))) }
   for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
   for (const t of rec.terrain) {
     const [x, z, rot] = view(p, t.x, t.z, t.rot ?? 0), r = blank(T_TERRAIN, 0, x, z, rot)

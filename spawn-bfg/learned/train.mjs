@@ -38,7 +38,7 @@ export function makeNet(cfg, seed = 1) {
     for (const k of ['Wq', 'Wk', 'Wv']) mat(p + k, D, D); mat(p + 'Wo', D, D, .5 / Math.sqrt(D))
     vec(p + 'ln2_g', D, 1); vec(p + 'ln2_b', D); mat(p + 'f1_W', D, 2 * D); vec(p + 'f1_b', 2 * D); mat(p + 'f2_W', 2 * D, D, .5 / Math.sqrt(2 * D)); vec(p + 'f2_b', D)
   }
-  vec('lnf_g', D, 1); vec('lnf_b', D); mat('h_W', 5 * D, D); vec('h_b', D); mat('m_W', D, 1, .1 / Math.sqrt(D)); vec('m_b', 1); mat('r_W', D, 3, .1 / Math.sqrt(D)); vec('r_b', 3)
+  vec('lnf_g', D, 1); vec('lnf_b', D); mat('h_W', 7 * D, D); vec('h_b', D); mat('m_W', D, 1, .1 / Math.sqrt(D)); vec('m_b', 1); mat('r_W', D, 3, .1 / Math.sqrt(D)); vec('r_b', 3)
   return { cfg, w }
 }
 
@@ -86,7 +86,7 @@ export function forward(net, t) {
     }
   }
   e = norm(e, w.lnf_g, w.lnf_b)
-  const pool = m => { const m3 = m.expandDims(2), n = m.sum(1, true), mean = e.mul(m3).sum(1).div(n.maximum(1)), mx = e.add(m3.sub(1).mul(1e9)).max(1); return [mean, tf.where(n.greater(0).tile([1, D]), mx, tf.zerosLike(mx))] }
+  const pool = m => { const m3 = m.expandDims(2), n = m.sum(1, true), sum = e.mul(m3).sum(1), mean = sum.div(n.maximum(1)), mx = e.add(m3.sub(1).mul(1e9)).max(1); return [mean, tf.where(n.greater(0).tile([1, D]), mx, tf.zerosLike(mx)), sum.div(10)] }
   const z = tf.relu(lin(tf.concat([...pool(t.ours), ...pool(t.theirs), g], 1), w.h_W, w.h_b))
   return { margin: lin(z, w.m_W, w.m_b), logits: lin(z, w.r_W, w.r_b) }
 }

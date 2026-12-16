@@ -22,7 +22,7 @@ const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,go
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
 const BASE={wear:.2,guns:0,threat:2,move:0,risk:.5,brace:1,raid:.5,combo:.15,far:.7,cap:1,torp:1,lock:.1,crit:.5,boom:1,bold:.5,edge:1,flee:.5,reroll:.3,board:1,grip:.5,ram:0,dfire:0,dsafe:0,lead:.7,obj:1,run:.5}   // keep in step with SHARP in game.js
 const SPACE={wear:[0,.6],threat:[0,4],guns:[0,1],brace:[.25,4],move:[0,3],risk:[0,2],raid:[0,2],combo:[0,.6],far:[0,1],cap:[0,3],torp:[0,3],lock:[0,.5],crit:[0,2],boom:[0,2],bold:[-2,2],edge:[0,3],flee:[0,2],reroll:[0,1.5],board:[0,3],grip:[0,2],ram:[0,3],dfire:[-.2,.2],dsafe:[0,.2],lead:[0,1.5],obj:[0,3],run:[0,2]}
-const FEAT=['car','esc','lan','spd','rng','tor','prow','pts','ecar','eesc','elan','espd','erng','etor','eprow','epts']   // SHARP_F in game.js
+const FEAT=['car','esc','lan','spd','rng','tor','prow','pts','ecar','eesc','elan','espd','erng','etor','eprow','epts','tors','bays','salv','mine','etors','ebays','esalv','emine']   // SHARP_F in game.js
 // The fleet builder's preferences (BUILD=1): how much the tuned side's builder favours (+) or avoids (-) each kind of unit
 // when it picks its list. They live in the same weight space, so each gets the scenario x role offsets (#), our faction
 // (@) and the enemy faction (!) like every play weight, plus a slope on the points limit (b_x_lim): a context-aware
@@ -181,10 +181,13 @@ if(!isMainThread){
   const statics=new Map()
   const staticRec=s=>({cls:s.cls,team:s.team,fac:s.faction,kind:s.kind??null,esc:!!s.escort,speed:s.speed,pivot:s.pivot??null,armorFront:s.armorFront,armor:s.armor,
     armorRear:s.armorRear??null,turrets:s.turrets,shields:s.shields,maxHp:s.maxHp,pts:s.pts??null,base:r1(s.base),
-    weapons:(s.weapons||[]).map(w=>({arcs:w.arcs||(w.arc?[w.arc]:[]),range:w.range??null,fp:w.fp??0,lance:w.lance??0,torp:w.torp??0,bays:w.bays??0,mount:w.mount??null,kind:w.kind??null}))})
+    weapons:(s.weapons||[]).map(w=>({arcs:w.arcs||(w.arc?[w.arc]:[]),range:w.range??null,fp:w.fp??0,lance:w.lance??0,torp:w.torp??0,bays:w.bays??0,mount:w.mount??null,kind:w.kind??null,
+      // a weapon's special rules, as the class table's own property names (nova, warp, pulsar, random firepower ...)
+      tr:Object.keys(w).filter(k=>!PLAIN_W.has(k)&&w[k])}))})
+  const PLAIN_W=new Set(['name','fp','range','lance','mount','bays','loaded','torp','speed','arc','arcs','min','kind'])
   const snapshot=team=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
    return {turn:a.G.turn,max:a.maxTurns(),after:team,vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
-    salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw)})),
+    mines:(a.G.mines||[]).map(m=>({team:m.team,x:r1(m.x),z:r1(m.z)})),salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw)})),
     waves:(a.G.waves||[]).map(w=>({team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?w.sq.map(q=>q.kind??q).join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null}))}}
   let weightsTag=null
   async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922}){

@@ -192,10 +192,10 @@
   "precision": "page"
  },
  "cutters421": {
-  "rule": "Gun-Cutters",
-  "source": "04:11",
-  "page": "Imperium 99–101",
-  "precision": "section"
+  "rule": "Gun-Cutters · detachment swap and rounded half bays",
+  "source": "04:102",
+  "page": "Imperium 108",
+  "precision": "page"
  },
  "cryp70": {
   "rule": "Crypteks",
@@ -804,9 +804,9 @@
   "precision": "section"
  },
  "mineSwap": {
-  "rule": "Mine launchers",
-  "source": "01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167",
-  "page": "Imperium 89–93,17,149,109,126,127,54–61; Xenos 33–34,99–101,101",
+  "rule": "Mine launchers · fleet grants, Bakka and Stormbird exclusions",
+  "source": "01:140,178;02:123;03:163,175;04:76;05:259,285;07:232,263;09:322;12:154,167",
+  "page": "Imperium 89–93,17,148,149,109,126,127,54–61,55–56; Xenos 33–34,99–101,101",
   "precision": "section"
  },
  "helMine": {

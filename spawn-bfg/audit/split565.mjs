@@ -1,7 +1,7 @@
 import {mode582,axis582} from './modes582.mjs'
 // Verify a completed export against the individual saved battles. Do not treat paired perturbations as independent fixtures.
 import {loadAll} from '../learned/data.mjs'
-import {MINDS,SCENARIOS,ruleIndex} from '../learned/features.mjs'
+import {MINDS,SCENARIOS,ruleIndex,LIST_VOCAB,LIST_FAC} from '../learned/features.mjs'
 import {RULES_EPOCH} from '../learned/rules-epoch.mjs'
 import {SCEN_FAM} from '../scenfam.js'
 import fs from 'node:fs'
@@ -9,6 +9,7 @@ import {createGunzip} from 'node:zlib'
 import {createInterface} from 'node:readline'
 import assert from 'node:assert/strict'
 const [src,dir]=process.argv.slice(2),D=loadAll(dir),owner=new Map,groups=new Map,policies=new Set,seen=new Set
+const factions='imperial chaos orks eldar darkeldar tau necrons tyranids marines inquisition mechanicus rogue support'.split(' ');
 const convoy=SCENARIOS.filter(s=>SCEN_FAM[s]?.startsWith('40'))
 const initiative=!!D.meta.HOLDRULES?.length
 assert.deepEqual(D.meta.HOLDRULES||[],initiative?[["a:init"]]:[])
@@ -31,6 +32,7 @@ for(const file of fs.readdirSync(src).filter(f=>f.endsWith('.ndjson.gz')).sort()
   const {sp,rows}=owner.get(id);if(groups.has(rec.key))assert.equal(groups.get(rec.key),sp,'same seed across splits');groups.set(rec.key,sp)
   assert.equal(rows.length,Math.min(D.meta.PER_GAME||Infinity,rec.snaps.length));const a=D[sp]
   for(const i of rows){const x=a.globRow(i);assert(x.every(Number.isFinite));assert.equal(SCENARIOS[a.scen[i]],rec.scen);axis582(x,mode);const seat=x[6]===1?0:1; // fixed attacker 0 in Sharp
+   const c=SCEN_FAM[rec.scen],codes=[+c.slice(0,2),+c];for(const t of [seat,1-seat]){const id=rec.lists[t],fac=factions.indexOf(LIST_FAC[id])+1,li=LIST_VOCAB.indexOf(id);assert(fac>0&&li>0,id);codes.push(fac,li)}assert.deepEqual(a.ctxRow(i),codes,rec.key)
    assert(rec.snaps.every(s=>(s.g?.atk??1)===0));for(let j=0;j<2;j++)for(let k=0;k<=MINDS.length;k++)assert.equal(x[7+j*(MINDS.length+1)+k],Number(MINDS[k]===rec.minds[seat^j]));
    const win=/^SEAT([01]) WINS/.exec(rec.result);assert.equal(a.result[i],win?(seat===+win[1]?0:2):1);checked++;if(rec.minds[0]!==rec.minds[1])mixed++
    if(sp==='train')trainShips+=a.off[i+1]-a.off[i]

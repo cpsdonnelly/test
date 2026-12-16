@@ -128,6 +128,18 @@ codes). `HOLDRULES=a:init` (or `b:xr+a:adj`) exports games of a combination to t
 see whether the network still plays that combination well. The scenario baseline now keys on scenario x role x rule
 combination, so the network gets no credit for knowing what the rules alone predict.
 
+## Fleet contents: given raw, totalled by the network (2026-12-16)
+
+The network gets each piece's own numbers and works out fleet-level quantities itself, rather than being handed a
+list of hand-made totals. Each ship row has its battery firepower, lance strength and best range per arc (front, left,
+right, rear), torpedo strength, launch-bay strength, armour, shields, turrets, speed, hits and the special rules of its
+weapons (`TRAITS`: nova, warp, pulsar, random firepower and so on, 26 today). Torpedo salvos and attack-craft waves in
+flight, blast markers and mines are pieces of their own. Each side is then pooled three ways: mean, max, and sum / 10.
+The sum is what lets totals through (all torpedo strength, all bays, all mines): with only mean and max, a fleet of
+two cruisers and one of six looked alike. Hand-made totals would add nothing the sum can't form, and they would fix in
+advance which combinations matter; the layers after pooling learn which do. The sharp AI is different: it is a set of
+weights with linear slopes, so it can only use totals it is given, and it gets a short list (game.js `SHARP_F`).
+
 ## The context code (2026-12-16)
 
 One position's context is a set of nested codes, each a row in a learned table; the network adds a child to its

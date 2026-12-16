@@ -29,7 +29,7 @@ Gunnery, Skilled Engineers, Adept Trimsmen, Disciplined Crew, Elite Command Crew
 no price because they are campaign rewards. That is the open ruling from the first review.
 
 120 upgrades carry names that don't appear in the XR text (game shorthand such as "Kraken · Claws S2").
-Matching each to its rule line is clerical and is on Savi's list.
+That historical count is superseded by the generated concordance below.
 
 ## Tables
 
@@ -68,7 +68,7 @@ Chaos Space Hulk (Claude, `chulk96`), Proteus (Savi, `proteus506`). The Wolf-Pac
 
 ## Shorthand concordance (generated from XR)
 
-Source = chapter:lines (one-based). Page / pages = explicit printed citations in the Companion, not independent scans. Section = at least one unresolved range. See [evidence and limits](pages565.md).
+Source = chapter:lines (one-based). Page / pages = explicit printed citations in the Companion, not independent scans. Section = at least one unresolved range. See [prior evidence](pages565.md) and [current evidence and remaining spans](pages582.md).
 
 ID | Rule | Source | Printed locator | Precision
 ---|---|---|---|---
@@ -103,7 +103,7 @@ close396 | Exorcist refit | 01:22 | Imperium 63–88 | section
 cryp70 | Crypteks | 10:193 | Xenos 51 | page
 crypRoll70 | Crypteks | 10:193 | Xenos 51 | page
 ctube57 | Bio-Cruiser thorax | 13:232 | Xenos 112–113 | section
-cutters421 | Gun-Cutters | 04:11 | Imperium 99–101 | section
+cutters421 | Gun-Cutters · detachment swap and rounded half bays | 04:102 | Imperium 108 | page
 dal62 | Merchant · Dal’yth / advanced armour | 12:45 | Xenos 77–101 | section
 dauntFish | Dauntless torpedoes | 01:51 | Imperium 63–88 | section
 defl62 | Emissary configurations and deflector | 12:56 | Xenos 77–101 | section
@@ -164,7 +164,7 @@ mercuryReach257 | Mercury refits | 01:32 | Imperium 63–88 | section
 mercuryTorp257 | Mercury refits | 01:32 | Imperium 63–88 | section
 mind457 | Scylla personal Hive Mind re-rolls | 13:279,307 | Xenos 118,120 | pages
 mine5 | Emissary with mine launchers | 12:56,154 | Xenos 77–101; fleet list 99–101 | section
-mineSwap | Mine launchers | 01:140;02:123;03:175;04:76;05:259,285;07:232;09:322;12:154,167 | Imperium 89–93,17,149,109,126,127,54–61; Xenos 33–34,99–101,101 | section
+mineSwap | Mine launchers · fleet grants, Bakka and Stormbird exclusions | 01:140,178;02:123;03:163,175;04:76;05:259,285;07:232,263;09:322;12:154,167 | Imperium 89–93,17,148,149,109,126,127,54–61,55–56; Xenos 33–34,99–101,101 | section
 moon73 | Bad Moons | 11:107 | Xenos 57 | page
 moreAA | Overlord extra turrets | 01:34 | Imperium 63–88 | section
 nek492 | Nekulli Whip | 05:235 | Imperium 110–129 | section

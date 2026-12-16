@@ -10,12 +10,12 @@
 //   final layer norm, then pooled: mean and max over our pieces (ships and ordnance), and over theirs
 //   head: relu([pools, g] W_h + b) -> margin (one number) and win/draw/loss logits (three)
 // With L = 0 it is a pooled per-entity network without attention: baseline (c) of the design.
-import { pairs as pairRelations, PAIR_N, T_SHIP, T_SALVO, T_WAVE, ruleIndex } from './features.mjs'
+import { pairs as pairRelations, PAIR_N, T_SHIP, T_SALVO, T_WAVE, T_MINE, ruleIndex } from './features.mjs'
 
 export const PAIR_HIDDEN = 16
 
 // group of each entity for pooling: 0 ours, 1 theirs, -1 neither (blast markers and terrain)
-export function groups(ents) { return ents.map(r => (r[0] === T_SHIP || r[0] === T_SALVO || r[0] === T_WAVE) ? (r[1] ? 0 : 1) : -1) }
+export function groups(ents) { return ents.map(r => (r[0] === T_SHIP || r[0] === T_SALVO || r[0] === T_WAVE || r[0] === T_MINE) ? (r[1] ? 0 : 1) : -1) }
 
 // dense layer over n rows: out[n x b] = X[n x a] W[a x b] (+ bias). Rows of the entity inputs are mostly zeros
 // (one-hot slots), so zero inputs are skipped. Sums run in the same order as a plain row-by-row product
@@ -93,15 +93,16 @@ export function evaluate(net, ents, glob, scen, rel = null, ctx = null) {
     }
   }
   const eN = norm(e, n, D, w.lnf_g, w.lnf_b, new Float64Array(n * D))
-  const grp = groups(ents), pool = new Float64Array(5 * D)
+  // per side: mean, max and sum / 10 of its pieces (the sum lets fleet totals through: salvo strength, bays, mines); then the context
+  const grp = groups(ents), pool = new Float64Array(7 * D)
   for (const side of [0, 1]) {
-    let cnt = 0; const base = side * 2 * D
+    let cnt = 0; const base = side * 3 * D
     for (let j = 0; j < D; j++) pool[base + D + j] = -Infinity
     for (let i = 0; i < n; i++) if (grp[i] === side) { cnt++; for (let j = 0; j < D; j++) { const x = eN[i * D + j]; pool[base + j] += x; if (x > pool[base + D + j]) pool[base + D + j] = x } }
-    for (let j = 0; j < D; j++) { pool[base + j] = cnt ? pool[base + j] / cnt : 0; if (!cnt) pool[base + D + j] = 0 }
+    for (let j = 0; j < D; j++) { pool[base + 2 * D + j] = pool[base + j] / 10; pool[base + j] = cnt ? pool[base + j] / cnt : 0; if (!cnt) pool[base + D + j] = 0 }
   }
-  for (let j = 0; j < D; j++) pool[4 * D + j] = g[j]
-  const z = relu(matmul(pool, 1, 5 * D, w.h_W, D, w.h_b, new Float64Array(D))), margin = matmul(z, 1, D, w.m_W, 1, w.m_b, new Float64Array(1))[0], logits = matmul(z, 1, D, w.r_W, 3, w.r_b, new Float64Array(3))
+  for (let j = 0; j < D; j++) pool[6 * D + j] = g[j]
+  const z = relu(matmul(pool, 1, 7 * D, w.h_W, D, w.h_b, new Float64Array(D))), margin = matmul(z, 1, D, w.m_W, 1, w.m_b, new Float64Array(1))[0], logits = matmul(z, 1, D, w.r_W, 3, w.r_b, new Float64Array(3))
   const mx = Math.max(...logits), ex = Array.from(logits, v => Math.exp(v - mx)), sum = ex.reduce((a, b) => a + b, 0)
   return { margin, logits: Array.from(logits), probs: ex.map(v => v / sum) }   // probs: win, draw, loss for the side to act
 }

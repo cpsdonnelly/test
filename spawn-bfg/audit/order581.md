@@ -2,9 +2,9 @@
 16 non-training parent groups, not 16 individual bugs. The numbers after # identify the original queue; keep that queue. This order supersedes older pause/release timing. No publication or scenario approval implied.
 
 **Now, in parallel**
-- Sharp 27: both fleets legal and both pilots correctly labelled, then two 50-update windows for every scenario side and faction. Only when settled: new paired tests vs 100 steps earlier; if no gain, run the final test on unused games. Keep the previous Hard opponent until there is evidence and approval.
-- Separate search 25: finish settings 2–5. Setting 1 scored 67% ±5.4 percentage points in 200 games against that study’s Sharp. Not against 27.
-- Learned evaluator: 20,000 nonempty current games first. Check pilot and seat labels, prevent later reinforcements entering early totals, split by fixture, hold out convoy missions, compare with matched simple baselines and no-attention network. Current 267-game sample, not a running total: 251 starting setups, 31 scenarios, 3,187 positions, 1,717 mixed pilots. Re-exported 1,050 positions; 108 set aside by family. 117 had non-ship truncation. No performance result.
+- Sharp 27: the four-mode restart from step 529 had 173 games and 1,603 pilot encodings checked across 31 scenarios at the last check. This is not convergence. Require both fleets legal and both pilots correctly labelled, then two 50-update windows for every scenario side and faction. Only when settled: new paired tests vs 100 steps earlier; if no gain, run the final test on unused games. Keep the previous Hard opponent until there is evidence and approval.
+- Separate search 25: finish settings 3–5 (2 just returned). Setting 1 scored 67% ±5.4; setting 2 scored 69% ±5.4, each over 200 games against that study’s Sharp. Difference is inconclusive and not against epoch 27.
+- Learned evaluator: 20,000 nonempty current games first. Check pilot and seat labels, prevent later reinforcements entering early totals, split by fixture, hold out convoy missions, compare with matched simple baselines and no-attention network. Earlier v3 sample: 267 games, 251 starting setups, 31 scenarios, 3,187 positions; 1,050-position export had 108 family-held positions and 117 with non-ship truncation. New v5 QA-only export: 347 games/1,364 positions, 184 affected by non-ship overflow. Neither is a performance result or the 20k gate.
 
 **Existing rules and campaign**
 1. #17 Eligibility. Check legal starting lists, random hands and deployment. Hidden Convoy: 45cm from both edges does not fit 80cm depth. Harvest and Vanguard impossible hands need a ruling, not a silent reroll. Standalone Daemon Blockade roles still open.
@@ -18,7 +18,7 @@
 7. #25 Read primary texts and inherited rules; finish objective classification and reusable rules interpreter.
 8. #27 Resolve conflicting dimensions and origins; 44 of 99 grid maps have unstated measurements. Do not infer from the artwork.
 9. #28 Compare every map with deployment order, reinforcements and score.
-10. #32 Rehearse and check missions in families, starting with booklet variants. Nine BBGM drafts blocked, none of 211 candidates approved. Add only with permission. Tutorial waits for when to teach VP and the final opponent pairing.
+10. #32 Rehearse and check missions in families, starting with booklet variants. Nine BBGM drafts blocked, none of 211 candidates approved. Add only with permission. Claude's two tutorial choices are answered; the ten practice lessons and three Starter battles are built, with simulated endpoint and phone checks only. This does not approve candidate scenarios or a release.
 
 **As evidence becomes available, without delaying independent work**
 11. #11 Reproduce the phone stall and split replay on the affected device.

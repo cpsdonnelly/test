@@ -1,3 +1,24 @@
+58d29519 2026-12-16 Claude Fleet contents: weapon special rules, mines and sum pooling in the learned evaluation; torpedo, bay, salvo and mine totals in sharp's fleet features
+25c48dcf 2026-12-16 savi edited pages582
+3f800bb5 2026-12-16 savi Recorded the blockade setup discrepancy and verified pilot labels in all four turn modes
+fa78e1b7 2026-12-16 savi edited SAVI TASKS
+21319e17 2026-12-16 wisp Record eight Daemon Blockade deployment checks and exact Hidden Convoy hand counts; no play changes
+d606e326 2026-12-16 savi changed order581
+728f455f 2026-12-16 savi changed order581
+91df2caa 2026-12-16 wisp edited secondary584
+6eb0ab0d 2026-12-16 platform edited architecture
+974b062b 2026-12-16 wisp B1: verify the gun-cutter swap on Imperium 108 and add both Marine mine lists; track the remaining 74 by source span
+5ef32c44 2026-12-16 savi edited SAVI TASKS and update593
+833486d6 2026-12-16 savi Return from Roll Log without freezing battle settings
+6fcfff0a 2026-12-16 savi Clear the remaining phone controls from practice cards. Keep early course plots out of the battle helm
+4b68f09b 2026-12-16 savi edited sample593
+dec6e4b2 2026-12-16 wisp edited secondary584
+23a10627 2026-12-16 savi Spread the starter fleets across two lines and check squadron spacing, commanders and practice scoring
+be590f00 2026-12-16 savi Starter battles: four-turn cruiser engagement, escort squadrons and commanders, then carriers. Add practice retries
+7e2565fb 2026-12-16 savi Lesson 10: two Lunars face a Murder and Slaughter in Cruiser Clash, using normal AI
+f2c3373c 2026-12-16 savi Test the actual deployed fleet and opposing list in the new training format for each seat
+22e5b51b 2026-12-16 savi Lesson 09: play for victory points against a Murder with restricted firing. Keep brace prompts readable
+de25c6fa 2026-12-16 savi Isolate the torpedo lesson from bomber attacks and verify the order and brace drills
 841c518d 2026-12-16 Claude Nested context codes: fleet-list offsets under factions in the sharp weights and tuner; learned evaluation reads scenario family/sub-family/scenario and faction+list per side (feature version 5)
 c918396b 2026-12-16 savi Lesson 08: face a closing Murder, brace against its broadside and read the damage result
 fa74ed56 2026-12-16 savi Lesson 07: try Lock On and Come to New Heading with separate leadership checks
@@ -377,24 +398,3 @@ d04b6a9d 2026-12-15 platform edited architecture
 ea792a8d 2026-12-15 savi edited prices212, relic480, flights, game, relics480, reliquary2532, va480, vb480, vc480, vd480, ve480 and vf480
 ee01a0bd 2026-12-15 savi edited relic480
 4a0e2ff7 2026-12-15 savi edited progress470
-fd8e6b79 2026-12-15 savi edited mistakes196, shoal479 and contacts
-6a15a846 2026-12-15 savi edited progress470
-217ef736 2026-12-15 savi edited original468
-80b3847c 2026-12-15 savi edited conflicts478
-ce605d83 2026-12-15 savi edited progress470, ultima476, design and game
-f19b40b5 2026-12-15 savi edited mistakes196, ultima476, design and game
-bba6ff0c 2026-12-15 savi edited progress470 and design
-0c5493a2 2026-12-15 savi edited hulls471, prices212, ultima476, game and reliquary2532
-b46d70b6 2026-12-15 savi edited original468
-9ca5a04b 2026-12-15 savi edited original468 and progress470
-e7d04ff2 2026-12-15 savi edited game
-a8932544 2026-12-15 savi edited magi475, mistakes196, design and game
-6fe459ae 2026-12-15 savi edited original468
-c0a580cf 2026-12-15 savi edited original468 and progress470
-115dbb31 2026-12-15 savi edited ark473, hulls471, prices212, design and game
-169e75ab 2026-12-15 savi edited progress470 and game
-bfb0d0b5 2026-12-15 savi edited hulls471, mistakes196, prices212, design, game, memperor472 and moberon472
-3fe257c5 2026-12-15 savi edited forge472
-43bea681 2026-12-15 savi edited hulls471
-a9027c9e 2026-12-15 savi edited mistakes196, original468, progress470 and design
-aa3c4d43 2026-12-15 savi edited hecate471, hulls471 and game
