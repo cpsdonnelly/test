@@ -170,3 +170,9 @@ Savi is cheaper, Claude is smarter: Claude plans and reviews, Savi does the fixe
 - 15 Dec, later: checked Savi's support-asset/transport work (task H); assault convoy fix; RULES_EPOCH 12.
 - Wolf-Pack checked (task I); pirate escort convoy rules, RT refit gate refined; RULES_EPOCH 15. Task H not started by Savi yet.
 - 16 Dec: bench LIMITS (varied points), pts features, BUILD=1 context-aware fleet builder tuned by SPSA; Claude checks every booklet scenario.
+
+### Objective-awareness measurement (16 Dec, Spawn 7ba85327)
+64 games each vs Normal, MATCHES="gothic,incursion crusade,greentide harvest,armageddon kororvesh,gothic", SCENS="breaker chance iyanden mach pelu strike assault navigate purge", VARIED=1, 8 pairs.
+VERY HARD: objectives off (old code) 51.6% ±6.9; on (judge93 + stakes93 + OBJ93) 60.9% ±8.5.
+HARD: stake=0,goal=0 46.9% ±7.5; defaults (1,1) 50.0% ±7.6.
+Direction positive for both, neither significant at this size. Weights stay at 1; tuning sets them.
