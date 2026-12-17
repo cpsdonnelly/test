@@ -14,7 +14,17 @@
  "map": [
   "a 0 0 180 20 A",
   "b 0 100 180 20 B",
-  "p 90 60 World"
+  "p 90 60 World",
+  "o 20 40 ?",
+  "o 55 40 ?",
+  "o 90 40 ?",
+  "o 125 40 ?",
+  "o 160 40 ?",
+  "o 20 80 ?",
+  "o 55 80 ?",
+  "o 90 80 ?",
+  "o 125 80 ?",
+  "o 160 80 ?"
  ],
  "illustrationOnly": false,
  "stated": [
@@ -49,7 +59,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "780 · B6 p15 Retrieve the Salvage · OPEN\n780.1 Transports unspecified: six free conventional per side inferred from B5; zero VP, split as 3+3, 2+2+2, 2+4 or 6 pending escort minimum review. AI 3+3.\n780.2 Two rows: 5 each at x20/55/90/125/160, y40/80 cm. Independent uniform 0–2 rolls, not balanced. Centre moon; organizer placements arbitrary.\n780.3 Stop means base covers marker centre at movement end. Bank immediately even on later loss/withdrawal. No cargo transfer. Capital equivalents ×2. AI preference for nearest unclaimed ignores values.\n780.4 Salvage alone decides including tied draw. Standard VP separate 7/4/1 secondary, no early clearance or rift points. Inherit 1250/1500, rating placement, two hours, average-round cutoff. Confirm scoring interaction."
  ],
  "code_rules": [
   "folio619"

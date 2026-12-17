@@ -56,5 +56,8 @@
   "agreeOnEqualPoints",
   "standardVP",
   "tournament617"
+ ],
+ "rulings": [
+  "777 · B3 p12: six 60cm cells on XR table numbered across rows. Random deployment priority, alternate within rolled cells. Require 3 separate units, shuffle detachment order up front. Both reinforcements roll sectors independently and form inward from the long edge, blocked units retry same sector next turn. Central rift supplied for secondary, no other invented phenomena. Review third-turn edge, timing, crowded formations and AI muster."
  ]
 }

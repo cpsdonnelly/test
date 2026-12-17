@@ -1,0 +1,2 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const src=fs.readFileSync('online.js','utf8');const crit=Function(src.slice(src.indexOf('function critical63'),src.indexOf('// XR Appendix 5. Resolve'))+';return critical63')();for(const ld of [7,8,9,10])for(const flagRolls of [0,1,2,3]){const q={weapons:[],ld,flagRolls,crew1105:8,shields:2};crit(q,9,()=>4);assert.deepEqual([q.bridge,q.ld,q.flagRolls],[1,5,0]);crit(q,9,()=>4);assert.equal(q.ld,5)}

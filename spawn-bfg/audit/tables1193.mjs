@@ -1,0 +1,4 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+const a=await loadGame('G newGame recTick REC RP setTbl tbl startReplay endReplay'.split(' '));a.newGame();a.G.apl={};a.setTbl('low');assert.equal(a.tbl,'low');a.startReplay();assert(!a.RP);a.endReplay();assert.equal(a.tbl,'low');console.log('PASS idle low table guard')
+a.G.phase='scenario';a.recTick();a.REC.snaps.push({turn:0},{turn:1});for(const field of ['apl','lop'])for(const table of ['low','main']){a.G.apl=a.G.lop=null;a.G[field]={};a.setTbl(table);a.startReplay();const first=a.RP;assert(first);assert.equal(a.tbl,'main');a.setTbl('low');a.startReplay();assert.equal(a.RP,first);a.endReplay();assert.equal(a.tbl,table);assert(!a.RP)}console.log('PASS replay re-entry and return from both tables, both planet types')

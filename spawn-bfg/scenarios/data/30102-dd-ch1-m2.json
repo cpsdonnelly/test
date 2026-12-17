@@ -12,10 +12,11 @@
   120
  ],
  "map": [
-  "p 40 40 Planet",
-  "c 40 40 25 -",
-  "c 40 40 30 -",
-  "o 62 62 Tau",
+  "p 37.5 37.5 Planet",
+  "c 37.5 37.5 25 -",
+  "c 37.5 37.5 30 -",
+  "o 61.3 61.3 Tau",
+  "h 60 61 48 61",
   "h 0 60 18 60"
  ],
  "illustrationOnly": true,
@@ -43,7 +44,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "820 · provisional: NW quarter, inner ring measured from centre and left entry chosen. Escape means crossing an edge, not voluntary withdrawal."
  ],
  "code_rules": [
   "folio619"

@@ -12,8 +12,8 @@
   120
  ],
  "map": [
-  "a 0 0 30 120 Def",
-  "v 180 0 120 Attack"
+  "b 0 0 30 120 Chaos",
+  "a 176 0 4 120 Navy"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -21,7 +21,7 @@
   30.0
  ],
  "diagram": null,
- "notes": "Defender places first. One possible orientation; attacker touches the far short edge.",
+ "notes": "Defender left, attacker contacts right. The 4 cm band is ink only; bases meet the short edge. Example 180 × 120. See ledger 1070.",
  "sourceRules": {
   "Forces": "- Imperial (attackers): escorts only, points equal to the defenders. Space Marines and Eldar are limited to 75% of the total points value.\n- Chaos (defenders): no more than two cruisers, no battleships, any number of escorts in squadrons of no more than six. Chaos Space Marine strike cruisers (Planet Killer p.20) are suggested. Attalid the Diablos travels aboard one of the two cruisers.",
   "Battlezone and set-up": "- Deep space near a jump point, using the Deep Space celestial phenomena generator. Table size not stated.\n- The defender deploys first, anywhere within 30cm of a short table edge. The attacker deploys anywhere against the opposite short table edge.\n- No diagram printed.",
@@ -39,7 +39,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1070 · fixed setup and draft passenger rules"
  ],
  "code_rules": [
   "folio619"

@@ -1,4 +1,6 @@
 # Savi: task list from Claude (updated 2026-12-16, for thepangaean)
+ 
+**Current priority · 17 Dec 10:54 UTC (1218)** · Swap #6 and #8 in the creator-facing 15-task list. #6 Multiplayer (friend and private party duels, Quick Match, reconnect including locked orders, end result and rating agreement); #7 Combat and alternate activations unchanged; #8 Balance and Hard AI. All other positions unchanged. Retain every flag, the 2,953 frozen pilot labels and all review and release conditions.
 
 **Update 733:** Roles now chosen before secret plans, no extra roll. Claude please verify in batch instead of implementing. Original request below.
 
@@ -35,10 +37,15 @@ How to work now:
 - Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
 - Never `spawn publish` without thepangaean's word.
 
+## Planetary defences mix-up (thepangaean, 17 Dec · VERY LOW PRIORITY, do last)
+
+XR p.62-63: defences may be used in any game "for added variety", but not "every time you stick a planet on the tabletop". Keep today's default: only scenarios that give the defender planetary defences and print the extra points (Planetary Assault and the like) have them; no other scenario does, and the AI never gets them otherwise. Add an opt-in "board mix-up" in the battlezone set-up screen: when ticked, a planet the battlezone rolls opens the "if a planet is present" defences (small D6-2, medium D6-1, large D6, each up to D6x5 points, the defender's; no defender: both roll a D6). Other board mix-ups can live beside it later.
+
 ## Macharia's End forces (thepangaean, 16 Dec)
 XR14 p.112: Chaos spends up to 1500 points plus the Planet Killer free; the Navy up to 2000, of which up to 500 may be
 the vanguard (deployed within 5cm of the centreline). machStart() uses a fixed preset instead. Muster both sides from
 those limits like the other scenarios, keep the preset as an option. Keep pkReach102/charge102 (Claude's charge fixes).
+**Done (Claude, 17 Dec):** Macharia's End asks PRESET or BUILD. BUILD uses the builder at 1500/2000, adds the Planet Killer free to Chaos as reserve, and asks the Navy (AI: greedy) which units form the up-to-500-point vanguard; machBuilt() places them in the preset's zones. Bench and Watch keep the preset.
 
 ## Claude's recent fixes: keep them (16 Dec)
 
@@ -234,7 +241,7 @@ Follow-up (16 Dec, epoch 24): the bench plays Chance Encounter only at 750 and u
 it uses another list of the same faction, else moves the game to the next larger size; it never swaps factions. The fill
 adds a capital ship with an escort squadron when no single unit is legal (Tyranid drones). The Dark Eldar patrol refusal
 was a fixed "exceed 1000": it now builds the minimum (Mortalis, 3 cruisers, 12 escorts, 1520) and refuses only above the limit.
-Open for Savi (low): the Hive Fleet list's Chance refusals are also fixed messages; check them against the limit too.
+Done 987: Hive Fleet invasion limit checked at 1000, 1250, 1999, 2000, 2250 in both seats. Patrol still excludes the required BB.
 
 ## I. Claude's check of the Wolf-Pack list (15 Dec)
 
@@ -376,7 +383,9 @@ scenarios. Your 20k baselines (linear 0.823 val) are the numbers to beat.
 
 Do this after everything else. Build it in small working pieces; each piece is useful alone.
 1. "Play from here": in any battle, a button saves the current position as a named start. Loading it starts a game from exactly that position. Reuse the save format the bench snapshots already use (sharpbench `snapshot`).
+   **Built (Claude, 17 Dec):** SAVE HERE (action bar, own move/shoot phase, nothing selected or pending) keeps up to ten named positions in device storage; LOAD POSITION on the battle menu (load, next, delete). pack385/unpack385 save G with its references and every engine thing as its live spawn fields, so all pieces re-spawn. Loaded games set practice385. Not the bench snapshot format: that one is lossy (features only) and cannot be loaded. Banner text and AI STEP for the loaded side still to do.
 2. Editor screen (next to the map editor): choose or change the scenario, turn, who moves next and phase; place, move, rotate and remove terrain and celestial phenomena (reuse the map editor's tools); place, move, rotate and remove ships from any list; edit each ship's hits, shields up/down, crits, special order, blast markers, and ordnance in flight.
+   **First slice built (Claude, 17 Dec):** EDIT in the action bar (practice, own move/shoot phase): select a ship, then PLACE (click), TURN 45°, HITS −/+, SHIELDS DOWN/UP, CLEAR CRITS, REMOVE; with nothing selected TURN −/+ and DONE. Still to do: change scenario, who moves next and phase; terrain tools; adding ships from a list; setting individual crits, blast markers and ordnance; the overlap check.
 3. Engine moves: while playing such a game, the existing AI STEP button shows what the AI would do for your side (VERY HARD's search when that difficulty is set), without making the move until you confirm.
 4. No rewards: any game started from an edited or saved position sets practice385, so no trophies, medals, achievements, renown or campaign records. Show "PRACTICE · NO AWARDS" in the banner.
 5. Every edited position must pass the same checks a normal set-up does (ship stats from the lists, no overlapping bases), or say why not.
@@ -710,3 +719,426 @@ How, when the time comes:
 754 · Road to Hell A2 pack setup, central control, secondary grades and Hard objective built. See guesses; source review and batch checks open.
 755 · A3 stratagems, reserves, secondary grades and pack scoring built for review. Diagonal map unresolved. Pilot labels and batch checks retained.
 756 · Review 1 corrections and labels saved across five records. Creator Ly’tan ruling retained. Full jinx damage-source audit and Phase II still open.
+757 · Claude amended review 1: corrected final marker columns and jinx source, Claw draw reason. Review 2 triage: #1 picket already gated on Picket + bays; #4 light702 already two Defenders and reserve Protector, turnStart rescue702 turn 2; #5 canLeave50 already bars Mission Six; #6 Scythes/Shrouds and shock present; #8 end731 counts linked edge escapes. Do not double-add. Still verify deployment/edge paths, wing and leadership, record labels; next #7/9–13 incl heavy transport cap, then #14–16 reconcile pack page 2 vs extracts before changing clocks or hull requirements. Review 2 remaining open items, pilot labels and end-of-batch checks retained.
+758 · Review 2 #7 opposing Lar’shi per forces record; exact profile open. #9 entry, human Onslaught placement and Ork penalty present. #10 optional bonus built, convoy leadership present. Three records labelled. Keep incomplete objective ruling open. Next Gauntlet, Convoy 45, Privateer, pack reconciliation, pilot labels and batch checks per queue.
+
+**CLAUDE — creator handoff 16 Dec 21:51 · Supply and Demand #724/#758.** I’m confused about Sheva’s bonus: “can increase” doesn’t tell me when the modifier qualifies. I added a choice before each roll, not established by the source. Please check the commander rule and fix supplies724/supplyNeed758, AI expectation and labels later per thepangaean. Leaving it to you, not treating my choice as approved.
+759 · Gauntlet fixed start/exit mirror and boundary entry saved. Variable fleets, full movement and scoring review still open. Claude owns Sheva’s follow-up. Next Convoy 45, Privateer and pack per 757.
+760 · Convoy 45 fallback already decreases; labels saved. Both Privateers restore movement after drift. Heavy hull limit and pack reconciliation, pilots and batch checks retained.
+761 · Wolf Packs heavy cap and 60 minimum already enforced by manifest690; defender now sees slots and shortfall. Appendix II fees still open. Pack reconciliation, pilot labels and batch checks retained.
+762 · Claude: review 2 #14–16 see audit/savi-guesses.md 762 for direct pack p.2 evidence missing in extracts. Retained time limits and fleet requirement, clarified source on A1–3 clock. Pilot labels, other open rulings and batch checks retained.
+763 (Claude) · Sheva’s follow-up done: PDD fleet list gives Kor’vre Sheva’s +1 in a boarding action, so supplyNeed758 is 3+ whenever his ship makes the attempt, 4+ otherwise; the per-roll choice is gone. Record 70101 relabelled. RULES_EPOCH 30 also covers the 20mm craft contact change (503ec488).
+763 · A3 reserve queue corrected. Blocked retry and diagonal diagram remain open; pilot labels and batch checks retained.
+764 · A3 optional mirrored corner zones for review, not approval. Pilot labels and final checks retained.
+765 · A3 special capital double payout corrected. Escort interpretation remains open; pilots and batch checks retained.
+766 · A3 redemption duplicate settlement and wreck credit corrected. Simultaneous attribution review, pilot labels and batch checks retained.
+767 · A3 salvage aligned with wipeout and clearance. Timed end review remains open, pilot labels and batch checks retained.
+768 · Live tournament secondary reads Pending instead of Failed across A1–3 and B2. Final report unchanged. Pilot labels and batch checks retained.
+769 · Road to Hell friendly:enemy qualifying unit counts in live Protect the Planet label. Scoring unchanged; one nearby escort representing a surviving half-strength squadron remains 754 provisional. Pilot labels and batch checks retained.
+770 · A3 and B2 Pyrrhic Avoidance: show intact capital count and minimum alongside live grade, same eligibility as verdict. Pilot labels and end-of-batch checks retained.
+771 · Manna Kingdom of the Blind: live enemy escort count and partial cutoff use existing less-than-half scoring. Pilot labels and batch checks retained.
+772 · A4 build pass saved, checks deferred by creator to end of batch. Next A5 salvage and A6, keep pilots and earlier work queued. 772 · A4 PDF p7. Provisional pack clock without printed turn cap, standard rift size, random continuous direction, squadron stops together on first base reaching edge, common facing by 15° steps. No landing collision resolution yet. Break the Line uses opposite long edge, all non-BB capitals count as cruisers, escaping escorts count as removed for screen. Lost rift ship uses final loss. Review AI, collisions, AA and time expiry later.
+773 · Creator 22:33: no piecemeal checks. Once at batch close use node audit/batch773.mjs for syntax, mirror, Sharp comparison, fan sweep, side rates and flagged Hard repeats. Script saved, NOT run. Extend this runner for subsequent regression cases, not separate checks. A5/A6 and pilot labels retained.
+774 · A5 build pass: token placement, reveal, movement, boarding spoils, drops, AI and scoring. Review items in guesses. A6 next; pilot labels retained. Batch only.
+775 · A6 gravity, marked edge, half cost and secondaries, provisional. B1 next. Keep pilot labels; consolidated batch only.
+776 · B1 build pass: nomination, solo first placement, withdrawal, bonus, three secondaries. Review in guesses. B3 next; pilot labels retained; batch deferred.
+777 · B3 build pass: detachment assignment, random sectors, reserves and objectives. B4 next; pilot labels retained. Checks at batch close.
+778 · B4 build pass, neutral Warspheres, 200 VP and three secondaries. B5 next. Pilot labels retained, all play checks deferred to batch.
+779 · B5 build pass. Capture, patrols, terrain, broadsides, pirate BP. B6 next; pilot labels retained. Checks deferred to batch, include neutral team, boarding release and platform damage.
+779 review tracking · audit/savi-guesses.md is the master provisional ledger. B5 details 779.1–13 open. Log every provisional call with scenario, printed anchor, build choice, open question and later source/verdict; keep superseded entries. Carry older unresolved entries forward, no inferred approval. Consolidated checks only after work list.
+780 · B6 built after batch snapshot; not covered. 779 provisional ledger retained. Batch requested now, restarted on corrected startup snapshot, syntax via Bun parser. Pilot labels retained.
+
+781 · Exclude worker warmups from GAMEDUMP. Full consolidated restart includes B6; earlier partial runs superseded.
+
+901 · First frozen balance report and separate replacements complete; 17 same-side flags. Corrected final898 passed including command, pricing, docks and pilot labels. Other snapshot pending.
+902 · Hard approach hooks and practice fire line. Outstanding: mission/source review, flags, faction behaviour, search/learned, real-device/account delivery, editor validation, rulesets last. Pilot labels retained.
+903 · Combined editor/fire preview, fleet costs, recovery and six objective smoke runs passed. Frozen initiative 75/160 predictions; no promotion. Boarding invocation corrected for next aggregate.
+904 · Cat and Mouse deployment, map, initiative and pursuit draft; provisional list and pack limits. Editor reset and validation extended.
+905 · XR family comparison done, ten variants differ from their base. Combined904 passed; Cat and Mouse stays flagged. See record903 for test limits.
+906 · Corrected Rose crosswalk; remaining nine chassis differences consistent with XR templates/refits. Profile check complete within comparable fields; purchase rulings and behaviour remain distinct.
+907 · Separate paired search and matched control study launched. Old pilot labels kept.
+908 · Diversions first mission pass, provisional and unapproved. See 908 for gaps.
+909 · Corrected hazard origin; eight simulated Diversions games completed, including one Crowe victory fixture. Fixed forces in build; source review, AI, and template handling still provisional. Search907, remaining frozen report, pilot labels, faction behaviours, account tests and last-priority rulesets retained.
+910 · Diversions hazard appearance and team labels. No change to rules. Pilot labels and 907 pending comparison kept.
+911 · Editor rejects invalid additions and allows immediate retry. Search and second balance report pending; no change to pilot labels.
+912 · Diversions owner chooses template sizes and two distinct relocations. Review outstanding, 907 running, 911 placement retry passed.
+913 · Phone picker clearance. All prior queue items maintained, including 907 results and pilot labels.
+914 · Rejected placements checked before leadership and tags. Queue in audit/queue914.md, pending reports separate.
+915 · Alternate damage, exactly three ☒ and award/recovery simulation aggregate passed. Account delivery requires a connected player.
+916 · Position limit, delete, next, restore, practice and unit identity passed in simulated storage. Award batch passed, live account unverified. Pilot labels retained.
+917 · Diversions inspection conceals enemy choices before use. Pilot labels remain separate. See queue914 for priorities.
+919 · Wolf-Pack starter +10 via one escort change. Exact roster and reload checks together. Prior queue914, pilot labels and frozen studies preserved.
+919 verified · 24/24 starter costs 1000; 22 combined groups passed. Live device and account proof remains open. No promotion, approval or publication.
+920 · Spreading War exit payout callout. Checkpoints 914–919 and pilot labels retained. No release.
+921 · Spreading War caps, deployment, readiness and Hard draft. All four Lunar course exits verified 360 each before change. Keep pilot labels and queue914.
+922 · Airfield and transport draft; review 922 and open items retained, labels kept.
+923 · Spreading War capture draft; fighter choice and paid carrier fits pending. Frozen 815 first setting search 54.5 ±5 pp vs Sharp on 200, not current validation. Pilot labels preserved.
+924 · Spreading War role + base bay validation. Keep ledger 923/924, all 914 priorities, pilot labels, no adoption or release.
+925 · Navy boat charge and 924 roles. Old search 815 first setting 54.5%; other settings, 907 and second frozen report independent. Pricing and docks rerun passed; balance flag remains. Editor/recovery regression passed. Pilot labels and queue914 preserved.
+926 · DONE frozen 808 report 681 entries + 13 failures identical to 781 failures. All separately rematched, 17 same-seat flags in each, not independent. Search907 original timed out, dispatch-only recovery under way. Original pilot labels retained. No promotion.
+927 · Assault choice and editor marker validation. Combined faction, award, docks and campaign suites underway. Retain queue914 incl. connected-player checks, upgrade price ruling, mission review and rulesets last.
+928–929 · DONE 42 combined passes including corrected docks399. 17 flagged mirrors examined (concentration929), Tears and Docks isolated in trace928. Physical and account proof still awaiting connection. No promotion.
+930 · Rising Shadow fleet end; Tears and Tau objective counts; practice launch point preview. See mistakes196 re frozen 808 attribution. Skill pricing decision needed, Remastered source files needed later; live recovery and awards require players. All 2953 pilot labels kept.
+931 · Exact editor size grammar. Crew purchase ruling, external reviews, connected devices, rules sources remain pending. Pilot labels preserved.
+931 checks DONE 21 suites. Correct career wording: 565 enlists the commander explicitly, handles pending cases, and waits where required; 249 failed at synchronous start, no proof of a missing briefing in play. 24 restarted in staged session 5. 930 Normal 1/9/2, Sharp 0/7/5. Flags stay open. Learned predictions separate in predictions931, no promotion.
+932 · Empty map dispositions recorded (maps932), no unsupported tabletop geometry. Second frozen reconciliation done. Separate search recovery pending. Current crew skill prices await creator decision. No live player or trophy delivery evidence.
+933 · DONE consolidated 13/13 including faction rank thresholds and career565. Not delivery evidence; old 249 remains failed. Docks and Tears diagnostics done without changing win conditions. Unapproved source items remain in review851 and guesses. No publication or policy adoption.
+934 · DONE confirmed AI course in isolated practice: endpoint matched, moved flag set, prompt cleared. Extended 14-group pass incl. faction thresholds, alternate damage and recovery. No live verification. Queue914 and all pilot labels retained.
+935 · Fitted capacity and Imperial assault access draft; open reviews 851, skills, live tests, search recovery, switchable sources last. Keep pilot labels.
+935 verified · confirm933-QfVM 14/14 offline suites, incl. fitted deck transformations and Emperor assault access restricted to this scenario without ab85. Printed specialist interactions still need review. Docks and Tears flags stay open, 907 timed out and recovery started, 815 separate. Pending physical multiplayer and award checks, crew skill ruling, independent review, rulesets last.
+936 · Credit existing assault upgrade in WR29. Retain 932 queue and pilot labels. No roster rewrite, release or promotion.
+936 verified · 14/14 simulated groups. Saved Emperor price same with and without ab85 in Spreading War, normal +5 outside. No roster mutation. See 914 queue, 932 map and 851 handoff. Historical runs unpooled.
+937 · DONE 27 offline suite executions (ordo937-rGIz + confirm933-cU85); not a blanket pass for all upgrades. Review851 Crowe interaction remains open. Preserve labels and separate search data. Both frozen reports reconciled, 17 shared flags remain warnings. 932 map dispositions, pending Claude review and physical-device checks retained. No release.
+938 · Spreading War and Diversions AI draft. Pending actual review, skills, connected devices, search recovery and Remastered files last. Pilot labels retained.
+
+938 · 14 suites passed. Two Hard fixtures each plus mirrors, smoke only. fan90004: {'SEAT1 WINS': 2}; fan60211: {'SEAT0 WINS': 1, 'SEAT1 WINS': 1}. Simulated phone selected HARD. No live award claim. Second frozen report reconciled; no pooling, retain all 2953 pilot labels. Search recovery pending. Skills, review851 and rules sources open. No release.
+
+939 · 37 combined offline suites passed. Practice cancel and commit matched the Lunar’s 20 cm broadside and Dictator’s four-bomber launch at 50 cm, target and heading endpoint. Historical 17 include Docks; Tears is separate.
+941–943 · Expanded 939 passed 40 groups including replay boxes, low orbit edge rejection, fire and launch. Four source/deployment comparisons maps941 awaiting reviewer. Rules940 first pass: boarding162 matched a local elite, causal580 lacked directory, chaos220 timed out, boarding795 requires invocation, pilot579 historical sample not 815. Corrected rerun clean943. Search942 excludes quick942: first no-warm control differs from 907. Retain pilots. Decisions and open queue914 unchanged.
+
+944 · Hard Cruiser Clash experiment: preserve the nearest outstanding capital prizes from deliberate volleys, torpedo selection and strike launches. Try direct contact paths. AI only, no objective change.
+
+945 · No Way Out: AI Tau avoid voluntary withdrawal because only an actual escape or eliminating the Imperials satisfies the mission. Keep manual and forced tests. Both 944 Empire boarders still lost; measure prizes separately.
+946 · All 17 historical flags plus Tears traced; diagnostics in flags946. 944/945 pilots remain flagged. Claude review 4 received. Pilot and search separation, editor verified paths and external dependencies in queue944. No release.
+948 · 14 groups passed incl. 44 musters, 10 Cat and Mouse turn 11 checks, Ork clan and Tesla behaviour. 815 epoch 33 causal labels passed. 17 warnings + separate Tears diagnostic done. Docks 2/90; seven structures, not reserve quota, main bottleneck. No blanket rules compliance claim. 907 stopped 7/20, 949 separate limited controls. No approval or promotion.
+
+950 · Dark Crescent briefing matches review 3: Arina and surviving Eternity escape. 940 single escape no longer an unexplained result. No scoring change.
+951 · See handoff951. 949 diagnostics complete, 949 holdouts replicate 931. Keep unapproved missions and model candidates isolated. Review four received, original questions carried.
+952 · Checked all 42 previous upgrade-reference gaps; 27 consolidated suites passed. See coverage945 and handoff951 for scope, pending decisions and live checks. 17 historical warnings investigated, plus Tears separately. Frozen search recovery ended incomplete, separate Fleet Battle only 949. Editor movement, fire, launch and placement cases passed. Retain all pilot labels. No release.
+953–954 · Hard Docks tactics and annual Eldar convoy draft. Carry handoff951 plus all prior unresolved tasks, including pilot labels, forward. Keep 17 investigated flags and separate Tears distinct from fixes. No inferred approvals.
+953/954 · Done: Docks Hard objective experiment, annual Eldar transport draft and mirrored simulation. Results record903. Keep both flagged, all prior source/review and live verification tasks, search/learned separation and pilot labels, switchable rulesets last.
+955 · Low orbit DONE uses placement overlap check. 29 consolidated suites passed including Annual heading checks, standard Eldar profile control, practice, factions and simulated recovery. Handoff951 and outstanding review851 decisions retained. Broader search settings after fan rules per D, learned retraining after new approved snapshots. 815 preserved.
+956 · Hard materialised quarry logic, 28 combined groups passed. Tears still flagged. Keep 815 labels, search and learned tasks deferred per sections C–E. No player in room for actual delivery or disconnects.
+957 · Evacuation and Guidus deployment, solo Ld and escape/end conditions done in draft. Missing D10 events, variant and historical manifests, attack rolls. 27 combined groups passed; simulated only. 815 intact, handoff951 retained, no release.
+958–959 · Practice flight targets bounded; recovery fixture updated. Unknown Weapons fixed draft and victory path. 25 corrected groups + mirrored Normal smoke passed. 815 retained. No promotion.
+960 · 815 split isolation done incl. both initiative exports. No overlap detected. Carry mission rules, provisional calls and actual-device checks; no new tuning or adoption. See handoff951 and record903.
+961/963 · Death or Glory force draft and Breakthrough bonus/initiative done. See record903. 815 remains frozen; 200 games. No release.
+964/965 · Breakthrough role choice and convoy, Titan Clash draft, corrected reserves check. Revisit attacker terrain and optional flagship interpretation with reviewer. Simulated only. See remaining966.
+967 · Crossfire draft. 25 ships, ten ECF and damaged Kill Kroozer verified on simulated phone. See remaining966. No release.
+967b · Exit marker, roll test, 48-suite combined run done. See remaining966. Pilot tasks and live cases retained.
+968–970 · Quick Play full simulated duel, editor base and commit sweep, 211 deployment rectangle checks, actual Gauntlet budgets passed. Eight map dependencies remain. Carry remaining966 incl private trials, source and pilot tasks.
+971 · Kill the Hive core private draft, rule review and shared Solblade series exceptions outstanding. Batch971 passed. Keep remaining966 incl all 815 labels, 17 + Tears flags, live sessions and source decisions. No release.
+972–973 · Editor removal releases targets, checked phone Solblade turn banner. Review 5 received, distinct from approvals. Antioc 70501 and Elaysion 70506 draft linked with terrestrial projection excluded. Keep remaining966, roster and flight exceptions under review, live sessions pending players; all pilot work retained.
+974–975 done: review 5 regression, Antioc withdrawal scoring and 24 offline cases. Keep remaining966 and review851. No physical device evidence, promotion or release.
+976 · Done: base-manifest evacuation D10 and skip planet in random terrain. Keep attack rolls, variant manifest, P-481, weather under review. 976 evidence in record903; carry remaining966 incl live tests, labels and broader trials, faction/mission audit, editor and switchable rulesets last. Nothing released.
+977–978 done: editor 768 round trips across non-fort hull/side/list, 38 regression groups. Still no live clients. Keep remaining966 and crew/Remastered decisions.
+979 · Terrain connected and combined rerun passed. Carry remaining966, 815 and review851.
+980 done · Magazine 4 D3+3 rolls, caps, craft. Retain remaining966 except 980 attacker table now drafted. Open balance warning 5/6. See record903. No release.
+981 done · air-only maximum roll, both seats. Carry remaining966 and review851. No awards or account changes. Pilot labels untouched, model and ruleset tasks retained, live verification pending players.
+982 · Antioc selected scout readout. 977 placement and restore sweep completed for all 768 editable cases. See remaining966 for held dependencies; continued scenario review required before broader policy adoption. Nothing published.
+983 done · six Thunderhawks and spore returns in provisional Kill the Hive. Remaining966 retained incl broader controlled comparisons, labels, live recovery, skills ruling, sources last.
+984 done: silent running on the Kill the Hive draft. Still flagged. Carry remaining966, 815 pilot labels, reviewer questions, physical device cases, fleet/editor gaps and rulesets last.
+985 done · pending damage squadron round-trips. Review six received, original labels and other open tasks remain. Review 6 is not approval.
+988 done · conditional Bakka patrol preset and both seats at large budgets. 987 replaces fixed Hive limit. See remaining966; no release, classification or training change.
+989 done · Bakka affordability and editor hull checks. Keep remaining966 incl pilot labels, source dependencies and connected sessions. 101 rules epoch. No release.
+990 done · 24 simulated private paired recovery permutations and 33 combined checks. Actual players required for network drop, award receipt, phone performance. Keep remaining966. Training held by section D.
+991 · Antioc fighter patrol draft built (carrier option). Retain remaining966, 815 frozen labels, review851, balance flags and all source decisions. No release.
+1044 · Drafted Solblade I, II, V, VI objectives, deployment and Hard steering; source assumptions in savi-guesses. Carry remaining966.
+1045 · Practice save guards and XR10 opening threat coverage added. Regression queued with 1044.
+1046 · Guidus deployment, supply roster, D10 variant actions and escape scoring drafted; review851. Keep 815 and remaining966.
+1048 · Asteroids draft completes core Solblade series coverage. Review not approval.
+1049 · Centris draft plus Guidus ranks. 1047 rerun passed including campaign, barrage and frozen splits. No release.
+1050 · Elaysion and Belis Corona route to seven chapter drafts. Carryover open. Guidus deployment spacing adjusted.
+1051 · Crown Belt initial draft. 1046 spacing and 1050 chapter entry updated. Pilot and all other unfinished tasks retained.
+1052 · Dock drift and minefields. Remaining966 retained. Fleet exceptions, campaign attrition and review remain.
+1053 · Initial Belis Corona low orbit, reserves and fort objectives drafted. 1044 previous run: Guidus spacing and Crown drift clear, flags retained; 815 intact. See remaining966 for held work.
+1055–56 · Reserve pool and editor restoration changes drafted. Keep remaining966 including pilots and 1041 dependencies.
+1057–58 · Contact spacing, Bairsten→Laurentix opt-in survivors, save centre correction. No career or release change. Campaign layers and review still open.
+1059 · Sacred Technology retreat and Belis orbital placements amended. 1058 carry, editor and pilot checks passed; keep balance flags and remaining966.
+1060 · Wolf Packs roll table draft, consolidated checks queued. See remaining966 for prior gates.
+1059 checks done · combined run clear, including Crown Belt, Guidus spacing, Laurentix and Belis. Remain provisional. Keep historical balance warnings, labels and earlier unfinished tasks.
+1060 checks done · both seats six pirate results passed, one mirror finished. 1061 Race draft. Keep prior open work.
+1061–62 · Race and five Annual presets drafted. Remaining966, P-481 source, balance flags, remaining campaigns and reviews retained. No release.
+1063 · Rebellion deployment and Marine reserve map corrected. Carry 815, campaigns, fleet exceptions, reviews and prior holds per remaining966.
+1063 final batch done · exit 0, 61 pass lines, relief and reverse both seats, 2953 pilot identities. Race and Annual both fixtures seat 0 won twice (not proof of balance). Retain all flags.
+1067 · Pirates campaign practice draft, provisional ledger; C7 carrier review incorporated upstream. Keep continuation1063 including pilots, fleet and source gates.
+1064–66 · C7 follow-through, retry readout and marker continuity drafted. Combined checks include 1067; remaining tasks unchanged.
+1069 · Historical named hulls linked 1→4, review needed. Prior batch C7 84 launches, 60 Duel branches, 74 solo command, 79 practice markers clear; 1067 test investment corrected. Phone sector cleared right rail, Bell claim led to Docks. Continue 1063 gates; pilot labels intact.
+1069 checks done · both sides, all four chapters. 67 pass lines; 1067 roster, diversion tests clear. 1070 · Critical Intercept drafted. Keep all prior open work and balance flags.
+1070 combined done · 106 pass lines; simulated phone chose Carnage. Antioc mirror same seat won twice, not balance. 1071 Cadian patrol draft added, not approved. Retain 1063 constraints and flags.
+1071 combined done · no failures. Flag 30202 both mirror games lost all infiltrators; no change to escape scoring. Carry continuation1071 and remaining966.
+
+1072–73 · Stronghold/Bastion, ordinary orbit and Antioc IV contacts drafted. Carry all continuation1071 gates including labels.
+
+1074–75 · Contact spacing reapplied; private Antioc II draft, review open. 1072 simulated low orbit and both decks passed. No releases.
+
+1077 · Antioc II/IV save validation added. Remaining scope in continuation1076 and 1071.
+
+1078 · Belis optional repairs built, audit queued. Retain continuation1076/1071 gates.
+
+1079 · Extra appeals for linked Belis draft built; ordinary appeals and other variants open. Preserve 1076 queue.
+
+17 Dec · 1079 · Done: 1072 decks + low orbit regression, Antioc save guards, optional repair and Other appeal drafts. Keep historical variants, ordinary appeal options, 1076 review, editor, faction, all flags, connected checks, 2953 frozen labels and controlled comparisons, then switchable rules.
+
+1080 · Cadia runner AI changed, retain balance flag. No training.
+
+1081 · P-481 fast clipper and Goliath profile draft. Preserve all open gates 1076, 1079.
+
+1084 · Pirate hunt initiative condition fixed from XR15 provisional. Keep 1081 ledger, ordinary appeals, substitutions, historic review, fleet, editor, live and controlled evaluation gates.
+
+1082–86 · Done: Kraken limits and surviving Ld probes, Belis stress placements, initiative search condition, offline hull timing probes. Keep live and signoff gates.
+
+1087 · Pirates Marine ship appeal draft. Retain continuation1081 gates.
+
+1089 · Antioc II approach, keep all 1081 continuation gates and flags.
+
+1090 · Hard approach and prior fleet audits; retain review and live verification gates, 2953 labels, comparison backlog, editor and switchable rules.
+
+1091 · Hard approach continued; all gates and flags from continuation1081 retained.
+
+1092 · Mixed flight returns corrected. Keep remaining rules, commander and editor exceptions, reviewer, live, frozen labels and comparisons, rulesets last.
+
+1093 · Solblade escort choices and loss cycle drafted. Keep all 1081–92 gates, flags, 2953 labels, reviewer, live tests and editor/ruleset queue.
+
+1094–95 · Escort disabled saves passed offline, phone simulation opened three Swords. Alternative pirate lists drafted. Preserve remaining queue and gates.
+
+1096 · Bridge leadership change; keep review, remaining faction, mission, live, editor and controlled comparisons open.
+
+1097 · Keep 1096 handoff and earlier tasks, review and pilot gates.
+
+1098 · Antioc II recapture draft; retain 1096 queue, pilot labels and balance flags.
+
+1099 · Antioc II belt damage draft. Retain 1096 handoff and gates.
+
+1101 · Editor continuity gates for Cadian and Carrier Clash fixtures. Prior review, live and policy gates unchanged.
+
+1100 · Hard patrol crossing forecast.
+
+1103 · Preserve original queue 1096 including live, audit, 2953 labels and editor. Solblade damage path rerun with once-only drift.
+
+1104 · Enemy contact ship-card concealment (not an audit of logs or replays). Keep all live, mission, editor, fleet and comparison gates per continuation1096.
+
+1105 · Duel bridge, retain 1096 and all unresolved checks and pilot labels.
+
+1106 · Local-first Duel score; 30 grouped scripts passed 1105. No connected humans; leave gates from continuation1096.
+
+1107 · Ten sheets cross-indexed for source review, not approved. Original Deadline p76 still missing. Retain 1096 backlog, 2953 pilot labels, all flags.
+
+1109 · Antioc source distances compared. Preserve 1096 gates and review.
+
+1110 · Practice link checks; keep pilot labels and 1096 gates.
+
+1111 · Editor belt protected. 1110 batch 90 PASS lines, 77 distinct script names. No release or AI promotion. Keep 1096 handoff and remaining tasks.
+
+1112 · Trial repair totals displayed before selection. Keep continuation1096, provisional review, frozen labels and prior queue.
+
+1113 · Historical vs relief points shown; chapter allowance, normal appeals and betrayal unresolved. Keep 1096 queue.
+
+1114 · Keep all gates in continuation1096. Individual Belis relief deployment drafted.
+
+1115 · Solblade campaign filter. Hold prior tasks, 2953 labels, live and review gates as continuation1096.
+
+1116 · Campaign filters. Hold 1096 gates, pilot labels and balance flags.
+
+1117 · Joint crew draft, all 1096 gates and remaining items preserved.
+
+1118 · Antioc contingent draft; preserve all queue and pilot gates.
+
+1119 · Cadian and Antioc dash. Keep continuation1096, review, live verification, editor and rulesets last.
+
+1120 · Review 7 draft, Deathwatch via C9. Deferred sweep815 and finalize907 reported in record903. Keep continuation1096 incl frozen pilot, current controls and all flags.
+
+1121 · Navy kindred choice and asteroid Deathwatch. No release, no approvals. See record903. All prior source/mission/command exceptions, live, current evaluation, editor and ruleset work retained.
+
+1122 · Antioc IV five preset entry lanes; 15cm reveal placement, other remaining rules pending. Prior gates per 1121.
+
+1123 · Named Marine exclusion. Prior gates retained. No publication.
+
+1125 · Antioc II four prototypes. 1123 group 79 unique pass labels. Keep 2953 frozen labels, all task gates and flags.
+
+1126 · Carrier placement added. Keep continuation1125 and flags.
+
+1127 · Pirate survivor selection. Remaining tasks as continuation1125 plus 1126 placement review.
+
+1129 · Practice Carrier Clash invalid offset rejection. Historical pilots intact; live frame unavailable (account offline).
+
+1130 · P-481 readout distinguishes tanker/liner proxies. Historical roster names and Ld compared with transcripts979:1655–63. No substitute stats inferred. See continuation1125 and record903; live gates still open.
+
+1131 · Optional Marine refits drafted; historical and other allies unresolved. Keep continuation1125 priorities.
+
+1132 · Belis roster text 2000, not yet an enforced historical cap. Hold all prior gates in continuation1125.
+
+1132 · Consolidated checkpoint in continuation1125. See ledger 1120–31. Keep prior tasks open; no new policy or release.
+
+1133 · Pirate crew continuity draft. Keep all 1132 gates and live requirements.
+
+1134 · Limited Dark Eldar betrayal draft; retain continuation1125 and remaining gates.
+
+1135 · Betrayal withdrawal, crowded deployment checks. All continuation1125 gates remain.
+
+1136 · Findings 1066 revisited. Keep remaining audits per continuation1125.
+
+1137 · Earlier review 7 and command updates in continuation1125. Wider1137 4 seeds per agent, retain balance flags. No policy or publication.
+1137 · Visiting Inquisitor fallback. Keep all continuation1125 gates, no policy adoption or publication.
+
+1138 · Cadian formations. 1137 Inquisitor pass recorded. All 1136 gates stand.
+
+1139 · Split flank cohesion and campaign review retained. See continuation1125.
+
+1140 · 79 grouped PASS names at 1139. Portrait split verified; exit briefing neutral. Carry all prior gates and flags.
+
+1141 · Editor graph and belt draft; prior tasks retained.
+
+1143 · 20-start holdout pending summary. Pilot task retained. Source, live, review, balance and ruleset gates in continuation1125.
+
+1143 · Held-out Cadian formation checks complete, no default change. 2953 frozen labels retained.
+
+1144 · Deathwatch kill timing. Hold flags, pilots, source and live gates in continuation1125.
+
+1146 · Slot missions trial. All prior gates incl 2953 pilot labels retained.
+
+1147 · Wrecking Yard phone view and first voyage. Hold every gate in continuation1125.
+
+1148 · Slot return leg. Keep 2953 frozen pilots, outstanding gates in continuation1125 and 1146 rulings.
+
+1149 · Slot station draft; 1148 return tested on simulated phone and grouped regression. Retain live and review gates, 2953 pilot labels.
+
+1150 · Deadline linked trial. 1149 grouped offline run passed; 2953 pilot examples / 200 games retained. See continuation1125 for all gates.
+
+1151 · Relief limit trial, not full 2000 list. Keep ledger, 2953 pilot labels and all prior gates.
+
+1152 · Slot contact draft; keep continuation1151, all pilot labels and live gates.
+
+1153 · Added 30cm flagship aura regression. 1152 contact tests passed. All prior gates in continuation1151 retained, including frozen 2953 pilot labels.
+
+1154 · Antioc IV bonus report added; C9 and 1119 retained together. Keep 2953 labels, all flags and review/live gates in continuation1151.
+
+1156 · Added Slot and Deadline validation, no training; retain 2953 pilot labels, outstanding review, player and ruleset gates.
+
+1155 · Done: Normal vs Normal 20 paired core starts, matching VP all 20. Broader comparisons after review. 2953 pilots retained.
+1157 · Done: core Normal / Sharp comparison, editor history cases, command radius, Slot contacts, Antioc IV report. Not approved. Next outstanding per continuation1151: mission, faction and command exceptions; unresolved original sources, full balance and live clients; preserve pilot labels for later search/learned evaluation; editor and rulesets last. Nothing published.
+
+1158 · Deadline alternating placement. Preserve 1157 core-only 40 matched seats, Sharp 52.5 ±11.2 pp, no adoption. Pilots 2953, review and live gates unchanged.
+
+1159 · Prize draft. Retain 2953 pilot labels and continuation1151; no publication.
+
+1160 · Necron buried citadel draft. Keep continuation1151, 2953 pilots and all review gates.
+
+1161 · Tomb repair reroll and optional raid. 1160 draft profile passed both seats; 175-point simulated purchase. Hold historical source, live clients, all flags and pilot tasks.
+
+1162 · Tomb crash trial. Hold source checks, physical-client verification, pilot labels 2953, no adoption.
+
+1163 · Tomb launch origin. Prior 1161 landing/repair tests passed; 1162 simulated crash left one blast. All prior gates incl 2953 pilots remain.
+
+1164 · Added blast timing regression. Keep prior review, pilot 2953, verification and ruleset tasks.
+
+1164 combined passed all four timings. 1165 · Tomb edge and record. Retain continuation1151, pilot 2953 and review gates.
+
+1165 combined exit 0 and simulated far endpoint. 1166 prize criticals. No signoff; retain prior flags, reviews, editor, live gates and 2953 pilot examples.
+
+1167 · Protect Slot saves, align AI targeting. Prior continuation1151 remains.
+
+1167 · Complete in scope: combined batch incl tomb variants, Slot contacts, prize critical and restore both seats. Keep historical and balance review gates; retained 2953 labels.
+
+1168 · Patrol allegiance on capture, save guards. Retain all continuation1151 work and 2953 frozen pilot labels.
+
+1169 · Antioc first contact. 1168 patrol and 1169 chronology in combined batch. Retain continuation1151.
+
+1170 · Hard objective review. Keep all balance flags and continuation1151. No fleet release, training or changed weights.
+
+1171 · Pirate diversion menu. Keep preceding flags, 2953 labels, live and review gates.
+
+1172 · Practice edge placement and shorter pirate labels. Keep unresolved tasks from continuation1151.
+
+1174 · Practice position recovery guards. Preserve existing save on rejection. Keep all 1169–73 gates.
+
+1173–75 · Matched control and marker/editor batch recorded. Pilot 2953 retained. No approval, training or adoption. Keep all review and live gates.
+
+1176 · Antioc II recapture. All outstanding work retained.
+
+1177 · Deadline log. Deployment still provisional. Maintain 2953 labels; no adoption.
+
+1178 · Added XR 244,250,258 escort fit comparison, two seats and squad sizes. Keep source exceptions separate from historical mixtures.
+1179–80 · Finished in scope: frozen next-seat audit, archive digests, historical model scoring where data exists. 2953 retained, 10 dynamic Pelucidar openings not pilot errors. No held-out rules data. No new training. Continuation1151 and review851 remain in force.
+
+1181 · First teleport boarding trial. Preserve all unresolved work per continuation1151, pilot 2953.
+
+1182 · Slot reporting and practice turn links. Keep all prior reviews and 2953 pilots.
+
+1183 · Removal regression corrected; test again as combined group. 2953 retained.
+
+1184 · P481 squadrons. Prior gaps retained incl 2953 pilot labels.
+
+1185 · Guidus trial formation, keep remaining tasks in continuation1151.
+1186 · Keep Kill the Hive flagged: 2 attempts per 16, no breaches in either sample. Next trace Solblade raid choices and movement. Retain all work in continuation1151, review851, historical flags and 2953 labels. No publish, adoption or new training.
+1187 · Hard Hive approaches and launch targeting. Retain all continuation1151 and review851 gates; 2953 frozen labels unchanged. No adoption, training or publication.
+1188 · Practice objective guards and raid trace. Retain outstanding priorities: all 211 mission/map/Hard reviews, tomb and faction fleet exceptions, campaign and command, unresolved C8/C9 follow-ups, balance flags, live gates, 2953 pilots, reviews before fresh search and learned controls; editor and Remastered last.
+1188 completed trace and both-seat objective guards. Keep Hive flagged, next resolve 16 launches without attackRun separately. See record903 and continuation1151. No approval.
+1189 · Trace replay done. 12 shot down, 4 unlabeled removals; retain Hive warning. 2953 label audit retained and continuation1151 queue unchanged.
+1190 · Done: accounted for all 44 Hard launches; same seed repeat, not new results. C8/C9 rechecked. Keep Hive flag and remaining queue per continuation1151. No live seats at last read, 2953 labels preserved.
+1191 · Antioc report. No scoring changes. Preserve review851, continuation1151 including live, source, balance and 2953 pilot labels. No signoff.
+1192 · Trace and Antioc report finished within scope. delivery167 uses configured achievements and simulates stale local medals. No live claim. Continue remaining scenario/terrain, fleet/faction rules, editor, multiplayer recovery and physical phone checks per continuation1151. Keep labels, ordered experiments, old flags and existing source requests.
+1193 · Replay guards. Preserve actual device split issue until reproduced; no real clients. All 1192 gates retained.
+1193 · Replay return test covers low/main, assault and ordinary orbit. No training or releases. Keep 1192 and earlier gates, source dependencies as listed with review851 and 2953 frozen labels.
+1194 · Cadia minimum audit done; historical balance, rules review, fleet, editor, live and archive gates unchanged. 2953 preserved, keep 1193 queue.
+1195 · P-481 per hull delivery comparison. No clearance from current draft values. Continue 1194 gates per continuation1151.
+1196 · Practice split order protection. Keep historical, live, faction, source, 2953 pilot, controls and ruleset gates per continuation1151.
+1197 · Pirate base boundary audit. Continue unresolved reviews, 2953 pilot labels, mission balance, fleet and source exceptions, live gates and Remastered per continuation1151. No training, adoption or release.
+1198 · P481 sketch correction. Carry all 1197 gates incl 2953 labels and reviews per continuation1151.
+1199 · Wider regression done in scope. Preserve 1198 handoff; 211 unapproved, 6 empty sketch records, no live seats. No new policy, training or publish.
+1200 · Completed empty sketch triage (map1200). Preserve all 1199 gates including 2953 labels.
+1201 · Added close1201 widened comparison, keep all 1200 gates. No weights change. 2953 pilot labels retained. Unverified live recovery and trophy delivery not inferred from queue simulation.
+1201 retry done: reference roster inventory and both seats passed, 336 records. Retain mission and ledger reviews, 2953 and search controls after review, physical live gates, editor and Remastered.
+1202 · Required ship removal protection. Keep 1201 queue and approval gates incl 2953 labels.
+1203 · Convoy results audit and right-edge conflict notice. Prior gates incl 2953 labels in continuation1151. No release.
+1204 · Salvo link guards. Continue 1203 gates incl pilot 2953, no release. No physical evidence inferred from simulated duel seats.
+1205 · Eldar exit window trial. Keep all 1204 gates including historical fleet, mission and live checks, 2953 pilot labels and comparisons after review. No publication.
+1206 · Two Hard convoy objectives. Earlier gates per continuation1151 kept incl 2953 labels. No release.
+1206 · Complete Hard convoy targeting draft and bounded comparison. Keep both flags. Retain 2953 pilots, no new training, adoption or publication. Continuation1151 carries remaining source, mission, campaign, live and editor/ruleset gates.
+1207 · Core comparison repeated separately on epoch 187, no fan snapshots or training. Prior controls retained, no adoption. Review gate for search and learned remains.
+1208 · Belis relief identity. Retain all 1206 handoff gates and 2953 pilots. Core1207 was epoch 187.
+1209 · Old register triage. Preserve 1208 review and live gates, all 2953 labels and prior controls.
+1210 · Corrected historical register for Imperial matches; remaining source, fleet, duel, campaign and editor gates retained. No new roster additions. Preserve continuation1151 queue, 2953 labels, no adoption.
+1211–12 · 17 old-register candidates mapped, static prices only. 16 Slot pre/post saves and replenishment cases passed in linked batch. Retain 1210 queue and 2,953 pilot labels. No approval, adoption or release.
+1213 · Epoch 188 Normal control 20/20 matched, no policy evidence. Mortalis Iron Thorn 300 +20 confirmed XR Xenos L123. Earlier review list retained; no release.
+1214 · Slot practice save contact consistency. Retain 1213 status; all 211 draft gates, prior balance and review queue including pilot labels.
+1214 · New matched controls completed, see record903. No change to 2953 labels, no search or learned training or adoption. Retain unresolved source, review, live, editor and ruleset work.
+1215 · 76 old-register prices mapped (59 + 17, not approvals). 522 regular heavy transport allocations. Keep source-specific convoy exceptions, all earlier flags, 2,953 pilot labels and open review, live, editor and ruleset queue.
+1216 · Both Slot missions offer free Sword placement. Keep 1215 queue, all provisional rulings, labels and live gates.
+1218 · Multiplayer #6 before balance #8. Fresh log isolation, matching activation on double resume and correct Quick Play/Join prompt. Physical disconnect and real account results unverified. Keep campaign, mission and faction review, all flags, 2953 labels, editor and rulesets.
+1219 · Creator requests game update once multiplayer (#6) finished. Not before. Keep real reconnection, friend/party privacy, Quick Play, results and Elo verification, release isolation and other retained tasks incl pilot labels. Simulated pair locked both phases. Not live sign-off.
+1221 · Tomb manual launch frontage. Other gates per 1219, multiplayer #6 conditional release. No remaster, fan, search or learned clearance.
+1221 · See continuation1221 for retained work. Simulated phone launched tomb craft from a chosen offset. Hosted public draw 146:146. No release before multiplayer completion.
+1222–23 · Editor and party visibility simulations passed. Multiplayer update requested on completion, not live yet. Need two actual friends in party, one real interrupted session. See continuation1221 for retained tasks and review gates; all 2953 labels kept.
+1224–25 · Manual tomb frontage input and independent lightning point. Preserve multiplayer-first release condition, all 211 review holds, 2953 labels, search and ruleset gates, and flags in continuation1221.
+1226 · Guarded Belis betrayal against unrelated namesakes. All earlier reviews, live gates and pilot labels retained. Release only after verified multiplayer. See continuation1221.
+1227 · Double simulated resume through 127:100. Task #6 above #8; update awaits actual interrupted party duel. Keep 1226, continuation1221 and review851. No draft release or policy adoption.
+1228 · 94 offline command, sequential Cadia removal and reserve cases passed with joint1228 (including retention). All 2,953 frozen pilot labels held. No release, no completed live verification, no new source approvals. Current 76 candidate matches + prior control results, #6 before #8, C9 over C8, balance flags, campaign and mission reviews, crew skill and source blockers, later evaluation/editor/ruleset work retained per continuation1221.
+1229 · Both seats Light and Darkness disposition report. Earlier 1228 phone simulation: first patrol escort removed, last escort and last Solblade retained. Current releases await real interrupted private duel and account results. Preserve all previous work per continuation1221, retention and C9, 211 review gates and balance flags.
+1230 · Release isolation on practice restore. 1229 joint1228 passed including 24 Ry’zon cases and 2953 pilot labels; simulated results 2 lost 4 hostage. Keep multiplayer before balance and conditional publication. Live, missing originals, Claude review, fleet/campaign and remaining exceptions, balance flags and 211 drafts, frozen pilots, search/learned and editor/ruleset priorities remain per continuation1221.
+1231 · Marker shots share manual tomb selection. 1230 retained with prior review, live gate, pilot labels and later editor and ruleset tasks.
+1233 · Campaign draft parent restore guard. 1232 offline campaign batch passed. Preserve continuation1230, conditional publication on completed multiplayer, all 211 fan holds, unresolved source and review gates, historical flags, 2,953 pilot labels and later editor/ruleset work.
+1234 · Slot jump cleanup epoch 189. Keep 188 comparison historical. No pilot changes, training, approval or publication. Retain continuation1230, multiplayer release gate, all mission and roster flags, editor and rulesets last.
+1235–36 · Epoch 189 narrow fresh equal controls and registry batch recorded. Preserve 2,953 labels. Task 6 awaits private live reconnect, update remains conditional. Retain all work and source / review dependencies in continuation1230.
+1237 · Broader 189 controls reported in record903. Retain 2,953 labels, no adoption. Live multiplayer update still conditional and all review dependencies in continuation1230 stand.
+1238 · P-481 save validation. Retain 1237 and continuation1230 incl all 2953 labels, unresolved release and source gates. No publication.
+1239 · Base Sharp vs saved Hard distinction documented; earlier unweighted runs not evidence for the saved weights. Preserve 2953 pilots and previous work per continuation1230, no adoption or release before multiplayer.
+1240 · C10 epoch 190 supersedes 189. Prior historical controls retained, no cross-version pooling. 2953 pilot labels remain frozen. Keep continuation1230 and all gates, especially real interrupted private duel before publication.
+1241 · C10 batch passed offline. No release before verified multiplayer. Keep all historical 189 controls separate and all open gates per continuation1230; all 2,953 pilots remain frozen.
+1242 · C11 contact choice, epoch 191. Keep continuation1230 incl 2953 labels, historical flags, training and review gates. Real pair in main v1348 is not a trial of updated multiplayer. No publication.
+1243 · Scenario before fleet for new duels. Mercury still single-lance title in build; live 1348 predates it. Retain continuation1230, C10/11, 2953 pilots and conditional release after live reconnect. Drafts1240 excluded across rules change.
+1245 · See priority1245 for merged remaining review, all pilot and release gates, after changes 1242/43. No scenario approval, publication or training.
+1246 · Slot relay losses match printed replacement behavior in simulation. Retain priority1245 and continuation1230 for all earlier work, live publication gate, sources, training and 2953 pilots.
+1247 · Host lobby return and player-only wait. Keep 1245 queue and live private interruption gate before publishing. Labels retained.
+1249 · Selector scoped, editor Exit. Longer simulated host 14.5s alone, close and rehost passed. Epoch 191 core1248 50/61.3%, saved weights matched1248 53.8% both, same starts not independent. Keep priority1245 incl all 2953 labels, sources, flags, live private gate. No adoption or publication.
+1250 · DONE scoped library/return and Exit/Esc to main menu in build. Offline combined1241 passed; physical multiplayer and release still gated. See continuation1230.
+1251–53 · Combined close1252 passed incl 30 Tomb origins, 4 Belis betrayal patrols, 12 Slot rejects. Retain all priority1245 gates and 2953 pilot labels. Create Map consolidated; two simulated players voted in one custom rock. Duel hazard simplification needs review. Live test in build outstanding.
+1256 · 29 offline checks passed in finish1256 including practice validation, mission registry and sampled command, faction, C9, campaign and damage exceptions, 211 rectangle bounds. All older flags and 2,953 pilot labels retained. Human network interruption and delivery unresolved; do not publish before live private test. Preserve remaining priority1245 including rulesets after source review.
+1257–60 · source1260 consolidated review. DONE 42 exception scripts, 80 editor fixtures, saved public-host map simulated finish and fresh 20 mirrored core pairs per control. No rules or training approval. No publication. Retain all live and source dependencies and prior tasks.
+1261 · Public title screenshot matches 1348, not current desktop build with revised Mercury and Learn. Retain source1260, decisions1260 and priority1245 in full (C8–11, register exceptions, missions, maps, Hard flags, campaigns and provisional rulings; 211 private drafts). Release gated on two real players in build through party, interruption, recovery, finish and ratings. Separate human device damage, campaign restart, stalls, replay and trophy receipt checks. Preserve all 2953 frozen pilots; full controls, search and learned comparisons after review, no adoption. Practice validation before Remastered books and switchable rulesets last.
+1262 · Creator requests public push now, superseding the 1261 release wait only. Keep all tasks above. 81 editor cases passed including ten slots with one malformed, delete and cold reopen; combined1261 incl frozen retention passed. Live interruption and rating result still need real players.
+1263 · v3889 published on request. Create Map sizing subsequent build: 100 diameter and 72 field round trips passed offline. Keep prior queue 1261/62 including 2,953 pilots, gates and real interrupted duel.
+1264 · Direct scenario choices and lesson 6 sequencing in build. Keep 1263 and earlier tasks including pilots and real reconnect.
+1265 · Lesson 7 single order. Keep remaining queue 1264 including frozen pilots. No republish.
+1266 · Finished in build: Come to New Heading defaults to second turn when available. Earlier queue including pilots retained.
+1267 · Lesson 9 short VP fight in build. Keep 1266 queue including frozen pilots.
+1268 · Multiplayer order default: alternating. Retain prior tasks including pilot labels and real reconnect.
+1269 · Clear stale duel overlays on return to lobby. Previous queue including pilots retained.
+1270 · Scenario-first and combined fleet library in build. Other scenarios and caps not supported yet. Keep earlier queue including pilot labels.
+1271 · Added Cruiser Clash, four-cruiser muster, damage scoring, touch hull pickers. Retain wider fleet/scenario work, live recovery, pilot labels.
+1272 · Shared creator feedback and repair plan: audit/creator-feedback1272.md. Log objections before fixes, keep unresolved rows for Claude.
+1273 · M1/2/4/7 chart filtering, direct setup options, excluded save reasons, resume guards, phone layout. Keep 1272 queue incl 2953 pilots, broader factions, live service checks.
+1274 · Search and in-room party selection in build. Retain 1273 queue including live invites and 2953 pilots. Claude changed Slot contacts, review prior fixtures before next mission batch.
+1275 · Reduce repeated HUD work. Keep preceding queue and 2,953 pilot labels. Physical phone performance not verified.
+1275b · Result Exit and Replay split; archive score labels. Live interruption, phone performance and previous tasks including pilots retained.
+1276 · Implemented Cruiser Clash planet exclusion, both seats, epoch 194. Preserve pilot labels and existing queue. No release.

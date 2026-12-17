@@ -13,8 +13,9 @@
  ],
  "map": [
   "a 0 0 20 120 Chaos",
-  "h 20 60 100 60",
-  "p 125 60 Valeis"
+  "c 125 60 22 Standby",
+  "p 125 60 Valeis",
+  "h 20 60 100 60"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -50,7 +51,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "821 · provisional standby and edge readings, see audit/savi-guesses.md"
  ],
  "code_rules": [
   "folio619"

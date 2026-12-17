@@ -13,7 +13,12 @@
  ],
  "map": [
   "a 0 0 180 20 A",
-  "b 0 100 180 20 B"
+  "b 0 100 180 20 B",
+  "o 90 60 Lab",
+  "o 75 60 I",
+  "o 105 60 II",
+  "o 90 45 III",
+  "o 90 75 IV"
  ],
  "illustrationOnly": false,
  "stated": [
@@ -50,7 +55,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "779 · B5 p14: centre platform and compass patrols, fixed organizer terrain layout with moon. Four groups of three Sword profiles, no roster cost. Activate per group; close up to 25cm within 30cm radius, turn freely. One contact prompt per side at end phase; stay locked on draw/win, crew barred after loss; first opposing win resets codes. Margin = locks, station boarding only. Final hit earns pirate BP added to pack BP. Review arcs, patrol overlap, automated boarding, priority of simultaneous contacts, indirect kills, clock and team 2 interactions."
  ],
  "code_rules": [
   "folio619"

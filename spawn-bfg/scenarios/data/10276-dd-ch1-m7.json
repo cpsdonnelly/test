@@ -12,9 +12,10 @@
   120
  ],
  "map": [
-  "l 0 0 180 Necron_entry",
+  "l 0 0 180 Sunward",
   "o 60 60 Wing",
-  "h 62 60 84 60"
+  "h 62 60 84 60",
+  "h 136 1 125 18"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -42,7 +43,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "820 · provisional: Either long edge may be sunward. 7cm abreast inferred. Player chooses Ry’zon slot; AI centre. Entry arrow illustrates one approach, not a required point."
  ],
  "code_rules": [
   "folio619"

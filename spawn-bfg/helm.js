@@ -56,7 +56,7 @@ export function newBearing(s,r,tap,make){
  const first=can?piv:Math.max(piv,r.min),mid=can?Math.max(piv,r.min-first):0;
  const length=cap(tap?Math.round((first+Math.hypot(a-first,b))*10)/10:r.max,first+mid,r.max);
  const d=[first,mid,length-first-mid],turns=[ang,0];
- const H={double:true,exact:true,locked:true,s,edit:0,lengths:d,angles:turns,r,limit,can};
+ const H={double:true,exact:true,locked:true,s,edit:can?1:0,lengths:d,angles:turns,r,limit,can};
  H.refresh=()=>{
    let yaw=s.yaw;const pts=[[s.x,s.z]],yaws=[];
    for(let j=0;j<3;j++){

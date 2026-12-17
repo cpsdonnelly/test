@@ -12,7 +12,11 @@
   120
  ],
  "map": [
-  "p 90 15 Planet"
+  "b 0 0 180 15 Swarm",
+  "p 90 105 Planet",
+  "c 90 105 20 Gas",
+  "c 90 105 25 Gas",
+  "a 55 70 70 20 Solblade"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -30,7 +34,7 @@
    ]
   }
  ],
- "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image. Draft 1044: Bottom world; no bonus defences. Count each ship once on finishing a move at the template, even if later lost. 750/750/500, 4+ then repeated 3+, score partial as draw.",
  "sourceRules": {
   "Forces": "- Solblade: up to three Solblade forces of 250 points each (750 points in total).\n- Tyranid: a fleet of 2,000 points, including at least one Hiveship, arriving in three waves.",
   "Battlezone and set-up": "- Primary Biosphere. A medium planet 15cm from a long table edge, with a 5cm thick gas ring at 10cm from the planet's edge. Other celestial phenomena per the rulebook or by agreement.\n- The Solblades are placed facing any direction, no further than 30cm from the planet's edge.\n- The Tyranid player deploys 750 points anywhere along the opposing table edge, up to 15cm onto the table.\n- Diagram: the planet is near the bottom long table edge; a 15cm arrow at the top long table edge labelled \"Tyranid fleet\" marks the Tyranid deployment depth. No table dimensions printed.",
@@ -49,10 +53,12 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1044 · private XR preset and deployment; Bottom world; no bonus defences. Count each ship once on finishing a move at the template, even if later lost. 750/750/500, 4+ then repeated 3+, score partial as draw."
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "Private draft · 1093–94,1103 · independent Swords, mixed option, damage control and drifting escorts · see review851 and savi-guesses"
  ],
  "objectives": [],
  "family": "602",

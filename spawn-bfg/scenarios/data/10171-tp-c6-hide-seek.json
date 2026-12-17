@@ -14,7 +14,17 @@
  "map": [
   "a 0 0 180 20 A",
   "b 0 100 180 20 B",
-  "o 90 60 Anomaly"
+  "p 80 80 Moon",
+  "o 90 60 Anomaly",
+  "o 30 40 Rock",
+  "o 60 80 Rock",
+  "o 106 40 Rock",
+  "o 130 80 Rock",
+  "o 160 50 Rock",
+  "o 20 80 Gas",
+  "o 60 40 Gas",
+  "o 120 30 Gas",
+  "o 160 80 Gas"
  ],
  "illustrationOnly": false,
  "stated": [

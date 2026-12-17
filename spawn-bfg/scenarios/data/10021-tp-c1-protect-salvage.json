@@ -14,7 +14,14 @@
  "map": [
   "a 0 0 180 20 A",
   "b 0 100 180 20 B",
-  "p 90 60 World"
+  "p 90 60 Moon",
+  "o 62 60 Rift",
+  "o 38 30 Rock",
+  "o 142 90 Rock",
+  "o 111 28 Rock",
+  "o 70 92 Gas",
+  "o 146 54 Gas",
+  "o 34 66 Gas"
  ],
  "illustrationOnly": false,
  "stated": [

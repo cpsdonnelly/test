@@ -1,0 +1,254 @@
+# Specialist coverage · 17 Dec
+Direct hooks only. Shared handlers and sheet-number branches require manual review. Missing direct hook ≠ missing behaviour. No approvals.
+- 10001 Fleet Engagement · check shared Hard · 0 map rows · 
+- 10002 Fleet Engagement Variant · check shared Hard · 0 map rows · Both fleets score victory points as normal. A player must score more than 10% of the game size in points more than the oppone
+- 10021 C1 Protect the Salvage · direct Hard · 10 map rows · Primary: standard victory conditions, flagship worth double VP. Secondary: transports still alive, more than the opponent 5 p
+- 10025 B2 Supply Run · check shared Hard · 3 map rows · Standard victory points plus the gravity well bonus. Secondary objectives as listed above.
+- 10029 A1 Manna from the Heaven · check shared Hard · 3 map rows · Standard victory points plus the gravity well bonus. Secondary objective results (Full or Partial) are as listed above; the p
+- 10053 Tearing the Flanks · check shared Hard · 12 map rows · Standard victory points for ships crippled or destroyed.
+- 10061 C4 Neutron Star · direct Hard · 26 map rows · Primary: standard victory conditions (the Mysterious Wreck is worth 450 VP). Secondary (Miscellaneous): First Blood 1 point; 
+- 10069 Death and Glory! · review by sheet · 3 map rows · Victory points as normally awarded.
+- 10073 The Fall of Great Armada · direct Hard · 4 map rows · Victory points as normal. In addition the player gains points equal to 50% (10% if crippled) of the ship's value for every Im
+- 10077 Into Darkness · review by sheet · 2 map rows · - Tau Victory: both Tau ships survive and L'ikei prevents Nua'ta destroying the colony.
+- Dark Eldar Victory: both Tau ships 
+- 10085 The Battle of the Cold Passage · direct Hard · 1 map rows · PDF 17: Imperials win if Soul of Hate is destroyed. Chaos wins if she successfully enters the warp. On entry the Imperial pla
+- 10093 Titan Clash · review by sheet · 2 map rows · Standard victory points for ships crippled or destroyed (plus the optional 200VP above).
+- 10101 Chapter Three, Nightmares · direct Hard · 5 map rows · If any Tau vessel or the Eldar vessel is destroyed, the game is lost to them. If all Tyranids are destroyed, it is a Tau vict
+- 10102 B3 An Unexpected Encounter · check shared Hard · 9 map rows · 
+- 10103 C2 Brace for Impact · direct Hard · 24 map rows · 
+- 10111 Chapter Four, Spirit Within, Spirit Without · check shared Hard · 0 map rows · If the Tau vessel is destroyed the game is lost to them. If all Orks are destroyed it is a major Tau victory.
+- 10131 Minor Engagement · review by sheet · 2 map rows · Both fleets score victory points as normal; the higher total wins.
+- 10136 Chapter One, Into the Claw · check shared Hard · 0 map rows · - If any Tau vessel is destroyed, the game is lost to them.
+- All Tau vessels disengaged: a losing draw if more than 50% of t
+- 10141 A2 The Road to Hell · check shared Hard · 3 map rows · 
+- 10146 A6 The Black Hole · check shared Hard · 3 map rows · 
+- 10151 The Black Hole · review by sheet · 3 map rows · Standard Victory Points. Bonus Battle Points: +4 none of your ships fell into the Black Hole by game end; +2 a capital ship o
+- 10171 C6 Hide n' Seek · direct Hard · 13 map rows · Primary: standard victory conditions. Secondary (Auxiliary Fleet): survives the game 1 point; caused First Blood 1 point; com
+- 10201 The Eldar Enter the War · review by sheet · 4 map rows · No scenario victory conditions are printed. Campaign result: if Chaos wins, no change to the campaign; if the Eldar win, the 
+- 10202 Escalating Engagement · review by sheet · 5 map rows · 
+- 10206 Escalation · review by sheet · 4 map rows · No scenario victory conditions are printed. Campaign result: the side that loses this game will be unable to field any Battle
+- 10211 The Elaysion Crusade (campaign frame) · review by sheet · 0 map rows · 
+- 10216 The Belis Corona Mini-Campaign · review by sheet · 0 map rows · Not stated on this page.
+- 10231 Ahriman's Arrival · review by sheet · 4 map rows · Imperial forces get 75% of the Victory points for crippling Chaos vessels, rather than the normal 25%. Chaos forces get no po
+- 10236 The Battle of Numitor · review by sheet · 1 map rows · Standard victory points. The side that scores the most wins.
+- 10241 Corribra: Mission III, Saving the Thebes · direct Hard · 4 map rows · - Imperials destroy the entire Ork fleet: Imperial victory. If they also save the Thebes, the Gork's Pay will soon be destroy
+- 10246 Patrol War · review by sheet · 4 map rows · Both fleets score Victory Points as normal; the highest total at the end of the battle wins.
+- 10256 A3 The Influence of Space Power · check shared Hard · 2 map rows · Standard victory points, with destroyed ships worth double. Secondary objectives: Redemption of Honor, Pyrrhic Avoidance, Ven
+- 10261 Recon in Force · review by sheet · 2 map rows · Normal victory points; the higher total wins.
+- 10266 An Unexpected Encounter · review by sheet · 3 map rows · Standard Victory Points. Bonus Battle Points: +4 one or more Footholds at game end; +2 Admiral alive and his ship not disenga
+- 10276 Chapter Seven, Mission Seven · direct Hard · 0 map rows · Endtime: All 5 Protectors must survive and eliminate all Necron vessels.
+- 10416 Deadline (BFG half) · review by sheet · 0 map rows · Standard Victory Points (rulebook p. 66).
+- 10501 Chapter Eight, Mission Eight (The Art of Command pt.1) · check shared Hard · 8 map rows · Endtime: Standard Victory Conditions Apply.
+- 10506 Starblade V: Tragedy Within the Heart · direct Hard · 6 map rows · The battle lasts until either fleet is destroyed or disengaged. The Spirit of Arina must survive.
+- 10511 Starblade II: Veil of Sorrow · direct Hard · 5 map rows · Standard victory conditions apply.
+- 10516 Chapter One, Mission One (When it all Comes Back) · check shared Hard · 0 map rows · Endtime: Both Ry'zon and L'ikei must survive and destroy both Lar'shi class vessels.
+- 10526 The Liberation of Phillipa II · review by sheet · 8 map rows · No scenario victory conditions are printed. Campaign result: the fleet that wins gains victory for the entire campaign.
+- 20006 Another Day, Another Plan · review by sheet · 2 map rows · - Tau: Ly'tan and Sheva's must survive.
+- Eldar: destroy all Tau vessels.
+- 20101 Surprise at Lachlon II · review by sheet · 7 map rows · Chaos wins automatically if the Legatus Stygies is destroyed. Imperial wins automatically if the Legatus Stygies docks (base 
+- 20106 The Trap · review by sheet · 3 map rows · Standard victory points for ships and orbital defences crippled or destroyed.
+- 20111 Chapter Five, Rising Shadow · direct Hard · 12 map rows · If any Tau vessel is destroyed the game is lost to them. If all Tyranids are destroyed it is a major Tau victory.
+- 20116 Special Surprise Attack Scenario (Limante) · review by sheet · 7 map rows · Not stated. The narrative says the historical outcome was an Imperial retreat with the loss of both cruisers.
+- 20201 The Bait · review by sheet · 4 map rows · 
+- 20206 The Baiting Violator (The Bait) · review by sheet · 4 map rows · No scenario victory conditions are printed. Campaign result: the winning side, Imperial or Chaos, gains an extra 200 points t
+- 20301 Ambush (Book of Nemesis version) · review by sheet · 4 map rows · Both sides score victory points as normal; the fleet with the highest victory points total at the end of the battle wins.
+- 30002 Torpedo Run · review by sheet · 2 map rows · - Lone warship leaves the opposite edge without being crippled: Decisive victory for it.
+- Lone warship crippled but still es
+- 30003 The Longest Travel · review by sheet · 1 map rows · - Fynd'yon leaves by the opposite short table edge non-crippled: Tau win.
+- Fynd'yon leaves by the opposite edge crippled: El
+- 30006 Blockade Run · review by sheet · 4 map rows · 
+- 30011 Breakthrough · review by sheet · 2 map rows · Normal Victory Points plus:
+- Convoy Runner: +50 Victory Points for each cruiser, each squadron of escorts whose surviving mo
+- 30016 Evacuation · review by sheet · 3 map rows · Victory points as normal for crippled or destroyed ships. In addition, the points value of each transport that leaves by the 
+- 30026 Unknown Weapons · review by sheet · 1 map rows · - Tyranids win if they achieve their objective (destroying a Tau carrier, with the killer disengaging).
+- If not, and the Tau
+- 30031 Crossfire · review by sheet · 1 map rows · - Kor'el Tas'ka: escapes from the Tau entry zone.
+- Tau ECF: destroys the Ork fleet.
+- Ork: destroys the Tau ECF fleet.
+- 30036 The Hammer Needs an Anvil · review by sheet · 2 map rows · - Crowe wins if he captures Premar Lart.
+- Premar Lart wins if he escapes from the opposing table edge or destroys the Damnat
+- 30101 Fannon's Patrol · review by sheet · 5 map rows · Standard Victory Points; only destroyed and crippled vessels count; escaped vessels count for neither side.
+- 30102 Chapter Two, Mission Two (Awakening in the Labyrinth) · direct Hard · 0 map rows · Endtime: One Castellan needs to escape from a table edge.
+- 30103 Starblade I: Dark Crescent Moon · direct Hard · 13 map rows · Eldar win when the Eldar ships exit the short table edge opposite their start; the Orks win if the Spirit of Arina is destroy
+- 30104 Starblade VII: A Prophecy Untold · direct Hard · 7 map rows · The Eldar vessels under Eriel's command must fly off the escape short table edge; they may not disengage any other way.
+- 30106 Chapter Nine, Sub-Mission Nine (Garit's escape) · check shared Hard · 0 map rows · Endtime: The shuttle with Garit must reach the asteroid field intact.
+- 30116 The Port Maw Blockade · review by sheet · 1 map rows · By the table above; only mines launched in the "Area to be mined" count.
+- 30201 Let them burn! (Solblades, scenario two) · review by sheet · 3 map rows · - Tyranid wins if it escapes the shockwave with at least 50% of its fleet value.
+- Solblade wins if it prevents this.
+- 30202 Cadian Line · review by sheet · 2 map rows · - 75-100% of the Chaos ships escape: Chaos major victory.
+- 50-74% (rounding down): Chaos minor victory.
+- 25-49%: Imperial m
+- 30501 The Blockade (Blockade Run) · review by sheet · 4 map rows · No scenario victory conditions are printed. Campaign result: if the Imperials win, they may include another 100 points in The
+- 30502 Chapter Six, Mission Six (Distant Darkness) · check shared Hard · 0 map rows · Endtime: All 5 Protectors must escape from the short table edge opposite the dockyard.
+- 30506 Corribra: Mission I, First Blood · review by sheet · 4 map rows · The fleet that has ships still on the table when the game ends is the winner. The result decides the points for Mission II (5
+- 30511 Battle 2: Evacuation of Guidus Prime (Elaysion) · review by sheet · 0 map rows · 
+- 40002 The Gauntlet · check shared Hard · 5 map rows · The Imperial player must exit at least three Transport ships from the opposite short table edge to claim a victory; any less 
+- 40003 Raid First Scenario: Ork raiders vs Imperial convoy · check shared Hard · 6 map rows · Ork mission: attack and destroy all cargo ships. The Imperial player gets double VPs for each cargo ship leaving the opposite
+- 40004 Raiders · review by sheet · 1 map rows · 
+- 40005 Down the 'Slot' (First Scenario of the Black Star Express set) · review by sheet · 3 map rows · Normal victory points per ship plus 25 per Iconoclast. The Renegade objective is to get the Iconoclast transports across the 
+- 40006 Convoy · review by sheet · 5 map rows · 
+- 40007 Privateer Scenario I: The Wolf Packs · check shared Hard · 4 map rows · Not normal VPs. Attacker earns each destroyed transport's cargo cost; defender earns each transport's cost for leaving via th
+- 40008 Privateer Scenario II: Tau Space, Tau Trade · check shared Hard · 3 map rows · Defenders cannot disengage. Defender scores the cost of each ship leaving via the short edge opposite the sunward edge; attac
+- 40011 Light and Darkness · check shared Hard · 4 map rows · - Tau: eliminate all enemy forces before any freighter leaves the area (objective given at 45cm).
+- Imperial Navy: escape fre
+- 40016 Stolen Goods · check shared Hard · 1 map rows · - Tau: board the transports with the Castellans; victory on finding the correct one.
+- Rogue Trader: escape with the stolen g
+- 40021 Imperial Counter-Strike · review by sheet · 4 map rows · VPs as normal, except cargo ships are 50 points each to whoever owns one at the end of the game. The Renegade player may try 
+- 40101 Falling Down · review by sheet · 3 map rows · VPs as normal, except Nua'ta's Emissary counts double if it is hulked in a boarding action.
+- 40102 Chapter Four, Mission Four (To find the Light) · direct Hard · 4 map rows · Endtime: At least two Tau transports must escape from any table edge.
+- 40111 Convoy Run Variants (with Eldar rules and variant convoy ships) · review by sheet · 5 map rows · Eldar convoy (percentage of transports exiting): 75% or more, Eldar Convoy Win; 66% to 74%, Eldar Convoy Marginal Win; 50% to
+- 40116 The Engagement at Norduun · review by sheet · 1 map rows · - The Imperial fleet scores victory points as normal. Chaos transports count as 50 points each. A disengaged Grand Cruiser co
+- 40121 Space Hulk Convoy · review by sheet · 2 map rows · - The Imperial fleet wins if the Space Hulk gets off the opposite table edge.
+- If the Space Hulk has taken over 15 points of
+- 40126 Execution Hour · review by sheet · 1 map rows · By the table above, cross-referencing the number of transports that escape with the state of Belatis and the Planet Killer.
+- 40131 Chapter Seven, Sub-Mission Seven (The Lost Tale) · check shared Hard · 0 map rows · Endtime: The shuttle with Ly'tan must reach the asteroid field intact.
+- 40201 Treasure Fleet · review by sheet · 1 map rows · - The attackers score one point for each transport under their control at the end of the game.
+- The defenders score one poin
+- 40202 Commerce Raiders · review by sheet · 3 map rows · - Each transport destroyed by the attacker: 100 victory points (plus any points spent upgrading the transport).
+- Each transp
+- 40206 Convoy Battle · review by sheet · 2 map rows · Percentage of surviving transport capacity points: 0% annihilated (attacker complete victory); 30% attackers victorious, not 
+- 50002 Star Fort Assault · review by sheet · 1 map rows · Both fleets score Victory Points as normal; the highest total wins. A destroyed enemy quadrant is worth 200 Victory Points, a
+- 50011 Darkening Technology Raid · review by sheet · 2 map rows · The attacker must exit along the short table edge opposite the one it entered by. 50 points per destroyed cargo ship, normal 
+- 50021 Pirate Raid scenario table (Wolf Packs) · review by sheet · 0 map rows · Per the scenario rolled.
+- 50026 Raiders (new scenario, Magazine 1) · review by sheet · 6 map rows · - Standard victory points for destroying and crippling ships. The hunter gets no VPs for raider ships that disengage.
+- Hunte
+- 50036 Defensive Ring · review by sheet · 3 map rows · Standard Victory Points (rulebook p. 66) with these changes:
+- Attackers get double points for destroying the Refuelling Stat
+- 50041 Scavengers Assemble · review by sheet · 1 map rows · Highest total victory points wins. VPs are scored as normal, plus the token VPs.
+- 50046 The Solar Collectors · review by sheet · 3 map rows · Victory Points. Diasporex gain 100 bonus VPs for every fully charged collector rescued off any table edge. If all collectors 
+- 50051 B4 Battle in the Derelict Base · check shared Hard · 2 map rows · Standard victory points. Each Defense Satellite destroyed is worth 200 VP to the destroyer. Secondary objectives as listed ab
+- 50101 Ork Twin Raids Two · review by sheet · 2 map rows · All planetary installations and ships have victory points equal to points cost. If the Orks fail to destroy any installation,
+- 50102 Silent Strike · review by sheet · 1 map rows · - Tau: destroy at least 3 depots; also try to destroy as many Imperial Navy vessels as possible. If the Tau have any hulks on
+- 50103 The Haven (Eldar Haven, scenario two) · review by sheet · 3 map rows · - Searchers win if they destroy the Haven or force it to disengage.
+- The Eldar win a minor victory if they prevent this.
+- 50106 Ork Twin Raids One · review by sheet · 3 map rows · All planetary installations and ships have victory points equal to their points cost. If the Orks fail to destroy any planeta
+- 50111 Raid Second Scenario: Ork raiders vs Imperial orbital installation · review by sheet · 2 map rows · Ork mission: destroy the station behind the planet. Victory points awarded normally.
+- 50116 Defensive Ring · review by sheet · 8 map rows · 
+- 50202 They Come Only to Murder · review by sheet · 1 map rows · Both fleets score victory points as normal, the Dark Eldar also from raiding. The highest score at the end wins.
+- 50401 Battle 3: Liberation of Centris (Elaysion) · review by sheet · 0 map rows · 
+- 50406 Nest Raid · review by sheet · 4 map rows · - Winner is the player with the most eggs held by any ship at the end of the game.
+- Egg victory points: 200 per egg in the c
+- 50501 Pirates (new scenario, Magazine 1) · review by sheet · 0 map rows · - Imperial: destroy the pirate base or annihilate the pirate fleet.
+- Pirate: survive and accumulate over 50 Renown.
+- 50506 Starblade III: A Path of Shadows · direct Hard · 4 map rows · Assault boats from the Spirit of Arina can dock with the Space Station and retrieve the informant on a 4+, rolled in the end 
+- 60002 Ahbtospar's Folly (Solblades, scenario five) · review by sheet · 1 map rows · - The Solblade player must reach the planet with at least one ship. Success depends on how many points of the Solblade fleet 
+- 60003 The Master Node (Solblades, scenario one) · review by sheet · 1 map rows · - Solblade wins if the drop is a success; a major victory if the Tyranid fleet failed to reach the feeding threshold.
+- Tyran
+- 60004 Barrage · review by sheet · 1 map rows · - Tau: Reliquary Structure destroyed (from low orbit) and at least one capital ship survives to salvage destroyed Tau vessels
+- 60005 Scenario Two: Evacuation of Sy'Lklell · review by sheet · 3 map rows · As normal for planetary assaults (rulebook p.76). Defender gets 150 VPs per transport Merchant that disengages (75 if cripple
+- 60011 Scenario Four: Assault on Pra'yen · review by sheet · 2 map rows · As normal for Planetary Assaults (rulebook p.76).
+- 60016 The Race Is On (Space Marine variant of Planetary Assault) · review by sheet · 3 map rows · The side with the most assault points at the end of the battle, or the first to reach a predetermined total, wins.
+- 60026 Planetary Disease · review by sheet · 2 map rows · Most scenario-specific victory points wins. Other VPs are scored as normal, so the loser may have more VPs overall.
+- 60031 Planet Fall · review by sheet · 3 map rows · No normal VPs. The Imperial side gains 1 point at the end of the game for each ship at half hit points or above and 1 point f
+- 60101 Cerberus Scenario 4: Apotheosis · review by sheet · 4 map rows · At the end of each End Phase, compare assault points. If one player's score is eight points or more above the other's, that p
+- 60106 Planetary Assault · review by sheet · 7 map rows · 
+- 60201 Fall of Ar'Cianr · review by sheet · 3 map rows · Tau must achieve two of three objectives to win; one is a draw; otherwise he loses. Objectives: lose no Tau capital ship unti
+- 60202 Battle 3: Laurentix · review by sheet · 4 map rows · As normal for planetary assaults (rulebook p.76).
+- 60203 Do not falter! (Solblades, scenario six) · review by sheet · 1 map rows · The Solblade player should last as long as possible. For each 100 points of Tyranids reaching the planet, a planetary assault
+- 60206 Exterminatus · review by sheet · 3 map rows · 
+- 60211 Planetary Assault (Third Scenario of the Black Star Express set) · review by sheet · 4 map rows · - The Renegade objective is escape. Double victory points are earned for each rebel warship escaping off any table edge.
+- Im
+- 60216 Scenarios Involving Space Marines (five variant ideas) · review by sheet · 0 map rows · - Idea 2: most assault points at the end of the battle, or first to a predetermined total.
+- Idea 5: Space Marines score VPs 
+- 60501 Line of Gehenna · review by sheet · 3 map rows · If the Chaos Space Hulk enters low orbit, the Attacker wins. Otherwise the Defenders win.
+- 60502 Battle 2: Bairsten Prime · review by sheet · 2 map rows · As normal for planetary assaults (rulebook p.76).
+- 60503 Battle 4: Belis Corona · review by sheet · 2 map rows · As normal for planetary assaults (rulebook p.76). Plus: Star Fort destroyed +1 to the attacker, or +2 if boarded (only a Spac
+- 70001 Hunter Cadre · review by sheet · 1 map rows · Standard Victory Point rules.
+- 70011 A5 Scavenger Hunt · check shared Hard · 2 map rows · Standard victory points plus token values. Secondary objectives as listed above.
+- 70016 B5 Capture the Research Platform · check shared Hard · 2 map rows · Standard victory conditions. Capturing the platform gives the capturing player 400 VP. Secondary objective, pirate frigates d
+- 70101 Chapter Two, Supply and Demand · check shared Hard · 0 map rows · - If any Tau Hunter vessel is destroyed the game is lost to them.
+- The Hunters must get one ship into contact with a Tau Car
+- 70102 Who Goes There? · review by sheet · 1 map rows · Victory is achieved by the Imperials with the destruction of the Hulk.
+- 70103 Corribra: Mission IV, Destroy the Gork's Pay! · review by sheet · 3 map rows · - Gork's Pay destroyed: Imperial win; Leigh has fulfilled his orders.
+- Gork's Pay destroys or drives back the entire Imperia
+- 70106 Hunter, Prey · review by sheet · 6 map rows · Standard victory points for destroying or crippling ships, but the hunter gets no points for raider ships that disengage. The
+- 70111 Hunter-Prey · review by sheet · 7 map rows · - Tau: Kor'vre L'ikei escapes from the Tau table edge, or the Daedalus is destroyed.
+- Novamarines: the Daedalus makes at lea
+- 70116 Eliarenath's Gift · review by sheet · 4 map rows · Standard victory conditions, plus the sub plots above.
+- 70121 Space Wolf Scenario I: Wolf Hunt · review by sheet · 3 map rows · - Space Wolves win if they capture the traitor ship, or if either or both same-class ships have not entered by turn 2.
+- Impe
+- 70126 Space Wolf Scenario II: Hunter Hunted · review by sheet · 2 map rows · Space Wolves win automatically if the captured cruiser leaves by the table edge opposite its deployment zone. Otherwise the s
+- 70136 The Asteroids (Eldar Haven, scenario one) · review by sheet · 5 map rows · - The hunters' objective is to search every field (all six reveal the Haven). The Eldar win "big time" if they prevent this.
+
+- 70141 Antioc 2: Desperate Search · review by sheet · 3 map rows · Both sides gain Victory points for crippling or destroying enemy ships as normal. The experimental ship must escape via the t
+- 70206 The Battle of Callavell · review by sheet · 6 map rows · Normal victory points and sub-plot special rules.
+- 70211 Antioc 4: Carrier Clash · review by sheet · 2 map rows · Victory points as normal for crippled and destroyed ships. An additional 25% of the points value is awarded for every attack 
+- 70501 Antioc 1: Reconnaissance Run · review by sheet · 2 map rows · Victory points tallied normally for crippled and destroyed ships and as described in the Special Rules, plus:
+- Defenders Win
+- 70506 Battle 1: Reconnaissance Run of Antioc (Elaysion) · review by sheet · 0 map rows · 
+- 70511 Chapter Five, Mission Five (No Way Out) · check shared Hard · 0 map rows · Endtime: Nua'ta must get his Marauder within 10cm of the Merchant and pass a Leadership test (encrypted data packet transfer)
+- 80002 Cat and Mouse · review by sheet · 2 map rows · The Diasporex win if they survive until the start of turn 11 with any ship intact. If wiped out before then, the patrol wins.
+- 80026 Death and Glory 2: Rear Guard Action · review by sheet · 2 map rows · - Renegade mission: force all Imperial ships to retreat off any table edge. Imperial mission: force all Renegade ships to ret
+- 80031 Rath's Last Stand · review by sheet · 4 map rows · No victory points. All Imperial ships destroyed is a Tyranid victory. If one Imperial ship (not ordnance or disengaged ships)
+- 80101 Cerberus Scenario 3: Hold the Line · review by sheet · 1 map rows · - The defender scores VPs normally for destroying and/or crippling enemy vessels; no VPs for Holding the Field; VPs of destro
+- 80102 Gunnery Practice · review by sheet · 11 map rows · Win if the cruiser is on the table and undamaged at the end of turn 6 and at least one asteroid has been destroyed.
+- 80106 The Chart · review by sheet · 4 map rows · Standard Victory Points (rulebook p. 66). The Defender also receives bonus Victory Points equal to half the value of any of h
+- 80111 Battle 1: The Crown Belt · review by sheet · 3 map rows · Victory points as normal. Attackers also win if the station is destroyed; defenders also win if the attacking fleet is driven
+- 80116 Battle of Srinagar · review by sheet · 3 map rows · - Attacker: launch at least one planetary assault, then leave at one non-sunward edge with at least half of his capital ships
+- 80121 Port Maw · review by sheet · 2 map rows · Standard Victory Points (rulebook p. 66). Attacks against Port Maw do not count toward the outcome.
+- 80126 Cerberus Scenario 1: Into the Nebula · review by sheet · 4 map rows · - Attacker heroic victory: the Venturer exits by the defender's table edge, Secret Intelligence has not been carried out agai
+- 80201 The Siege · review by sheet · 1 map rows · The attacker's objective is to destroy the Primary Defence; the defender's objective is to stop him. No victory points or lev
+- 80206 Siege of Fularis · review by sheet · 3 map rows · - A fleet that disengages or is destroyed loses.
+- If a Blackstone is crippled the defender wins.
+- If the planet is destroye
+- 80211 Scenario Three: Pursuit at Resvar Six · review by sheet · 2 map rows · VPs for crippled and destroyed ships as normal, plus the renown modifiers above: Defender's Major Victory +2; Attacker's Vict
+- 80501 Battle Over Kotol (five-battle campaign) · review by sheet · 2 map rows · Victory points as normal for each battle. A defensive victory gives the defender defence points (B1 3, B2 3, B3 2, B4 1, B5 2
+- 80506 Antioc 3: Critical Intercept · review by sheet · 2 map rows · Victory points tallied normally, plus:
+- Defenders Win (+1 renown): the attack is routed and the Chaos fleet leaves with Atta
+- 80511 Shadow of the Comet · review by sheet · 5 map rows · The Attacker must make a successful boarding action on the Orbital Command Center and disengage at least one of his ships.
+- 80521 Death of the Governor · review by sheet · 2 map rows · - Attacker wins with a successful hit-and-run attack (4+ on a D6) on the Governor's palace.
+- Defender wins if the Governor i
+- 80526 Guns of Naravona · review by sheet · 3 map rows · The Attacker must destroy Naravona. By implication the Defender wins if the Attacker's fleet is destroyed or disengages.
+- 90001 Looting the Hulk: Race for the Hulk (Option A) · review by sheet · 1 map rows · VPs as normal plus 50 per piece of recovered tech (the ship carrying it must disengage or leave the table edge); D6 x 75 poin
+- 90002 Chance Encounter · review by sheet · 8 map rows · 
+- 90004 Diversions · review by sheet · 2 map rows · Crowe wins if he boards the Metis. If the Metis is destroyed he salvages it but loses time: a draw. If he does not succeed, h
+- 90006 Looting the Hulk: The Perimeter (Option B) · review by sheet · 2 map rows · Victory points are not used. Each side scores 1 point per crippled capital ship or escort squadron and 2 per destroyed capita
+- 90011 Capture the Hulk · review by sheet · 1 map rows · Capture the booty by boarding the Hulk with a capital ship and disengaging with that ship. Extra 500VP for escaping with the 
+- 90016 Retrieval · review by sheet · 1 map rows · 
+- 90021 Retrieval · review by sheet · 6 map rows · The fleet in possession of the artefact at the end of the game wins. If neither fleet has possession, the game is a draw.
+- 90026 Kill the Hive (Solblades, scenario three) · review by sheet · 2 map rows · The Solblade player must score a critical hit through a boarding action against the Hiveship, or kill the Hiveship through bo
+- 90031 The Fall of Hydra (Badab Mahlstrom Komplex 2) · review by sheet · 3 map rows · - Secessionists: 1 victory point per successfully executed orbital support; 1 per capital ship or escort squadron that diseng
+- 90036 Wrecks O'Plenty · review by sheet · 1 map rows · Standard Victory Points, plus 75 VP per Wreck salvaged. Bonus Battle Points: +4 salvage at least one of the three Wrecks full
+- 90041 C3 Wrecks O' Plenty · direct Hard · 31 map rows · 
+- 90046 B6 Retrieve the Salvage · check shared Hard · 3 map rows · Primary: retrieve more salvage than the opponent. Secondary: standard victory points; a margin under 150 VPs is a Draw. Outco
+- 90051 Capture the Station · review by sheet · 4 map rows · Standard Victory Points, plus 50 VP per data-core. Bonus Battle Points: +4 destroy at least one enemy ship in base contact wi
+- 90056 C5 Shepard Moon · direct Hard · 14 map rows · Primary: standard victory conditions, plus 345 VP for boarding and controlling the moon. Secondary (Shepard Moon): Controllin
+- 90061 Down the Slot, pt. 2: Through the Wrecking Yard! · review by sheet · 3 map rows · Captured ships count victory points as if destroyed for the capturing player. Destroyed Iconoclasts are worth an extra 25 vic
+- 90066 Choir of a Thousand Voices · review by sheet · 3 map rows · - Imperial major: Black Ship exits by the opposite short edge.
+- Imperial minor: Chaos desecrates the Black Ship but the Impe
+- 90101 A4 Battle on the Edge of the Warp · check shared Hard · 3 map rows · Standard victory points with no additions. Secondary objectives as listed above (Navigate the warp rift, Deplete the enemy's 
+- 90102 Chapter Six, Abandon All Hope · review by sheet · 8 map rows · If any Tau vessel is destroyed the game is lost to them. Nua'ta must deploy his mines within 15cm of the Kraken Group. At the
+- 90103 Chapter Nine, Mission Nine (Cruiser Clash) · check shared Hard · 1 map rows · Endtime: The Empire fleet must successfully board (thus win) three vessels of the Distant Darkness fleet, including two Capit
+- 90104 Starblade VI: Unravelling Visions · direct Hard · 4 map rows · The Eldar must make a successful hit-and-run attack (assault boats may also be used) on the Rogue Trader's cruiser to capture
+- 90105 B1 Sink the Bismark · check shared Hard · 3 map rows · Standard victory points, with the Bismark worth double VP if destroyed by the opposing player. Secondary objectives as listed
+- 90106 Incident at Kravertus II · review by sheet · 3 map rows · Add the points listed under Verbatim text and compare with the table: 0 or less Imperial major victory; 1 Imperial minor vict
+- 90113 The Road to Hell · review by sheet · 4 map rows · Standard Victory Points. Bonus Battle Points: +4 for deploying one or more Rift Stabilizers; +2 for completely destroying a c
+- 90117 The Defence of Macragge · review by sheet · 2 map rows · If all the Tyranid ships are dead at the end of the last turn, the Imperial player wins; otherwise a Tyranid victory. If the 
+- 90121 Starblade IX: Starblade · direct Hard · 2 map rows · Akaeris must defeat Barha'desh to fulfil his path.
+- 90125 Starblade VIII: Tears in Motion · direct Hard · 2 map rows · Akaeris must destroy all four Chaos Grand Cruisers.
+- 90129 Cerberus Scenario 2: Warp Space · review by sheet · 3 map rows · Victory points, except that no points are gained for Holding The Field. The winner gains an advantage in the next scenario.
+- 90133 Take the Stations! · review by sheet · 7 map rows · - Imperial Navy: secure the star system, with as much of the installation intact as possible. Once the orbiting stations are 
+- 90141 Brace for Impact · review by sheet · 2 map rows · Standard Victory Points. Bonus Battle Points: +4 if none of your ships suffered hull damage from contact with a Hurtling Aste
+- 90145 Asteroids? (Solblades, scenario four) · review by sheet · 1 map rows · The Tyranid goal is to hurl as many asteroids as possible past the Imperial defences in eight turns. Score of asteroids past 
+- 90149 Contact! · review by sheet · 7 map rows · Not stated.
+- 90153 Assassination · review by sheet · 2 map rows · The attacker wins if all targets are destroyed or forced to disengage; otherwise he loses.
+- 90157 Pirate Hulks (Scenario 2, untitled in the text) · review by sheet · 3 map rows · Main aim for both sides: destroy the opposing hulk. No victory points or other conditions are given.
+- 90161 Pirate Hulks · revised · review by sheet · 3 map rows · The main aim is to destroy the opposing hulk. Boarding the enemy hulk is an optional alternative (assault boat counters, hit 
+- 90165 The Shattered Gate · review by sheet · 2 map rows · - Normal victory points, plus: a non-Eldar player who destroys the Webway Gate claims 200 victory points; one who claims the 
+- 90169 Points of Interest · review by sheet · 9 map rows · The player who completes the most Points of Interest wins. A tie is a draw.
+- 90173 The Eisner Incident (Event Horizon) · review by sheet · 3 map rows · The player with the most Event Horizon points wins. If the points are tied, the usual victory points decide.
+- 90177 Forcing the Mobeel Narrows · review by sheet · 3 map rows · - Chaos: destroy all 4 Imperial cruisers.
+- Imperial: either destroy both forts, or destroy a Chaos capital ship and 1 fort a
+- 90181 Reunion at Daemon Run · review by sheet · 3 map rows · As listed above (Major/Minor Chaos or Grey Knight Victory; otherwise a draw).
+- 90185 Starblade IV: Grace · direct Hard · 4 map rows · The battle lasts until either fleet is destroyed or disengaged. In addition the Spirit of Arina must exit by the short sunwar
+- 90201 Chapter Ten, Mission Ten (For the Greater Good) · review by sheet · 5 map rows · Endtime: The Empire fleet must successfully destroy Ly'tan. The heroes must survive the battle and try to rescue Ly'tan.
+- 90401 Corribra: Mission II, Running the Gork's Pay to Ground · review by sheet · 4 map rows · - Imperial fleet boards an Ork ship: Imperial automatic win.
+- Orks destroy or drive off the entire Imperial fleet: Ork win.
+
+- 90402 The Corpse · review by sheet · 4 map rows · Most victory points from harvesting wins. Other VPs still count, so the winner may have fewer overall. Destroying the corpse 
+- 90403 The Fate of the Abhorrence · review by sheet · 4 map rows · Towing the Abhorrence off your table edge is worth 500 VPs. No other VP rules are given.
+- 90406 Scenario One: Cruiser Crash at Hydrass · review by sheet · 4 map rows · Victory points as normal; Imperial commander +1 renown if at least one Tau capital ship hulk is captured by holding the field
+- 90411 Boarding Party (BFG half) · review by sheet · 2 map rows · Standard Victory Points (rulebook p. 66).
+- 90501 Chapter Seven, Ever Dream · review by sheet · 3 map rows · - The game ends if Ry'zon, L'ikei or the Eldar vessel are destroyed.
+- If the Eldar vessel makes a successful teleport action
+- 90502 Chapter Three, Mission Three (The Truth of Scheming) · review by sheet · 4 map rows · Endtime: L'ikei must manoeuvre the Mantis, decloaked, into base contact with the Orbital Dockyard for one full turn, then dep

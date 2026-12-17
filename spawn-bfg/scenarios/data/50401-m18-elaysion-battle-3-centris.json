@@ -11,13 +11,16 @@
   180,
   120
  ],
- "map": [],
+ "map": [
+  "a 0 0 180 30 Fleet-A",
+  "b 0 90 180 30 Fleet-B"
+ ],
  "illustrationOnly": true,
  "stated": [],
  "diagram": [
   "sector"
  ],
- "notes": "Centris • control overlay. Raid or suggested Cruiser Clash, not a fixed board.",
+ "notes": "Centris • control overlay. Raid or suggested Cruiser Clash, not a fixed board. Table overlay comes from the chosen raid, not the sector map.",
  "sourceRules": {
   "Forces": "Imperial attackers: Aegis (180 points, Ld8) and Achilles (110 points, lances, Ld8); printed as 300 points. Chaos defenders: Bloodlust, Hellfire heavy cruiser, 295 points, Ld7.",
   "Battlezone, set-up, first turn, special rules, game length, victory conditions": "Not printed. Use any raid scenario; Cruiser Clash is recommended (already in the booklet).",
@@ -32,7 +35,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1049 · Use recommended Cruiser Clash. 30cm edge zones inherited from local parent, sides rolled. Magazine roster overrides normal equal numbers and cost limit; Lunar/Hades proxies, printed 300 not reconciled."
  ],
  "code_rules": [
   "folio619"

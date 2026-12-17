@@ -13,7 +13,8 @@
  ],
  "map": [
   "p 90 60 Metis",
-  "h 90 120 90 79"
+  "h 90 117 90 65",
+  "h 90 3 90 55"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -22,7 +23,7 @@
   15.0
  ],
  "diagram": null,
- "notes": "Place six explosion templates ≥5 cm apart, ≥10 cm from ships. Crowe enters here.",
+ "notes": "WR34 p46 · centre and perpendicular long-edge alternatives. 3 cm depth illustrative, only one approach chosen. Movable templates omitted.",
  "sourceRules": {
   "Forces": "- Jeremiah Crowe (Inquisitor Lord, Ordo Hereticus; leadership 10 and an additional re-roll; Ordo Hereticus rules for boarding and hit & run): 3 Inquisitorial Operations Vessels.\n- Diasporex target: 1 Metis Class Light Combat Cruiser, leadership 8.\n- No points values.",
   "Battlezone and set-up": "- Any battlezone, generated as per the rulebook. Table size not stated.\n- The Metis is placed in the centre of the table. Crowe enters from one of the long table edges \"on a perpendicular line with\" the Metis.\n- Each player has three \"mighty explosion\" templates: 5 x 10cm, 10 x 10cm and 10 x 15cm. Players place them alternately, the Crowe player first. Each must be at least 5cm from other mighty explosions and at least 10cm from any ship.\n- No deployment diagram.",

@@ -1,0 +1,61 @@
+# Additional registry matches · prices only
+See resolve1211 for 17 manual entries. Reject Chaos Havoc and free standard transport as matches for the Imperial frigate and Heavy Transport. Not a source behaviour ruling.
+- 000 Emperor Battleship → emperor · 365
+- 001 Apocalypse Battleship → apocalypse · 365
+- 002 Oberon Battleship → oberon · 355
+- 003 Retribution Battleship → retribution · 355
+- 006 Exorcist Grand Cruiser → exorcist396 · 260
+- 007 Vengeance Grand Cruiser → vengeance396 · 230
+- 008 Avenger Grand Cruiser → avenger396 · 200
+- 010 Dominion Battlecruiser → dominion · 260
+- 011 Mercury Battlecruiser → mercury · 255
+- 012 Armageddon Battlecruiser → arm396 · 235
+- 014 Cardinal Battlecruiser → cardinal · 200
+- 022 Endurance Light Cruiser → endurance · 110
+- 023 Defiant Light Cruiser → defiant · 110
+- 024 Siluria Light Cruiser → siluria · 100
+- 027 Havoc Frigate → nhavoc · 35
+- 028 Falchion Frigate → falchion · 35
+- 029 Viper Destroyer → viper · 35
+- 031 Ramilies Star Fort → citadel304 · 875
+- 033 Mechanicus Emperor Battleship → memperor472 · 390
+- 035 Mechanicus Oberon Battleship → moberon472 · 380
+- 050 Emperor Battle Barge → va480 · 475
+- 051 Apocalypse Battle Barge → vb480 · 475
+- 052 Oberon Battle Barge → vc480 · 470
+- 053 Desecrator Battle Barge → vd480 · 465
+- 054 Retribution Battle Barge → ve480 · 460
+- 055 Relictor Battle Barge → vf480 · 430
+- 056 Ultima Battle Barge → ultima476 · 450
+- 067 Fortress-Monastery → cloister304 · 875
+- 085 Fra'al Battlecruiser → fra509 · 250
+- 086 Stryxis Caravan Vessel → stry509 · 80
+- 103 Fire Ship → fire503 · 10
+- 104 Escort Carrier → escort501 · 60
+- 105 Q-Ship → decoy502 · 60
+- 106 Heavy Transport → bulk500 · 40
+- 107 Fast Clipper → clip500 · 20
+- 108 Armed Freighter → armed500 · 10
+- 112 Despoiler Battleship → despoiler · 390
+- 113 Desecrator Battleship → desecrator · 365
+- 115 Relictor Battleship → relictor · 300
+- 117 Retaliator Grand Cruiser → retaliator · 275
+- 118 Nephilim Grand Cruiser → nephilim · 250
+- 119 Executor Grand Cruiser → executor · 210
+- 121 Hecate Heavy Cruiser → hecate · 230
+- 137 Chaos Space Hulk → chulk96 · 650
+- 148 Tormentor Class Spire → tormentor290 · 275
+- 159 Wyrm Class Battleship → wyrm4 · 470
+- 160 Void Dragon Class Grand Cruiser → voidDragon4 · 320
+- 172 Haven Class Spire → haven292 · 200
+- 210 Tau Orbital City → city496 · 150
+- 211 Tau Security Orbital → security489 · 50
+- 212 Stronghold Commerce Vessel → strong499 · 350
+- 213 Bastion Commerce Vessel → bast499 · 255
+- 214 Citadel Commerce Vessel → cit499 · 185
+- 215 Nicassar Caravan → caravan497 · 200
+- 216 Nicassar Dhow → dhow488 · 45
+- 217 Nicassar Rig → rig495 · 20
+- 218 Kroot Warsphere → kroot2530 · 145
+- 219 Proteus Class Hive Ship → proteus506 · 600
+- 225 Infested Space Station → nest494 · 150

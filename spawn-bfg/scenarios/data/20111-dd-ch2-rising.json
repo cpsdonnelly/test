@@ -12,9 +12,18 @@
   120
  ],
  "map": [
-  "a 0 0 45 120 Rift_zone",
-  "o 90 60 Bait",
-  "h 92 60 120 60"
+  "o 90 60 Sheva",
+  "v 180 0 120 Reserve",
+  "o 24 60 Hive",
+  "o 24 50 Cruiser",
+  "o 24 70 Cruiser",
+  "o 24 35 Drones",
+  "o 24 85 Drones",
+  "v 45 0 120 Rift_strip",
+  "o 60 30 Gas",
+  "o 60 90 Gas",
+  "o 135 30 Gas",
+  "o 135 90 Gas"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -25,7 +34,7 @@
   180.0
  ],
  "diagram": null,
- "notes": "Bait arrangement. Random rift within a 45 cm strip. Four distributed clouds.",
+ "notes": "Build centres. West strip for scattered rift, reserve approach from east, then along long edges. Printed source has no map.",
  "sourceRules": {
   "Forces": "- Tau Hunter fleet: 3 Protector Class Cruisers (Kor'O Ry'zon, Kor'el Tas'ka, Kor'el Sheva's).\n- Tyranid fleet: Hive ship (Ld 8); 2 Tyranid Cruisers; 6 Escort Drones; 2 fighters; 3 assault boats. Weapon loadouts as printed in the verbatim text.\n- No points given.",
   "Battlezone and set-up": "- Deep Space, 180cm x 120cm; a randomly decided table edge is sunward.\n- A Warp Rift about 20cm by 35cm placed with a scatter dice in a box extending along a short table edge up to 45cm from it. 4 gas/dust clouds evenly distributed across the table.\n- Played like a regular \"The Bait\" scenario from the rulebook, with Sheva's as the bait.\n- No diagram printed.",

@@ -1,47 +1,49 @@
 {
- "code": "60202",
- "title": "Battle 3: Laurentix",
- "id": "m16-laurentix",
- "approved": false,
- "reviewOnly": true,
- "sheet": 127,
- "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-laurentix.md",
- "source": "BFG Magazine 16 · Magazine 16, printed p.26-28 (PDF p.28-30)",
- "table": [
-  180,
-  120
- ],
- "map": [
-  "v 0 0 120 In",
-  "p 145 60 Planet",
-  "l 165 0 15 -",
-  "l 165 120 15 -"
- ],
- "illustrationOnly": true,
- "stated": [
-  15.0,
-  30.0
- ],
- "diagram": null,
- "notes": "Planetary Assault. Contact divisions at long edges within 15 cm of planet side.",
- "sourceRules": {
-  "Forces": "- Both fleets assembled normally; no ships used in Battle #2 may start (or count against transports or defences), except Appeal reinforcements (not free Ld6 replacements). Battle #1 ships are available.\n- The defender gets an extra D6x10 points of planetary defences per 500 points (or part) of the attacker's fleet.\n- The attacker may take two free transports or one free heavy transport per 500 points; two transports before each further heavy transport. Convoy variants cost points.\n- A Chaos commander who fought Battle #2 is not present at the outset.\n- Historical lists as above.",
-  "Battlezone and set-up": "- Medium planet as for a planetary assault (moon optional), Primary Biosphere phenomena ignoring planet results; separate low-orbit table.\n- Both sides set up normally by planetary assault rules (rulebook p.76). Then both sides may take ships (not transports) from Battle #2 that disengaged before turn 4 or never arrived, as numeric Contact-marker divisions of up to 500 points each, placed along either long edge within 15cm of the short edge nearest the planet. Ships damaged in Battle #2 keep their sustained hits; critical damage is repaired.\n- No deployment diagram.",
-  "First turn": "Both roll a D6; the highest chooses first or second turn.",
-  "Special rules": "Contact markers move and activate as in Battle #2 (defender only; roll starts after the defender's second movement phase, 6 to activate, reduced by 1 each later turn, +2 for enemies within 30cm; no celestial phenomena modifier here). Planetary assault rules (p.76) apply.",
-  "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
-  "Victory conditions": "As normal for planetary assaults (rulebook p.76).",
-  "Unclear text": "- \"Both sides\" set up Contact markers from Battle #2 ships, but the text moves and activates only the defender's markers (\"In the defender's turn\"). Whether the attacker's Battle #2 ships also arrive this way is not stated.\n- \"Ships used in Battle #2 that disengaged before the fourth turn\": the Battle #2 forces are not restated here; the \"fourth turn\" cut-off is as printed.\n- \"Ld6 (8)\" for Treacherous (Desecrator) is printed this way; meaning (Lord of Tzeentch re-roll or commander leadership) not explained. Same in Belis Corona.\n- The comma after \"Forces\" says reinforcements \"explained further in the Set-Up\" but the Set-Up does not describe Appeal.\n- Whether the +2 and -1 modifier apply to the die or the target number is not stated (see Battle #2).\n- Planetary assault rules (p.76) not reprinted."
- },
- "roster": "Imperial (defender) vs Chaos (attacker), or the reverse; campaign battle 3",
- "rulebook": "XR",
- "rulings": [
-  "Claude ruling Q8"
- ],
- "code_rules": [
-  "folio619"
- ],
- "objectives": [],
- "family": "602",
- "manual": true
+  "code": "60202",
+  "title": "Battle 3: Laurentix",
+  "id": "m16-laurentix",
+  "approved": false,
+  "reviewOnly": true,
+  "sheet": 127,
+  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-laurentix.md",
+  "source": "BFG Magazine 16 · Magazine 16, printed p.26-28 (PDF p.28-30)",
+  "table": [
+    180,
+    120
+  ],
+  "map": [
+    "a 0 0 15 120 Chaos",
+    "b 120 30 60 60 Navy",
+    "p 155 60 World",
+    "l 165 0 15 Contacts",
+    "l 165 120 15 Contacts"
+  ],
+  "illustrationOnly": true,
+  "stated": [
+    15.0,
+    30.0
+  ],
+  "diagram": null,
+  "notes": "Planetary Assault. Contact divisions at long edges within 15 cm of planet side.",
+  "sourceRules": {
+    "Forces": "- Both fleets assembled normally; no ships used in Battle #2 may start (or count against transports or defences), except Appeal reinforcements (not free Ld6 replacements). Battle #1 ships are available.\n- The defender gets an extra D6x10 points of planetary defences per 500 points (or part) of the attacker's fleet.\n- The attacker may take two free transports or one free heavy transport per 500 points; two transports before each further heavy transport. Convoy variants cost points.\n- A Chaos commander who fought Battle #2 is not present at the outset.\n- Historical lists as above.",
+    "Battlezone and set-up": "- Medium planet as for a planetary assault (moon optional), Primary Biosphere phenomena ignoring planet results; separate low-orbit table.\n- Both sides set up normally by planetary assault rules (rulebook p.76). Then both sides may take ships (not transports) from Battle #2 that disengaged before turn 4 or never arrived, as numeric Contact-marker divisions of up to 500 points each, placed along either long edge within 15cm of the short edge nearest the planet. Ships damaged in Battle #2 keep their sustained hits; critical damage is repaired.\n- No deployment diagram.",
+    "First turn": "Both roll a D6; the highest chooses first or second turn.",
+    "Special rules": "Contact markers move and activate as in Battle #2 (defender only; roll starts after the defender's second movement phase, 6 to activate, reduced by 1 each later turn, +2 for enemies within 30cm; no celestial phenomena modifier here). Planetary assault rules (p.76) apply.",
+    "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+    "Victory conditions": "As normal for planetary assaults (rulebook p.76).",
+    "Unclear text": "- \"Both sides\" set up Contact markers from Battle #2 ships, but the text moves and activates only the defender's markers (\"In the defender's turn\"). Whether the attacker's Battle #2 ships also arrive this way is not stated.\n- \"Ships used in Battle #2 that disengaged before the fourth turn\": the Battle #2 forces are not restated here; the \"fourth turn\" cut-off is as printed.\n- \"Ld6 (8)\" for Treacherous (Desecrator) is printed this way; meaning (Lord of Tzeentch re-roll or commander leadership) not explained. Same in Belis Corona.\n- The comma after \"Forces\" says reinforcements \"explained further in the Set-Up\" but the Set-Up does not describe Appeal.\n- Whether the +2 and -1 modifier apply to the die or the target number is not stated (see Battle #2).\n- Planetary assault rules (p.76) not reprinted."
+  },
+  "roster": "Imperial (defender) vs Chaos (attacker), or the reverse; campaign battle 3",
+  "rulebook": "XR",
+  "rulings": [
+    "Claude ruling Q8",
+    "1053 · Build-only historical preset, Magazine 16. XR planetary assault table pending original p.76 review. See audit/savi-guesses.md."
+  ],
+  "code_rules": [
+    "folio619"
+  ],
+  "objectives": [],
+  "family": "602",
+  "manual": true
 }

@@ -12,10 +12,10 @@
   120
  ],
  "map": [
-  "b 60 105 60 15 Navy",
   "a 0 0 30 15 Eldar",
-  "p 150 60 Port",
-  "o 127 60 World"
+  "b 60 105 60 15 Navy",
+  "o 150 60 Station",
+  "p 126 60 Planet"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -27,7 +27,7 @@
   180.0
  ],
  "diagram": null,
- "notes": "Sun left. One small planet within 30 cm of station. Navy edge south.",
+ "notes": "West sunward. Navy south. Fields and clouds D3 each.",
  "sourceRules": {
   "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld9, 1 re-roll); Dragonship Cerysheal (Ld10, Farseer Eriel Erychien); Wraithship Eternity (Ld8); Wraithship Destiny (Ld9); 3 Shadowhunter Class Destroyers Starspeed (Ld9).\n- Imperial Navy: Space Station Larish Quovis (Ld8); Overlord Class Battle Cruiser Blazing Fury (Ld8, Fleet Admiral Jonathan Stainer, Ld8, 1 re-roll); Lunar Class Cruiser Lord Vorelas (Ld8); Dauntless Class Light Cruisers Light of Terra (Ld7) and Redemption (Ld8); 4 Firestorm Class Frigates Wings of Fury (Ld7); 2 Sword Class Frigates Blue Stars (Ld8); 2 Cobra Class Destroyers Knights of the Sky (Ld9).",
   "Battlezone and set-up": "- Table 180cm x 120cm. One short edge is the sunward edge; one long edge is the Imperial Navy edge.\n- The Space Station is 60cm from the Imperial Navy long edge and 150cm from the sunward edge. One small planet within 30cm of the station, towards the middle of the table.\n- Imperial fleet: up to 15cm from its long edge and no closer than 60cm to the short edges.\n- Eldar: up to 30cm from the sunward edge and no further than 15cm from the long edge opposite the Imperial Navy edge.\n- D3 asteroid fields and D3 gas/dust clouds on the rest of the board.\n- No diagram is printed.",

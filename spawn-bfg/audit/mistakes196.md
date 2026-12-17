@@ -159,3 +159,147 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 16 Dec · Journal reconciliation · Manna/Supply Run tournament fleet gate · open. Implemented the page-2 Cruiser-or-Battleship profile requirement with `bc` included, and the desktop test explicitly expected Mars to qualify. The creator's standing statement says Mars is not counted as a cruiser because it is a battlecruiser (#1062277); the tournament source calls for Cruiser or Battleship in the ship type profile (#1145095). The 13 checks held mechanically but one expected legal classification is suspect and does not validate the requirement. Exclude battlecruisers unless the source or creator clarifies otherwise; retest both sides/missions, legal non-escort cruiser and battleship types, and alien equivalents. See `memory/game/work-orbit-scoring-10025-10029.md`.
 743 · WR32 exhausted placement previously stacked remaining escorts at marker centre. Require a complete non-overlapping formation.
 756 · Garit rolled an edge per interceptor, not per group. Roll once before spawning the group.
+757 · Column E was only the starting column: close-range shifts could change it. Test final dice column after modifiers. Jinx used shield handling as proxy for shooting. A Tau ship remaining does not prove the Tyranids withdrew; check all surviving opponents' exit flags.
+758 · I applied Sheva’s bonus automatically despite “can”; distinguish optional modifiers from fixed thresholds.
+759 · Gauntlet treated diagram orientation as compulsory and gave Orks a base radius of free movement.
+760 · Damage control consumed normal movement even after Battles On. Separate the once-per-turn guard from movement eligibility.
+763 · A3 stopped processing reserves on the first blocked unit. Check the remaining queue even when a whole squadron cannot fit.
+765 · A3 duplicated ship price instead of destroyed value. Share the actual special capital payout with the final report.
+766 · A3 pending damage settlement re-awarded redemption on aggregate damage. Wreck hits and overkill could also award kills.
+767 · A3 salvage used a different field-control check from elimination. Share reserve eligibility.
+768 · Live secondary used final failure language even before a player had a chance. Separate provisional status from final verdict.
+780 · Saved positions split async from forkPlay; restored it after room startup error. Keep the declaration together.
+
+781 · Batch runner falsely paired adjacent worker outputs: Iyanden and Clash interleaved. Next runner groups by fixture key and side. For current run use paired bench output and multiplicities, not adjacent lines.
+793 · NEXT SHIP used to assign the hit automatically when the last candidate came up, bypassing the preview. Now wraps for explicit selection when two or more are eligible.
+801 · Phone hid the full result panel and omitted tournament resultSub from the restart banner. The salvage breakdown therefore needed an explicit phone scorecard. Keep action buttons outside scrolling text.
+811 · Practice guard protected medals but not campaign aftermath. Test the records themselves against pre-battle values. Session109 also exposed a 990-point Wolf default against its exact-1000 assertion; keep visible separately from save round trips.
+815 · Full B6 phone and A5 desktop Watch finishes showed competing bottom buttons. Reserve separate space for main menu and test after replay exit, not just in report helper cases.
+818 · Supply Run balance worker failed on startsWith('gk') applied to non-string. Handle deployed pairs, objects and class IDs. Exclude earlier incomplete samples. Regression covers 10025 and 10029.
+821 · Armada warm draw: standard seat-based aiBuild chose Navy on attacking seat, omitting list key. Set by role and scale the cruiser count. Shooting fixture attempted the port broadside it had just damaged; restore before preview test. Invoke boarding export explicitly.
+824–826 · Runner initially lacked mktemp X suffix and then used comma instead of space-separated SCENS. Replaced with separate explicit fixtures in one script. Only successful consolidated retries count.
+846 · Pilot recorded standard only; an initiative holdout over the same files had zero positions. Never treat parent exit 0 as all splits scored. Require independent initiative games and unchanged evaluation splits. Full capture must set SNAPRATE=1. C5 robot launch went through carrier capacity and readiness despite coming from the moon.
+857 · For population checks wait on named scenario deployment, not a fixed 1.5s delay: before sunward rolls finish all ships are off table, not reserves.
+862 · Direct editor harness called click.go rather than the dispatcher, so after removal the click stayed open and hid PHASE. Clear it as the dispatcher does. Nav had only five action slots; some editor pages need seven.
+877 · Tears had a muster but missed start875 dispatch. Explicitly route before Prophecy and exercise actual translation twice in batch.
+878 · Initial fixture used builder rather than named muster entries. Repaired. Prophecy review comment consumed closing brace; restored. Exclude 5109-turn Tears result.
+888 incomplete Cold Passage, Normal mirror, key bal/1/vanguard4,hivefleet/0, timeout 90000ms. Do not treat partial 2 pairs as a balance score. Retry 891 separate AI snapshot.
+901 · Spire transfer was gated on fixed defence placement even for mobile spires; restored separately from placement.
+902 · prices212 asserted obsolete scenario count instead of zero price mismatches. Decouple and check bad===0. chaos220 hit time limit, excluded; modes582 exports helpers only, no independent pass.
+901 · One-pair sweep reported ±NaN. Suppress intervals on one pair; do not infer zero uncertainty. First frozen run had 11 timeouts and two invalid Thebes warmups. Independent replacement matches do not amend those results.
+906 · The family crosswalk in 838 labelled Obsidian Rose as Torture; game title is Mortalis. Corrected the diagnostic, not ship stats.
+909 · Diversions template lacked damage origin for shield blast placement. Pass template coordinates as neutral source. Both earlier timed out worker errors excluded.
+913 · Actions crossed the shared picker on portrait phone. Hide it during pickers, text entry and map placement; move tall phone picker below camera controls.
+914 · Checking the new base only after muster still rolled leadership and created an invisible tag. Check footprint first; clean up any failed fitted hull.
+915 · Hull pending tester used x instead of the game's boxed ☒. Correct assertion, no display change.
+916 · Offline load test had no HUD; invalidate the sheet only if present. No live-device fault inferred.
+919 · Reload128 found a real 990 Wolf-Pack shortfall before saving. Retain exact 1000 assertion and independently compare costs after loading. One substitution adds 10, not two.
+927 · dock399 was a misspelling of docks399. First aggregate invalid despite other passes.
+930 · Rising Shadow had folded the Tau loss condition into the battle end. Frozen 808 used earlier generic fleets (14 vs 6 in first fixture); cannot attribute those one-turn endings to the later 856 code.
+931 · Practice size parser previously extracted unsigned numbers even from signed or malformed input. Validate the whole string.
+930 · Included obsolete career249 in aggregate; expects a synchronous chart click and no briefing. Use career565 with async start, pending appeal resume and saved roster checks instead. Do not backfill career249.
+931 · Clarification on 249: 565 explicitly enlists and validates and waits for a particular gift, not a universal briefing. 249 failed asserting completion; no single cause isolated.
+941 · Editor validation previously checked table edges for main only. Low orbit uses its own x limits and the common z limits.
+943 · Anchor elite at line start to avoid a local crew variable. Invoke exported boarding test rather than counting file import. Give causal580 the original epoch 28 sample; keep labels815 separate. Do not pool accelerated Search runs: skipping warmup changed rear fixture 2 ship counts. Never count incomplete retries as defeats.
+
+948 · Do not reuse a sample based on filename: sample580 records say 27, not 28. Use epoch-explicit causal check; 815 is 33. For roll fixtures pass optional reason set before die function.
+955 · DONE lower orbit branch checked edges then skipped overlapping bases. Use the same validator as placement, including after restoring positions.
+958 · rejoin123 private fixture lacked a shared party, used the superseded order length and skipped cleanup mock. Updated simulated party, not live proof.
+959: roles718 must be two separate faction titles, not a string. split565 and 574 require data folders; not split screen tests.
+960 · Historical split checker assumed randomised modes and ten turns; use frozen 33 with campaign-specific Pelucidar unlimited and the actual std/init launch flags. No data changes.
+964 reserve test predates Bastion and Citadel; fixed leadership follows hull damage. Retain old defector and ratio assertions separately.
+967 · Isolated Crossfire fixture must pass named tuples to musterUnit, not builder strings. Actual game correctly mustered 25.
+967 · Mustered ships remain off until deployed. Explicitly place the lookout on the board for the controlled detection check.
+968 · Formation check regenerated 10001 without ruling 727. Restored ruling, removed record writer from test. Rectangular bounds only, not complete source verification.
+968 · Gauntlet dedicated Ork/Navy setup bypasses generic patrol builder. Use squad521 validation over the eight actual budgets instead of unrestricted fleet-list coverage.
+972 · Opening banner initially used previous actor during first-turn announcement on Kill the Hive. Assign actor alongside first before sleeping in fixed openings. Retest both roles. No change to initiative.
+979 · 976 filtered random planet results but the setup path skipped randomTerrain. Routed both through it. Avoid unused event dice on ineligible turns.
+987 · First draft invasion roster 1990 not 2000. Replace one 30-point Vanguard with two 20-point drones. Assault test 564 used former 120x80 coordinates; corrected for 180x120.
+990 · Initial test used 49 books despite maximum 20 and expected all unused rows. Retest with 1/10/19 and the saved prefix only.
+1045 · Save graph discarded queued wrecks on the pending Map and could not serialize a running END UNIT continuation. Disallow mid-activation saves and legacy interrupted draws; revalidate custom placements before replacing current board. Opening alert only counted activated fortresses; include XR10's other names.
+1047 · Battery barrage mistakenly read launch bay count, giving no markers. Use ordinary output and check all eight plus separation. Strict flag intended for XR10 went to every test, recovery treated it as a save path. Scope to 1042. Replace missing-class storage fixture with Lunar.
+1051 · Torch Bearers 4 overlapped Dawntreader in the amended grid. Check all base pairs and limits with each layout change.
+1056 · Loading could admit transient aiming or inconsistent unit ownership and lose reactor-derived shield/turret changes; validate before slot changes too. Old 916/941/989 probes had only partial ship graphs, supply full structures so overlap and nonfinite checks still test the intended conditions.
+1057 · Laurentix attacker divisions all travelled right to the same corner, where a full squadron couldn't fit. Move toward the opposing fleet and account for occupied arrival points before steering.
+1058 · Position centre test used inside941 with radius zero, but that helper requires positive radius. Use explicit runtime centre bounds; untouched editor placement still validates full bases. The older shooting and ordinary resume tests caught this even though 1056 allowed refusal without a write.
+1059 · The overflow placement for the last platforms ignored Interdictor. Partition orbital defences from the fleet at deployment; test planet well as well as full base clearance. The text allows those defences outside the fleet box.
+1060 · Duplicate AP in phone orbit switch covered ACTIONS; AP was already visible in the turn banner. Remove duplicate, put the switch below the row at narrow widths.
+1063 · Annual 3 passed a defence shop token for station504 into regular fleet construction. Use individual defence hulls instead. Annual 1 relief needed the real edge coordinates and a contact-specific layout before generic fan zones; verify entries for each class. 1061 had five extra points for Chaos; corrected in 1062.
+1064–68 · Preset restrictions alone left AI mix conversions and Duel orders unrestricted. Enforce on both input and resolution. Removing a carrier in practice left caches attached to its dead hull. Drop at stem without fabricating combat. Pirate sector's last column initially sat beneath the right rail; use the safe inset across the full sector width, including text and confirm.
+1067 · The defence test reused a world after the ordinary Confrontation branch reset the optional investment to zero. Set the investment explicitly before testing the ×3 roll +90. No scoring change.
+1070 · First simulated-phone choice check ended during Deep Space placement, not at the flagship question. Wait on the actual choice after all six sector rolls. Keep the star visible to the defending human only.
+1071 · The first undetected tag branch returned before arrival and position updates. Move compact labelling below motion. Allow more headroom in portrait on the two fixed short-edge missions and refer to EXIT rather than an orientation-specific side.
+1074 · Carrier Clash: the first three placements consumed the rest of the short-edge strip, blocking arrivals when markers stayed still. Stagger the two rows, keep the full 30 cm minimum. Include a five-turn stationary test.
+
+1083 · Reserve enough usable slots after hulk exclusion. Third wave found outside 120cm under full relief.
+
+1092 · Do not credit a combined flight to its leading ship. Retain carrier18 until individual casualties assigned.
+
+1094 · Initial escort validation rejected disabled hulls at zero. Preserve privateer control movement, check drift round-trip. Phone probe was early at terrain.
+
+1095 · First phone probe reached chart before background edit landed. Rerun against saved roster opened Green Tide.
+
+1098 · Recapture early return skipped grapple cleanup. Keep unlock and reroll coverage.
+
+1099 · Start-of-turn damage could repeat on moving through the same belt. Guard per ship, not just the cached squadron test.
+
+1102 · Overlapping background saves split patrol forecast and practice gates. Reunited before consolidated rerun; future overlapping suites use separate read-only snapshots.
+
+1111 · First phone belt probe waited on the admiral choice, not evidence of terrain failure.
+
+1116 · Title matching dropped campaign chapters without series names. Use registered chapter sets.
+
+1120 · C9 removed the silent boarding ban but two firing-phase gates still required shooting eligibility. Review callers alongside predicates. Parallel draft did not apply and notes reconciled to C9.
+
+1120 · Regression fixture used boolean instead of alternate Map. Test alternate declaration and post-settlement boarding separately.
+
+1121 · Asteroids missed C9 because separate setup path bypassed common assignment.
+
+1123 · Initial Navy appeal check considered relief only, missing Unyielding and Victorious.
+
+1124 · Menu grid covered two lane choices under phone rail. Reserve margin on shared picker.
+
+1132 · Belis frame showed generic 1000 even though historical chapters use individual totals and roster is 2000. Corrected briefing only.
+
+1147 · Slot portrait framing follows Cadia to reveal renegade entry below controls.
+
+1150 · Defender controls the Deadline world, not a planet roll. First muster screen exposed the symmetric points shortcut.
+
+1151 · Old always-yes deployment test selected the optional cap and expected uncapped points. Select uncapped then deploy in that regression; keep independent ceiling cases.
+
+1153 · Correction: baseLd337 reads the fleet command record whose leadership is already cleared in lose79. No live bug established. Test range boundary before and after bridge damage. AI valuation is a heuristic, not a second VP award.
+
+1158 · Phone terrain placement obscured the bottom reminder. Keep top hint and hide the redundant log during placement.
+
+1165 · Centre-only ordnance range was inconsistent with ship range and the printed frontage. Added endpoint boundary cases and aligned visibility and suppression.
+
+1168 · Prize ownership changed the carrier object still referenced by flights, leaving old patrols tied to a new enemy. Check object links across every change of side.
+
+1169 · Looking for enemy ships before checking flights credited later encounters. Test reversed roster order.
+
+1174 · Staged flight lacked drawn parts; reject broken flight lists on load.
+
+1174 · Older flight fixture omitted the marker entirely. Give its one bomber a position-bearing part, keep separate missing-part rejection.
+1180 · Frozen rules split contains zero holdout positions. Explicitly mark not evaluated; allow only in archive reporting. Never substitute the test set for unseen rules.
+
+1182 · Direct flight removal had left split orders behind and prize transfers shrank the runner total. Verify both identity and position.
+
+1183 · Removed patrol target must become a point before clearing the former escort, not disappear. Keep direct and split regression.
+1187 · First trace applied instrumentation after writing the game copy. Missing path aborted the harness and subsequent group output was invalid. Move patch before writing; join all children on parse failure.
+1188 · Phone fixture correction: REMOVE is on MORE (page 1), not the opening ship controls. Prior fixture checked for a nonexistent button on page 0. A missing button is not a removal.
+1191 · delivery167 still expected local ai_* medals to be platform achievements. Current trophy568 correctly uses the 46 configured trophies. Keep medal records, not old delivery expectations.
+1194 · Cadia force audit must exclude fixed platforms from escort subtotal even if engine escort flag is true. Initial combined 640 invalid as an escort figure. No scoring change.
+1196 · First simulated Done call supplied an incomplete synthetic wave without parts; rejection ran, later drawing threw. Use the proper collection and clear the temporary fixture before resuming the frame.
+1201 · Legacy fleet comparison references a temporary checkout; missing folder is not evidence of an invalid fleet. Record archive identity separately from results.
+1208 · Deployment applied relief metadata by name and class alone; include side like the bill. Synthetic duplicate identity case, not evidence a historical roster had this conflict.
+1228 · Practice removal leaves dead records behind. Cadia's unit length and roster membership counted them as still available. Check successive removals, not just the first. Other Solblade chapters also need the Hive reserve validation.
+1230 · Build-only mission selector had no parallel restriction on position restore. Added explicit check as a precaution, not evidence that public players ever had draft slots.
+1230 fixture correction: five valid draft restores failed after release isolation because the offline marker suite had no room context. Declare its build room; keep separate public rejection/build acceptance test and avoid counting absent-room rejection as malformed-marker coverage.
+1233 · A draft campaign may be playing a standard table. Check parent campaign flags as well as active mission on practice restore.
+1234 fixture · first synthetic patrol lacked sq and parts. Use a spawned flight with markers for the recorded jump. No game change to hide missing fixture fields.
+1239 · Baseline distinction. Bench sets bfgBench so hard193 returns false. Calling plain `sharp` does not inject the 2490 checkpoint193 entries used by the human-facing Hard captain. Correct references to Hard for bare Sharp runs, including Hive, Cadia, both convoy samples and 1220; diagnostics valid for that policy only. No balance flags lifted. Use explicit weights for both seats and label results as a weight comparison, not live parity.
+1256 · Both captains were not stalled in movement. Test skipped Auto Remove during end phase; the old status told both to wait. Now identifies whose pick. Repeat with blast removal finished on a saved chart.
+1269 · Duel removed ships but left the drawn base rings. Clear board marks as well as terrain on exit.
+1273 · Changing exit(h,lost) left four tests searching for exit(lost); position -1 included unrelated imports. Updated maps1253, backup242, fresh1218, resume277. In phone play, matching 'default' tapped 'Saved + defaults'; use actual fleet name. Full width list under rail corrected.
+1275 · Result exit activated replay viewer while lobby blocked non-menu input. Separate Exit (keep latest film) from Replay (release multiplayer screen before viewer).
+1276 · Cruiser Clash allowed normal planetary support to spend leftover points and add random defences despite restricted muster. Guard both seats before allocating any planetary support. Regression: mirror the 540 vs 540 screenshot and retain Fleet Battle support.

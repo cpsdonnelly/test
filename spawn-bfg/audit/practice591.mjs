@@ -1,6 +1,7 @@
 import {loadGame} from './loadgame.mjs'
 import assert from 'node:assert/strict'
 import {lessons586} from '../academy586.js'
+let seed834=834;Math.random=()=>((seed834=Math.imul(seed834,1664525)+1013904223>>>0)/4294967296)
 globalThis.bfgBench={};const a=await loadGame('G start586 act586 maxTurns shipPts startTurn aiTurn'.split(' '))
 for(let n=9;n<lessons586.length;n++){
  a.start586(n,'');const g=a.G;

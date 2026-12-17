@@ -12,9 +12,10 @@
   120
  ],
  "map": [
-  "v 120 0 60 Field",
-  "o 120 90 Dock",
-  "h 120 60 120 90"
+  "a 0 0 15 120 Chaos",
+  "b 165 0 15 120 Navy",
+  "v 120 0 60 Belt",
+  "o 120 86 Dock"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -52,7 +53,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1051 · Historical XR proxy lineup. Dock 26cm from belt tip. Trigger for torpedo impact, lost wave or failed ship crossing. Dock destruction or raider withdrawal overrides VP. See ledger."
  ],
  "code_rules": [
   "folio619"

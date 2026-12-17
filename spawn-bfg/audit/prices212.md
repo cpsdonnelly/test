@@ -1,4 +1,4 @@
-# All fleet list prices · 15 Dec
+# All fleet list prices · 17 Dec
 Base list cost, fleet increment and stats price. Excludes upgrades and special scenario overrides. Internal comparisons, not external rule confirmation.
 List | Ship | price | increment | stats | hook display
 ---|---|---:|---:|---:|---
@@ -108,6 +108,47 @@ crusade | vanguard | 130 | 130 | 130 |
 crusade | gladius | 40 | 40 | 40 | 
 crusade | hunter | 40 | 40 | 40 | 
 crusade | nova | 45 | 45 | 45 | 
+wolf509 | fra509 | 250 | 250 | 250 | 
+wolf509 | stry509 | 80 | 80 | 80 | 
+wolf509 | murder | 170 | 170 | 170 | 
+wolf509 | slaughter | 165 | 165 | 165 | 
+wolf509 | smstrike | 145 | 145 | 145 | 
+wolf509 | fanatic | 125 | 125 | 125 | 
+wolf509 | schismatic | 125 | 125 | 125 | 
+wolf509 | heretic | 120 | 120 | 120 | 
+wolf509 | infidel | 40 | 40 | 40 | 
+wolf509 | havoc | 35 | 35 | 35 | 
+wolf509 | iconoclast | 25 | 25 | 25 | 
+wolf509 | rtsloop | 20 | 20 | 20 | 
+wolf509 | rtcaravel | 10 | 10 | 10 | 
+wolf509 | rtcarrier | 60 | 60 | 60 | 
+wolf509 | rtmonitor | 60 | 60 | 60 | 
+wolf509 | rtcutter | 35 | 35 | 35 | 
+wolf509 | rtbrig | 115 | 115 | 115 | 
+wolf509 | rtgalleon | 250 | 250 | 250 | 
+wolf509 | rtgcarrier | 260 | 260 | 260 | 
+wolf509 | rtgrand | 295 | 295 | 295 | 
+wolf509 | rtgrandbay | 225 | 225 | 225 | 
+wolf509 | rtline | 350 | 350 | 350 | 
+wolf509 | hellebore | 75 | 75 | 75 | 
+wolf509 | aconite | 60 | 60 | 60 | 
+wolf509 | nightshade | 50 | 50 | 50 | 
+wolf509 | hemlock | 50 | 50 | 50 | 
+wolf509 | hook5 | 60 | 60 | 60 | 
+wolf509 | fang5 | 40 | 40 | 40 | 
+wolf509 | spike5 | 40 | 40 | 40 | 
+wolf509 | blade5 | 60 | 60 | 60 | 
+wolf509 | thorn5 | 60 | 60 | 60 | 
+wolf509 | shade5 | 60 | 60 | 60 | 
+wolf509 | savage | 25 | 25 | 25 | 
+wolf509 | onslaught | 30 | 30 | 30 | 
+wolf509 | ravager | 35 | 35 | 35 | 
+wolf509 | brute | 20 | 20 | 20 | 
+wolf509 | grunt | 35 | 35 | 35 | 
+wolf509 | zzons | 30 | 30 | 30 | 
+wolf509 | castellan | 45 | 45 | 45 | 
+wolf509 | defender62 | 50 | 50 | 50 | 
+wolf509 | messenger4 | 50 | 50 | 50 | 
 expedition | rtline | 350 | 350 | 350 | 
 expedition | rtgrand | 295 | 295 | 295 | 
 expedition | rtgrandbay | 225 | 225 | 225 | 
@@ -184,6 +225,7 @@ corsair | hellebore | 75 | 75 | 75 |
 corsair | aconite | 60 | 60 | 60 | 
 corsair | nightshade | 50 | 50 | 50 | 
 corsair | hemlock | 50 | 50 | 50 | 
+hivefleet | proteus506 | 600 | 600 | 600 | 
 hivefleet | charybdis | 235 | 235 | 235 | 
 hivefleet | scylla | 130 | 130 | 130 | 
 hivefleet | prowler | 110 | 110 | 110 | 
@@ -193,6 +235,7 @@ hivefleet | duct5 | 40 | 40 | 40 |
 hivefleet | kraken | 45 | 45 | 45 | 
 hivefleet | vdrone | 30 | 30 | 30 | 
 hivefleet | edrone | 20 | 20 | 20 | 
+crusade13 | pk102 | 505 | 505 | 505 | 
 crusade13 | slav486 | 400 | 400 | 400 | 
 crusade13 | est485 | 420 | 420 | 420 | 
 crusade13 | scion484 | 450 | 450 | 450 | 

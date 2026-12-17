@@ -12,7 +12,10 @@
   120
  ],
  "map": [
-  "o 0 60 Gate"
+  "o 2.5 60 Gate",
+  "h 89 4 76 17",
+  "h 131 60 112 60",
+  "h 178 60 160 60"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -44,9 +47,12 @@
   "Claude ruling R-6"
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "cold882"
  ],
- "objectives": [],
+ "objectives": [
+  "Intercept Soul of Hate before west gate; D6 >= hits destroys it"
+ ],
  "family": "100",
  "manual": true
 }

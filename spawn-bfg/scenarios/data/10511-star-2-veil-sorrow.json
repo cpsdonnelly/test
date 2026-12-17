@@ -12,10 +12,11 @@
   120
  ],
  "map": [
-  "v 0 30 60 Eldar",
-  "v 120 50 20 Flight",
-  "b 170 0 10 120 -",
-  "h 116 60 94 60"
+  "v 0 30 60 Arina",
+  "o 120 50 Cerysheal",
+  "o 120 60 Starspeed",
+  "o 120 70 Destiny",
+  "b 170 0 10 120 Chaos"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -27,7 +28,7 @@
   180.0
  ],
  "diagram": null,
- "notes": "Sun left. Fleeing vessels face it; Chaos in final 10 cm.",
+ "notes": "Standalone draft, no Chapter I damage import; sun left, no optional terrain.",
  "sourceRules": {
   "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld9, 1 re-roll; keeps damage and critical hits from scenario I) and the Wraithship Eternity (Ld8).\n- Fleeing Eldar fleet: Dragonship Cerysheal (2 hit points less, Farseer Eriel Erychien, Ld10); Wraithship Destiny (3 hit points less, crippled, Ld9); 4 Shadowhunter Class Destroyers Starspeed (Ld8).\n- Chaos: Devastation Class Cruiser Herald of Plague (Chaos Overlord Laquinix, Ld8, Mark of Nurgle, 1 re-roll); Murder Class Cruiser Chagranathar (Ld7, minus 2 hit points); Slaughter Class Cruiser The Locust Torch (Ld6, minus 1 hit point); 3 Idolator Class Frigates Saataar (Ld8); 3 Iconoclast Class Destroyers Decaying Purgatory (Ld7).",
   "Battlezone and set-up": "- Table 180cm x 120cm. One short edge is the sunward edge. Celestial phenomena generated in a mutually agreed fashion.\n- The Spirit of Arina and the Eternity enter from the sunward short edge, no closer than 30cm to the long edges.\n- The fleeing Craftworld vessels start 60cm from the opposite table edge and no closer than 50cm to the long edges, facing the sunward edge.\n- The Chaos fleet is deployed up to 10cm from the short table edge opposite the sunward edge.\n- No diagram is printed.",

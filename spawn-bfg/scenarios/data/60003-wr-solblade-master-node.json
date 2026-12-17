@@ -12,7 +12,11 @@
   120
  ],
  "map": [
-  "p 90 60 Planet"
+  "p 90 60 Planet",
+  "c 90 60 40 Feeding",
+  "c 90 60 55 Swarm",
+  "v 0 0 120 Entry",
+  "v 180 0 120 Entry"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -31,7 +35,7 @@
    ]
   }
  ],
- "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually. Draft 1044: Standby draws from six Thunderhawks; after exhaustion one pod pair. Accumulate landings, retry on reinforcements. Feed when a member holds contact until next own end phase. Fixed 20cm planet.",
  "sourceRules": {
   "Forces": "- Solblade: up to 250 points.\n- Tyranid: a fleet of 1,500 points.",
   "Battlezone and set-up": "- Inner or primary biosphere most likely. One medium planet in the centre of the table. One long table edge is the sunward side. D3-1 asteroid fields and D3-1 gas clouds placed randomly in each 60cm x 60cm quadrant, or set up by agreement.\n- The Solblade enters from either short table edge.\n- The Tyranid fleet is set up around the planet in a perimeter between 30cm and 45cm from the planet's edge; the creatures are abeam to the planet.\n- Diagram: a planet at the centre with two concentric rings around it; the gap from the planet to the inner ring is labelled 30cm and from the inner to the outer ring 15cm (reading: inner ring at 30cm from the planet's edge, outer at 45cm), the area between labelled \"Tyranid deployment zone\". \"Solblade entry\" is marked down both short table edges. No table dimensions are printed.",
@@ -50,10 +54,12 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1044 · private XR preset and deployment; Standby draws from six Thunderhawks; after exhaustion one pod pair. Accumulate landings, retry on reinforcements. Feed when a member holds contact until next own end phase. Fixed 20cm planet."
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "Private draft · 1093–94,1103 · independent Swords, mixed option, damage control and drifting escorts · see review851 and savi-guesses"
  ],
  "objectives": [],
  "family": "600",

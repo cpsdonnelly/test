@@ -12,7 +12,9 @@
   120
  ],
  "map": [
-  "b 0 0 15 120 Line"
+  "b 0 0 30 120 Tyranids",
+  "a 165 0 15 120 Defences",
+  "p 180 60 Solblade"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -46,10 +48,12 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1048 · Mirrored by choice, fixed XR platforms, one rock per shooter per Tyranid shooting phase; cross short edge. Ties 3 hold, 7 minor, 10 minor. See ledger."
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "Private draft · 1093–94,1103 · independent Swords, mixed option, damage control and drifting escorts · see review851 and savi-guesses"
  ],
  "objectives": [],
  "family": "901",

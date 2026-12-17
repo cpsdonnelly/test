@@ -12,9 +12,9 @@
   120
  ],
  "map": [
-  "p 90 60 World",
-  "o 30 60 I",
-  "o 150 60 II"
+  "a 10 40 10 40 Marines",
+  "b 160 20 10 80 Chaos",
+  "p 90 60 World"
  ],
  "illustrationOnly": true,
  "stated": [],
@@ -37,7 +37,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1061 · Private race. Each stem 80 cm from centre. XR assault points both sides, agreed target or compare at fleet elimination."
  ],
  "code_rules": [
   "folio619"

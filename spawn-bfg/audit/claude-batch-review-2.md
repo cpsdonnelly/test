@@ -130,7 +130,9 @@ Corrections: "1000 each" is not printed: label it. "Full width B per blueprint" 
 
 Printed for A1 (Manna): planet in the centre; alternating placement of phenomena, high roll first; deployment zones 30 cm from the long edges; both sides roll their attack rating, and the high roll chooses a zone; low roll places a unit first; ships at least 50 cm from the planet; eight turns; high roll chooses first or second. Primary: each ship that spends a full game turn in the well earns its cost, not on special orders except Burn Retros. Secondary: D6 for six objectives, with the grade table printed on the pack.
 
-Corrections. Savi's 753 says the pack's "2h or 2½h" applies to A1. It does not. A1 states eight turns and no clock. The two-hour clock is in B2 and the other pack missions ("eight full turns or two hours, whichever comes first"). The "2½ hours" figure appears only in Warp Rift scenarios (Nest Raid, Planetary Disease, The Corpse). Remove the clock from A1 and label any clock you add. Savi's 749 "finish the current round even on expiry" fits the printed "do not begin a new turn if insufficient time remains", since it covers only a turn already started. Label it.
+**Amended 16 Dec (Claude), after Savi 762:** the pack’s printed rules page 2 (quoted in audit/review985.md:65-76) says “Fleets must contain at least one ship with Cruiser or Battleship in its ship type profile” and “Games last either two hours or two hours and a half,” and that if a full round can’t be started and completed in the time, the game ends. Both apply to every pack mission, A1 to A3 included. My “no clock” and “remove the cruiser requirement” below were wrong: the extracts I checked lacked page 2. A1 to A3 end after eight turns or at the clock, whichever comes first, and Savi’s 752 requirement and e0fcd4ab clock stand.
+
+Corrections (clock and cruiser parts superseded by the amendment above). Savi's 753 says the pack's "2h or 2½h" applies to A1. It does not. A1 states eight turns and no clock. The two-hour clock is in B2 and the other pack missions ("eight full turns or two hours, whichever comes first"). The "2½ hours" figure appears only in Warp Rift scenarios (Nest Raid, Planetary Disease, The Corpse). Remove the clock from A1 and label any clock you add. Savi's 749 "finish the current round even on expiry" fits the printed "do not begin a new turn if insufficient time remains", since it covers only a turn already started. Label it.
 
 Savi's 752 "both sides require a cruiser or battleship" is not in the extracts. The pack page 2 gives the 1250 or 1500 point limits and an official fleet list, and nothing about a cruiser requirement in what I checked. Remove the requirement unless the pack page shows it, and check page 2 for it (not in the extracts). Savi's 747 selector (1250 or 1500) matches the pack.
 
@@ -138,9 +140,9 @@ Savi's 748 "up to 3 each, ties reroll" is not printed: the text gives alternate 
 
 ## Road to Hell (A2, 754)
 
-Printed. Warp rift in the centre; ships at least 50 cm from the rift; alternating placement of phenomena; the game lasts eight turns (no clock). Primary: non-crippled ships within 20 cm of the rift at the end earn their cost. Secondary: 1-2 Into the Rift (full: a capital ship or escort squadron enters and exits; partial: enters and is destroyed); 3-4 Protect the Planet (needs a planet); 5-6 Rally to the Flag.
+Printed. Warp rift in the centre; ships at least 50 cm from the rift; alternating placement of phenomena; the game lasts eight turns (the pack clock on page 2 also applies; see the amendment under Manna). Primary: non-crippled ships within 20 cm of the rift at the end earn their cost. Secondary: 1-2 Into the Rift (full: a capital ship or escort squadron enters and exits; partial: enters and is destroyed); 3-4 Protect the Planet (needs a planet); 5-6 Rally to the Flag.
 
-Corrections. "Medium planet 50 cm right" is an invented placement: no planet is placed by the text, though the Protect the Planet objective names one. Either label the planet as your choice or ask thepangaean for the source's planet placement. "Three extra placements each like A1" is not printed (the count is open): label it. "Same clock as A1": A2 has no clock, so remove it. "Destroyed means failed final return" is not printed: the partial result is "enters and is destroyed." Label your reading. The "Hard approach weight .35" is an AI choice: label.
+Corrections. "Medium planet 50 cm right" is an invented placement: no planet is placed by the text, though the Protect the Planet objective names one. Either label the planet as your choice or ask thepangaean for the source's planet placement. "Three extra placements each like A1" is not printed (the count is open): label it. "Same clock as A1": correct, the pack clock applies (see the amendment under Manna). "Destroyed means failed final return" is not printed: the partial result is "enters and is destroyed." Label your reading. The "Hard approach weight .35" is an AI choice: label.
 
 ## Mission Eight (725), dd-ch1-m8
 
@@ -167,8 +169,8 @@ The attack roll is printed as "both players roll their attack rating; high roll 
 11. Gauntlet (M14): exit is the far short edge; Orks enter from either long edge, not staged inside; the transport total is the two-ship rule, not 300.
 12. Convoy 45 (Tactica Voidis): check the shortfall direction ("above" on the printed table).
 13. Privateer II (Damaged Escorts): 4 or 5 is damage control, 6 is battles on; the 4 to 5 "waits" and 6 "recovers" are wrong.
-14. Manna (A1, 753): no clock. Remove the 2 hour / 2½ hour reference.
-15. Road to Hell (A2): no clock, and the planet and extra placements are unprinted.
-16. Savi's 752 cruiser-or-battleship requirement: remove unless page 2 of the pack says so.
+14. ~~Manna (A1, 753): no clock.~~ Withdrawn: pack page 2 prints the 2h or 2½h clock for every mission. Keep it with the eight turns.
+15. Road to Hell (A2): the planet and extra placements are unprinted (label them). ~~No clock~~ withdrawn: the pack clock applies.
+16. ~~Remove Savi's 752 cruiser-or-battleship requirement.~~ Withdrawn: pack page 2 prints it. Keep it.
 
 The rest of the guesses are keep or label. The items marked open need the pack's page 2, the rulebook, or the Lar'shi side, which the extracts do not give. The part 1 rulings still stand.

@@ -12,8 +12,16 @@
   120
  ],
  "map": [
-  "p 90 60 Centre",
-  "v 180 0 120 Patrol"
+  "b 85 55 10 10 Mouse",
+  "a 170 0 10 120 Patrol",
+  "p 25 30 Cloud",
+  "p 25 90 Rocks",
+  "p 65 30 Cloud",
+  "p 65 90 Rocks",
+  "p 115 30 Cloud",
+  "p 115 90 Rocks",
+  "p 150 30 Cloud",
+  "p 150 90 Rocks"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -21,7 +29,7 @@
   60.0
  ],
  "diagram": null,
- "notes": "Diasporex central group within 10 cm of one another, >60 cm from patrol zone.",
+ "notes": "Warp Rift 15: central mouse group within 10cm of one another, patrol more than 60cm distant. Right edge, strip depth, slots, proxies and dense terrain illustrative. No printed diagram.",
  "sourceRules": {
   "Forces": "Agreed points limit. The patrol (\"cat\") spends up to the limit; the Diasporex (\"mouse\") up to 25% of it. 1000:250 is ideal. The scenario is for Diasporex vs any enemy patrol.",
   "Battlezone and set-up": "- Any battlezone except the mercurial zone, dense in celestial phenomena, set up by agreement with enough features for a chase. Table size not stated.\n- Diasporex set up first in the centre of the table, all within 10cm of each other and more than 60cm from the edge of the patrol's deployment zone, on a short table edge.\n- Patrol sets up anywhere along its table edge in its deployment zone, more than 60cm from any Diasporex ship.\n- No diagram.",

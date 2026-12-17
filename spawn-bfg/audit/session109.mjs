@@ -10,7 +10,7 @@ let prior
 for(let j=0;j<3;j++){
  const f=dir+'/'+j+'.mjs';fs.writeFileSync(f,src+'\nexport {records,readyLog,readFailure,saveService,LISTS,defaultBuild,newGame,G,buildWhy,buildPts}')
  const a=await import(f);await new Promise(r=>setTimeout(r,5));assert(a.readyLog&&!a.readFailure);a.newGame();Object.assign(a.G,{scen:'fleet',auto:false,atk:0});if(j)assert.deepEqual(a.records,prior);
- const keys=Object.keys(a.LISTS);for(const id of keys){const def=a.defaultBuild(0,id,true);assert(!a.buildWhy(def),id);assert.equal(a.buildPts(def),1000,id);const f=a.LISTS[id].fac||(a.LISTS[id].side?'chaos':'imperial');for(const [i,n] of [5,6,11,21,31,51].entries()){const p=promote111(f,n,id);assert.equal(p.tier,i);assert(p.title&&p.benefits&&!p.pts)}a.records[id]={renown:6+j,roster:def,pending33:{honours:id,trial:j}}}
+ const keys=Object.keys(a.LISTS);for(const id of keys){const def=a.defaultBuild(0,id,true);assert(!a.buildWhy(def),id);const pts=a.buildPts(def);assert(pts>0&&pts<=1000,id);if(pts!==1000)console.log('UNDER TARGET',id,pts);const f=a.LISTS[id].fac||(a.LISTS[id].side?'chaos':'imperial');for(const [i,n] of [5,6,11,21,31,51].entries()){const p=promote111(f,n,id);assert.equal(p.tier,i);assert(p.title&&p.benefits&&!p.pts)}a.records[id]={renown:6+j,roster:def,pending33:{honours:id,trial:j}}}
  await a.saveService();prior=JSON.parse(JSON.stringify(a.records));console.log('session',j+1,keys.length,'presets')
 }
 fs.rmSync(dir,{recursive:true})

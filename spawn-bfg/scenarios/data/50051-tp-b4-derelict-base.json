@@ -13,7 +13,9 @@
  ],
  "map": [
   "a 0 0 180 30 A",
-  "b 0 90 180 30 B"
+  "b 0 90 180 30 B",
+  "o 60 60 I",
+  "o 120 60 II"
  ],
  "illustrationOnly": false,
  "stated": [
@@ -49,7 +51,8 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "778 · B4 p13: long centreline (60,60 and 120,60 cm), no terrain invented. Use existing Warsphere profile. First actual volley unlocks both; earlier torpedoes stay exempt. Nearest mobile ship by centre, roster order ties; stop at contact, no terrain diversion. End phase per player including alternate close. Killing blow earns 200; review indirect/pending attribution, neutral AI, team indexing, and satellite movement across hazards."
  ],
  "code_rules": [
   "folio619"

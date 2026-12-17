@@ -12,9 +12,10 @@
   120
  ],
  "map": [
-  "a 0 0 30 120 Tyranids",
+  "b 0 0 30 120 Tyranids",
   "l 0 0 180 Solblade",
-  "l 0 120 180 Solblade"
+  "l 0 120 180 Solblade",
+  "v 180 0 120 Escape"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -30,7 +31,7 @@
    ]
   }
  ],
- "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image. Draft 1044: Stem at centre, full width from Tyranid T2. Exit either long edge or far short edge ahead of wave. Barrage auto-spaced, clear field by agreement.",
  "sourceRules": {
   "Forces": "- Solblade: up to 250 points.\n- Tyranid: a fleet of 1,500 points.",
   "Battlezone and set-up": "- Any battlezone; celestial phenomena per the rulebook or by agreement.\n- The Tyranid fleet starts up to 30cm from a short table edge. The Solblade enters from either long table edge.\n- Diagram: a table with \"Solblade entry\" along the top and bottom (long) edges, the Tyranid deployment zone at the left short edge with a 30cm arrow. No other dimensions printed.",
@@ -49,10 +50,12 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1044 · private XR preset and deployment; Stem at centre, full width from Tyranid T2. Exit either long edge or far short edge ahead of wave. Barrage auto-spaced, clear field by agreement."
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "Private draft · 1093–94,1103 · independent Swords, mixed option, damage control and drifting escorts · see review851 and savi-guesses"
  ],
  "objectives": [],
  "family": "302",

@@ -1,0 +1,8 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('newGame G musterUnit bayN PRESETS launchCraft reload46 strike69 prepareCraft LOP syncLop388 setTbl tbl LO lowPhase'.split(' '))
+for(const team of [0,1])for(const list of ['kororvesh','merchantfleet'])for(const c of ['strong499','bast499']){
+ a.newGame();const g=Object.assign(a.G,{scen:'fleet',ships:[],units:[],blasts:[],terrain:[],phase:'shoot',auto:true,turn:1});const strong=c==='strong499',s=a.musterUnit({list},team,{ships:[[c,'Miner']]}).ships[0];Object.assign(s,{x:0,z:0,off:false});const n=a.bayN(s);assert.equal(n,strong?3:2);assert.equal([...new Set(a.PRESETS(n,s).flat())].sort().join(''),strong?'B':'ABF');const goal={x:2,z:1};if(strong){for(const k of 'AFOT')for(const preset of [false,true])assert.equal(a.launchCraft(s,[k],goal,[],preset),null);assert.deepEqual(a.prepareCraft(s,['F','B']),['B'])}
+ const w=a.launchCraft(s, strong?['B','B','B']:['A','F'],goal);assert(w);assert.equal(w.sq.length,n);assert.equal(s.weapons.find(q=>q.torp).loaded,strong);a.reload46(s);assert(s.weapons.find(q=>q.torp).loaded)
+ const p={kind:'planet',x:4,z:0,size:'small',things:[]},q={...p,things:[]};g.terrain=[{kind:'moon'},p,q];assert.equal(a.syncLop388(),p);a.syncLop388();assert.equal(p.things.length,1);a.setTbl('low');assert.equal(a.tbl,'low');s.low=true;s.x=a.LO.x0+1;await a.lowPhase(1-team);assert.equal(s.x,a.LO.x0+1.5);p.gone=true;assert.equal(a.syncLop388(),q);q.dead=true;assert.equal(a.syncLop388(),null);a.setTbl('low');assert.equal(a.tbl,'main');g.apl=p;assert.equal(a.syncLop388(),p)
+}console.log('8 launches and non-assault low orbit transitions')

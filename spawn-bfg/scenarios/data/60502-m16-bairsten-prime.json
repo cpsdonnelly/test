@@ -1,60 +1,64 @@
 {
- "code": "60502",
- "title": "Battle 2: Bairsten Prime",
- "id": "m16-bairsten-prime",
- "approved": false,
- "reviewOnly": true,
- "sheet": 125,
- "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-bairsten-prime.md",
- "source": "BFG Magazine 16 · Magazine 16, printed p.23-25 (PDF p.25-27)",
- "table": [
-  180,
-  120
- ],
- "map": [
-  "a 0 0 15 120 Entry",
-  "b 165 0 15 120 Reserve"
- ],
- "illustrationOnly": true,
- "stated": [
-  10.0,
-  15.0,
-  30.0,
-  150.0
- ],
- "diagram": [
-  {
-   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-bairsten-prime.png",
-   "state": "scale conflict",
-   "cm": [
-    150.0,
+  "code": "60502",
+  "title": "Battle 2: Bairsten Prime",
+  "id": "m16-bairsten-prime",
+  "approved": false,
+  "reviewOnly": true,
+  "sheet": 125,
+  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-bairsten-prime.md",
+  "source": "BFG Magazine 16 · Magazine 16, printed p.23-25 (PDF p.25-27)",
+  "table": [
+    180,
+    120
+  ],
+  "map": [
+    "a 0 0 15 120 Chaos",
+    "b 120 30 60 60 Navy",
+    "p 155 60 World",
+    "l 165 0 15 Contacts",
+    "l 165 120 15 Contacts"
+  ],
+  "illustrationOnly": true,
+  "stated": [
+    10.0,
     15.0,
     30.0,
-    30.0,
-    15.0
-   ]
-  }
- ],
- "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
- "sourceRules": {
-  "Forces": "- Agree a points limit. Attacker up to it; defender up to 50% more. No ships from Battle #1, except Appeal reinforcements (not free Ld6 replacements).\n- Defender gets an extra D6x10 points of planetary defences per 500 points (or part) of the attacker's fleet.\n- Attacker may take two free transports or one free heavy transport per 500 points; two transports before each further heavy transport. Convoy variants cost points.\n- Historical fleets as listed above.",
-  "Battlezone and set-up": "- Medium planet (rulebook p.76), moon optional; Outer Reaches phenomena, ignoring planet results; separate low-orbit table.\n- Defender sets up first: one third of fleet by planetary assault rules, rest as Contact-marker divisions along either long edge within 15cm of the short edge nearest the planet. Attacker within 15cm of the table edge farthest from the planet.\n- Diagram (landscape): attacker's table edge strip 15cm at left; defender's reserve edge strip 15cm at right; 150cm arrow along the bottom; a defender's deployment area block near the right edge containing the planet, with two 30cm callouts. Exact reading of the callouts is uncertain.",
-  "First turn": "Both roll a D6; the highest chooses first or second turn.",
-  "Special rules": "Contact markers: moved by the defender after movement, before shooting. From the defender's second turn roll a D6 per marker; 6 reveals the division within 10cm of the marker. The score needed drops by 1 each later turn. Revealed ships cannot use special orders that turn except Brace For Impact; unrevealed markers cannot be shot. Planetary assault rules (p.76) apply.",
-  "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
-  "Victory conditions": "As normal for planetary assaults (rulebook p.76).",
-  "Diagram": "- Image: diagrams/m16-bairsten-prime.png (BFG Magazine 16, PDF p.25, printed p.23).\n- Orientation: landscape table; short edges left and right. No table size is printed.\n- Left short edge strip, labelled \"Attacker's Table Edge\" (rotated), with a \"15cm\" arrow across its width at the top.\n- Right short edge strip, labelled \"Defender's Reserve Edge\" (rotated), with a \"15cm\" arrow across its width at the bottom.\n- \"Defender's Deployment Area\": a rectangular block in the right part of the table, its right side about 30cm (as printed) in from the Defender's Reserve Edge strip, its top about 30cm from the top edge. Label inside the block, lower left. The planet (white circle, no label) sits in its upper right part.\n- Callout \"30cm\" (vertical double-headed arrow) on the right, from the top edge down to the top of the deployment block.\n- Callout \"30cm\" (horizontal double-headed arrow) from the right side of the deployment block to the left edge of the Defender's Reserve Edge strip. The arrow's left end lines up with the block's right edge, so it appears to measure the gap between the block and the reserve edge strip.\n- \"150cm\": a horizontal double-headed arrow along the bottom, from the inner edge of the Attacker's Table Edge strip to a point under the left part of the deployment block (its right end stops short of the block, about two thirds of the way across the table).\n- Uncertain: what the 150cm arrow ends at on the right (the picture shows it ending under the left half of the deployment block, not at the planet or reserve strip). Whether the 30cm gap on the right is to the reserve strip or to the table edge is also unclear because the strip is 15cm wide.",
-  "Unclear text": "- At least four Contact markers are required; no maximum is printed.\n- Whether the +/- modifiers apply to the D6 roll or the target number is not stated.\n- Diagram dimensions (150cm, two 30cm, two 15cm) read from the picture only; table width not printed. Which short edge is nearest the planet is shown only in the diagram (reading: the right edge).\n- Planetary assault rules and assault points (rulebook p.76) are not reprinted.\n- \"Two free mines\" in the historical defences is not explained."
- },
- "roster": "Imperial (defender) vs Chaos (attacker), or the reverse; campaign battle 2",
- "rulebook": "XR",
- "rulings": [
-  "Claude ruling Q8"
- ],
- "code_rules": [
-  "folio619"
- ],
- "objectives": [],
- "family": "605",
- "manual": true
+    150.0
+  ],
+  "diagram": [
+    {
+      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-bairsten-prime.png",
+      "state": "scale conflict",
+      "cm": [
+        150.0,
+        15.0,
+        30.0,
+        30.0,
+        15.0
+      ]
+    }
+  ],
+  "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+  "sourceRules": {
+    "Forces": "- Agree a points limit. Attacker up to it; defender up to 50% more. No ships from Battle #1, except Appeal reinforcements (not free Ld6 replacements).\n- Defender gets an extra D6x10 points of planetary defences per 500 points (or part) of the attacker's fleet.\n- Attacker may take two free transports or one free heavy transport per 500 points; two transports before each further heavy transport. Convoy variants cost points.\n- Historical fleets as listed above.",
+    "Battlezone and set-up": "- Medium planet (rulebook p.76), moon optional; Outer Reaches phenomena, ignoring planet results; separate low-orbit table.\n- Defender sets up first: one third of fleet by planetary assault rules, rest as Contact-marker divisions along either long edge within 15cm of the short edge nearest the planet. Attacker within 15cm of the table edge farthest from the planet.\n- Diagram (landscape): attacker's table edge strip 15cm at left; defender's reserve edge strip 15cm at right; 150cm arrow along the bottom; a defender's deployment area block near the right edge containing the planet, with two 30cm callouts. Exact reading of the callouts is uncertain.",
+    "First turn": "Both roll a D6; the highest chooses first or second turn.",
+    "Special rules": "Contact markers: moved by the defender after movement, before shooting. From the defender's second turn roll a D6 per marker; 6 reveals the division within 10cm of the marker. The score needed drops by 1 each later turn. Revealed ships cannot use special orders that turn except Brace For Impact; unrevealed markers cannot be shot. Planetary assault rules (p.76) apply.",
+    "Game length and end": "Until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+    "Victory conditions": "As normal for planetary assaults (rulebook p.76).",
+    "Diagram": "- Image: diagrams/m16-bairsten-prime.png (BFG Magazine 16, PDF p.25, printed p.23).\n- Orientation: landscape table; short edges left and right. No table size is printed.\n- Left short edge strip, labelled \"Attacker's Table Edge\" (rotated), with a \"15cm\" arrow across its width at the top.\n- Right short edge strip, labelled \"Defender's Reserve Edge\" (rotated), with a \"15cm\" arrow across its width at the bottom.\n- \"Defender's Deployment Area\": a rectangular block in the right part of the table, its right side about 30cm (as printed) in from the Defender's Reserve Edge strip, its top about 30cm from the top edge. Label inside the block, lower left. The planet (white circle, no label) sits in its upper right part.\n- Callout \"30cm\" (vertical double-headed arrow) on the right, from the top edge down to the top of the deployment block.\n- Callout \"30cm\" (horizontal double-headed arrow) from the right side of the deployment block to the left edge of the Defender's Reserve Edge strip. The arrow's left end lines up with the block's right edge, so it appears to measure the gap between the block and the reserve edge strip.\n- \"150cm\": a horizontal double-headed arrow along the bottom, from the inner edge of the Attacker's Table Edge strip to a point under the left part of the deployment block (its right end stops short of the block, about two thirds of the way across the table).\n- Uncertain: what the 150cm arrow ends at on the right (the picture shows it ending under the left half of the deployment block, not at the planet or reserve strip). Whether the 30cm gap on the right is to the reserve strip or to the table edge is also unclear because the strip is 15cm wide.",
+    "Unclear text": "- At least four Contact markers are required; no maximum is printed.\n- Whether the +/- modifiers apply to the D6 roll or the target number is not stated.\n- Diagram dimensions (150cm, two 30cm, two 15cm) read from the picture only; table width not printed. Which short edge is nearest the planet is shown only in the diagram (reading: the right edge).\n- Planetary assault rules and assault points (rulebook p.76) are not reprinted.\n- \"Two free mines\" in the historical defences is not explained."
+  },
+  "roster": "Imperial (defender) vs Chaos (attacker), or the reverse; campaign battle 2",
+  "rulebook": "XR",
+  "rulings": [
+    "Claude ruling Q8",
+    "1053 · Build-only historical preset, Magazine 16. XR planetary assault table pending original p.76 review. See audit/savi-guesses.md."
+  ],
+  "code_rules": [
+    "folio619"
+  ],
+  "objectives": [],
+  "family": "605",
+  "manual": true
 }

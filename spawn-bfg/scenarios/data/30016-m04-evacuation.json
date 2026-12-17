@@ -51,10 +51,13 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "957: Magazine 4 evacuation, ten basic transports instead of variant roster, left entry 20 x 30 cm and 180 x 120 table provisional. Base D10 events implemented 976; variant ships pending."
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "976 · Voidis 98 D10 from third defender turn, absent types skipped",
+  "980 · Magazine 4 raider table; provisional hulls and craft assignments"
  ],
  "objectives": [],
  "family": "300",

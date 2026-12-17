@@ -2,24 +2,24 @@
 Zero-based uploaded ships.json. Base-only values XR → game, before list overrides, variants and fittings. Numeric pairs only. Profile is not a behaviour pass. Related includes systems outside the registry.
 
 ## 000 Emperor Battleship · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: emperor · gothic, armageddon, bastion, banisher   
 XR Imperium p.63-88 · 365 · Ponderous (no Come to New Heading). Sensors +1 Ld at all times (max 10). Attack craft: AB 30cm +5pts, TB 20cm +80pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 001 Apocalypse Battleship · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: apocalypse · armageddon, bastion, banisher   
 XR Imperium p.63-88 · 365 · Ponderous (no Come to New Heading). Underpowered lances: if it fires lances beyond 30cm during its turn, place a blast marker in contact with its rear arc  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 002 Oberon Battleship · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: oberon · armageddon, banisher   
 XR Imperium p.63-88 · 355 · Ponderous (no Come to New Heading). Sensors +1 Ld at all times (max 10). Attack craft: AB 30cm +5pts, TB 20cm +80pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 003 Retribution Battleship · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: retribution · gothic, bastion, bakka, banisher   
 XR Imperium p.63-88 · 355 · Ponderous (no Come to New Heading)  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 004 Victory Battleship · Imperial Navy
 PROFILE: victory   
@@ -31,24 +31,24 @@ Live: Port lances {'arc': 'left', 'range': 60, 'lance': 4}; Starboard lances {'a
 Special behaviour: unverified
 
 ## 005 The Vae Victis (unique) · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: victis353 · bakka   
 XR Imperium p.63-88 · 330 · Ponderous (no Come to New Heading)  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 006 Exorcist Grand Cruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: exorcist396 · bastion   
 XR Imperium p.63-88 · 260 · Ablative Prow Armour (ignores Prow Armament Damaged crits; lost if prow torpedoes taken). Attack craft: AB 30cm +5pts, TB 20cm +60pts. Refit: may reduce the range of its macrobatteries to 30cm in order to increase their firepower to 10, for no extra cost. May also buy one of: Prow Torps 30cm S6 (F) +25pts; Comms Uplink +1 Ld +20pts; Improved Thrusters (+D6cm on All Ahead Full) +5pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 007 Vengeance Grand Cruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: vengeance396 · bastion   
 XR Imperium p.63-88 · 230 · Ablative Prow Armour (ignores Prow Armament Damaged crits; lost if prow torpedoes taken). May buy one of: Prow Torps 30cm S6 (F) +25pts; Comms Uplink +1 Ld +20pts; Improved Thrusters (+D6cm on All Ahead Full) +5pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 008 Avenger Grand Cruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: avenger396 · bastion   
 XR Imperium p.63-88 · 200 · Ablative Prow Armour (ignores Prow Armament Damaged crits; lost if prow torpedoes taken). May buy one of: Prow Torps 30cm S6 (F) +25pts; Comms Uplink +1 Ld +20pts; Improved Thrusters (+D6cm on All Ahead Full) +5pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 009 Mars Battlecruiser · Imperial Navy
 PROFILE: mars   
@@ -60,19 +60,19 @@ Live: Launch bays (port S2 + starboard S2) {'bays': 4, 'mount': 'bays', 'arc': '
 aimKit 15 and moreAA 10 applied; tbay 40 generic, eligibility to test
 
 ## 010 Dominion Battlecruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: dominion · bakka   
 XR Imperium p.63-88 · 260 · Attack craft: TB 20cm +40pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 011 Mercury Battlecruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: mercury · bakka   
 XR Imperium p.63-88 · 255 · Always rolls 3D6 on the Catastrophic Damage table instead of 2D6 (treating any result greater than 12 as 12). Refits: 45cm Macrobatteries to 60cm +10pts; swap nova cannon for torpedo salvo (30cm S6 F), -20pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 012 Armageddon Battlecruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: arm396 · armageddon, bastion   
 XR Imperium p.63-88 · 235 · May swap prow torpedoes for a prow nova cannon (30-150cm, Template, F), +20pts  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 013 Overlord Battlecruiser · Imperial Navy
 PROFILE: overlord   
@@ -84,9 +84,9 @@ Live: Port macrobatteries {'arc': 'left', 'range': 60, 'fp': 8}; Starboard macro
 Special behaviour: unverified
 
 ## 014 Cardinal Battlecruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: cardinal · bakka   
 XR Imperium p.63-88 · 200 · -  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 015 Dictator Cruiser · Imperial Navy
 PROFILE: dictator   
@@ -152,19 +152,19 @@ Live: Port macrobatteries {'arc': 'left', 'range': 30, 'fp': 6}; Starboard macro
 Special behaviour: unverified
 
 ## 022 Endurance Light Cruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: endurance · armageddon, bastion, bakka   
 XR Imperium p.63-88 · 110 · +1 boarding-defence result  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 023 Defiant Light Cruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: defiant · armageddon, bastion   
 XR Imperium p.63-88 · 110 · +1 boarding-defence result  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 024 Siluria Light Cruiser · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: siluria · bakka, expedition   
 XR Imperium p.63-88 · 100 · Improved Thrusters (+D6cm on All Ahead Full)  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 025 Sword Frigate · Imperial Navy
 PROFILE: sword   
@@ -185,19 +185,19 @@ Live: Macrobatteries {'arcs': ['left', 'front', 'right'], 'mount': 'prow', 'rang
 Special behaviour: unverified
 
 ## 027 Havoc Frigate · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: nhavoc · bakka   
 XR Imperium p.63-88 · 35 · -  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 028 Falchion Frigate · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: falchion · armageddon, explorator   
 XR Imperium p.63-88 · 35 · -  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 029 Viper Destroyer · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: viper · bakka   
 XR Imperium p.63-88 · 35 · -  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 030 Cobra Destroyer · Imperial Navy
 PROFILE: cobra   
@@ -209,9 +209,9 @@ Live: Macrobattery {'arcs': ['left', 'front', 'right'], 'mount': 'prow', 'range'
 GAP no Cobra sensor swap in variants
 
 ## 031 Ramilies Star Fort · Imperial Navy
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: citadel304 · station deployment   
 XR Imperium p.63-88 · 875 · Star fort (may rotate). High-orbit defence; may replace a planet (30cm range). Cost always in the fleet list; fleet must be 2000+ pts. Full quadrant/basilica mechanics: see Imperial Navy Ship Special Rules  
-Missing as a separate ship; check aliases before adding.
+1210 · Registry match; check list price overrides and behaviour separately.
 
 ## 032 Ark Mechanicus Omnissiah's Victory (unique) · Adeptus Mechanicus
 NO DIRECT PROFILE: no match in class registry   
@@ -1313,9 +1313,9 @@ Live: Lightning arc {'arc': 'front', 'range': 30, 'fp': 3, 'closing': True}
 Special behaviour: unverified
 
 ## 179 Necron Tomb Complex · Necrons
-NO DIRECT PROFILE: no match in class registry   
+PROFILE: tomb1160 · low orbit defence   
 XR Xenos p.38-51 · 175 · 0-1. Ld 7. Cannot be destroyed. Rules: see Necron Ship Special Rules  
-Missing as a separate ship; check aliases before adding.
+Added 1160; suppression and four timings audited, frontage choices provisional.
 
 ## 180 Necron Pylon · Necrons
 PROFILE: pylon   

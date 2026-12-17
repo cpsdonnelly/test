@@ -41,10 +41,13 @@
   "Claude ruling R-6"
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "1067",
+  "Private draft · 1095 · optional Green Tide and Corsairs rosters; replacements unresolved · see review851 and savi-guesses"
  ],
  "objectives": [],
  "family": "505",
  "manual": true,
- "mapReference": "sector only"
+ "mapReference": "sector only",
+ "practice1067": "12-system session campaign. Sector map only, deploy on the rolled XR mission. See provisional ledger 1067."
 }

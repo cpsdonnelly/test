@@ -12,8 +12,11 @@
   120
  ],
  "map": [
-  "v 0 0 120 Chaos",
-  "v 180 0 120 Escape"
+  "a 0 0 4 120 Chaos",
+  "b 30 0 30 120 I",
+  "b 60 0 30 120 II",
+  "b 90 0 30 120 III",
+  "b 120 0 60 120 Fort"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -32,7 +35,7 @@
    ]
   }
  ],
- "notes": "Partial schematic. Original plate governs bearings and positions. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "notes": "Provisional: three parallel 30 cm patrol strips after the 30 cm approach, then a 60 cm fortress strip. 4 cm entry ink only. Only routes 2 and 3 dimensioned in source. See 1071.",
  "sourceRules": {
   "Forces": "- Recommended maximum 1,500 points.\n- Chaos (attacker): 75% of the Imperial points (e.g. 1,000 Imperial, 750 Chaos).\n- Imperial (defender): at least 25% of points on Escorts and at least 25% on orbital defences.\n- No battleships for either side.",
   "Battlezone and set-up": "- At least one asteroid field (try D3), maybe a Warp Rift; no planets. Table size is not stated.\n- Imperial forces deploy first. Escorts are all patrolling: each squadron is assigned to a patrol route. Cruisers are \"on standby\" and not on the table. Orbital defences go in the Fortress Zone.\n- Chaos deploys second, right on the edge of a short table edge, and must exit the opposite short edge.\n- Diagram (read from the page image): a table seen with the Chaos board edge at the left and the Imperial board edge at the right. Vertical dashed lines divide the table into Patrol Route 1, Patrol Route 2, Patrol Route 3 and the Fortress Zone moving left to right. A \"30cm\" double arrow spans Patrol Route 2 and another \"30cm\" double arrow spans Patrol Route 3. Patrol Route 1 has no printed width (reading: the same 30cm, see Unclear text). The Fortress Zone arrow runs from the third dashed line to the Imperial edge with no printed measurement.",
@@ -51,10 +54,12 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "1071 · detection, fixed patrols and percentage escape"
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "Private draft · 1100–01 · Hard patrol projection and save checks; Navy sweep still flagged · see review851 and savi-guesses"
  ],
  "objectives": [],
  "family": "302",

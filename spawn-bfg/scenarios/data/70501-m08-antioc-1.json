@@ -12,7 +12,7 @@
   120
  ],
  "map": [
-  "a 30 30 120 60 -",
+  "b 30 30 120 60 -",
   "p 90 60 World"
  ],
  "illustrationOnly": true,
@@ -22,7 +22,7 @@
   45.0
  ],
  "diagram": null,
- "notes": "Surprise Attack backdrop. At least one planet in the Mercurial Zone.",
+ "notes": "Surprise Attack backdrop. At least one planet in the Mercurial Zone. Provisional orbital area only; shared 70501. Not measured from the sector chart.",
  "sourceRules": {
   "Forces": "- Imperial (Flotilla Sylvanus, attacking): 33% of the Chaos fleet's points (660 points against 2,000), no battleships. Space Marine or Eldar fleets are limited to 25% of the enemy total.\n- Chaos (defending): any points value agreed (the example is 2,000).",
   "Battlezone and set-up": "- Mercurial Zone, at least one planet on the table.\n- Set-up as Scenario Four: Surprise Attack, rulebook p.72 (not reproduced). Table size not stated.\n- No diagram printed.",
@@ -43,7 +43,8 @@
   "Claude ruling R-6"
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "973 · Surprise Attack inherited, scans and escape provisional"
  ],
  "objectives": [],
  "family": "705",

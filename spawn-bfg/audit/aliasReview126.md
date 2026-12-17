@@ -70,3 +70,4 @@ Book:line | Source | Lead | Compared | Exception
 13:164 | Charybdis Class Hive Ship *Battleship* | charybdis | 3 |  
 13:176 | Kraken *Escort* | kraken | 2 |  
 13:177 | Vanguard Drone *Escort* | vanguard | 3 | reject: use vdrone (Vanguard Drone) instead of Space Marine cruiser. Wrong candidate: hp 1 vs 6, turrets 1 vs 3
+1210 · Confirmed Imperial Havoc Frigate uses nhavoc, Bakka; havoc is the separate Chaos raider. Both have base cost 35. Imperial 000–031 registry refreshed, not an equipment signoff.

@@ -1,0 +1,5 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('newGame G musterUnit placeUnit step385'.split(' '));a.newGame();delete globalThis.bfgBench
+const g=a.G;Object.assign(g,{ships:[],units:[],fleets:[],cmd:[null,null],phase:'move',actor:0,atk:0,auto:false,scen:'fleet',practice385:true,busy:false,turn:1,mode:0,terrain:[],blasts:[],waves:[],mines:[],salvos:[],failed:[false,false]});for(let t=0;t<2;t++){const f={list:t?'incursion':'gothic',units:[{name:'Test',ships:[[t?'murder':'lunar','Test'+t]]}]};g.fleets.push(f);const u=a.musterUnit(f,t,f.units[0]);a.placeUnit(u,{div:0,yaw:t?Math.PI:0,spots:[{s:u.ships[0],x:0,z:t?-3:3}]})}
+const s=g.ships[0];const move=a.step385();await Promise.resolve();assert.equal(g.prompt.yes,'MOVE');const {x,z,yaw}=g.step385.path885;assert.equal(s.z,3);g.prompt.res(true);globalThis.bfgBench={};await move;assert(Math.hypot(x-s.x,z-s.z)<.001);assert(Math.cos(yaw-s.yaw)>.999999);assert(s.moved&&!g.busy&&!g.step385);console.log('Course confirmed',x,z,yaw)

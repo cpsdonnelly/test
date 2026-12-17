@@ -185,7 +185,10 @@ fn fragment(c: VertexOutput) -> vec4f {
     let zr = tmarks[i]; let zi = tmarks[i + 1]; if (zi.y < .5) { continue; }
     if (p.x > zr.x && p.x < zr.z && p.y > zr.y && p.y < zr.w) {
       let tz = select(vec3f(1., .55, .1), vec3f(.7, .15, .85), zi.x > .5);
-      let e2 = min(min(abs(p.y - zr.y), abs(p.y - zr.w)), min(abs(p.x - zr.x), abs(p.x - zr.z)));
+      let diagonal764 = zi.w * (p.x * 5. / 9. - p.y) - 3.5;
+      if (abs(zi.w) > .5 && diagonal764 < 0.) { continue; }
+      var e2 = min(min(abs(p.y - zr.y), abs(p.y - zr.w)), min(abs(p.x - zr.x), abs(p.x - zr.z)));
+      if (abs(zi.w) > .5) { e2 = min(e2, diagonal764 * .87416); }
       col += tz * select(1., .45, zi.z > .5) * (.155 + .025 * sin(t * 2. + p.x * 2.) + .78 * (1. - smoothstep(.025, .07, e2)));
     }
   }

@@ -16,7 +16,15 @@
   "v 120 0 120 -",
   "l 0 60 180 -",
   "v 0 30 60 Eldar",
-  "b 60 0 120 120 Contacts"
+  "o 3 50 Arina",
+  "o 3 70 Eternity",
+  "v 180 0 120 Exit",
+  "o 65 30 Contact",
+  "o 65 90 Contact",
+  "o 120 30 Contact",
+  "o 120 90 Contact",
+  "o 172.5 30 Contact",
+  "o 172.5 90 Contact"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -27,7 +35,7 @@
   180.0
  ],
  "diagram": null,
- "notes": "D3 fields per cell. Ork contacts ≥60 cm in and ≥50 cm apart.",
+ "notes": "Build positions. Shuffle four real markers and two blanks; left is sunward. D3 fields per cell; actual fields rolled at setup.",
  "sourceRules": {
   "Forces": "- Eldar: the Spirit of Arina (Admiral Akaeris Starblade, Ld9, 1 re-roll) and the Wraithship Eternity (Ld8, pulsar lances and torpedoes).\n- Orks: Terror Kroozer Da Basha (Warlord Thruk Usha, Ld8, 1 re-roll); 6 Onslaught Attack Ships Koolz Dakka (Ld5); 3 Ravager Attack Ships Wold Krusha (Ld7); 3 Savage Gunships Meen Leens (Ld6).\n- The Ork fleet is divided into four equal parts, each assigned to a marker, plus two blank markers.\n- Spirit of Arina: the Flame of Asuryan model and rules (from the Yriel's Raiders pdf), without the Aspect Warriors upgrade, with Vampire Raiders added to its launch bay capacity. With the Eldar MMS rules, use the Void Dragon profile.",
   "Battlezone and set-up": "- Table 180cm x 120cm. One short table edge is the sunward edge. Divide the board into 60cm x 60cm squares and place D3 asteroid fields in each square.\n- The two Eldar ships enter from the short sunward edge, at least 30cm from the long table edges.\n- The Ork player places the markers anywhere at least 60cm from the sunward edge and at least 50cm apart. Marker and activation rules are those of the Convoy scenario in the rulebook.\n- No diagram is printed.",

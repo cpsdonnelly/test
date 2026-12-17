@@ -967,3 +967,403 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-16 · A2 Road to Hell now uses pack setup and BP. Score each surviving non-crippled ship within 20cm of central rift at finish only; three secondary grades separate. Test interpretations 754.
 2026-12-16 · 755 A3 pack setup and stratagems. All now, or smaller force arriving T3 via two markers, or larger T4 via four. Place markers the preceding turn. Printed p6, provisional details logged.
 2026-12-16 · 756 Claude review 1: Garit arrivals now share a random edge per wave instead of independent edges. Preserve creator 6+ ordnance ruling over contrary reviewer suggestion. Shuttle exit short loses; Claw neutral Tyranid withdrawal draw provisional.
+2026-12-16 · 757 Creator ordnance ruling: final E instead of shiftable E, separate shooting-only jinx instead of shield flag. Require actual disengagement for Into the Claw draw labels.
+2026-12-16 · 758 Supply and Demand: automatic 3+ becomes optional before rolling (my reading of “can increase”; AI takes it). Mission One keeps opposing Lar’shi as Heroes per force record, proxy not verified.
+2026-12-16 · 759 Gauntlet fixed: diagram orientation now reversible by Imperial player. Orks start first movement on long boundary rather than inside it (my placement convention).
+2026-12-16 · 760 Both Privateers: damage control drift precedes rather than consumes normal movement. Surviving repeat 4–5 still moves, provisional.
+2026-12-16 · 763 · A3 p6 all reserves due together on T3 or T4. Check every unit independently. Only units without any fitting marker retry next turn, a provisional fallback not specified in print.
+2026-12-16 · 764 · A3 p6 optional test only: assume both arrows mean 45 cm, mirror offsets at bottom right for parallel diagonals (45,0)–(180,75) and (0,45)–(135,120). Outer triangles by stem, not measured plate proportions. Original long edges still selectable. Needs owner review.
+2026-12-16 · 765 · A3 p6 double normal destruction VP: use actual capital destruction value including special premiums, not sticker cost. Individual destroyed escorts still add their printed cost over normal squadron scoring (provisional). No extra for cripple or disengagement alone.
+766 · 2026-12-16 A3 redemption uses the damage crossing each threshold once, not the aggregate again at AA settlement.
+2026-12-16 · 767 · A3 provisional: surviving unwithdrawn reserves contest the field for wipeout, You Cowards and wreck salvage until entry. Pack p2 mentions ships on the mat, not this interaction. Review a timed end before arrival. Previously only wipeout and clearance waited.
+2026-12-16 · A4 generic sheet → central rift, first 5+ scatters each player turn, free facing then normal play, three secondaries, standard VP. 772 · A4 PDF p7. Provisional pack clock without printed turn cap, standard rift size, random continuous direction, squadron stops together on first base reaching edge, common facing by 15° steps. No landing collision resolution yet. Break the Line uses opposite long edge, all non-BB capitals count as cruisers, escaping escorts count as removed for screen. Lost rift ship uses final loss. Review AI, collisions, AA and time expiry later.
+2026-12-16 · A5 generic VP → 8 tokens per side, plans 300 VP, others 50 VP held at end, carriers barred from withdrawal, captured on winning offensive boarding, dropped upon destruction. 774 · A5 p8 test rulings: alternate human seat first, 20cm centre spacing, random plans after deployment, base covers token centre at movement finish, first attacker holds group boarding spoils. Pack clock, no printed turn cap. No extra unlocated terrain. AI weights heuristic. Review combined salvo contribution, forced exits, AA, crowded placement and clock before approval.
+2026-12-16 · A6 generic VP → marked short edge, escalating shared pull, centre rift, edge-only withdrawal and half VP for swallowed ships; 8 rounds or two hours, Headhunters / screen / breakthrough. 775 · A6 p9: organiser simulated by player choice or random AI side. Sum one shared roll of round-number D6; pull along table x, stem beyond edge destroyed; normal rift test interrupts pull. Include drifting wrecks without paying twice. Half cost rounded down per ship, score remaining escort group separately. Full trios per exiting squadron. Review interrupted rift movement, nonstandard exits, mixed escort losses, AI weight and AA.
+2026-12-16 · B1 generic sheet → central rift, most expensive capital with command, enemy kill doubles, 8 rounds or 2 hours. Pickup / Navigate / Disgraced. 776 · B1 p10: each fleet deploys its own Bismark first, splitting any squadron after muster. Tied player chooses, AI uses first. Pack cruiser equivalents excluding defences and Space Hulks. Enemy killing blow pays a second destruction award; forced exit ordinary destruction only. No eligible secondary mark → ungraded. Disgraced Ship uses existing damage attribution, excludes both Bismarks. Review grouped dice contributors, alternate damage, rare forced departures, alien profiles and detached squadron state.
+2026-12-16 · B3 generic setup → split fleet, distinct initial cells, turn two and three arrivals. Standard VP, Headhunters / Navigate / Protect the Flag, eight turns or two hours. 777 · B3 p12: six 60cm cells on XR table numbered across rows. Random deployment priority, alternate within rolled cells. Require 3 separate units, shuffle detachment order up front. Both reinforcements roll sectors independently and form inward from the long edge, blocked units retry same sector next turn. Central rift supplied for secondary, no other invented phenomena. Review third-turn edge, timing, crowded formations and AI muster.
+2026-12-16 · B4 generic sheet → 2 neutral hunters move 10cm and fire from second player’s first End Phase. Revenge, Pyrrhic Avoidance, Break the Line. 778 · B4 p13: long centreline (60,60 and 120,60 cm), no terrain invented. Use existing Warsphere profile. First actual volley unlocks both; earlier torpedoes stay exempt. Nearest mobile ship by centre, roster order ties; stop at contact, no terrain diversion. End phase per player including alternate close. Killing blow earns 200; review indirect/pending attribution, neutral AI, team indexing, and satellite movement across hazards.
+2026-12-16 · B5 generic sheet → pirates, rotating Lunar batteries and competing boarding progress. Capture for 400 VP, pirates 5/3/1 BP. 779 · B5 p14: centre platform and compass patrols, fixed organizer terrain layout with moon. Four groups of three Sword profiles, no roster cost. Activate per group; close up to 25cm within 30cm radius, turn freely. One contact prompt per side at end phase; stay locked on draw/win, crew barred after loss; first opposing win resets codes. Margin = locks, station boarding only. Final hit earns pirate BP added to pack BP. Review arcs, patrol overlap, automated boarding, priority of simultaneous contacts, indirect kills, clock and team 2 interactions.
+2026-12-16 · B6 generic → ten hidden markers, 3/2/1 multipliers, salvage primary. 780 · B6 p15 Retrieve the Salvage · OPEN
+780.1 Transports unspecified: six free conventional per side inferred from B5; zero VP, split as 3+3, 2+2+2, 2+4 or 6 pending escort minimum review. AI 3+3.
+780.2 Two rows: 5 each at x20/55/90/125/160, y40/80 cm. Independent uniform 0–2 rolls, not balanced. Centre moon; organizer placements arbitrary.
+780.3 Stop means base covers marker centre at movement end. Bank immediately even on later loss/withdrawal. No cargo transfer. Capital equivalents ×2. AI preference for nearest unclaimed ignores values.
+780.4 Salvage alone decides including tied draw. Standard VP separate 7/4/1 secondary, no early clearance or rift points. Inherit 1250/1500, rating placement, two hours, average-round cutoff. Confirm scoring interaction.
+
+2026-12-16 · Hard movement now values B5 station contact, B6 salvage and A5 unclaimed caches; provisional weights 782.
+2026-12-16 · 783 · Savi UI choice: A5/B6 marker taps now draft a legal course with pickup or base shortfall preview before MOVE rather than committing a nearby point. Collection still requires a stop. Hidden B6 values stay hidden.
+2026-12-16 · 784 · A5 ship cards list controlled tokens, plans and end-game value. Identically located drops share a total on the board and course preview. B6 shows banked salvage by collector, not cargo aboard. Display only; no scoring or timing change.
+2026-12-16 · 785 · Hard previously valued unclaimed caches only on movement. Also pursue and prefer boarding for stealable cargo using public two-sided VP swing and win chance; Savi approach discount .55. No changes to resolution or Normal priorities.
+2026-12-16 · 786 · Solo multi-contact boarding: pick a legal defender instead of committing to first contact or sequential passes. Savi UI order: highest A5 cargo first. Single target, AI and Fleet Duel unchanged.
+2026-12-16 · 787 · Boarding now records both actual strength totals, crew rolls before and after re-roll, contributing modifiers, margin, losses and critical checks in Roll Log. Same odds helper and resolution, no explanatory rolls.
+2026-12-16 · 788 · Show pre-roll boarding strengths at contact from current hull and committed ships, not projected damage. Sentry defence shown as range. No extra rolls.
+2026-12-16 · 789 · Hard used mean sentries and initial rolls only. Enumerate 2D3, actual defensive strength, crew dice and conditional re-rolls in order before choosing to board. No live dice or Normal changes.
+2026-12-16 · 790 · Target selector and alternate contact prompts show current one-on-one clash odds, conditional on reaching the roll. No new prompt, no dice spent.
+2026-12-16 · 791 · Combine prompt compares the current attacking group against the same group plus the proposed ship using live boarding modifiers and group retry eligibility. No resolution or control change.
+2026-12-16 · 792 · Show the direct hull consequence of assigning one boarding hit before selection. No change to allocation or resolution.
+2026-12-16 · 793 · Player allocation: cycle eligible attackers before assigning a hit instead of automatically assigning to the last candidate. One eligible ship still takes it automatically.
+2026-12-16 · 794 · Hard previously used healthiest attacker first. Prefer lower estimated loss on each boarding hit; ties and Normal retain healthiest first. AI preference only.
+2026-12-16 · 796 · Use existing 36-entry local Roll Log to show resolved B6 values, collectors and running totals and A5 token IDs, transfers and drops. No unrecovered B6 value disclosed.
+2026-12-16 · 797 · A5/B6 result replay follows public salvage status at that moment, not final owners. No archived fan battles or secret token values.
+2026-12-16 · 798 · Keep turn seeking and add a separate replay shortcut to cycle recorded salvage events, pausing on the selected frame. Local A5/B6 results only.
+2026-12-16 · 799 · A5/B6 result replay timeline: narrow gold salvage event ticks, wider green Fleet 1, coral Fleet 2 or ivory tie markers when the salvage lead changes on an event. Salvage only, not overall victory.
+2026-12-16 · 800 · Both fleets in result order. A5 splits ordinary scoring caches from the plans; B6 counts collected wrecks including empties, and separates face value from collector bonuses. No changes to scoring or hidden wrecks.
+2026-12-16 · 801 · Phone tournament results: separate scrollable report for primary, secondary, bonuses and any cutoff. Keep the rematch banner and separate Main Menu and Replay below. No victory rule changes.
+2026-12-16 · 802 · Road to Hell: show distance outside the 20cm objective on ship cards. The phone battle report lists qualifying ships under each fleet, highest contribution first. No new scoring rule.
+2026-12-16 · 803 · Show banked orbit awards by fleet and turn in Manna and Supply Run. Use the original bonus, not surviving hulls or recalculated cost. Omit the turn if unknown. No scoring change.
+2026-12-16 · 804 · Show the source ships for Space Power and Bismark bonus VP and Black Hole losses in phone tournament reports. No scoring change.
+2026-12-16 · 805 · B5 phone result lists final locks, capturing ship when known, pirate kills and BP by side. A2/A4/B1/B3 list central rift success and failure flags by hull, not counts or a new score.
+2026-12-16 · 806 · Tournament desktop result uses the same detailed fleet report as phone. Reading and scrolling no longer trigger a rematch; use the Again banner. Non-pack results unchanged.
+2026-12-16 · 811. Practice previously tagged campaign records while writing renown. No campaign aftermath in practice, per no-rewards rule; existing saves untouched.
+16 Dec 2026 · 816 Saving the Thebes: replace generic VP/oversize presets with Navy vs Orks, 250 escorts each, centre damaged Siluria, Navy T1 east approach. No round cap. Provisional outcomes and commander placement in review 816.
+16 Dec 2026 · 817 Practice AI STEP proposes a single squadron course, optionally with lock attempt. Confirm MOVE before rolling. Very Hard uses search in standard movement. Shooting asks permission before automatic selection; exact shot preview outstanding. Editor third ship page edits standard critical counters.
+16 Dec 818 · Count deployed Grey Knights by class for Inquisition checks, including class/name pairs. Supply Run bench stopped on mixed representations.
+
+2026-12-16 · 820. Mission Seven: let the Tau player choose Ry’zon’s wing slot instead of always placing him centrally (position unspecified). Three map updates and Hard protection/interception objectives. Practice: preview the chosen shooting action before resolving, not a blind permission prompt. BLASTS adds/removes individual markers. No awards or release changes.
+2026-12-16 · Great Armada 821 replaces generic deployment: Navy standby around Valeis, D3 alert units and D3 order ban; Chaos deploys second, moves first, eight free fireships. Exit bonus to Chaos provisional. Epoch 34. Practice order editing on critical page.
+2026-12-16 · 823 · Great Armada human defender activation attached to player turn. Practice PLAY FROM changes standard-turn side/phase at DONE. Explicit turn number and placement sanity gate, loaded/edited no-awards banner. No change to multiplayer.
+2026-12-17 · 825 Nightmares replaces random fleets with four allies against 23 Tyranids; six Kraken behind Flame; all four must survive. Provisional fits. Epoch 35.
+2026-12-17 · 826 · Nightmares uses Adrenaline Sacs on hive and Solar Vanes on second cruiser, Mercurial uses zone 1 generator excluding planets. Great Armada additional terrain via Outer Reaches. Epoch 36.
+2026-12-17 · 827 · Practice ADD SHIP selects a side then source list. New hulls retain source list for validation. Mixed practice sides are not tournament fleet legality. Initial solar event counters for scenario generator.
+2026-12-17 · 829 · Tearing the Flanks requires three sectors covered, parallel random direction, high attack rating roll starts. Editor terrain rotates 45°. Epoch 37.
+2026-12-17 · 832 Protect the Salvage draft · 5/3/1 secondary BP by transport survivors, flagship destruction bonus and edge restrictions. Epoch 38.
+2026-12-17 · Hard Docks movement explicitly values remaining required structures and counts reserve objectives only to quota. No scoring change.
+2026-12-17 · 836 · Scenario change in practice deliberately confirms a fresh setup; no conversion of live scenario-specific objects. Saves retained.
+2026-12-17 · C4 review draft: central neutron star, gravity, salvage 2+ for 450VP and first blood. Epoch 39. Timing and missing secondary in 840.
+2026-12-17 · 842 C4 ring and ordinary wave/salvo crossings. Epoch 41.
+2026-12-17 · 841 · Star contact on ship course segments, mines subject to pull, Mysterious Wreck moves by gravity instead of ordinary drift. Epoch 40.
+2026-12-17 · C6 Hide n’ Seek draft. Line of sight and majority exposure after movement. Epoch 42.
+2026-12-17 · 844 C2/C3 tournament drafts with incoming asteroids and seven unstable wrecks; epoch 43.
+2026-12-17 · C5 draft, first moon capture 345 VP +1 BP and permanent D6 outcome; epoch 44. Critical menu names accessible outside HUD.
+17 Dec · 847 C2 per-impact dice, C4 independent patrol gravity, C5 moon launches independently of boarding hull. Six deployment maps use actual field centres. Practice pursuit asks before acting. No release.
+17 Dec · 850 Dark Crescent: two historical Eldar run east through six hidden Ork contacts. Four groups, two blanks; D3 fields per sector. Review-only.
+17 Dec · Practice step shows projected firing banks before command tests. Dark Crescent uses a short sunward edge without an extra hot-zone penalty.
+17 Dec · 854 Dark Crescent: Eldar AI prioritises eastward escape, no elective retreat; blank reveal says no squadron.
+17 Dec · 856 Rising Shadow. Sheva’s flees with two reserve Protectors. Kill all Tyranids to win, lose any Protector and lose immediately. Review only.
+17 Dec · 859 Dark Crescent and Rising Shadow scenario diagrams show opening centres and omit random rolls and contact identities.
+17 Dec · Practice: select ordnance from the side to remove a marker. Reject edge-straddling edited bases and markers and directionless salvos. Focus invalid placement on Done.
+17 Dec · 862 All editor commands stay accessible on two rows, including DONE and MORE. Preserve keyboard order.
+17 Dec · Starblade II standalone preset, historical damage, Eldar first. No chapter carry yet. Edit practice for prior hits.
+17 Dec · Optional same-session carry from a double escape in Dark Crescent to Veil. Fresh setup remains available.
+17 Dec · A Path of Shadows: dock, 4+ informant check per boat, leave alive. Historical standalone draft.
+17 Dec · Grace: Navy first, four Corsair groups on Eldar turn four. At fleet departure Arina must have escaped west. Review-only.
+17 Dec · Starblade IX final duel draft. Destroy Mortharion’s Blight; Eldar first, no sun.
+17 Dec · Prophecy: six asteroid cells drift west. Both Eldar run east; swept ships return 4+.
+17 Dec · Tears in Motion: Chaos first, four marked daemonships versus Arina and five escorts. Two radiation bursts.
+17 Dec · 877 · Starblade V protect Arina on VP, VI raid and exit with captain before Tau patrol intercepts. Tears routed to daemon start. Review 3 implemented with optional empty Veil. See provisional ledger.
+17 Dec · 878 · Tears ends on impossible translation/permanent withdrawal. Practice movement warns of asteroid/rift endpoints, not entire paths.
+17 Dec · 880 · Practice terrain uses rotated footprints for picking and table bounds, preserves old piece on invalid edits, refuses malformed ring resize.
+17 Dec · 882 Cold Passage draft: Soul of Hate races west. On gate crossing D6 at least remaining hits destroys it. No generic VP.
+885 · Proposed course drawn in amber during MOVE confirmation. Practice only, cancelled before resolving or restored on exit.
+17 Dec · 890 · Dedicated Emissaries in Comet and Ry’zon fleet. Source Distant Darkness Main. Dive mechanics still open.
+17 Dec · 891 · Standard AI mission movement trial on 10085, 90104, 90125. Do not combine outcomes with prior runs.
+17 Dec · 893 · Tears daemon crossing returns to warp, Visions AI avoids attacking trader except by raid.
+17 Dec · 895 · Into Darkness practice draft: T2 stealth, colony race, talk or fire. Abstract descent, unresolved rulings in ledger.
+17 Dec · 897 · Into Darkness: report colony HP, distinguish Tau defeat from Corsair win.
+17 Dec · 901 · Transfer command to mobile spires during assault setup without changing movement.
+
+2026-12-17 · 902. Hard now values unfulfilled tournament secondaries while choosing course; no changes to scores or orders. AI STEP shows the proposed firing line and aim point before commitment. Cancel discards it.
+2026-12-17 · Cat and Mouse draft replaces generic deployment and initiative with central formation, patrol short edge and mouse first per Warp Rift 15. No voluntary defender withdrawal in ten rounds. Hard favours separation or pursuit. Practice CLEAR CRITS now includes bridge and collapsed shields, not restoration of spent command resources.
+2026-12-17 · Diversions draft: fixed forces, six shifting hazards, boarding capture before damage, destruction draw. See provisional 908.
+17 Dec · Diversions blast direction from centre of template. Lead escort carries Crowe’s reroll, AI prioritises boarding Metis.
+17 Dec · Practice rejects invalid added bases before spawning their ship and retains the placement cursor. Editor-added fixed ships included at DONE.
+17 Dec · Diversions players choose their two distinct explosions, between end phase and next fleet movement, instead of automatic rotating pair before end phase.
+17 Dec · Diversions opposing ship card hides the selected second bank until fired or launched. WR34 p47.
+17 Dec · Wolf-Pack default 990 → 1000 via one Havoc instead of one Iconoclast. Creator wants even starters. Existing campaigns untouched.
+17 Dec · Spreading War: Imperial 2000, rebel 1200. Rebel deployment within 20 cm of planet rim and personal 2D6 readiness, Imperials enter either short edge. Hard chases or escapes. Draft.
+17 Dec · Spreading War: five free transports, two 4-hit airfields, six craft each on odd rebel turns from turn 3. Provisional range interpretation 922.
+17 Dec · WR29 CAPTURE or RAID. Capturing uses assault boat crew against surviving crew, awards destroyed VP without hull damage. Provisional 923.
+17 Dec · WR29 attacker Navy, defender Chaos proxy. Maximum 4 Imperial carriers/16 bays and one rebel carrier. Larger fleet draws use the scenario caps.
+17 Dec · Spreading War roster charge +5 per Imperial bay; no rebel fee. See 925.
+2026-12-17 · 927 Spreading War draft: before deployment attacking cruiser carriers may drop broadside guns for assault-only decks. Include boat cost in battle value. Practice marker placement rejects invalid direction and nonfighter friendly targets.
+2026-12-17 · 930 Rising Shadow: first Tau casualty locks defeat but does not end the battle. Await fleet elimination or total withdrawal including viable reserves, per Distant Sun. Count losses on result, as for Tears.
+17 Dec · 935 Spreading War uses fitted bay counts for caps, VP and charges. Paid Imperial decks can launch boats in this scenario without the usual ab85 unlock.
+17 Dec · 936 Spreading War: credit existing 5-point assault upgrade toward the bay fee. No roster mutation.
+17 Dec · 938 AI picks: value surviving assault boats versus crew on damaged rebel capitals. Penalize each Diversions crossing separately. No change to victory, profiles or learned weights.
+941 · Practice placement: low orbit has its own boundaries for ship bases, waves and salvos; no campaign or battle rules changed.
+
+944 · Hard Cruiser Clash experiment: preserve the nearest outstanding capital prizes from deliberate volleys, torpedo selection and strike launches. Try direct contact paths. AI only, no objective change.
+
+945 · No Way Out: AI Tau avoid voluntary withdrawal because only an actual escape or eliminating the Imperials satisfies the mission. Keep manual and forced tests. Both 944 Empire boarders still lost; measure prizes separately.
+
+950 · Dark Crescent briefing matches review 3: Arina and surviving Eternity escape. 940 single escape no longer an unexplained result. No scoring change.
+17 Dec 953 · Hard Docks attackers favour station fire and two open flanks, discount unrelated kills after reserve quota. Tactical weights my pick. No mission changes.
+17 Dec 954 · 40111 only, draft annual Eldar convoy now uses solar freighters rather than generic transports. Six, four marginal or five full escapes, right edge. Assumptions logged 954.
+17 Dec 955 · DONE no longer bypasses overlap validation for mobile low orbit bases. Retain existing berth/locked and scenario-fixed exemptions.
+17 Dec 956 Tears · Hard Eldar coordinate against a materialised target rather than chasing ghosts. My pick: 22cm desired firing range.
+17 Dec · 957 Guidus and Evacuation: defenders first, individual transport tests at −1, no voluntary departure, ten VP for each far exit, end on last transport. Inherited map from Magazine 4. Draft counts in guesses.
+17 Dec 958 · Practice wave destinations stay on their originating table; invalid taps leave aim live. Salvo heading remains a direction, not a destination.
+17 Dec 959 Unknown Weapons draft: 200cm square, centre splinter force vs inward Tau. One carrier kill unlocks extraction; edge flight destroys Tyranids. Tau must eliminate swarm within ten turns. Guesses 959.
+17 Dec 961 Death or Glory. Fixed class selection within printed force counts, Navy first and −1 Leadership. Elimination or departure, normal VP.
+17 Dec 963 Breakthrough: top exits, escaped escort groups 150+, cruisers and transports pay +50. Raiders get 10% destroyed/crippled. Runner moves first on a one. Eight turns.
+17 Dec 964 · Breakthrough D6 plus rating winner places first and chooses side. Optional transports per cruiser or escort squadron. Assumptions 964.
+17 Dec 965 Titan Clash: optional intelligence +200 once for active successful boarding/raid on opposing flagship; highest-cost fallback. Fleet deployment and attack rating. No round cap.
+17 Dec 967 Crossfire draft · shared Tau side. Tas’ka must exit right undetected. 30 cm course tests; damaged port Kill Kroozer starts on six. Other fleet objectives separate.
+967b · Mark Tas’ka's exit on table rather than relying on compass directions with rotated phone camera.
+17 Dec 969 · Attacker places Breakthrough terrain after role choice before deployment.
+17 Dec 971 · Private Kill the Hive draft. Solblade closes from right, raids the starred ship and boards once for critical or kill, loses on destruction. Fixed XR choices and ambiguities logged in savi-guesses 971. Epoch 90. No awards.
+17 Dec 972 · Practice remove releases boarding and turns incoming flights toward the last position; fixed fleet opening names reflect first actor before movement.
+17 Dec 973 · Reconnaissance Run and Elaysion Antioc use Surprise Attack with one successful wake, scan/link and escape. Build-only. See 973 rulings.
+17 Dec 976 · Evacuation D10 from turn three on defender turn. Separate panic rolls, defender chooses transports for escort diversion and half speed; missing variants skipped in draft.
+17 Dec 979 · Both evacuation entries roll random Inner Biosphere terrain; planet results empty. Only roll convoy events once on eligible turns.
+17 Dec 980 · Evacuation replaces point muster in draft with Magazine 4 D3+3 attack rolls and 300-point patrol. Printed caps, provisional hulls. No release.
+17 Dec 982 · Antioc selection shows local scans vs returned IDs and unique scan VP. No rule change.
+17 Dec 983 · Kill the Hive has six Thunderhawk markers and spore returns, per 983 draft. Selected ship in shooting shows reserve and boarding modifier.
+17 Dec 984 · Solblade can opt for silent 10cm drift at movement start; zero shields, no orders, shooting, boarding or launches, detection when enemies end movement at 10cm (Hive 20cm). Draft only.
+17 Dec 987 · Chance Encounter Hive Fleet invasion checks actual attacker budget; 2000-point Proteus preset above threshold. No patrol battleship exemption. No change to default sizes.
+17 Dec 988 · Chance Encounter Bakka patrols use the actual command and hull total for their budget. Four light cruisers support two regular cruisers. No ratio waiver.
+17 Dec 989 · Affordable Bakka rank fallback if Ld9 cannot fit, no command waiver. Practice Done checks editor-added ship stats before accepting edits.
+17 Dec 991 · Optional Dictator replaces one Lunar and Cobra in both Antioc drafts. Launch pure fighters at enemy for return patrol; data requires physical return. Provisional.
+17 Dec 2026 · 1044 · Private Solblade I, II, V, VI replace generic VP. Node drop vs feeding, supernova phase pursuit, corridor Ld landing, eight-turn assault with delayed waves. Fixed XR stand-ins; map and verdict choices logged for review. No change to campaign or Fleet Duel.
+17 Dec 2026 · 1045 · Practice load validates edited hulls before board replacement, preserves queued wrecks and refuses suspended activation saves. XR10 opening presence covers Space Hulk, Proteus and Planet Killer too.
+17 Dec 2026 · 1046 · Guidus uses the Magazine 18 active fleet lists and provisional 17-hull P-481 instead of the ten freighter test; 1041 sources and 1046 rulings. No changes to dispersed fleets or campaign.
+17 Dec 2026 · 1047 · Barrage uses battery output, including order penalties, not carrier strength.
+17 Dec 2026 · 1048 · Solblade IV replaces standard VP with contested crossings. Fixed XR proxy fleets. Two hits remove a thrown rock; ordnance ignores them. See ledger.
+17 Dec 2026 · 1049 · Centris inherits Cruiser Clash damage and initiative with printed forces, not standard victory points. Guidus keeps historical groups on one flank.
+17 Dec 2026 · 1050 · Child maps replace generic frame deployment in Belis Corona and Elaysion; independent chapter selection, not persistent campaigns.
+17 Dec 2026 · 1051 · The Crown Belt: historical XR draft, radioactivity and dock condition, no campaign changes. Guidus heavy moved clear.
+17 Dec 2026 · 1052 · Adelphia station criticals and repeated orbital drift, minefields use standard friendly owner.
+17 Dec 2026 · 1053 · Three Magazine 16 assault drafts use the separate low orbit strip, printed formations, moving numbered reserves and AP resolution. Fixed forces and role choices in private practice; interpretations logged for review.
+17 Dec 2026 · 1055–56 · Explorator and Gothic borrow eligible crews rather than host officers. Practice checks recoverability before replacing a save; runtime centre-at-edge positions distinguished from fresh editor placement. Reinstall station reactor effects.
+17 Dec 2026 · 1057–58 · Laurentix relief steers toward enemy ships without piling into a single corner; opt into this session’s Bairsten survivors when choosing Laurentix. Runtime position validation uses centre bounds.
+17 Dec 2026 · 1059 · Failed Sacred Technology withdrawal forces nearest-edge course. Separate orbital field for non-fort platforms at Belis Corona. Phone retains full selected ship names and uses compact fleet overview.
+17 Dec 2026 · 1060 · Private Wolf Packs raid D6 chooses a parent scenario, separate roster cache and pirate crew rolls. Orbit switch leaves AP in banner.
+17 Dec 2026 · 1061 · Race: matched distances, two separate AP totals, player sets threshold. Warp Storm private draft.
+17 Dec 2026 · 1062 · Annual Marine drafts: relief, race, planetary defences, reverse landing and scanning. Set race to 555 each rather than 555/560 (my pick). Private review only.
+17 Dec 2026 · 1063 · Use deployable defences for Rebellion, full-sized Marine edge contacts and correct orbital braking for both sides.
+2026-12-17 · 1067 · Pirates was a reference-only campaign. Now practice session: hide, deploy Navy, claim linked port, draw attacker and parent mission, play, dock losses, continue from Pirates. No writes to career. My 12-port layout and XR substitutions in provisional ledger.
+2026-12-17 · 1064–66. C7 default craft restrictions now apply to AI replacement, ordinary direct launches and both Duel seats. Retry feedback uses second threshold. Editor removes Hunt carrier without deleting plans; rejects detached marker links at Done, Save and Load.
+2026-12-17 · 1069 · Belis historical continuity now opt-in sequentially from Crown Belt to Belis instead of Bairsten to Laurentix only. No carry from auto, surrender or editor. Earlier losses stay absent, matching hull damage and crew follow role, not player index. Repair allowances and reinforcements not inferred.
+2026-12-17 · 1070 · Critical Intercept uses my 500-point patrols and fixed opposed short edges instead of generic deployment. Secret cruiser can transfer after one turn within 10 cm, no escorts. Chaos must escape right; both cruiser targets equal to Hard. Source decisions logged.
+2026-12-17 · 1071 · Cadian Line now runs three patrols and standby cruisers, only detected runners targetable, 25/50/75% thresholds. My lane placement and first-turn reading provisional in ledger.
+
+1072 · 17 Dec 2026 · XR12 rows 86–87: Stronghold bombers only at selection and launch, Bastion modular deck unchanged. Epoch 127.
+
+1073 · 17 Dec · Antioc IV private contact draft and ordinary low orbit AP guard, epoch 128. See guesses 1073.
+
+1075 · 17 Dec 2026 · Antioc II private draft and staggered Carrier Clash entries. See guesses. Epoch 129.
+
+1076 · phone: belt lies to the right on portrait. Use relative exit wording and give staggered contact counters a high contrast badge.
+
+1077 · 17 Dec · Practice editor checks contact IDs, arrival turns, asteroid belt, discovery and prize links before replacing current table.
+
+1078 · 17 Dec · Belis carry offers Repair or Keep Damage before next chapter. Trial 5 per fleet, no resurrection or source save mutation. Epoch 130.
+
+1079 · 17 Dec · Belis carry option for an extra Other appeal per side. Surviving Stronghold adds one repair point. Epoch 131.
+
+1080 · 17 Dec · Cadian Line AI both difficulties prioritise forward progress, swept exposure and exit heading. No points or detection change.
+
+1081 · 17 Dec · P-481 only Magazine 4 p10/12 unarmed fast clippers and Pontifex Ironika Goliath profile. XR defaults untouched. Epoch 132.
+
+1083 · 17 Dec · Corona approaching columns expand to 27 with hulk clearance for cumulative appeals.
+
+1084 · 17 Dec · Pirate hunt: resolve initiative before discovery. Only attacking Navy at renown 21+ rolls, attack requires ownership and initiative. Epoch 134.
+
+1087 · 17 Dec · Pirates optional permanent Marine ships on resume, paid each time; no appeal reroll after backing out. Epoch 135.
+
+1088 · Hard prefers recapture and screens ahead of the Dauntless. AI only, no mission VP changes.
+
+1089 · Hard samples 24 legal endpoints around the prototype before ordinary movement scoring. No capture radius or VP change.
+
+1090 · Antioc II Hard lines up a projected 72 percent move toward the prize, without changing contact or turn rules.
+
+1091 · Hard checks a legal Burn Retros approach after discovery, requiring the ordinary command test; skip speed, reload and lock orders on the unclaimed prize approach. No mission rules changed.
+
+1092 · 17 Dec · Return Solblade spore survivors by craft origin before removing wave parts, not all to lead carrier. Epoch 136.
+
+2026-12-17 · 1093 · Six private Solblade scenarios offer cruiser, Sword and mixed detachments. Lethal escort hits use damage table, owner drift and end checks. Provisional choices in review ledger.
+
+1094 · Practice saves distinguish disabled Solblade escorts from invalid zero HP active ships; no editing while drifting.
+
+2026-12-17 · 1095 · Private Pirates campaign now offers Orks or Eldar as alternatives to Chaos. Trial rosters retain losses.
+
+2026-12-17 · 1096 · On loss of command use the recorded crew Ld, not the fallen officer rating, before bridge penalties. Pending damage waits for settlement.
+
+1097 · Disabled escorts display DRIFT instead of a missing squadron label.
+
+2026-12-17 · 1098 · Desperate Search allows Slaughter instead of Dauntless and breaks capture grapples, charging the winning crews.
+
+2026-12-17 · 1099 · Desperate Search tests each exposed ship once a turn, 2D6, separate damage.
+
+2026-12-17 · 1101 · Validate three distinct patrols, standby side, alarm and five carrier divisions per side on practice restore.
+
+1100 · Hard patrol crossing forecast.
+
+2026-12-17 · 1103 · Guard disabled escorts against duplicate movement after recovery failure.
+
+2026-12-17 · 1104 · Antioc IV enemy contact inspection withholds name and stats until detection in manual play, including brace inspection.
+
+2026-12-17 · 1105 · Duel bridge loss uses existing standard crew Ld8 minus 3 and removes flag re-rolls; same locked resolution for both captains.
+
+2026-12-17 · 1106 · Fleet Duel status and result read local captain first; unchanged points and winner.
+
+2026-12-17 · 1110 · Practice restore checks mixed-flight carrier references and repair links.
+
+2026-12-17 · 1111 · Preserve mandatory search terrain on practice removal instead of letting the next save fail.
+
+2026-12-17 · 1112 · Belis now shows separate repair totals and printed XR relief costs. Historical rosters are not budget-limited.
+
+2026-12-17 · 1113 · Belis intermission shows base and relief hull values separately, not a legal campaign roster validation.
+
+2026-12-17 · 1114 · Optional individual relief deployment, retained on roster until lost. Historical chapters remain uncapped practice.
+
+2026-12-17 · 1115 · Campaign filter now groups six Solblade missions by sheet.
+
+2026-12-17 · 1116 · Match Belis and Elaysion campaign filters by chapter membership, not name fragments.
+
+2026-12-17 · 1117 · Desperate Search joint crew contact, penalties and Marine defence.
+
+2026-12-17 · 1118 · Optional Antioc II Marine contingent.
+
+2026-12-17 · 1119 · Hard runners and prizes may order full speed across the goal edge on a clear straight path.
+
+2026-12-17 · 1120 review 7: silent Solblades may board by breaking silence. Kill the Hive: defensive escort sacrifice before boarding, D3 fires per ship in 2D6 cm and one blast; eight Tyranid bays maximum. Deathwatch per C9 +10 lead vessel, extra damage on 4+. Boarding reveals without restoring shields.
+
+2026-12-17 · 1121 Belis Navy Marines or Demiurg, exclusive until lost. Asteroids assigns purchased Deathwatch to first mobile ship.
+
+2026-12-17 · 1122 Carrier Clash chooses free berths on arrival, including initial deployment.
+
+2026-12-17 · 1123 Belis Navy ally exclusion includes historical Marines.
+
+2026-12-17 · 1125 Desperate Search four stock prototype choices; extra cost review pending.
+
+2026-12-17 · 1126 Carrier Clash preselects reveal position when drawing a division.
+
+2026-12-17 · 1127 Pirate survivor draft no longer prunes equal-cost legal groups for incomplete squadrons.
+
+2026-12-17 · 1131 Marine appeal refits carried with relief, +10% nearest point.
+
+2026-12-17 · 1133 Pirate campaign carries surviving capital crew leadership between battles.
+
+2026-12-17 · 1134 Belis optional Dark Eldar appeal and limited betrayal activation before Chaos movement.
+
+2026-12-17 · 1135 Betraying battery escorts count only as withdrawals for squadron points.
+
+2026-12-17 · 1137 Visiting Inquisitor bridge loss returns leadership to crew after settlement.
+
+2026-12-17 · 1138 Cadian runners choose spread, north, south or split along entry edge.
+
+2026-12-17 · 1139 Preserve Cadian squadron cohesion when splitting flanks.
+
+2026-12-17 · 1141 Practice protects mandatory belt across edits; guard boarding groups and terrain dimensions.
+
+2026-12-17 · 1144 Credit Deathwatch final boarding hit in Kill the Hive.
+
+2026-12-17 · 1146 Down the Slot and Wrecking Yard practice drafts; jump and replacement flights.
+
+2026-12-17 · 1148 Slot I/II single result → optional swapped return with combined seat VP per Warp Rift 29. Standard turns for arrival.
+
+2026-12-17 · 1149 Sword setup stations, 10cm default drift, guard relay and leg links.
+
+2026-12-17 · 1150 Deadline generator-linked defence and no turn cap, pending deployment review.
+
+2026-12-17 · 1151 Optional Belis relief ceiling, preserve named fleets. Deadline rechecks wipeout after generator shot.
+
+2026-12-17 · 1152 Slot contacts before first move, replaced by waves before shooting.
+
+2026-12-17 · 1154 Antioc IV report itemises already included carrier bonuses, no change to VP.
+
+2026-12-17 · 1156 Practice positions reject duplicate Slot origins and future generator turns.
+
+2026-12-17 · 1158 Deadline alternates other terrain after generator world.
+
+2026-12-17 · 1159 Wrecking Yard trial prize withdrawal replaces instant removal.
+
+2026-12-17 · 1160 Tomb complex defence trial per XR Xenos p49.
+
+2026-12-17 · 1161 Necron repair rerolls and landing raid.
+
+2026-12-17 · 1162 Tomb crash before removal, XR Xenos p49.
+
+2026-12-17 · 1163 Surface launches and practice frontage validation.
+
+2026-12-17 · 1164 Alternate tomb hits apply at settlement rather than immediately; standard unchanged.
+
+2026-12-17 · 1165 · Tomb ordnance and visibility measured from nearest edge rather than centre. Display pending blasts and suppression instead of nominal HP. AI escort raid trial.
+
+2026-12-17 · 1166 · Wrecking Yard capture no longer skips cruiser critical rolls. Lethal critical prevents transfer.
+
+2026-12-17 · 1167 · AI replacement boats prioritise crippled cruiser targets. Guard prize flags and crew count on save restoration.
+
+2026-12-17 · 1168 · Wrecking Yard prizes no longer take their former patrol with them. Cancel old targeting and split orders against the prize, preserve other orders and original flight attribution.
+
+2026-12-17 · 1169 · Antioc IV first encounter by continuous path, not roster order.
+
+2026-12-17 · 1170 · Hard trial: bias visible carrier targets by next bonus threshold, spotted runners by exit proximity. Masked targets receive distance-only strike rating. No change to VP or policy weights.
+
+2026-12-17 · 1171 · Pirate base defence: offer efficient tradeoffs instead of all or nothing, show mustered fleet and extra defences before commitment.
+
+2026-12-17 · 1172 · Practice tomb placement follows the low orbit edge and permits friendly pylon overlap. Reject off-edge tomb loads.
+
+2026-12-17 · 1174 · Reject broken flight markers, patrol and split orders before restoring a practice table.
+
+2026-12-17 · 1176 · Release old flight patrol and stale prior-side orders on Antioc II recapture.
+
+2026-12-17 · 1177 · Deadline records defender turn, generators, firing or hold, next window at current capacity.
+
+2026-12-17 · 1181 · Antioc II capital ships may use the end-phase teleport to send the first boarding crew. Nominal Ld6, sender −1.
+
+2026-12-17 · 1182 · Practice removal retargets split flights to the vacated point. Captures release old tracking; original Slot denominator and named prize points kept.
+
+2026-12-17 · 1183 · Preserve the destination of a patrol when its protected ship is removed in practice.
+
+2026-12-17 · 1184 · Guidus P-481 printed squadrons replace individual units, preserve manifest order and per-hull crews.
+
+2026-12-17 · 1185 · Guidus uses connected entry columns by squadron instead of wrapping across rows.
+
+2026-12-17 · 1187 Hard only, Kill the Hive: prefer legal shell contact over generic moves and direct attacking Thunderhawks to the hive at launch and on replanning. No change to hit rolls, screens, fleet or scoring.
+2026-12-17 · 1188 Hard uses RAID on the shell even against reduced defences. Practice protects the hive, last Solblade, allegiance and reserves. Added practice attackers count as Solblades, not legal muster certification.
+2026-12-17 · 1191 Antioc II report identifies unlocated, unboarded, held, destroyed, off-table and escaped prototypes. Escape-first / VP fallback labelled trial, no scoring change.
+2026-12-17 · 1193 Guard replay re-entry, reject a short archive before replacing current tape and restore it on setup failure. Keep battle selection from moving the replay off the chosen table.
+2026-12-17 · 1196 Validate split orders and patrol allegiance on Done as well as save and restore. Allow smaller formations after attrition. Previous slots untouched.
+2026-12-17 · 1198 P-481 illustration covers all five convoy columns, escape edge included. Fixed deployment unchanged.
+2026-12-17 · 1202 Prevent editor Remove from breaking mandatory Sword, Attalid, prototype, division, last patrol escort or last runner references. No battle changes.
+2026-12-17 · 1203 Light and Darkness explicitly labels right exit a diagram-based trial. No gameplay rule change.
+2026-12-17 · 1204 Practice rejects stale salvo ship targets at Done, Save and Load. Requiring symmetric boarding links would break the special codes mission and multiple attackers, so keep those exceptions.
+2026-12-17 · 1205 Previously 40111 ended on raider elimination, scoring unescaped survivors as a loss. Trial continues to cargo resolution or turn limit for actual exit percentage. Epoch 187.
+2026-12-17 · 1206 Hard only, Annual and Light and Darkness: reward convoy progress, escorts screening ahead and attacker interception; Tau pursue escort ships after hostage orders. No change to scoring.
+2026-12-17 · 1208 Belis deployment now matches relief by side as well as name and class, like muster. Prevent cross-side refit premiums. Epoch 188.
+17 Dec 2026 · 1214 practice consistency: Slot contact ids use their existing four fixed positions. Reject overlap, mixed hidden and revealed contacts and invalid decoy indices before resuming. No new mission ruling.
+17 Dec 2026 · 1216 Warp Rift 29 pp19–21. Human Imperial relay can choose a table point as well as the six convenient presets, preserving its default facing. No change to automatic setups.
+17 Dec 2026 · 1218 · Creator moves multiplayer from 8 to 6 and balance/Hard AI from 6 to 8 because working multiplayer matters more. Combat stays 7. No change to rules, approval or release status.
+17 Dec 1218 · Clear previous orders and flight slots when a new duel records its opening state. Both returning captains require matching activation rules even when both use backups. Waiting text points to the matching join option.
+17 Dec 1221 · XR Xenos p49 L163: launched flights can start anywhere along a tomb edge independently of the lightning arc. Tap projects along frontage, clamped to its ends. Automatic play retains nearest origin. No automatic outcomes changed.
+17 Dec · 1222 · On practice restore or Done, require one Deadline generator planet, at least one Cadian runner and bays in Antioc IV carrier profiles. No new combat or scoring rule.
+17 Dec 1224 · Low orbit touch selection uses the tomb frontage instead of only the central point. Small tie preference to overlapping pylon centres away from the tomb centre. No simulation change.
+17 Dec · 1225 · Xenos p49 L161/163. On a manual ship target choose lightning origin separately from flights. Use chosen ray for visibility, blast line and armour aspect, keep nearest frontage distance. No saving mid-point selection. Automatic choice unchanged.
+17 Dec 1226 · Belis betrayal strikes only matching Chaos Dark Eldar reinforcements by affiliation, class and name. No printed roster collision known. Does not change historical results or generated matchups.
+
+17 Dec 2026 · 1228. Practice only. Cadia Remove no longer counts earlier removals as surviving patrol escorts or runners. Extend the Hive reserve bounds to all Solblade flags and protect the last active Solblade in the other chapters too. No change to battle casualty rules or escalation of C9 to approval.
+1229 · Dec 17. Light and Darkness final accounting: distinguish live ships left behind from hostages and losses. No scoring change. Right edge and zero-escape ruling remain trials.
+1230 · Dec 17. Apply the build-only restriction to practice position restore as well as the mission list. Preserve the original slot. No draft approval.
+1231 · Dec 17. Human tomb marker shots share the ship-target lightning origin choice (nearest or tap); same full-base range as 1225, no AI or damage changes. Review as in 1225.
+1233 · Dec 17. Private drafts include a Pirates or Wolf Pack campaign using a core mission. Preserve the slot when restored outside build.
+1234 · Dec 17. Slot jumps clear models, labels, orders and release patrols as a non-destructive departure. Epoch 189. Existing jump trigger, prize status and scores unchanged.
+1238 · 17 Dec. Guidus practice restore checks draft P-481 transport identities, groups, side and delivery values. Current crew leadership can change in battle; round-trip it rather than resetting. No changes to scoring or historical approval.
+17 Dec · C10 reviewer push 6462081, XR owner rulings per ledger: Ambush defenders may Brace on first turn, Emergency Energy Reserves floor across reductions up to own Speed, Tesla +50% rounds up and splits down, crippled Blackstone loses charge. Rules epoch 190. Compare B1 any bearing and C45 FDT stem distances separately. No fan release approval.
+17 Dec 1242 · C11 Review 8. Replace single decoy restriction with secret toggles for Imperial players. Legacy saves and AI keep one decoy. All false delays to next turn (trial). C11 confirms Tomb origin with nearest measurement, right edge and zero for Tau, destroyed Iconoclast bonus and jump withdrawal. No release approval. Epoch 191.
+17 Dec 1243 · Creator: scenario first so fleets fit. Standard join no longer skips scenario. Public and private hosts, joiners and Quick Play review Fleet Battle, 1,000 points, rules, then choose fleet. Quick Play no longer forces Gothic. Resume keeps orders. No new scenarios.
+1247 · 17 Dec. Host opens explicit player-only lobby after scenario and fleet, waits for another captain, closes to multiplayer. Seat loss must not fall through to solo menus. No AI substitute.
+17 Dec 1249 · Creator: fleet picker should not dump all fleets together. Scope to current faction, current list first, explicit all. Duel saves by faction, choose by name. Editor Exit and Esc return directly to title, including Esc from the library. Not restart/surrender.
+17 Dec 1250 · Explicit main menu destination supersedes intermediate editor menu. Restore checks Slot relay ownership, finite launch point and opening count against chapter setup, no change to battle outcomes.
+17 Dec 1252 · Belis raiders release prior patrols, targets and orders on defection like other side changes. Keep original flight credit. Epoch 192.
+17 Dec 1253 · One Create Map, no separate Duel Maps. Keep old grids loadable. Hosts propose exact layouts (0.05 cm precision; my 96-feature duel limit); each captain accepts or votes random. Duel terrain uses common obstruction and crossing hazards, not solo planetary rules. Quick Play stays random.
+17 Dec 1254 · Create Map shows board, six solo scenario presets, resize and rotate placed fields in steps (my picks ×1–2.5, 30°, 24 new pieces for visible table), saved with the chart. Multiplayer remains Fleet Battle. Match rotated intersections to previews.
+17 Dec 1255 · Private setup separates room link from party. One other captain present: offer native party invite. Existing party of two proceeds to host/join. No relaxation of privacy.
+1256 · 17 Dec. During blast clearance, status names the captain choosing instead of displaying next movement phase and awaiting rival. Confirm key auto removes.
+17 Dec 1262 · Creator requests this release now instead of waiting for live reconnect. Keep private drafts gated. Player test still needed.
+17 Dec 1263 · Create Map: creator asks for adjustable planets and moons. Use centimetre diameter before placement or select a world to resize it, keeping preset shortcuts, collision checks and shared sizes. Existing maps retain old radii. My step: 1 cm.
+17 Dec 1264 · Creator requests direct scenario filters instead of cycling: four pickers, counts, cancel and clear. Lesson 6 correction: no target movement between shooting and ordnance. Aim at present base; retry a miss.
+17 Dec 1265 · Lesson 7: creator rejects two special orders on one ship. Replace back-to-back checks across a silent turn jump with one Lock On check and result, no turn reset.
+17 Dec 1266 · Come to New Heading: creator prefers Turn 2 initially over Turn 1. Retain Turn 1 if insufficient movement for two turns. Both selectable where legal.
+17 Dec 1267 · Lesson 9: creator finds the even fight too long and hard. My pick: two turns max, Lunar vs one 25 VP Iconoclast without orders, a close port shot after 10 cm. Practice only.
+17 Dec 1268 · Creator rejects simultaneous orders as multiplayer default. My pick: alternate group orders, switch first captain each round. Phase resolution unchanged. Keep simultaneous optional and existing match ids intact.
+17 Dec 1269 · Clear both tactical layers on duel exit. Fleet rings persisted in the menu after ships were removed.
+17 Dec 1270 · Creator rejects preset-first multiplayer menu. Scenario selection before rules before filtered library. Only Fleet Battle at 1,000 supported; my pick: optional 4-round short format beside 10 rounds, match same format and preserve on restore.
+17 Dec 1271 · Multiplayer scenario and fleet fix: Cruiser Clash alongside Fleet Battle. 740 cap, eight rounds, 185 per cruiser, no commander, score damage. My online subset: four cruisers each, five supported fleet lists, no upgrades. Retain saved Fleet Battle formats. Touch selectors for formation changes.
+17 Dec 1272 · Creator requests feedback notes before planning repairs, shared for Claude. Use audit/creator-feedback1272.md alongside previous task and mistake records.
+17 Dec 1273 · Creator requested just Battlefleet instead of Battlefleet: Heretek’s Tactica. Remove title subtitle.
+2026-12-17 · 1273 Host selects compatible chart after scenario rather than before. Reject incompatible saves with reasons; match scenario on restore; phone safe margins. No publication.
+2026-12-17 · 1274 Search compatible fleets by name or hull within selected filters; private setup requires party member in same room. Compact landscape orders.
+2026-12-17 · 1275 Defer solo combat panels until read; avoid repeated solo HUD clears on unchanged multiplayer menus. No change to duel score or activation rules.
+2026-12-17 · Duel result Exit returns to lobby with latest replay retained; Replay opens viewer separately.
+2026-12-17 · Owner correction: Cruiser Clash planets are terrain only. Previously normal planet control awarded spare and bonus points outside restricted fleets. No roll, budget or purchases for either seat; other scenarios unchanged. Epoch 194. Deployment 1–6, duel groups 7–0/I, choices 1–5, order 6, Enter lock, K actions.

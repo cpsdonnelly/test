@@ -1,0 +1,8 @@
+# 940 diagnostics · 17 previous flags + separate Tears
+Two fresh matched Sharp fixtures each, not a reclassification of the historical flags. See goals940 for per-side counts. No changes to victory conditions based on frequency.
+- Docks: both attackers met reserve quota, neither broke even one station or dock. Separate 90-game check. Tears: four enemies still present at both defeats. Both need objective tactics, not a lower threshold.
+- Bait: one attacker wiped and one with one left. Iyanden: four withdrawals in one case, two attackers present at end in the other. Check retreat priorities. Daemon blockade: no breaches in either; 5 and 4 other withdrawals, respectively. Navigate: losing seat zero and one exits, 7 and 12 other withdrawals. Pelu: losing seat completely absent by T11 in each. Check forced vs elective departures before attributing cause.
+- 20111 Rising Shadow: one stalemate, one defeat, neither ends in turn one. 30102: two Castellans off each time, sufficient. 30103: both Eldar wins despite one exit in second; check Eternity loss against text. 30502: both missions failed with four of five left T5, no exits yet. 40011: no transports escaped, zero case provisional, Tau absent; review tie with wipeout. 40102: both hit threshold of two transports. 40111: neither convoy escaped a transport by T10. Check convoy route.
+- 60211: six exits for rebels in each. 70511: one Tau withdrew in both; one packet transmitted. 80002: one departure on losing side each by T8; check forced edge exits. 90103: no boarding wins despite 13 opposing deaths both times. Changes 944–945 evaluated separately.
+
+950 · Dark Crescent briefing matches review 3: Arina and surviving Eternity escape. 940 single escape no longer an unexplained result. No scoring change.

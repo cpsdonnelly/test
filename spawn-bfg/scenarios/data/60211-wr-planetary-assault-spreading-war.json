@@ -13,9 +13,11 @@
  ],
  "map": [
   "p 90 60 World",
-  "c 90 60 30 -",
-  "v 0 0 120 In",
-  "v 180 0 120 In"
+  "c 90 60 30 Orbit",
+  "a 0 0 10 120 Left",
+  "a 170 0 10 120 Right",
+  "o 90 48 North",
+  "o 90 72 South"
  ],
  "illustrationOnly": true,
  "stated": [
@@ -23,7 +25,7 @@
   30.0
  ],
  "diagram": null,
- "notes": "Planet table. Start within 20 cm of rim; choose either short entry for Navy.",
+ "notes": "WR29 pp21–22: both short edges available; orbit within 20 cm of planet rim. Illustration uses 10 cm radius, 10 cm entry strip and two illustrative airfield locations. No printed diagram. Use actual planet radius for play.",
  "sourceRules": {
   "Forces": "- Imperial: 2,000 points of warships; 5 transports (cargo/troop) at no points cost. Up to four ships may be launch capable, to a maximum of 16 launch bay markers of capacity; specialised carrier cruisers allowed within that limit. Assault Ships (see Special rules) count against the 16 limit. Assault boats cost +5 points per bay.\n- Renegade/Rebel: 1,200 points of warships; 2 airfields (ground weapons, see Special rules). One warship may be launch capable. 12 ordnance markers available from the airfields from turn three.\n- No Renegade space stations or orbital defences.",
   "Battlezone and set-up": "- Battle table set up as Armada page 150 (planet table).\n- Renegade and Rebel ships start in orbit within 20cm of the planet rim.\n- Imperial forces enter on turn one from either short table edge.\n- No deployment diagram.",

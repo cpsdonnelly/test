@@ -35,15 +35,15 @@ export async function open73(g,first,{ask,isAI,layout}){
  }
 }
 async function choose73(options,title,ask){let i=0;while(options.length>1){const p=options[i],r=await ask({title:title+' · '+(i+1)+'/'+options.length,body:'From centre: '+Math.round(Math.abs(p.x)*10)+'cm '+(p.x<0?'west':'east')+' · '+Math.round(Math.abs(p.z)*10)+'cm '+(p.z<0?'north':'south'),yes:'PLACE',no:'NEXT',alt:'PREVIOUS'});if(r===true)break;i=(i+(r==='alt'?-1:1)+options.length)%options.length}return options[i]}
-function zone(edge,v){const x=[-6,6,v,v][edge],z=[v,v,-4,4][edge];return {x,z,x0:Math.max(-6,x-1),x1:Math.min(6,x+1),z0:Math.max(-4,z-1),z1:Math.min(4,z+1),yaw:[-Math.PI/2,Math.PI/2,Math.PI,0][edge]}}
+function zone(edge,v,g){const w=g?.contactWidth1063||6,h=g?.contactDepth1063||4,x=[-w,w,v,v][edge],z=[v,v,-h,h][edge];return {x,z,x0:Math.max(-w,x-1),x1:Math.min(w,x+1),z0:Math.max(-h,z-1),z1:Math.min(h,z+1),yaw:[-Math.PI/2,Math.PI/2,Math.PI,0][edge]}}
 const dist=(s,p)=>Math.hypot(s.x-p.x,s.z-p.z);
 function near(g,t,p){return g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team===t&&dist(s,p)<=3)}
 export async function call71(g,t,say,{ask,isAI}){
  const pool=g.contacts71[t].filter(c=>!c.p&&c.group.length);if(!pool.length)return;
  const c=pool[Math.floor(Math.random()*pool.length)],start=Math.floor(Math.random()*4);
  for(let j=0;j<4;j++){
- const edge=(start+j)%4,w=edge<2?4:6,all=[];
- for(let v=-w;v<=w;v+=.5)all.push(zone(edge,v));
+ const edge=(start+j)%4,w=edge<2?(g.contactDepth1063||4):(g.contactWidth1063||6),all=[];
+ for(let v=-w;v<=w;v+=.5)all.push(zone(edge,v,g));
  const home=all.some(p=>near(g,t,p)),ok=all.filter(p=>(!home||near(g,t,p))&&!g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team!==t&&dist(s,p)<6));
  if(!ok.length)continue;c.p=isAI(t)?ok[Math.floor(Math.random()*ok.length)]:await choose73(ok,['West','East','North','South'][edge]+' signal',ask);c.edge=edge;
  c.tag=spawn({label:true,at:[1,c.p.x,.45,c.p.z],text:'△ CONTACT',style:`font:bold 13px Georgia;color:${t?'#ffafbc':'#98eaff'};background:#0c1027cc;padding:3px;pointer-events:none`});say('New contact · '+['west','east','north','south'][edge],'Roll to enter next turn');return;
@@ -56,8 +56,8 @@ export async function enter71(g,t,a){
  if(!a.isAI(t)&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?2:0)+' friendly support.'+(swarm479?' +1 Tyranid shoal.':''),yes:'ROLL',no:'DEFER'}))continue;
  const v=Math.min(...c.group.flatMap(u=>u.ships.map(s=>s.speed))),need=v<=20?5:v<30?4:3,plus=(near(g,t,c.p)?2:0)+Number(swarm479),r=a.arrival426?await a.arrival426(c.group,need-plus,t):a.d6();
  a.say('Contact · '+r+(plus?' +'+plus:'')+' vs '+need+'+',r+plus>=need?'Moving in':'Standing by');if(r+plus<need||c.blocked71){
-  const blocked=!!c.blocked71;c.blocked71=false;const edge=c.edge,axis=edge<2?'z':'x',limit=edge<2?4:6,at=c.p[axis];
-  const candidates=[at,Math.max(-limit,at-v/10),Math.min(limit,at+v/10)].map(n=>zone(edge,n));
+  const blocked=!!c.blocked71;c.blocked71=false;const edge=c.edge,axis=edge<2?'z':'x',limit=edge<2?(g.contactDepth1063||4):(g.contactWidth1063||6),at=c.p[axis];
+  const candidates=[at,Math.max(-limit,at-v/10),Math.min(limit,at+v/10)].map(n=>zone(edge,n,g));
   let p=c.p;
   if(blocked){p=candidates.find(q=>q!==c.p&&dist(q,c.p)>.1&&c.group.some(u=>{u.zone71=q;return a.layout(u,[q.x,q.z]).ok}))||c.p;}else if(a.isAI(t)){
    const value=q=>Math.min(12,...g.ships.filter(s=>!s.off&&!s.dead&&!s.disengaged&&s.team!==t).map(s=>dist(s,q)))+(near(g,t,q)?5:0);
@@ -65,7 +65,7 @@ export async function enter71(g,t,a){
   }else{
    const r=await a.ask({title:'Contact · '+['west','east','north','south'][edge]+' edge',body:'Arrival failed. Slide up to '+v+'cm along the edge. Friendly ships within 30cm give +2 next roll.',yes:edge<2?'NORTH':'WEST',no:'STAY',alt:edge<2?'SOUTH':'EAST'});
    p=candidates[r==='alt'?2:r?1:0];
-   if(p!==candidates[0]&&Math.abs(p[axis]-at)>.5){const dir=Math.sign(p[axis]-at),opts=[p];for(let d=.5;d<Math.abs(p[axis]-at);d+=.5)opts.push(zone(edge,at+dir*d));p=await choose73(opts,'Slide contact',a.ask)}
+   if(p!==candidates[0]&&Math.abs(p[axis]-at)>.5){const dir=Math.sign(p[axis]-at),opts=[p];for(let d=.5;d<Math.abs(p[axis]-at);d+=.5)opts.push(zone(edge,at+dir*d,g));p=await choose73(opts,'Slide contact',a.ask)}
   }
   c.p=p;c.tag.at.x=p.x;c.tag.at.z=p.z;if(!blocked||r+plus<need)continue;
  }

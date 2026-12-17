@@ -49,7 +49,12 @@
   "Claude ruling R-4",
   "Claude ruling R-5",
   "Claude ruling R-6",
-  "755 · use 30cm long edges pending clarification of ambiguous diagonal 45cm drawing; 3 pieces each. Strictly smaller by ship cost, preset greedy, optional custom. Markers at start of own turn, inbound facing, free placement then normal move. Blocked retry next turn. Redemption attributed to damage source crossing threshold; review delayed damage, ordnance and AA. Existing destroyed ship bonus unchanged."
+  "755 · use 30cm long edges pending clarification of ambiguous diagonal 45cm drawing; 3 pieces each. Strictly smaller by ship cost, preset greedy, optional custom. Markers at start of own turn, inbound facing, free placement then normal move. Blocked retry next turn. Redemption attributed to damage source crossing threshold; review delayed damage, ordnance and AA. Existing destroyed ship bonus unchanged.",
+  "762 · Tournament Mission Pack p.2 requires cruiser or battleship in profile. Eight turns on mission page; applying general 2h or 2½h limit alongside is our reading. Estimating time from completed rounds is provisional.",
+  "763 · A3 p6 all reserves due together on T3 or T4. Check every unit independently. Only units without any fitting marker retry next turn, a provisional fallback not specified in print.",
+  "764 · A3 p6 optional test only: assume both arrows mean 45 cm, mirror offsets at bottom right for parallel diagonals (45,0)–(180,75) and (0,45)–(135,120). Outer triangles by stem, not measured plate proportions. Original long edges still selectable. Needs owner review.",
+  "765 · A3 p6 double normal destruction VP: use actual capital destruction value including special premiums, not sticker cost. Individual destroyed escorts still add their printed cost over normal squadron scoring (provisional). No extra for cripple or disengagement alone.",
+  "767 · A3 provisional: surviving unwithdrawn reserves contest the field for wipeout, You Cowards and wreck salvage until entry. Pack p2 mentions ships on the mat, not this interaction. Review a timed end before arrival."
  ],
  "code_rules": [
   "folio619"

@@ -1,0 +1,6 @@
+# 941 • source-to-board comparison of flagged deployments
+SourceRules and example diagrams checked against deployment paths, not the generic map row count. Coordinates below in cm from upper left. Provisional readings remain for review.
+- 30102 120 square. Actual medium world at 37.5,37.5. Ring centred there with 25/30 radii. Centre escort at 61.3,61.3 facing the attackers on the left; radius 33.66, outside ring. Ring distance from centre rather than surface remains a choice. No prescribed quarter. Generic map rows suppressed, not absent terrain.
+- 30502 180×120. Actual small planet 20,60; dock 30,60. Wedge's outlying centres 13.6 forward and 13.4 laterally, within 20; middle 17.4 forward. Arrow points to opposite edge. Other phenomena optional. Dedicated placement rather than generic table roll.
+- 40102 120 square. Diagram example right-side Necron entry illustrative only. Real ambush edge chosen, transports central, relief held. Do not force the right edge. Check escape and ambush results separately.
+- 90125 180×120. Eldar x72–108, z110 on table; source x60–120, z100–120. Fixed rogue planet centre 105,44. D3 per phenomenon, grid placement and assumed burst timing remain provisional. Materialisation verified in controlled 877, no inference of balance.

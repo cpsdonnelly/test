@@ -57,7 +57,7 @@ export function capture(r,g,title,match){
  const terrain=(g.terrain||[]).map(({things,...p})=>p);
  let prior=[];
  const frames=r.snaps.map(({ships,blasts,...q})=>{const diff=[];for(let i=0;i<ships.length;i++)if(prior[i]!==ships[i])diff.push(i,ships[i]);prior=ships;return {...q,n:ships.length,diff,blasts:Array.from(blasts)};});
- const film={v:2,title,match,result:g.result,score36:g.resultSub,layout67:g.relay67?.n,terrain,sun:g.sun,low:!!g.apl,meta:r.meta,frames,date:new Date().toISOString().slice(0,16).replace('T',' ')};
+ const film={v:2,title,match,result:g.result,score36:g.resultSub,layout67:g.relay67?.n,terrain,sun:g.sun,low:!!(g.apl||g.lop),meta:r.meta,frames,date:new Date().toISOString().slice(0,16).replace('T',' ')};
  film.seal=heading(film);film.checks=frames.map(sum);r.film=film;
 }
 export function project(film,g,classes){

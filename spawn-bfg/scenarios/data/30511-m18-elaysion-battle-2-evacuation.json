@@ -11,13 +11,18 @@
   180,
   120
  ],
- "map": [],
+ "map": [
+  "a 120 0 60 45 Raiders",
+  "a 120 75 60 45 Raiders",
+  "b 0 43 33 34 Convoy",
+  "v 180 0 120 Escape"
+ ],
  "illustrationOnly": true,
  "stated": [],
  "diagram": [
   "sector"
  ],
- "notes": "Evacuation • control overlay, not movement orders. Refer to Magazine 4.",
+ "notes": "Convoy box encloses five trial columns, not a printed deployment limit. Evacuation • control overlay, not movement orders. Refer to Magazine 4. Table overlay inherited from Magazine 4 p9, convoy staging depth provisional.",
  "sourceRules": {
   "Forces": "Imperial defenders 875 points plus convoy P-481 (390 in listed costs; 1,265 together); Chaos attackers 1485 points (lists above). Transports: 10 points each for victory points, heavy transports (2002 Annual) 20 points each; at most one heavy transport per three standard Imperial transports; at most three in total of the other special transport types from BFG#4; special transports from the 2002 Annual may be used if their cost is subtracted from the defending fleet list.",
   "Battlezone, set-up, first turn, special rules, game length, victory conditions": "Not printed here; they are in the BFG#4 Evacuation scenario (\"as described in the scenario\").",
@@ -32,10 +37,13 @@
   "Claude ruling R-3",
   "Claude ruling R-4",
   "Claude ruling R-5",
-  "Claude ruling R-6"
+  "Claude ruling R-6",
+  "957: Magazine 4 evacuation, ten basic transports instead of variant roster, left entry 20 x 30 cm and 180 x 120 table provisional. Base D10 events implemented 976; variant ships pending.",
+  "1046 supersedes ten stand-ins: fixed battle roster, count armed freighters in addition, Q replaces one, 17 hulls. Printed Ld final. Values and XR substitute profiles per audit/savi-guesses."
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "976 · Voidis 98 D10 from third defender turn, absent types skipped"
  ],
  "objectives": [],
  "family": "305",

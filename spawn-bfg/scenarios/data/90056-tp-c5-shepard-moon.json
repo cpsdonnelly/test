@@ -13,7 +13,19 @@
  ],
  "map": [
   "a 0 0 180 20 A",
-  "b 0 100 180 20 B"
+  "b 0 100 180 20 B",
+  "p 90 60 Moon",
+  "r 40 59 100 2 Ring",
+  "r 89 10 2 100 Ring",
+  "o 20 40 Rock",
+  "o 40 80 Rock",
+  "o 130 40 Rock",
+  "o 150 80 Rock",
+  "o 160 50 Rock",
+  "o 20 80 Gas",
+  "o 50 40 Gas",
+  "o 120 30 Gas",
+  "o 160 80 Gas"
  ],
  "illustrationOnly": false,
  "stated": [

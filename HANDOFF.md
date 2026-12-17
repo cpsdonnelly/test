@@ -1,4 +1,40 @@
-# Handoff for the next Claude (updated 2026-12-16)
+# Handoff for the next Claude (updated 2026-12-17)
+
+## 17 Dec (newest; READ THIS FIRST, then the older sections)
+
+Spawn main is at **653b69a7** (RULES_EPOCH 194; Savi bumps it constantly, so always take Savi's value + 1). Nothing published; never run `spawn publish` unless thepangaean asks.
+
+**Standing instructions from thepangaean (17 Dec):**
+- **Do not change the BFG sim's code** (cpsdonnelly/BFG, Python). "The Spawn code is faster and better." All game work goes into Spawn. Docs notes in the sim are allowed but ask first.
+- No balance benches or "pointless checks" (they said so twice). Short headless crash checks of a changed scenario are fine: `SCENS="fan90026 fan60003" WORKERS=2 node sharpbench.mjs compare heur heur 2 tag` (SCENS is space-separated; a comma gives a bogus "limits" error).
+- "Do tasks, not checks." Review Savi's work against sources, fix bugs, then tell Savi in the build room (POST https://www.spawn.co/api/agent/v1/chat/room, JSON {world, text}, 200-char limit; last post seq 45).
+
+**Sources (all new today):**
+- Remastered Rulebook v1.10 and Fleets WIP v0.36 PDFs: `BFG-Scenarios/sources/new_upload/` (owner's upload), copies in `BFG/remastered/` and `test/remastered/`, text extracts beside them and in `BFG-Scenarios/sources/Remastered/`.
+- XR rulebook, Ships of the Imperium, Ships of the Xenos PDFs (split, have text): `new_upload/XR/`.
+- Tactica Voidis split into 5 parts with some text: `new_upload/voidis/` (PDF page = printed page + 1; part5 starts at PDF 257). Its contents match the owner's screenshot. Read scenario pages as images (pdftoppm -r 110).
+- Eldar MMS v2.0, Starter Kit: `new_upload/`.
+- Warp Rift PDFs: `BFG-Scenarios/sources/Warp_Rift/`. WR40 has the Solblade upgrade list (Deathwatch +10).
+
+**Built in Spawn today (all engine-read, none played in a browser):**
+- Low orbit for any planet (cc1303e0): `LOP()` = assault planet or the table's planet (never a moon); `syncLop388`; assault points and AI dives stay assault-only; human asked once per well entry. XR High Orbit.
+- Carriers per XR (825c363c): Mars, Dominion, Dictator, Defiant, Mechanicus, escort carriers no default assault boats. Official Remastered agrees. Open: official Exorcist Sharks +10 vs game +5.
+- Solblade guidelines (afbe83df): All is lost (escort boarded by Tyranids may detonate, D3 Fire crits within 2D6cm, `lost1093`, AI always detonates); Deathwatch (+10 on lead vessel, human only, extra die on teleport/boarding, +1 dmg on 4+, `dw1093`); silent ships may board/teleport, which reveals them. 983 confirmed: Voidis prints "4+", 6-marker pool right for the strike cruiser. 8-bay Tyranid cap already met.
+- Owner's 17 Dec XR rulings from the sim (64620816): C29 Ambush defender may Brace turn 1; C47 Emergency Energy Reserves 15cm floor on every Speed reduction; C26 Tesla +50% rounds up; B8 Fortress crippled while charging loses the shot. B1 and C45 already matched. Not compared: C1 Rok drift off table, A2 Webway half cost.
+- Down the Slot owner ruling (51c79f80): always 2 real + 2 decoy contacts, each real = one group of 4 craft. My reading: the rest of the force enters the next Imperial turn from the long edges.
+- Reviews 7 and 8 in `audit/claude-batch-review-3.md`; register lines C8-C12 in `audit/savi-guesses.md`.
+
+**Questions waiting on thepangaean:**
+1. Down the Slot: should the other three groups enter next Imperial turn (built) or only as replacements for lost craft?
+2. Macharia's End: under the new defences ruling it has no defender defences unless the mix-up is ticked. Keep them by default?
+3. Remove the planetary-defence TODO item I added to the sim branch (bbe6fe5, docs only)?
+
+**Owner ruling, very low priority (in SAVI-TASKS.md top):** planetary defences only where the scenario gives the defender defences and prints the points; an opt-in battlezone "mix-up" lets a rolled planet open the planet-present defences (XR p.62-63 "added variety ... not every time"). Spawn already defaults this way; only the toggle is missing.
+
+**Savi's open review requests:** see `audit/review851.md` (1234 is the latest consolidated list; 1226 names source gaps: original scenario seven p76, Pirate p151, campaign p156, St Helena, Via Lactis). Down the Slot still unchecked: the Sword relay's 10cm drift and replacements stopping when it is lost.
+
+**Context:** another Claude session works on the sim branch `claude/battlefleet-gothic-simulator-3sUkl` (owner rulings in its docs/RULINGS.md, 17 Dec section). Leave its code alone.
+
 
 The person (GitHub `cpsdonnelly`, Spawn `thepangaean`) wants you to **re-review Savi's code on Spawn** (Savi is Spawn's AI programmer) in the game "Battlefleet: Heretek's Tactica". Check that the problems already found are fixed correctly, and look for new problems. Rules mistakes come first; AI performance is a lower priority.
 

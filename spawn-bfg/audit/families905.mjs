@@ -1,0 +1,7 @@
+import {loadGame} from './loadgame.mjs'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const {CLASSES}=await loadGame(['CLASSES']),xr=JSON.parse(readFileSync(process.argv[2])).ships
+const groups={'Mortalis Class Grand Cruiser':'iron5 dying5 moon5 rose5','Torture Class Cruiser':'fiend5 bleak5 claw5 flayed5','Succubus Class Light Cruiser':'burn5 scale349 gaze5 lotus5 mirror5','Corsair Class Frigate':'hook5 blade5 thorn5 shade5','Subjugation Class Raider':'fang5 spike5','Tyranid Bio-Cruiser':'scylla prowler carnivore guardian','Emperor Battleship':'astra354','Onslaught Attack Ship':'zzons',"Rogue Trader Man O' War (base Brig)":'rtbrig rtgalleon rtgcarrier rtgrandbay rtgrand rtline'}
+let n=0,c=0;console.log('# XR family comparisons · chassis only\n\nNo inferred prices or equipment corrections; customised ships may differ by design. Missing fields omitted.')
+for(const [name,ids] of Object.entries(groups)){const x=xr.find(q=>q.name===name);assert(x,name);for(const id of ids.split(' ')){const s=CLASSES[id];assert(s,id);const a=[];n++;for(const [k,g,r] of [['hits',s.hp,x.hits],['speed',s.speed,x.speed_cm],['turn',s.turn??45,x.turn_deg],['shields',s.shields,x.shields],['turrets',s.turrets,x.turrets],['armour',s.armor,x.armour?.other],['prow',s.armorFront??s.armor,x.armour?.front]]){if(g==null||r==null)continue;c++;if(g!==r)a.push(`${k} ${g} vs ${r}`)}console.log(`- ${id} · ${name}: ${a.join(', ')||'no discrepancy in comparable fields'}`)}}assert.equal(n,31);console.log(`\n${n} variants, ${c} fields.`)

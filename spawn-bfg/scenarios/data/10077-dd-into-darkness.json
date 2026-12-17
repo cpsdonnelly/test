@@ -12,7 +12,9 @@
   120
  ],
  "map": [
-  "o 60 40 Corsair",
+  "p 30 60 Colony",
+  "o 44 76 Moon",
+  "o 60 40 Corsairs",
   "o 100 60 Nuata"
  ],
  "illustrationOnly": true,
@@ -58,9 +60,12 @@
   "Claude ruling R-6"
  ],
  "code_rules": [
-  "folio619"
+  "folio619",
+  "dark895"
  ],
- "objectives": [],
+ "objectives": [
+  "Save colony · 15 cm talk or cripple"
+ ],
  "family": "100",
  "manual": true
 }
