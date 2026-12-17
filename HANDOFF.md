@@ -6,6 +6,8 @@
 
 **Tasks 4/5 setup (Spawn ff76d350):** SCENS=all and learned/features.mjs SCENARIOS include all 211 fan sheets (242 scenarios, features VERSION 12). RULES_EPOCH 208 excludes every game saved before 17 Dec from learned evaluation (owner's order); never re-admit them. All 211 sheets carry `verified` (seven BBGM sheets fixed in a follow-up commit).
 
+**Substitute-ship sheets excluded (owner 17 Dec, Spawn 0b5d66aa):** all 29 Project Distant Darkness sheets plus Guidus Prime, Centris, Antioc 2 and Cat and Mouse use substitute ships, so they are incomplete. They stay playable but are out of tuning and learned evaluation (learned/features.mjs SUBST_SCENS; SCENS=all and SCENARIOS now 209; features VERSION 13; export skips their games). Each carries an `incomplete` note; the ledger lists them.
+
 **Scenario code coverage (done 17 Dec, Spawn aa6da578, 9f04b684, 6686e4a1):** all 211 sheets coded; no sheet's note says Draft any more. 22 points-budget sheets offer BUILD or PRESET (OWN680 in game.js; bench OWN680=1 plays the built path). Unknown Weapons doubles Tau hooks; Crown Belt has optional D6x30 defences by the dock. Notes rewritten in fan678.js NOTE680. Remaining readings, not missing code: Diasporex has no fleet list in the sources (Cat and Mouse uses a substitute or BUILD); Antioc 2's prototype profile is left to players; Convoy variants' transport price is unprinted.
 
 Spawn main is at **653b69a7** (RULES_EPOCH 194; Savi bumps it constantly, so always take Savi's value + 1). Nothing published; never run `spawn publish` unless thepangaean asks.
