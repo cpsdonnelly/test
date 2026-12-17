@@ -4,6 +4,10 @@
 
 **Task 3 (scenario verification) is CLOSED** (Spawn a47ae0e1, owner's order). All 211 fan sheets play to an end from both seats headless and carry a `verified` note; ledger audit/verification-ledger.md; rulings are the recorded exceptions. `approved`/`reviewOnly` left unchanged because the loader (parts531, land577, planet576, auto635) needs reviewOnly. Do not reopen sheet-by-sheet verification; next are tasks 4 (Sharp AI tuning) and 5 (learned evaluation training). audit/review1325.mjs already failed before this change.
 
+**Tasks 4/5 setup (Spawn ff76d350):** SCENS=all and learned/features.mjs SCENARIOS include all 211 fan sheets (242 scenarios, features VERSION 12). RULES_EPOCH 208 excludes every game saved before 17 Dec from learned evaluation (owner's order); never re-admit them. All 211 sheets carry `verified` (seven BBGM sheets fixed in a follow-up commit).
+
+**Scenario code coverage:** all 211 sheets are in fan678.js sheets678 and play. 32 still carry 'Draft'/'provisional' gaps in their in-game `missing` note (codes 10053 10069 10073 10093 10101 30011 30026 30031 30201 30202 30511 40111 50021 50401 50501 60002 60003 60016 60202 60203 60211 60216 60502 60503 70501 70506 80002 80111 80506 90004 90026 90145). Building those gaps is the open work.
+
 Spawn main is at **653b69a7** (RULES_EPOCH 194; Savi bumps it constantly, so always take Savi's value + 1). Nothing published; never run `spawn publish` unless thepangaean asks.
 
 **Standing instructions from thepangaean (17 Dec):**
