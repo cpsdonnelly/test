@@ -6,7 +6,7 @@
 
 **Tasks 4/5 setup (Spawn ff76d350):** SCENS=all and learned/features.mjs SCENARIOS include all 211 fan sheets (242 scenarios, features VERSION 12). RULES_EPOCH 208 excludes every game saved before 17 Dec from learned evaluation (owner's order); never re-admit them. All 211 sheets carry `verified` (seven BBGM sheets fixed in a follow-up commit).
 
-**Scenario code coverage:** all 211 sheets are in fan678.js sheets678 and play. 32 still carry 'Draft'/'provisional' gaps in their in-game `missing` note (codes 10053 10069 10073 10093 10101 30011 30026 30031 30201 30202 30511 40111 50021 50401 50501 60002 60003 60016 60202 60203 60211 60216 60502 60503 70501 70506 80002 80111 80506 90004 90026 90145). Building those gaps is the open work.
+**Scenario code coverage (done 17 Dec, Spawn aa6da578, 9f04b684, 6686e4a1):** all 211 sheets coded; no sheet's note says Draft any more. 22 points-budget sheets offer BUILD or PRESET (OWN680 in game.js; bench OWN680=1 plays the built path). Unknown Weapons doubles Tau hooks; Crown Belt has optional D6x30 defences by the dock. Notes rewritten in fan678.js NOTE680. Remaining readings, not missing code: Diasporex has no fleet list in the sources (Cat and Mouse uses a substitute or BUILD); Antioc 2's prototype profile is left to players; Convoy variants' transport price is unprinted.
 
 Spawn main is at **653b69a7** (RULES_EPOCH 194; Savi bumps it constantly, so always take Savi's value + 1). Nothing published; never run `spawn publish` unless thepangaean asks.
 
