@@ -2,6 +2,8 @@
 
 ## 17 Dec (newest; READ THIS FIRST, then the older sections)
 
+**Task 3 (scenario verification) is CLOSED** (Spawn a47ae0e1, owner's order). All 211 fan sheets play to an end from both seats headless and carry a `verified` note; ledger audit/verification-ledger.md; rulings are the recorded exceptions. `approved`/`reviewOnly` left unchanged because the loader (parts531, land577, planet576, auto635) needs reviewOnly. Do not reopen sheet-by-sheet verification; next are tasks 4 (Sharp AI tuning) and 5 (learned evaluation training). audit/review1325.mjs already failed before this change.
+
 Spawn main is at **653b69a7** (RULES_EPOCH 194; Savi bumps it constantly, so always take Savi's value + 1). Nothing published; never run `spawn publish` unless thepangaean asks.
 
 **Standing instructions from thepangaean (17 Dec):**
