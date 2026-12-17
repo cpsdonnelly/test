@@ -25,9 +25,9 @@ Spawn main is at **653b69a7** (RULES_EPOCH 194; Savi bumps it constantly, so alw
 - Reviews 7 and 8 in `audit/claude-batch-review-3.md`; register lines C8-C12 in `audit/savi-guesses.md`.
 
 **Questions waiting on thepangaean:**
-1. Down the Slot: should the other three groups enter next Imperial turn (built) or only as replacements for lost craft?
-2. Macharia's End: under the new defences ruling it has no defender defences unless the mix-up is ticked. Keep them by default?
-3. Remove the planetary-defence TODO item I added to the sim branch (bbe6fe5, docs only)?
+1. Settled: Down the Slot replaces only removed craft (372fa57c).
+2. Settled: Macharia's End has no defender defences by default (Spawn already so).
+3. Settled: the sim TODO item stays.
 
 **Owner ruling, very low priority (in SAVI-TASKS.md top):** planetary defences only where the scenario gives the defender defences and prints the points; an opt-in battlezone "mix-up" lets a rolled planet open the planet-present defences (XR p.62-63 "added variety ... not every time"). Spawn already defaults this way; only the toggle is missing.
 
