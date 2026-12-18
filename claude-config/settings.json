@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(spawn publish:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push origin +*)",
+      "Bash(git reset --hard:*)",
+      "Bash(cat ~/.spawn/token:*)",
+      "Read(~/.spawn/token)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(spawn-bfg/tools/check.sh)",
+      "Write(spawn-bfg/tools/check.sh)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-check.sh",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
