@@ -42,3 +42,13 @@ G. Eldar: does the +2 apply to every variable-speed hull (MMS and Corsair lists 
 4. Savi: redraw and contest flow, human prompts plus AI choice; AI choice tuned via Sharp's per-mode offsets.
 5. Savi: re-roll doubling per answer A; re-roll counter in the HUD for every mode.
 6. One batch check (`bash tools/check.sh`), one push, one 200-character pointer to Savi.
+
+## Owner's answers (18 Dec, second message)
+- A. Doubling: only in the mode with the redraw contest (Dice Bag and Adjusted Dice Bag).
+- B. Contest roll-off: ABFG's system, 2D6 + the fleet's highest Ld, which admiral re-rolls can influence.
+- C. Both spent re-rolls are lost, whoever wins.
+- D. Redraw order: draw the new die first, then put the old die back in the bag. (Owner's example: drew red, wants blue; returning red first would raise the odds of drawing red again.)
+- E. Force rule: owner asked what it is; explained, answer pending.
+- F. Speed: class speed after refits, ignoring damage; a squadron uses its slowest ship. Yes.
+- G. Eldar +2 for every variable-speed hull; Dark Eldar use the normal rule. Yes.
+- Crippled term explained: initiative is recomputed at the start of each round (`G.roundRanks=roundRanks()`), and each crippled ship in a unit costs it 1 (ABFG System 1: "a crippled ship has -1 initiative", applied from the next turn).
