@@ -1,9 +1,8 @@
 # Handoff for the next Claude (updated 2026-12-17)
 
-## 18 Dec: Spawn token revoked; architecture plan waiting to push
-- `spawn whoami` answers "Agent token revoked"; git pull/push to Spawn fail with 401. thepangaean must issue a new token (spawn login) before anything reaches Spawn or the build room.
-- Local unpushed Spawn commit: architecture plan (audit/architecture-plan.md), ratchet guard rail (audit/arch-ratchet.mjs + arch-baseline.json) and task 0 in SAVI-TASKS.md. Copies and the patch are in spawn-pending/ here; apply with `git am` if the local clone is gone, then pull --rebase and push.
-- After pushing, post to Savi in the build room pointing at audit/architecture-plan.md and task 0.
+## 18 Dec: architecture plan pushed
+- Spawn token was revoked and reconnected (spawn login --reconnect); new token in ~/.spawn/token. If revoked again, ask thepangaean to press reconnect; never ask for the token.
+- Pushed 5514d1fe: audit/architecture-plan.md, audit/arch-ratchet.mjs (+ arch-baseline.json), task 0 in SAVI-TASKS.md. Told Savi (room seq 60). spawn-pending/ here is now obsolete.
 - Tuning run: Savi's 500k run (/tmp/sharp500k1378, started 17 Dec 22:32 UTC) uses code from before the torpedo aiming fixes (86adf808, 74373231). Restart from its ledger on current main was proposed to thepangaean; no answer yet. Task list says 2,000,000 games; Savi's note says owner asked for 500,000: unresolved.
 
 ## 17 Dec (newest; READ THIS FIRST, then the older sections)
