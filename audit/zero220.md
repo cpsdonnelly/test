@@ -1,0 +1,76 @@
+# Uncited PDF text screen · not approvals
+Zero primary citations does not imply missing. Secondary matches include Fanatic Online 04, plans 40/41. Number pairs count headings, not missions. OCR gaps may hide others.
+- Annual_2002_Invasion/Imperium Tactica Rhamirez.pdf: 0 victory, 0 battlezone · no direct heading
+- BFG_Magazine/BFG Scenario Listing.pdf: 0 victory, 0 battlezone · no direct heading
+- BFG_Magazine/Battlefleet Gothic Magazine 02.pdf: 0 victory, 0 battlezone · no direct heading
+- BFG_Magazine/Battlefleet Gothic Magazine 03.pdf: 0 victory, 0 battlezone · no direct heading
+- BFG_Magazine/Battlefleet Gothic Magazine 11.pdf: 0 victory, 0 battlezone · no direct heading
+- BFG_Magazine/Battlefleet Gothic Magazine 15.pdf: 0 victory, 0 battlezone · no direct heading
+- BFG_Magazine/Battlefleet Gothic Magazine 17.pdf: 0 victory, 2 battlezone · review
+- BFG_Magazine/Old Battlefleet Gothic Magazine 12.pdf: 0 victory, 1 battlezone · review
+- Fanatic_Magazine/Fanatic Magazine 01 Tau tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 02 Privateer.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 03 Doom of the Eldar.pdf: 1 victory, 1 battlezone · review
+- Fanatic_Magazine/Fanatic Magazine 04 BFG tactics Imperial Navy & Chaos.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 04 Yriels Raiders.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 05 Ork Fleets Clanz.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 06 Space Marines.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 07 Fabric of the Imperium Rogue Traders.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 07 Powers of Chaos Nurgle.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 07 Q&A.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 08 Tyranid tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 09 Necron tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Magazine/Fanatic Magazine 10 FAQ.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/03bfgqaa FAQ2004 [outdated].pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/04 battlefleet-gothic-privateer-scenarios.pdf: 3 victory, 2 battlezone · review
+- Fanatic_Online/07tt Tyranid Tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/08nt Necron Tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/11bfgfaq FAQ2004 fleets [outdated].pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/16et Eldar Tactics.pdf: 2 victory, 0 battlezone · review
+- Fanatic_Online/20np New Celestial Phenomena.pdf: 0 victory, 2 battlezone · review
+- Fanatic_Online/24kvqf Tau Kororvesh SG edition [old-the FW pulled one]].pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/32rfgii Random force generator II.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/39kclc Necron Kopesh Class Light Cruiser.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/42gcgc IN Governor Class Grand Cruiser.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/43lv Tau Lar_shi variants.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/59titf Character Ship Divine Sanction.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/60fc Character Ship Favoured Concubine.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/61or Character Ship Orkhram_z Raza.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/62tlb Character Ship the Light Bringer.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/63tba Character Ship the Black Avenger.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/67hclc Chaos Heretic Class Light Cruiser.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/74bc Character Ship Bakhara_s Chariot.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/75tkov Forgeworld Tau Kororvesh rules [old-archived].pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/76dgk Grey Knights in BFG.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/78bgm Ork Tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/81bfw Blackstone Fortress Weapon Rules.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/82pdd Project Distant Darkness Tau Protector variant.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/89tt Torpedo tactics.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/90btf Black Templars fleet.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/92bfg Vessels of Mars.pdf: 0 victory, 0 battlezone · no direct heading
+- Fanatic_Online/99bfg Dethroner.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/WarpRift35.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/WarpRift36.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/WarpRift37.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/WarpRift39.pdf: 1 victory, 0 battlezone · review
+- Warp_Rift/WarpRift46.pdf: 1 victory, 0 battlezone · review
+- Warp_Rift/warprift01.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift02.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift03.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift04.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift06.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift07.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift08.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift12.pdf: 0 victory, 1 battlezone · review
+- Warp_Rift/warprift17.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift18.pdf: 2 victory, 0 battlezone · review
+- Warp_Rift/warprift26.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift27.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift30.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift31.pdf: 0 victory, 0 battlezone · no direct heading
+- Warp_Rift/warprift33.pdf: 0 victory, 0 battlezone · no direct heading
+## Review of positive leads (text extracts only)
+- Magazine 17 and Fanatic Online 20: battlezone generator, not deployment. Online 16: tactics advice. Warp Rift 12: narrative. Warp Rift 18, 46: campaign references. No new scenario established by those hits.
+- Old Magazine 12: check against current Magazine 12 (Namub). Fanatic Online 04: secondary source for plans 40 and 41.
+- Warp Rift 39, p19: Spacefleet! battle report citing WD 141 scenario 2. Exit 2/3 Imperial support ships through Eldar edge. Deployment six squares from middle. Different system; do not convert to centimetres or merge with BFG Convoy.
+- Fanatic Magazine 03 Doom of the Eldar: craftworld assault points +1 per 500 VP. Check full page against Iyanden; the local extraction cuts off mid-sentence. No addition to play.

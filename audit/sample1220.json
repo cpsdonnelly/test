@@ -1,0 +1,146 @@
+[
+ [
+  "10416",
+  "test1220/1/bastion,crusade/0",
+  "SEAT1 WINS",
+  10
+ ],
+ [
+  "10416",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT1 WINS",
+  13
+ ],
+ [
+  "30202",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT1 WINS",
+  7
+ ],
+ [
+  "30202",
+  "test1220/1/bastion,crusade/0",
+  "SEAT1 WINS",
+  7
+ ],
+ [
+  "30511",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS",
+  12
+ ],
+ [
+  "30511",
+  "test1220/1/bastion,crusade/0",
+  "SEAT0 WINS",
+  17
+ ],
+ [
+  "40005",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS",
+  4
+ ],
+ [
+  "40005",
+  "test1220/1/bastion,crusade/0",
+  "SEAT0 WINS",
+  6
+ ],
+ [
+  "40011",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS",
+  7
+ ],
+ [
+  "40011",
+  "test1220/1/bastion,crusade/0",
+  "STALEMATE",
+  9
+ ],
+ [
+  "40111",
+  "test1220/1/bastion,crusade/0",
+  "SEAT1 WINS",
+  6
+ ],
+ [
+  "40111",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS",
+  9
+ ],
+ [
+  "50501",
+  "test1220/1/bastion,crusade/0",
+  "SEAT1 WINS",
+  8
+ ],
+ [
+  "50501",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS",
+  8
+ ],
+ [
+  "60503",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS (MARGINAL)",
+  11
+ ],
+ [
+  "60503",
+  "test1220/1/bastion,crusade/0",
+  "SEAT0 WINS",
+  8
+ ],
+ [
+  "70141",
+  "test1220/1/bastion,crusade/0",
+  "SEAT0 WINS",
+  10
+ ],
+ [
+  "70141",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT1 WINS",
+  10
+ ],
+ [
+  "70211",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT1 WINS",
+  10
+ ],
+ [
+  "70211",
+  "test1220/1/bastion,crusade/0",
+  "SEAT1 WINS",
+  12
+ ],
+ [
+  "90026",
+  "test1220/1/bastion,crusade/0",
+  "SEAT1 WINS",
+  6
+ ],
+ [
+  "90026",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT1 WINS",
+  5
+ ],
+ [
+  "90061",
+  "test1220/0/greentide,hivefleet/0",
+  "SEAT0 WINS",
+  8
+ ],
+ [
+  "90061",
+  "test1220/1/bastion,crusade/0",
+  "SEAT0 WINS",
+  10
+ ]
+]

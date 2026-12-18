@@ -1,0 +1,54 @@
+{
+ "code": "40102",
+ "title": "Chapter Four, Mission Four (To find the Light)",
+ "id": "dd-ch1-m4",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 138,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m4.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 17-18",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "r 20 15 20 20 Rocks",
+  "o 60 60 Convoy",
+  "v 120 55 10 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Necrons cluster within 10 cm on an edge. Ry’zon enters turn 2.",
+ "sourceRules": {
+  "Forces": "- Tau: 5 Transports and 2 Defender class escorts; the Lar'shi'vre Ry'zon arrives as reinforcement.\n- Necron: three Dirges and two Jackals.\n- No points given.",
+  "Battlezone and set-up": "- 120cm x 120cm, Outer Reaches. One large asteroid field (20cm by 20cm) in one quarter; other celestial phenomena as wished.\n- 5 Tau Transports and 2 Defenders in the middle of the table facing any direction.\n- Necron vessels placed anywhere on a table edge, each within 10cm of the others.\n- Ry'zon enters at the beginning of turn 2 from any table edge.\n- No diagram printed.",
+  "First turn": "The Tau have the first turn.",
+  "Special rules": "None printed beyond the set-up (Ry'zon's arrival at the start of turn 2).",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: At least two Tau transports must escape from any table edge.",
+  "Unclear text": "- Whether the Necron or Tau side has a defeat condition other than the endtime is not stated.\n- \"Each vessel within 10cm of each other\": whether all five must be in a chain or all within 10cm of one another.\n- \"Escape from any table edge\": whether the Tau may use their own entry edge or must leave by a different edge.\n- Necron leadership is not stated.\n- Whether Ry'zon counts toward the endtime or has to survive is not stated.\n- The Lar'shi'vre Ry'zon stats and the stats of Transports are not in the block."
+ },
+ "roster": "Tau vs Necrons",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "820 · provisional: Illustrative ambush edge only. Two ranks chosen to keep all five within 10cm. Any entry edge for relief on turn two."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "401",
+ "manual": true
+}

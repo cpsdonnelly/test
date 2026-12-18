@@ -1,0 +1,50 @@
+{
+ "code": "90181",
+ "title": "Reunion at Daemon Run",
+ "id": "fo26-reunion-at-daemon-run",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 87,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo26-reunion-at-daemon-run.md",
+ "source": "Fanatic Online 26 (Reunion at Daemon Run) · Fanatic Online file 26radr, PDF p.1-2",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 30 120 Chaos",
+  "b 150 0 30 120 Knights",
+  "r 120 40 18 14 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0
+ ],
+ "diagram": null,
+ "notes": "Sun left. Knights add an asteroid field in their half after Chaos sets up.",
+ "sourceRules": {
+  "Forces": "Historical forces only; no points values or limits are given (see Unclear text). Grey Knights: Inquisitor Gyorgy Coldiron, Brother-Captain Andros (Ld10, 1 re-roll), Terminator boarding party, battle barge Divine Blade, 3 strike cruisers (Nemesis, Valorus, Emperor's Chosen, Aegis: four listed), 3 Gladius, 3 Nova, 4 Hunter escorts. Chaos: Warmistress Lady Erzsebet Coldiron (Ld9, 1 re-roll, Mark of Slaanesh), Favoured Concubine, Daemonette (grand cruiser-Daemonship), Insatiable, Deviant Lust, Wanton Desire, Incubus, Succubus, 4 Infidels.",
+  "Battlezone and set-up": "Deep Space Generator; Grey Knights add one asteroid field between the mid-point and their board edge after the Chaos player sets up. Sunward edge is either short edge. Chaos fleet within 30cm of the sunward edge; Grey Knights within 30cm of the opposite short edge.",
+  "First turn": "The Chaos fleet takes the first turn.",
+  "Special rules": "Grey Knights use the standard Space Marine fleet rules. Inquisitor Coldiron +1 boarding modifier. Grey Knight vessels ignore the Mark of Slaanesh. Daemonhunter rules from BFG Magazine 16 may be used instead. Favoured Concubine may not disengage.",
+  "Game length and end": "Until the Favoured Concubine is destroyed or escapes via the short edge opposite its set-up area.",
+  "Victory conditions": "As listed above (Major/Minor Chaos or Grey Knight Victory; otherwise a draw).",
+  "Unclear text": "- No points values or limits: only the historical fleets are given.\n- Four Grey Knight strike cruisers are listed (Nemesis, Valorus, Emperor's Chosen, Aegis); no count is printed.\n- \"The Daemonhunter rules from Battlefleet Gothic magazine issue 16\": not in this scenario; the \"above special rules\" is ambiguous (reading: Special Rules paragraph).\n- The Favoured Concubine is a character ship (Despoiler class); Daemonette is a Daemonship; ships to revisit. Grey Knights fleet list and the \"Space Marine fleet rules\" are not reprinted.\n- \"Mark of Slaanesh\" on the Daemonette and Coldiron; effects not in scenario.\n- \"Boarded\" is not defined (a successful boarding action against the Favoured Concubine, reading)."
+ },
+ "roster": "Imperial (Grey Knights) vs Chaos (Slaanesh)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

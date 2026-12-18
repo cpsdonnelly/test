@@ -1,0 +1,60 @@
+{
+ "code": "10141",
+ "title": "A2 The Road to Hell",
+ "id": "tp-a2-road-to-hell",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 197,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a2-road-to-hell.md",
+ "source": "Tournament Mission Pack PDF pp.2, 5",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "o 90 60 Rift"
+ ],
+ "stated": [
+  30
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "riftClearance": 50,
+  "bonusRange": 20,
+  "secondary": [
+   "rift",
+   "planet",
+   "flag"
+  ],
+  "deployment": "high rating chooses zone, low starts alternating"
+ },
+ "review": "Rift footprint, planet and other terrain by organiser.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ],
+ "rulings": [
+  "762 · Tournament Mission Pack p.2 requires cruiser or battleship in profile. Eight turns on mission page; applying general 2h or 2½h limit alongside is our reading. Estimating time from completed rounds is provisional."
+ ]
+}

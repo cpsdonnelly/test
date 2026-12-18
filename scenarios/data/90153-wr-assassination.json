@@ -1,0 +1,50 @@
+{
+ "code": "90153",
+ "title": "Assassination",
+ "id": "wr-assassination",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 55,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-assassination.md",
+ "source": "Warp Rift 10 · PDF p. 36-40 (printed 35-39)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 15 Defenders",
+  "b 0 105 180 15 Attackers"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Only the assignment of sides is an example: roll the long edges. Defender non-targets, then attacker, then targets, then possible redeploy.",
+ "sourceRules": {
+  "Forces": "- Agreed points limit. Attacker (Imperium, \"Assassins\") spends up to the limit.\n- Defender (Orks, \"Targets\") spends up to the limit but must choose capital ships or squadrons (any squadron type, even single defences) as targets, worth no more than 1/3 of the whole fleet. Any amount of the limit may be spent on defences; no planet is needed.\n- Optional re-enactment of the novel Shadow Point: fixed Imperial and Ork fleet lists with Seismic Torpedoes (see verbatim text). Ork targets (*): Sabretooth and Wolverine (Kill Kroozers), Tiddla Skwadron.",
+  "Battlezone and set-up": "- Table 180 x 120cm, any celestial terrain (Outer Reaches Generator for the re-enactment).\n- 1) Randomly determine which long edges the players deploy on. 2) Defender deploys all but the targets within 15cm of his edge. 3) Attacker deploys his whole fleet within 15cm of his edge. 4) Defender deploys the targets within 15cm of his edge. 5) Attacker may re-deploy ships that pass a leadership check.\n- No diagram.",
+  "First turn": "The attacker takes the first turn.",
+  "Special rules": "- Each attacker squadron takes a leadership test at the start of the game; on a fail it starts on Reload Ordnance special orders (giving the defender +1 Ld for special orders, and allowed no other special order in turn 1 except Brace For Impact).\n- Re-enactment: Seismic Torpedoes (strength 2 for every 3 of standard; D6 damage and blast marker on asteroid targets, blast marker on asteroid field hit; always a Bulkhead collapse on a critical hit against normal ships); Blood Bond (Imperial capital ship destroyed: all other Imperial ships +1 Ld for one turn); Rok respawn (on a 2+ when a Rok, War-Rok or Terrok is destroyed, place a Rok on the Ork deployment edge); War-Rok and Terrok movement rules.",
+  "Game length and end": "Until all targets are destroyed or disengaged, or the attacking fleet is destroyed or disengages.",
+  "Victory conditions": "The attacker wins if all targets are destroyed or forced to disengage; otherwise he loses.",
+  "Unclear text": "- The leadership check in set-up step 5: reading: the same test as the start-of-game test in Special Rules; the failed result (Reload Ordnance) also applies there.\n- No points limit is suggested.\n- Which Imperial and Ork ship profiles and costs for the re-enactment are in the standard lists (Kill Kroozer, Lunar etc.) is not stated; War-Rok and Terrok stat tables are printed but not transcribed.\n- \"Seismic torpedoes ... page 156 in Armada\": relies on a different book.\n- Re-enactment forces have no stated points.\n- \"Randomly determine which long edges the players deploy on\" does not say how the Imperial player's table edge relates to the re-enactment."
+ },
+ "roster": "Imperial (attacker) vs Ork (defender)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

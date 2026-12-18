@@ -1,0 +1,57 @@
+{
+ "code": "10136",
+ "title": "Chapter One, Into the Claw",
+ "id": "dd-ch2-claw",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 142,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-claw.md",
+ "source": "Project Distant Darkness Chapter II: Distant Sun · pdf p. 6-9",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "a 0 0 15 15 I",
+  "a 0 105 15 15 II",
+  "p 10 60 Port",
+  "o 60 60 Tau",
+  "b 105 0 15 120 Hive"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  15.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Station 10 cm in. Tau at centre and corners. Tyranids opposite.",
+ "sourceRules": {
+  "Forces": "- Tau Hunter fleet: 3 Protector Class Cruisers (Kor'O Ry'zon, Kor'el L'ikei, Kor'el Nua'ta).\n- Tyranid Vanguard fleet: 8 Vanguard Drone Ships [4 Pyro-acid battery + 4 Feeder tentacles]; 6 Kraken [3 Massive Claws + 3 Torpedoes]; 4 Kraken [2 Pyro-acid battery + 2 Feeder Tentacles].\n- No points given.",
+  "Battlezone and set-up": "- Deep Space, 120cm x 120cm. Any table edge may be sunward. One Warp Rift (generated per random) and two small asteroid fields, placed randomly.\n- The sacked waystation is placed 10cm from any short table edge.\n- Nua'ta's Protector in the centre of the table. Ry'zon in the left corner of the waystation zone and L'ikei in the right corner, each extending up to 15cm onto the table in any direction. All three face the table edge opposite the waystation.\n- The Tyranid fleet deploys at the table edge opposite the waystation, up to 15cm onto the table.\n- No diagram printed.",
+  "First turn": "The Tau Hunter fleet takes the first turn.",
+  "Special rules": "None printed. Tau vessels may disengage.",
+  "Game length and end": "Ends if one fleet is destroyed or has disengaged completely.",
+  "Victory conditions": "- If any Tau vessel is destroyed, the game is lost to them.\n- All Tau vessels disengaged: a losing draw if more than 50% of the Tyranids survived; a winning draw if less than 50% survived.\n- All Tyranids destroyed: major Tau victory.",
+  "Unclear text": "- \"Sacked waystation\": its profile (is it a terrain piece, or a defence) is not given.\n- \"Warp Rift (generated per random)\": the generation method is not named.\n- \"Left corner at the waystation zone\": left relative to which direction.\n- Exactly 50% Tyranids surviving is not covered.\n- \"Pyro-acid battery\" and other bracketed weapon names are Tyranid ship configurations; their profiles and leadership are not given. Tyranid leadership is not stated.\n- \"Disengaged completely\" for the Tau fleet versus a lost game if any Tau ship is destroyed.\n- The last Kraken entry is missing its closing bracket (as printed)."
+ },
+ "roster": "Tau vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude 16 Dec: exactly nine surviving is an even draw. Count all non-destroyed hulls including crippled and disengaged.",
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "756 · When Tyranids have completely left and some survived while Tau remain intact on table, provisional neutral draw for withdrawal, not a separate contact-lost trigger. Nine survivors even when all Tau disengage."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "101",
+ "manual": true
+}

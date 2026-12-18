@@ -1,0 +1,3 @@
+// Require missing facts instead of returning a victory by default from an incomplete observation.
+export const needs665={3:['total','escaped'],31:['onTable','undamaged','destroyedAsteroids'],44:['holder'],55:['targetsGone'],56:['reliquaryIntact'],57:['assault'],60:['opposite'],67:['boardedMetis','metisDestroyed'],72:['completed'],80:['escaped'],87:['escaped','destroyed'],93:['depotsLost'],113:['swarmGone'],131:['escaped','intelligence'],163:['escapedValue','initialValue'],164:['lowOrbit'],167:['boardedCentre','disengaged'],181:['havenLost','havenDisengaged']}
+export function resolved665(sheet,x){return !x.end||!needs665[sheet]||needs665[sheet].every(f=>x[f]!==undefined)}

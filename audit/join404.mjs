@@ -1,0 +1,9 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {ROSTER,inqCmd,inqOptions,dice268,guard400,paladins400,thrustDice,PRESETS,catastrophe257,stores63,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+for(const team of [0,1]){let b={list:'gothic',team,cmd:true,adm:{u:0,s:0},units:['lunar','gkstrike'].map(c=>({ships:[c]})),inq:{rr:0,ord:'Malleus'}};g.build={lists:[b,b]};assert(a.ROSTER[team].includes('gkstrike'));assert.equal(a.buildWhy(b),'');b.units.push({ships:['gkstrike']});assert.equal(a.buildWhy(b),'');b.units.push({ships:['gkstrike']});assert(a.buildWhy(b));b.inq.ord='Xenos';assert(!a.ROSTER[team].includes('gkstrike'));assert(a.buildWhy(b));console.log(team,'Malleus')}

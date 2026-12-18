@@ -1,0 +1,86 @@
+{
+ "code": "90041",
+ "title": "C3 Wrecks O' Plenty",
+ "id": "tp-c3-wrecks",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 201,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c3-wrecks.md",
+ "source": "Tournament Mission Pack PDF pp.2, 18",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B",
+  "p 50 60 Moon",
+  "p 90 60 Giant",
+  "o 0 10 2",
+  "o 0 20 3",
+  "o 0 30 4",
+  "o 0 40 5",
+  "o 0 50 6",
+  "o 0 60 7",
+  "o 0 70 8",
+  "o 0 80 9",
+  "o 0 90 10",
+  "o 0 100 11",
+  "o 0 110 12",
+  "o 118 60 W1",
+  "o 107 82 W2",
+  "o 84 87 W3",
+  "o 65 72 W4",
+  "o 65 48 W5",
+  "o 84 33 W6",
+  "o 107 38 W7",
+  "o 20 40 Rock",
+  "o 40 80 Rock",
+  "o 130 40 Rock",
+  "o 150 80 Rock",
+  "o 160 50 Rock",
+  "o 20 80 Gas",
+  "o 50 40 Gas",
+  "o 120 30 Gas",
+  "o 160 80 Gas"
+ ],
+ "stated": [
+  20
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "fields": 5,
+  "gas": 4,
+  "planetoids": 1,
+  "giants": 1,
+  "wrecks": 7,
+  "offset": 10,
+  "secondary": [
+   "wrecks"
+  ]
+ },
+ "review": "Auxiliary fleet undefined. No asteroid movement imported from C2. Planet radius and ring template required.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ]
+}

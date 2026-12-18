@@ -1,0 +1,62 @@
+{
+ "code": "30026",
+ "title": "Unknown Weapons",
+ "id": "wr-unknown-weapons",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 113,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-unknown-weapons.md",
+ "source": "Warp Rift 20 (Void Stalker) · PDF p. 27",
+ "table": [
+  200,
+  200
+ ],
+ "map": [
+  "a 50 50 100 100 Tyranids"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  50.0,
+  100.0,
+  200.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-unknown-weapons.png",
+   "state": "labels consistent",
+   "cm": [
+    50.0,
+    50.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Tau: any standard Tau fleet; optionally twice the number of gravity hooks on each ship. Recommended 1.5 times the size of the Tyranid fleet.\n- Tyranids: a hive fleet without Vanguard Drones, Kraken or evolutionary mutations.",
+  "Battlezone and set-up": "- Outer reaches recommended if terrain is wanted. Ideal table 200cm x 200cm.\n- Tyranids deploy in the centre of the table (on the ideal table, the central 100cm x 100cm). Tau ships deploy pointing inward at any points on the table edge, in contact with it.\n- Diagram: a square with the Tyranid Deployment area shaded in the middle, with 50cm marked on both the top and left between the table edge and the shaded square. No other measurements.",
+  "First turn": "The Tau player takes the first turn.",
+  "Special rules": "- Tau may double the gravity hooks on each ship.\n- Tyranid objective: a ship or squadron that deals the final blow to a Tau carrier must disengage; only units disengaging for this objective may attempt to disengage; ships that leave the table are destroyed.",
+  "Game length and end": "Ten turns for the Tau objective (\"Destroy the Tyranid fleet within ten turns\"); the game's end is otherwise not stated.",
+  "Victory conditions": "- Tyranids win if they achieve their objective (destroying a Tau carrier, with the killer disengaging).\n- If not, and the Tau destroy the Tyranid fleet within ten turns, Tau victory. Otherwise a draw.",
+  "Diagram": "- Image: diagrams/wr-unknown-weapons.png (PDF p.27, right column, under the Tyranids objectives text).\n- Orientation: a square table seen from above. The picture is not labelled with edge names. No table size is printed on the picture (the text recommends 200cm by 200cm).\n- \"Tyranid Deployment\": a green square in the middle of the table, with the label centred in it.\n- \"50 cm\": printed twice. One is a vertical line at the top edge, above the green square (near its top-right part), marking the gap between the top table edge and the green square. The other is a horizontal line at the left edge, to the left of the green square (a little below its middle), marking the gap between the left table edge and the green square.\n- No dimension is printed for the right or bottom gaps or for the green square. They look equal to the printed gaps. This is not printed.\n- The picture shows no Tau deployment marking. The text puts the Tau on the table edge.\n- No legend or caption is printed.",
+  "Unclear text": "- The Tyranid objective: whether it needs a single carrier destroyed or more is not stated. Reading: one Tau carrier.\n- Whether the Tyranid player wins immediately after one carrier is destroyed (reading: yes, since the objective is achieved).\n- Tau gravity hooks and Tyranid fleet points are not defined; no points limit is given.\n- Whether the \"Tyranids ... ships which leave the table are considered destroyed\" gives Tau VPs: Not stated.\n- Game length after turn 10 is not stated.\n- Table size other than 200 x 200cm is not covered."
+ },
+ "roster": "Tau vs Tyranids (splinter fleet)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "959 fixed XR fleets, one bay carrier kill grants its squadron an extraction attempt; turn ten draw otherwise."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "300",
+ "manual": true,
+ "turns": 10
+}

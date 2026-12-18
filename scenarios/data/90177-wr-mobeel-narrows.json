@@ -1,0 +1,62 @@
+{
+ "code": "90177",
+ "title": "Forcing the Mobeel Narrows",
+ "id": "wr-mobeel-narrows",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 75,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-mobeel-narrows.md",
+ "source": "Warp Rift 5 (Nov/Dec 2004) · PDF p. 26-30 (printed 25-29)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 30 Fort",
+  "p 90 90 Fort",
+  "h 90 30 90 90"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-mobeel-narrows.png",
+   "state": "labels consistent",
+   "cm": [
+    15.0,
+    60.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Chaos defence squadron: 1 Chaos Lord with mark of Tzeentch (aboard the Desolator, Leadership +1, 1 re-roll); 1 Desolator battleship with vortex torpedoes (Space Marine crew of Thousand Sons and Terminators, Leadership +1); 4 Infidel raiders with vortex torpedoes (one squadron); 2 space stations (Fort Morgan, Fort Gaines); 1 orbital torpedo launcher with vortex torpedoes; 3 minefields.\n- Chaos reinforcements (D20 each turn from turn 3, each type once only): 7 = 4 Infidel raiders with vortex torpedoes (squadron); 14 = 6 Iconoclast frigates (squadron); 20 = 1 Styx heavy cruiser.\n- Imperial \"Port Breaking\" force: Admiral (Leadership 9, 2 re-rolls, on a cruiser of the player's choice); 2 Dominator cruisers; 2 Gothic cruisers; 4 Dauntless light cruisers; 4 Sword frigates; 6 Cobra destroyers.\n- Imperial reinforcements (D20 each turn from turn 3, each type once only): 7 = 4 Firestorm Rapid Strike Vessels of the White Consuls (Leadership 9); 14 = 2 Escort Carriers; 20 = 4 Defence Monitors.",
+  "Battlezone and set-up": "- No table size or battlezone is stated.\n- Asteroid fields are impassable to ships. The forts butt up against the asteroid fields; ships cannot pass behind the forts and must go through the 60cm gap between the two forts.\n- Minefields (3) go in the 60cm gap between the forts, no closer than 20cm to the Imperial start line.\n- Orbital platform (orbital torpedo launcher) goes behind the minefield on the Chaos side of the board.\n- Chaos Desolator and Infidels are placed in the Chaos set-up zone.\n- Diagram (\"Terrain set up map for scenario\"): two grey asteroid fields, one at upper left and one at right of centre, each with a fort at its inner end (Fort Gaines lower end of the left field, Fort Morgan at the left end of the right field); \"Distance between forts must be at least 60cm\" marked between them; the oval \"3 # minefields here\" sits in the gap below the orbital platform's position; the orbital platform is a small marker above the gap, centre top; the oval \"Chaos fleet initial deployment / reinforcement deployment zone\" is at the top right corner; a band at the bottom of the map is the \"Imperial fleet initial deployment / Reinforcement deployment zone\", 15cm deep. The only measurements printed are 60cm and 15cm.",
+  "First turn": "Not stated.",
+  "Special rules": "- Reinforcements: each side rolls a D20 each turn from turn 3; the listed result brings that reinforcement type on from its set-up zone; a type that has already arrived is not repeated if its number is rolled again.\n- Asteroid fields are impassable.\n- Forts must be placed against the asteroid fields; ships cannot pass behind them.\n- All other BFG rules apply.",
+  "Game length and end": "The first player to reach their objectives wins. No turn limit is given.",
+  "Victory conditions": "- Chaos: destroy all 4 Imperial cruisers.\n- Imperial: either destroy both forts, or destroy a Chaos capital ship and 1 fort and be able to trace an unbroken line between three Imperial capital ships (light cruiser or above) from either end of the board through the Mobeel narrows with no Chaos vessel within 10cm either side of the line.",
+  "Diagram": "- Image: diagrams/wr-mobeel-narrows.png (PDF p.28, a full-width graphic).\n- Orientation: the \"Imperial fleet\" band is along the bottom of the printed image, so the bottom is the Imperial table edge. The Chaos zone is at the top. No table size is printed.\n- Title text on the map: \"Damn the torpedoes! Full speed ahead!\" / \"Forcing the Mobeel Narrows,147.M41.\" / \"Terrain set up map for scenario\".\n- Upper left: a grey cloud shape labelled \"Asteroid field - IMPASSABLE TO SHIPS\", running diagonally from the top left corner towards the centre. \"Fort Gaines\" (a teal pentagon) is at the lower right end of this field, with a callout line.\n- Right of centre: a second grey cloud shape labelled \"Asteroid field - IMPASSABLE TO SHIPS\", running diagonally from the right edge towards the centre. \"Fort Morgan\" (a teal pentagon) is at the left end of this field, with a callout line.\n- Between the forts: a double-headed arrow with the text \"Distance between forts must be at least 60cm\".\n- Below the arrow, centred between the forts: a dotted oval labelled \"3 # minefields here\".\n- Top centre: a small teal oval with an arrow, labelled \"Orbital platform\".\n- Top right corner: an oval labelled \"Chaos fleet initial deployment / reinforcement deployment zone\".\n- Bottom: a full-width band labelled \"Imperial fleet initial deployment / Reinforcement deployment zone\", with a vertical double-headed arrow at its right end labelled \"15cm\".\n- The only printed dimensions are 60cm and 15cm. The distances from the minefields to the Imperial start line (20cm in the text), and from the platform to the minefields, are not drawn.\n- The \"#\" in \"3 # minefields here\" is as printed.",
+  "Unclear text": "- Table size, who goes first, game length, and which edge is which are not given.\n- Which table edge the Chaos zone is on: the map shows the Chaos zone at the top and the Imperial zone along the bottom; the line \"from either end of the board\" is not defined further.\n- The text lists 2 Dominators and 2 Gothics as the \"4 cruisers\"; the Imperial objective needs \"Destroy all 4 Imperial cruisers\" only for Chaos. Do the 4 Dauntless light cruisers count as cruisers for that objective? Reading: no.\n- \"Place as marked on map\" for the orbital torpedo launcher: the map only labels it \"Orbital platform\", with no distance from the forts or minefield.\n- Whether the Desolator's \"Leadership +1\" is added to the Chaos Lord's \"Leadership +1\": the text gives both.\n- \"Imperial player's start line\" is read as the 15cm-deep Imperial deployment strip edge; this is not stated.\n- Are reinforcements rolled for every turn including turn 3 only if the reinforcement has not arrived, and does a roll of anything other than 7, 14 or 20 do nothing? Reading: yes."
+ },
+ "roster": "Imperial vs Chaos",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

@@ -1,0 +1,2 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';const s=fs.readFileSync('game.js','utf8');let count=0;for(const atk of [true,false])for(const raid of [true,false])for(const yes of [true,false])for(let v=2;v<=(raid?6:12);v++){
+ const f=Function('mark428','isAI','ask',s.slice(s.indexOf('async function change262'),s.indexOf('const raidV = async'))+';return change262')(s=>s.mark,()=>false,async()=>{count++;return yes});assert.equal(await f({mark:!atk},{mark:atk},v,raid),yes)}console.log(count,'decisions')

@@ -1,0 +1,70 @@
+{
+ "code": "90031",
+ "title": "The Fall of Hydra (Badab Mahlstrom Komplex 2)",
+ "id": "wr-fall-of-hyra",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 106,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fall-of-hyra.md",
+ "source": "Warp Rift 45 (October) · PDF p. 40-41 (scenario); pre-made fleet lists PDF p. 38; the event article PDF p. 33-36",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 25 A",
+  "b 0 95 180 25 B",
+  "p 90 60 Planet"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  5.0,
+  10.0,
+  20.0,
+  25.0,
+  70.0,
+  120.0,
+  180.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-fall-of-hyra.png",
+   "state": "scale conflict",
+   "cm": [
+    25.0,
+    25.0,
+    70.0,
+    10.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Each side (Secessionist and Loyalist) has 3 players; each chooses one pre-made fleet. The three players on a side act as one player for turn order and command re-rolls.\n- Pre-made fleets: Loyalists have 3 re-rolls; Secessionists 2 re-rolls (shared by the side). Five fleets per side, 730-750 points each, as listed above in the verbatim text.",
+  "Battlezone and set-up": "- 180cm x 120cm table. Planet Hyra in the centre, with a 20cm gravity well around it. Several debris fields around Hyra (from the impact of the moon \"Der Rotstern\"); no positions given.\n- Deployment zones along the long table edges, 25cm deep (diagram labels 25cm at the top and bottom). The zones end 10cm short of the right short table edge (a 10cm label at the top right of the diagram) and a 70cm label on the right marks the gap between the two zones.\n- Players take turns placing fleets in their deployment zone, Secessionists first. Then each side rolls dice to decide which of its capital ships is affected by a Kill Team boarding action.",
+  "First turn": "Not stated.",
+  "Special rules": "- Kill Team boarding action: the outcome of each Kill Team game influences the ship. If the opposing side wins, the winner rolls on the table: 1-2 Drifting Hulk; 3-5 Plasma Drive Overload; 6 Warp Drive Implosion (Catastrophic Damage Table). The effect occurs as soon as the match is decided, in whatever phase the BFG game is in.\n- Gravity well: 20cm around Hyra. Wrecks inside it are pulled towards the planet: at the start of its movement and after each full 10cm moved it makes a 45° rotation towards the centre of the planet. A wreck touching the planet's template with its base is considered destroyed, removed, and has an effect on the planet and the battle there.\n- The Rain of Debris: all hexes of the OPR game board; each unit receives an (A3, AP2, Qua 4+) hit.\n- Orbital support: only capital ships (cruiser-sized: 1; battleship: 3). The ship must remain on the planet's template for an entire turn and take no other action except Brace For Impact. In the end phase of that turn the commander chooses to drop troops or carry out an orbital bombardment, affecting the OPR battle.\n- Orbital bombardment: a selectable OPR hex; each unit there receives an (A5, AP3, Qua 3+) hit (combined units count as one unit, hit once).\n- Drop pod: a random OPR hex; a team of 5 marines with bolters; start from the hex centre and move the drop pod D6 inches with the scatter die; if it hits a unit after scattering that unit receives an (A4, AP1) hit.\n- A capital ship can perform orbital support only once and must move again next turn; if it cannot move at least 5cm it crashes to the surface and is considered destroyed.",
+  "Game length and end": "The game lasts 10 turns.",
+  "Victory conditions": "- Secessionists: 1 victory point per successfully executed orbital support; 1 per capital ship or escort squadron that disengages over the escape zone or flies over the zone edge and disengages. If a ship disengages while a Kill Team boarding action is still happening on it, the match result still affects the victory point.\n- Loyalists: 1 victory point per successfully executed orbital support; 1 per destroyed Secessionist capital ship or escort squadron.\n- Which side wins on points is not stated.",
+  "Diagram": "- Image: diagrams/wr-fall-of-hyra.png (PDF p.40), a space-art picture with overlaid pale bands. Text says \"180cm x 120cm table\"; no table size is printed on the diagram.\n- Orientation: landscape; long edges top and bottom.\n- Two translucent horizontal bands run along the top and bottom long edges. The top band has a vertical arrow labelled \"25cm\" at its left end; the bottom band has the same \"25cm\" arrow. The bands start a short way in from the left short edge (unlabelled, about the same size as the right gap; uncertain).\n- Top right: a horizontal arrow labelled \"10cm\" between the right end of the top band and the right short table edge. The bands therefore stop 10cm short of the right edge.\n- Right side: a vertical double arrow labelled \"70cm\" between the inner edges of the two bands (25 + 70 + 25 = 120cm, matching the short edge).\n- Centre: planet labelled \"HYRA\" with a white circle around it; an arrow from the planet's edge to the circle is labelled \"20cm\" (the gravity well).\n- Debris fields (small groups of rocks, unlabelled): one top left (about a quarter in from the left, in the upper third), one lower left (about a quarter in, in the lower half), one just right of Hyra at the circle's top right edge (partly inside the circle), one top right (about three quarters in, in the upper third), and one lower right (about three quarters in, lower half). Positions are approximate.\n- The bands carry no names. Nothing marks which band is the Secessionists' or the Loyalists'. No \"escape zone\" is drawn or named.\n- No caption or legend.",
+  "Unclear text": "- Diagram: no zone is named, and no \"escape zone\" is drawn. Left margin of the bands (not labelled) looks similar to the 10cm on the right (uncertain).\n\n- First turn and who wins (higher score, or margin) are not stated.\n- \"Escape zone\" is not marked on the diagram or described (reading: the opposing deployment zone, or the table edges).\n- The \"10cm\" arrow in the diagram at the top right and the 70cm label are read as above; the diagram's deployment zones appear to stop 10cm short of the right short edge (reading).\n- The Kill Team boarding action set-up: how many capital ships are affected per side, the dice used, and how the Kill Team match results map to the table are not stated here (\"each side rolls dice to determine which of their capital ships is affected\").\n- \"If the opposing side wins, the winner of the match rolls the dice\": reading: the winner of the Kill Team match rolls on the table. Which Kill Team rules the games use is not stated.\n- Whether \"drifting hulk\" etc. apply to the ship as on the standard Catastrophic Damage Table (referred to, not reproduced).\n- OPR hexes, unit stats and the board are not given; the scenario assumes a separate OnePageRules game. The BFG scenario can be played without it only if orbital support and drop pods are ignored (not stated).\n- The pre-made lists are given by ship class and points only; some classes (Armageddon, Cardinal, Retribution, Acheron, Infidel Raider, Hunter) are not defined here, and the Vanguard Cruiser profile is on PDF page 39.\n- Whether the \"Drop Pod\" with 5 marines can only be used if the ship also \"drops troops\" is as printed.\n- Pre-made Secessionist Fleet 5 repeats Loyalist Fleet 5 exactly."
+ },
+ "roster": "Loyalists vs Secessionists (Badab War)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true,
+ "turns": 10
+}

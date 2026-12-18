@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+const ship=(team,x)=>{const u={team,ships:[],pts:200},s={tag:{},team,x,z:0,unit:u,base:.16,cls:'lunar',pts:200,faction:'imperial',name:'ship',hp:8,maxHp:8,ups:[],upUsed:{},crit:{fire:0,engine:2},bridge:false,ld:9,shields:2,weapons:[]};u.ships.push(s);g.ships.push(s);g.units.push(u);return s}
+const p=ship(0,0),q=ship(1,4),buddy=ship(0,1.5);g.units.pop();buddy.unit=p.unit;p.unit.ships.push(buddy);g.auto=false;g.undiv=[];Object.assign(p,{faction:'orks',cmd:{ld:8},ld:8,disengage:true,name:'Boss'});Object.assign(buddy,{faction:'orks',name:'Mate',escort:true});const dice=[6,6,1,1,6];Math.random=()=>((dice.shift()??2)-.5)/6;const run=a.disengageTests(0);for(let i=0;i<20&&!g.prompt;i++)await Promise.resolve();assert(g.prompt.alt);g.prompt.res('alt');await Promise.resolve();assert(g.prompt.body.includes('Mate'));g.prompt.res(true);await run;assert.equal(buddy.hp,7);assert.equal(p.hp,8);assert.equal(g.boss51,1);console.log('redirect to squadron mate at 15cm')

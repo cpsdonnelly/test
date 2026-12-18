@@ -1,0 +1,52 @@
+{
+ "code": "80126",
+ "title": "Cerberus Scenario 1: Into the Nebula",
+ "id": "m13-cerberus-1-into-the-nebula",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 131,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-cerberus-1-into-the-nebula.md",
+ "source": "BFG Magazine 13 (Cerberus scenario 1) · Magazine 13, printed p.28-30 (PDF p.29-33)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 60 60 1–2",
+  "a 60 0 60 60 3–4",
+  "a 120 0 60 60 5–6",
+  "b 0 105 180 15 Runner"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  25.0
+ ],
+ "diagram": null,
+ "notes": "Blockade Run with nebula off Ork edge. Venturer restricts slow neighbours.",
+ "sourceRules": {
+  "Forces": "- Attacker (Imperial): up to 1,600 points, chosen normally, with the Venturer (Hawking class exploration cruiser) and Captain Lysander compulsory at a printed total of 255 pts, used as shown and not modified or upgraded. Historical fleet: Admiral Daniels (Ld 9, 2 re-rolls) on Olympus Mons (Mars battlecruiser); Lysander (Ld 8, 2 re-rolls) on Venturer; Peregrine (Dictator); Righteous Duty (Tyrant, macrobatteries range 45cm); Kern's Pride (Gothic); 4 Swords (12th Gunboat Flotilla); 4 Cobras (18th Fast Attack Group).\n- Defender (Ork): 1,600 points. No space hulks. Historical fleet: Warlord Dethbringa (Extra Powerfields) on Gork's Maul (Hammer battlekroozer, extra turret and boarding torpedoes); Yellow Maw and Grashkul (Terror Ships, warlords with Extra Powerfields); Da Nasty Grin (Kill Kroozer, warlord with Extra Powerfields); 4 Onslaught, 4 Ravager, 4 Brute Ramships.",
+  "Battlezone and set-up": "- Deep space on the outskirts of the Shroud Nebula. The Nebula is just off the table beyond the Ork set-up zone; that table edge gets 2D3 extra Gas/Dust Clouds along it. Other celestial phenomena are rolled randomly.\n- Set-up as the standard Blockade Run scenario (rulebook) except that no Imperial ship may be set up within 20cm of the Venturer unless its Speed is 25cm or greater.\n- No deployment diagram is printed.",
+  "First turn": "As the standard Blockade Run scenario.",
+  "Special rules": "- Sub-plots, Imperial: the Venturer has Desperate Mission; the rest of the attacking fleet has Extended Duty (the Venturer automatically passes the roll) and Signalling Problems.\n- Sub-plots, Ork: Vendetta against the enemy flagship; Secret Intelligence applying to the Venturer (representing the Orks' desire to board the Venturer and fight its crew).\n- The Venturer is not in communication with the rest of the fleet and may not use Admiral Daniels' re-rolls, only Lysander's; the other Imperial ships may not use Lysander's re-rolls.\n- Venturer special abilities (data sheet): Improved Thrusters (+1D6cm on All Ahead Full), Improved Forward Sensors (+1 Leadership), Navigational Shields (no speed reduction for moving through blast markers, gas/dust clouds and similar effects).\n- Record whether the Venturer survived and whether a marginal or heroic victory was won, for use in the next scenarios and the finale.",
+  "Game length and end": "As the standard Blockade Run scenario.",
+  "Victory conditions": "- Attacker heroic victory: the Venturer exits by the defender's table edge, Secret Intelligence has not been carried out against it, and both attacker sub-plots are fulfilled.\n- Attacker marginal victory: the Venturer exits by the defender's table edge without Secret Intelligence being carried out against it.\n- Defender marginal victory: the defender fails to fulfil Secret Intelligence against the Venturer but the Venturer is destroyed or unable to exit the table.\n- Defender heroic victory: the defender fulfils Secret Intelligence and Vendetta and the Venturer is destroyed or unable to exit.\n- Anything else is a tie. A marginal or heroic victory gives an advantage in the next scenario.",
+  "Unclear text": "- Cost of Venturer and Lysander: printed 255 pts in the Forces text, but the data sheet gives the Hawking at 245 pts and Lysander at 75 pts (total 320). Which is correct?\n- The standard Blockade Run, Desperate Mission, Extended Duty, Signalling Problems, Vendetta and Secret Intelligence rules are not reprinted; they come from the BFG rulebook and the sub-plot tables. Which edition applies is not stated.\n- \"No Imperial ship within 20cm of the Venturer unless its Speed is 25cm or greater\": whether this applies to ordnance/escorts of speed over 25cm is not stated; reading: ships only.\n- What \"the Ork player's set up zone\" and \"defending player's table edge\" are under XR's version of Blockade Run (the rulebook one is assumed).\n- \"Gas/Dust Clouds placed along it\": how far along or in what spacing is not given.\n- The \"advantage in the next scenario\" is not defined here (it is in the campaign rules on printed p.26, not extracted)."
+ },
+ "roster": "Imperial vs Ork (historical fleets)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling Q3",
+  "Claude ruling R6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "801",
+ "manual": true,
+ "packagePrice": 255,
+ "upgrades": false,
+ "rerolls": "Venturer",
+ "turns": 6
+}

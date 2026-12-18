@@ -1,0 +1,8 @@
+# 12–13 · Tournament A4/A5 · trial only
+[Pack pp2,7–8](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf) · [A4](../scenarios/data/90101-tp-a4-edge-of-warp.json) · [A5](../scenarios/data/70011-tp-a5-scavenger-hunt.json)
+
+Both diagrams label both long edge bands 30 cm; neither specifies board dimensions or the fixed terrain positions. High attack rating chooses deployment order; alternate units. No first player or turn count on these pages. Pack time rules see #10.
+
+A4 central rift. Each player turn roll in chosen unit order to first 5+, never ordnance. Bounce full D6×10 cm random direction stopping at table edge, choose facing. Ordinary VP. D6 grades: 1–2 navigate/lost attempting; 3–4 remove all/half escorts (reroll if absent); 5–6 exit far edge for 4/2 points without withdrawal VP, BB 4, cruiser 2, each full three escorts in one squadron 1.
+
+A5 fixed features restored after game. Eight caches each before deployment, ≥20 cm apart and from edges. Organizer identifies plans after deployment. Stop on token, no voluntary disengagement, drop at destruction, transfer all on losing defensive boarding. Controlled at end: plans 300 VP, each other 50. Grades: 1–2 random friendly capital contributes to final kill/crippling wave against capital (includes pooled battery/lance dice; precise damage attribution open); 3–4 random enemy capital killed/crippled; 5–6 commander killed or bridge smashed / flagship crippled or forced off; reroll against Tyranids or Necrons. Neither plate assigns BP to grades.

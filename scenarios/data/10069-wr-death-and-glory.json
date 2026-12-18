@@ -1,0 +1,53 @@
+{
+ "code": "10069",
+ "title": "Death and Glory!",
+ "id": "wr-death-and-glory",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 66,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-death-and-glory.md",
+ "source": "Warp Rift 28 (The Spreading War pt.1, fleet battles) · PDF p. 26",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 20 20 I",
+  "a 160 0 20 20 II",
+  "b 70 100 40 20 Navy"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  40.0
+ ],
+ "diagram": null,
+ "notes": "Renegades choose either or both corners. Imperial 40 × 20 central box.",
+ "sourceRules": {
+  "Forces": "- Imperial: 2 light cruisers, 2 cruisers, 2 battlecruisers, 2 battleships, 14 escorts (any combination). Up to two ships with launch bays; the Nova Cannon is limited to two ships or fewer.\n- Renegade: 4 cruisers, 2 battlecruisers, 1 battleship, 12 escorts (any combination). Up to two ships with launch bays.\n- Specific classes are not named; use any ships from your own or borrowed collections. If the only launch-bay ships on a side are battleships or are light cruisers, keep this \"classified\" until the game starts.\n- The Renegade force may be Imperial ships supplemented from the Chaos list (see the Raid scenarios' note on terms).",
+  "Battlezone and set-up": "- Fleet battle in the Outer Reaches. Table size not stated.\n- Imperial forces set up 20cm in from one long table edge, in a box 40cm wide and 20cm deep centred on that edge; ships anywhere within the box.\n- Renegade player sets up all ships in one or both 20cm by 20cm boxes at the corners of the opposite long table edge (measure 20cm along each edge from the corner and form a box); any number in either box.\n- No diagram.",
+  "First turn": "The Imperial player has the first turn.",
+  "Special rules": "- All Imperial Navy ships have Leadership -1: roll Leadership for flagship, lone escorts and escort squadrons as normal and subtract one. Renegade Leadership is rolled as normal. This applies in this scenario only.\n- Imperial Nova Cannon limited to two ships.\n- Ships may be reused scenario to scenario regardless of earlier losses; upgrades apply only to the game they are used in.",
+  "Game length and end": "Play continues until all ships from one side are destroyed, captured, or have escaped from any table edge.",
+  "Victory conditions": "Victory points as normally awarded.",
+  "Unclear text": "- Table size is not given.\n- \"The Imperial forces set up 20cm in from one long table edge, in a box 40cm wide, and 20cm deep\": reading: a 40cm x 20cm box starting at the long edge (20cm deep from the edge); the phrase \"20cm in from\" could also mean offset from the edge. Owner to decide.\n- \"Light cruisers\" in the Imperial Forces: whether they count as cruisers for any limits is not stated.\n- \"Captured\" ships: no capture rules are given here.\n- No campaign or points limit is given; the force lists are fixed."
+ },
+ "roster": "Imperial Navy vs renegades (Chaos and Rebel)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "961: preselected classes, 180 by 120, 40 by 20 touching Navy edge."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true,
+ "baseVP": "standard"
+}

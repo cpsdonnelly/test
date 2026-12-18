@@ -1,0 +1,72 @@
+{
+ "code": "90046",
+ "title": "B6 Retrieve the Salvage",
+ "id": "tp-b6-retrieve-salvage",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 20,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b6-retrieve-salvage.md",
+ "source": "BFG Tournament Mission Pack · PDF p.15",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 A",
+  "b 0 100 180 20 B",
+  "p 90 60 World",
+  "o 20 40 ?",
+  "o 55 40 ?",
+  "o 90 40 ?",
+  "o 125 40 ?",
+  "o 160 40 ?",
+  "o 20 80 ?",
+  "o 55 80 ?",
+  "o 90 80 ?",
+  "o 125 80 ?",
+  "o 160 80 ?"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  20.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b6-retrieve-salvage.png",
+   "state": "labels consistent",
+   "cm": [
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated (page 2 of the pack: 1250 or 1500 points, official fleet list). Transports (a ship type used in this scenario) may be deployed in as many squadrons as the player wishes, following escort squadron rules.",
+  "Battlezone and set-up": "- Terrain set by the tournament organiser: 3 asteroid fields, 3 gas clouds, 1 warp rift and either a moon or a medium planet in the centre of the table.\n- Fleets deploy within 20 cm of the long board edge. Diagram: \"20cm Deployment Zone\" callouts at both long edges.\n- 10 salvage markers face down in 2 lines parallel to the long board edge, hidden values 0, 1 or 2 (base value).",
+  "First turn": "After all ships are deployed both players roll a D6; the higher score chooses whether to take the first or second action.",
+  "Special rules": "- Salvage Retrieval: a ship picks up a marker by stopping on it.\n- Markers retrieved by Transports count triple their value, by Cruisers and Battleships double, by Escorts single.",
+  "Game length and end": "8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "Victory conditions": "Primary: retrieve more salvage than the opponent. Secondary: standard victory points; a margin under 150 VPs is a Draw. Outcomes: Win 7 points, Draw 4 points, Loss 1 point.",
+  "Diagram": "- Image: diagrams/tp-b6-retrieve-salvage.png (PDF p.15, left column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"20cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"20cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. The salvage marker lines are not drawn. Legend or caption: none.",
+  "Unclear text": "- Marker positions (spacing, distance from the edge, 5 per line?) are not stated; no diagram shows them.\n- Who sets out the markers and who assigns their hidden values is not stated.\n- Whether a ship holding salvage may disengage, or what happens to salvage if the ship is destroyed, is not stated.\n- Where the Primary Objective is a tie in salvage, and how Primary and Secondary combine into Win/Draw/Loss, is not stated; the Win/Draw/Loss table sits under the Secondary Objective."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "780 · B6 p15 Retrieve the Salvage · OPEN\n780.1 Transports unspecified: six free conventional per side inferred from B5; zero VP, split as 3+3, 2+2+2, 2+4 or 6 pending escort minimum review. AI 3+3.\n780.2 Two rows: 5 each at x20/55/90/125/160, y40/80 cm. Independent uniform 0–2 rolls, not balanced. Centre moon; organizer placements arbitrary.\n780.3 Stop means base covers marker centre at movement end. Bank immediately even on later loss/withdrawal. No cargo transfer. Capital equivalents ×2. AI preference for nearest unclaimed ignores values.\n780.4 Salvage alone decides including tied draw. Standard VP separate 7/4/1 secondary, no early clearance or rift points. Inherit 1250/1500, rating placement, two hours, average-round cutoff. Confirm scoring interaction."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true,
+ "turns": 8
+}

@@ -1,0 +1,57 @@
+"""Run from world root. Source links point to the reviewed commits, not latest."""
+import json,pymupdf as p
+q=json.load(open('audit/missionQueue984.json')); ss=json.load(open('audit/blueprintMaps991.json'))['sheets']; doc=p.open();toc=[];links=[]
+ink=(.09,.17,.22);teal=(.01,.42,.41);fog=(.89,.95,.94);grey=(.36,.42,.44)
+def line(x,y,X,Y,c=ink,w=1):page.draw_line((x,y),(X,Y),color=c,width=w)
+def rect(x,y,w,h,f=None):page.draw_rect((x,y,x+w,y+h),color=ink,fill=f)
+def t(x,y,s,z=12,c=ink,b=False,center=False):
+ font='hebo' if b else 'helv';w=p.get_text_length(s,fontname=font,fontsize=z);x-=w/2 if center else 0; assert 0<x and x+w<720,(x,s,w);page.insert_text((x,y),s,fontname=font,fontsize=z,color=c)
+def tag(x,y,s):t(x,y,s,12,teal,True,True)
+def dot(x,y):page.draw_circle((x,y),4,color=ink,fill=ink)
+def span(a,b,y,s):
+ line(a,y,b,y);line(a,y-5,a,y+5);line(b,y-5,b,y+5);tag((a+b)/2,y-10,s)
+def start(i,k,title,notes):
+ global page
+ page=doc.new_page(width=720,height=496);toc.append([1,str(i)+'   '+title,len(doc)])
+ if i<220:u=ss[q[i-1]['id']]['source'].split('#')[0]+'#page='+str(k);label='ID %03d    /    PDF %s'%(i,k)
+ else:u='https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/bfgxr/rules/14_scenarios.md#L'+str(k);label='ATLAS %d    /    XR 14 : %d'%(i,k)
+ links.append(f'{len(doc)}. [{label} · {title}]({u})');page.insert_link({'kind':p.LINK_URI,'from':p.Rect(412,12,690,46),'uri':u});t(36,33,'TACTICA     /     MAP REVIEW     +     %02d'%len(doc),10,teal,True);t(446,33,label+'    /    SOURCE',10,grey,True);line(36,47,684,47);t(36,78,title,23,ink,True);line(36,370,684,370)
+ for j,n in enumerate(notes):t(36,394+20*j,n,12,ink if j<2 else grey)
+ t(36,475,'REVIEW ONLY      /      CM      /      READ LABELS, NOT LINE LENGTHS      /      NO CHANGE TO PLAY',10,teal,True)
+start(38,75,'Points of Interest   /   centre register',['Middle row: 45 + 45 + 45 + 45. The second mark is the centre. Add two contacts on each satellite row.', 'Each pair spans 45; its lateral offset is unspecified. Do not snap the pairs to the gaps by eye.', '15 + 60 to centre implies depth 150 by symmetry. Derived, not a printed table size. Most points wins.'])
+for j in range(4):span(80+j*140,220+j*140,184,'45')
+for j in range(1,4):dot(80+j*140,184)
+tag(360,126,'DEFENDER   /   15 IN      +      60 TO ROW');tag(360,211,'CENTRE');span(106,246,297,'45');span(468,608,297,'45');tag(176,259,'20 ABOVE');tag(538,259,'20 BELOW')
+for x in (106,246,468,608):dot(x,297)
+start(77,19,'Hunter-Prey   /   grid and exit',['120 square. Roll D3 + 1 gas or dust clouds in EACH cell. Scatter die for orientation. No fixed clouds.', 'Escape off the highlighted edge, not into a square. Ships may not disengage.', 'Novamarines need a successful hit and run or boarding action to draw; destroy Mantis to win.'])
+rect(236,105,248,248)
+for j in (1,2):a=j*248/3;line(236+a,105,236+a,353,grey);line(236,105+a,484,105+a,grey)
+for x,y,name,offset,X in [(318.667,270.333,'MANTIS','40 left  /  40 up',138),(401.333,311.667,'DAEDALUS','40 right  /  20 up',570)]:line(X,y,x,y,teal);dot(x,y);tag(X,y-9,name);t(X,y+17,offset,12,grey,False,True)
+line(442.667,105,484,105,teal,5);line(484,105,484,146.333,teal,5);tag(573,133,'20 + 20   /   EXIT')
+start(63,24,'Crossfire   /   independent guides',['180 x 120. The 90 and 150 lines reach the OUTER edge through the 10 entry strip. Do not subtract 10.', 'The 60 and 90 guides point toward the Ork centre cue. Box edges are not dimension origins.', 'No exact Ork anchor, heading correction or Tas\'ka ordinate supplied here. Escape undetected via Tau edge.'])
+for y,a,s in [(160,218,'90   /   ORK GUIDE'),(235,82,"150   /   TAS'KA")]:span(a,635,y,s)
+line(635,119,635,260,teal,3);tag(360,318,'TOP GUIDE   60         /         ORK BOX   40 x 30         /         TAU ENTRY   10')
+start(97,21,'Stolen Goods   /   two rises',['Entry lies 60 from the lower right corner. Read the two 20s up the same line. Not a 40-wide area.', 'The objective is escape with stolen goods, toward the top. No formation footprint is specified.', 'Prose refers to mapped phenomena, but the star background gives no usable layout. No full board inferred.'])
+line(220,124,500,124,teal,3);tag(360,113,'TRADER ESCAPE');line(307,180,307,332);span(307,587,332,'60')
+for y,s in [(180,'Traders'),(256,'Orbital city'),(332,'Sheva entry')]:dot(307,y);t(168,y+4,s,13,ink,True)
+for y in (218,294):tag(334,y,'20')
+start(110,1,'Port Maw   /   where the 75 begins',['The arrows meet at the dashed mining centreline. The 75 ends at the near planet rim, not its centre.', 'The 60 gap ends at the first boundary of the mining band. Defender within 30 of planet; defences in well.', 'Planet at most 15 from sunward short edge. Use mines launched and survivors for outcome (PDF p2).'])
+rect(78,176,55,92,fog);rect(302,176,84,92,fog);line(344,165,344,282,teal,2);span(133,302,213,'60');span(344,564,247,'75');line(564,194,564,265,ink,3);tag(105,151,'ATTACK   15');tag(344,151,'MINE   15');tag(564,177,'RIM');tag(360,327,'DASHED LINE TO RIM   /   75          BAND EDGE TO RIM   /   75 - 7.5')
+start(104,17,'Norduun   /   headings only',['Set ships fully inside their own zones. The convoy points toward the gate side. Bearings are not positions.', 'The four arrows below are a key, not a reconstruction of the four deployment areas.', 'Do not transfer the 15 beside Chaos B to the convoy by matching the height of their boxes.'])
+for j,(name,dx,dy) in enumerate([('Convoy',1,0),('Chaos A',.707,-.707),('Chaos B',-.707,.707),('Imperial',-.707,-.707)]):
+ x=128+j*154;y=213;X=x+dx*39;Y=y+dy*39;line(x-dx*39,y-dy*39,X,Y,teal,3);tag(x,302,name)
+ for h in [-9,9]:line(X,Y,X-dx*14+h*dy,Y-dy*14-h*dx,teal,3)
+start(184,31,'Commerce Raiders   /   raider reach',['From the escape end, on either long edge. Also allow the escape edge itself on turn 1 ONLY.', 'At least one attacker enters on turn 1. Rearguard enters from convoy edge on turn 2.', 'Score transports through corridor; the entry ranges below are not scoring zones. Continue +30 per turn.'])
+for j in range(3):
+ y=163+j*76;t(69,y+4,'TURN '+str(j+1),12,ink,True);span(590-130*(j+1),590,y,'UP TO '+str(30*(j+1)))
+line(590,121,590,336,teal,3);tag(633,231,'EXIT')
+start(253,281,"Parol's Bait   /   pursuit",['Bait base (XR 14:255): centre, face a short edge. Pursuers MORE than 60 behind. No fixed mine sites.', 'Reinforce from ahead; after turn 1 also up to 30 per elapsed turn along either long edge from that end.', 'Multiple fleeing units allowed; exact spacing unresolved. Orks score mine VP automatically, not on exit.'])
+span(68,360,229,'PURSUERS   /   >60 BEHIND');span(360,652,229,'0-6 MINES   /   AHEAD');dot(360,229);tag(360,265,'CENTRE');line(652,170,652,275,teal,3);tag(599,144,'FRONT EDGE')
+start(255,408,'Daemon Blockade   /   roll the thirds',['Blockade Run base (XR 14:394). Measure 60 from the attacker edge itself, NOT from the 15 line.', 'Roll once per blockading ship or squadron and separately for each mine. Blockaders cannot start within 60.', 'Bonus for escaping via blocker edge; +10 VP per daemon mine destroyed by attacker before contact.'])
+for j in range(3):rect(99+j*174,137,174,76,fog);tag(186+j*174,181,['1-2','3-4','5-6'][j])
+rect(99,213,522,106);rect(99,292,522,27,fog);span(100,620,137,'BLOCKADING EDGE   /   EXIT');tag(360,311,'ATTACK   /   15');line(82,213,82,319);tag(62,270,'60')
+start(262,697,'Planetary Assault   /   two tables',['Planet no more than 150 from a short edge. Attackers within 15 of far short edge after defenders.', 'Patrol placement per ship or squadron: 1-3 attacker, 4-6 defender. Defender always sets patrol facing.', 'Low orbit: start of attacker shooting, eligible ships forgo normal action to score twice capacity. See XR 41.'])
+for x,title,a,b in [(156,'ALERT','Inside planet','gravity well'),(360,'PATROL','30+ from edges','Outside phenomena'),(564,'LOW ORBIT','Within 30 of','planet table edge')]:
+ rect(x-92,163,184,113,fog if x==564 else None);tag(x,195,title);t(x,226,a,13,ink,False,True);t(x,245,b,13,ink,False,True)
+tag(258,136,'DEPLOYMENT');tag(564,136,'ASSAULT');line(461,117,461,315,grey)
+doc.set_toc(toc);doc.save('/tmp/maps253.pdf',deflate=True);open('/tmp/links253','w').write('\n'.join(links)+'\n')

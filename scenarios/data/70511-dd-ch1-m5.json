@@ -1,0 +1,57 @@
+{
+ "code": "70511",
+ "title": "Chapter Five, Mission Five (No Way Out)",
+ "id": "dd-ch1-m5",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 136,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m5.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 19-21",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 Marauder",
+  "v 180 0 120 Fleet",
+  "c 90 60 5 -",
+  "r 90 56 14 8 -",
+  "o 90 60 Comet"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  10.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Sample dust tail. Comet well 5 cm. Contact in well and tail.",
+ "sourceRules": {
+  "Forces": "- Tau: Marauder Emissary (Kor'vre Nua'ta); Merchant class light cruiser, Dal'yth configuration plus hull upgrade (hidden).\n- Imperial flotilla: 1 Dauntless class light cruiser, 4 Sword Class Rapid Strike Vessels.\n- No points given.",
+  "Battlezone and set-up": "- 180cm x 120cm, Deep Space. A comet in the centre of the table, represented by a moon, with a dust cloud tail of 3D6 length extending towards the table edge opposite the sunward edge. The comet has a 5cm gravity well. Other celestial phenomena rolled per usual.\n- Contact marker in the gravity well and tail of the comet.\n- Marauder on a narrow (short) table edge. Imperial flotilla on the opposite table edge.\n- No diagram printed.",
+  "First turn": "Nua'ta takes the first turn.",
+  "Special rules": "- The contact marker is the Merchant, hiding in the comet's tail. It stays hidden until it moves or fires, or another vessel comes within 10cm of its position.\n- The Tau player starts with both ships under his control and active.\n- Data transfer: Nua'ta must bring the Marauder within 10cm of the Merchant and pass a Leadership test.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: Nua'ta must get his Marauder within 10cm of the Merchant and pass a Leadership test (encrypted data packet transfer). Both Tau ships must survive, by escaping off a table edge or by destroying the Imperial vessels.",
+  "Unclear text": "- Where the contact marker is placed (\"in the gravity well and tail of the comet\"): one marker or one in each?\n- \"3D6 long\": cm assumed; units not printed.\n- Whether the Leadership test may be tried repeatedly, and whether the transfer must be done before escaping, is not stated.\n- Whether the Merchant's position is the marker's position when another vessel comes within 10cm of \"its position\" (reading: the marker).\n- \"Narrow table edge\" reading: a short table edge.\n- Leadership values for both sides are not printed.\n- Whether the data transfer must occur before the Tau ships leave."
+ },
+ "roster": "Tau vs Imperial Navy",
+ "rulebook": "XR",
+ "rulings": [
+  "731 test: 3D6 cm tail 5cm wide, single contact, transfer before exit, one attempt per turn on approach or already in range.",
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "705",
+ "manual": true
+}

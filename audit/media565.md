@@ -1,0 +1,3 @@
+# 16 Dec · old-rules footage
+- Page and box trailer taken off at creator request 06:45 UTC. Confirmed no trailer; public version remains v1348. Do not restore pre-correction footage. No launch-kit clips. No video assets or links found in this game tree. Checked the posts, community, update and roundup kits and story for old video links; the story's reference to a past trailer is text.
+- Not a purge of historical chat attachments, saved tactical replay data or player Moments. Old public Moment links need individual review with Spawn. No global disabling of captures. No new release or replacement video.

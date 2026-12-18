@@ -1,0 +1,6 @@
+# XR 08 lines 97–106 and 131–171 · 15 Dec
+Seven configured prices agree with XR: Torture Fiend 230+20=250, Bleaksoul 230, Succubus Burning Scale with Voidravens 140+10+20=170, Baleful Gaze 140+10=150, Corsair Impaler 60, Subjugation Torpedoes and Battery 40 each. For Battery, FP1 plus FP3 explains the consolidated FP4. Not certification of battle effects or availability of other fits. XR 13:170 Bio-cruiser 70 corresponds to base62 for Scylla, Guardian, Prowler and Carnivore; gene templates and purchased anatomy must be checked separately.
+
+Fresh pilot labels: 82 sampled recordings, 1083 positions, 551 distinct minds, zero mismatches; overlaps pilot218 earlier samples. Not a full archive review. Training mix proposal (objective220): my trial ratio 3:2:1 major objective / mixed / conventional. Separate from uniform study; no change to ongoing training or evaluation. Search paused. Ledger remains 34 open, 50 completed.
+
+Trained evaluator check: two one-epoch diagnostic networks trained with 128 positions, D=8 H=2, no attention layers or one. On the same 24 validation positions, max 53 entities, worst JS vs trainer error 4.3e-8 and 2.63e-8 respectively. This checks computation parity, not playing strength.

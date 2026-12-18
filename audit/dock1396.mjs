@@ -1,0 +1,5 @@
+import {loadGame} from './loadgame.mjs'
+import {outcome680} from '../fan678.js'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('newGame G muster fleetOf fleet1393 positions1393 dock1396 leave1396 moveRules alive'.split(' '))
+for(const atk of [0,1]){a.newGame();let g=a.G;Object.assign(g,{scen:'fan90502',atk,mode:0,turn:1,phase:'enemy',auto:true,ships:[],units:[],cmd:[null,null],terrain:[]});a.muster([0,1].map(t=>a.fleetOf(a.fleet1393(t))));a.positions1393(0);const m=g.ships.find(s=>s.team===atk),d=g.ships.find(s=>s.cls==='city496'),winner=()=>outcome680({n:150},g.ships,atk,3,0,a.alive);m.x=d.x-m.base-d.base;m.z=d.z;a.dock1396(atk);assert(a.moveRules(m).held5);a.leave1396(m);assert.equal(winner(),1-atk);m.cloak1394=true;a.dock1396(1-atk);assert(!m.hold1396);m.cloak1394=false;g.turn++;a.dock1396(atk);a.dock1396(1-atk);assert(!m.ready1396);g.turn++;a.dock1396(atk);assert(m.ready1396);a.leave1396(m);m.off=m.disengaged=true;assert.equal(winner(),atk);d.dead=true;assert.equal(winner(),1-atk);console.log('dock and departure passed',atk)}

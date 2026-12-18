@@ -1,0 +1,55 @@
+{
+ "code": "60026",
+ "title": "Planetary Disease",
+ "id": "wr-planetary-disease",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 37,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-planetary-disease.md",
+ "source": "Warp Rift 49 (June 2026) · PDF p. 38 (printed 38)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 20 120 A",
+  "b 160 0 20 120 B"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0
+ ],
+ "diagram": [
+  "Edge • 20 cm",
+  "Defender zone",
+  "10 cm   ?",
+  "Large planet"
+ ],
+ "notes": "Partial schematic. Original plate governs bearings and positions. Removed the earlier assumed rim and centre. The 10 cm offset has no clear measurement point. Neither side has been assigned to the defender.",
+ "sourceRules": {
+  "Forces": "Any points level; 500-1250 recommended.",
+  "Battlezone and set-up": "- Celestial phenomena from the rulebook or by agreement, including a large planet placed 10cm from the edge of the Defender's deployment zone. The Defender places it as if it were his last ship. Table size not stated.\n- Players set up on opposite short edges, within 20cm of the edge.\n- Players roll off; winner places first, then alternate placing a ship.",
+  "First turn": "Not stated separately; the roll-off decides who places first.",
+  "Special rules": "- Low orbit (standard BFG rulebook rules).\n- Attacker VPs: 20 immediately for each ship that goes into low orbit; a further 20 for each turn it is in low orbit without going mad.\n- Defender VPs: 20 for each of his ships that damaged an enemy vessel while in low orbit in a turn; 20 for each enemy vessel that never went into low orbit.\n- Going mad: Leadership test using the ship's Leadership minus hull points lost during the game; for escorts each lost escort in the squadron reduces Leadership. Any ship in low orbit must take a madness test at the start of its turn. Eldar -1 Leadership; Orks +2.\n- Failure: roll D6 on the madness table (results 1-6 as printed above).",
+  "Game length and end": "No more than 2.5 hours (real time); no turn limit.",
+  "Victory conditions": "Most scenario-specific victory points wins. Other VPs are scored as normal, so the loser may have more VPs overall.",
+  "Unclear text": "- Game length is a time limit only.\n- Which player is Attacker and which Defender is not stated (reading: the player who does not place the planet is the Attacker; the roll-off only decides placement order).\n- Where the planet's centre sits relative to \"10cm away from the edge of the defender's deployment zone\", and its size, are not stated.\n- \"Leadership value minus its lost hull points\": whether this is lost during the whole game (as printed) or current damage is as printed; \"Eldar are at -1\" and \"Orks +2\" refer to Leadership for madness tests.\n- Madness result 2 and 4: \"nearest table edge\" is the edge nearest the ship, which may be a short edge; \"return to high orbit\" is not given a game effect.\n- Result 5: whether the shooting attack may be at a target out of range or arc is not stated.\n- Result 6: whether \"nearest model in their force\" includes ordnance is not stated.\n- Whether a ship can leave low orbit before the madness test or the test applies every turn (it applies at the start of each turn in low orbit, as printed).\n- Written for standard/Remastered BFG; XR check deferred."
+ },
+ "roster": "any (Eldar and Orks have madness modifiers)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "600",
+ "manual": true
+}

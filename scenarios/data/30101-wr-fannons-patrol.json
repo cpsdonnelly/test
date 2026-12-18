@@ -1,0 +1,57 @@
+{
+ "code": "30101",
+ "title": "Fannon's Patrol",
+ "id": "wr-fannons-patrol",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 74,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-fannons-patrol.md",
+ "source": "Warp Rift 21 (Void Stalker) · PDF p. 24",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "r 30 105 25 15 I",
+  "r 80 105 25 15 II",
+  "r 130 105 25 15 III",
+  "v 0 0 120 Start",
+  "o 5 5 ?"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  15.0,
+  25.0,
+  30.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "The old planet centre at (20,20) assumed a radius. Replaced with a corner cue only. The field diagram reads 25 cm apart as clear gaps; check before use.",
+ "sourceRules": {
+  "Forces": "- Imperial: 2 cruisers (only 1 may be a battle-cruiser); 3 Swords (squadron 1); 3 Swords (squadron 2).\n- Ork: choose 3 types of escort and roll a D6 for each type (1 or 6 = none; 2-5 = that number of that type). Do this twice. The two forces are hidden in two of the three asteroid fields. For a harder game, a third randomly generated force goes in the third field.\n- Variations suggested: Eldar pirates, Chaos Legions or Imperial ships as the attacker; Imperial escorts vs an Eldar pair of cruisers with escorts.",
+  "Battlezone and set-up": "- Table 4 x 6 (feet; 120 x 180cm). A gas planet in one corner, 5cm from either edge; that short edge is the Imperial starting edge.\n- On the long edge opposite the planet, measure 30cm from the Imperial starting edge and place the first asteroid field (15cm deep, 25cm long); a second 25cm further along; a third 25cm further along the same edge. Three fields, each 15cm by 25cm, against the table edge and 25cm apart.\n- The table edge opposite the gas planet's long edge is one great asteroid field; any ship exiting it is destroyed. Both short edges are open; leaving by them counts as escaped.\n- Ork forces are written down on paper (strength and location) and set aside, hidden from the Imperial player.\n- No diagram.",
+  "First turn": "Imperial ships move first, entering on turn one from the short edge nearest the gas planet.",
+  "Special rules": "- All Ork ships are near the edge of the field \"running silent\". The Ork forces can attack at any time; when they do, all ships within that asteroid field are revealed, but not the second group unless it also attacks that turn.\n- Escaped vessels do not count for either side; only destroyed and crippled vessels score.\n- Exiting the \"great asteroid field\" edge destroys the ship.",
+  "Game length and end": "The game continues until one side is totally destroyed, or has exited the table.",
+  "Victory conditions": "Standard Victory Points; only destroyed and crippled vessels count; escaped vessels count for neither side.",
+  "Unclear text": "- \"On a 4 x 6 table, place a gas planet in one corner, 5cm from either edge. This is the Imperial starting edge.\": reading: the short table edge nearest the planet is the Imperial starting edge, as the Mission section says the Imperials enter from the short edge nearest the planet.\n- Which long edge holds the asteroid fields: the long edge opposite the planet's long edge.\n- The planet corner: the planet sits in a corner at one end; the table's remaining long edge (the edge with the planet) is not stated as open or an asteroid field; reading: the planet's long edge is the \"great asteroid field\" edge? The text says \"the opposite table edge\" without saying opposite to which edge. This needs an owner decision.\n- Number of Ork escort types: the three types are chosen by the Ork player, and what Ork escort list is used is not stated.\n- Imperial cruiser class choice is not restricted beyond battlecruiser limit.\n- Ork \"forces\" hidden: the player must \"write out the forces\"; reveal procedure when attacking is stated.\n- Points are not used; a \"variable number of scenarios\" campaign is mentioned and not given."
+ },
+ "roster": "Imperial vs Orks (attacker and defender roles may be swapped, see special rules)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "301",
+ "manual": true,
+ "baseVP": "standard"
+}

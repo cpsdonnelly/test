@@ -1,0 +1,61 @@
+{
+ "code": "20006",
+ "title": "Another Day, Another Plan",
+ "id": "dd-another-day",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 54,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-another-day.md",
+ "source": "Project Distant Darkness Main (Revival) · pdf p. 27-28",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 60 60 Lytan",
+  "v 0 0 120 Eldar"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-another-day.png",
+   "state": "one label",
+   "cm": [
+    60.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. 257 · Distant Darkness 27 — 180 × 120 cm Deep Space. Corsair entry edge at left; 60 guide to Ly’tan is not a strip width. Explicit rulebook Bait dependency, not just a resemblance. Rescue entry unresolved. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Tau 'Ly'tan' fleet: Explorer 'Ly'tan' Class Battleship (Leadership 9, 1 re-roll), 2 Warden 'Xi's'or Shi'ntai' Escorts.\n- Corsair Eldar: Solaris Class Light Cruiser (Prince Makaviel, Leadership 9, 2 re-rolls), 2 Hellebore Escorts, 2 Nightshade Escorts, 1 Aconite Escort squadroned with the Nightshades.\n- Tau Sheva's rescue fleet: Protector Class Cruiser (Sheva's), Protector Class Cruiser with Tigershark fighter-bombers, 3 Castellan Escorts.",
+  "Battlezone and set-up": "- 180cm x 120cm, Deep Space, celestial phenomena per usual.\n- Map: Ly'tan's ship is placed in the left half of the table, 60cm in from the left edge. The Corsair Eldar entry zone is the left table edge (arrow from the left edge to Fio'O Ly'tan, 60cm). Where Sheva's rescue fleet enters is not on the map.",
+  "First turn": "The Tau fleet, Ly'tan in this case, takes the first turn.",
+  "Special rules": "- Use the rules from the Bait scenario from the rulebook.\n- Ships may not disengage voluntarily.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "- Tau: Ly'tan and Sheva's must survive.\n- Eldar: destroy all Tau vessels.",
+  "Diagram": "- Image: diagrams/dd-another-day.png (PDF p.27 of Project Distant Darkness Main, landscape page, top right of the page, above the Explorer \"Ly'tan\" class stat block). It is a nebula picture with a white callout line.\n- Orientation: no table edge is named. The long edge runs left to right (landscape picture). No table size is printed on the map.\n- Left edge, halfway down: a short white line from the edge and a diagonal white leader line up to the label \"Corsair Eldar entry zone\" (cyan, upper left). The zone is shown only as the left table edge at its mid-point; no width or depth is drawn.\n- White horizontal line with an arrowhead from the left edge to a teal circle at about 36% of the way across the table, halfway down. It is labelled \"60 cm\" (above the line). The teal circle is labelled \"Fio'O Ly'tan\" (cyan, above and right of the circle).\n- No other objects, markers or zones. No legend or caption. Sheva's rescue fleet entry is not shown.",
+  "Unclear text": "- Diagram note: the picture agrees with the rules text that Ly'tan's ship is 60cm from the left edge. The arrow points at the ship, so the 60cm is read from the left edge to the ship's centre (uncertain: the line's start is at the Corsair Eldar entry point on the edge).\n\n- Game length is not stated.\n- \"The bait scenario from the rulebook\" is not identified (which rulebook) and its rules are needed for rescue-fleet arrival.\n- Where and when Sheva's rescue fleet enters is not stated; reading: via the Bait scenario rules.\n- The map shows the Corsair Eldar entry zone on the left edge with a 60cm callout to Ly'tan; the callout's start point is ambiguous (reading: from the left edge).\n- \"Turns 45*\" and \"Turns: 90*\" have no footnote. \"Warden 'Xi's'or Shi'ntai'\" strength 2 ion cannon uses S, which does not match the booklet convention (not checked, deferred).\n- \"Victory Points\" heading is used for what are win conditions; does the Tau win require both Ly'tan and Sheva's to survive and no turn limit?"
+ },
+ "roster": "Tau vs Corsair Eldar",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "200",
+ "manual": true
+}

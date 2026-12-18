@@ -1,0 +1,21 @@
+# Blueprint register supplement • 14 Dec 2026
+
+[Separate reference PDF](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/reference/BFG_Scenario_Listing.pdf). Its introduction says it is incomplete. Use the issue pages, not this list, to establish scenario identity. These are cross-references, not approvals or new selectable missions.
+
+- The listing places The Spreading War part 1 in WR27. [WR28 p20](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=20) actually carries that heading and pp26–27 the fleet battles (sheets 66 and 65). WR27 text search did not find that heading. WR27 has other raids, not a reason to ignore it. Keep WR29 part 2 linked separately (sheets 68,69,81,82,85,99 per queue).
+- [Hunt for the Eldar, WR16 pp48–49](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift16.pdf#page=48) explicitly links two scenarios, The Asteroids and The Haven (177 → 181). Not a third one.
+- [Battles in the Warp, WR30 pp15–16](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift30.pdf#page=15) is an optional battle environment. The scenario paragraph recommends small Fleet Engagement or Cruiser Clash. Do not count as another independent mission or confuse with Warp Storm. Use the chosen parent’s map, subject to its environmental changes. For later review: keep shield collapse separate from Geller failure, check end-phase timing and ordnance losses. Column order in native text is interleaved. Not transcribed in full.
+- [Advanced Scenarios p7](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=7) heading is An Unexpected Encounter (15), not the listing’s An Unexpected Adventure. Likely a title error; do not merge with tournament sheet 199 without comparing scoring.
+- Distant Sun is a volume heading: seven chapter entries in the saved queue (137,139,142,144,147,151,153), not one row per listing title.
+
+Remaining lead: Above Belis Corona, Voidis PDF 16. Do not conflate with Battle 4 of the linked campaign on title alone. See align112. This pass resolves reference leads, not all sparse pages.
+
+Path comparison against d6fe2e9: all 134 source PDF paths matched the 3,910 register rows; no missing or repeated page numbers within the recorded ranges. This cannot detect omitted final pages or bad text. The listing is separate.
+
+## Follow-up • Above Belis Corona resolved, 14 Dec 2026
+
+[Voidis PDF 16, printed 15, citing Armada](/cdn/value.1407972c7f2f3cd0e54483e6039efb50d5395d2cd03786ae35d75597d656645c.png) · [original figure](/cdn/value.30a72a4bc234d7ce49aad5fc09ea2d494566c048f81ffd26cd0c1ae8d64d0ba6.png). The XR campaign note in the saved transcription explicitly calls this the earlier name of Destroy the Docks. Cross-reference the playable docks mission, do not count a new one. Do NOT merge with sheet 129 (Magazine 16, battle 4: planetary assault with a Space Hulk and Star Fort).
+
+Armada version: 180×120, planet central, one asteroid field per player at least 30 cm away. Defence 750 without battleships plus free reroll. Place two stations and dock inside gravity well, four outer platforms anywhere. Split attacking 1500 as evenly as possible between the two 10 cm short-edge strips. Then four inner platforms, two system ships, one monitor and eight mines within 30 cm of planet. Remaining defenders reinforce by ship or squadron on own turn (slowest speed, ≤20/25/≥30 needs 5+/4+/3+, cumulative bonus after repeated failures). Attacker rolls two dice vs one to choose initiative. Eight turns: destroy both stations, dock, all four inner platforms AND 25% of reinforcement points or lose.
+
+Visual check: figure agrees about short edges and centre. Its 60 cm circle does not establish how to measure a 30 cm gravity well against a finite planet. Prose refers to a designated long edge but neither is unambiguously labelled in this figure. No inference from the isolated 30 cm arrow, no rescaling or rule change. Similarity note: use docks as the edition comparator for both sides, not the planetary assault family.

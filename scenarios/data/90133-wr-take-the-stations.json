@@ -1,0 +1,60 @@
+{
+ "code": "90133",
+ "title": "Take the Stations!",
+ "id": "wr-take-the-stations",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 99,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-take-the-stations.md",
+ "source": "Warp Rift 29 (The Spreading War pt.2, fourth entry: Rebellion) · PDF p. 23-24",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 60 60 World",
+  "r 90 0 25 11 I",
+  "r 120 106 35 14 II",
+  "o 85 60 Port",
+  "o 117 102 Dock",
+  "v 0 0 120 Raid",
+  "v 180 0 120 Navy"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  12.0,
+  15.0,
+  25.0,
+  30.0,
+  35.0,
+  40.0,
+  60.0
+ ],
+ "diagram": null,
+ "notes": "Planet 60 from two edges. Stations 15 off rim and by second belt. Curves indicative.",
+ "sourceRules": {
+  "Forces": "- Imperial, 1st Force (Marines): 1 Marine Battle Barge, 4 Marine Strike Cruisers, 8 Marine escorts.\n- Imperial, 2nd Force (Imperial Navy): 1 battle cruiser (may have launch bays), 1 cruiser, 1 light cruiser, 6 escorts.\n- Renegade and Rebel: 1 battleship (may have launch bays); 3 cruisers (1 may have launch bays); 1 airbase on the planet; 1 orbital factory/battle-station above the planet; 1 orbital mining/battle-station near the asteroids; 1 asteroid defence platform.\n- Rebel and Renegade fleets may be built from Imperial or Chaos fleet lists (not Chaos Marines).\n- Station and airbase stats as given under Battlezone and set-up. The asteroid defence platform has no stats given.",
+  "Battlezone and set-up": "- Standard 4x6 table. Medium planet 60cm from one short table edge and 60cm from one long table edge.\n- Asteroid field 1: starts 30cm further along the same long edge from the planet; 10-12cm wide, a curved field 25cm long, curving away from the planet and toward the table centre.\n- Asteroid field 2: along the opposite long edge, starting 40cm in from the centre of that edge; mirrors the first field's curve direction; 35cm long by 12-15cm wide.\n- Large battle/factory station: 15cm from the planet's edge. Armour 5+, one shield, 10 hit points, 8 weapons batteries (all round), three lances (all round), 2 turrets.\n- Small orbital station: in the larger (35cm) asteroid field, approximately centred on the field edge closest to the planet. 6 hits, one shield, 2 turrets, armour 5+, 8 weapons batteries (all round).\n- Airbase on the planet: 2 turrets, one shield, 4 weapons batteries, 4 hits at armour 6+, 4 ordnance markers able to launch every other turn.\n- All station and planet weapons batteries and lances have a range of 30cm.\n- Renegade ships enter on turn one from the short table edge nearest the planet. Imperial forces enter on turn one from the opposite short edge.\n- No deployment diagram was printed.",
+  "First turn": "Not stated.",
+  "Special rules": "- Stations are treated as warships for critical hits: critical hits to port or starboard weapons halve the station's weapon power; a critical hit on dorsal weapons eliminates lances until repaired; hits on manoeuvre and engines have no effect except where additional hull points are lost; a plasma engine explosion result is treated as for a warship. On the small station dorsal critical hits are ignored.\n- Capture: uses the Boarding Action rules (as in \"Down the Slot, pt. 2\"). Crew points of a target equal its remaining hit points (3 hits remaining = 3 crew points). Each assault boat carries one crew point. Captured ships have no weapons and can only escape off the new owner's entry points. Crippled ships are still crippled for movement. No penalty if the game ends before captured ships leave the table. The airbase can be attacked from low orbit and Thunderhawks can land marines; its remaining hits are its crew points.\n- Thunderhawks: each Thunderhawk from a Marine ship carries one attacker but counts as 2 crew points. The +2 in the formula for marines applies once only, however many marines assault. Assaults can be combined with ship-to-ship boarding and teleporters in one Boarding Action. Critical hits apply, but hits go against crew points, not hull to destroy the ship. Critical hits do not apply to the attacker if no vessel takes part in the attack.\n- Renegades may have assault boats and use the same crew-point rule, or run a normal Boarding Action against crippled Imperial ships.\n- Rebels and Renegades are not Traitor Marines for any purpose.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "- Imperial Navy: secure the star system, with as much of the installation intact as possible. Once the orbiting stations are crippled the Marines can capture them. The Marines are to disable and capture enemy ships and any base or facility on the planet.\n- Victory points as normal, except each captured ship is worth normal points plus an extra 50%. The large station is worth 30 destroyed and 60 captured; the small station 15 destroyed and 30 captured; the planet's airbase 15 captured and 5 destroyed.\n- The Rebels have been ordered to prevent the loss of the system.",
+  "Unclear text": "- Game length and first turn are not given.\n- Stats for the asteroid defence platform are not given.\n- Whether the Rebel/Renegade fleet is points-limited is not stated (no points values given, ship categories only).\n- Which Rebel/Renegade ships' victory points are used (the forces list gives no points).\n- \"Crew points equal remaining hit points\" for the airbase: whether the shield matters is not stated.\n- \"Crippled ships are still crippled for movement purposes\" and \"Captured ships are without weapons\": whether captured stations count as captured when crippled only is not stated; the capture formula itself is in the Blue Rulebook (not reproduced).\n- Whether the \"Imperial Navy\" and \"Marines\" forces take separate points or are one fleet is not stated.\n- Hits on \"manoeuvre and engines\" is the printed wording; reading: manoeuvre (movement) and engine critical hits."
+ },
+ "roster": "Imperial (Navy and Marines) vs renegades and rebels, with stations, airbase and asteroid defence platform",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

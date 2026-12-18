@@ -1,0 +1,2 @@
+import {loadGame} from './loadgame.mjs'
+const a=await loadGame(['G','newGame','chanceList235','buildPts','buildWhy','encounter235']);a.newGame();Object.assign(a.G,{scen:'chance',atk:0});for(const list of ['hivefleet','bakka','kabal5'])for(const team of [0,1]){const b=a.chanceList235(team,list);if(a.buildWhy(b))console.log(list,team,a.buildPts(b),a.buildWhy(b),b.units.map(u=>u.ships[0]),a.encounter235(b).flags)}

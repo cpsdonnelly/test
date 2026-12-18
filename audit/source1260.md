@@ -1,0 +1,10 @@
+# 17 December · review after 1259 · not permission to publish
+
+Keep savi-guesses as master, older rulings for provenance. Do not merge the 211 private drafts, previous editions or warnings. Source/authority still required:
+
+- XR: 76 priced register candidates matched by 1211/15. 336 archived formation records, 74 command cases, 30 Tomb origin cases passed. Not visual or complete source equivalence. Keep crew prices pending owner decision (upgrade851). Confirm Crowe, Diasporex, printed profile pages 151/156 and combined visitor/leader exceptions. Keep C10. C11: nearest measurements despite selected firing point.
+- C8 → C9 Silent, Deathwatch and detonation; retain boarding-only distinction in 1144. Hive approach: keep original flight losses, not contradicted by two later finish records. No balance reclassification.
+- C11 Slot decoys selectable, destroyed-only bonus, jump disengagement; all-decoy delay and drift still provisional. Deadline p76 required, not the generator diagram. Other blank maps use parent rules (map1200). Keep Cadia patrols, Antioc prototype rulings and division timing, P-481 crew/hull substitutions, Guidus formation, Belis allied refits and 1252 betrayal exception, pirate historical tables, Annual convoy timing. C11 resolves Light and Darkness right edge and zero; tiny samples do not resolve difficulty.
+- Carry every old flag including flags946. review1256 is diagnostic only. Keep 2953 pilot labels separate. No learned/search comparison until review, no new labels on drafts. Remastered books required for switching. Current 192 normal control and saved-weight comparison broad1257 not decisive.
+- Release waits on real private invite → party → duel → interrupt and restore → finish both seats and verify ratings. Actual phone stall, live campaign reopen, alternate damage, replay and awards remain separate from offline success. Creator's public version 1348 not current build.
+- Practice 80 editor1056, 95 markers1065, editor1222 fixtures passed. Eight restored result fixtures check flags, score and unchanged disk; simulated reward tests do not prove live receipt.

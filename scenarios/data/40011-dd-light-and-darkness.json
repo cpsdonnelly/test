@@ -1,0 +1,70 @@
+{
+ "code": "40011",
+ "title": "Light and Darkness",
+ "id": "dd-light-and-darkness",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 80,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-light-and-darkness.md",
+ "source": "Project Distant Darkness Main (Revival) · pdf p. 20",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 45 50 30 20 Imperial",
+  "v 180 0 120 Escape",
+  "h 0 110 90 110"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  20,
+  30,
+  60,
+  90
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-light-and-darkness.png",
+   "state": "scale conflict",
+   "cm": [
+    60.0,
+    60.0,
+    30.0,
+    20.0,
+    90.0
+   ]
+  }
+ ],
+ "notes": "Q2: right edge for escape. Bottom semicircle marks the Tau entry centre only; radius not printed.",
+ "sourceRules": {
+  "Forces": "- Tau: 1 Phase II Protector Class Cruiser (Kor'O Ry'zon), 4 Castellan Class Escorts.\n- Imperial Navy convoy: Endeavour Class Light Cruiser (Captain Murinsk, Leadership 8, 1 re-roll), Endurance Class Light Cruiser, Defiant Class Light Cruiser, Firestorm Class Escort, 3 Sword Class Escorts, 6 Cargo Freighters (transports).",
+  "Battlezone and set-up": "- 120cm x 180cm, Outer Reaches of the Nurinor system, celestial phenomena per usual.\n- Map (landscape, 180cm wide by 120cm tall as drawn): Imperial fleet deployment is a green block 30cm wide and 20cm deep, with a 60cm line down from the top edge and a 60cm line from the left edge meeting at about its centre. Imperial Navy Escape Zone is a full-height strip along the right-hand edge. Tau Entry Zone is at the bottom edge, with a 90cm callout along the bottom from the left corner.",
+  "First turn": "The Tau fleet has the first turn.",
+  "Special rules": "- The Tau objective changes when Ry'zon comes within weapon range (45cm) of the freighters: protect the freighters and take them as hostages by eliminating all enemy forces before any freighter leaves the area.",
+  "Game length and end": "Until a fleet is destroyed or has disengaged, or all transports have moved off the table edge.",
+  "Victory conditions": "- Tau: eliminate all enemy forces before any freighter leaves the area (objective given at 45cm).\n- Imperial Navy: escape freighters from the long table edge. 5-6 escaped = Major Imperial Victory; 3-4 = Draw; 1-2 = Major Tau Victory.",
+  "Diagram": "- Image: diagrams/dd-light-and-darkness.png (PDF p.20, the map at the upper right of the page).\n- Orientation: landscape as printed, the long edge running left to right (the table is given in the text as 120cm x 180cm; no size is printed on the map). Right-hand edge is a short edge. No edge labels.\n- \"Imperial Navy Escape Zone\": a full-height green strip along the right-hand short edge (its width is not printed).\n- \"Imperial Fleet deployment\": a green block, about one fifth of the way across from the left and about halfway down, labelled \"30 cm\" below it (its width) and \"20 cm\" to its right (its depth). A line runs from the left table edge to the block labelled \"60 cm\", and a line runs from the top table edge down to the block labelled \"60 cm\". The two lines meet at about the block's centre.\n- \"Kor'O Ry'zon Tau Entry Zone\": a cyan semicircle on the bottom table edge, a little to the right of centre (about 50% across), with a line along the bottom edge from the left corner labelled \"90 cm\".\n- The background is a galaxy picture; no celestial phenomena are drawn.",
+  "Unclear text": "- The text says the escape edge is the \"long table edge\", but the map as drawn puts the Escape Zone on the right-hand edge of a landscape picture, which is a short edge. Which is meant?\n- The table is given as \"120cm x 180cm\" (the other scenarios write 180cm x 120cm).\n- Exact placement of the Imperial deployment block (whether the 60cm lines mark its centre, its edge or a corner). Reading: centre.\n- 0 transports escaped is not listed in the results table.\n- How hostages are \"taken\" in game terms is not stated.\n- Where the Tau fleet starts inside the \"Tau Entry Zone\" is not stated (the map shows the zone at the bottom edge only)."
+ },
+ "roster": "Tau vs Imperial Navy",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling Q2",
+  "Claude ruling R6",
+  "756 · Test: zero escapes favours Tau. Orders after movement at 45cm, capture once escorts eliminated after orders with no escapes. Phase II stand-in unverified."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true,
+ "first": "a",
+ "escapeEdge": "right",
+ "entryCentre": [
+  90,
+  120
+ ]
+}

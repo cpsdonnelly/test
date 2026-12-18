@@ -1,0 +1,5 @@
+# Blueprint errata • 14 December 2026
+
+[Minimalist atlas with detail corrections, pages 280–282](/cdn/value.f91de0e7f56ed06740d7449fb3fac205fa843898719edca04f829144628db316.pdf). These details supersede only the affected marks in sheets 98, 99 and 157. Original sheets retained as comparison. No changes in play.
+
+98: from NW corner at least halfway south, not a disconnected 48cm strip. Width illustrative. 99: station in the larger field near the middle of the planet-facing edge, not outside. Curvature example, no new coordinate imposed. 157: conditional reveal measured from the field, not a centre-point circle. Nearest boundary of an example rectangle shown; actual irregular outline and ship reference point open. Source: corresponding setup extracts in missionQueue984. No approval implied. Other ten prior conflict cases remain separate.

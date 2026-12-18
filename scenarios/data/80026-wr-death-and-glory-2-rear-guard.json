@@ -1,0 +1,47 @@
+{
+ "code": "80026",
+ "title": "Death and Glory 2: Rear Guard Action",
+ "id": "wr-death-and-glory-2-rear-guard",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 65,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-death-and-glory-2-rear-guard.md",
+ "source": "Warp Rift 28 (The Spreading War pt.1, fleet battles) · PDF p. 27",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "l 0 0 180 I",
+  "l 0 120 180 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "257 · WR28 27 — Opposite long edges by creator #1085620, NOT proposed and NOT printed. Edge only; no depth, size, facing, deployment order or terrain supplied. Retreat via any edge is an objective, not placement. | Earlier note (superseded where inconsistent): No deployment printed. Proposed opposite long edges per standing table policy.",
+ "sourceRules": {
+  "Forces": "- Imperial: 3 light cruisers, 2 cruisers, 6 escorts (any combination). Only one Imperial cruiser may have launch capacity.\n- Renegade: 2 cruisers (no heavy or battle cruisers), 1 battleship (may have launch capacity), 5 escorts (any combination). Only one Renegade ship may have launch capacity, either a cruiser or the battleship.\n- All Imperial ships have normal Leadership scores as rolled at the start of the game (no -1 penalty).",
+  "Battlezone and set-up": "Not given. No table size, terrain, deployment zones or diagram.",
+  "First turn": "Not given.",
+  "Special rules": "- Special One-Time Attack (Imperial ships with torpedo launch capacity): once per game each may make a second torpedo attack. Torpedoes are fired in the combat phase and finish movement in the Imperial Ordnance phase. The ship then launches again during the opponent's following turn: a successful Command check for reloading is required; the second torpedoes are placed on the ship's base and moved within the opponent's combat and ordnance phase.\n- If the Command check roll for the second launch is a 12 (a six on each die), treat it as an 11 (six and five) on the Critical Hit Table.\n- This does not replace the normal torpedo rules in other games.",
+  "Game length and end": "Not given. Ships may leave the table via any table edge to retreat.",
+  "Victory conditions": "- Renegade mission: force all Imperial ships to retreat off any table edge. Imperial mission: force all Renegade ships to retreat off any table edge.\n- Normal victory points for destroyed vessels. A ship escaping off the table with less than 50% damage awards full victory points to the opponent. A ship escaping with 50% or more damage awards no victory points to the opponent.",
+  "Unclear text": "- No table size, set-up, deployment, first turn, or game length is given.\n- Question for the owner: \"Imperial Leadership for this scenario is not affected by the scenario above\" refers to the -1 Leadership rule of the first scenario (Death and Glory!, PDF p.26). Confirm it is read that way.\n- Question: it is unclear whether a failed Command check (other than a 12) on the second launch has any effect beyond no torpedoes being launched.\n- Question: \"50% damage\" is not defined (damage points lost or crippled).\n- Question: no points values are given; the forces are by ship category only."
+ },
+ "roster": "Imperial Navy vs renegades",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "800",
+ "manual": true
+}

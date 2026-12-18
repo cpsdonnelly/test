@@ -1,0 +1,49 @@
+{
+ "code": "30501",
+ "title": "The Blockade (Blockade Run)",
+ "id": "pk-corribra-blockade",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 179,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-blockade.md",
+ "source": "Planet Killer 1 (Fanatic Press) · pdf p. 42 (printed 40)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 60 60 1–2",
+  "a 60 0 60 60 3–4",
+  "a 120 0 60 60 5–6",
+  "b 0 105 180 15 Runner"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Parent scenario Blockade Run.",
+ "sourceRules": {
+  "Forces": "- Imperial: 400 points, cruisers only, no Fleet Commander.\n- Chaos: 800 points, cruisers only; Warmaster Janobeg the Vile (Ld8, Mark of Slaanesh) must be included for 75 points.",
+  "Battlezone and set-up": "None printed; follows the rulebook's Blockade Run scenario. No diagram.",
+  "First turn": "None printed.",
+  "Special rules": "None printed. Campaign link: see Victory conditions.",
+  "Game length and end": "None printed.",
+  "Victory conditions": "No scenario victory conditions are printed. Campaign result: if the Imperials win, they may include another 100 points in The Baiting Violator. If Chaos wins, they may discount one of their ships in The Baiting Violator in terms of Imperial Victory points; one ship may be brought on as reinforcements without any penalty to the Chaos player.",
+  "Unclear text": "- The campaign text says \"Chaos Forces: 800 points\" against the Imperial 400, while the refight list shows only three Chaos ships; the refight is a smaller historical version (reading).\n- \"Discount one of their ships ... in terms of Imperial Victory points\" is not defined: reading, one Chaos ship gives the Imperials no victory points in the next game; it \"may be brought on as reinforcements without any penalty to the Chaos player\" is ambiguous about which rule imposes a penalty.\n- The Blockade Run scenario itself is not reproduced; its rules come from the rulebook.\n- \"Janobeg the Vile\" is called \"Lord Drusil\" in the refight text on page 42 for the Slaaneshi leader of the blockade (the campaign text names Janobeg); source inconsistency.\n- Moved from Verbatim text (bot note, not source wording): (Refight section, printed page 42: the historical forces were, Imperial: a Tyrant-class Cruiser, the Hammer of Light, with upgraded weapon's batteries; a Gothic-class Cruiser, the Furies. Slaaneshi: a Styx-class Heavy Cruiser, the Annihilator, with Lord Janobeg the Vile (Ld8, Mark of Slaanesh); a Murder-class Cruiser, the Raptor; a Slaughter-class Cruiser, the Tormentor.)"
+ },
+ "roster": "Imperial vs Chaos (Slaaneshi)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "305",
+ "manual": true
+}

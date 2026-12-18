@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const s=fs.readFileSync('online.js','utf8');for(let i=0;i<9;i++)for(let mode=0;mode<2;mode++){
+const run=Function('turn','dist','radius',s.slice(s.indexOf('function free208'),s.indexOf('function prompt208'))+';return {clear106,settle208,next(){turn++}}')(2*i+1,(a,b)=>Math.abs(a.x-b.x),()=>.15)
+const B={manual208:true,dice:()=>2,ships:[{x:0,team:0,hp:4},{x:10,team:1,hp:4}],blasts:Array.from({length:7},(_,x)=>({x})),books:[0,1].map(()=>({online:{count:2*i+2,sweep208:new Uint16Array(70)}}))};run.clear106(B);run.next();run.settle208(B);assert(B.clear208);for(const j of [i%2,1-i%2]){const book=B.books[j].online;book.sweep208[i*7]=1;book.sweep208[i*7+1]=mode?3:0;run.settle208(B)}assert(!B.clear208);assert.deepEqual(B.blasts.map(m=>m.x),mode?[0,4,6]:[0,5,6])}console.log('18 duel end phases')

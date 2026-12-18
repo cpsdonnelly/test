@@ -1,0 +1,52 @@
+name: "Battlefleet"
+description: "Void warfare in the grimdark future"
+engine:
+  core: 2
+achievements:
+  magician: { name: "The Magician", description: "Win on points without losing a ship. You must start with no more fleet points than the enemy.", trophy: trophies/magician.json }
+  admiral: { name: "Lord of the Line", description: "Command a fleet to victory against the computer.", trophy: trophies/admiral.json }
+  bane: {"name":"Bane of the Machine","description":"Win 30 different scenarios on Hard. Repeats count once.","trophy":"trophies/bane.json"}
+  conquer: {"name": "Graduate of the Academy", "description": "Win 30 different scenarios on any difficulty. Repeats count once.", "trophy": "trophies/conquer.json"}
+  veteran: {"name": "Veteran", "description": "Win 5 battles across any modes.", "trophy": "trophies/veteran.json"}
+  virus: {"name": "Heretek's Virus", "description": "Defeat an infected player.", "trophy": "trophies/virus.json"}
+  friend: {"name": "Battle Brothers", "description": "Play 5 multiplayer battles with Spawn friends.", "trophy": "trophies/friend.json"}
+  friendly: {"name": "Friendly Fire", "description": "Beat a Spawn friend in multiplayer.", "trophy": "trophies/friendly.json"}
+  dog: {"name": "A Dark Horse", "description": "Defeat a multiplayer opponent whose Elo rating is at least 25% higher than yours.", "trophy": "trophies/dog.json"}
+  modder: {"name": "Double Tech Heresy", "description": "Make a player mod of Tactica.", "trophy": "trophies/modder.json"}
+  onlinewin: {"name": "Void Champion", "description": "win 5 multiplayer games", "trophy": "trophies/onlinewin.json"}
+  rank_chaos: {"name": "Warmaster", "description": "Win 20 battles as Chaos.", "trophy": "trophies/rank_chaos.json"}
+  rank_navy: {"name": "Lord High Admiral", "description": "Win 20 battles as Imperial Navy.", "trophy": "trophies/rank_navy.json"}
+  rank_mech: {"name": "Fabricator-General", "description": "Win 20 battles as Adeptus Mechanicus.", "trophy": "trophies/rank_mech.json"}
+  rank_necron: {"name": "Phaeron", "description": "Win 20 battles as Necrons.", "trophy": "trophies/rank_necron.json"}
+  rank_eldar: {"name": "Autarch", "description": "Win 20 battles as Eldar.", "trophy": "trophies/rank_eldar.json"}
+  rank_dark: {"name": "Archon", "description": "Win 20 battles as Dark Eldar.", "trophy": "trophies/rank_dark.json"}
+  rank_tau: {"name": "Ethereal Supreme", "description": "Win 20 battles as Tau.", "trophy": "trophies/rank_tau.json"}
+  rank_hive: {"name": "Will of the Hive Mind", "description": "Win 20 battles as Tyranids.", "trophy": "trophies/rank_hive.json"}
+  rank_ork: {"name": "Warboss", "description": "Win 20 battles as Orks.", "trophy": "trophies/rank_ork.json"}
+  rank_marine: {"name": "Chapter Master", "description": "Win 20 battles as Space Marines.", "trophy": "trophies/rank_marine.json"}
+  rank_trader: {"name": "Lord Captain", "description": "Win 20 games with Rogue Traders.", "trophy": "trophies/rank_trader.json"}
+  rank_inq: {"name": "Lord Inquisitor", "description": "Win 20 games with the Inquisition.", "trophy": "trophies/rank_inq.json"}
+  build0: {"name": "Wolfpack Tactics Expert", "description": "Win five times with at least 75% escort points.", "trophy": "trophies/build0.json"}
+  build1: {"name": "Carrier Tactics Expert", "description": "Win five times with at least 75% of points in ships with two or more launch bays.", "trophy": "trophies/build1.json"}
+  build2: {"name": "Ship of the Line Expert", "description": "Win five times with 75% or more capital ship points and at least 75% of hulls without bays.", "trophy": "trophies/build2.json"}
+  kill0: {"name": "Gunnery Master", "description": "Destroy 15 enemy ships with direct fire.", "trophy": "trophies/kill0.json"}
+  kill1: {"name": "Missile Massacre", "description": "Destroy 5 enemy ships with torpedoes or missiles.", "trophy": "trophies/kill1.json"}
+  kill2: {"name": "Boarding Party", "description": "Destroy 5 enemy ships with assault boats, teleport attacks, boarding torpedoes or boarding actions.", "trophy": "trophies/kill2.json"}
+  kill3: {"name": "Death from Above", "description": "Destroy 5 enemy ships with bombers.", "trophy": "trophies/kill3.json"}
+  kill4: {"name": "Every ship is a minesweeper... once", "description": "Destroy 5 enemy ships with mines.", "trophy": "trophies/kill4.json"}
+  kill5: {"name": "Hold On to Your Butts", "description": "Destroy 5 enemy ships in ramming attacks.", "trophy": "trophies/kill5.json"}
+  sacrifice: {"name": "No Sacrifice is too great", "description": "Win a scenario despite finishing behind on victory points.", "trophy": "trophies/sacrifice.json"}
+  woops: {"name": "Woops!", "description": "Hit a friendly ship with your own torpedoes.", "trophy": "trophies/woops.json"}
+  campaign_chaos: {"name": "For the Glory of Chaos!", "description": "Capture the primary enemy’s last campaign system as Chaos.", "trophy": "trophies/war_chaos_chaos.json"}
+  campaign_navy: {"name": "By Admiralty Order", "description": "Capture the primary enemy’s last campaign system as Imperial Navy.", "trophy": "trophies/war_navy_navy.json"}
+  campaign_mech: {"name": "The Omnissiah Provides", "description": "Capture the primary enemy’s last campaign system as Adeptus Mechanicus.", "trophy": "trophies/war_mech_mech.json"}
+  campaign_necron: {"name": "The Long Awakening", "description": "Capture the primary enemy’s last campaign system as Necrons.", "trophy": "trophies/war_necron_necron.json"}
+  campaign_eldar: {"name": "A Thread of Fate", "description": "Capture the primary enemy’s last campaign system as Eldar.", "trophy": "trophies/war_eldar_eldar.json"}
+  campaign_dark: {"name": "Spoils of the Raid", "description": "Capture the primary enemy’s last campaign system as Dark Eldar.", "trophy": "trophies/war_dark_dark.json"}
+  campaign_tau: {"name": "The Sphere Expands", "description": "Capture the primary enemy’s last campaign system as Tau.", "trophy": "trophies/war_tau_tau.json"}
+  campaign_hive: {"name": "A Bountiful Feast", "description": "Capture the primary enemy’s last campaign system as Tyranids.", "trophy": "trophies/war_hive_hive.json"}
+  campaign_ork: {"name": "Ere We Go!", "description": "Capture the primary enemy’s last campaign system as Orks.", "trophy": "trophies/war_ork_ork.json"}
+  campaign_marine: {"name": "Angels of Victory", "description": "Capture the primary enemy’s last campaign system as Space Marines.", "trophy": "trophies/war_marine_marine.json"}
+  campaign_trader: {"name": "A Profitable Venture", "description": "Capture the primary enemy’s last campaign system as Rogue Traders.", "trophy": "trophies/war_trader_trader.json"}
+  campaign_inq: {"name": "Judgement Delivered", "description": "Capture the primary enemy’s last campaign system as Inquisition.", "trophy": "trophies/war_inq_inq.json"}
+cover: "/cdn/value.5834626cbd7b703eb73a6a689331693b211e1fe331fc3eb5f19db1ed9f78a84b.webp"

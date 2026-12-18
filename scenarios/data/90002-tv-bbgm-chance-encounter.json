@@ -1,0 +1,101 @@
+{
+ "code": "90002",
+ "title": "Chance Encounter (BBGM version)",
+ "id": "tv-bbgm-chance-encounter",
+ "reviewOnly": true,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "sheet": 186,
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 60 0 60 30 60",
+  "b 0 0 30 120 -",
+  "b 150 0 30 120 -",
+  "b 30 90 120 30 -",
+  "h 90 30 90 48",
+  "h 90 112 90 94",
+  "h 5 77 23 59",
+  "h 175 77 157 59"
+ ],
+ "illustrativeTable": true,
+ "source": "Tactica Voidis, printed p.78-79 (PDF p.79-80), scenario 46",
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-chance-encounter.md",
+ "sides": {
+  "a": {
+   "points": 750
+  },
+  "d": {
+   "points": 750
+  }
+ },
+ "agreeEqual": false,
+ "order": {
+  "first": "choice"
+ },
+ "turns": 6,
+ "formations": {
+  "A": [
+   "a 60 0 60 30 -",
+   "b 0 0 30 120 -",
+   "b 150 0 30 120 -",
+   "b 30 90 120 30 -",
+   "h 75 8 75 22",
+   "h 105 8 105 22",
+   "h 75 112 75 98",
+   "h 105 112 105 98",
+   "h 6 69 24 51",
+   "h 174 69 156 51"
+  ],
+  "B": [
+   "a 0 0 67.5 30 -",
+   "h 23.75 15 43.75 15",
+   "a 67.5 0 45 30 -",
+   "h 80 15 100 15",
+   "a 112.5 0 67.5 30 -",
+   "h 136.25 15 156.25 15",
+   "b 0 90 67.5 30 -",
+   "h 43.75 105 23.75 105",
+   "b 67.5 90 45 30 -",
+   "h 100 105 80 105",
+   "b 112.5 90 67.5 30 -",
+   "h 156.25 105 136.25 105"
+  ],
+  "C": [
+   "b 0 0 30 120 -",
+   "b 150 0 30 120 -",
+   "a 60 0 60 45 -",
+   "h 15 68 15 52",
+   "h 165 68 165 52",
+   "h 75 12 75 30",
+   "h 105 12 105 30"
+  ],
+  "D": [
+   "a 45 0 90 30 -",
+   "h 75 8 75 22",
+   "h 105 8 105 22",
+   "b 0 90 60 30 -",
+   "h 30 112 30 98",
+   "b 60 90 60 30 -",
+   "h 90 112 90 98",
+   "b 120 90 60 30 -",
+   "h 150 112 150 98"
+  ]
+ },
+ "objectives": [],
+ "code_rules": [
+  "mutualTerrain",
+  "unresolvedShading",
+  "divisionOccupancy",
+  "lowestRollAlternates",
+  "higherRollChoosesTurn",
+  "normalVP",
+  "fleetGone",
+  "subplotTable",
+  "extraSubplots",
+  "earlyEdgeLoss"
+ ],
+ "subplots": 2,
+ "tie": "draw"
+}

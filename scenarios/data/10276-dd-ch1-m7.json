@@ -1,0 +1,56 @@
+{
+ "code": "10276",
+ "title": "Chapter Seven, Mission Seven",
+ "id": "dd-ch1-m7",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 145,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m7.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 29",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "l 0 0 180 Sunward",
+  "o 60 60 Wing",
+  "h 62 60 84 60",
+  "h 136 1 125 18"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  60.0,
+  80.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Tau wing faces right. Choose sunward long edge. Necrons stay ≥80 cm away.",
+ "sourceRules": {
+  "Forces": "- Tau: 5 Protectors phase II in a wing formation, each commanded by one of the heroes (Kor'O Ry'zon is one).\n- Necron: two Scythes, two Shrouds, three Jackals, three Dirges.\n- No points given.",
+  "Battlezone and set-up": "- 180cm x 120cm, Inner Biosphere. Celestial phenomena as wished. One long table edge is the sunward side.\n- Tau Protectors in wing formation 60cm from a short table edge, facing the other short table edge.\n- Necrons enter on turn one from the sunward (long) table edge, no closer than 80cm to the Tau fleet.\n- No diagram printed.",
+  "First turn": "The Necrons have the first turn.",
+  "Special rules": "- Kor'O Ry'zon has a -2 Leadership modifier for D3+1 turns and may not issue Special Orders except Brace for Impact during those turns.\n- Necron leadership is determined per the rulebook.\n- Ships may not disengage.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: All 5 Protectors must survive and eliminate all Necron vessels.",
+  "Unclear text": "- \"Wing formation\": spacing between Protectors is not stated.\n- Which of the five Protectors' ordering, and where along the short edge the wing is placed, is not stated.\n- \"No closer than 80cm to the Tau fleet\": measured to the nearest Protector; and the sunward edge is long while the Tau are 60cm from a short edge, so the Necron entry can be anywhere on that long edge at 80cm or more.\n- \"Rulebook\" for Necron leadership: which rulebook.\n- Whether the Necron may disengage is not stated (the rule says ships may not disengage)."
+ },
+ "roster": "Tau vs Necrons",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "820 · provisional: Either long edge may be sunward. 7cm abreast inferred. Player chooses Ry’zon slot; AI centre. Entry arrow illustrates one approach, not a required point."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true
+}

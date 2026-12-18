@@ -1,0 +1,1212 @@
+{
+ "status": "Hypotheses only, not runtime inputs. See similarity117.md",
+ "playable": {
+  "clash": [
+   "fleet",
+   "clashline",
+   "Cruiser Clash → Fleet Battle: same eight-turn pressure. Count hits and cripple bonuses, not ordinary VP. Fixed ships, no commander."
+  ],
+  "fleet": [
+   "clashline",
+   "clash",
+   "Fleet Battle → Confrontation for both sides’ VP decisions; Clash for the eight-turn deadline only."
+  ],
+  "clashline": [
+   "engage",
+   "fleet",
+   "Confrontation → Fleet Engagement: fight to withdrawal, prefer VP. Whole-fleet deployment and guaranteed initiative change the opener."
+  ],
+  "engage": [
+   "clashline",
+   "storm",
+   "Fleet Engagement → Confrontation after contact; Warp Storm for separated wings only. Formation sets starting risks."
+  ],
+  "storm": [
+   "engage",
+   "ambush",
+   "Warp Storm → Engagement for regrouping; withdrawal can cost the fleeing ship. No simple safe retreat."
+  ],
+  "escalation": [
+   "alien135",
+   "rear",
+   "Escalation → Alien Intervention for fighting short-handed, Rearguard for timing relief. Both sides have contacts, not fixed allied reinforcements."
+  ],
+  "alien135": [
+   "fleet",
+   "escalation",
+   "Alien Intervention → Fleet Battle for eight-turn combat. Side awaiting Corsairs resembles Escalation before relief arrives."
+  ],
+  "raid": [
+   "rear",
+   "surprise136",
+   "The Raiders → Rearguard Attack: first strike at half strength against reduced leadership. No rescue wing to wait for here."
+  ],
+  "rear": [
+   "raid",
+   "alien135",
+   "Rearguard Attack → Raiders for the initial strike. Defender must also decide when to call reserves."
+  ],
+  "ambush": [
+   "raid",
+   "surprise136",
+   "Ambush → Raiders for attackers exploiting a 1:2 fight. Defenders need an opening recovery, not a long readiness test."
+  ],
+  "surprise136": [
+   "raid",
+   "ambush",
+   "Surprise Attack → Raiders for early focus; defender activation checks differ from a fleet-wide penalty. Equal budgets."
+  ],
+  "bait": [
+   "parol132",
+   "rear",
+   "The Bait → Parol’s Bait for hunter and lure. Strip out mines and special reserve rewards."
+  ],
+  "parol132": [
+   "bait",
+   "rear",
+   "Parol’s Bait → The Bait. Pursuer can also profit from mines and arriving reserves. Check faction effects separately."
+  ],
+  "blockade": [
+   "daemon131",
+   "chance",
+   "Blockade Run → Daemon Blockade: timed escape vs denial. No premium for clearing mines. Preserve valuable runners."
+  ],
+  "daemon131": [
+   "blockade",
+   "breaker",
+   "Daemon Blockade → Blockade Run, both seats. Mine clearance adds VP, not Line Breaker’s compulsory sweep."
+  ],
+  "breaker": [
+   "blockade",
+   "docks",
+   "Line Breaker → Blockade for routing, Docks for target priorities. Both the satellite sweep AND capital escape matter. Neither donor alone suffices."
+  ],
+  "chance": [
+   "rescue",
+   "blockade",
+   "Chance Encounter → Rescue with roles reversed: attacking carrier of the objective ↔ defending flagship, patrol ↔ hunter. Blockade for six-turn crossing. Cripple can decide it; escort required."
+  ],
+  "rescue": [
+   "chance",
+   "bait",
+   "Rescue → Chance with sides reversed for protection/interception. Home edge, double VP rather than instant result. Bait for screening only."
+  ],
+  "convoy": [
+   "hidden",
+   "navigate",
+   "Convoy → Hidden Convoy: attackers intercept, defenders escort. Score cargo individually rather than stopping after a quota."
+  ],
+  "hidden": [
+   "convoy",
+   "escalation",
+   "Hidden Convoy → Convoy for both jobs. Contacts and two exits change exposure and acceptable losses."
+  ],
+  "navigate": [
+   "convoy",
+   "hidden",
+   "Navigate the Storm → Convoy: both place the freight with the defender. Rift route and fleet survival threshold are extra constraints."
+  ],
+  "assault": [
+   "iyanden",
+   "strike",
+   "Planetary Assault → Craftworld Assault for ten-point race. Defender patrols and attacker transport delivery need their own tuning."
+  ],
+  "iyanden": [
+   "assault",
+   "strike",
+   "Craftworld Assault → Planetary Assault. Approach and denial match; fortress pulsars change approach cost."
+  ],
+  "strike": [
+   "assault",
+   "iyanden",
+   "Planet Strike → Assault for approach and screening. Hold contact for a turn; scoring and field control differ."
+  ],
+  "purge": [
+   "mach",
+   "assault",
+   "Exterminatus → Macharia’s End: protect or hunt the one delivery ship. Low-orbit roll replaces charging and firing."
+  ],
+  "mach": [
+   "purge",
+   "chance",
+   "Macharia’s End → Exterminatus for delivery; Chance for defender’s cripple priority. Three-turn charge changes when to risk exposure."
+  ],
+  "spaceport": [
+   "docks",
+   "breaker",
+   "Space Assault → Docks for fixed targets; both seats must price a single station bonus against ordinary VP. Not a compulsory wipe."
+  ],
+  "docks": [
+   "spaceport",
+   "breaker",
+   "Destroy the Docks → Space Assault for station focus, Line Breaker for compulsory clearance. Simultaneous quotas, reserves and eight turns make this weak."
+  ],
+  "pelu": [
+   "rear",
+   "escalation",
+   "Pelucidar → Rearguard or Escalation for arrivals only. Navy’s 2000 VP lead at departure is unusual. Prefer neutral for both sides."
+  ],
+  "domination": [
+   "—",
+   "—",
+   "Domination: no close donor. Deny uncontested 15 cm zones repeatedly until ten. Ordinary combat may reward abandoning a winning zone. Start neutral."
+  ]
+ },
+ "byBlueprintId": {
+  "wr-the-trap": [
+   "spaceport",
+   "docks",
+   "Station under pressure; compare the actual VP premium and reinforcement clock."
+  ],
+  "m09-siege": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "m05-cadian-line": [
+   "blockade",
+   "daemon131",
+   "Run the fleet through a screen. Compare required exit fraction, time and cripple penalties."
+  ],
+  "nem-tearing-flanks": [
+   "storm",
+   "engage",
+   "Divided approach, combat VP. Sector occupation at deployment is not beacon scoring."
+  ],
+  "inv-breakthrough": [
+   "blockade",
+   "convoy",
+   "Exit bonus plus combat. Use blockade ATTACK for the runner, even when called defender; reverse the interceptor too."
+  ],
+  "wr-shattered-gate": [
+   "spaceport",
+   "docks",
+   "Valuable structure alongside normal targets. Check who gets the bonus before mapping sides."
+  ],
+  "m04-treasure-fleet": [
+   "domination",
+   "convoy",
+   "Possession of mobile cargo; zone control misses changes of ownership. No direct seed."
+  ],
+  "tv-patrol-war": [
+   "escalation",
+   "alien135",
+   "Forces arrive in waves; mass locally. Check arrival triggers and whether both fleets start divided."
+  ],
+  "m13-murder": [
+   "raid",
+   "surprise136",
+   "Exploit early vulnerability or asymmetric raiding. Check which side is impaired and for how long."
+  ],
+  "tp-a1-manna": [
+   "domination",
+   "fleet",
+   "Gravity well bonus can reward positioning; verify its size against combat VP before preferring control."
+  ],
+  "tp-a3-space-power": [
+   "fleet",
+   "clashline",
+   "Combat VP first. Reprice special hulls; check duration before using a fixed horizon."
+  ],
+  "tp-a4-edge-of-warp": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "tp-a5-scavenger-hunt": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "nem-ambush": [
+   "ambush",
+   "raid",
+   "Threats from multiple directions or concealment. Verify split fleet and readiness constraints."
+  ],
+  "adv-unexpected-encounter": [
+   "fleet",
+   "domination",
+   "Primary combat VP; compare exact secondary objectives, not title alone."
+  ],
+  "tp-b1-sink-bismark": [
+   "rescue",
+   "fleet",
+   "Extra value attached to a particular ship. Check whether a boarding trigger or hidden identity replaces killing it."
+  ],
+  "tp-b2-supply-run": [
+   "domination",
+   "fleet",
+   "Gravity well bonus can reward positioning; verify its size against combat VP before preferring control."
+  ],
+  "tp-b4-derelict-base": [
+   "spaceport",
+   "docks",
+   "Valuable structure alongside normal targets. Check who gets the bonus before mapping sides."
+  ],
+  "tp-b5-research-platform": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "tp-b6-retrieve-salvage": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "adv-brace-for-impact": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "tp-c1-protect-salvage": [
+   "rescue",
+   "fleet",
+   "Extra value attached to a particular ship. Check whether a boarding trigger or hidden identity replaces killing it."
+  ],
+  "tp-c4-neutron-star": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "tp-c5-shepard-moon": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "tp-c6-hide-seek": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "nem-capture-hulk": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "adv-capture-station": [
+   "domination",
+   "strike",
+   "Location-specific task, not just presence. No proxy for the required interaction."
+  ],
+  "wr-darkening-technology-raid": [
+   "blockade",
+   "breaker",
+   "Passage or escape, sometimes alongside another objective. Compare exit edge and survival threshold."
+  ],
+  "inv-defensive-ring": [
+   "spaceport",
+   "docks",
+   "Station under pressure; compare the actual VP premium and reinforcement clock."
+  ],
+  "m04-evacuation": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "nem-gunnery-practice": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "wr-looting-hulk-race": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "wr-looting-hulk-perimeter": [
+   "clash",
+   "fleet",
+   "Simple attrition tally, but price cripples separately from hit counts."
+  ],
+  "wr-minor-engagement": [
+   "fleet",
+   "clashline",
+   "Ordinary small VP encounter. Not hit scoring just because fleets are small."
+  ],
+  "wr-nest-raid": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "m07-wolf-packs-raid": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "wr-planetary-disease": [
+   "assault",
+   "strike",
+   "Orbit and land. Verify assault scoring, defences, cargo and low-orbit procedure."
+  ],
+  "tv-points-of-interest": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "inv-port-maw": [
+   "surprise136",
+   "raid",
+   "Readiness matters; the named base explicitly earns no attack credit."
+  ],
+  "privateer-s1-wolf-packs": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "privateer-s2-tau-space-tau-trade": [
+   "blockade",
+   "breaker",
+   "Passage or escape, sometimes alongside another objective. Compare exit edge and survival threshold."
+  ],
+  "m01-raiders": [
+   "hidden",
+   "raid",
+   "Search counters within 30 cm; not a transport escape objective. Transfer search intuition only."
+  ],
+  "nem-recon-force": [
+   "escalation",
+   "alien135",
+   "Forces arrive in waves; mass locally. Check arrival triggers and whether both fleets start divided."
+  ],
+  "inv-retrieval": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "wr-scavengers-assemble": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "tv-star-fort-assault": [
+   "spaceport",
+   "docks",
+   "Valuable structure alongside normal targets. Check who gets the bonus before mapping sides."
+  ],
+  "adv-black-hole": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "inv-chart": [
+   "blockade",
+   "convoy",
+   "Exit bonus plus combat. Use blockade ATTACK for the runner, even when called defender; reverse the interceptor too."
+  ],
+  "wr-the-corpse": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "adv-road-to-hell": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "nem-titan-clash": [
+   "fleet",
+   "clashline",
+   "Combat VP first. Reprice special hulls; check duration before using a fixed horizon."
+  ],
+  "adv-wrecks-o-plenty": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "wr-eisner-incident": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "dd-another-day": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "wr-assassination": [
+   "rescue",
+   "chance",
+   "Target hunt. Use rescue ATTACK for hunters; check destruction vs withdrawal or killer survival."
+  ],
+  "dd-barrage": [
+   "purge",
+   "mach",
+   "Reach a planetary target or prevent it. Check delivery, special firing and survival conditions."
+  ],
+  "wr-battle-of-srinagar": [
+   "assault",
+   "blockade",
+   "Deliver orbital action; check follow-up survival or extraction before copying anything."
+  ],
+  "inv-boarding-party": [
+   "rescue",
+   "fleet",
+   "Extra value attached to a particular ship. Check whether a boarding trigger or hidden identity replaces killing it."
+  ],
+  "wr-cat-and-mouse": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "wr-thousand-voices": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "wr-contact": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "wr-convoy-battle": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "dd-crossfire": [
+   "—",
+   "rescue",
+   "Multiple interests or named survivors; resolve allegiances first."
+  ],
+  "inv-deadline": [
+   "clashline",
+   "spaceport",
+   "Standard VP with fixed defences. Do not infer station bonus."
+  ],
+  "wr-death-and-glory-2-rear-guard": [
+   "engage",
+   "clashline",
+   "Drive off the opposition; surviving on table differs from winning on VP."
+  ],
+  "wr-death-and-glory": [
+   "raid",
+   "surprise136",
+   "Exploit early vulnerability or asymmetric raiding. Check which side is impaired and for how long."
+  ],
+  "wr-diversions": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "wr-down-the-slot": [
+   "blockade",
+   "breaker",
+   "Passage or escape, sometimes alongside another objective. Compare exit edge and survival threshold."
+  ],
+  "wr-down-the-slot-2-wrecking-yard": [
+   "—",
+   "rescue",
+   "Capture, boarding or critical action. Destroying a target may spoil victory."
+  ],
+  "wr-eliarenaths-gift": [
+   "escalation",
+   "hidden",
+   "Contact deployment changes when combat begins. Verify reveal mechanics."
+  ],
+  "m08-execution-hour": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "wr-fall-of-arcianr": [
+   "assault",
+   "convoy",
+   "Mixed landing and preservation or evacuation. Need objective priorities before seeding."
+  ],
+  "wr-falling-down": [
+   "rescue",
+   "fleet",
+   "Extra value attached to a particular ship. Check whether a boarding trigger or hidden identity replaces killing it."
+  ],
+  "wr-fannons-patrol": [
+   "ambush",
+   "raid",
+   "Threats from multiple directions or concealment. Verify split fleet and readiness constraints."
+  ],
+  "wr-mobeel-narrows": [
+   "docks",
+   "spaceport",
+   "Destroy several fixed targets. Recompute how many are mandatory and any alternative wins."
+  ],
+  "dd-hunter-cadre": [
+   "raid",
+   "surprise136",
+   "Exploit early vulnerability or asymmetric raiding. Check which side is impaired and for how long."
+  ],
+  "dd-hunter-prey": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "nem-kravertus": [
+   "alien135",
+   "rear",
+   "Arrivals change local odds. Check bespoke victory table before selecting a donor."
+  ],
+  "dd-into-darkness": [
+   "purge",
+   "mach",
+   "Reach a planetary target or prevent it. Check delivery, special firing and survival conditions."
+  ],
+  "dd-light-and-darkness": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "wr-ork-twin-raids-1": [
+   "spaceport",
+   "docks",
+   "Valuable structure alongside normal targets. Check who gets the bonus before mapping sides."
+  ],
+  "wr-ork-twin-raids-2": [
+   "spaceport",
+   "docks",
+   "Valuable structure alongside normal targets. Check who gets the bonus before mapping sides."
+  ],
+  "wr-pirate-hulks-scenario-2": [
+   "rescue",
+   "mach",
+   "Both hunt an opposing hulk. No one-sided rescue mapping; compare boarding alternative."
+  ],
+  "fo69-planet-fall": [
+   "strike",
+   "assault",
+   "Linger at planet, not just enter orbit. Check duration and hull qualification."
+  ],
+  "wr-planetary-assault-spreading-war": [
+   "blockade",
+   "breaker",
+   "Passage or escape, sometimes alongside another objective. Compare exit edge and survival threshold."
+  ],
+  "m07-rath-last-stand": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "fo26-reunion-at-daemon-run": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "fm01-assault-on-prayen": [
+   "assault",
+   "strike",
+   "Orbit and land. Verify assault scoring, defences, cargo and low-orbit procedure."
+  ],
+  "m19-cruiser-crash-hydrass": [
+   "fleet",
+   "clashline",
+   "Combat VP first. Reprice special hulls; check duration before using a fixed horizon."
+  ],
+  "fm01-pursuit-at-resvar-six": [
+   "bait",
+   "raid",
+   "Pursuit with VP and campaign modifiers. Verify relief timing."
+  ],
+  "m19-evacuation-sylkell": [
+   "assault",
+   "convoy",
+   "Mixed landing and preservation or evacuation. Need objective priorities before seeding."
+  ],
+  "wr-siege-fularis": [
+   "chance",
+   "spaceport",
+   "Blackstone cripple threshold matters more than the word siege. Verify its role."
+  ],
+  "dd-silent-strike": [
+   "docks",
+   "spaceport",
+   "Destroy several fixed targets. Recompute how many are mandatory and any alternative wins."
+  ],
+  "pk-space-hulk-convoy": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "wr-space-wolf-wolf-hunt": [
+   "—",
+   "rescue",
+   "Capture, boarding or critical action. Destroying a target may spoil victory."
+  ],
+  "wr-space-wolf-hunter-hunted": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "dd-stolen-goods": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "fo27-surprise-at-lachlon-ii": [
+   "rescue",
+   "chance",
+   "Target hunt. Use rescue ATTACK for hunters; check destruction vs withdrawal or killer survival."
+  ],
+  "wr-take-the-stations": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "ws-callavell": [
+   "escalation",
+   "alien135",
+   "Forces arrive in waves; mass locally. Check arrival triggers and whether both fleets start divided."
+  ],
+  "m12-numitor": [
+   "clashline",
+   "spaceport",
+   "Standard VP with fixed defences. Do not infer station bonus."
+  ],
+  "m13-cold-passage": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "m10-macragge": [
+   "fleet",
+   "clashline",
+   "Must eliminate specified opposition. Combat VP can reward stopping too soon."
+  ],
+  "wr-engagement-at-norduun": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "nem-great-armada": [
+   "blockade",
+   "convoy",
+   "Exit bonus plus combat. Use blockade ATTACK for the runner, even when called defender; reverse the interceptor too."
+  ],
+  "wr-fall-of-hyra": [
+   "assault",
+   "blockade",
+   "Deliver orbital action; check follow-up survival or extraction before copying anything."
+  ],
+  "fo34-fate-of-the-abhorrence": [
+   "rescue",
+   "blockade",
+   "Tow prize home. Neither simulates towing or carrier changes."
+  ],
+  "wr-hammer-needs-anvil": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "nem-longest-travel": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "fo28-port-maw-blockade": [
+   "domination",
+   "strike",
+   "Location-specific task, not just presence. No proxy for the required interaction."
+  ],
+  "wr-solar-collectors": [
+   "convoy",
+   "rescue",
+   "Save valuable collectors; check charge requirement before extraction."
+  ],
+  "ws-torpedo-run": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "wr-unknown-weapons": [
+   "rescue",
+   "chance",
+   "Target hunt. Use rescue ATTACK for hunters; check destruction vs withdrawal or killer survival."
+  ],
+  "wr-who-goes-there": [
+   "rescue",
+   "spaceport",
+   "Destroy one hulk; map hunter to rescue attacker. Check mobility."
+  ],
+  "wr-solblade-kill-the-hive": [
+   "—",
+   "rescue",
+   "Capture, boarding or critical action. Destroying a target may spoil victory."
+  ],
+  "wr-solblade-ahbtospars-folly": [
+   "chance",
+   "blockade",
+   "Reach an internal destination rather than exit. Compare intercept geometry only."
+  ],
+  "m06-ahriman": [
+   "escalation",
+   "alien135",
+   "Forces arrive in waves; mass locally. Check arrival triggers and whether both fleets start divided."
+  ],
+  "m08-antioc-1": [
+   "surprise136",
+   "raid",
+   "Explicit Surprise Attack setup; modified alert flow."
+  ],
+  "m08-antioc-2": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "m08-antioc-3": [
+   "rescue",
+   "fleet",
+   "Extra value attached to a particular ship. Check whether a boarding trigger or hidden identity replaces killing it."
+  ],
+  "m08-antioc-4": [
+   "fleet",
+   "clashline",
+   "Combat VP first. Reprice special hulls; check duration before using a fixed horizon."
+  ],
+  "wr-solblade-asteroids": [
+   "breaker",
+   "convoy",
+   "Push objects through defences. No proxy for asteroid handling."
+  ],
+  "m18-elaysion-battle-1-reconnaissance": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "m16-crown-belt": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "m16-bairsten-prime": [
+   "assault",
+   "strike",
+   "Orbit and land. Verify assault scoring, defences, cargo and low-orbit procedure."
+  ],
+  "m18-elaysion-battle-2-evacuation": [
+   "convoy",
+   "hidden",
+   "Via Evacuation reference only; confirm inheritance."
+  ],
+  "m16-laurentix": [
+   "assault",
+   "strike",
+   "Orbit and land. Verify assault scoring, defences, cargo and low-orbit procedure."
+  ],
+  "m18-elaysion-battle-3-centris": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "m16-belis-corona-battle": [
+   "assault",
+   "strike",
+   "Orbit and land. Verify assault scoring, defences, cargo and low-orbit procedure."
+  ],
+  "fo53-battle-over-kotol": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "m13-cerberus-1-into-the-nebula": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "m14-cerberus-2-warp-space": [
+   "engage",
+   "clashline",
+   "Combat VP; check exclusions and setup."
+  ],
+  "m14-cerberus-3-hold-the-line": [
+   "pelu",
+   "rear",
+   "Endure pressure. Hold the Line has a 2000 VP hurdle; duration is not VP."
+  ],
+  "m14-cerberus-4-apotheosis": [
+   "strike",
+   "assault",
+   "Race on assault points. Both sides may score; do not assume one pure defender."
+  ],
+  "dd-ch1-m8": [
+   "fleet",
+   "clashline",
+   "Combat VP first. Reprice special hulls; check duration before using a fixed horizon."
+  ],
+  "dd-ch1-m5": [
+   "—",
+   "strike",
+   "Reach and perform a specific action. Range alone cannot win."
+  ],
+  "dd-ch2-rising": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "dd-ch1-m4": [
+   "convoy",
+   "blockade",
+   "Transport quota, but escape on any edge changes route pressure."
+  ],
+  "dd-ch2-spirit": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "dd-ch1-m9": [
+   "—",
+   "rescue",
+   "Capture, boarding or critical action. Destroying a target may spoil victory."
+  ],
+  "dd-ch1-sub9": [
+   "chance",
+   "blockade",
+   "Reach an internal destination rather than exit. Compare intercept geometry only."
+  ],
+  "dd-ch2-claw": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "dd-ch1-m1": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "dd-ch2-ever": [
+   "—",
+   "rescue",
+   "Multiple interests or named survivors; resolve allegiances first."
+  ],
+  "dd-ch1-m7": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "dd-ch1-sub7": [
+   "chance",
+   "blockade",
+   "Reach an internal destination rather than exit. Compare intercept geometry only."
+  ],
+  "dd-ch2-abandon": [
+   "domination",
+   "strike",
+   "Location-specific task, not just presence. No proxy for the required interaction."
+  ],
+  "dd-ch1-m6": [
+   "blockade",
+   "daemon131",
+   "Run the fleet through a screen. Compare required exit fraction, time and cripple penalties."
+  ],
+  "dd-ch1-m10": [
+   "rescue",
+   "chance",
+   "Target hunt. Use rescue ATTACK for hunters; check destruction vs withdrawal or killer survival."
+  ],
+  "dd-ch1-m3": [
+   "—",
+   "strike",
+   "Reach and perform a specific action. Range alone cannot win."
+  ],
+  "dd-ch2-nightmares": [
+   "pelu",
+   "fleet",
+   "Survival against attrition. A last survivor and zero losses demand opposite risk tolerances; no direct seed."
+  ],
+  "dd-ch1-m2": [
+   "blockade",
+   "rescue",
+   "One survivor escaping suffices; compare edge restrictions."
+  ],
+  "dd-ch2-supply": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "m01-corribra-1": [
+   "engage",
+   "clashline",
+   "Drive off the opposition; surviving on table differs from winning on VP."
+  ],
+  "m01-corribra-2": [
+   "—",
+   "rescue",
+   "Capture, boarding or critical action. Destroying a target may spoil victory."
+  ],
+  "m01-corribra-3": [
+   "rescue",
+   "fleet",
+   "Save a particular ship alongside elimination."
+  ],
+  "m01-corribra-4": [
+   "rescue",
+   "chance",
+   "Target hunt. Use rescue ATTACK for hunters; check destruction vs withdrawal or killer survival."
+  ],
+  "nem-death-governor": [
+   "—",
+   "strike",
+   "Reach and perform a specific action. Range alone cannot win."
+  ],
+  "wr-solblade-do-not-falter": [
+   "pelu",
+   "rear",
+   "Endure pressure. Hold the Line has a 2000 VP hurdle; duration is not VP."
+  ],
+  "pk-corribra-escalation": [
+   "clash",
+   "fleet",
+   "Referenced Cruiser Clash despite title. Verify inherited victory rules."
+  ],
+  "nem-guns-naravona": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "wr-spreading-war-raid-3-counter-strike": [
+   "domination",
+   "convoy",
+   "Possession of mobile cargo; zone control misses changes of ownership. No direct seed."
+  ],
+  "wr-solblade-let-them-burn": [
+   "blockade",
+   "breaker",
+   "Passage or escape, sometimes alongside another objective. Compare exit edge and survival threshold."
+  ],
+  "nem-line-gehenna": [
+   "purge",
+   "mach",
+   "Reach a planetary target or prevent it. Check delivery, special firing and survival conditions."
+  ],
+  "wr-spreading-war-raid-1-convoy": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "wr-spreading-war-raid-2-orbital": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "nem-shadow-comet": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "star-1-dark-crescent": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "star-2-veil-sorrow": [
+   "engage",
+   "clashline",
+   "Combat VP; check exclusions and setup."
+  ],
+  "star-3-path-shadows": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "star-4-grace": [
+   "chance",
+   "rescue",
+   "Named runner vs interception. Map runner to chance ATTACK or rescue DEFENCE. Check escort requirement and cripple status."
+  ],
+  "star-9-starblade": [
+   "—",
+   "clash",
+   "Personal duel. Resolve meaning of defeat first."
+  ],
+  "star-5-tragedy": [
+   "engage",
+   "rescue",
+   "Fleet engagement with required named survivor."
+  ],
+  "star-6-unravelling": [
+   "rescue",
+   "blockade",
+   "Contact or take something, sometimes then extract. No seed for the acquisition step. Recheck which ship must escape."
+  ],
+  "star-7-prophecy": [
+   "blockade",
+   "daemon131",
+   "Run the fleet through a screen. Compare required exit fraction, time and cripple penalties."
+  ],
+  "star-8-tears": [
+   "fleet",
+   "clashline",
+   "Must eliminate specified opposition. Combat VP can reward stopping too soon."
+  ],
+  "wr-haven-asteroids": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "pk-corribra-baiting-violator": [
+   "bait",
+   "parol132",
+   "Chase and relief. Check reinforcement bonus and inherited end rule."
+  ],
+  "pk-corribra-blockade": [
+   "blockade",
+   "daemon131",
+   "Blockade Run reference. Verify missing victory text."
+  ],
+  "pk-corribra-eldar-enter": [
+   "clash",
+   "fleet",
+   "Referenced Cruiser Clash despite title. Verify inherited victory rules."
+  ],
+  "wr-haven": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "pk-corribra-liberation": [
+   "engage",
+   "clashline",
+   "Fleet engagement family. Compare setup and margin required to win."
+  ],
+  "wr-solblade-master-node": [
+   "assault",
+   "blockade",
+   "Deliver orbital action; check follow-up survival or extraction before copying anything."
+  ],
+  "wr-commerce-raiders": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "tv-bbgm-blockade-run": [
+   "blockade",
+   "daemon131",
+   "Run the fleet through a screen. Compare required exit fraction, time and cripple penalties."
+  ],
+  "tv-bbgm-chance-encounter": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "tv-bbgm-convoy": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "tv-bbgm-escalating-engagement": [
+   "escalation",
+   "alien135",
+   "Forces arrive in waves; mass locally. Check arrival triggers and whether both fleets start divided."
+  ],
+  "tv-bbgm-exterminatus": [
+   "purge",
+   "mach",
+   "Eliminate delivery ships or destroy planet; check plural Exterminators."
+  ],
+  "tv-bbgm-fleet-engagement": [
+   "engage",
+   "clashline",
+   "Fleet engagement family. Compare setup and margin required to win."
+  ],
+  "wr-fleet-engagement-variant": [
+   "engage",
+   "clashline",
+   "Fleet engagement family. Compare setup and margin required to win."
+  ],
+  "tv-bbgm-planetary-assault": [
+   "assault",
+   "strike",
+   "Orbit and land. Verify assault scoring, defences, cargo and low-orbit procedure."
+  ],
+  "tv-bbgm-raiders": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "wr-special-surprise-attack-limante": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "tv-bbgm-the-bait": [
+   "bait",
+   "parol132",
+   "Chase and relief. Check reinforcement bonus and inherited end rule."
+  ],
+  "m14-gauntlet": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "tp-a2-road-to-hell": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "tp-a6-black-hole": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "tp-b3-unexpected-encounter": [
+   "fleet",
+   "domination",
+   "Primary combat VP; compare exact secondary objectives, not title alone."
+  ],
+  "tp-c2-brace-for-impact": [
+   "clashline",
+   "fleet",
+   "Fight for VP amid hazards. Neither teaches moving terrain, rift bonuses or anomalous visibility."
+  ],
+  "tp-c3-wrecks": [
+   "domination",
+   "fleet",
+   "Compete for distributed visits, salvage or searches. Only a movement analogy; collection differs from sustained area control."
+  ],
+  "tv-bbgm-defensive-ring": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "ws-hunter-prey": [
+   "hidden",
+   "raid",
+   "Search counters within 30 cm; not a transport escape objective. Transfer search intuition only."
+  ],
+  "tv-pirate-hulks-revised": [
+   "rescue",
+   "mach",
+   "Both hunt an opposing hulk. No one-sided rescue mapping; compare boarding alternative."
+  ],
+  "tv-bbgm-retrieval": [
+   "domination",
+   "spaceport",
+   "Contest a single asset. Do not teach destruction where possession, boarding or preservation scores."
+  ],
+  "ws-cleanse-race-is-on": [
+   "strike",
+   "assault",
+   "Race on assault points. Both sides may score; do not assume one pure defender."
+  ],
+  "ann-convoy-variants": [
+   "convoy",
+   "hidden",
+   "Protect freight vs intercept it. Use convoy DEFENCE for the escort. Distinguish capacity, kills, exit counts and VP."
+  ],
+  "m01-pirates": [
+   "spaceport",
+   "docks",
+   "Kill one installation or keep it alive. A bonus is not an automatic victory; check alternate wins."
+  ],
+  "ann-sm-scenarios": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "m16-belis-corona-campaign": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ],
+  "m18-elaysion-campaign": [
+   "—",
+   "—",
+   "Hold. Resolve roll, linked rules, missing win clause, subplots or campaign branch first."
+  ]
+ }
+}

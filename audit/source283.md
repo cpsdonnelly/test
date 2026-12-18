@@ -1,0 +1,2 @@
+# Blueprint #12 and #13 · tournament A4, A5 · 15 December
+BFG Tournament Mission Pack PDF pages 2–3 and 7–8 checked again. Page 2 has the global clock and victory margin table. Page 3 is a two-die mission selector only (D3 roster and D6 mission); there is no first-player assignment. Pages 7–8 explicitly give the higher attack rating roll a choice of deployment order. That is not a rule giving first turn. Initiative remains unresolved, no other edition substituted. No change to approval or play.

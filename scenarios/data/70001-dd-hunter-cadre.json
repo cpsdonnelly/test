@@ -1,0 +1,60 @@
+{
+ "code": "70001",
+ "title": "Hunter Cadre",
+ "id": "dd-hunter-cadre",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 76,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-hunter-cadre.md",
+ "source": "Project Distant Darkness Main (Revival) · pdf p. 26",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "o 40 80 Pirates"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  40.0,
+  120.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-hunter-cadre.png",
+   "state": "labels consistent",
+   "cm": [
+    40.0,
+    40.0
+   ]
+  }
+ ],
+ "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Tau Strike fleet: Phase 2 Protector Class Cruiser (Kor'O Ry'zon) with Tiger shark fighter-bombers, Phase 3 Protector Class Cruiser (Kor'el Tas'ka), 3 Castellan Class Escorts.\n- Pirate fleet: Murder Class Cruiser (Master DuPouzin, Leadership 8, 2 re-rolls), Endeavour Class Light Cruiser, 2 Escort Carriers, 3 Iconoclast Class Destroyers, 2 Sword Class Frigates, 2 Firestorm Class Frigates.",
+  "Battlezone and set-up": "- 120cm x 120cm, Outer Biosphere, celestial phenomena per usual.\n- Map: the Pirate fleet is deployed in a square in the middle-right of the table, 40cm from the left table edge and 40cm from the bottom table edge as drawn, all ships facing the same direction. Tau ships may enter from any board edge.",
+  "First turn": "The Tau fleet takes the first turn.",
+  "Special rules": "- The surprised Pirate fleet has a -2 leadership modifier for the first D3 turns.\n- All Pirate ships face the same direction at set-up.",
+  "Game length and end": "Until either fleet is destroyed or has disengaged.",
+  "Victory conditions": "Standard Victory Point rules.",
+  "Diagram": "- Image: diagrams/dd-hunter-cadre.png (PDF p.26, the map at the lower right of the page).\n- Orientation: square map as printed (120cm x 120cm per the text; no size printed). No edge labels.\n- Caption at the top of the map: \"Tau ships may enter from any board edge.\"\n- \"Pirate fleet (all ships facing same direction)\": a green square just left of centre (its left side at about 25% across, its right side at about 63% across, its top about 28% down and its bottom about 70% down). A line from the left table edge to the square's left side is labelled \"40 cm\", and a line from the square's bottom side down to the bottom table edge is labelled \"40 cm\". The square's own size is not printed.\n- Unlabelled small moon-like object at the left edge, about 30% down.",
+  "Unclear text": "- Size of the Pirate deployment square is not printed, only the two 40cm distances to the table edges. If both edges are measured to the square, a 120cm table leaves a 40cm-wide square; reading: 40cm x 40cm square, 40cm in from the left and bottom edges.\n- Which direction the Pirate ships face is not stated.\n- Whether \"Tau ships may enter from any board edge\" means all Tau ships come on from table edges on turn 1 is not stated; where and how.\n- Whether the Tiger shark fighter-bombers are included in points or need rules: not given here.\n- \"Phase 2\" and \"Phase 3\" Protector profiles are not part of this scenario text."
+ },
+ "roster": "Tau vs Pirates",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "700",
+ "manual": true
+}

@@ -1,0 +1,52 @@
+{
+ "code": "90004",
+ "title": "Diversions",
+ "id": "wr-diversions",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 67,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-diversions.md",
+ "source": "Warp Rift 34 (Tales from the Book of the Void) · PDF p. 46 (printed not checked)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Metis",
+  "h 90 117 90 65",
+  "h 90 3 90 55"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  10.0,
+  15.0
+ ],
+ "diagram": null,
+ "notes": "WR34 p46 · centre and perpendicular long-edge alternatives. 3 cm depth illustrative, only one approach chosen. Movable templates omitted.",
+ "sourceRules": {
+  "Forces": "- Jeremiah Crowe (Inquisitor Lord, Ordo Hereticus; leadership 10 and an additional re-roll; Ordo Hereticus rules for boarding and hit & run): 3 Inquisitorial Operations Vessels.\n- Diasporex target: 1 Metis Class Light Combat Cruiser, leadership 8.\n- No points values.",
+  "Battlezone and set-up": "- Any battlezone, generated as per the rulebook. Table size not stated.\n- The Metis is placed in the centre of the table. Crowe enters from one of the long table edges \"on a perpendicular line with\" the Metis.\n- Each player has three \"mighty explosion\" templates: 5 x 10cm, 10 x 10cm and 10 x 15cm. Players place them alternately, the Crowe player first. Each must be at least 5cm from other mighty explosions and at least 10cm from any ship.\n- No deployment diagram.",
+  "First turn": "Jeremiah Crowe has the first turn.",
+  "Special rules": "- After the end phase, each player removes 2 of their mighty explosion templates and re-places them anywhere they like, under the set-up placement guidelines.\n- A ship moving through a mighty explosion rolls a D6 and suffers: 1-2 a strength 6 weapon battery attack (6 attacks versus armour/shields); 3-4 a strength 3 lance attack; 5 a strength 8 weapon battery attack (8 attacks versus armour/shields); 6 a strength 4 lance attack.\n- Mighty explosions block line of fire.",
+  "Game length and end": "Until Crowe has successfully boarded the Metis or either vessel is destroyed.",
+  "Victory conditions": "Crowe wins if he boards the Metis. If the Metis is destroyed he salvages it but loses time: a draw. If he does not succeed, he loses.",
+  "Unclear text": "- Table size not stated (scenario one uses 180cm x 120cm).\n- Crowe's entry: \"from one of the long table edges on a perpendicular line with the Metis\": which point on the edge, and the entry depth, are not stated.\n- Whether the Metis moves, and whether it starts under orders or may be moved by the other player, is not stated (reading: the opposing player controls the Metis).\n- Whether \"either one of the vessels has been destroyed\" means the Metis or Crowe's three vessels (reading: the Metis, or all of Crowe's ships) is not stated.\n- Whether lance attacks from a mighty explosion also apply to ordnance and which table side \"perpendicular line\" refers to is not stated.\n- How the weapon battery/lance attacks from templates are resolved against facing/shields (e.g. which arc) is not stated.\n- How boarding is resolved (hit & run, or a boarding action) is not stated.\n- Which template shape is \"moving through\" (any part of base touches) is not stated."
+ },
+ "roster": "Imperial (Ordo Hereticus) vs Diasporex",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true
+}

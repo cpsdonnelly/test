@@ -1,0 +1,54 @@
+{
+ "code": "90157",
+ "title": "Pirate Hulks (Scenario 2, untitled in the text)",
+ "id": "wr-pirate-hulks-scenario-2",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 83,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-pirate-hulks-scenario-2.md",
+ "source": "Warp Rift 28 (Drifting Hulks article) · PDF p. 19",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 60 60 Base",
+  "o 120 60 Base",
+  "h 60 60 120 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  60.0
+ ],
+ "diagram": [
+  "Hulk I",
+  "60 cm",
+  "Hulk II"
+ ],
+ "notes": "Two bases shown as an example, not the maximum. Relative spacing only; neither bearing nor table size is fixed.",
+ "sourceRules": {
+  "Forces": "- Each side: a lot of fighter and bomber squadrons and a maximum of six escorts (any number and type of ships is allowed, but it then becomes a fleet battle). Example used: 9 fighter squadrons, 9 bomber squadrons and 3 Firestorms per side, 2 of the fighter squadrons elite.\n- Two hulks (or asteroids, space stations or other bases), one per side.",
+  "Battlezone and set-up": "- Hulks set up 60cm apart; each is a pirate base and the home of that side's fleet. Table size not stated. More than two hulks and several players are allowed.\n- No diagram.",
+  "First turn": "Not stated.",
+  "Special rules": "- Each hulk has 5+ armour, 8 hits, no turrets or shields; critical hits do nothing.\n- Elite fighter squadrons (example: 2 of 9): in fighter combat ordinary fighters hit each other on 4+; against an elite squadron an ordinary squadron needs 5+ to hit and elites hit on 3+ (on bombers 2+ for elites); elites against elites hit on 4+. These use the author's revised fighter and bomber rules (Warp Rift 27).\n- Variants: board the enemy hulk by boarding actions, possibly with assault boats and a modified boarding action instead of hit and run.",
+  "Game length and end": "Not stated; described as short.",
+  "Victory conditions": "Main aim for both sides: destroy the opposing hulk. No victory points or other conditions are given.",
+  "Unclear text": "- The fighter and bomber rules in Warp Rift issue 27 are required and are not in this issue; elite-squadron \"hit on\" numbers cannot be checked without them. Owner to decide whether to extract them.\n- Table size, first turn, deployment distances from the hulk, game length and what happens if both hulks are destroyed are not stated.\n- Whether the scenario is playable without those revised rules (\"otherwise this will get very boring\").\n- The words \"(on bombers it is 2+ for elites)\" are not clear: reading: elite squadrons hit bombers on 2+."
+ },
+ "roster": "any; the source plays it with fighters and bombers, and a pirate base on each hulk",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

@@ -1,0 +1,56 @@
+{
+ "code": "90201",
+ "title": "Chapter Ten, Mission Ten (For the Greater Good)",
+ "id": "dd-ch1-m10",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 149,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m10.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 40-43",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Ly’tan",
+  "c 90 60 20 -",
+  "c 90 60 40 -",
+  "v 0 0 120 Heroes",
+  "h 100 60 118 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  40.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Tau ships 20–40 cm from Ly’tan. Heroes from astern after Ly’tan moves.",
+ "sourceRules": {
+  "Forces": "- Tau (Distant Darkness): Ly'tan's Explorer with two Wardens; five Heroes' Protectors.\n- Tau Empire fleet (random leadership): 2 Heroes (leadership 8, 1 re-roll each), 2 Protectors, 3 Castellans.\n- No points given.",
+  "Battlezone and set-up": "- 180cm x 120cm, Deep Space. Celestial phenomena as wished.\n- Ly'tan's Explorer and two Wardens in the middle of the table facing a short table edge. Ly'tan's ship has 7 hit points, a thrusters critical hit and damaged starboard weaponry.\n- The five Heroes' Protectors enter on turn one from the short table edge behind Ly'tan, after Ly'tan has moved (this requirement only applies on turn one).\n- The Tau Empire fleet is placed 20cm to 40cm from Ly'tan's ship with random headings. One Hero has a shield collapse critical hit and 6 hitpoints remaining; the other has 7 hitpoints remaining; both are not reloaded and are on Brace for Impact. One Protector has 3 hits remaining; the other has a fire critical hit.\n- No diagram printed.",
+  "First turn": "Not stated.",
+  "Special rules": "- Pre-set damage and orders as listed in the set-up.\n- The heroes' Protectors move on after Ly'tan has moved on turn one.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: The Empire fleet must successfully destroy Ly'tan. The heroes must survive the battle and try to rescue Ly'tan.",
+  "Unclear text": "- Who has the first turn is not stated.\n- \"Rescue Ly'tan\" has no mechanism (whether it requires a boarding or a transfer).\n- How the Empire and heroes score against each other if Ly'tan is destroyed (the text says only the Empire must destroy Ly'tan).\n- \"In following turns this requirement is not set\": reading: the sequencing restriction only applies in turn one.\n- \"Heroes Protectors\": reading: the Protectors commanded by the five heroes.\n- Whether the Empire ships may be placed anywhere 20-40cm from Ly'tan including the table edge, and how headings are rolled.\n- Leadership of Ly'tan and his Wardens, and of the Protectors, is not printed.\n- Game length is not stated."
+ },
+ "roster": "Tau (Distant Darkness Heroes) vs Tau Empire",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "902",
+ "manual": true
+}

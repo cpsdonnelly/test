@@ -1,0 +1,62 @@
+{
+ "code": "90101",
+ "title": "A4 Battle on the Edge of the Warp",
+ "id": "tp-a4-edge-of-warp",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 12,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a4-edge-of-warp.md",
+ "source": "BFG Tournament Mission Pack · PDF p.7",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "o 90 60 Rift"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a4-edge-of-warp.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated. Page 2 of the pack: 1250 or 1500 points, official fleet list.",
+  "Battlezone and set-up": "- Phenomena fixed in position, warp rift in the centre of the board.\n- Both players roll attack rating; the highest chooses whether to deploy first or second. Deployment zones are 30 cm in from the long board edge. Alternate deploying ships/squadrons.\n- Diagram: two \"30 cm\" \"Deployment Zone\" callouts, one at each long edge.",
+  "First turn": "Not stated on this page.",
+  "Special rules": "- Warp Eddies: at the start of each player's turn, roll a d6 for each ship/squadron in turn until the first 5-6 or the whole fleet has been rolled. On a 5-6 the ship/squadron is bounced 1d6x10 cm in a random direction as if it had navigated a warp rift, except it must travel the full distance and cannot leave the board (it is placed at the board edge instead). It may then face any direction. The rest of the turn is then taken as normal. No rolls for ordnance waves.",
+  "Game length and end": "Not stated on this page.",
+  "Victory conditions": "Standard victory points with no additions. Secondary objectives as listed above (Navigate the warp rift, Deplete the enemy's escort screen, Break the line).",
+  "Diagram": "- Image: diagrams/tp-a4-edge-of-warp.png (PDF p.7, left column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"30 cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\".\n- The middle area between the two lines is unlabelled.\n- No celestial phenomena, objectives, ships or markers are drawn. Legend or caption: none.",
+  "Unclear text": "- Game length and who goes first are not given on this page. Question for the owner: do the A1-A3 rules (eight turns, d6 for first turn) apply?\n- Reward values for Full and Partial secondary objectives are not stated.\n- Warp Eddies: \"pick a ship/squadron and roll a d6 going through the ships/squadrons\": the order of rolling is not specified. The effect of a bounce that ends in a celestial phenomenon is not specified.\n- Direction of travel for \"break the line\": ships must leave via the opponent's side, which is not defined (long edge or short edge)."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "772 · A4 PDF p7. Provisional pack clock without printed turn cap, standard rift size, random continuous direction, squadron stops together on first base reaching edge, common facing by 15° steps. No landing collision resolution yet. Break the Line uses opposite long edge, all non-BB capitals count as cruisers, escaping escorts count as removed for screen. Lost rift ship uses final loss. Review AI, collisions, AA and time expiry later."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true,
+ "baseVP": "standard"
+}

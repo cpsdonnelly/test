@@ -1,0 +1,85 @@
+// Saved games (sharpbench SNAP) to training arrays, through learned/features.mjs (learned/DESIGN.md).
+//   node learned/export.mjs <snapsDir> <outDir>
+// Env: PER_GAME (positions sampled per game, default 4; 0 keeps all), CODES (comma-separated game.js fingerprints to
+// keep; default all). Games from another rules epoch (learned/rules-epoch.mjs) are always refused. Splits are by game, never by position (positions of one game share its result): 90% train, 5%
+// validation, 5% test by a hash of the fixture key alone (both seats and all perturbations stay together). HOLD (comma-separated scenarios) moves those scenarios' games
+// to a separate 'holdout' split, to test play on scenarios the network never trained on.
+// Output per split: ents.f16 (ENT_N half floats per entity row), off.u32 (first row of each position, plus the end),
+// glob.f32 (GLOB_N per position), scen.u8, margin.f32, result.u8 (0 win, 1 draw, 2 loss for the side to act),
+// game.u32 (game index, to group positions); meta.json describes them.
+import { createReadStream, readdirSync, mkdirSync, openSync, writeSync, closeSync, writeFileSync } from 'node:fs'
+import { createGunzip } from 'node:zlib'
+import { createInterface } from 'node:readline'
+import * as F from './features.mjs'
+import { RULES_EPOCH, epochOf } from './rules-epoch.mjs'
+
+const [src, out] = process.argv.slice(2)
+if (!src || !out) { console.error('usage: node learned/export.mjs <snapsDir> <outDir>'); process.exit(1) }
+const PER_GAME = +(process.env.PER_GAME ?? 4), CODES = process.env.CODES ? process.env.CODES.split(',') : null, HOLD = (process.env.HOLD || '').split(',').filter(Boolean)
+// HOLDRULES (comma-separated; each entry one or more rule keys joined by +, e.g. "a:init" or "b:cur+a:adj") moves games
+// played under that combination to the holdout split too: does the network play a rule combination it never trained on?
+const HOLDRULES = (process.env.HOLDRULES || '').split(',').filter(Boolean).map(e => e.split('+'))
+const heldRules = rec => HOLDRULES.some(ks => ks.every(k => (rec.ruleset || ['b:cur', 'a:std']).map(k => k === 'b:xr' ? 'b:cur' : k).includes(k)))
+const hash = s => { let n = 2166136261; for (const c of s) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return n >>> 0 }
+const rng = s => { let n = hash(s) || 1; return () => ((n = Math.imul(n ^ (n >>> 15), 2246822519) ^ Math.imul(n ^ (n >>> 13), 3266489917)) >>> 0) / 4294967296 }
+
+// float32 to IEEE half, rounded to nearest
+const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer)
+function half(v) {
+  f32[0] = v; const x = u32[0], s = (x >>> 16) & 0x8000, e = ((x >>> 23) & 0xff) - 112, m = x & 0x7fffff
+  if (e <= 0) return e < -10 ? s : s | ((m | 0x800000) >>> (14 - e)) + (((m | 0x800000) >>> (13 - e)) & 1)
+  if (e >= 31) return s | 0x7c00
+  return (s | (e << 10) | (m >>> 13)) + ((m >>> 12) & 1)
+}
+
+class Split {
+  constructor(name) {
+    const d = out + '/' + name; mkdirSync(d, { recursive: true }); this.d = d; this.rows = 0; this.n = 0
+    this.f = Object.fromEntries(['ents.f16', 'off.u32', 'glob.f32', 'scen.u8', 'ctx.u16', 'margin.f32', 'result.u8', 'game.u32'].map(k => [k, openSync(d + '/' + k, 'w')]))
+    writeSync(this.f['off.u32'], new Uint32Array([0]))
+  }
+  add(e, gi) {
+    const h = new Uint16Array(e.ents.length * F.ENT_N); let i = 0
+    for (const r of e.ents) for (let j = 0; j < F.ENT_N; j++) h[i++] = half(r[j] ?? 0)
+    writeSync(this.f['ents.f16'], h); this.rows += e.ents.length; this.n++
+    writeSync(this.f['off.u32'], new Uint32Array([this.rows])); writeSync(this.f['glob.f32'], new Float32Array(e.glob))
+    writeSync(this.f['scen.u8'], new Uint8Array([e.scen])); writeSync(this.f['ctx.u16'], Uint16Array.from(e.ctx)); writeSync(this.f['margin.f32'], new Float32Array([e.label.margin]))
+    writeSync(this.f['result.u8'], new Uint8Array([e.label.result])); writeSync(this.f['game.u32'], new Uint32Array([gi]))
+  }
+  close() { for (const fd of Object.values(this.f)) closeSync(fd) }
+}
+
+const splits = { train: new Split('train'), val: new Split('val'), test: new Split('test'), ...(HOLD.length || HOLDRULES.length ? { holdout: new Split('holdout') } : {}) }
+const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {} }
+let gi = 0
+for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()) {
+  const lines = createInterface({ input: createReadStream(src + '/' + file).pipe(createGunzip()), crlfDelay: Infinity })
+  for await (const line of lines) {
+    if (!line.trim()) continue
+    const rec = JSON.parse(line)
+    if (rec.key?.startsWith('control922/')) { stats.controls=(stats.controls||0)+1; continue }
+    if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
+    if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
+    // recordings from before ordnance carried its launchers, saves and flags (feature version 9) would show every salvo,
+    // wave and mine as factionless with no saves: leave them out rather than teach that
+    if(rec.snaps.some(s=>s.salvos.some(v=>!('fids' in v))||s.waves.some(w=>!('saves' in w))||(s.mines||[]).some(m=>!('flags' in m)))){stats.skipped++;continue}
+    if(rec.rules>=27&&(rec.snaps.some(s=>!Array.isArray(s.mines))||Object.values(rec.fleet).some(s=>s.weapons.some(w=>!Array.isArray(w.tr))))){stats.skipped++;continue}
+    if(rec.rules>=27&&rec.bench!==575)throw Error('missing paired budget validation '+rec.key)
+    if(rec.rules>=27&&(!rec.caps?.length||!rec.muster?.length||![0,1].every(i=>Number.isFinite(rec.muster[i])&&rec.muster[i]<=rec.caps[i]&&(rec.muster[i]>0||rec.scen==='pelu'&&i===0))))throw Error('invalid paired budget '+rec.key)
+    if(rec.scen==='iyanden'&&rec.rules>=26&&(rec.lists?.[1]!=='craftworld'||!(rec.pts?.[1]>0)))throw Error('invalid Craftworld Assault defender '+rec.key)
+    if (F.SUBST_SCENS.has(rec.scen)) { stats.subst = (stats.subst || 0) + 1; continue }   // substitute-ship sheet: never trained on
+    if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m))) throw Error('invalid pilot or scenario '+rec.key)
+    if (rec.snaps.length) stats.usable++
+    const id = rec.key + '/' + rec.side, u = hash('split/' + rec.key) % 100
+    const sp = HOLD.includes(rec.scen) || heldRules(rec) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
+    let ks = rec.snaps.map((_, k) => k)
+    if (PER_GAME > 0 && ks.length > PER_GAME) { const r = rng('pick/' + id); ks = ks.map(k => [r(), k]).sort((a, b) => a[0] - b[0]).slice(0, PER_GAME).map(x => x[1]).sort((a, b) => a - b) }
+    for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi); stats.positions++ }
+    stats.games++; gi++; stats.codes[rec.code] = (stats.codes[rec.code] || 0) + 1; stats.scen[rec.scen] = (stats.scen[rec.scen] || 0) + 1
+  }
+}
+for (const s of Object.values(splits)) s.close()
+const meta = { rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, CTX_N: F.CTX_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD, HOLDRULES,
+  splits: Object.fromEntries(Object.entries(splits).map(([k, s]) => [k, { positions: s.n, rows: s.rows }])), ...stats }
+writeFileSync(out + '/meta.json', JSON.stringify(meta, null, 1))
+console.log(JSON.stringify({ games: stats.games, usable:stats.usable, positions: stats.positions, skipped: stats.skipped, oldRules: stats.oldRules || 0, overflow: stats.overflow, splits: meta.splits }))

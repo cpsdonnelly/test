@@ -1,0 +1,56 @@
+{
+ "code": "90021",
+ "title": "Retrieval",
+ "id": "inv-retrieval",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 44,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-retrieval.md",
+ "source": "Battlefleet Gothic Invasion · printed p.6 (PDF p.8)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 35 35 ?",
+  "o 90 30 ?",
+  "o 135 45 ?",
+  "o 60 75 ?",
+  "o 110 90 ?",
+  "o 155 80 ?"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  20.0,
+  50.0
+ ],
+ "diagram": null,
+ "notes": "All six positions are my examples. Closest pair exceeds 20 cm; nearest edge is 25 cm. No identity assigned. Ships have a separate 50 cm enemy exclusion.",
+ "sourceRules": {
+  "Forces": "Equal points value (no figure given). Six derelict ships or counters numbered 1 to 6 on the bottom.",
+  "Battlezone and set-up": "- Players take turns placing the six derelicts (or counters) \"blind\", so neither player knows which number is where. No derelict within 20 cm of another or of a table edge.\n- Then each player rolls a D6; the higher scorer places the first celestial phenomenon and players alternate until all terrain is placed.\n- Each player rolls a D6; the higher scorer sets up a ship or squadron first, anywhere on the table. Alternate until all are placed. No ship within 50 cm of an enemy ship.\n- No deployment diagram.",
+  "First turn": "Both players roll a D6; the higher scorer chooses to go first or second.",
+  "Special rules": "- Before the game, roll a D6; the derelict with that number carries the artefact.\n- Searching: move a ship within 5 cm of a hulk and reveal its number. If it matches the roll, the artefact is found and transferred to that ship.\n- Stealing: the opposing player may steal the artefact by damaging the carrying ship until it becomes a hulk and then repeating the search procedure. A successful boarding action on the carrying ship steals the artefact with no damage done.\n- Transfer: a ship may transfer the artefact to another ship by moving within 5 cm. Only once per turn.",
+  "Game length and end": "8 turns, or until one of the fleets is destroyed or disengages, whichever comes first.",
+  "Victory conditions": "The fleet in possession of the artefact at the end of the game wins. If neither fleet has possession, the game is a draw.",
+  "Unclear text": "- The points value is not given.\n- Whether an empty derelict that has been searched stays revealed or is turned back is not stated.\n- Whether the derelicts are obstacles or terrain for movement or shooting is not stated.\n- \"repeating the procedure above\" for a stolen artefact: whether the thief must move within 5 cm of the hulk (the destroyed carrier) is implied but not spelled out (reading: yes)."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true,
+ "turns": 8
+}

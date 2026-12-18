@@ -1,0 +1,961 @@
+[
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan10416",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 3,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 5
+   }
+  ],
+  "turns": 10,
+  "result": "SEAT1 WINS",
+  "vp": [
+   162,
+   545
+  ],
+  "ships": [
+   9,
+   7
+  ],
+  "dead": [
+   6,
+   1
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan10416",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 3,
+    "alive": 2
+   }
+  ],
+  "turns": 11,
+  "result": "SEAT1 WINS",
+  "vp": [
+   295,
+   806
+  ],
+  "ships": [
+   17,
+   19
+  ],
+  "dead": [
+   16,
+   14
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan30202",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 3,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 19
+   }
+  ],
+  "turns": 7,
+  "result": "SEAT1 WINS",
+  "vp": [
+   60,
+   237
+  ],
+  "ships": [
+   12,
+   13
+  ],
+  "dead": [
+   9,
+   2
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan30202",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 1,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 18
+   }
+  ],
+  "turns": 7,
+  "result": "SEAT1 WINS",
+  "vp": [
+   52,
+   669
+  ],
+  "ships": [
+   12,
+   13
+  ],
+  "dead": [
+   11,
+   4
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan30511",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 3,
+    "alive": 3
+   },
+   {
+    "exit": 1,
+    "cargo": 1,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 2
+   }
+  ],
+  "turns": 14,
+  "result": "SEAT0 WINS",
+  "vp": [
+   615,
+   500
+  ],
+  "ships": [
+   13,
+   30
+  ],
+  "dead": [
+   7,
+   26
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan30511",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 6
+   },
+   {
+    "exit": 4,
+    "cargo": 4,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 2,
+    "alive": 0
+   }
+  ],
+  "turns": 13,
+  "result": "SEAT0 WINS",
+  "vp": [
+   851,
+   320
+  ],
+  "ships": [
+   13,
+   30
+  ],
+  "dead": [
+   7,
+   24
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan40005",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   }
+  ],
+  "turns": 4,
+  "result": "SEAT0 WINS",
+  "vp": [
+   360,
+   35
+  ],
+  "ships": [
+   1,
+   6
+  ],
+  "dead": [
+   1,
+   6
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan40005",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 4,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   }
+  ],
+  "turns": 10,
+  "result": "SEAT0 WINS",
+  "vp": [
+   89,
+   35
+  ],
+  "ships": [
+   1,
+   6
+  ],
+  "dead": [
+   1,
+   2
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan40011",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 10
+   }
+  ],
+  "turns": 7,
+  "result": "SEAT0 WINS",
+  "vp": [
+   105,
+   225
+  ],
+  "ships": [
+   5,
+   13
+  ],
+  "dead": [
+   4,
+   3
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan40011",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 12
+   }
+  ],
+  "turns": 7,
+  "result": "SEAT0 WINS",
+  "vp": [
+   35,
+   225
+  ],
+  "ships": [
+   5,
+   13
+  ],
+  "dead": [
+   4,
+   1
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan40111",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 1
+   },
+   {
+    "exit": 1,
+    "cargo": 1,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 2
+   }
+  ],
+  "turns": 6,
+  "result": "SEAT0 WINS",
+  "vp": [
+   0,
+   70
+  ],
+  "ships": [
+   3,
+   8
+  ],
+  "dead": [
+   2,
+   5
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan40111",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 4
+   },
+   {
+    "exit": 4,
+    "cargo": 4,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 5,
+    "alive": 1
+   }
+  ],
+  "turns": 9,
+  "result": "SEAT1 WINS",
+  "vp": [
+   12,
+   175
+  ],
+  "ships": [
+   6,
+   10
+  ],
+  "dead": [
+   2,
+   0
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan50501",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 4,
+    "alive": 0
+   },
+   {
+    "exit": 1,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 9,
+    "alive": 5
+   }
+  ],
+  "turns": 9,
+  "result": "SEAT1 WINS",
+  "vp": [
+   502,
+   570
+  ],
+  "ships": [
+   6,
+   17
+  ],
+  "dead": [
+   2,
+   2
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan50501",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 11,
+    "alive": 3
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 2,
+    "alive": 2
+   }
+  ],
+  "turns": 9,
+  "result": "SEAT1 WINS",
+  "vp": [
+   399,
+   757
+  ],
+  "ships": [
+   16,
+   7
+  ],
+  "dead": [
+   3,
+   3
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan60503",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 9,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 6,
+    "alive": 15
+   }
+  ],
+  "turns": 8,
+  "result": "SEAT1 WINS",
+  "vp": [
+   1255,
+   2701
+  ],
+  "ships": [
+   40,
+   32
+  ],
+  "dead": [
+   31,
+   15
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan60503",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 2,
+    "alive": 8
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 7,
+    "alive": 5
+   }
+  ],
+  "turns": 9,
+  "result": "SEAT0 WINS (MARGINAL)",
+  "vp": [
+   1725,
+   1735
+  ],
+  "ships": [
+   40,
+   32
+  ],
+  "dead": [
+   30,
+   24
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan70141",
+  "objectives": null,
+  "prototype": {
+   "found": false,
+   "escaped": false,
+   "destroyed": false
+  },
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 3
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 5,
+    "alive": 0
+   }
+  ],
+  "turns": 9,
+  "result": "SEAT0 WINS",
+  "vp": [
+   338,
+   240
+  ],
+  "ships": [
+   5,
+   5
+  ],
+  "dead": [
+   1,
+   0
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan70141",
+  "objectives": null,
+  "prototype": {
+   "found": true,
+   "owner": 0,
+   "escaped": false,
+   "destroyed": true
+  },
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 3,
+    "alive": 1
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 3
+   }
+  ],
+  "turns": 11,
+  "result": "SEAT1 WINS",
+  "vp": [
+   237,
+   437
+  ],
+  "ships": [
+   6,
+   5
+  ],
+  "dead": [
+   2,
+   1
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan70211",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 2,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 5
+   }
+  ],
+  "turns": 10,
+  "result": "SEAT1 WINS",
+  "vp": [
+   0,
+   1245
+  ],
+  "ships": [
+   5,
+   5
+  ],
+  "dead": [
+   3,
+   0
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan70211",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 3,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 5
+   }
+  ],
+  "turns": 14,
+  "result": "SEAT1 WINS",
+  "vp": [
+   0,
+   894
+  ],
+  "ships": [
+   5,
+   5
+  ],
+  "dead": [
+   2,
+   0
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan90026",
+  "objectives": null,
+  "hive": {
+   "attempt": true,
+   "breach": false,
+   "kill": false,
+   "raids": 0
+  },
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 22
+   }
+  ],
+  "turns": 7,
+  "result": "SEAT1 WINS",
+  "vp": [
+   0,
+   217
+  ],
+  "ships": [
+   1,
+   22
+  ],
+  "dead": [
+   1,
+   0
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan90026",
+  "objectives": null,
+  "hive": {
+   "attempt": true,
+   "breach": false,
+   "kill": false,
+   "raids": 0
+  },
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 20
+   }
+  ],
+  "turns": 6,
+  "result": "SEAT1 WINS",
+  "vp": [
+   100,
+   267
+  ],
+  "ships": [
+   1,
+   22
+  ],
+  "dead": [
+   1,
+   2
+  ]
+ },
+ {
+  "key": "test1220/1/bastion,crusade/0",
+  "side": 0,
+  "scen": "fan90061",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 2
+   },
+   {
+    "exit": 1,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   }
+  ],
+  "turns": 5,
+  "result": "SEAT0 WINS",
+  "vp": [
+   496,
+   0
+  ],
+  "ships": [
+   2,
+   7
+  ],
+  "dead": [
+   0,
+   6
+  ]
+ },
+ {
+  "key": "test1220/0/greentide,hivefleet/0",
+  "side": 0,
+  "scen": "fan90061",
+  "objectives": null,
+  "packet": false,
+  "progress": [
+   {
+    "exit": 0,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 0,
+    "alive": 0
+   },
+   {
+    "exit": 5,
+    "cargo": 0,
+    "boarded": 0,
+    "capitals": 0,
+    "out": 1,
+    "alive": 0
+   }
+  ],
+  "turns": 17,
+  "result": "SEAT0 WINS",
+  "vp": [
+   133,
+   35
+  ],
+  "ships": [
+   1,
+   8
+  ],
+  "dead": [
+   1,
+   2
+  ]
+ }
+]

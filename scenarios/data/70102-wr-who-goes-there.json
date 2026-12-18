@@ -1,0 +1,63 @@
+{
+ "code": "70102",
+ "title": "Who Goes There?",
+ "id": "wr-who-goes-there",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 114,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-who-goes-there.md",
+ "source": "Warp Rift 14 (Void Stalker) · PDF p. 29-30",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 Imperial"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  60.0,
+  80.0,
+  120.0,
+  180.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-who-goes-there.png",
+   "state": "scale conflict",
+   "cm": [
+    80.0,
+    60.0,
+    180.0,
+    120.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Suggested 1000 points for each force (2-3 hours of play). No other force restrictions.\n- Ork side: hulk and Roks (represented by asteroids until activated). Imperial: \"players\" (more than one may play).",
+  "Battlezone and set-up": "- 180cm x 120cm table, played lengthways. Terrain as fig. 1.\n- Fig. 1: table outline 180cm by 120cm with \"Imperial deployment on baseline\" along the left short edge; a large planet and a small planet in the left-centre area; asteroid fields at the right (rear) end, in a group top right and a group lower right-centre; dimension marks \"80 cm\" and \"60 cm\" along the top, and \"120cm\" on the right side.\n- Imperial fleet starts along the baseline opposite the Orks. The Orks are hidden as asteroids in the rear asteroid clusters.\n- The smaller planet is set so that its orbit is 60cm from the rear asteroid clusters.",
+  "First turn": "Not stated.",
+  "Special rules": "- Imperials move at minimum move until enemy ships are discovered, then standard rules apply.\n- Each turn each Imperial capital ship scans: roll a D6, a 6 is a \"ping\". First ping for a ship: something is in one of the rearmost asteroid clusters (cluster determined randomly: 1-2, 3-4, 5-6). Second 6 by the same ship: enemy ships are confirmed in that cluster (not their type).\n- When the Imperials reach the orbit of the smaller planet, the Ork ships activate and move and fight normally. Until then they are represented by asteroids.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Victory is achieved by the Imperials with the destruction of the Hulk.",
+  "Diagram": "- Image: diagrams/wr-who-goes-there.png (PDF p.29, right side; a hand-drawn graphic).\n- Title text on the graphic: \"who goes there ? a scenario\".\n- Orientation: the long edges are at the top and bottom of the printed image; the short edges are at the left and right. Printed table size: \"180cm\" (arrow along the bottom, full length) and \"120cm\" (vertical arrow along the right side).\n- Left short edge: the vertical text \"Imperial deployment on baseline\".\n- \"large planet\": a cyan disc in the left half, vertically centred slightly above the middle.\n- \"small planet\": a red disc to the right of the large planet, at about the same height.\n- \"asteroid fields\": the label is above the top right corner of the table. The asteroid clusters are drawn at the right (rear) end: a group at the top right, a larger group in the middle right and a group at the bottom right. A further small group of three or four asteroids sits at the bottom, about two thirds along the length.\n- Top dimension line: \"80 cm\" from the left table edge to a tick (an \"x\" mark) that lies above the small planet, then \"60 cm\" from the tick to a point above the left side of the right-hand asteroid groups.\n- The picture is not to scale. The printed 80cm and 60cm (140cm in all) do not add up to the 180cm table length, and the right end of the 60cm arrow lies short of the right table edge. Reading: the 60cm runs from the small planet's orbit to the rear asteroid clusters, which matches the text.\n- No legend or caption is printed.",
+  "Unclear text": "- First turn, game length, and the Ork player's force composition are not given.\n- The diagram's \"80 cm\" and \"60 cm\" marks: reading: 80cm from the left (Imperial) edge to the tick, then 60cm to the planet/cluster; 80 + 60 does not reach 180cm so the exact meaning is not certain. The text says the small planet's orbit is at 60cm from the rear asteroid clusters.\n- The Imperial \"briefing\" gives the Orks no victory condition. What the Orks win by is not stated.\n- Whether the Ork player moves hidden Ork markers before activation is not stated (they are asteroids).\n- Which clusters are numbered 1-2, 3-4, 5-6 is not shown.\n- \"Rearmost\" clusters: the diagram shows two groups on the right of the table; how many clusters count is not stated."
+ },
+ "roster": "Imperial vs Orks (hulks and roks; the source is written for an Ork player)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true
+}

@@ -1,0 +1,53 @@
+{
+ "code": "90125",
+ "title": "Starblade VIII: Tears in Motion",
+ "id": "star-8-tears",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 176,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-8-tears.md",
+ "source": "Starblade · PDF p.29",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 60 100 60 20 Eldar",
+  "p 105 44 Rogue"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  30.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Sun north. Rogue planet ≥30 cm from edges. Chaos by Daemonship rules.",
+ "sourceRules": {
+  "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld10, 2 re-rolls); 2 Aconite Class Frigates Arith Kian (Ld9); 3 Hemlock Class Destroyers Oriosa Novar (Ld9).\n- Chaos \"Apocalypse\": Repulsive Class Grand Cruiser Red Death (Ld8, Mark of Khorne, Daemonship); Vengeance Class Grand Cruiser Treachery of Light (Ld8, Mark of Tzeentch, Daemonship); Retaliator Class Grand Cruiser Seduction (Ld8, Mark of Slaanesh, Daemonship); Executor Class Grand Cruiser Decay of Bright (Ld8, Mark of Nurgle, Daemonship).",
+  "Battlezone and set-up": "- Table 180cm x 120cm. A small Rogue planet anywhere at least 30cm from any table edge. Randomly place D3 Gas/Dust clouds, D3 Asteroid fields and D3 Warp Rifts. Two Radiation bursts also affect the battlefield. One long edge is sunward.\n- The Eldar fleet is placed on the long edge opposite the sunward edge, at least 60cm from a short edge and up to 20cm onto the table.\n- The Chaos vessels appear using the standard Daemonship rules.\n- No diagram is printed.",
+  "First turn": "Chaos takes the first turn.",
+  "Special rules": "- Chaos vessels appear using the standard Daemonship rules.\n- The battlefield has two Radiation bursts (no further rule is printed here).",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Akaeris must destroy all four Chaos Grand Cruisers.",
+  "Unclear text": "- \"Standard Daemonship rules\" are not printed; the source and edition are not named.\n- \"Two Radiation bursts\": placement and effects not given.\n- \"At least 60cm away from a short table edge\": reading: the Eldar zone starts at least 60cm in from each short edge, giving a zone of at most 60cm along the long edge.\n- No Chaos victory or loss condition is printed.\n- Points and Chaos ship stats are not printed (\"Chaos - Apocalypse\" is a title).\n- Whether the Spirit of Arina's Ld10 and damage carries over from scenario VII (scenario text does not say)."
+ },
+ "roster": "Eldar vs Chaos (four daemonship grand cruisers)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

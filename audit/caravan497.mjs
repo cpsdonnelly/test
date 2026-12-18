@@ -1,0 +1,4 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame buildWhy musterUnit pathFor order43 critRoll catastrophe'.split(' '));a.newGame();let n=0
+for(const list of ['kororvesh','merchantfleet'])for(const team of [0,1]){Object.assign(a.G,{scen:'fleet',ships:[],units:[],blasts:[],terrain:[],auto:true});const b={list,team,cmd:false,units:[{ships:['caravan497']},{ships:['hero4']}]};assert(!a.buildWhy(b),a.buildWhy(b));const s=a.musterUnit({list},team,{ships:[['caravan497','Caravan']]}).ships[0];Object.assign(s,{x:0,z:0,yaw:0,off:false});for(const k of ['ctnh','aaf','retros'])assert(!a.order43(s,k));for(s.hp of [8,3])for(const x of [0,.2,3,-.2]){const p=a.pathFor(s,x,0);assert.equal(p.len,1);assert.equal(p.yaw,0);n++}assert.equal(a.critRoll(s,7).extra,1);await a.catastrophe(s);assert.equal(a.G.blasts.length,4)}console.log(n)

@@ -1,0 +1,57 @@
+{
+ "code": "30106",
+ "title": "Chapter Nine, Sub-Mission Nine (Garit's escape)",
+ "id": "dd-ch1-sub9",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 141,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-sub9.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 38-39",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "r 0 0 10 120 -",
+  "o 90 60 Shuttle",
+  "h 85 60 14 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  15.0,
+  20.0,
+  25.0,
+  30.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Square table. Designate opposite edge explicitly; “short” is ambiguous.",
+ "sourceRules": {
+  "Forces": "- Garit's shuttle (marker).\n- Empire Tau: Barracudas, D3 arriving at the start of each movement phase.\n- No points given.",
+  "Battlezone and set-up": "- 120cm x 120cm, Outer Reaches. A 10cm wide asteroid field along one table edge.\n- The shuttle marker is 30cm from the short table edge opposite the asteroid field. (The asteroid field is therefore along a short edge.)\n- No diagram printed.",
+  "First turn": "The shuttle has the first turn.",
+  "Special rules": "- Shuttle: speed 20cm; jinx escape, a 4+ save roll when hit by enemy fire; a small railgun, range 15cm, hits another marker on a 6+, destroying it.\n- The Empire Tau player rolls a D3 at the start of each movement phase; that many Barracudas show up from a randomly decided table edge other than the asteroid field edge.\n- Barracudas: speed 25cm, fire up to 15cm, hit on a 5+.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: The shuttle with Garit must reach the asteroid field intact.",
+  "Unclear text": "- \"Hits on a 6+ another marker, destroying it\": reading: the shuttle's railgun hits a Barracuda on a 6+ and destroys it.\n- \"Hit on a 5+\" for Barracudas fighting the shuttle: whether the 4+ save applies to every hit, and whether a hit destroys the shuttle outright.\n- Which edge a Barracuda arrives on and how it is placed (touching the edge) is not stated; whether Barracudas that leave the table return is not stated.\n- Whether the Barracudas' arrival may be at the start of turn 1 (the shuttle moves first) is not stated.\n- Shuttle size, hitpoints and turning are not given.\n- Whether Barracudas are removed on being hit or take hitpoints is not stated."
+ },
+ "roster": "Tau (Garit's shuttle) vs Tau (Barracudas)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "756 · Empire Tau rolls D3 at each movement phase including both sides turn one; one random non-belt edge per group. Test: all-round markers, one die each, one unsaved hit removes, leading edge contact wins."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "301",
+ "manual": true
+}

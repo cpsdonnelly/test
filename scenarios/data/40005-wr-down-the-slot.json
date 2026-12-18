@@ -1,0 +1,54 @@
+{
+ "code": "40005",
+ "title": "Down the 'Slot' (First Scenario of the Black Star Express set)",
+ "id": "wr-down-the-slot",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 68,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot.md",
+ "source": "Warp Rift 29 (The Spreading War pt.2, third entry) · PDF p. 19-20",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 In",
+  "o 160 60 Jump",
+  "h 12 60 145 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0
+ ],
+ "diagram": null,
+ "notes": "Four hidden ordnance contacts near entry. Jump point 20 cm inside far edge.",
+ "sourceRules": {
+  "Forces": "- Imperial: 12 bombers, 4 torpedo bombers, 4 fighters (all ordnance markers); 1 Sword class escort as a special communications vessel.\n- Renegade: 1 light cruiser (not launch capable); 5 Iconoclast escorts (one squadron).",
+  "Battlezone and set-up": "- Table set up as Armada page 136, random placement of features usually preferred. The Renegade force must traverse the length of the table, with attacks from all sides.\n- The Renegade fleet enters from a short table edge and must exit at the jump point, 20cm from the far short table edge.\n- The Sword escort may be set up anywhere on the table to start and must drift 10cm if not otherwise moved.\n- Imperial ordnance is placed near the Renegade entry point as four numbered contact markers (with a written note of which are real), within attack range of the Renegade force, and replaced with the correct ordnance markers after the Renegade force's first move.\n- No deployment diagram on the page.",
+  "First turn": "Not stated (Armada p.136 scenario referred to for set-up).",
+  "Special rules": "- Contact markers: visible markers (not behind a planet or other table feature) can be fired on by any Renegade ship in range.\n- Replacement ordnance: removed Imperial markers (lost or having completed attack missions) are replaced on the next Imperial turn, only in groups of 4 markers of the same ordnance type. Groups enter along any long table edge, from either side. No limit to attack craft available.\n- Communications ship: if the Sword is destroyed or forced off the table, no new Imperial ordnance arrives; ordnance already on the table may finish its attacks.\n- Special torpedoes (by common agreement): only one torpedo bomber attack per special torpedo type is recommended.\n- Scoring: normal victory points, plus 25 extra points for each Iconoclast (on top of the normal 30). Best played twice with sides swapped and scores added.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Normal victory points per ship plus 25 per Iconoclast. The Renegade objective is to get the Iconoclast transports across the table to the jump point. Scores from two games with sides swapped are added and compared.",
+  "Unclear text": "- First turn and game length are not given.\n- Whether the Renegade must exit with the Iconoclasts for them to score for the Renegade player is not stated; only the extra 25 points per destroyed Iconoclast is given.\n- Whether the Sword escort's drift is the standard Special Order rule for escorts without orders is not stated (\"as per rules\").\n- How many Armada p.136 set-up rules apply (entry edge, terrain) is left to that book.\n- Question for the owner: \"Iconoclast transport\" and \"Iconoclast escort\" appear to be the same ships."
+ },
+ "roster": "Imperial vs Renegade/Rebel",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "1148–49 · Swapped leg scoring and relay stations",
+  "1146 · trial jump and flights; review ledger",
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "400",
+ "manual": true,
+ "baseVP": "standard"
+}

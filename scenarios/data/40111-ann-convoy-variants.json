@@ -1,0 +1,49 @@
+{
+ "code": "40111",
+ "title": "Convoy Run Variants (with Eldar rules and variant convoy ships)",
+ "id": "ann-convoy-variants",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 207,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-convoy-variants.md",
+ "source": "BFG 2002 Annual; also Warp Storm · Annual printed p.68-69 (PDF p.70-71); Warp Storm part 1 PDF p.20-21",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 0 45 180 30 Convoy_entry",
+  "v 0 45 30 -",
+  "v 180 45 30 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "No printed diagram (Annual 68–69); XR14:443 reference only, not a confirmed 1999 deployment. No die bands inferred.",
+ "sourceRules": {
+  "Forces": "- Three alternative attacker tables for the Convoy Run scenario (BFG rulebook Scenario 6, p. 74), each rolled on a D6: The Cruiser Trap, The Wolf Packs, The Old Minefield (tables above).\n- The Cruiser Trap: convoy escort raised to 150 points per pair of transports (or 100 points per pair if the defender prefers).\n- Eldar attackers: may deploy light or heavy cruisers of the authors' \"approved\" list, such as the CL Lightning (140 points), instead of a capital ship up to 200 points. The Shadow Cruiser (210 points) is not allowed after playtesting.\n- Eldar defenders: Eldar Transport (speed 10/10/15, 1 battery front, holofield, no shields or turrets, \"higher price\" with no figure printed).\n- Variant freighters, replacing regular freighters one for one at the points cost shown: Armed Freighter (20), Escort Carrier (60), Q-ship (60).",
+  "Battlezone and set-up": "None printed. The scenario relies on Convoy Run (Scenario 6) of the rulebook. No diagram.",
+  "First turn": "None printed.",
+  "Special rules": "- The Old Minefield: orbital mine counters are replaced by D3+2 orbital mines when activated.\n- Armed Freighter counts as half a freighter in scenarios that involve freighters; round fractions down at the end of the game.\n- Escort Carrier does not count as a freighter for victory conditions; Reload Ordnance checks at -1 Ld.\n- Q-ship: hidden. The owner writes down which freighters are Q-ships. May be revealed at any time; revealed automatically if hit twice (two blast markers). The owner may hold back one turret when attacked by attack craft to avoid revealing it. Does not count as a freighter for victory conditions.\n- Eldar convoy victory: by percentage of transports exiting (see Victory conditions).\n- Eldar Planetary Assault: add +1 to all \"Total Assault Values\" needed when Eldar attack; each assault point is worth 300 points in Epic and 1500 points in Warhammer 40,000.",
+  "Game length and end": "None printed.",
+  "Victory conditions": "Eldar convoy (percentage of transports exiting): 75% or more, Eldar Convoy Win; 66% to 74%, Eldar Convoy Marginal Win; 50% to 65%, Attacker's Marginal Win; up to 49%, Attacker's Win.",
+  "Unclear text": "- The Eldar Transport has no points cost: \"higher price\" is printed with no number.\n- The Eldar Transport's hit points, armour, and the number of ships in a convoy are not given.\n- The Eldar Transport \"Speed of 10/10/15\" format is printed as in the Eldar speed notation; the exact meaning of the three numbers is not given (reading: Eldar speed, with the 15 being the high speed).\n- The Armed Freighter profile prints \"Escort/1\" in the Type/Hits column and 5+ armour; the Q-ship has no hidden stats beyond the table.\n- Where the Annual text says \"Eldar attackers\" in Planetary Assault, the full Planetary Assault victory table is not reproduced here.\n- The Eldar approved cruiser list is not printed; only the CL Lightning is named.\n- Whether the three attacker tables replace the rulebook's table or sit alongside it is not stated (reading: replace for the game).\n- Warp Storm reprint not compared against the Annual."
+ },
+ "roster": "any (extra Eldar rules)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "954: Annual solar variant, six free transports, 1 HP 5+ and inherited handling provisional."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "401",
+ "manual": true
+}

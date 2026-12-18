@@ -1,0 +1,53 @@
+{
+ "code": "50406",
+ "title": "Nest Raid",
+ "id": "wr-nest-raid",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 35,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-nest-raid.md",
+ "source": "Warp Rift 49 (June 2026) · PDF p. 37 (printed 37)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 I",
+  "b 0 100 180 20 II",
+  "c 90 60 7.5 -",
+  "o 90 60 Nest"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  15.0,
+  20.0
+ ],
+ "diagram": null,
+ "notes": "Nest is 15 cm across, not 15 cm in radius. Long edges are specified. The 180 × 120 background is only an example.",
+ "sourceRules": {
+  "Forces": "Any points level; 500-1250 recommended.",
+  "Battlezone and set-up": "- Celestial phenomena rolled by the standard method. A Psultoroth nest, a 15cm diameter circle, at the table centre. Table size not stated.\n- Fleets set up opposite each other along the long table edges, within 20cm of the edge.\n- Players roll off; the winner places first, then players alternate placing one ship at a time.",
+  "First turn": "Not stated separately; the roll-off in the First Turn heading decides who places first.",
+  "Special rules": "- Each player designates a capital ship as \"egg carrier\"; it cannot harvest eggs. It can hold any number of eggs; other ships hold one at a time. The carrier cannot pass eggs on; other ships can pass eggs to each other or to the carrier.\n- Passing an egg: ships within 10cm at the end of a movement phase, declared by the player.\n- Collecting eggs: at the end of a player's turn, any ship in base contact with or in the nest may take a Leadership test; success harvests an egg. Orks roll 3D6 and take the two lowest.\n- Egg held by the carrier at the end (including leaving the table by disengaging) counts in full; lost if the carrier is destroyed. Eggs on other ships count at half, if the ship survived or left the game.",
+  "Game length and end": "No more than 2.5 hours (real time). No turn limit is given.",
+  "Victory conditions": "- Winner is the player with the most eggs held by any ship at the end of the game.\n- Egg victory points: 200 per egg in the carrier, 100 per egg in other ships. All other victory points are scored as normal, so the loser of the game may still have more victory points overall.",
+  "Unclear text": "- Game length is a time limit only; no turn count and no rule for who wins on time is given.\n- \"Winner ... most eggs\" and \"egg victory points\" conflict in intent: the winner is decided by egg count (the carrier's and other ships' eggs counted equally), while the points weight carrier eggs double. Whether the egg points feed the overall VP total is stated only as \"all other victory points are awarded as normal\".\n- Table size and the nest's exact position are not stated beyond \"centre\".\n- \"Orks roll 3d6 and choose the two lowest\": reading: a Leadership test on 2D6 where the Ork player picks the lowest two of three dice.\n- Whether an egg carrier can be one capital ship per fleet (reading) is not stated for multiplayer.\n- How a ship that fails a Leadership test while in the nest differs from one in base contact is not stated; no limit on tests per turn is given.\n- Written for Remastered/standard BFG rules; XR check deferred."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "504",
+ "manual": true
+}

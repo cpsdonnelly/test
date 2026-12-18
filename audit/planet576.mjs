@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {compile} from '../scenarios/parts531.mjs'
+const read=p=>JSON.parse(fs.readFileSync(p)),maps=read('audit/blueprintMaps991.json').sheets,book=read('scenarios/codes.json').scenarios,q=read('audit/missionQueue984.json'),id='tv-bbgm-exterminatus',m=maps[id],row=q.find(r=>r.id===id);assert(!row.approved&&!m.approved)
+const r={...book[id],id,reviewOnly:true,approved:false,sheet:m.sheet,table:m.frame,map:m.drawing,illustrativeTable:true,source:m.pages,text:row.url,sides:{a:{points:null},d:{points:null,facing:'right'}},agreeEqual:true,order:{deploy:['d','a'],first:'choice'},turns:0,stated:[15,30,45,60],objectives:[],planet:{perExterminator:1000,perPatrol:500,perGrant:500,spend:.25,edge:'left',range:45,need:4},code_rules:['agreeOnEqualPoints','planetaryDefenceTable','prowReplacement','patrolTiming','patrolSpeedGaps','arrivalEdgeRoll','targetPriorityException','simultaneousEnding']};const c=compile(r),p=c.planet;let n=0;for(let x=0;x<=180;x++)for(let y=0;y<=120;y++){assert.equal(c.place('a',x,y),x>=165);assert.equal(c.place('d',x,y,'right'),x>=60&&x<=150&&y>=30&&y<=90);assert(!c.place('d',x,y,'left'));n++}
+for(let d=1;d<=6;d++){
+ for(const [v,t] of [[15,5],[20,5],[22,null],[25,4],[27,null],[30,3],[45,3]])assert.equal(p.patrol(v,d),t===null?null:d>=t)
+ for(const x of [0,44.99,45,45.01,59.9,60,90])for(let k=0;k<16;k++)assert.equal(p.activate({x,alive:!!(k&1),chosen:!!(k&2),critical:!!(k&4),prow:!!(k&8)},d),k===11&&x<=45&&d>=4)
+}
+for(let i=1;i<=3000;i++){const rolls=Array(1+Math.floor((i-1)/500)).fill(4);assert.deepEqual(p.budget(i,rolls),{grant:40*rolls.length,patrols:rolls.length,exterminators:1+Math.floor((i-1)/1000),optional:Math.floor(i/4)})}
+for(const [destroyed,allLost,disengaged,winner] of [[true,false,[],'a'],[false,true,[],'d'],[false,false,['d'],'a'],[false,false,['a'],'d'],[false,false,[],null],[true,true,[],'conflict']])assert.equal(p.result({destroyed,allLost,disengaged}),winner)
+fs.writeFileSync(`scenarios/data/${r.code}-${id}.json`,JSON.stringify(r,null,1)+'\n');console.log(n,'coordinates, 672 activation states, 3000 budgets')

@@ -1,0 +1,4 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+const a=await loadGame(['G','newGame','defaultBuild','buildPts','buildWhy','allowed236','restore1352','LISTS']);for(const i of [0,1]){
+a.newGame();Object.assign(a.G,{scen:'fan50202',atk:i,phase:'build'});const b=a.defaultBuild(i);assert.equal(a.buildPts(b),750);assert(!a.buildWhy(b),a.buildWhy(b));assert.deepEqual(Object.keys(a.LISTS).filter(k=>a.allowed236(i,k)),['kabal5']);assert(a.allowed236(1-i,'gothic'));assert(a.buildWhy({...b,list:'gothic'}));const l=[{list:'gothic'},{list:'incursion'}],d=l[1-i];a.restore1352(l);assert.equal(l[i].list,'kabal5');assert.equal(l[1-i],d);b.units.pop();l[i]=b;a.restore1352(l);assert.equal(l[i],b);assert.equal(a.defaultBuild(i).units.length,4)}console.log('both seats 750 legal, filters, cache and edits')

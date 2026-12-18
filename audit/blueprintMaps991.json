@@ -1,0 +1,4308 @@
+{
+ "date": "2026-12-14",
+ "basis": "**Review rule:** Every coordinate and size below not specified in the cited text is an illustration, including a working mat, side choices, facing and terrain. No measuring pixels. Grid sketches list each example as drawn: a/b area, r terrain (x,y,w,h); p/o marker (x,y); c ring (x,y,r); l/v line (x,y,length); h arrow (x1,y1,x2,y2). x right, y down, origin upper left; cm except sectors. BBGM appendix A–D and contact spacing are sketches only.",
+ "sheets": {
+  "wr-the-trap": {
+   "sheet": 1,
+   "approved": false,
+   "kind": "Entry study",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift42.pdf#page=38",
+   "pages": "PDF p. 38 (contents: page 37; printed page 38)",
+   "pageReview": "Warp Rift 42 • 38",
+   "legend": "",
+   "review": "Standard board only. Attacker shown left by choice. Defender entry grows along both long edges by 30 cm each turn after T1. No entry depth or defence spacing printed. Do not extend this timetable to smaller mats.",
+   "drawing": [
+    "180 × 120",
+    "90 + 90 cm",
+    "Attacker left by choice",
+    "Defender right T1, cumulative flank 30 / 60 / 90 by T2 / T3 / T4"
+   ],
+   "frame": null
+  },
+  "m09-siege": {
+   "sheet": 2,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2009.pdf#page=24",
+   "pages": "Magazine 9, printed p.22-23 (PDF p.24-25)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/m09-siege.png",
+     "state": "scale conflict",
+     "cm": [
+      60.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m05-cadian-line": {
+   "sheet": 3,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2005.pdf#page=16",
+   "pages": "Magazine 5, printed p.14-16 (PDF p.16-18)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/m05-cadian-line.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-tearing-flanks": {
+   "sheet": 4,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=55",
+   "pages": "printed p.53 (PDF p.55)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/nem-tearing-flanks.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      60.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "inv-breakthrough": {
+   "sheet": 5,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=6",
+   "pages": "printed p.4 (PDF p.6)",
+   "pageReview": "Invasion • 6",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Both strips are 20 cm deep. Top and bottom are an example: the first player picks a table edge. No 50 cm buffer printed. No exit interpretation drawn.",
+   "drawing": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-shattered-gate": {
+   "sheet": 6,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift47.pdf#page=27",
+   "pages": "PDF p. 27-28 (printed 27-28)",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-shattered-gate.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "m04-treasure-fleet": {
+   "sheet": 7,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2004.pdf#page=8",
+   "pages": "Magazine 4, printed p.6-7 (PDF p.8-9)",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/m04-treasure-fleet.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "tv-patrol-war": {
+   "sheet": 8,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=92",
+   "pages": "Tactica Voidis, printed p.91 (PDF p.92), scenario 55",
+   "pageReview": null,
+   "legend": "no scale / labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/tv-patrol-war-a.png",
+     "state": "no scale",
+     "cm": []
+    },
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/tv-patrol-war-b.png",
+     "state": "labels consistent",
+     "cm": [
+      90.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m13-murder": {
+   "sheet": 9,
+   "approved": false,
+   "kind": "Distance study",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2013.pdf#page=21",
+   "pages": "Magazine 13, printed p.19 (PDF p.21)",
+   "pageReview": null,
+   "legend": "",
+   "review": "Earlier west-edge illustration replaced by two distance tests. Neither 220 × 150 nor the attack edge is prescribed. Reference point on planet unresolved.",
+   "drawing": [
+    "Off table",
+    "Defenders ≤60 cm",
+    "Planet in centre",
+    "Raiders ≥90 cm",
+    "Attacker edge"
+   ],
+   "frame": null
+  },
+  "tp-a1-manna": {
+   "sheet": 10,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=4",
+   "pages": "PDF p.4",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a1-manna.png",
+     "state": "one label",
+     "cm": [
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-a3-space-power": {
+   "sheet": 11,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=6",
+   "pages": "PDF p.6",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a3-space-power.png",
+     "state": "one label",
+     "cm": [
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-a4-edge-of-warp": {
+   "sheet": 12,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=7",
+   "pages": "PDF p.7",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a4-edge-of-warp.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-a5-scavenger-hunt": {
+   "sheet": 13,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=8",
+   "pages": "PDF p.8",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a5-scavenger-hunt.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-ambush": {
+   "sheet": 14,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=58",
+   "pages": "printed p.56 (PDF p.58)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-ambush.png",
+     "state": "labels consistent",
+     "cm": [
+      60.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "adv-unexpected-encounter": {
+   "sheet": 15,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=7",
+   "pages": "PDF p.7",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/adv-unexpected-encounter.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "tp-b1-sink-bismark": {
+   "sheet": 16,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=10",
+   "pages": "PDF p.10",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b1-sink-bismark.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-b2-supply-run": {
+   "sheet": 17,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=11",
+   "pages": "PDF p.11",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b2-supply-run.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-b4-derelict-base": {
+   "sheet": 18,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=13",
+   "pages": "PDF p.13",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b4-derelict-base.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-b5-research-platform": {
+   "sheet": 19,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=14",
+   "pages": "PDF p.14",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b5-research-platform.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-b6-retrieve-salvage": {
+   "sheet": 20,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=15",
+   "pages": "PDF p.15",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b6-retrieve-salvage.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "adv-brace-for-impact": {
+   "sheet": 21,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=8",
+   "pages": "PDF p.8",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/adv-brace-for-impact.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-c1-protect-salvage": {
+   "sheet": 22,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=16",
+   "pages": "PDF p.16",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c1-protect-salvage.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-c4-neutron-star": {
+   "sheet": 23,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=19",
+   "pages": "PDF p.19",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c4-neutron-star.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-c5-shepard-moon": {
+   "sheet": 24,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=20",
+   "pages": "PDF p.20",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c5-shepard-moon.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-c6-hide-seek": {
+   "sheet": 25,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=21",
+   "pages": "PDF p.21",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c6-hide-seek.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-capture-hulk": {
+   "sheet": 26,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=57",
+   "pages": "printed p.55 (PDF p.57)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-capture-hulk.png",
+     "state": "labels consistent",
+     "cm": [
+      15.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "adv-capture-station": {
+   "sheet": 27,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=9",
+   "pages": "PDF p.9",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/adv-capture-station.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-darkening-technology-raid": {
+   "sheet": 28,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift25.pdf#page=11",
+   "pages": "PDF p. 11-12",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "257 · WR25 10–12 — Solo: the 60 cm is expressly from the planet EDGE (p12); light cruiser within 7 of battlecruiser, no nearer than 60 to planet. “Should” be midway toward chosen short edge: incompatible on the atlas centreline (45 from centre). No solo point chosen. Two players: start blip ON short edge instead; exit opposite short edge. Moon on either long-edge midpoint ray. | Earlier note (superseded where inconsistent): Moon shown north by choice. Halfway to the short edge gives 45 cm from centre, not 60 from the rim. No legal attacker point inferred.",
+   "drawing": [
+    "p 90 60 World",
+    "o 90 20 Moon"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "inv-defensive-ring": {
+   "sheet": 29,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=9",
+   "pages": "printed p.7 (PDF p.9)",
+   "pageReview": "Invasion • 9",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "North shown only as one choice. The defender limit is 30 cm from station; the attacker strip is 20 cm deep. Symbol is not a base.",
+   "drawing": [
+    "a 0 0 180 20 Attack",
+    "p 90 60 Station",
+    "c 90 60 30 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m04-evacuation": {
+   "sheet": 30,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2004.pdf#page=10",
+   "pages": "Magazine 4, printed p.8-9 (PDF p.10-11)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m04-evacuation.png",
+     "state": "scale conflict",
+     "cm": [
+      45.0,
+      45.0,
+      60.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-gunnery-practice": {
+   "sheet": 31,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=59",
+   "pages": "printed p.57 (PDF p.59)",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-gunnery-practice.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "wr-looting-hulk-race": {
+   "sheet": 32,
+   "approved": false,
+   "kind": "Distance study",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=18",
+   "pages": "PDF p. 18",
+   "pageReview": "Warp Rift 28 • 18",
+   "legend": "",
+   "review": "Two opposite directions only; the rule does not identify the nearest ship or centre as the 40 cm reference. No mat size assumed.",
+   "drawing": [
+    "Fleet I",
+    "40 cm",
+    "Hulk",
+    "40 cm",
+    "Fleet II"
+   ],
+   "frame": null
+  },
+  "wr-looting-hulk-perimeter": {
+   "sheet": 33,
+   "approved": false,
+   "kind": "Distance study",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=18",
+   "pages": "PDF 18–19",
+   "pageReview": "Warp Rift 28 • 18",
+   "legend": "",
+   "review": "257 · WR28 18–19 — Area 4: up to a quarter, not exactly a quarter, within 20 cm of hulk; at least one in contact boarding. Split the actual remainder equally across 1–3, evenly spaced, ≥60 from area 4. Attack in 5, ≥40 from area 4. No boundary invented. | Earlier note (superseded where inconsistent): Area 4 is the hulk. Distances only. Positions, shapes and sizes for areas 1, 2, 3 and 5 are missing. Do not infer a central hulk or circular deployment zones.",
+   "drawing": [
+    "4 • hulk",
+    "≤20 cm • small force",
+    "≥40 cm • area 5",
+    "≥60 cm • areas 1–3"
+   ],
+   "frame": null
+  },
+  "wr-minor-engagement": {
+   "sheet": 34,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift22.pdf#page=29",
+   "pages": "PDF p. 29",
+   "pageReview": null,
+   "legend": "no scale / no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-minor-engagement-a.png",
+     "state": "no scale",
+     "cm": []
+    },
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-minor-engagement-b.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "wr-nest-raid": {
+   "sheet": 35,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift49.pdf#page=37",
+   "pages": "PDF p. 37 (printed 37)",
+   "pageReview": "Nest Raid • 37",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Nest is 15 cm across, not 15 cm in radius. Long edges are specified. The 180 × 120 background is only an example.",
+   "drawing": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II",
+    "c 90 60 7.5 -",
+    "o 90 60 Nest"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m07-wolf-packs-raid": {
+   "sheet": 36,
+   "approved": false,
+   "kind": "Reference tree",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2007.pdf#page=21",
+   "pages": "Magazine 7, printed p.19-20 (PDF p.21-22)",
+   "pageReview": null,
+   "legend": "",
+   "review": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+   "drawing": [
+    "Blockade Run",
+    "Surprise Attack",
+    "Raiders • check edition",
+    "Convoy Run",
+    "Planetary Assault"
+   ],
+   "frame": null
+  },
+  "wr-planetary-disease": {
+   "sheet": 37,
+   "approved": false,
+   "kind": "Distance study",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift49.pdf#page=38",
+   "pages": "PDF p. 38 (printed 38)",
+   "pageReview": null,
+   "legend": "",
+   "review": "Removed the earlier assumed rim and centre. The 10 cm offset has no clear measurement point. Neither side has been assigned to the defender.",
+   "drawing": [
+    "Edge • 20 cm",
+    "Defender zone",
+    "10 cm   ?",
+    "Large planet"
+   ],
+   "frame": null
+  },
+  "tv-points-of-interest": {
+   "sheet": 38,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=75",
+   "pages": "Tactica Voidis, printed p.74 (PDF p.75), scenario 43",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-points-of-interest.png",
+     "state": "scale conflict",
+     "cm": [
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      15.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "inv-port-maw": {
+   "sheet": 39,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=10",
+   "pages": "printed p.8-9 (PDF p.10-11)",
+   "pageReview": "Invasion • 10",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "One example attacking edge. The station is roughly two feet square, drawn as 60 cm. No individual docking positions inferred.",
+   "drawing": [
+    "a 0 0 180 10 Attack",
+    "b 60 30 60 60 Port_Maw"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "privateer-s1-wolf-packs": {
+   "sheet": 40,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Magazine/Fanatic%20Magazine%2007%20Privateer.pdf#page=1",
+   "pages": "PDF 1–5",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "257 · Fanatic Magazine 7 Privateer 3 — Both 45 cm bands are Wolf Pack labels, NOT convoy lanes. Attacker contacts first, ≥30 apart, outside 30 cm edge margin; double only on overflow. Defender rolls short edge and marks one entry, clear of 45 cm from BOTH long edges (80 depth impossible). Whether bands additionally bind contacts remains open. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/privateer-s1-wolf-packs.png",
+     "state": "labels consistent",
+     "cm": [
+      45.0,
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "privateer-s2-tau-space-tau-trade": {
+   "sheet": 41,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Magazine/Fanatic%20Magazine%2007%20Privateer.pdf#page=5",
+   "pages": "PDF 5; shared rules pp1–3",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Sun left. Defenders ≥45 from long edges; opposing contacts ≥90 from sun edge.",
+   "drawing": [
+    "a 0 45 60 30 Defence",
+    "b 90 0 90 45 Contacts",
+    "b 90 75 90 45 Contacts"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m01-raiders": {
+   "sheet": 42,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf#page=30",
+   "pages": "Magazine 1, printed p.28-29 (PDF p.30-31)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Sun north. Place D3 fields per quarter. Hidden base is one of two planets.",
+   "drawing": [
+    "a 0 0 180 15 Hunt",
+    "b 0 45 180 75 -",
+    "v 90 0 120 -",
+    "l 0 60 180 -",
+    "p 50 83 I",
+    "p 130 83 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "nem-recon-force": {
+   "sheet": 43,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=54",
+   "pages": "printed p.52 (PDF p.54)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-recon-force.png",
+     "state": "one label",
+     "cm": [
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "inv-retrieval": {
+   "sheet": 44,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=8",
+   "pages": "printed p.6 (PDF p.8)",
+   "pageReview": "Invasion • 8",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "All six positions are my examples. Closest pair exceeds 20 cm; nearest edge is 25 cm. No identity assigned. Ships have a separate 50 cm enemy exclusion.",
+   "drawing": [
+    "o 35 35 ?",
+    "o 90 30 ?",
+    "o 135 45 ?",
+    "o 60 75 ?",
+    "o 110 90 ?",
+    "o 155 80 ?"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-scavengers-assemble": {
+   "sheet": 45,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift50.pdf#page=38",
+   "pages": "PDF p. 38 (printed 38)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-scavengers-assemble.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      60.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tv-star-fort-assault": {
+   "sheet": 46,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=84",
+   "pages": "Tactica Voidis, printed p.83 (PDF p.84), scenario 50",
+   "pageReview": null,
+   "legend": "labels consistent / labels consistent",
+   "review": "257 · Voidis 84 — One variant only: both players at same end (A left OR B right). High D6 chooses variant and flagship zone, parallel to long edge facing central fort; opponent opposite zone of SAME variant. Alternate placements. 60 cm spans zone 1 horizontally; 30 each depth. No measured gap or separate zone 2 width. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-star-fort-assault-deployment-a.png",
+     "state": "labels consistent",
+     "cm": [
+      60.0,
+      30.0,
+      30.0
+     ]
+    },
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-star-fort-assault-deployment-b.png",
+     "state": "labels consistent",
+     "cm": [
+      60.0,
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "adv-black-hole": {
+   "sheet": 47,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=10",
+   "pages": "PDF p.10",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/adv-black-hole.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "inv-chart": {
+   "sheet": 48,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=4",
+   "pages": "printed p.2 (PDF p.4)",
+   "pageReview": "Invasion • 4",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "257 · Invasion 4 — Prose centreline belt short-to-short, about 15 cm; offset inset remains conflicting. Defender opposite side from attacker, within 20 of a short edge (not necessarily left); keep ≥50 from enemy. High D6 places first then alternate. | Earlier note (superseded where inconsistent): Text puts the belt on the centreline, about 15 cm wide. Picture offsets it. Left edge shown as pictured, not compulsory. Apply 50 cm enemy separation after choosing positions.",
+   "drawing": [
+    "r 0 52.5 180 15 Asteroids",
+    "a 0 0 180 52.5 Attack",
+    "b 0 67.5 20 52.5 Def",
+    "h 24 90 125 90"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-the-corpse": {
+   "sheet": 49,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift49.pdf#page=39",
+   "pages": "PDF p. 39 (printed 39)",
+   "pageReview": "The Corpse • 39",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "The corpse has a 60 mm base. The unexplained large planet remains unresolved; its absence here does not remove the requirement.",
+   "drawing": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II",
+    "c 90 60 3 -",
+    "o 90 60 Corpse"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "adv-road-to-hell": {
+   "sheet": 50,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=6",
+   "pages": "PDF p.6",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/adv-road-to-hell.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      30.0,
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-titan-clash": {
+   "sheet": 51,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=56",
+   "pages": "printed p.54 (PDF p.56)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-titan-clash.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      60.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "adv-wrecks-o-plenty": {
+   "sheet": 52,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20advanced%20scenarios%20.pdf#page=11",
+   "pages": "PDF p.11",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/adv-wrecks-o-plenty.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-eisner-incident": {
+   "sheet": 53,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift43.pdf#page=57",
+   "pages": "PDF p. 57-58 (printed 57-58); the Event Horizon's special rules are on PDF p. 58",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "257 · WR43 57–58 — Ring widths ARE printed: 5 and 7 cm, offsets 15 and 25 respectively from planet rim. Which part of each ring is measured remains open. Stationary Event Horizon between planet and nearer ring; centre wording conflicts with low inset. High roll chooses corner, not explicitly attacker role. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-eisner-incident.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "dd-another-day": {
+   "sheet": 54,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=27",
+   "pages": "pdf p. 27-28",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "257 · Distant Darkness 27 — 180 × 120 cm Deep Space. Corsair entry edge at left; 60 guide to Ly’tan is not a strip width. Explicit rulebook Bait dependency, not just a resemblance. Rescue entry unresolved. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-another-day.png",
+     "state": "one label",
+     "cm": [
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-assassination": {
+   "sheet": 55,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift10.pdf#page=36",
+   "pages": "PDF p. 36-40 (printed 35-39)",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Only the assignment of sides is an example: roll the long edges. Defender non-targets, then attacker, then targets, then possible redeploy.",
+   "drawing": [
+    "a 0 0 180 15 Defenders",
+    "b 0 105 180 15 Attackers"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-barrage": {
+   "sheet": 56,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=22",
+   "pages": "pdf p. 22-23",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-barrage.png",
+     "state": "scale conflict",
+     "cm": [
+      150.0,
+      120.0,
+      10.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-battle-of-srinagar": {
+   "sheet": 57,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift48.pdf#page=27",
+   "pages": "PDF p. 27 (printed 27); the Campaign article on PDF p.28 is a separate entry (not catalogued here)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-battle-of-srinagar.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "inv-boarding-party": {
+   "sheet": 58,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=18",
+   "pages": "printed p.16-17 (PDF p.18-19)",
+   "pageReview": "Invasion • 18",
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Top and bottom are one example. The 30 cm deployment strips do not replace the separate 50 cm enemy exclusion. Fleet phase only.",
+   "drawing": [
+    "a 0 0 180 30 I",
+    "b 0 90 180 30 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-cat-and-mouse": {
+   "sheet": 59,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift15.pdf#page=31",
+   "pages": "PDF p. 31",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Diasporex central group within 10 cm of one another, >60 cm from patrol zone.",
+   "drawing": [
+    "p 90 60 Centre",
+    "v 180 0 120 Patrol"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-thousand-voices": {
+   "sheet": 60,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift09.pdf#page=31",
+   "pages": "PDF p. 31-33 (printed 30-32)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Black Ship on short edge. Four hidden contacts on long edges ≥45 cm away.",
+   "drawing": [
+    "o 0 60 Ship",
+    "l 45 0 135 -",
+    "l 45 120 135 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-contact": {
+   "sheet": 61,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift32.pdf#page=20",
+   "pages": "PDF p. 20 (printed 20)",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "257 · WR32 20 — 6 × 4 feet, six sectors. Left column top to bottom: 6 × 3 inch asteroids, Imego V, 5 × 4 inch gas. Right: clear, satellite with docked transports, clear. Solar flare. Within-sector marks illustrative only. Historical Ork approach is not mandatory entry. | Earlier note (superseded where inconsistent): Six sectors of Imego V. Solar flare present. Imperial defence.",
+   "drawing": [
+    "v 90 0 120 -",
+    "l 0 40 180 -",
+    "l 0 80 180 -",
+    "r 40 14 15.24 7.62 -",
+    "p 45 60 Planet",
+    "o 135 60 Moon",
+    "r 40 93 12.7 10.16 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-convoy-battle": {
+   "sheet": 62,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift19.pdf#page=29",
+   "pages": "PDF p. 29-30",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-convoy-battle.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0,
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-crossfire": {
+   "sheet": 63,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=24",
+   "pages": "pdf p. 24",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-crossfire.png",
+     "state": "scale conflict",
+     "cm": [
+      150.0,
+      60.0,
+      90.0,
+      40.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "inv-deadline": {
+   "sheet": 64,
+   "approved": false,
+   "kind": "Reference tree",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20Invasion.pdf#page=20",
+   "pages": "printed p.18-19 (PDF p.20-21)",
+   "pageReview": "Invasion • 20–21",
+   "legend": "",
+   "review": "Withheld old example entry edge, planet coordinate and 25 cm circle. The BFG section on PDF 21 refers to rulebook p76, scenario seven. Do not borrow the ground deployment from PDF 20.",
+   "drawing": [
+    "Defender zone → planet",
+    "Planet → Macro Cannon",
+    "Other terrain → alternate",
+    "Table → scenario 7, p76"
+   ],
+   "frame": null
+  },
+  "wr-death-and-glory-2-rear-guard": {
+   "sheet": 65,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=27",
+   "pages": "PDF p. 27",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "257 · WR28 27 — Opposite long edges by creator #1085620, NOT proposed and NOT printed. Edge only; no depth, size, facing, deployment order or terrain supplied. Retreat via any edge is an objective, not placement. | Earlier note (superseded where inconsistent): No deployment printed. Proposed opposite long edges per standing table policy.",
+   "drawing": [
+    "l 0 0 180 I",
+    "l 0 120 180 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-death-and-glory": {
+   "sheet": 66,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=26",
+   "pages": "PDF p. 26",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Renegades choose either or both corners. Imperial 40 × 20 central box.",
+   "drawing": [
+    "a 0 0 20 20 I",
+    "a 160 0 20 20 II",
+    "b 70 100 40 20 Navy"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-diversions": {
+   "sheet": 67,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift34.pdf#page=46",
+   "pages": "PDF p. 46 (printed not checked)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Place six explosion templates ≥5 cm apart, ≥10 cm from ships. Crowe enters here.",
+   "drawing": [
+    "p 90 60 Metis",
+    "h 90 120 90 79"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-down-the-slot": {
+   "sheet": 68,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf#page=19",
+   "pages": "PDF p. 19-20",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Four hidden ordnance contacts near entry. Jump point 20 cm inside far edge.",
+   "drawing": [
+    "v 0 0 120 In",
+    "o 160 60 Jump",
+    "h 12 60 145 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-down-the-slot-2-wrecking-yard": {
+   "sheet": 69,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf#page=20",
+   "pages": "PDF p. 20-21",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Gauntlet terrain; jump point 20 cm inside far edge.",
+   "drawing": [
+    "v 0 0 120 In",
+    "o 160 60 Jump",
+    "h 12 60 145 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-eliarenaths-gift": {
+   "sheet": 70,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift11.pdf#page=30",
+   "pages": "PDF p. 30-32",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Contacts ≥40 cm from Gift and ≥50 cm apart. Rock density rises to right.",
+   "drawing": [
+    "a 0 30 30 60 Navy",
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "p 60 60 Gift"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m08-execution-hour": {
+   "sheet": 71,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2008.pdf#page=23",
+   "pages": "Magazine 8, printed p.21-23 (PDF p.23-25)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m08-execution-hour.png",
+     "state": "labels consistent",
+     "cm": [
+      45.0,
+      75.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-fall-of-arcianr": {
+   "sheet": 72,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift20.pdf#page=25",
+   "pages": "PDF p. 25-26",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-fall-of-arcianr.png",
+     "state": "scale conflict",
+     "cm": [
+      120.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-falling-down": {
+   "sheet": 73,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift24.pdf#page=32",
+   "pages": "PDF p. 32-33",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Ambush after convoy passes the 30 cm field. Illustrative course only.",
+   "drawing": [
+    "p 90 77 World",
+    "r 75 36 30 12 Belt",
+    "h 25 56 150 56"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-fannons-patrol": {
+   "sheet": 74,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift21.pdf#page=24",
+   "pages": "PDF p. 24",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "The old planet centre at (20,20) assumed a radius. Replaced with a corner cue only. The field diagram reads 25 cm apart as clear gaps; check before use.",
+   "drawing": [
+    "r 30 105 25 15 I",
+    "r 80 105 25 15 II",
+    "r 130 105 25 15 III",
+    "v 0 0 120 Start",
+    "o 5 5 ?"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-mobeel-narrows": {
+   "sheet": 75,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift05.pdf#page=26",
+   "pages": "PDF p. 26-30 (printed 25-29)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-mobeel-narrows.png",
+     "state": "labels consistent",
+     "cm": [
+      15.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-hunter-cadre": {
+   "sheet": 76,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=26",
+   "pages": "pdf p. 26",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-hunter-cadre.png",
+     "state": "labels consistent",
+     "cm": [
+      40.0,
+      40.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-hunter-prey": {
+   "sheet": 77,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=18",
+   "pages": "pdf p. 18-19",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-hunter-prey.png",
+     "state": "scale conflict",
+     "cm": [
+      20.0,
+      20.0,
+      40.0,
+      40.0,
+      40.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-kravertus": {
+   "sheet": 78,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=48",
+   "pages": "printed p.46-47 (PDF p.48-49)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-kravertus.png",
+     "state": "labels consistent",
+     "cm": [
+      60.0,
+      120.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-into-darkness": {
+   "sheet": 79,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=29",
+   "pages": "pdf p. 29",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-into-darkness.png",
+     "state": "scale conflict",
+     "cm": [
+      40.0,
+      60.0,
+      60.0,
+      100.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-light-and-darkness": {
+   "sheet": 80,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=20",
+   "pages": "pdf p. 20",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-light-and-darkness.png",
+     "state": "scale conflict",
+     "cm": [
+      60.0,
+      60.0,
+      30.0,
+      20.0,
+      90.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-ork-twin-raids-1": {
+   "sheet": 81,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf#page=26",
+   "pages": "PDF p. 26-27",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Planet only. Orks begin 30 cm in from far short edge.",
+   "drawing": [
+    "v 30 0 120 Orks",
+    "p 142 60 World",
+    "o 110 60 Port"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-ork-twin-raids-2": {
+   "sheet": 82,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf#page=27",
+   "pages": "PDF p. 27",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Surprise Attack variant. Imperial fleet enters from one short edge on turn 1.",
+   "drawing": [
+    "v 0 0 120 Navy",
+    "p 110 60 Base"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-pirate-hulks-scenario-2": {
+   "sheet": 83,
+   "approved": false,
+   "kind": "Distance study",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=19",
+   "pages": "PDF p. 19",
+   "pageReview": null,
+   "legend": "",
+   "review": "Two bases shown as an example, not the maximum. Relative spacing only; neither bearing nor table size is fixed.",
+   "drawing": [
+    "Hulk I",
+    "60 cm",
+    "Hulk II"
+   ],
+   "frame": null
+  },
+  "fo69-planet-fall": {
+   "sheet": 84,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/69pf%20Scenario%20Planet%20Fall.pdf#page=1",
+   "pages": "Fanatic Online file 69pf, PDF p.1-2",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "4 ft square. Dust ≥30 cm from planet. Scatter for first-turn entry.",
+   "drawing": [
+    "c 60 60 25 -",
+    "p 60 60 Medusa",
+    "r 6 9 10 10 -"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "wr-planetary-assault-spreading-war": {
+   "sheet": 85,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf#page=21",
+   "pages": "PDF p. 21-22",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Planet table. Start within 20 cm of rim; choose either short entry for Navy.",
+   "drawing": [
+    "p 90 60 World",
+    "c 90 60 30 -",
+    "v 0 0 120 In",
+    "v 180 0 120 In"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m07-rath-last-stand": {
+   "sheet": 86,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2007.pdf#page=8",
+   "pages": "Magazine 7, printed p.6-9 (PDF p.8-11)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Circe 40 cm in. Merge both rings 10 cm off rim. Three moon positions illustrative.",
+   "drawing": [
+    "a 0 0 90 120 Navy",
+    "p 40 60 Circe",
+    "v 180 0 120 Hive"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "fo26-reunion-at-daemon-run": {
+   "sheet": 87,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/26radr%20Scenario%20Reunion%20at%20Daemon%20run.pdf#page=1",
+   "pages": "Fanatic Online file 26radr, PDF p.1-2",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Sun left. Knights add an asteroid field in their half after Chaos sets up.",
+   "drawing": [
+    "a 0 0 30 120 Chaos",
+    "b 150 0 30 120 Knights",
+    "r 120 40 18 14 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "fm01-assault-on-prayen": {
+   "sheet": 88,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Magazine/Fanatic%20Magazine%2001%20Damocles%20Gulf%20Crusade.pdf#page=3",
+   "pages": "Fanatic Magazine 1, PDF p.3-4",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/fm01-assault-on-prayen.png",
+     "state": "one label",
+     "cm": [
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m19-cruiser-crash-hydrass": {
+   "sheet": 89,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2019.pdf#page=12",
+   "pages": "Magazine 19, printed p.10-11 (PDF p.12-13)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Cruiser Clash. Outer reaches, D3 maximum phenomena. No planets.",
+   "drawing": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "fm01-pursuit-at-resvar-six": {
+   "sheet": 90,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Magazine/Fanatic%20Magazine%2001%20Damocles%20Gulf%20Crusade.pdf#page=1",
+   "pages": "Fanatic Magazine 1, PDF p.1-2",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/fm01-pursuit-at-resvar-six.png",
+     "state": "one label",
+     "cm": [
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m19-evacuation-sylkell": {
+   "sheet": 91,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2019.pdf#page=14",
+   "pages": "Magazine 19, printed p.12-13 (PDF p.14-15)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Planetary Assault. Dock inside defender zone. Merchant transports over world.",
+   "drawing": [
+    "v 0 0 120 In",
+    "p 145 60 Planet",
+    "p 152 42 Dock"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-siege-fularis": {
+   "sheet": 92,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift05.pdf#page=33",
+   "pages": "PDF p. 33-35 (printed 32-34)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Attacker within 15 cm of farthest edge. Patrol and planet forces share one cap.",
+   "drawing": [
+    "p 65 60 Planet",
+    "c 65 60 60 -",
+    "b 165 0 15 120 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-silent-strike": {
+   "sheet": 93,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=25",
+   "pages": "pdf p. 25",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-silent-strike.png",
+     "state": "scale conflict",
+     "cm": [
+      20.0,
+      30.0,
+      80.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "pk-space-hulk-convoy": {
+   "sheet": 94,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Planet%20Killer%20-%2001.pdf#page=50",
+   "pages": "pdf p. 50-52 (printed 48-50)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/pk-space-hulk-convoy.png",
+     "state": "scale conflict",
+     "cm": [
+      45.0,
+      30.0,
+      45.0,
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-space-wolf-wolf-hunt": {
+   "sheet": 95,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift13.pdf#page=36",
+   "pages": "PDF p. 36-37",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-space-wolf-wolf-hunt.png",
+     "state": "labels consistent",
+     "cm": [
+      45.0,
+      45.0,
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-space-wolf-hunter-hunted": {
+   "sheet": 96,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift13.pdf#page=38",
+   "pages": "PDF p. 38-39",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-space-wolf-hunter-hunted.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      10.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-stolen-goods": {
+   "sheet": 97,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Main.pdf#page=21",
+   "pages": "pdf p. 21",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-stolen-goods.png",
+     "state": "scale conflict",
+     "cm": [
+      20.0,
+      20.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "fo27-surprise-at-lachlon-ii": {
+   "sheet": 98,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/27salii%20Scenario%20Suprise%20at%20Lachlon%20II.pdf#page=1",
+   "pages": "Fanatic Online file 27salii, PDF p.1-3",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "180 × 120 minimum. Sun south. Moons SW by dice, station halfway between.",
+   "drawing": [
+    "a 0 0 90 15 Chaos",
+    "b 0 105 90 15 Navy",
+    "r 0 15 20 48 Belt",
+    "p 169 11 World",
+    "o 140 22 -",
+    "o 143 52 -",
+    "p 141 37 Port"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-take-the-stations": {
+   "sheet": 99,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift29.pdf#page=23",
+   "pages": "PDF p. 23-24",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Planet 60 from two edges. Stations 15 off rim and by second belt. Curves indicative.",
+   "drawing": [
+    "p 60 60 World",
+    "r 90 0 25 11 I",
+    "r 120 106 35 14 II",
+    "o 85 60 Port",
+    "o 117 102 Dock",
+    "v 0 0 120 Raid",
+    "v 180 0 120 Navy"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "ws-callavell": {
+   "sheet": 100,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Warp%20Storm%20%28part%201%20of%202%29.pdf#page=14",
+   "pages": "part 1 p. 12-14 (PDF 14-16)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Perspective source. Positions approximate. Fastest divisions first.",
+   "drawing": [
+    "p 55 22 World",
+    "o 40 54 Moon",
+    "r 105 15 24 15 Gas",
+    "r 25 94 25 15 Gas",
+    "r 90 63 14 12 -",
+    "r 112 84 35 22 Belt"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m12-numitor": {
+   "sheet": 101,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2012.pdf#page=14",
+   "pages": "Magazine 12, printed p.12-17 (PDF p.14-19)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m12-numitor.png",
+     "state": "labels consistent",
+     "cm": [
+      40.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m13-cold-passage": {
+   "sheet": 102,
+   "approved": false,
+   "kind": "Original scan",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2013.pdf#page=15",
+   "pages": "Magazine 13 • PDF 14–15 setup, 16 Invincible profile, 17 continuation",
+   "pageReview": "Magazine 13 • 15",
+   "legend": "",
+   "review": "PDF 15 shows Imperial battleships near 49% across and Chaos near 70%, not 33% and 85% as transcribed. These are visual estimates, not rules. Text measures 5 and 50 cm from edges. No position assigned to Faithful by distance.",
+   "drawing": [
+    "Replaces estimated percentages with page image."
+   ],
+   "frame": null
+  },
+  "m10-macragge": {
+   "sheet": 103,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2010.pdf#page=8",
+   "pages": "Magazine 10, printed p.6-9 (PDF p.8-11)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m10-macragge.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      60.0,
+      45.0,
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-engagement-at-norduun": {
+   "sheet": 104,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift44.pdf#page=15",
+   "pages": "PDF p. 15-17 (printed 15-17)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-engagement-at-norduun.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      30.0,
+      15.0,
+      60.0,
+      30.0,
+      45.0,
+      60.0,
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-great-armada": {
+   "sheet": 105,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=50",
+   "pages": "printed p.48-49 (PDF p.50-51)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-great-armada.png",
+     "state": "labels consistent",
+     "cm": [
+      80.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-fall-of-hyra": {
+   "sheet": 106,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift45.pdf#page=40",
+   "pages": "PDF p. 40-41 (scenario); pre-made fleet lists PDF p. 38; the event article PDF p. 33-36",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-fall-of-hyra.png",
+     "state": "scale conflict",
+     "cm": [
+      25.0,
+      25.0,
+      70.0,
+      10.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "fo34-fate-of-the-abhorrence": {
+   "sheet": 107,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/34fota%20Scenario%20the%20Fate%20of%20the%20Abhorrence.pdf#page=1",
+   "pages": "Fanatic Online file 34fota, PDF p.1-2",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Low orbit. Relief may enter any of the other three edges on turn 5.",
+   "drawing": [
+    "a 0 0 180 8 Planet",
+    "v 0 12 105 T5",
+    "v 180 12 105 T5",
+    "l 0 120 180 Abhorrence"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-hammer-needs-anvil": {
+   "sheet": 108,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift34.pdf#page=45",
+   "pages": "PDF p. 45 (printed not checked)",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Head-on interception is a reading. Lart’s whereabouts stay secret.",
+   "drawing": [
+    "v 0 0 120 I",
+    "v 180 0 120 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "nem-longest-travel": {
+   "sheet": 109,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=52",
+   "pages": "printed p.50-51 (PDF p.52-53)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-longest-travel.png",
+     "state": "labels consistent",
+     "cm": [
+      45.0,
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "fo28-port-maw-blockade": {
+   "sheet": 110,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/28pmb%20Scenario%20the%20Port%20Maw%20Blockade.pdf#page=1",
+   "pages": "Fanatic Online file 28pmb, PDF p.1-3",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/fo28-port-maw-blockade.png",
+     "state": "scale conflict",
+     "cm": [
+      15.0,
+      60.0,
+      15.0,
+      75.0,
+      30.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-solar-collectors": {
+   "sheet": 111,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift15.pdf#page=32",
+   "pages": "PDF p. 32",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Sun north. Collector strip nested in the first 10 cm.",
+   "drawing": [
+    "a 0 0 180 20 I",
+    "b 0 100 180 20 II",
+    "l 0 10 180 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "ws-torpedo-run": {
+   "sheet": 112,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Warp%20Storm%20%28part%202%20of%202%29.pdf#page=58",
+   "pages": "part 2 p. 58-59 (PDF 58-59)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/ws-torpedo-run.png",
+     "state": "labels consistent",
+     "cm": [
+      45.0,
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-unknown-weapons": {
+   "sheet": 113,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift20.pdf#page=27",
+   "pages": "PDF p. 27",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-unknown-weapons.png",
+     "state": "labels consistent",
+     "cm": [
+      50.0,
+      50.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-who-goes-there": {
+   "sheet": 114,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift14.pdf#page=29",
+   "pages": "PDF p. 29-30",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-who-goes-there.png",
+     "state": "scale conflict",
+     "cm": [
+      80.0,
+      60.0,
+      180.0,
+      120.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-solblade-kill-the-hive": {
+   "sheet": 115,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift41.pdf#page=17",
+   "pages": "PDF p. 17 (printed 17)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-solblade-kill-the-hive.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-solblade-ahbtospars-folly": {
+   "sheet": 116,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift42.pdf#page=10",
+   "pages": "PDF p. 10 (printed 10)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-ahbtospars-folly.png",
+     "state": "scale conflict",
+     "cm": [
+      90.0,
+      45.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m06-ahriman": {
+   "sheet": 117,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2006.pdf#page=21",
+   "pages": "Magazine 6, printed p.19-21 (PDF p.21-23)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m06-ahriman.png",
+     "state": "one label",
+     "cm": [
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m08-antioc-1": {
+   "sheet": 118,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2008.pdf#page=6",
+   "pages": "Magazine 8, printed p.4 (PDF p.6)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Surprise Attack backdrop. At least one planet in the Mercurial Zone.",
+   "drawing": [
+    "a 30 30 120 60 -",
+    "p 90 60 World"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m08-antioc-2": {
+   "sheet": 119,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2008.pdf#page=7",
+   "pages": "Magazine 8, printed p.5-6 (PDF p.7-8)",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m08-antioc-2.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "m08-antioc-3": {
+   "sheet": 120,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2008.pdf#page=9",
+   "pages": "Magazine 8, printed p.7-8 (PDF p.9-10)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Defender places first. One possible orientation; attacker touches the far short edge.",
+   "drawing": [
+    "a 0 0 30 120 Def",
+    "v 180 0 120 Attack"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m08-antioc-4": {
+   "sheet": 121,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2008.pdf#page=10",
+   "pages": "Magazine 8, printed p.8-9 (PDF p.10-11)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Roll the first division. Contact marker within 30 cm of each short edge.",
+   "drawing": [
+    "a 0 0 30 120 I",
+    "b 150 0 30 120 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-solblade-asteroids": {
+   "sheet": 122,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift41.pdf#page=18",
+   "pages": "PDF p. 18 (printed 18)",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-asteroids.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "m18-elaysion-battle-1-reconnaissance": {
+   "sheet": 123,
+   "approved": false,
+   "kind": "Sector",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2018.pdf#page=6",
+   "pages": "Magazine 18, printed p.6-7 (PDF p.6-7)",
+   "pageReview": null,
+   "legend": "sector • not to scale",
+   "review": "Reconnaissance • sector lanes only, not a tactical map. Use Antioc 1.",
+   "drawing": [
+    "sector"
+   ],
+   "frame": null
+  },
+  "m16-crown-belt": {
+   "sheet": 124,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2016.pdf#page=23",
+   "pages": "Magazine 16, printed p.21-22 (PDF p.23-24)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-crown-belt.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      15.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m16-bairsten-prime": {
+   "sheet": 125,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2016.pdf#page=25",
+   "pages": "Magazine 16, printed p.23-25 (PDF p.25-27)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-bairsten-prime.png",
+     "state": "scale conflict",
+     "cm": [
+      150.0,
+      15.0,
+      30.0,
+      30.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m18-elaysion-battle-2-evacuation": {
+   "sheet": 126,
+   "approved": false,
+   "kind": "Sector",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2018.pdf#page=8",
+   "pages": "Magazine 18, printed p.8-9 (PDF p.8-9)",
+   "pageReview": null,
+   "legend": "sector • not to scale",
+   "review": "Evacuation • control overlay, not movement orders. Refer to Magazine 4.",
+   "drawing": [
+    "sector"
+   ],
+   "frame": null
+  },
+  "m16-laurentix": {
+   "sheet": 127,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2016.pdf#page=28",
+   "pages": "Magazine 16, printed p.26-28 (PDF p.28-30)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Planetary Assault. Contact divisions at long edges within 15 cm of planet side.",
+   "drawing": [
+    "v 0 0 120 In",
+    "p 145 60 Planet",
+    "l 165 0 15 -",
+    "l 165 120 15 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m18-elaysion-battle-3-centris": {
+   "sheet": 128,
+   "approved": false,
+   "kind": "Sector",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2018.pdf#page=10",
+   "pages": "Magazine 18, printed p.10 (PDF p.10)",
+   "pageReview": null,
+   "legend": "sector • not to scale",
+   "review": "Centris • control overlay. Raid or suggested Cruiser Clash, not a fixed board.",
+   "drawing": [
+    "sector"
+   ],
+   "frame": null
+  },
+  "m16-belis-corona-battle": {
+   "sheet": 129,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2016.pdf#page=31",
+   "pages": "PDF 31–33; Chaos Space Hulk profile PDF 34",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m16-belis-corona-battle.png",
+     "state": "scale conflict",
+     "cm": [
+      60.0,
+      30.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "fo53-battle-over-kotol": {
+   "sheet": 130,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Fanatic_Online/53bok%20Campaign%20Battle%20over%20Kotol.pdf#page=1",
+   "pages": "Fanatic Online file 53bok, PDF p.1-5",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Five encounters. Example B1: leave 30 cm at flanks; defenders disperse 15 cm.",
+   "drawing": [
+    "a 30 0 120 30 Defenders",
+    "b 30 90 120 30 Attackers"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m13-cerberus-1-into-the-nebula": {
+   "sheet": 131,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2013.pdf#page=29",
+   "pages": "Magazine 13, printed p.28-30 (PDF p.29-33)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Blockade Run with nebula off Ork edge. Venturer restricts slow neighbours.",
+   "drawing": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m14-cerberus-2-warp-space": {
+   "sheet": 132,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2014.pdf#page=22",
+   "pages": "Magazine 14, printed p.20-22 (PDF p.22-24)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-cerberus-2-warp-space.png",
+     "state": "labels consistent",
+     "cm": [
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m14-cerberus-3-hold-the-line": {
+   "sheet": 133,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2014.pdf#page=25",
+   "pages": "Magazine 14, printed p.23-26 (PDF p.25-28)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-cerberus-3-hold-the-line.png",
+     "state": "one label",
+     "cm": [
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "m14-cerberus-4-apotheosis": {
+   "sheet": 134,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2014.pdf#page=29",
+   "pages": "Magazine 14, printed p.27-31 (PDF p.29-33)",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-cerberus-4-apotheosis.png",
+     "state": "labels consistent",
+     "cm": [
+      100.0,
+      100.0,
+      100.0,
+      100.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "dd-ch1-m8": {
+   "sheet": 135,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=30",
+   "pages": "pdf p. 30-33",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Roll the Fleet Engagement matrix after choosing formations. A shown only.",
+   "drawing": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m5": {
+   "sheet": 136,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=19",
+   "pages": "pdf p. 19-21",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Sample dust tail. Comet well 5 cm. Contact in well and tail.",
+   "drawing": [
+    "v 0 0 120 Marauder",
+    "v 180 0 120 Fleet",
+    "c 90 60 5 -",
+    "r 90 56 14 8 -",
+    "o 90 60 Comet"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch2-rising": {
+   "sheet": 137,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=28",
+   "pages": "pdf p. 28-32",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Bait arrangement. Random rift within a 45 cm strip. Four distributed clouds.",
+   "drawing": [
+    "a 0 0 45 120 Rift_zone",
+    "o 90 60 Bait",
+    "h 92 60 120 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m4": {
+   "sheet": 138,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=17",
+   "pages": "pdf p. 17-18",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Necrons cluster within 10 cm on an edge. Ry’zon enters turn 2.",
+   "drawing": [
+    "r 20 15 20 20 Rocks",
+    "p 60 60 Convoy",
+    "v 120 52 10 -"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch2-spirit": {
+   "sheet": 139,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=22",
+   "pages": "pdf p. 22-27",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "D3 + 2 fields per quarter. Two Onslaught squadrons within 30 cm of station.",
+   "drawing": [
+    "v 60 0 120 -",
+    "l 0 60 120 -",
+    "p 60 60 Port",
+    "c 60 60 30 -"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch1-m9": {
+   "sheet": 140,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=34",
+   "pages": "pdf p. 34-37",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Cruiser Clash plus corner asteroid zone for Distant Darkness.",
+   "drawing": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72",
+    "r 0 0 30 20 Rocks"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-sub9": {
+   "sheet": 141,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=38",
+   "pages": "pdf p. 38-39",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Square table. Designate opposite edge explicitly; “short” is ambiguous.",
+   "drawing": [
+    "r 0 0 10 120 -",
+    "o 90 60 Shuttle",
+    "h 85 60 14 60"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch2-claw": {
+   "sheet": 142,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=6",
+   "pages": "pdf p. 6-9",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Station 10 cm in. Tau at centre and corners. Tyranids opposite.",
+   "drawing": [
+    "a 0 0 15 15 I",
+    "a 0 105 15 15 II",
+    "p 10 60 Port",
+    "o 60 60 Tau",
+    "b 105 0 15 120 Hive"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch1-m1": {
+   "sheet": 143,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=6",
+   "pages": "pdf p. 6-7",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Illustrative parallel course. Lar’shi chain separated by 25 cm then 30 cm.",
+   "drawing": [
+    "p 24 22 Planet",
+    "o 60 60 Tau",
+    "c 60 60 20 -",
+    "o 60 90 I",
+    "o 35 90 II",
+    "o 5 90 M"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch2-ever": {
+   "sheet": 144,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=42",
+   "pages": "pdf p. 42-51",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Random Tyranids 15–45 cm from Tau vessels, not box centre. ≥15 cm apart.",
+   "drawing": [
+    "a 75 50 30 20 Tau",
+    "v 0 50 20 In",
+    "v 180 50 20 In"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m7": {
+   "sheet": 145,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=29",
+   "pages": "pdf p. 29",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Tau wing faces right. Choose sunward long edge. Necrons stay ≥80 cm away.",
+   "drawing": [
+    "l 0 0 180 Necron_entry",
+    "o 60 60 Wing",
+    "h 62 60 84 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-sub7": {
+   "sheet": 146,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=26",
+   "pages": "pdf p. 26-28",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Merchant touches opposite edge; shuttle starts 30 cm away.",
+   "drawing": [
+    "r 0 0 10 120 -",
+    "o 120 60 Ship",
+    "o 90 60 Shuttle",
+    "h 85 60 14 60"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch2-abandon": {
+   "sheet": 147,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=33",
+   "pages": "pdf p. 33-41",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Fleet Engagement A. Tau take white. Kraken arrive left on Tyranid turn 2.",
+   "drawing": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m6": {
+   "sheet": 148,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=22",
+   "pages": "pdf p. 22-25",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Planet 20 cm in. Dock 10 cm farther. Protectors face the far edge.",
+   "drawing": [
+    "p 20 60 World",
+    "o 30 60 Dock",
+    "c 30 60 20 -",
+    "h 50 60 73 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m10": {
+   "sheet": 149,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=40",
+   "pages": "pdf p. 40-43",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Tau ships 20–40 cm from Ly’tan. Heroes from astern after Ly’tan moves.",
+   "drawing": [
+    "p 90 60 Ly’tan",
+    "c 90 60 20 -",
+    "c 90 60 40 -",
+    "v 0 0 120 Heroes",
+    "h 100 60 118 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m3": {
+   "sheet": 150,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=12",
+   "pages": "pdf p. 12-16",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Two orbitals must see the dockyard in the well. Mantis chooses any edge.",
+   "drawing": [
+    "p 60 60 World",
+    "o 40 60 Dock",
+    "o 57 40 I",
+    "o 57 80 II"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch2-nightmares": {
+   "sheet": 151,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=15",
+   "pages": "pdf p. 15-21",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Hive box bounded 60/80 from short edges. Triangle at right; chase line schematic.",
+   "drawing": [
+    "p 30 30 Planet",
+    "r 55 40 20 10 Rocks",
+    "b 60 30 40 60 Hive",
+    "o 150 60 Tau",
+    "o 43 34 Eldar"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "dd-ch1-m2": {
+   "sheet": 152,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20I%20-%20the%20Art%20of%20Command.pdf#page=8",
+   "pages": "pdf p. 8-11",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "Example quarter. Ring 5 cm thick at 25 cm; fleet outside it. Necrons enter mid-edge.",
+   "drawing": [
+    "p 40 40 Planet",
+    "c 40 40 25 -",
+    "c 40 40 30 -",
+    "o 62 62 Tau",
+    "h 0 60 18 60"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "dd-ch2-supply": {
+   "sheet": 153,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Project_Distant_Darkness/Project%20Distant%20Darkness%20Chapter%20II%20-%20Distant%20Sun.pdf#page=10",
+   "pages": "pdf p. 10-14",
+   "pageReview": null,
+   "legend": "source frame • 120 × 120 cm",
+   "review": "90 × 30 field. Hunters in free strip. Convoy 10–30 cm deep, 20–30 from field.",
+   "drawing": [
+    "r 0 0 90 30 Asteroids",
+    "a 90 0 30 30 Hunt",
+    "b 110 10 10 20 -"
+   ],
+   "frame": [
+    120,
+    120
+   ]
+  },
+  "m01-corribra-1": {
+   "sheet": 154,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf#page=40",
+   "pages": "Magazine 1, printed p.38-39 (PDF p.40-41)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Blockade Run • Imperial ships run the line; use XR thirds.",
+   "drawing": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m01-corribra-2": {
+   "sheet": 155,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf#page=41",
+   "pages": "Magazine 1, printed p.39 (PDF p.41)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Cruiser Clash • Orks set up their whole fleet first.",
+   "drawing": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m01-corribra-3": {
+   "sheet": 156,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf#page=42",
+   "pages": "Magazine 1, printed p.40 (PDF p.42)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Thebes faces away from Orks. 60 cm minimum is a reading; Navy turn 1.",
+   "drawing": [
+    "v 0 0 120 Orks",
+    "v 180 0 120 Navy",
+    "p 90 60 Thebes",
+    "h 90 60 114 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m01-corribra-4": {
+   "sheet": 157,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf#page=42",
+   "pages": "Magazine 1, printed p.40-41 (PDF p.42-43)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Imperial edge shown south. Minimum field 30 × 15; hidden ship appears on approach.",
+   "drawing": [
+    "b 0 90 180 30 Navy",
+    "r 75 52.5 30 15 Rocks",
+    "c 90 60 15 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "nem-death-governor": {
+   "sheet": 158,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=42",
+   "pages": "printed p.40 (PDF p.42)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-death-governor.png",
+     "state": "one label",
+     "cm": [
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-solblade-do-not-falter": {
+   "sheet": 159,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift42.pdf#page=11",
+   "pages": "PDF p. 11 (printed 11)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-do-not-falter.png",
+     "state": "one label",
+     "cm": [
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "pk-corribra-escalation": {
+   "sheet": 160,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Planet%20Killer%20-%2001.pdf#page=43",
+   "pages": "pdf p. 43-44 (printed 41-42)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Parent scenario Cruiser Clash.",
+   "drawing": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "nem-guns-naravona": {
+   "sheet": 161,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=43",
+   "pages": "printed p.41 (PDF p.43)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-guns-naravona.png",
+     "state": "one label",
+     "cm": [
+      80.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-spreading-war-raid-3-counter-strike": {
+   "sheet": 162,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=24",
+   "pages": "PDF p. 24",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Imperial entry at near short edge. Orbital cargo 20 cm off large planet.",
+   "drawing": [
+    "p 90 60 World",
+    "v 0 0 120 Navy",
+    "v 60 0 120 Line",
+    "o 90 25 Cargo"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-solblade-let-them-burn": {
+   "sheet": 163,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift40.pdf#page=16",
+   "pages": "PDF p. 16 (printed 16)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-let-them-burn.png",
+     "state": "one label",
+     "cm": [
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "nem-line-gehenna": {
+   "sheet": 164,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=45",
+   "pages": "printed p.43 (PDF p.45)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-line-gehenna.png",
+     "state": "scale conflict",
+     "cm": [
+      65.0,
+      20.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-spreading-war-raid-1-convoy": {
+   "sheet": 165,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=23",
+   "pages": "PDF p. 23",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Imperial line 20 cm in. Orks at opposite corners after Imperial turn 1.",
+   "drawing": [
+    "v 20 0 120 Navy",
+    "o 180 0 I",
+    "o 180 120 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-spreading-war-raid-2-orbital": {
+   "sheet": 166,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift28.pdf#page=23",
+   "pages": "PDF p. 23-24",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Terminal 20 cm off rim for example planet. Ork placement not specified.",
+   "drawing": [
+    "p 120 60 World",
+    "o 150 60 Port"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "nem-shadow-comet": {
+   "sheet": 167,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Book%20of%20Nemesis.pdf#page=44",
+   "pages": "printed p.42 (PDF p.44)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-shadow-comet.png",
+     "state": "one label",
+     "cm": [
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "star-1-dark-crescent": {
+   "sheet": 168,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=22",
+   "pages": "PDF p.22",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "D3 fields per cell. Ork contacts ≥60 cm in and ≥50 cm apart.",
+   "drawing": [
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "l 0 60 180 -",
+    "v 0 30 60 Eldar",
+    "b 60 0 120 120 Contacts"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-2-veil-sorrow": {
+   "sheet": 169,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=23",
+   "pages": "PDF p.23",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Sun left. Fleeing vessels face it; Chaos in final 10 cm.",
+   "drawing": [
+    "v 0 30 60 Eldar",
+    "v 120 50 20 Flight",
+    "b 170 0 10 120 -",
+    "h 116 60 94 60"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-3-path-shadows": {
+   "sheet": 170,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=24",
+   "pages": "PDF p.24",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Sun left. One small planet within 30 cm of station. Navy edge south.",
+   "drawing": [
+    "b 60 105 60 15 Navy",
+    "a 0 0 30 15 Eldar",
+    "p 150 60 Port",
+    "o 127 60 World"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-4-grace": {
+   "sheet": 171,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=25",
+   "pages": "PDF p.25",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Sun left, rocks up to 30 deep. Corsairs enter there on turn 4.",
+   "drawing": [
+    "r 0 0 30 120 Belt",
+    "a 160 30 20 60 -",
+    "b 60 90 60 30 Navy"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-9-starblade": {
+   "sheet": 172,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=30",
+   "pages": "PDF p.30",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "No sun. Fleet centres on opposite long edges up to 10 cm in; width not given.",
+   "drawing": [
+    "o 90 6 Eldar",
+    "o 90 114 Chaos"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-5-tragedy": {
+   "sheet": 173,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=26",
+   "pages": "PDF p.26",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Fleet Engagement D. Eldar white, Tau dark grey. Read division arrows.",
+   "drawing": [
+    "a 45 0 90 30 -",
+    "b 0 90 180 30 -",
+    "v 60 90 30 -",
+    "v 120 90 30 -",
+    "h 90 5 90 22",
+    "h 90 115 90 98"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-6-unravelling": {
+   "sheet": 174,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=27",
+   "pages": "PDF p.27",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Sun left. City fixed, patrol on long edge. Eldar 30/15 wording unresolved.",
+   "drawing": [
+    "p 60 60 City",
+    "c 60 60 30 -",
+    "h 60 120 60 98",
+    "r 130 45 18 18 Rocks"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-7-prophecy": {
+   "sheet": 175,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=28",
+   "pages": "PDF p.28",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "D3 fields per cell. Hunters at long-edge midpoints. Escape right.",
+   "drawing": [
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "l 0 60 180 -",
+    "h 90 0 65 52",
+    "h 90 120 65 68",
+    "o 60 60 Eldar",
+    "v 180 0 120 Exit"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "star-8-tears": {
+   "sheet": 176,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/Starblade.pdf#page=29",
+   "pages": "PDF p.29",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Sun north. Rogue planet ≥30 cm from edges. Chaos by Daemonship rules.",
+   "drawing": [
+    "a 60 100 60 20 Eldar",
+    "p 105 44 Rogue"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-haven-asteroids": {
+   "sheet": 177,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift16.pdf#page=48",
+   "pages": "PDF p. 48 (printed 48); Haven Spire rules PDF p. 47",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Approximately one field per sixth. Each fleet starts on a short edge.",
+   "drawing": [
+    "v 60 0 120 -",
+    "v 120 0 120 -",
+    "l 0 60 180 -",
+    "v 0 0 120 I",
+    "v 180 0 120 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "pk-corribra-baiting-violator": {
+   "sheet": 178,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Planet%20Killer%20-%2001.pdf#page=42",
+   "pages": "pdf p. 42 (printed 40)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Parent scenario The Bait. Reinforcements ahead.",
+   "drawing": [
+    "v 0 0 120 Hunt",
+    "o 90 60 Ship",
+    "h 92 60 120 60",
+    "v 180 0 120 Relief"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "pk-corribra-blockade": {
+   "sheet": 179,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Planet%20Killer%20-%2001.pdf#page=42",
+   "pages": "pdf p. 42 (printed 40)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Parent scenario Blockade Run.",
+   "drawing": [
+    "a 0 0 60 60 1–2",
+    "a 60 0 60 60 3–4",
+    "a 120 0 60 60 5–6",
+    "b 0 105 180 15 Runner"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "pk-corribra-eldar-enter": {
+   "sheet": 180,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Planet%20Killer%20-%2001.pdf#page=43",
+   "pages": "pdf p. 43 (printed 41)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Parent scenario Cruiser Clash.",
+   "drawing": [
+    "a 45 0 90 30 I",
+    "b 45 90 90 30 II",
+    "h 90 30 90 48",
+    "h 90 90 90 72"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-haven": {
+   "sheet": 181,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift16.pdf#page=49",
+   "pages": "PDF p. 49 (printed 49); Haven Spire rules PDF p. 47",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Inner clearing to 30 cm. Asteroids extend another 15. Searchers start outside.",
+   "drawing": [
+    "c 90 60 45 -",
+    "c 90 60 30 -",
+    "p 90 60 Haven"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "pk-corribra-liberation": {
+   "sheet": 182,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Planet%20Killer%20-%2001.pdf#page=43",
+   "pages": "pdf p. 43-46 (printed 41-44)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Parent Fleet Engagement; choose formation first. Example A only.",
+   "drawing": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-solblade-master-node": {
+   "sheet": 183,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift40.pdf#page=15",
+   "pages": "PDF p. 15 (printed 15)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-master-node.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      15.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "wr-commerce-raiders": {
+   "sheet": 184,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/WarpRift38.pdf#page=29",
+   "pages": "PDF p. 29-31 (printed not checked); the deployment diagram is on PDF p. 31",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "257 · WR38 30–31 — Defender places first. Leaders military cap one third; rearguard convoy edge turn 2. Attacker plays first, at least one unit on turn 1. Corridor edge option turn 1 only; long edges up to 30 cm then up to 60 on turn 2, increasing 30 each turn. Escape through corridor. No confirmed 15 depth or precise entry segment. | Earlier note (superseded where inconsistent): Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R1/wr-commerce-raiders.png",
+     "state": "scale conflict",
+     "cm": [
+      30.0,
+      30.0,
+      30.0,
+      15.0,
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tv-bbgm-blockade-run": {
+   "sheet": 185,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=81",
+   "pages": "Tactica Voidis, printed p.80 (PDF p.81), scenario 47",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "PDF 81 recheck: 60 cm is measured to the bottom table edge, including the 15 cm strip, not in addition to it.",
+   "drawing": [
+    "b 0 0 60 60 1–2",
+    "b 60 0 60 60 3–4",
+    "b 120 0 60 60 5–6",
+    "a 0 105 180 15 Runner"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-chance-encounter": {
+   "sheet": 186,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=79",
+   "pages": "Tactica Voidis, printed p.78-79 (PDF p.79-80), scenario 46",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "A–D choices, not simultaneous. See separate formation key. Colours schematic. Tap key for formations.",
+   "drawing": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-convoy": {
+   "sheet": 187,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=77",
+   "pages": "Tactica Voidis, printed p.76-77 (PDF p.77-78), scenario 45",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "45 cm above and below convoy entry corridor. Entry side by die.",
+   "drawing": [
+    "b 0 45 180 30 Convoy_entry",
+    "v 0 45 30 1–3",
+    "v 180 45 30 4–6"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-escalating-engagement": {
+   "sheet": 188,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=85",
+   "pages": "Tactica Voidis, printed p.84 (PDF p.85), scenario 51",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Starting contacts ≥30 from edges, ≥60 from enemy. Ships within 10.",
+   "drawing": [
+    "a 30 30 120 60 Starting_forces",
+    "o 4 60 1",
+    "o 90 4 2–3",
+    "o 90 116 4–5",
+    "o 176 60 6"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-exterminatus": {
+   "sheet": 189,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=86",
+   "pages": "Tactica Voidis, printed p.85-86 (PDF p.86-87), scenario 52",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Surface left. Patrol in reserve. Defender faces the attacker; no low-orbit start.",
+   "drawing": [
+    "r 0 0 60 120 Low_orbit",
+    "b 60 30 90 60 Defender",
+    "a 165 0 15 120 Attacker"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-fleet-engagement": {
+   "sheet": 190,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=88",
+   "pages": "Tactica Voidis, printed p.87-88 (PDF p.88-89), scenario 53",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Same A–D plates as Chance Encounter. Follow this mission’s formation matrix. Tap key for formations.",
+   "drawing": [
+    "a 60 0 60 30 60",
+    "b 0 0 30 120 -",
+    "b 150 0 30 120 -",
+    "b 30 90 120 30 -",
+    "h 90 30 90 48",
+    "h 90 112 90 94",
+    "h 5 77 23 59",
+    "h 175 77 157 59"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-fleet-engagement-variant": {
+   "sheet": 191,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift32.pdf#page=10",
+   "pages": "PDF p. 10-11 (printed 10-11)",
+   "pageReview": null,
+   "legend": "scale conflict",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-fleet-engagement-variant.png",
+     "state": "scale conflict",
+     "cm": [
+      15.0,
+      15.0,
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tv-bbgm-planetary-assault": {
+   "sheet": 192,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=90",
+   "pages": "Tactica Voidis, printed p.89-90 (PDF p.90-91), scenario 54",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Planet north. Six 30 × 60 high-orbit cells. Transport strip 15. Contacts in key. Tap key for formations.",
+   "drawing": [
+    "r 0 0 180 60 Low_orbit",
+    "v 30 60 60 -",
+    "v 60 60 60 -",
+    "v 90 60 60 -",
+    "v 120 60 60 -",
+    "v 150 60 60 -",
+    "a 0 105 180 15 Transport"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-raiders": {
+   "sheet": 193,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=73",
+   "pages": "Tactica Voidis, printed p.72-73 (PDF p.73-74), scenario 42",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Every defender ≥30 from edges, ≥20 between units. Common facing.",
+   "drawing": [
+    "b 30 30 120 60 Defenders"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "wr-special-surprise-attack-limante": {
+   "sheet": 194,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Rift/warprift23.pdf#page=13",
+   "pages": "PDF p. 13",
+   "pageReview": null,
+   "legend": "source frame • 180 × 120 cm",
+   "review": "Six sectors, orientation illustrative. Rocks 6 × 3 in; gas 5 × 4 in.",
+   "drawing": [
+    "v 90 0 120 -",
+    "l 0 40 180 -",
+    "l 0 80 180 -",
+    "r 40 14 15.24 7.62 -",
+    "p 45 60 Planet",
+    "o 135 60 Moon",
+    "r 40 93 12.7 10.16 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-bbgm-the-bait": {
+   "sheet": 195,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=83",
+   "pages": "Tactica Voidis, printed p.82 (PDF p.83), scenario 49",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Fleeing flagship central. Pursuit ≥60 cm behind. Relief ahead.",
+   "drawing": [
+    "v 0 0 120 Hunt",
+    "o 90 60 Ship",
+    "h 92 60 120 60",
+    "v 180 0 120 Relief"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m14-gauntlet": {
+   "sheet": 196,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2014.pdf#page=9",
+   "pages": "Magazine 14, printed p.7 (PDF p.9)",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m14-gauntlet.png",
+     "state": "one label",
+     "cm": [
+      45.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-a2-road-to-hell": {
+   "sheet": 197,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=5",
+   "pages": "PDF p.5",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a2-road-to-hell.png",
+     "state": "one label",
+     "cm": [
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-a6-black-hole": {
+   "sheet": 198,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=9",
+   "pages": "PDF p.9",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a6-black-hole.png",
+     "state": "labels consistent",
+     "cm": [
+      30.0,
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-b3-unexpected-encounter": {
+   "sheet": 199,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=12",
+   "pages": "PDF p.12",
+   "pageReview": null,
+   "legend": "no scale",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b3-unexpected-encounter.png",
+     "state": "no scale",
+     "cm": []
+    }
+   ],
+   "frame": null
+  },
+  "tp-c2-brace-for-impact": {
+   "sheet": 200,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=17",
+   "pages": "PDF p.17",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c2-brace-for-impact.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tp-c3-wrecks": {
+   "sheet": 201,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf#page=18",
+   "pages": "PDF p.18",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-c3-wrecks.png",
+     "state": "labels consistent",
+     "cm": [
+      20.0,
+      20.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tv-bbgm-defensive-ring": {
+   "sheet": 202,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=76",
+   "pages": "Tactica Voidis, printed p.75 (PDF p.76), scenario 44",
+   "pageReview": null,
+   "legend": "labels consistent",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-bbgm-defensive-ring.png",
+     "state": "labels consistent",
+     "cm": [
+      60.0,
+      60.0,
+      60.0,
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "ws-hunter-prey": {
+   "sheet": 203,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Warp%20Storm%20%28part%202%20of%202%29.pdf#page=31",
+   "pages": "part 2 p. 24-31 (scenario PDF 31)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Sun north. D3 fields per quarter, secret base, contacts 30 cm apart.",
+   "drawing": [
+    "a 0 0 180 15 Hunt",
+    "b 0 45 180 75 -",
+    "v 90 0 120 -",
+    "l 0 60 180 -",
+    "p 50 83 I",
+    "p 130 83 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "tv-pirate-hulks-revised": {
+   "sheet": 204,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=260",
+   "pages": "Tactica Voidis, printed p.259 (PDF p.260), checked on the page image",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-pirate-hulks-revised.png",
+     "state": "one label",
+     "cm": [
+      60.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "tv-bbgm-retrieval": {
+   "sheet": 205,
+   "approved": false,
+   "kind": "Archive redraw",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Tactica_Voidis/Battlefleet%20Gothic%20-%20Tactica%20Voidis.pdf#page=82",
+   "pages": "Tactica Voidis, printed p.81 (PDF p.82), scenario 48",
+   "pageReview": null,
+   "legend": "one label",
+   "review": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+   "drawing": [
+    {
+     "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/tv-bbgm-retrieval.png",
+     "state": "one label",
+     "cm": [
+      30.0
+     ]
+    }
+   ],
+   "frame": null
+  },
+  "ws-cleanse-race-is-on": {
+   "sheet": 206,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Warp_Storm_Planet_Killer/Warp%20Storm%20%28part%201%20of%202%29.pdf#page=61",
+   "pages": "part 1 p. 61 (PDF 61)",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "Equal starting distances to the contested world. Example only.",
+   "drawing": [
+    "p 90 60 World",
+    "o 30 60 I",
+    "o 150 60 II"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "ann-convoy-variants": {
+   "sheet": 207,
+   "approved": false,
+   "kind": "Grid sketch",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20-%202002%20Annual.pdf#page=70",
+   "pages": "Annual printed p.68-69 (PDF p.70-71); Warp Storm part 1 PDF p.20-21",
+   "pageReview": null,
+   "legend": "illustrative frame • 180 × 120 cm",
+   "review": "No printed diagram (Annual 68–69); XR14:443 reference only, not a confirmed 1999 deployment. No die bands inferred.",
+   "drawing": [
+    "b 0 45 180 30 Convoy_entry",
+    "v 0 45 30 -",
+    "v 180 45 30 -"
+   ],
+   "frame": [
+    180,
+    120
+   ]
+  },
+  "m01-pirates": {
+   "sheet": 208,
+   "approved": false,
+   "kind": "Reference tree",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2001.pdf#page=32",
+   "pages": "Magazine 1, printed p.30-31 (PDF p.32-33)",
+   "pageReview": null,
+   "legend": "",
+   "review": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+   "drawing": [
+    "Subsector • 10–14 suggested",
+    "Pirates → secret base",
+    "Imperials → public start",
+    "Deploy per selected battle"
+   ],
+   "frame": null
+  },
+  "ann-sm-scenarios": {
+   "sheet": 209,
+   "approved": false,
+   "kind": "Reference tree",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Annual_2002_Invasion/Battlefleet%20Gothic%20-%202002%20Annual.pdf#page=74",
+   "pages": "Annual printed p.72-73 (PDF p.74-75); Warp Storm part 1 PDF p.51-52",
+   "pageReview": null,
+   "legend": "",
+   "review": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+   "drawing": [
+    "Raiders variant",
+    "Planetary Assault variants",
+    "Reverse • low orbit",
+    "Surprise Attack variant"
+   ],
+   "frame": null
+  },
+  "m16-belis-corona-campaign": {
+   "sheet": 210,
+   "approved": false,
+   "kind": "Reference tree",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2016.pdf#page=22",
+   "pages": "Magazine 16, printed p.20-22 (PDF p.22)",
+   "pageReview": null,
+   "legend": "",
+   "review": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+   "drawing": [
+    "m16-crown-belt",
+    "m16-bairsten-prime",
+    "m16-laurentix",
+    "m16-belis-corona-battle"
+   ],
+   "frame": null
+  },
+  "m18-elaysion-campaign": {
+   "sheet": 211,
+   "approved": false,
+   "kind": "Reference tree",
+   "source": "https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/BFG_Magazine/Battlefleet%20Gothic%20Magazine%2018.pdf#page=5",
+   "pages": "Magazine 18, printed p.3-5 (PDF p.5)",
+   "pageReview": null,
+   "legend": "",
+   "review": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+   "drawing": [
+    "m18-elaysion-battle-1-reconnaissance",
+    "m18-elaysion-battle-2-evacuation",
+    "m18-elaysion-battle-3-centris"
+   ],
+   "frame": null
+  }
+ }
+}

@@ -1,0 +1,26 @@
+# Practice marker continuity • 1065
+
+**Static review only. Not run.** Queue `node audit/markers1065.mjs` from the world root with the combined offline batch. No game edits or source rulings. Seven controls/continuity cases plus 18 mutations at four gates; red cases are actionable contract proposals, not expected-failure exemptions. This is intentionally not predicted green.
+
+## Reachable loss: REMOVE strands the plans
+
+`edit385UI` → REMOVE clears CAP, ship goals and boarding links, then sets dead/gone and zero HP. Unlike `lose79` it never calls `pass774`. A cache is now neither held for points (`haul774` checks alive) nor loose (`collect774` and `salvageTap783` skip any owner); `ink774` hides the gone owner's stack. Packing preserves that dead reference. Even a 300-point plan can disappear for the rest of practice. The regression uses two tokens whose old pickup positions differ from the carrier's current stem. Merely nulling the owner at the old coordinates is insufficient.
+
+**Proposed, provisional:** before REMOVE kills a Hunt carrier, drop all its tokens at its current x/z, invalidate undo and refresh the stack. Share the mutation with `pass774(s,null)` but suppress combat events, replay moments and rewards in edit mode. Don't call all of `lose79` for a practice deletion. Decide separately whether to recover old dead-owner slots by dropping at a known last valid point or reject with a reason. Do **not** clear historical `collector784`: wreck points are banked, not carried. A dead launcher is also not grounds to erase an asteroid already in flight.
+
+## Integrity at DONE / SAVE HERE / LOAD
+
+`graph1056` already checks ship ↔ squadron identity, but checks only finite x/z for waves, salvos, blasts and terrain. It does not traverse the mission arrays here. `resume1056` adds placement checks, not marker checks. `pack385` preserves aliases, including a distinct copy of a plausible ship or squadron; it does not canonicalize them. Thus malformed state can pass all three gates, including a noncustom slot on its first resume. Mutations model broken legacy data, **not** a claim the UI produces each one.
+
+Proposed single pure helper in `graph1056`, using its ship Set and a unit Set, returning the first repairable, numbered reason. Validate present collections before traversal; guard mission-specific required arrays by scenario and stage. Run before changing phase, writing/evicting slots or replacing the old board; retain LOAD's temporary spawn cleanup. Don't repair by class/name/position (duplicates are legal).
+
+* **Scavenger Hunt** (`seed774`, `reveal774`, `stack784`): finite coordinates, distinct cache IDs, revealed plan resolves exactly once in play; owner null or canonical ship. Duplicate IDs double-pay. Shared coordinates are legal after drops. No reapplication of initial spacing. Plan 0 is pre-reveal, not a valid revealed plan.
+* **Salvage** (`wrecks780`, `collect780`, `salvageReport800`): finite positions, integer value 0–2, canonical historical collector when supplied. Otherwise report, manifest and bank can disagree. Review legacy missing collectors and bank reconciliation separately; never silently recompute the bank from current survivors.
+* **Asteroids** (`throw1048`, `collide1048`, `rocksMove1048`): finite position/direction, canonical launcher and touched ships, Set types for touched/rifts. A detached hit allows a repeat collision; an array has no `.has`. Don't require an untouched ship or an alive origin. Rifts need their own terrain identity review.
+* **Bairsten/Laurentix** (`contacts1053`): unit identity and matching team, finite location, retain checked turn. A copied division is not the reserve tracked by `G.units`. Don't reject completed contacts merely because the division has since deployed or withdrawn. No generic inboard margin for edge contacts.
+* **Bought mines** (`orbitalMine`, `mineVP514`): finite x/z and team 0 or 1 for paid player mines; unrelated neutral hazards need separate handling. A wrong team can manufacture loss VP without a mine being destroyed.
+* **Ordinary practice flights**: canonical ship goals, CAP host and ship origins when ship-backed. Respect point goals, removed targets converted to points and historical dead launchers. Audit synthetic scenario origins, combined flights and alternate target shapes before applying a blanket requirement to all ordnance. The tests use ordinary ship-backed shapes only.
+
+## Bounds
+
+Two real mustered hulls with reduced mission state, not complete mission launches. Cold module reimport for Hunt with memory-only storage, ordinary in-module save/load for others. The tests exercise button callbacks, serializer and prompt, marker identity, transfer, repeat pickup prevention, bank, mine loss and asteroid hit memory. They don't test rendering, label positions, live storage, full campaign/replay, AI forks, device recovery, or actual award delivery. Synthetic flight parts and visual tags are omitted; no assertion about rendered geometry. Review `loadPos385` old-board cleanup separately: its explicit drop list omits free-standing cache/wreck tags, contact labels and asteroid bodies/tags unless reached via another root. Check actual scenario exit cleanup before claiming a visible leak. No checks run here.

@@ -1,0 +1,38 @@
+# 940 · fresh Sharp mirrors, side 0 only · diagnostics not win rates
+Separate from 808. Tears is an additional case. Each seat shown as exits / convoy exits / boarded (capital) / other disengagements / still present.
+- bait bal/0/banisher,explorator/0 SEAT1 WINS T10 0/0/0(0)/0/1 | 0/0/0(0)/1/4 
+- bait bal/1/vanguard4,hivefleet/0 SEAT1 WINS T6 0/0/0(0)/0/0 | 0/0/0(0)/0/11 
+- daemon131 bal/0/banisher,explorator/0 SEAT1 WINS T3 0/0/0(0)/5/0 | 0/0/0(0)/0/21 
+- daemon131 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T4 0/0/0(0)/4/0 | 0/0/0(0)/1/11 
+- docks bal/0/banisher,explorator/0 SEAT1 WINS T8 0/0/0(0)/0/0 | 0/0/0(0)/0/10 Destroyed: stations 0/2, dock 0/1, inner 3/4 Reserves: 265/187 pts destroyed · 0 escaped
+- docks bal/1/vanguard4,hivefleet/0 SEAT1 WINS T8 0/0/0(0)/1/0 | 0/0/0(0)/1/16 Destroyed: stations 0/2, dock 0/1, inner 1/4 Reserves: 180/180 pts destroyed · 180 escaped
+- fan20111 bal/1/vanguard4,hivefleet/0 STALEMATE T21 0/0/0(0)/2/1 | 0/0/0(0)/6/0 
+- fan20111 bal/0/banisher,explorator/0 SEAT1 WINS T9 0/0/0(0)/2/0 | 0/0/0(0)/0/6 
+- fan30102 bal/0/banisher,explorator/0 SEAT0 WINS T3 2/0/0(0)/0/1 | 0/0/0(0)/0/5 
+- fan30102 bal/1/vanguard4,hivefleet/0 SEAT0 WINS T3 2/0/0(0)/0/0 | 0/0/0(0)/0/4 
+- fan30103 bal/0/banisher,explorator/0 SEAT0 WINS T6 2/0/0(0)/0/0 | 0/0/0(0)/0/12 
+- fan30103 bal/1/vanguard4,hivefleet/0 SEAT0 WINS T5 1/0/0(0)/0/0 | 0/0/0(0)/0/11 
+- fan30502 bal/0/banisher,explorator/0 SEAT1 WINS T5 0/0/0(0)/0/4 | 0/0/0(0)/0/27 
+- fan30502 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T5 0/0/0(0)/0/4 | 0/0/0(0)/0/22 
+- fan40011 bal/0/banisher,explorator/0 SEAT0 WINS T6 0/0/0(0)/0/0 | 0/0/0(0)/0/11 
+- fan40011 bal/1/vanguard4,hivefleet/0 SEAT0 WINS T5 0/0/0(0)/0/0 | 0/0/0(0)/0/9 
+- fan40102 bal/0/banisher,explorator/0 SEAT1 WINS T5 0/0/0(0)/0/4 | 2/2/0(0)/0/5 
+- fan40102 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T5 0/0/0(0)/0/3 | 2/2/0(0)/0/4 
+- fan40111 bal/0/banisher,explorator/0 SEAT0 WINS T10 0/0/0(0)/0/1 | 0/0/0(0)/0/4 
+- fan40111 bal/1/vanguard4,hivefleet/0 SEAT0 WINS T10 0/0/0(0)/0/1 | 0/0/0(0)/0/9 
+- fan60211 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T5 0/0/0(0)/1/27 | 6/0/0(0)/1/1 
+- fan60211 bal/0/banisher,explorator/0 SEAT1 WINS T4 0/0/0(0)/0/38 | 6/0/0(0)/0/0 
+- fan70511 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T3 0/0/0(0)/1/1 | 0/0/0(0)/1/4 packet True
+- fan70511 bal/0/banisher,explorator/0 SEAT1 WINS T4 0/0/0(0)/1/1 | 0/0/0(0)/0/5 packet False
+- fan80002 bal/0/banisher,explorator/0 SEAT0 WINS T6 0/0/0(0)/0/12 | 0/0/0(0)/1/0 
+- fan80002 bal/1/vanguard4,hivefleet/0 SEAT0 WINS T8 0/0/0(0)/0/9 | 0/0/0(0)/1/0 
+- fan90103 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T3 0/0/0(0)/0/12 | 0/0/0(0)/0/2 
+- fan90103 bal/0/banisher,explorator/0 SEAT1 WINS T4 0/0/0(0)/0/13 | 0/0/0(0)/0/2 
+- fan90125 bal/0/banisher,explorator/0 SEAT1 WINS T8 0/0/0(0)/0/0 | 0/0/0(0)/0/4 
+- fan90125 bal/1/vanguard4,hivefleet/0 SEAT1 WINS T5 0/0/0(0)/0/0 | 0/0/0(0)/0/4 
+- iyanden bal/1/vanguard4,hivefleet/0 SEAT1 WINS T6 0/0/0(0)/4/0 | 0/0/0(0)/1/1 
+- iyanden bal/0/banisher,explorator/0 SEAT1 WINS T10 0/0/0(0)/0/2 | 0/0/0(0)/3/2 
+- navigate bal/0/banisher,explorator/0 SEAT0 WINS T10 0/0/0(0)/0/4 | 0/0/0(0)/7/2 
+- navigate bal/1/vanguard4,hivefleet/0 SEAT0 WINS T7 0/0/0(0)/0/8 | 1/0/0(0)/12/5 
+- pelu bal/0/banisher,explorator/0 SEAT0 WINS T11 0/0/0(0)/1/12 | 0/0/0(0)/6/0 
+- pelu bal/1/vanguard4,hivefleet/0 SEAT0 WINS T10 0/0/0(0)/0/23 | 0/0/0(0)/3/0 

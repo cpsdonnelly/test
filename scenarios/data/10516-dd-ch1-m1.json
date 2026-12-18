@@ -1,0 +1,59 @@
+{
+ "code": "10516",
+ "title": "Chapter One, Mission One (When it all Comes Back)",
+ "id": "dd-ch1-m1",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 143,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m1.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 6-7",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "p 24 22 Planet",
+  "o 60 60 Tau",
+  "c 60 60 20 -",
+  "o 60 90 I",
+  "o 35 90 II",
+  "o 5 90 M"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  20.0,
+  25.0,
+  30.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Illustrative parallel course. Lar’shi chain separated by 25 cm then 30 cm.",
+ "sourceRules": {
+  "Forces": "- Tau (player side): Lar'shi'vre Ry'zon (Kor'O Ry'zon) with one Castellan Class escort and two Barracudas; Ill'Porrui Mantis (Kor'vre L'ikei).\n- Opposing Tau (Kor'O O'lio'nu's ships): two Lar'shi class vessels, one with a Manta bomber. Forces are named, no points given.",
+  "Battlezone and set-up": "- 120cm x 120cm table, Inner Biosphere. A medium planet in one quarter; other celestial phenomena as wished.\n- Ry'zon and the Castellan in the centre of the table facing any direction; two Barracudas within 20cm of the Ry'zon. Ry'zon has one blast marker in contact, is fully reloaded and has port weaponry damaged. The Castellan is fully reloaded.\n- First Lar'shi 30cm from the Ry'zon on a parallel course, with 4 hitpoints lost and an engine critical hit, reloaded; one Manta bomber within 5cm.\n- Second Lar'shi 25cm behind the first, facing the same way, 1 hitpoint lost, one blast marker in contact, needs to reload ordnance.\n- Mantis L'ikei 30cm behind the second Lar'shi, fully loaded, on Lock On Special Orders.\n- No diagram printed.",
+  "First turn": "Ry'zon takes the first turn (fully reloaded, port weaponry damaged).",
+  "Special rules": "- Pre-set damage and ordnance states as listed in the set-up (blast markers, hitpoints lost, engine critical, port weapons damaged, ordnance needing reload).\n- L'ikei starts on Lock On Special Orders.",
+  "Game length and end": "Not stated beyond the endtime: both Ry'zon and L'ikei must survive and both Lar'shi class vessels be destroyed.",
+  "Victory conditions": "Endtime: Both Ry'zon and L'ikei must survive and destroy both Lar'shi class vessels.",
+  "Unclear text": "- Which player controls the two Lar'shi class vessels is not stated, nor who goes first after Ry'zon in the sequence.\n- Number of turns is not stated.\n- \"Facing any direction\" for Ry'zon, but the relative position of the Lar'shi (\"next to\" on a \"Parallel course\", 30cm away) does not say which side or which direction.\n- Whether \"Lar'shi 30cm away next to the Ry'zon\" means centre to centre or base to base.\n- The Lar'shi and Mantis stats are not in the mission text.\n- Whether the Manta bomber and Barracudas are on the table as attack craft markers or just launched ordnance is not stated.\n- Whether the Castellan matters for the endtime (it is not named).\n- Leadership values are not printed."
+ },
+ "roster": "Tau (Distant Darkness) vs Tau (two Lar'shi class vessels; side not stated in the set-up)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "758 · Forces record assigns the two Lar’shi to the opposition, unlike Ry’zon’s Lar’shi’vre. Keep Hero stand-ins. Provisional: Castellan optional, named ships surviving disengagement count, enemy disengagement is not destruction, 10 turns, choose parallel side that fits, pre-launched craft."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "105",
+ "manual": true
+}

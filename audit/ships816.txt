@@ -1,0 +1,15 @@
+strong499 = Stronghold Commerce Vessel [Tau & Allies]: lance total 7 vs XR 6
+bast499 = Bastion Commerce Vessel [Tau & Allies]: bays total 2 vs XR 0; torp total 4 vs XR 0
+cit499 = Citadel Commerce Vessel [Tau & Allies]: lance total 1 vs XR 0
+savage = Savage Gunship [Orks]: battery total 2 vs XR 0
+duct5 = Kraken [Tyranids]: points 40 vs XR 30; torp total 2 vs XR 0
+proteus506 = Proteus Class Hive Ship [Tyranids]: lance total 6 vs XR 0; bays total 12 vs XR 0; torp total 10 vs XR 0
+charybdis = Charybdis Class Hive Ship [Tyranids]: points 235 vs XR 165; battery total 16 vs XR 0; bays total 2 vs XR 0
+kraken = Kraken [Tyranids]: points 45 vs XR 30; battery total 6 vs XR 0
+vdrone = Vanguard Drone [Tyranids]: battery total 4 vs XR 0
+edrone = Escort Drone [Tyranids]: battery total 4 vs XR 0
+dragon4 = Dragonship Class Battle Cruiser [Eldar]: battery total 12 vs XR 0; torp total 8 vs XR 0
+wraith4 = Wraithship Class Attack Cruiser [Eldar]: battery total 8 vs XR 0; torp total 4 vs XR 0
+hunt4 = Shadowhunter Class Destroyer [Eldar]: battery total 3 vs XR 0
+
+13 classes differ; unmatched (31): astra354 (Dominus Astra), zzons (Zzapp Onslaught), rtbrig (Man O' War, Brig), rtgalleon (Man O' War, Galleon), rtgcarrier (Man O' War, Galleon Carrier), rtgrandbay (Man O' War, Grand Galleon Carrier), rtgrand (Man O' War, Grand Galleon), rtline (Man O' War, Ship of the Line), fiend5 (Torture · Fiend), iron5 (Mortalis · Iron Thorn), bleak5 (Torture · Bleaksoul), dying5 (Mortalis · Dying Sun), claw5 (Torture · Bloodied Claw), moon5 (Mortalis · Falling Moon), flayed5 (Torture · Flayed Skull), rose5 (Mortalis · Obsidian Rose), burn5 (Succubus · Voidravens), scale349 (Succubus · Burning Scale), gaze5 (Succubus · Baleful), lotus5 (Succubus · Bladed Lotus), mirror5 (Succubus · Dark Mirror), hook5 (Corsair · Impaler), blade5 (Corsair · Battery), thorn5 (Corsair · Torps), shade5 (Corsair · Phantom), fang5 (Subjugation · Torps), spike5 (Subjugation · Battery), scylla (Scylla Bio-Cruiser (synapse node)), prowler (Prowler Bio-Cruiser), carnivore (Carnivore Bio-Cruiser), guardian (Guardian Bio-Cruiser)

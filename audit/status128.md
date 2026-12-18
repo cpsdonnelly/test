@@ -1,0 +1,7 @@
+# Backlog continuation · 14 December
+[Earlier findings](/cdn/value.e1170206acf680b036fe9e7f77aeb0e0df43ab556b55735198a9ebab8916d25e.md). Build only; no publication or scenario additions.
+
+- Added Navy Havoc and Viper to Bakka, Falchion and seconded Nova, Hunter and Gladius to Armageddon. Allies have their own squadrons and cannot host the Admiral or take his rerolls. Checks on effective profiles, leadership range, squadron rejection, reserve exclusion, roster values, two simulated campaign reloads and all 23 presets. Not multiplayer parity. The six are excluded from the frozen Sharp study as new sector options.
+- Ordinary raid victory was incorrectly worth 2 instead of 1 in 14 of 36 outcome fixtures (including rival wins), because the human seat’s limit was used. Now classified by mission. 36 ordinary and 36 synthetic major cases passed. No Incoming Orders generator or save rewrite. [72 titles and benefit descriptions](/cdn/value.1b5cde010b7c3e922726db125e0ae00c26ead0561b51633474afedd061f6b670.md) match XR. Not every award effect verified.
+- [Sharp 60k](/cdn/value.a6681fb0c56b97b97d390620fd74b09aa4a55c576c49aae4481965ff84d9122d.md): 16/20 tuned, 9 stock, 10 normal. Across three checks 42/60, 24/60 and 31/60. Matched Gothic games vs Normal, older damage rules. No holdout yet. Both archives retained.
+- Phone: K panel reduced and tested, K then 3 opens editor. Not proof of hardware stability.

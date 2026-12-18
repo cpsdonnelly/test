@@ -1,0 +1,1901 @@
+[
+ {
+  "key": "fan90061",
+  "name": "Down the Slot, pt. 2: Through the Wrecking Yard!",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Choose real contacts. All decoys delays flights. Trial jump radius and wave placement."
+ },
+ {
+  "key": "fan30106",
+  "name": "Chapter Nine, Sub-Mission Nine (Garit's escape)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: turn one arrivals, one hit per marker, all-round shots, free turns, belt contact wins."
+ },
+ {
+  "key": "fan80511",
+  "name": "Shadow of the Comet",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Comet cover: while all attacking ships are within 10cm of the comet and have not opened fire (including ordnance, H&R, etc) and have not been placed on specia"
+ },
+ {
+  "key": "fan80206",
+  "name": "Siege of Fularis",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Blackstones must fire the super-mega-death shot at the planet (up to 75cm). Score needed on a D6 for Exterminatus by range: 60-75cm 6+; 45-60cm 5+; 30-45cm 4+"
+ },
+ {
+  "key": "fan80101",
+  "name": "Cerberus Scenario 3: Hold the Line",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Inquisition ships, Deathwatch Strike Cruiser and Inquisitor Marek as listed under Forces."
+ },
+ {
+  "key": "fan90403",
+  "name": "The Fate of the Abhorrence",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Towing: only ships in base contact; battleship or grand cruiser tows at half speed; one cruiser at quarter speed; two cruisers (same speed) at full speed; two"
+ },
+ {
+  "key": "fan50406",
+  "name": "Nest Raid",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Each player designates a capital ship as \"egg carrier\"; it cannot harvest eggs. It can hold any number of eggs; other ships hold one at a time. The carrier ca"
+ },
+ {
+  "key": "fan90129",
+  "name": "Cerberus Scenario 2: Warp Space",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Nova Cannon and Armageddon Gun must roll a 4+ to fire (as on the Low Orbit table); at over 30cm they are also subject to Targeting Difficulties."
+ },
+ {
+  "key": "fan10021",
+  "name": "C1 Protect the Salvage",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Six transports per side provisional"
+ },
+ {
+  "key": "fan90031",
+  "name": "The Fall of Hydra (Badab Mahlstrom Komplex 2)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Kill Team boarding action: the outcome of each Kill Team game influences the ship. If the opposing side wins, the winner rolls on the table: 1-2 Drifting Hulk"
+ },
+ {
+  "key": "fan70106",
+  "name": "Hunter, Prey",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Counters are activated by a hunting vessel moving within 30cm; turn it face up as soon as in range, finish that vessel's move, and after the hunter's movement"
+ },
+ {
+  "key": "fan90411",
+  "name": "Boarding Party (BFG half)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Boarding Action: if the Attackers instigate a boarding action against the Defenders' Flagship, do not make the standard boarding action roll. Pause the BFG ga"
+ },
+ {
+  "key": "fan90401",
+  "name": "Corribra: Mission II, Running the Gork's Pay to Ground",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan10001",
+  "name": "Fleet Engagement",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: XR matrix for unclear shading · 1000 points each"
+ },
+ {
+  "key": "fan50116",
+  "name": "Defensive Ring",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "ring609, platformSquadron, wholeFleetFromContact, escortMinimum, usualDefenceLimits"
+ },
+ {
+  "key": "fan60106",
+  "name": "Planetary Assault",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "agreeOnEqualPoints, planetaryDefenceTable, landingCriteria, falling, firstTurnTransportOnly, fleetSpecificAllowances, contactDepth, terminationAboveTen, remaini"
+ },
+ {
+  "key": "fan80121",
+  "name": "Port Maw",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Huge: attacks against Port Maw have no effect on the outcome of the game."
+ },
+ {
+  "key": "fan20006",
+  "name": "Another Day, Another Plan",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Use the rules from the Bait scenario from the rulebook."
+ },
+ {
+  "key": "fan60016",
+  "name": "The Race Is On (Space Marine variant of Planetary Assault)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Fixed XR formations · assault target and timing chosen for this draft."
+ },
+ {
+  "key": "fan60206",
+  "name": "Exterminatus",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "agreeOnEqualPoints, planetaryDefenceTable, prowReplacement, patrolTiming, patrolSpeedGaps, arrivalEdgeRoll, targetPriorityException, simultaneousEnding"
+ },
+ {
+  "key": "fan10211",
+  "name": "The Elaysion Crusade (campaign frame)",
+  "dep": "reference",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Campaign carryover, appeals, refits and reinforcements"
+ },
+ {
+  "key": "fan40007",
+  "name": "Privateer Scenario I: The Wolf Packs",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Armada pricing (XR test fits instead). Heavy ships travel separately."
+ },
+ {
+  "key": "fan40011",
+  "name": "Light and Darkness",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Outer Reaches · Test: stock Protector for Phase II, centred Tau entry. Hostages when escorts gone after orders with none escaped. Zero escapes counts for Tau."
+ },
+ {
+  "key": "fan30016",
+  "name": "Evacuation",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · ten ordinary transports. Missing custom raider picks, special freighters, variant events."
+ },
+ {
+  "key": "fan80521",
+  "name": "Death of the Governor",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Hit-and-run attack on the palace succeeds on 4+ on a D6."
+ },
+ {
+  "key": "fan90026",
+  "name": "Kill the Hive (Solblades, scenario three)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR fleets · failed boarding draws unless destroyed · optional Sword groups"
+ },
+ {
+  "key": "fan30502",
+  "name": "Chapter Six, Mission Six (Distant Darkness)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "phase II profiles, individual hero stats"
+ },
+ {
+  "key": "fan10206",
+  "name": "Escalation",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan40005",
+  "name": "Down the 'Slot' (First Scenario of the Black Star Express set)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Choose real contacts. All decoys delays flights. Trial jump radius and wave placement."
+ },
+ {
+  "key": "fan70121",
+  "name": "Space Wolf Scenario I: Wolf Hunt",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Neither player knows which of the two same-class ships is the traitor. It activates its signal on turn 3 only. Suggested method: write both names on scraps of"
+ },
+ {
+  "key": "fan90149",
+  "name": "Contact!",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "No standalone victory text"
+ },
+ {
+  "key": "fan10101",
+  "name": "Chapter Three, Nightmares",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · capital fits and placement under review"
+ },
+ {
+  "key": "fan10526",
+  "name": "The Liberation of Phillipa II",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Eldar of the Altsain Craftworld may supply up to 500 of the Imperial points, if the Imperials will accept their support."
+ },
+ {
+  "key": "fan90066",
+  "name": "Choir of a Thousand Voices",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- In the Chaos turn he may convert any number of markers to the vessels, or move a marker up to 15cm (no other action). Converted vessels act normally that turn"
+ },
+ {
+  "key": "fan60202",
+  "name": "Battle 3: Laurentix",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · historical forces with XR hulls, fixed defences, planetary assault scoring and contact timing under review."
+ },
+ {
+  "key": "fan30116",
+  "name": "The Port Maw Blockade",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Minelayers (launch bays carry orbital mines, one per bay, not formed into waves; orbital mines per rulebook p.142; turrets work against attack craft or torpedoe"
+ },
+ {
+  "key": "fan10416",
+  "name": "Deadline (BFG half)",
+  "dep": "reference",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "- Macro Cannon: controlled by the Defenders, fires as a Nova Cannon with no minimum range. The planet does not block its line of fire. It cannot be attacked at "
+ },
+ {
+  "key": "fan10201",
+  "name": "The Eldar Enter the War",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan50506",
+  "name": "Starblade III: A Path of Shadows",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review retry and station destruction"
+ },
+ {
+  "key": "fan40126",
+  "name": "Execution Hour",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Imperial transports cannot leave orbit until Turn 3."
+ },
+ {
+  "key": "fan10102",
+  "name": "B3 An Unexpected Encounter",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test sector edge, central rift and blocked arrivals"
+ },
+ {
+  "key": "fan60002",
+  "name": "Ahbtospar's Folly (Solblades, scenario five)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR rosters, no optional campaign, swarm bases or custom defence lists"
+ },
+ {
+  "key": "fan10029",
+  "name": "A1 Manna from the Heaven",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test medium planet and up to 3 pieces each"
+ },
+ {
+  "key": "fan90113",
+  "name": "The Road to Hell",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Deploy Rift Stabilizers: at the end of its movement, a ship fully within 20 cm of a warp rift may declare a boarding action against it to deploy a Stabilizer."
+ },
+ {
+  "key": "fan60031",
+  "name": "Planet Fall",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Planet fall: a ship spends a whole turn in low orbit (within 2cm of the planet, by the printed text \"(within 2cm)\" not visible in the OCR check; see unclear) do"
+ },
+ {
+  "key": "fan80501",
+  "name": "Battle Over Kotol (five-battle campaign)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Per-battle pre-battle damage and ordnance conditions (see text above), defence points (3/3/2/1/2 for B1 to B5 defender wins; B2 is 3 as printed), airbase (B3 an"
+ },
+ {
+  "key": "fan40002",
+  "name": "The Gauntlet",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: six transports for 300 points per fleet, free one-for-one XR heavy swaps (Warp Storm p.28 unverified). Running: three must survive turn 10."
+ },
+ {
+  "key": "fan10231",
+  "name": "Ahriman's Arrival",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Imperial forces have the 'Blood Bond' subplot from the Legacies of War table."
+ },
+ {
+  "key": "fan10241",
+  "name": "Corribra: Mission III, Saving the Thebes",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review Leigh command seat, disengagement, survival and entry lines"
+ },
+ {
+  "key": "fan60101",
+  "name": "Cerberus Scenario 4: Apotheosis",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- No Transports: each non-Space Marine capital ship counts as a transport for scoring assault points. Space Marine capital ships have no extra advantage; one sq"
+ },
+ {
+  "key": "fan90502",
+  "name": "Chapter Three, Mission Three (The Truth of Scheming)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Orbital Dockyard launches Remora Drone fighters instead of standard attack craft; Remoras count as fighter bombers that are hit on a 5+ by enemy turrets."
+ },
+ {
+  "key": "fan40206",
+  "name": "Convoy Battle",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Transports in the Imperial convoy may disengage only if crippled. A transport that disengages is assumed to have made it to safety. All other ships on either "
+ },
+ {
+  "key": "fan90173",
+  "name": "The Eisner Incident (Event Horizon)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Boarding the Event Horizon: a ship in base contact makes a leadership test on 3D6, discarding the lowest dice. Several ships of the same fleet in the same boa"
+ },
+ {
+  "key": "fan90002",
+  "name": "Chance Encounter",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "mutualTerrain, unresolvedShading, divisionOccupancy, lowestRollAlternates, higherRollChoosesTurn, normalVP, fleetGone, subplotTable, extraSubplots, earlyEdgeLos"
+ },
+ {
+  "key": "fan70102",
+  "name": "Who Goes There?",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Imperials move at minimum move until enemy ships are discovered, then standard rules apply."
+ },
+ {
+  "key": "fan10077",
+  "name": "Into Darkness",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review stealth, friendly fire and descent"
+ },
+ {
+  "key": "fan50101",
+  "name": "Ork Twin Raids Two",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Ork entry: both players secretly write down the long table edge the Orks will use before the first move. On turn one the Ork player rolls 1D6; 5+ and the Orks"
+ },
+ {
+  "key": "fan10131",
+  "name": "Minor Engagement",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan90051",
+  "name": "Capture the Station",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Archaeotech Research Station: acts at the end of each Game Turn, firing its cannons (weapons battery) at the closest ship and its lances at the second closest"
+ },
+ {
+  "key": "fan60503",
+  "name": "Battle 4: Belis Corona",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · historical forces with XR hulls, fixed defences, planetary assault scoring and contact timing under review."
+ },
+ {
+  "key": "fan90106",
+  "name": "Incident at Kravertus II",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Reinforcements: from the beginning of turn 3 the Imperial player rolls a D6 for Patrol group Thames and Patrol group Rhein separately; on 4+ that group arrive"
+ },
+ {
+  "key": "fan70126",
+  "name": "Space Wolf Scenario II: Hunter Hunted",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Captured cruiser: Ld 6, half starting hit points, no All Ahead Full, boarding torpedoes free for torpedo ships (see Forces)."
+ },
+ {
+  "key": "fan80201",
+  "name": "The Siege",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Reinforcements: in the end phase of the defender's turn he randomly chooses one of his groups and places it on a random table edge (not the attacker's table e"
+ },
+ {
+  "key": "fan90011",
+  "name": "Capture the Hulk",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Hulk: 3 hit points, no turrets or shields. A failed boarding action against it has no effect (the booty has not been found). Only one ship from one side m"
+ },
+ {
+  "key": "fan60026",
+  "name": "Planetary Disease",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Low orbit (standard BFG rulebook rules)."
+ },
+ {
+  "key": "fan90101",
+  "name": "A4 Battle on the Edge of the Warp",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test squadron edge stop and facing · pack clock"
+ },
+ {
+  "key": "fan40101",
+  "name": "Falling Down",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- On reaching the asteroid field the convoy is revealed as a Dark Eldar trap: the Swords and one transport become Corsairs; the heavy transport becomes the ligh"
+ },
+ {
+  "key": "fan10073",
+  "name": "The Fall of Great Armada",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Provisional standby ring, outer terrain and exit VP"
+ },
+ {
+  "key": "fan50103",
+  "name": "The Haven (Eldar Haven, scenario two)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- All asteroid field rules apply (re-rolls are advised)."
+ },
+ {
+  "key": "fan20111",
+  "name": "Chapter Five, Rising Shadow",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review bait positions, drone groups and withdrawal draws"
+ },
+ {
+  "key": "fan90177",
+  "name": "Forcing the Mobeel Narrows",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Reinforcements: each side rolls a D20 each turn from turn 3; the listed result brings that reinforcement type on from its set-up zone; a type that has already"
+ },
+ {
+  "key": "fan80526",
+  "name": "Guns of Naravona",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Attacker may deploy one Defender ship or squadron on a D6 roll of 4+ (see set-up; the text does not say whether this is rolled once or per ship)."
+ },
+ {
+  "key": "fan10261",
+  "name": "Recon in Force",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- At the beginning of each player's turn roll a D6 for each Reserve Battlegroup of that player; compare with the arriving table: slowest ship speed 20cm or less"
+ },
+ {
+  "key": "fan10202",
+  "name": "Escalating Engagement",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "agreeOnEqualPoints, drawFiveDivisions, rollFirstMarker, deployFromMarker, endPhaseEdgeChoice, arrivalFacingAndTiming, normalVP, fleetGone"
+ },
+ {
+  "key": "fan90016",
+  "name": "Retrieval",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "retrieval610, alternateDerelicts, alternateDeploymentRollOff, turnChoiceRollOff, edgePickupNeedsReview"
+ },
+ {
+  "key": "fan80031",
+  "name": "Rath's Last Stand",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Illustrative deployment for testing. folio619"
+ },
+ {
+  "key": "fan40021",
+  "name": "Imperial Counter-Strike",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Capturing cargo ships: the Imperial mission is to capture the cargo ships with assault boats. Each assault boat has crew factor 1; each cargo/container ship h"
+ },
+ {
+  "key": "fan50036",
+  "name": "Defensive Ring",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan90153",
+  "name": "Assassination",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Each attacker squadron takes a leadership test at the start of the game; on a fail it starts on Reload Ordnance special orders (giving the defender +1 Ld for "
+ },
+ {
+  "key": "fan10025",
+  "name": "B2 Supply Run",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Pack upgrade rolls under review"
+ },
+ {
+  "key": "fan60216",
+  "name": "Scenarios Involving Space Marines (five variant ideas)",
+  "dep": "reference",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · each idea has a separate board, preset forces and provisional end rules."
+ },
+ {
+  "key": "fan10236",
+  "name": "The Battle of Numitor",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Desecrator class battleship rules are in BFG Magazine 9; Vengeance class Grand Cruiser rules are in the BFG Annual 2002."
+ },
+ {
+  "key": "fan10511",
+  "name": "Starblade II: Veil of Sorrow",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Optional phenomena · same-session carry only"
+ },
+ {
+  "key": "fan50202",
+  "name": "They Come Only to Murder",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Dark Eldar Hit & Run attacks may target the planet or any planetary defences as if they were ships. Each success causes no damage but earns the Dark Eldar +50"
+ },
+ {
+  "key": "fan70211",
+  "name": "Antioc 4: Carrier Clash",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: one carrier per contact, random arrivals, Admiral Paris Ld8. No torpedo bomber refit."
+ },
+ {
+  "key": "fan90006",
+  "name": "Looting the Hulk: The Perimeter (Option B)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Boarding, tech and towing as in Option A (Race for the Hulk), except: no disengaging by Leadership test (ships must leave the board edge) and a ship carrying "
+ },
+ {
+  "key": "fan30011",
+  "name": "Breakthrough",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · opposite long edges, optional transports outside fleet allowance; attacker places terrain using the normal piece allowance."
+ },
+ {
+  "key": "fan90125",
+  "name": "Starblade VIII: Tears in Motion",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review warp and disappearance outcomes"
+ },
+ {
+  "key": "fan90001",
+  "name": "Looting the Hulk: Race for the Hulk (Option A)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Boarding the hulk: a normal boarding action with no crew fight (the crew are dead). While boarding the ship cannot fire or move."
+ },
+ {
+  "key": "fan20301",
+  "name": "Ambush (Book of Nemesis version)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Attackers' two fleets are independent fleets for composition, re-rolls and so on."
+ },
+ {
+  "key": "fan90133",
+  "name": "Take the Stations!",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Stations are treated as warships for critical hits: critical hits to port or starboard weapons halve the station's weapon power; a critical hit on dorsal weap"
+ },
+ {
+  "key": "fan30103",
+  "name": "Starblade I: Dark Crescent Moon",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review marker placement"
+ },
+ {
+  "key": "fan90406",
+  "name": "Scenario One: Cruiser Crash at Hydrass",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Tau get +1 as if the enemy is on special orders even if the Imperial fleet takes no special orders; Tau suffer -1 leadership to disengage but may disengage no"
+ },
+ {
+  "key": "fan70136",
+  "name": "The Asteroids (Eldar Haven, scenario one)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- To search a field successfully, the searcher must have unopposed ships or craft in the field. Each player is advised to take plenty of ordnance."
+ },
+ {
+  "key": "fan80102",
+  "name": "Gunnery Practice",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- At the beginning of your turn roll 2D6: that many asteroids enter from the entry edge. Roll a D10 per asteroid for its entry zone, and a D6 per asteroid for i"
+ },
+ {
+  "key": "fan90501",
+  "name": "Chapter Seven, Ever Dream",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Sheva's may opt to self destruct his ship using the \"All is Lost\" option from the Tyranid rules."
+ },
+ {
+  "key": "fan50111",
+  "name": "Raid Second Scenario: Ork raiders vs Imperial orbital installation",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Jumping away: each of the three groups must make two consecutive All Ahead Full moves towards the near short table edge. Only the first AAF needs a command ro"
+ },
+ {
+  "key": "fan10111",
+  "name": "Chapter Four, Spirit Within, Spirit Without",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Neutral station, XR profiles, retry departure each turn, other outcomes draw"
+ },
+ {
+  "key": "fan90185",
+  "name": "Starblade IV: Grace",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Winner interpretation and reserve placement"
+ },
+ {
+  "key": "fan60502",
+  "name": "Battle 2: Bairsten Prime",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · historical forces with XR hulls, fixed defences, planetary assault scoring and contact timing under review."
+ },
+ {
+  "key": "fan10085",
+  "name": "The Battle of the Cold Passage",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review initiative, marks and gate contact"
+ },
+ {
+  "key": "fan40116",
+  "name": "The Engagement at Norduun",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Leadership values: from the leadership table on page 45 of the main Remastered rulebook. Transports reduce their rolled leadership by 1 as in their Specials."
+ },
+ {
+  "key": "fan90046",
+  "name": "B6 Retrieve the Salvage",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Review transport allowance, marker distribution and ties"
+ },
+ {
+  "key": "fan90165",
+  "name": "The Shattered Gate",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Webway Gate: an immobile structure with 10 hits, 6+ armour, holofields and 3 turrets. If Eldar are not present, the defender rolls for holofields at the s"
+ },
+ {
+  "key": "fan70101",
+  "name": "Chapter Two, Supply and Demand",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "individual Hunter profiles, custom deployment"
+ },
+ {
+  "key": "fan30102",
+  "name": "Chapter Two, Mission Two (Awakening in the Labyrinth)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Ring from planet centre, Necrons at left edge, ten turns"
+ },
+ {
+  "key": "fan30036",
+  "name": "The Hammer Needs an Anvil",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- To capture Premar Lart, Crowe must successfully board the correct enemy vessel. A successful hit & run attack reveals Premar Lart's location but does not capt"
+ },
+ {
+  "key": "fan40111",
+  "name": "Convoy Run Variants (with Eldar rules and variant convoy ships)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · 10/10/15 solar sails · holofield · no shields or turrets. Six free hulls, armour 5+, 1 HP, deployment, ten turns and escort lists provisional."
+ },
+ {
+  "key": "fan40102",
+  "name": "Chapter Four, Mission Four (To find the Light)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Test profiles: Protector and standard transports. Necron stems pairwise within 10 cm. No printed turn limit."
+ },
+ {
+  "key": "fan30002",
+  "name": "Torpedo Run",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The attacker's squadron and cruiser deploy on contact markers as in the Convoy scenario."
+ },
+ {
+  "key": "fan60005",
+  "name": "Scenario Two: Evacuation of Sy'Lklell",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Rulebook p.76 rules apply. Merchant transports start on standby (cannot move or shoot; shields, turrets and special orders work). Before the Tau movement phase "
+ },
+ {
+  "key": "fan10053",
+  "name": "Tearing the Flanks",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Shared facing and sector widths provisional"
+ },
+ {
+  "key": "fan30201",
+  "name": "Let them burn! (Solblades, scenario two)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR rosters, no optional campaign, swarm bases or custom defence lists"
+ },
+ {
+  "key": "fan90103",
+  "name": "Chapter Nine, Mission Nine (Cruiser Clash)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Project profiles: XR substitutes. Test formations, ten turns, overload on Darkness movement."
+ },
+ {
+  "key": "fan70103",
+  "name": "Corribra: Mission IV, Destroy the Gork's Pay!",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Hidden Gork's Pay: appears when an Imperial ship is within 15cm of the asteroid field at the end of an Imperial turn, and takes its turn at once."
+ },
+ {
+  "key": "fan50401",
+  "name": "Battle 3: Liberation of Centris (Elaysion)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · Lunar and Hades substitutes for Relentless and Hellfire. Imperial entries total 290, not printed 300."
+ },
+ {
+  "key": "fan70116",
+  "name": "Eliarenath's Gift",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Ork contact markers move up to 15cm; the 50cm spacing no longer applies once moving. A marker activates when an Imperial vessel comes within 30cm; at the end "
+ },
+ {
+  "key": "fan30003",
+  "name": "The Longest Travel",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Contact markers are activated by a Tau vessel moving within 30cm; the marker is turned face up at once and the vessel completes its move. After the convoy pla"
+ },
+ {
+  "key": "fan30006",
+  "name": "Blockade Run",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "rollThirdPerSquadron, normalVPAndDisengagement, fleetGone, outerOrDeepSpace"
+ },
+ {
+  "key": "fan40016",
+  "name": "Stolen Goods",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: 180 × 120, clear, XR Galleon + turret, Swords, Cutter, Brig and armed freighters. Boarding contact searches before combat. Lost goods draw."
+ },
+ {
+  "key": "fan50011",
+  "name": "Darkening Technology Raid",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Detection: once per turn the planet (Ld 8, modified by the Darkening rules) attempts to locate the attacker. On success the patrolling light cruiser breaks or"
+ },
+ {
+  "key": "fan60211",
+  "name": "Planetary Assault (Third Scenario of the Black Star Express set)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · airfields at rim · within 30cm to fire · capture and carrier restrictions incomplete"
+ },
+ {
+  "key": "fan30026",
+  "name": "Unknown Weapons",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR fleets, no optional hook doubling, edge layout preset, ten turn draw."
+ },
+ {
+  "key": "fan50051",
+  "name": "B4 Battle in the Derelict Base",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Review satellite activation and shared damage"
+ },
+ {
+  "key": "fan90105",
+  "name": "B1 Sink the Bismark",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test first placement, kill attribution and empty secondaries"
+ },
+ {
+  "key": "fan60004",
+  "name": "Barrage",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan90041",
+  "name": "C3 Wrecks O' Plenty",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Auxiliary fleet undefined"
+ },
+ {
+  "key": "fan20206",
+  "name": "The Baiting Violator (The Bait)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan70506",
+  "name": "Battle 1: Reconnaissance Run of Antioc (Elaysion)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR rosters, fighters return scans to carrier"
+ },
+ {
+  "key": "fan70141",
+  "name": "Antioc 2: Desperate Search",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Test: prototype escape wins, otherwise VP. Dauntless, Slaughter, Fra’al or Shadow proxy. Joint crews at contact. Optional Marine contingent. Unusual profiles pe"
+ },
+ {
+  "key": "fan50046",
+  "name": "The Solar Collectors",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Collectors need at least 6 turns to charge fully; after that the Diasporex may try to disengage with them."
+ },
+ {
+  "key": "fan30506",
+  "name": "Corribra: Mission I, First Blood",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Test setup: Imperial convoy defends. Illustrative entry zones. Special rules"
+ },
+ {
+  "key": "fan50501",
+  "name": "Pirates (new scenario, Magazine 1)",
+  "dep": "reference",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · XR discovery, preset Chaos and Navy, no appeals or refits."
+ },
+ {
+  "key": "fan30511",
+  "name": "Battle 2: Evacuation of Guidus Prime (Elaysion)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · XR substitutes; tanker, liner and tender use ordinary hulls. No dispersed reinforcements."
+ },
+ {
+  "key": "fan50041",
+  "name": "Scavengers Assemble",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- A ship whose base overlaps a token may pick it up, unless on All Ahead Full special orders."
+ },
+ {
+  "key": "fan60201",
+  "name": "Fall of Ar'Cianr",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Each Tyranid turn, a D6 for each planetary ground installation: on a 4+ it is overrun and removed. Each assault point the Tau player has scored passes one suc"
+ },
+ {
+  "key": "fan20116",
+  "name": "Special Surprise Attack Scenario (Limante)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "No victory conditions printed; retreat is narrative only."
+ },
+ {
+  "key": "fan70501",
+  "name": "Antioc 1: Reconnaissance Run",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR rosters, fighters return scans to carrier"
+ },
+ {
+  "key": "fan50106",
+  "name": "Ork Twin Raids One",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Imperial entry: the Imperial player chooses one long table edge. Turn one: roll 1D6; on 5+ the Imperial force enters 30cm along that long edge, measured from "
+ },
+ {
+  "key": "fan90402",
+  "name": "The Corpse",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Harvest squads: in the shooting phase a ship within 10cm of the corpse may launch pods instead of shooting; roll D6 for the number of squads landed. Each land"
+ },
+ {
+  "key": "fan90102",
+  "name": "Chapter Six, Abandon All Hope",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The two Kraken Groups are Hive linked and need at least one escort of each squadron within 10cm."
+ },
+ {
+  "key": "fan10136",
+  "name": "Chapter One, Into the Claw",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: neutral waystation, XR equivalents"
+ },
+ {
+  "key": "fan30501",
+  "name": "The Blockade (Blockade Run)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "folio619"
+ },
+ {
+  "key": "fan80211",
+  "name": "Scenario Three: Pursuit at Resvar Six",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Demiurg ships act normally, but any disengage or turn to the nearest table edge becomes a move directly toward the opposite short table edge."
+ },
+ {
+  "key": "fan90104",
+  "name": "Starblade VI: Unravelling Visions",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review cruiser, zone and capture rules"
+ },
+ {
+  "key": "fan10146",
+  "name": "A6 The Black Hole",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test gravity sum, rift crossing and escort scoring"
+ },
+ {
+  "key": "fan10151",
+  "name": "The Black Hole",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Gravity Pull: at the start of each Game Turn roll xD6 (x = the current Game Turn number, including turn 1). All ships are pulled that many cm perpendicularly "
+ },
+ {
+  "key": "fan60203",
+  "name": "Do not falter! (Solblades, scenario six)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR rosters, no optional campaign, swarm bases or custom defence lists"
+ },
+ {
+  "key": "fan10061",
+  "name": "C4 Neutron Star",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Auxiliary Fleet undefined · timing provisional"
+ },
+ {
+  "key": "fan40202",
+  "name": "Commerce Raiders",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Transport upgrades and Q-ships as under Forces."
+ },
+ {
+  "key": "fan10246",
+  "name": "Patrol War",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- At the start of the third Game Turn the remaining reserve divisions enter from a random table edge; roll a D6 for the edge according to the picture. The arriv"
+ },
+ {
+  "key": "fan10506",
+  "name": "Starblade V: Tragedy Within the Heart",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review setup D and survival"
+ },
+ {
+  "key": "fan80002",
+  "name": "Cat and Mouse",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Practice draft · substitute fleet for Diasporex, 10cm patrol strip and dense terrain provisional"
+ },
+ {
+  "key": "fan10266",
+  "name": "An Unexpected Encounter",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Detachments: divide the fleet into 3 Detachments of at least one ship or squadron each."
+ },
+ {
+  "key": "fan60011",
+  "name": "Scenario Four: Assault on Pra'yen",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Rulebook p.76 rules apply."
+ },
+ {
+  "key": "fan80111",
+  "name": "Battle 1: The Crown Belt",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · historical hulls in XR, separate capitals. No campaign attrition or custom defences."
+ },
+ {
+  "key": "fan40201",
+  "name": "Treasure Fleet",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Relief Force: from the start of the Imperial side's second turn, roll a leadership test for the relief force. If passed, it enters from a random table edge (D"
+ },
+ {
+  "key": "fan10501",
+  "name": "Chapter Eight, Mission Eight (The Art of Command pt.1)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: battle barge for Horizon’s Edge, XR variants, Outer Reaches terrain"
+ },
+ {
+  "key": "fan90169",
+  "name": "Points of Interest",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Any ship that comes into contact with a Contact Marker activates it: remove the marker and roll 2D6 on the table above, applying the effect at once."
+ },
+ {
+  "key": "fan70511",
+  "name": "Chapter Five, Mission Five (No Way Out)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: fixed starts, XR profiles, retry once each turn"
+ },
+ {
+  "key": "fan70011",
+  "name": "A5 Scavenger Hunt",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test placement order, base overlap and boarding recipient"
+ },
+ {
+  "key": "fan70016",
+  "name": "B5 Capture the Research Platform",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Review patrol paths, boarding and tournament scoring"
+ },
+ {
+  "key": "fan80116",
+  "name": "Battle of Srinagar",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Cantatum Bellum \"Silent Running\": cannot be targeted until it attacks or launches ordnance; moves at most half speed and cannot be on special orders. If destr"
+ },
+ {
+  "key": "fan80506",
+  "name": "Antioc 3: Critical Intercept",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed matched forces, VP fallback, no career renown."
+ },
+ {
+  "key": "fan10103",
+  "name": "C2 Brace for Impact",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Auxiliary fleet undefined"
+ },
+ {
+  "key": "fan50021",
+  "name": "Pirate Raid scenario table (Wolf Packs)",
+  "dep": "reference",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · XR parent scenarios and presets instead of period fleets; no campaign."
+ },
+ {
+  "key": "fan20101",
+  "name": "Surprise at Lachlon II",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Space station: weapons battery range 30cm (60cm figure kept for column shifts); lance battery and ordnance normal; may be crippled and out of action but witho"
+ },
+ {
+  "key": "fan90161",
+  "name": "Pirate Hulks · revised",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Of the nine fighter squadrons, two are elite. Ordinary fighters hit each other and are hit on 4+. An ordinary squadron against an elite squadron rolls 5+ to h"
+ },
+ {
+  "key": "fan20106",
+  "name": "The Trap",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Defender reinforcements may enter on any turn from turn 1. After turn 1 they may enter up to 30cm along the long table edges for each turn after the first, me"
+ },
+ {
+  "key": "fan40006",
+  "name": "Convoy",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Optional refit-only ordnance. Test: stock list payloads, whole squadrons only, lead convoy enters now; remaining units can follow turn two."
+ },
+ {
+  "key": "fan90021",
+  "name": "Retrieval",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Before the game, roll a D6; the derelict with that number carries the artefact."
+ },
+ {
+  "key": "fan50102",
+  "name": "Silent Strike",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Tau may shoot at their own hulked vessels to destroy them, to prevent discovery by the Kor'vattra."
+ },
+ {
+  "key": "fan10216",
+  "name": "The Belis Corona Mini-Campaign",
+  "dep": "reference",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Roster cap and starting refits. Trial Marine refits and battery-only Dark Eldar betrayal."
+ },
+ {
+  "key": "fan90145",
+  "name": "Asteroids? (Solblades, scenario four)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed high orbit platforms, no optional terrain"
+ },
+ {
+  "key": "fan30031",
+  "name": "Crossfire",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · both Tau groups share a captain. Fleet wins reported separately. Approximate planet and Ork box."
+ },
+ {
+  "key": "fan80106",
+  "name": "The Chart",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The asteroid field follows the rulebook asteroid field rules (p. 44 of the BFG rulebook)."
+ },
+ {
+  "key": "fan30104",
+  "name": "Starblade VII: A Prophecy Untold",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review drift timing and entry positions"
+ },
+ {
+  "key": "fan10516",
+  "name": "Chapter One, Mission One (When it all Comes Back)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: XR profiles, random leadership, ten turns, fighters on patrol, bomber inbound"
+ },
+ {
+  "key": "fan80026",
+  "name": "Death and Glory 2: Rear Guard Action",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Special One-Time Attack (Imperial ships with torpedo launch capacity): once per game each may make a second torpedo attack. Torpedoes are fired in the combat "
+ },
+ {
+  "key": "fan40004",
+  "name": "Raiders",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "attackerEntryEdge, commonFacingAndSeparation, tauHooksException, hideUntilFire, fleetDisengaged"
+ },
+ {
+  "key": "fan10093",
+  "name": "Titan Clash",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Organiser terrain · highest cost flagship fallback provisional."
+ },
+ {
+  "key": "fan10069",
+  "name": "Death and Glory!",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Draft · preset squadrons, Outer Reaches terrain and capture rules pending."
+ },
+ {
+  "key": "fan10171",
+  "name": "C6 Hide n' Seek",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Auxiliary Fleet undefined · primary only"
+ },
+ {
+  "key": "fan50002",
+  "name": "Star Fort Assault",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Each quadrant may use its weaponry against the enemy fleet (not against the fort itself), but the fort always targets the closest target, and lances fire only"
+ },
+ {
+  "key": "fan80126",
+  "name": "Cerberus Scenario 1: Into the Nebula",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Sub-plots, Imperial: the Venturer has Desperate Mission; the rest of the attacking fleet has Extended Duty (the Venturer automatically passes the roll) and Si"
+ },
+ {
+  "key": "fan40121",
+  "name": "Space Hulk Convoy",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The Space Hulk cannot fire at the start. At the start of each Imperial turn from turn 2, roll a D6; on 4+ a weapon system is reactivated: roll a D10: 1 Prow G"
+ },
+ {
+  "key": "fan90117",
+  "name": "The Defence of Macragge",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Claude ruling Q10: Magazine 10 profiles required"
+ },
+ {
+  "key": "fan90201",
+  "name": "Chapter Ten, Mission Ten (For the Greater Good)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Pre-set damage and orders as listed in the set-up."
+ },
+ {
+  "key": "fan30101",
+  "name": "Fannon's Patrol",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- All Ork ships are near the edge of the field \"running silent\". The Ork forces can attack at any time; when they do, all ships within that asteroid field are r"
+ },
+ {
+  "key": "fan90181",
+  "name": "Reunion at Daemon Run",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "Grey Knights use the standard Space Marine fleet rules. Inquisitor Coldiron +1 boarding modifier. Grey Knight vessels ignore the Mark of Slaanesh. Daemonhunter "
+ },
+ {
+  "key": "fan90141",
+  "name": "Brace for Impact",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Hurtling Asteroids use small BFG Asteroid Field markers and count as asteroid fields for all purposes. They traverse gas clouds and other asteroid fields and "
+ },
+ {
+  "key": "fan90056",
+  "name": "C5 Shepard Moon",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Boarding procedure provisional"
+ },
+ {
+  "key": "fan10002",
+  "name": "Fleet Engagement Variant",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Exotic sensor exceptions"
+ },
+ {
+  "key": "fan60003",
+  "name": "The Master Node (Solblades, scenario one)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed XR rosters, no optional campaign, swarm bases or custom defence lists"
+ },
+ {
+  "key": "fan90157",
+  "name": "Pirate Hulks (Scenario 2, untitled in the text)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Each hulk has 5+ armour, 8 hits, no turrets or shields; critical hits do nothing."
+ },
+ {
+  "key": "fan40003",
+  "name": "Raid First Scenario: Ork raiders vs Imperial convoy",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test readings: 20 cm deployment strip, Gauntlet terrain, 35 VP per destroyed cargo, ten-turn default. Standard cargo, no troop variants."
+ },
+ {
+  "key": "fan70111",
+  "name": "Hunter-Prey",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Within the Nebula the sunward edge has no effect; use a scatter dice for how the gas/dust clouds are placed length ways."
+ },
+ {
+  "key": "fan20201",
+  "name": "The Bait",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "centreFlagship, pursuersBehind, outerOrDeepSpace, reinforcementEntry, immediate25PercentAttacker, normalVP, fleetGone"
+ },
+ {
+  "key": "fan10256",
+  "name": "A3 The Influence of Space Power",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test long edges or mirrored 45cm corners from ambiguous diagram · split by points"
+ },
+ {
+  "key": "fan10276",
+  "name": "Chapter Seven, Mission Seven",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "XR Protector stand-ins, fixed wing, Necrons at sun edge, ten turns"
+ },
+ {
+  "key": "fan60501",
+  "name": "Line of Gehenna",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Defender may place D6 Phoenix Launchers in each deployment zone."
+ },
+ {
+  "key": "fan50026",
+  "name": "Raiders (new scenario, Magazine 1)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Counters are activated when a hunting vessel moves within 30cm; the counter is turned face up and that vessel completes its move. After the hunters' Movement "
+ },
+ {
+  "key": "fan90004",
+  "name": "Diversions",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · hidden weapons, Crowe command and explosion timing under review"
+ },
+ {
+  "key": "fan10141",
+  "name": "A2 The Road to Hell",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test planet to right · centre distances · 3 terrain pieces each"
+ },
+ {
+  "key": "fan70001",
+  "name": "Hunter Cadre",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- The surprised Pirate fleet has a -2 leadership modifier for the first D3 turns."
+ },
+ {
+  "key": "fan90036",
+  "name": "Wrecks O'Plenty",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Wrecks: the tokens cannot be targeted or interacted with by armaments or ordnance. At the end of each Player Turn, remove all Blast Markers in base contact wi"
+ },
+ {
+  "key": "fan30202",
+  "name": "Cadian Line",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Draft · fixed patrols, Chaos first, inferred route widths."
+ },
+ {
+  "key": "fan90121",
+  "name": "Starblade IX: Starblade",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": true,
+  "note": "Review retreat and victory readings"
+ },
+ {
+  "key": "fan40008",
+  "name": "Privateer Scenario II: Tau Space, Tau Trade",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test defenders: Gothic or Incursion. Inner biosphere."
+ },
+ {
+  "key": "fan40131",
+  "name": "Chapter Seven, Sub-Mission Seven (The Lost Tale)",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": true,
+  "objective": false,
+  "note": "Test: mobile Dal’yth Merchant, unarmed Orca marker, 1 HP, 90° turns, no orders, base contact wins. No printed turn limit."
+ },
+ {
+  "key": "fan70206",
+  "name": "The Battle of Callavell",
+  "dep": "source sketch",
+  "bad": [],
+  "explicit": false,
+  "objective": false,
+  "note": "- Line of Battle: at the start of each player's first and subsequent turns, he turns over the top marker; that division moves on within 10cm of its contact mark"
+ }
+]

@@ -1,0 +1,63 @@
+{
+ "code": "10025",
+ "title": "B2 Supply Run",
+ "id": "tp-b2-supply-run",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 17,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b2-supply-run.md",
+ "source": "BFG Tournament Mission Pack · PDF p.11",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "p 90 60 Planet"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-b2-supply-run.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Not stated. Page 2 of the pack: 1250 or 1500 points, official fleet list.",
+  "Battlezone and set-up": "- Celestial phenomena locations fixed; a medium planet in the centre of the battlefield.\n- Both players roll attack rating; the highest chooses whether to deploy first or second. Deployment zones 30cm in from the long board edge. Alternate deploying.\n- Diagram: \"30 cm Deployment Zone\" callouts at both long edges only.",
+  "First turn": "Each player rolls a die; the highest chooses to go first or second.",
+  "Special rules": "- Gravity well bonus: each non-crippled ship that spends one full game turn in the planet's gravity well gets its cost in bonus VP at game end, once per ship. It may be on no special orders except Burn Retros at any point of the full turn.\n- Secondary objectives by d6: Revenge!!!, Pyrrhic Avoidance, and the flagship objective.",
+  "Game length and end": "8 full turns or 2 hours, whichever comes first. Do not begin a new turn if there is insufficient time to complete it.",
+  "Victory conditions": "Standard victory points plus the gravity well bonus. Secondary objectives as listed above.",
+  "Diagram": "- Image: diagrams/tp-b2-supply-run.png (PDF p.11, left column under the Deployment text).\n- Orientation: landscape star-field rectangle; deployment zones are along the top and bottom (long) edges of the printed image. Table size is not printed.\n- Two dimension callouts, both \"30 cm\": top, a downward arrow from the top edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\"; bottom, an upward arrow from the bottom edge to a horizontal white line, labelled \"30 cm\" and \"Deployment Zone\".\n- The middle area is unlabelled. No other objects, ships or markers are drawn. Legend or caption: none.",
+  "Unclear text": "- The 5-6 objective is headed \"Disgraced Ship\" but its text is the Protect the Flag objective (as in B3). Reading: Protect the Flag.\n- The Partial cell of that objective prints \"This ship contributes to Your flagship was crippled or forced to disengage\". The first four words look like a stray copy from the Disgraced Ship table. Reading: \"Your flagship was crippled or forced to disengage\".\n- \"The gravity well of the planet\": its radius is not stated.\n- Reward values for Full and Partial secondary objectives are not stated.\n- Table size is not given."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "762 · Tournament Mission Pack p.2 requires cruiser or battleship in profile. B2 specifies two hours. Estimating time from completed rounds is provisional."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard"
+}

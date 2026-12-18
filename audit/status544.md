@@ -1,0 +1,11 @@
+# 16 December · build-room update
+
+Finished: Mercury back replaced with title miniature including cathedral and antenna. No new game release. Custom limit, movement message, briefing and dial share the selected timer. Simulated 9 and unlimited, both Cadia sides through battle, fleet composition tested separately.
+
+1. Gauntlet deployments (16), capacity results (120), two reversed battles and staged trophy claims passed. Planet Killer 36 reload pairs, 3 purchase cases, raid/surprise and both exterminator seats checked. Missing printed result for a damaged but uncrippled Convoy exit. No variant silently added.
+2. 216 planet balances and 628 placements passed. Campaign and non-campaign rolls, three sizes, two planets, both seats; not a human save reload or saved garrison. Role, appeal, repair, webway, base and siege tests ran. Docks attack did not win in siege216. This does not settle campaign exception questions.
+3. Sharp rule epoch 21 warmed from step 459, 41 updates observed. No snapshot collection. Still requires independent scenario sweep, per-group settlement and progress checks. Keep old pilot samples separate. No evaluation, adoption, search or release inferred.
+4. 99 map texts found, 45 still have illustration-only distances. Blueprint placement, reserve, tie and objective tests are not full games. No candidate approved. 139 upgrade rows indexed; 61 single printed references, 76 ranges or multiple, two line only. 13 aggregate differences, 31 unmatched names still need manual inspection.
+5. Keep all 16 groups (checklist451, progress510). Real reconnects, friends, physical phone, live receipts and human campaigns still need people. Tutorial choices: teach scoring before play or at the end; two Murders or Murder and Slaughter.
+
+Update: 10912 combinations (30 of 33, two difficulties) pass. All 31 training scenarios now have evaluator IDs in bench order and family labels. 6932 historical positions, 0 pilot mismatches. Synthetic fresh-network tests only: 24 positions, both architectures within 1e-9. Latest check at 45 epoch-21 updates; not settled. No learned policy trained on this epoch. 1204 simulated campaign presses, no failed list and all 12 award requests in the staged test. No public receipt implied.

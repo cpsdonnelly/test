@@ -1,0 +1,50 @@
+{
+ "code": "50111",
+ "title": "Raid Second Scenario: Ork raiders vs Imperial orbital installation",
+ "id": "wr-spreading-war-raid-2-orbital",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 166,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-2-orbital.md",
+ "source": "Warp Rift 28 (The Spreading War pt.1, raid series) · PDF p. 23-24",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 120 60 World",
+  "o 150 60 Port"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  30.0
+ ],
+ "diagram": null,
+ "notes": "Terminal 20 cm off rim for example planet. Ork placement not specified.",
+ "sourceRules": {
+  "Forces": "- Imperial: 6 cargo supply/fuel ships; 4 Sword escorts; 2 Dominator cruisers; 2 Firestorm escorts; 1 orbital terminal station. Warships form two groups of 1 Dominator, 2 Swords and 1 Firestorm each; the cargo ships are a third group.\n- Orks: 2 Terror Kroozers; 4 Ravager escorts; 4 Onslaught escorts; 1 Kill Kroozer escorted by 4 Savages; 6 Ramship escorts.\n- Substitutions must be as close as possible a fit; a ship without launch capacity must be replaced by one without launch capacity.\n- Station: one weapons battery strength 8, 360 degree arc, 3 bombers and 3 fighters in total.",
+  "Battlezone and set-up": "- Medium or large planet 30cm from the exact centre of the table, left or right of centre toward a short table side, as nearly equidistant from the long table edges as possible. All planets uninhabitable.\n- Orbital terminal 20cm from the planet's edge toward the nearest short table edge, on a line through the planet's centre.\n- Imperial ships in three groups close to the station, no closer than 20cm to the planet, \"powered up\". The cargo ships are not part of the warship deployment.\n- Table size is not stated (the next scenario mentions a 4x6 foot table). Ork deployment is not stated.\n- No diagram.",
+  "First turn": "Not stated.",
+  "Special rules": "- Jumping away: each of the three groups must make two consecutive All Ahead Full moves towards the near short table edge. Only the first AAF needs a command roll; the second is automatic (roll the AAF distance). If the ships have not left the near short edge after the second AAF they are removed anyway (jumped).\n- A separate player is meant to command each Imperial group (the cargo group may be run by a player with warships).",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Ork mission: destroy the station behind the planet. Victory points awarded normally.",
+  "Unclear text": "- Where and how the Orks enter, first turn, and game length are not given.\n- \"The station behind the planet\": reading: the station is on the far side of the planet from the table centre as placed.\n- The near short table edge for the jump: reading: the short edge on the same side as the planet and station.\n- Whether Imperial ships removed by jumping count as escaped or lost for VPs is not stated.\n- Whether the station counts as defences for VPs.\n- \"Imperial Naval forces are two separate groups ... equaling the above force totals\": consistent with the forces list (2 Dominators, 4 Swords, 2 Firestorms)."
+ },
+ "roster": "Imperial vs Orks",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "501",
+ "manual": true
+}

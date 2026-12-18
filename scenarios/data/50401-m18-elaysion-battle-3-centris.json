@@ -1,0 +1,50 @@
+{
+ "code": "50401",
+ "title": "Battle 3: Liberation of Centris (Elaysion)",
+ "id": "m18-elaysion-battle-3-centris",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 128,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-3-centris.md",
+ "source": "BFG Magazine 18 · Magazine 18 PDF p.9 roster (printed 7), PDF p.10 map and rules (printed 8)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 Fleet-A",
+  "b 0 90 180 30 Fleet-B"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": [
+  "sector"
+ ],
+ "notes": "Centris • control overlay. Raid or suggested Cruiser Clash, not a fixed board. Table overlay comes from the chosen raid, not the sector map.",
+ "sourceRules": {
+  "Forces": "Imperial attackers: Aegis (180 points, Ld8) and Achilles (110 points, lances, Ld8); printed as 300 points. Chaos defenders: Bloodlust, Hellfire heavy cruiser, 295 points, Ld7.",
+  "Battlezone, set-up, first turn, special rules, game length, victory conditions": "Not printed. Use any raid scenario; Cruiser Clash is recommended (already in the booklet).",
+  "Diagram": "This is a campaign sector map, not a tabletop deployment diagram. No table layout is printed for this battle.\n\n- Image: diagrams/m18-elaysion-battle-3-centris.png (BFG Magazine 18, PDF p.10, printed p.8).\n- Title on the map: \"ELAYSION SECTOR\", \"PRATH VEIL SUBSECTOR\", \"BATTLE FOR CENTRIS\" (the top of the title is partly cropped by the page's picture edge).\n- Same system layout as the other two maps: 1 \"ANTIOC (F)\", 2 \"GUIDUS PRIME (H)\", 3 \"KASNEON (C)\", 4 \"VON SAARK (C)\", 5 \"AQUADON (A)\", 6 \"NUBT (A)\", 7 \"RA (H)\", 8 \"MONOBITH (M)\", 9 \"CENTRIS (H)\", 10 \"GATEUX (M)\", 11 \"DUMLINS (A)\", 12 \"N268-011/4 (P)\"; \"PRATH NEBULA\", \"ADEN LAYA SUBSECTOR\", \"KAABRINA SUBSECTOR\".\n- Control labels: \"CHAOS\" at Ra, Guidus Prime, Antioc and Centris; \"IMPERIAL\" at Monobith, Kasneon and Von Saark.\n- Arrows (directions uncertain in places): a curve from the Aden Laya lane towards Ra; two arrows from Kasneon up towards Ra and Monobith; an arrow from Guidus Prime towards Kasneon; a double-ended arrow between Guidus Prime and Von Saark; an arrow from Kaabrina towards Von Saark; a long arrow from Von Saark to Centris.",
+  "Unclear text": "- 180 + 110 = 290, not the printed 300. Image reading of the list shows 300; unresolved.\n- Renown, repairs and appeals follow the Vagaries of War rules (not reprinted)."
+ },
+ "roster": "Imperial vs Chaos (quick skirmish; campaign battle 3)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "1049 · Use recommended Cruiser Clash. 30cm edge zones inherited from local parent, sides rolled. Magazine roster overrides normal equal numbers and cost limit; Lunar/Hades proxies, printed 300 not reconciled."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "504",
+ "manual": true,
+ "blocked": "No standalone victory text",
+ "mapReference": "Cruiser Clash suggested"
+}

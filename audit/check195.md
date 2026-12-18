@@ -1,0 +1,5 @@
+15 Dec · P0 4b5d69f2 added to the outstanding list, alongside the release plan in plan193. Solo movement used raw mount damage, shooting included damaged mounts and added the selected base radius. Current build uses per-sector disabled checks in both views, no added radius. No cache: marks cleared and rebuilt. Staged Lunar port, firing and Necron checks passed; exact Infidel incident unconfirmed, only poster visible.
+
+Reviewed title miniature on both aspect ratios, shared fleet library and replay categories on desktop. Not a human replay/reconnect test. Timing, priority (432 outcomes), duel reload (168), colony (48+8) and solo reload regressions passed. Learned linear test accuracy .837, log loss .3786; not fitted network parity or game win rate. Both runs paused, holdout and adoption decisions not due. No release.
+
+15 Dec 02:43 UTC · P1 watch mode, non-training release backlog. Creator reports live v1040 AI vs AI lacks pause/resume, inspection of either fleet's ship stats and viewing arcs. Track separately from the solo missing-arcs incident; verify inspection doesn't issue orders or change the AI's selection. Queued, not implemented.

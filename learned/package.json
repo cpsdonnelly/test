@@ -1,0 +1,8 @@
+{
+  "name": "bfg-learned-eval",
+  "private": true,
+  "description": "Offline training for the learned evaluation (learned/DESIGN.md). Not part of the game: the game uses model.mjs only.",
+  "type": "module",
+  "dependencies": { "@tensorflow/tfjs-node": "^4.22.0", "@tensorflow/tfjs": "^4.22.0" },
+  "optionalDependencies": { "@tensorflow/tfjs-backend-wasm": "^4.22.0" }
+}

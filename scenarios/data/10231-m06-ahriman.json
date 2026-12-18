@@ -1,0 +1,62 @@
+{
+ "code": "10231",
+ "title": "Ahriman's Arrival",
+ "id": "m06-ahriman",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 117,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m06-ahriman.md",
+ "source": "BFG Magazine 6 · Magazine 6, printed p.19-21 (PDF p.21-23)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 0 60 1",
+  "o 90 5 2–3",
+  "o 90 115 4–5",
+  "o 180 60 6"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  30.0,
+  60.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R2/m06-ahriman.png",
+   "state": "one label",
+   "cm": [
+    30.0
+   ]
+  }
+ ],
+ "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Imperial: up to 2,000 points; at most one battlecruiser, one Nova Cannon-equipped vessel, and one carrier with up to four launch bays; escorts and other cruisers as normal; no battleships. Grouped into five divisions as normal.\n- Chaos: up to 2,000 points; at most one battleship; no Planet Killer or Blackstone Fortress. Ahriman (200 points) must be the commander. Warmasters and Lords may only take Marks of Tzeentch. One division of up to 300 points of ships should be created.\n- Historical forces are listed as printed above.",
+  "Battlezone and set-up": "- Escalating Engagement (rulebook) set-up, with celestial phenomena determined as normal and forces deployed normally.\n- Imperial forces select and deploy their reinforcements as in a normal Escalating Engagement.\n- The Chaos player places one Contact marker on the table edge of his choice at the end of his first turn; it represents the rest of the Chaos fleet, which arrives at the beginning of turn 2.\n- Diagram (read from the page image): a table with a shaded central rectangle labelled \"ENEMY MARKERS MAY NOT BE PLACED WITHIN 60CM OF EACH OTHER\". A double arrow, 30cm, marks the border between the table's bottom edge and the shaded rectangle (it is printed at the lower left, running vertically). The four table edges are numbered 1 (left), 2-3 (top), 4-5 (bottom), 6 (right). No other dimensions.",
+  "First turn": "Not stated (follows Escalating Engagement).",
+  "Special rules": "- The Imperial forces have the 'Blood Bond' subplot from the Legacies of War table.\n- The ship carrying Ahriman is treated as on a 'Desperate Mission'.\n- Ahriman: Leadership 10; gives the Chaos fleet one re-roll per turn as Abaddon does; uses Abaddon's 'You have failed me for the last time' rule; 'I'll be back' (may return even if his ship is destroyed); Blessing of Tzeentch (enemy ships firing at his ship suffer a right column shift on the Gunnery table); Ward of Chaos (enemy ships within 15cm of his ship count as having one Blast marker on their base); Daemonic Horde (once per game, roll a D6 and roll that many dice to hit one enemy ship's armour value; shields count against the damage; check for Critical Hits). Cost 200 points; may only be used with the opponent's permission; must be the chief Warmaster.",
+  "Game length and end": "Not stated (follows Escalating Engagement).",
+  "Victory conditions": "Imperial forces get 75% of the Victory points for crippling Chaos vessels, rather than the normal 25%. Chaos forces get no points for holding the field.",
+  "Diagram": "- Image: diagrams/m06-ahriman.png (BFG Magazine 6, PDF page 22, printed p.20, top of the page).\n- Orientation: landscape rectangle, long edges at top and bottom. Table size not printed.\n- A darker shaded rectangle fills the centre, with a margin of lighter table around it on all four sides. Its text: \"ENEMY MARKERS MAY NOT BE PLACED WITHIN 60CM OF EACH OTHER\".\n- Dimension callout: one vertical double arrow labelled \"30cm\" at the lower left, measuring the gap between the shaded rectangle's bottom edge and the table's bottom long edge. No other callouts. The side margins and top margin are drawn but carry no value.\n- Edge labels (inside the border): \"1\" at the left edge, middle; \"6\" at the right edge, middle; \"2-3\" at the top edge, near the centre; \"4-5\" at the bottom edge, near the centre.\n- No ships, planets or other objects. No caption.",
+  "Unclear text": "- Game length is not stated; it relies on Escalating Engagement in the BFG rulebook.\n- The map shows how the Contact marker may be placed: numbers 1, 2-3, 4-5, 6 on the table edges, but the text does not say they are random edge rolls for the Contact marker. It says the Chaos player chooses the edge. Question: what are the numbers and the shaded rectangle used for? Reading: the Escalating Engagement random edge map for Imperial reinforcements, with enemy markers kept 60cm apart in the shaded zone.\n- Which 30cm the double arrow shows is unclear on the map (reading: the shaded rectangle is 30cm from the long table edges).\n- \"Ahriman's Leadership value of 10\" and \"Abaddon's re-roll\" rely on Warp Storm and White Dwarf rules not reproduced here; 'You have failed me for the last time' and 'I'll be back' are not described. The 'I'll be back' text does not give a mechanic.\n- \"Blood Bond\" (Legacies of War table) and \"Desperate Mission\" are referred to the rulebook and not described.\n- \"Entire of the rest of the fleet\" arrives at the start of turn 2: where on the edge, and whether it needs to be within a given distance of the marker, is not stated.\n- \"Rather than the normal 25%\": the crippling VP percentage is changed to 75% for the Imperial side.\n- \"Blackstone Fortress\" and \"Planet Killer\" restrictions are only for Chaos."
+ },
+ "roster": "Chaos (Ahriman, Tzeentch) vs Imperial Navy",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true
+}

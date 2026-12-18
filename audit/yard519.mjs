@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame musterUnit freight519 stores63 torpCost'.split(' '));a.newGame();let g=a.G;Object.assign(g,{scen:'navigate',auto:true,ships:[],units:[]});let f={list:'wolf509'};for(const free of [true,false]){const u=a.musterUnit(f,0,{ships:[['infidel','A'],['infidel','B']],up:free?['free509']:[]});assert.equal(a.freight519(u),!free)}const q=a.musterUnit({list:'merchantfleet'},0,{ships:[['transport','A']]}).ships[0];assert.equal(q.skin79,'courier487');const u={ships:['rtbrig'],up:['rtfish'],tk:'refit'};assert(a.stores63(f,u).includes('refit'));assert.equal(a.torpCost(u),20);console.log('pirate escorts, courier and brig passed')

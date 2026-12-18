@@ -1,0 +1,56 @@
+{
+ "code": "50202",
+ "title": "They Come Only to Murder",
+ "id": "m13-murder",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 9,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-murder.md",
+ "source": "BFG Magazine 13 · Magazine 13, printed p.19 (PDF p.21)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Planet"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  60.0,
+  90.0
+ ],
+ "diagram": [
+  "Off table",
+  "Defenders ≤60 cm",
+  "Planet in centre",
+  "Raiders ≥90 cm",
+  "Attacker edge"
+ ],
+ "notes": "Earlier west-edge illustration replaced by two distance tests. Neither 220 × 150 nor the attack edge is prescribed. Reference point on planet unresolved.",
+ "sourceRules": {
+  "Forces": "- Defender: points total agreed; up to a quarter of the total may be spent on planetary defences.\n- Dark Eldar (attacker): 75% of the defender's total points.",
+  "Battlezone and set-up": "- A medium planet in the middle of the table; roll on the planet table on rulebook p.140 for its type, re-rolling if uninhabited. Primary or inner bio-sphere.\n- The defender deploys first, after declaring squadrons. Roll a D6 per ship or squadron: 1 off table (roll a die at the start of each turn; if equal to or less than the current turn number it arrives from the defender's board edge); 2-3 within 60cm of the planet, on standby (rules in the rulebook \"Surprise Attack\" scenario, p.72); 4-5 within 60cm of the planet with -1 Ld in the first turn; 6 within 60cm of the planet.\n- The Dark Eldar deploy at least 90cm from the planet, along the attacker's table edge.\n- No deployment diagram.",
+  "First turn": "The Dark Eldar take the first turn.",
+  "Special rules": "- Dark Eldar Hit & Run attacks may target the planet or any planetary defences as if they were ships. Each success causes no damage but earns the Dark Eldar +50 victory points.\n- Any crippled Dark Eldar ship must attempt to disengage in each turn afterwards.",
+  "Game length and end": "Until the Dark Eldar have disengaged or the defending fleet is entirely destroyed.",
+  "Victory conditions": "Both fleets score victory points as normal, the Dark Eldar also from raiding. The highest score at the end wins.",
+  "Unclear text": "- Which table edge is the defender's board edge is not stated (reading: the edge opposite the attacker's).\n- The rulebook references (pp.72, 140) are to the original BFG rulebook; not checked here.\n- Whether \"disengage\" for crippled Dark Eldar means the normal disengage rules (ships may use All Ahead Full to leave) is not stated."
+ },
+ "roster": "Dark Eldar vs any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "502",
+ "manual": true,
+ "baseVP": "standard"
+}

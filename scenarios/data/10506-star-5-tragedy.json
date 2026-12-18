@@ -1,0 +1,57 @@
+{
+ "code": "10506",
+ "title": "Starblade V: Tragedy Within the Heart",
+ "id": "star-5-tragedy",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 173,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-5-tragedy.md",
+ "source": "Starblade · PDF p.26",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 45 0 90 30 -",
+  "b 0 90 180 30 -",
+  "v 60 90 30 -",
+  "v 120 90 30 -",
+  "h 90 5 90 22",
+  "h 90 115 90 98"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Fleet Engagement D. Eldar white, Tau dark grey. Read division arrows.",
+ "sourceRules": {
+  "Forces": "- Eldar: Spirit of Arina (Admiral Akaeris Starblade, Ld9, 2 re-rolls); Dragonship Cerysheal (Ld10, Farseer Eriel Erychien); Wraithships Eternity (Ld8) and Destiny (Ld9); 2 Shadowhunter Class Destroyers Starspeed (Ld9); 2 Aconite Class Frigates Arith Kian (Ld9); 3 Hemlock Class Destroyers Oriosa Novar (Ld9).\n- Tau: Explorer Class Battleship Bor'kan Ky'a'lis Ti'kol (Kor'o Ti'kol, Ld9, 1 re-roll); Protector Class Cruisers Bor'kan Shi'tiu La'tera (Ld8), Bor'kan Vio Ta'is (Ld8), T'au M'senyis Sheva's (Ld7); Emissary Class Light Cruisers Bor'kan Naya's Shem'na (Ld8) and Bor'kan Tly'vo (Ld6); 5 Castellan Class Frigates Bor'kan Siu'vin'sho (Ld7).",
+  "Battlezone and set-up": "- Table 180cm x 120cm, deep space; celestial phenomena as usual.\n- Standard fleet engagement scenario from the rulebook, with a pre-determined set-up: set-up D. The Eldar deploy in the white zone and the Tau in the dark grey zone.\n- No diagram is printed here; the zones are in the rulebook scenario.",
+  "First turn": "Both players roll a D6; the higher roller may decide to go first or second.",
+  "Special rules": "None printed beyond the fixed set-up.",
+  "Game length and end": "The battle lasts until either fleet is destroyed or disengaged.",
+  "Victory conditions": "The battle lasts until either fleet is destroyed or disengaged. The Spirit of Arina must survive.",
+  "Unclear text": "- The rulebook's fleet engagement \"set-up D\" is not printed; which rulebook and edition is not given (the booklet's own Fleet Engagement may have different formation letters).\n- Which zone is \"white\" and which is \"dark grey\" is not drawn here.\n- The victory text does not say what happens if the Spirit of Arina is destroyed (reading: the Tau win).\n- Whether Cerysheal, Eternity, Destiny and the Corsair ships all remain at scenario IV's damage levels."
+ },
+ "roster": "Eldar vs Tau",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619",
+  "star877"
+ ],
+ "objectives": [
+  "Arina must survive · VP"
+ ],
+ "family": "105",
+ "manual": true
+}

@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('newGame G musterUnit rerollOK spend511 commandMenu'.split(' '));a.newGame();const g=a.G;Object.assign(g,{turn:1,cmd:[],ships:[],units:[],scen:'fleet'});const f={list:'wolf509'},s=a.musterUnit(f,0,{ships:[['murder','Wolf']]}).ships[0];s.off=false;const c=g.cmd[0]={ship:s,rerolls:3};assert.deepEqual(a.commandMenu(f).map(c=>c.pts),[50,75,100]);for(let i=1;i<=3;i++){g.turn=i;assert(a.rerollOK(0,s));a.spend511(c);assert(!a.rerollOK(0,s))}g.turn++;assert(!a.rerollOK(0,s));console.log('3 turns passed')

@@ -1,0 +1,59 @@
+{
+ "code": "80526",
+ "title": "Guns of Naravona",
+ "id": "nem-guns-naravona",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 161,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-guns-naravona.md",
+ "source": "Book of Nemesis · printed p.41 (PDF p.43)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "h 90 20 90 100",
+  "l 0 0 180 Defender",
+  "l 0 120 180 Attacker"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  80.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-guns-naravona.png",
+   "state": "one label",
+   "cm": [
+    80.0
+   ]
+  }
+ ],
+ "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Attacker: 1000 points.\n- Defender: 1000 points, plus the Naravona Battlestation in the middle of the Defender's deployment zone.",
+  "Battlezone and set-up": "- No celestial phenomena in the middle of the table (the Naravona passage); phenomena at the sides are generated as normal.\n- Standard deployment rules, but on a D6 roll of 4+ the Attacker deploys one of the Defender's ships or squadrons.\n- Diagram: Defender's deployment zone along the top table edge (battlestation placed in the middle of it), Attacker's deployment zone along the bottom edge, with an 80cm dimension line between them labelled \"Naravona Passage\". The page is landscape, so the long edges are the left and right sides; the diagram does not label table size.",
+  "First turn": "The Attacker has the first turn.",
+  "Special rules": "- Attacker may deploy one Defender ship or squadron on a D6 roll of 4+ (see set-up; the text does not say whether this is rolled once or per ship).\n- Campaign effect: see Verbatim text.",
+  "Game length and end": "The game lasts until the Attacker destroys Naravona, or the Attacker's fleet is destroyed or disengages.",
+  "Victory conditions": "The Attacker must destroy Naravona. By implication the Defender wins if the Attacker's fleet is destroyed or disengages.",
+  "Diagram": "- Image: diagrams/nem-guns-naravona.png (PDF page 43, landscape page; printed page 41).\n- Orientation: as printed, the Defender's zone is the top edge and the Attacker's zone is the bottom edge. The picture is wider than tall, so the zones run along the long edges. No table size printed.\n- Top band (darker grey, full width): \"Defender's Deployment Zone (place the battlestation in the middle)\".\n- Bottom band (darker grey, full width): \"Attacker's Deployment Zone\".\n- Between them, a vertical double-headed white arrow about two thirds of the way across, from the top band to the bottom band, labelled \"80 cm\". Centre label \"Naravona Passage\" left of the arrow, about the middle of the picture.\n- Asteroid icons (not labelled): two columns of asteroid groups along the left side and two columns along the right side, spanning the full height, including parts of both deployment bands. The central stretch is empty.\n- No legend or caption.",
+  "Unclear text": "- Whether the 4+ roll to let the Attacker deploy a Defender ship is rolled once, or for each ship or squadron.\n- Stats of the Naravona Battlestation are not given in the scenario.\n- Whether the diagram's 80cm is the gap between the two deployment zones (reading) and what table size the scenario assumes.\n- The text does not name a winner if the game ends on turn limit; there is no turn limit."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "805",
+ "manual": true
+}

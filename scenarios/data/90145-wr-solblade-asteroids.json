@@ -1,0 +1,61 @@
+{
+ "code": "90145",
+ "title": "Asteroids? (Solblades, scenario four)",
+ "id": "wr-solblade-asteroids",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 122,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-asteroids.md",
+ "source": "Warp Rift 41 (Solblades) · PDF p. 18 (printed 18)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "b 0 0 30 120 Tyranids",
+  "a 165 0 15 120 Defences",
+  "p 180 60 Solblade"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  25.0,
+  30.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-asteroids.png",
+   "state": "no scale",
+   "cm": []
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "- Solblade: up to 250 points, plus up to 250 points of stationary High Orbit Defences.\n- Tyranid: a fleet of 1,500 points including at least one (preferably more) Hiveship.",
+  "Battlezone and set-up": "- Primary Biosphere. Celestial phenomena per the rulebook or by agreement.\n- The Solblade player picks one short table edge as the defensive line. Defences are placed up to 15cm from that edge. The Solblade vessel(s) start in the centre of that edge.\n- The Tyranid fleet starts up to 30cm from the opposite short edge.\n- Diagram: a plain table with \"Tyranid entry edge\" on the left short edge labelled 30cm and \"Solblade edge\" on the right short edge labelled 15cm. No other dimensions.",
+  "First turn": "The Tyranid fleet takes the first turn.",
+  "Special rules": "- Thrown asteroids: any Hiveship or Tyranid cruiser may choose not to use its prow weaponry and throw asteroids instead (no asteroid field needed). Thrown in the shooting phase, an asteroid moves each turn 25cm straight forward, and halts when it meets a planet, moon or asteroid field. When it drops into a warp rift roll a D6: on a 4+ it scatters 4D6 + 30cm from the centre of the warp rift.\n- On contact with an enemy spaceship (or another Tyranid vessel) the asteroid rolls 4 dice against the armour value it faces; each success inflicts one point of damage. Shields block these (place blast markers as for a shooting attack).\n- Solblades or any ship may shoot at asteroids: treated as escorts on the gunnery table with an \"armour\" of 4+. An asteroid must be hit twice to be removed; place a blast marker when that happens.\n- Ordnance ignores and cannot attack the asteroids.",
+  "Game length and end": "Until the Tyranid fleet is destroyed, or the Solblade plus defences are destroyed. Maximum 8 turns.",
+  "Victory conditions": "The Tyranid goal is to hurl as many asteroids as possible past the Imperial defences in eight turns. Score of asteroids past the defences: +10 major Tyranid victory; 7-10 minor Tyranid victory; 3-7 draw; 3 or less Solblade victory.",
+  "Diagram": "- Image: diagrams/wr-solblade-asteroids.png (PDF p.18). Plain dark-blue star field; no table size printed.\n- Orientation: landscape; short edges left and right.\n- Left short edge: vertical (stacked-letter) text \"TYRANID ENTRY\" with \"30cm\" printed above it.\n- Right short edge: vertical (stacked-letter) text \"SOLBLADE EDGE\" with \"15cm\" printed above it.\n- Nothing else is drawn (no planets, defences, asteroid markers or arrows). No caption.",
+  "Unclear text": "- Diagram: the \"30cm\" and \"15cm\" labels are placed above the edge texts with no arrows or lines, so what they measure is read from the rules text (Tyranids up to 30cm from their edge; defences up to 15cm from the Solblade edge).\n\n- The victory table overlaps at 7 and 3 (and +10 versus 7-10): 7 and 3 each fall in two bands, and 10 falls in two. Reading: \"+10\" means 11 or more (or the 10 band is the major victory); the owner should rule.\n- \"Past the Imperial defences\" is not defined: whether an asteroid counts when it leaves the Solblade table edge, or when it passes the defences' line, is not stated.\n- Whether an asteroid that hits a ship and does damage still counts as passing is not stated.\n- \"Scatters 4D6 + 30cm away\" has no direction given (reading: random direction by scatter dice or direction die).\n- How a thrown asteroid is placed (which arc, which base, how many per ship, whether it has a size) is not stated.\n- \"Roll 4 dice versus the armour value they are facing\" is ambiguous for Tyranid targets (armour on the Tyranid datasheet), and whether the 4+ \"armour\" for shooting at asteroids also applies to lances.\n- Why the \"Hiveships must be included\" matters: Hiveships and Tyranid cruisers can throw asteroids (reading).\n- The 250 points of High Orbit Defences: which defences are allowed is not stated."
+ },
+ "roster": "Solblades (with Imperial defences) vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "1048 · Mirrored by choice, fixed XR platforms, one rock per shooter per Tyranid shooting phase; cross short edge. Ties 3 hold, 7 minor, 10 minor. See ledger."
+ ],
+ "code_rules": [
+  "folio619",
+  "Private draft · 1093–94,1103 · independent Swords, mixed option, damage control and drifting escorts · see review851 and savi-guesses"
+ ],
+ "objectives": [],
+ "family": "901",
+ "manual": true
+}

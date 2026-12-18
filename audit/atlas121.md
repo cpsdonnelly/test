@@ -1,0 +1,5 @@
+# Tactica • minimalist map master • 14 December 2026
+
+[279-page atlas](/cdn/value.514603b723d95efa2a6e97a6879028b2499faa1c503f8391ebab4d6005ba1731.pdf) supersedes the coloured map supplement for viewing. 211 base sheets and 54 supplements. Use black linework on white, simple marks and labels, dashed guides, restrained grey only where the text refers to it. Separate the rule from the illustration in notes. Previous source proof links are for comparison, not part of the new artwork.
+
+25 of the 30 play previews now show actual XR Companion figures from cpsdonnelly/BFG-Scenarios d6fe2e9 reference/booklet_rules/media, linked per page, not a claim that in-game distances match. One sample for multi-layout missions. The remaining five (Fleet Battle, Parol's Bait, Daemon Blockade, Hidden Convoy, Planetary Assault) remain examples. Outpost redrawn as a vector line diagram per Warp Rift 37 PDF p15. See maps120 for earlier illustration assumptions, wordReview1001 for text conflicts. Screened all at thumbnail scale and checked monochrome render; no new rules approved.

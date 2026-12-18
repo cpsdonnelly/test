@@ -1,0 +1,60 @@
+{
+ "code": "10146",
+ "title": "A6 The Black Hole",
+ "id": "tp-a6-black-hole",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 198,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a6-black-hole.md",
+ "source": "Tournament Mission Pack PDF pp.2, 9",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B",
+  "o 90 60 Rift"
+ ],
+ "stated": [
+  30
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "pull": "turnD6",
+  "secondary": [
+   "headhunt",
+   "escort",
+   "break"
+  ],
+  "deployment": "high rating chooses first deployer, alternate",
+  "hours": 2
+ },
+ "review": "Short edge by organiser.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ],
+ "rulings": [
+  "775 · A6 p9: organiser simulated by player choice or random AI side. Sum one shared roll of round-number D6; pull along table x, stem beyond edge destroyed; normal rift test interrupts pull. Include drifting wrecks without paying twice. Half cost rounded down per ship, score remaining escort group separately. Full trios per exiting squadron. Review interrupted rift movement, nonstandard exits, mixed escort losses, AI weight and AA."
+ ]
+}

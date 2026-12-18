@@ -1,0 +1,51 @@
+{
+ "code": "30036",
+ "title": "The Hammer Needs an Anvil",
+ "id": "wr-hammer-needs-anvil",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 108,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-hammer-needs-anvil.md",
+ "source": "Warp Rift 34 (Tales from the Book of the Void) · PDF p. 45 (printed not checked)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 0 0 120 I",
+  "v 180 0 120 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Head-on interception is a reading. Lart’s whereabouts stay secret.",
+ "sourceRules": {
+  "Forces": "- Jeremiah Crowe (Inquisitor Lord, Ordo Hereticus; leadership 10 and an additional re-roll; Ordo Hereticus rules for boarding and hit & run): Inquisitorial Cruiser Damnation's Fear with the dorsal lance upgrade.\n- Rogue Trader Premar Lart (leadership 9): Rogue Trader Cruiser Sunstar with advanced shielding; 2 Armed Freighters; 4 Cargo Transports.\n- No points values.",
+  "Battlezone and set-up": "- Any battlezone, generated as per the rulebook.\n- 180cm x 120cm table. Both fleets deploy on one of the short table edges (reading: each fleet on its own short edge; see Unclear text). The Damnation's Fear \"intercepts head-on\".\n- The Premar Lart player secretly writes down which ship Premar Lart is hiding on.\n- No deployment diagram.",
+  "First turn": "Jeremiah Crowe has the first turn.",
+  "Special rules": "- To capture Premar Lart, Crowe must successfully board the correct enemy vessel. A successful hit & run attack reveals Premar Lart's location but does not capture him.\n- If the ship carrying Premar Lart would explode from the hit & run attack, place an ordnance marker: Premar Lart's escape pod, speed 15cm, which can dock with a friendly ship. The Damnation's Fear can intercept it by moving over it. Attack craft from the Damnation's Fear can lock the escape pod in place.",
+  "Game length and end": "Until Premar Lart is captured, escapes, or the Damnation's Fear is destroyed.",
+  "Victory conditions": "- Crowe wins if he captures Premar Lart.\n- Premar Lart wins if he escapes from the opposing table edge or destroys the Damnation's Fear.",
+  "Unclear text": "- \"Both fleets are deployed on one of the short table edges\" is ambiguous. Reading: each fleet deploys on opposite short edges (the opposing table edge is where Premar Lart escapes), but the text can be read as both on the same edge.\n- Deployment depth and spacing are not given.\n- How the successful boarding is resolved (whether a boarding action rather than a hit & run attack is used) is not stated.\n- Escape pod: whether the pod can be shot, whether it moves each turn and whether it also escapes off the opposing edge are not stated.\n- Whether Premar Lart escapes if the ship he is on leaves the table is implied by the victory condition (reading: yes).\n- Points values for either fleet are not given, nor are the \"Inquisitorial Cruiser\", \"Sunstar\" or \"dorsal lance upgrade\" stats."
+ },
+ "roster": "Imperial (Ordo Hereticus) vs Rogue Trader",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "300",
+ "manual": true
+}

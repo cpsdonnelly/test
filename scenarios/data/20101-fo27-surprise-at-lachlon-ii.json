@@ -1,0 +1,60 @@
+{
+ "code": "20101",
+ "title": "Surprise at Lachlon II",
+ "id": "fo27-surprise-at-lachlon-ii",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 98,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo27-surprise-at-lachlon-ii.md",
+ "source": "Fanatic Online 27 (Surprise at Lachlon II) · Fanatic Online file 27salii, PDF p.1-3",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 90 15 Chaos",
+  "b 0 105 90 15 Navy",
+  "r 0 15 20 48 Belt",
+  "p 169 11 World",
+  "o 140 22 -",
+  "o 143 52 -",
+  "p 141 37 Port"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  15.0,
+  30.0,
+  60.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "180 × 120 minimum. Sun south. Moons SW by dice, station halfway between.",
+ "sourceRules": {
+  "Forces": "- Both 1,000 points. Imperial: Emperor battleship Legatus Stygies free; space station costs 130 points from the allowance. Chaos: Repulsive grand cruiser Foe-Reaper free. Both choose an Admiral as normal. No other battleships, battlecruisers, grand cruisers or heavy cruisers.",
+  "Battlezone and set-up": "Table 120cm wide by 180cm long (larger allowed). Primary Biosphere with at least one asteroid belt, one medium planet and two moons. The planet is in the northeast corner touching the north and east edges, sunward edge due south. Moon distances are D6 x 10cm instead of 2D6 x 10cm, placed southwest of the planet using the 90-degree triangular-ruler method (six 15-degree zones, D6 per moon). The space station sits at the exact midpoint of the line between the moons. An asteroid field in the northwest corner extends south for at least half the table. Optional extra phenomena in the southern quadrants.\nImperial sets up first in the southwestern quadrant, 15cm deep; may place one cruiser or one escort squadron at the space station. Chaos sets up in the northwestern quadrant, 15cm deep.",
+  "First turn": "The Chaos fleet.",
+  "Special rules": "- Space station: weapons battery range 30cm (60cm figure kept for column shifts); lance battery and ordnance normal; may be crippled and out of action but without Catastrophic Damage roll; cannot be destroyed.\n- Legatus Stygies: flagship; no Shark assault boats; free; 10 hits for crippling and out of action instead of 12; only \"Brace for Impact!\" special order; no ordnance reloading.\n- Foe-Reaper: free, must be flagship.",
+  "Game length and end": "10 turns or until a victory condition is met.",
+  "Victory conditions": "Chaos wins automatically if the Legatus Stygies is destroyed. Imperial wins automatically if the Legatus Stygies docks (base contact with the station, declared in high orbit) and survives a single turn. After 10 turns: normal VPs, with Foe-Reaper destroyed worth 125% and a crippled (not destroyed) Legatus Stygies worth 50% to Chaos. Holding the field counts for nothing.",
+  "Unclear text": "- \"Hits set at 10 (use that number to calculate for crippling and out of action) instead of 12\": the number of hits actually used by the Legatus Stygies for destruction is not stated (reading: destruction still at 12 total damage is not clear).\n- The scenario says the table is 120cm by 180cm, but \"northeastern corner/sunward edge due south\" leaves the orientation of the long axis not stated.\n- \"Imperial deployment zone is as wide as the southwestern quadrant, and extends to 15cm\": reading 15cm deep.\n- \"Ten turns\" has a rule for victory conditions but the Chaos player \"automatically wins\" ordering when both occur in the same turn is not stated.\n- Ship stats (Legatus Stygies, Foe-Reaper, space station) not transcribed (to revisit).\n- \"Lachlan\"/\"Lachlon\" spelled both ways in source.\n- The docking \"survives a single turn\": which turn (the turn after docking) is not stated."
+ },
+ "roster": "Imperial Navy (Legatus Stygies) vs Chaos (Foe-Reaper)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "201",
+ "manual": true,
+ "turns": 10
+}

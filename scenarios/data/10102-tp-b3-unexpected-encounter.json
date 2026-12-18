@@ -1,0 +1,63 @@
+{
+ "code": "10102",
+ "title": "B3 An Unexpected Encounter",
+ "id": "tp-b3-unexpected-encounter",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 199,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md",
+ "source": "Tournament Mission Pack PDF pp.2, 12",
+ "turns": 8,
+ "order": {
+  "first": "choice"
+ },
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 60 0 120 -",
+  "v 120 0 120 -",
+  "l 0 60 180 -",
+  "o 30 30 1",
+  "o 90 30 2",
+  "o 150 30 3",
+  "o 30 90 4",
+  "o 90 90 5",
+  "o 150 90 6"
+ ],
+ "stated": [],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "limits": [
+  1250,
+  1500
+ ],
+ "terrain": "organiser",
+ "tournament": {
+  "detachments": 3,
+  "secondary": [
+   "headhunt",
+   "rift",
+   "protect"
+  ],
+  "hours": 2
+ },
+ "review": "Six equal cells shown on XR table, not literal 2ft; confirm turn 3 edge and cell numbering.",
+ "objectives": [],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "standardVP",
+  "tournament617"
+ ],
+ "rulings": [
+  "777 · B3 p12: six 60cm cells on XR table numbered across rows. Random deployment priority, alternate within rolled cells. Require 3 separate units, shuffle detachment order up front. Both reinforcements roll sectors independently and form inward from the long edge, blocked units retry same sector next turn. Central rift supplied for secondary, no other invented phenomena. Review third-turn edge, timing, crowded formations and AI muster."
+ ]
+}

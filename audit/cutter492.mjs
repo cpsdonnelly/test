@@ -1,0 +1,4 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame musterUnit fitted1002 upCost upWhy'.split(' '));a.newGame();let n=0
+for(const k of ['pth492','fra492','nek492','fish492'])for(const team of [0,1])for(let z=2;z<=6;z++){const u={ships:Array(z).fill('rtcutter'),up:[k]},b={team,list:'expedition',units:[u]};assert(!a.upWhy(b,0,k));const cost=k==='fish492'?0:30;assert.equal(a.upCost(u,b),cost);const f=a.musterUnit({list:b.list},team,{...u,ships:u.ships.map(c=>[c,'Cutter'])});assert.equal(f.pts,35*z+cost);assert.equal(u.ships.reduce((v,c,i)=>v+a.fitted1002(b,u,i).pts,0),f.pts);for(const s of f.ships){assert(s.ups.includes(k));if(!cost)assert.equal(s.weapons[1].torp,2);else assert.equal(s.weapons[0].range,45)}n++}console.log(n,'squadrons')

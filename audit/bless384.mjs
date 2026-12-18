@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {target384,blessings384,strike384,patrol238,raiders242,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+let checks=0;for(const team of [0,1])for(const list of ['banisher','banishergk'])for(const foe of ['incursion','gothic'])for(let die=1;die<=6;die++){
+ g.bless384=false;g.fleets=[];g.fleets[team]={list:foe};g.fleets[1-team]={list};const ship=(team,x)=>({team,x,z:0,hp:5,crit:{},shields:0,ups:[],unit:{}});const s=ship(team,0),t=ship(1-team,3),u=ship(1-team,1);u.shields=2;g.ships=[s,ship(team,0),ship(team,0),u,t];await a.blessings384(()=>die);assert.equal(g.ships.filter(q=>q.bless384).length,foe==='incursion'?Math.ceil(die/2):1);assert.equal(a.target384(s),t);t.x=3.01;assert(!a.target384(s));u.shields=0;assert.equal(a.target384(s),u);s.term55=true;assert.equal(await a.strike384(s,u,()=>die),die+1);checks++}console.log(checks,'blessings')

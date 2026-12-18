@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame purge76 musterUnit edge523 lost523 LO'.split(' '));for(let atk of [0,1]){a.newGame();Object.assign(a.G,{scen:'purge',auto:true,atk,ships:[],units:[],defRolls:[]});let s=a.musterUnit({list:'crusade13'},atk,{ships:[['pk102','Planet Killer']]}).ships[0],n=s.weapons.length;await a.purge76();assert.equal(s.weapons.length,n);Object.assign(s,{low:true,x:a.LO.x0,z:0,yaw:-Math.PI/2});assert(a.edge523(s));s.yaw=0;assert(!a.edge523(s));s.broken129=true;assert(a.lost523(s));s.broken129=false;s.hp=7;assert(a.lost523(s))}console.log('both seats')

@@ -1,0 +1,82 @@
+{
+ "code": "10256",
+ "title": "A3 The Influence of Space Power",
+ "id": "tp-a3-space-power",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 11,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a3-space-power.md",
+ "source": "BFG Tournament Mission Pack · PDF p.6",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "o 12 8 A",
+  "o 168 112 B"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  45.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/tp-a3-space-power.png",
+   "state": "one label",
+   "cm": [
+    45.0
+   ]
+  }
+ ],
+ "notes": "Diagram directions only. Endpoints approximate, not gameplay boundaries.",
+ "sourceRules": {
+  "Forces": "Not stated. Page 2 of the pack: 1250 or 1500 points, official fleet list. Each player's fleet is split into two elements under stratagems 2 and 3 (no split ratio given).",
+  "Battlezone and set-up": "- Celestial phenomena placed alternately, high d6 first. The type and number of phenomena are not stated.\n- Each player secretly writes down a stratagem; both reveal at once.\n- Both players roll attack rating; high roll chooses a deployment zone; low roll places a unit first; alternate.\n- Diagram: a table outline with two parallel diagonal lines running from upper left to lower right and a \"45 cm\" callout at the left edge (read from the image).",
+  "First turn": "Each player rolls a d6; high roll chooses to go first or second.",
+  "Special rules": "- Stratagem 1 Stay in Formation: whole fleet deployed at start.\n- Stratagem 2 Hold the Line: larger element deployed, smaller in reserve. On turn 2 place two markers on any table edge outside the enemy deployment zone; all reserves arrive on turn 3.\n- Stratagem 3 Maintain Contact: smaller element deployed, larger in reserve. On turn 3 place four reserve markers (two outside the enemy deployment zone, the third and fourth on any table edge); all reserves arrive on turn 4.\n- Arriving units may act normally in the turn they arrive and must move onto the table within 15cm of one of the markers.\n- Enemy ships destroyed (not crippled or disengaged) are worth double VP.",
+  "Game length and end": "Eight turns.",
+  "Victory conditions": "Standard victory points, with destroyed ships worth double. Secondary objectives: Redemption of Honor, Pyrrhic Avoidance, Vendetta (Full and Partial as listed above).",
+  "Diagram": "- Image: diagrams/tp-a3-space-power.png (PDF p.6, under the Deployment text).\n- Orientation: landscape rectangle (white, black outline, about 2:1); the long edges are top and bottom of the printed image. Table size is not printed.\n- Two parallel straight diagonal lines run from upper left to lower right. The first starts on the top edge a little way in from the top-left corner and ends on the right edge about two thirds of the way down. The second starts on the left edge a little way below the top-left corner and ends on the bottom edge about 85% of the way along. Both slope down to the right.\n- One dimension callout, \"45 cm\": a horizontal double-headed arrow along the top edge from the top-left corner to where the first line meets the top edge, and a vertical double-headed arrow down the left edge from the top-left corner to where the second line meets the left edge. A single \"45 cm\" label sits beside the two arrows near the top-left corner. Whether it applies to both arrows is not printed.\n- The region between the two lines is a diagonal strip; no label says what any area is (\"Deployment Zone\" is not printed).\n- No objects, ships or markers are drawn. Legend or caption: none.",
+  "Unclear text": "- The diagram with the diagonal lines and the \"45 cm\" callout is not explained in the text. Question for the owner: do the diagonal lines mark the deployment zones (diagonal strips on a corner-to-corner layout)? The text only says \"High roll chooses a deployment zone\".\n- Which table edge the \"45 cm\" measures from, and the table size, are not stated.\n- \"Players will divide their fleet into two elements\": no rule for how big each element must be.\n- \"Two [markers] must be placed outside the enemy deployment zone\": under Hold the Line the markers go \"on any table edge outside the enemy deployment zone\", but the units \"must move onto the table within 15cm of one of the markers\"; whether this is turn 3 move or the arrival turn's normal move is not given.\n- Reward values for Full and Partial secondary objectives are not stated.\n- \"Redemption of Honor\" and \"Vendetta\" give a \"randomly select\" target without saying how."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "755 · use 30cm long edges pending clarification of ambiguous diagonal 45cm drawing; 3 pieces each. Strictly smaller by ship cost, preset greedy, optional custom. Markers at start of own turn, inbound facing, free placement then normal move. Blocked retry next turn. Redemption attributed to damage source crossing threshold; review delayed damage, ordnance and AA. Existing destroyed ship bonus unchanged.",
+  "762 · Tournament Mission Pack p.2 requires cruiser or battleship in profile. Eight turns on mission page; applying general 2h or 2½h limit alongside is our reading. Estimating time from completed rounds is provisional.",
+  "763 · A3 p6 all reserves due together on T3 or T4. Check every unit independently. Only units without any fitting marker retry next turn, a provisional fallback not specified in print.",
+  "764 · A3 p6 optional test only: assume both arrows mean 45 cm, mirror offsets at bottom right for parallel diagonals (45,0)–(180,75) and (0,45)–(135,120). Outer triangles by stem, not measured plate proportions. Original long edges still selectable. Needs owner review.",
+  "765 · A3 p6 double normal destruction VP: use actual capital destruction value including special premiums, not sticker cost. Individual destroyed escorts still add their printed cost over normal squadron scoring (provisional). No extra for cripple or disengagement alone.",
+  "767 · A3 provisional: surviving unwithdrawn reserves contest the field for wipeout, You Cowards and wreck salvage until entry. Pack p2 mentions ships on the mat, not this interaction. Review a timed end before arrival."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true,
+ "turns": 8,
+ "baseVP": "standard",
+ "mapReference": "original diagonal plate; one dimension only",
+ "diagonals": [
+  [
+   45,
+   0,
+   180,
+   80
+  ],
+  [
+   0,
+   45,
+   153,
+   120
+  ]
+ ]
+}

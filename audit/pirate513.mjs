@@ -1,0 +1,3 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={};const a=await loadGame('G newGame plotStart mission4 musterUnit'.split(' '));a.newGame();let g=a.G;const b={list:'wolf509'};Object.assign(g,{auto:false,ships:[],units:[],scen:'fleet',service:null});a.musterUnit(b,0,{name:'Trade',ships:[['rtcaravel','A'],['rtcaravel','B']]});a.plotStart(b);assert(g.quest4>=7&&g.quest4<=12);for(let i=1;i<=6;i++){a.mission4(b,i);assert.equal(g.quest4,6+i)}for(let scen of ['convoy','hidden','navigate','assault','iyanden','strike']){Object.assign(g,{scen,atk:Number(['convoy','hidden','navigate'].includes(scen)),quest4:null});a.mission4(b,1);assert.equal(g.quest4,null)}console.log('6 rolls + 6 exclusions')

@@ -1,0 +1,58 @@
+{
+ "code": "30104",
+ "title": "Starblade VII: A Prophecy Untold",
+ "id": "star-7-prophecy",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 175,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-7-prophecy.md",
+ "source": "Starblade · PDF p.28",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "v 60 0 120 -",
+  "v 120 0 120 -",
+  "l 0 60 180 -",
+  "h 90 0 65 52",
+  "h 90 120 65 68",
+  "o 60 60 Eldar",
+  "v 180 0 120 Exit"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  60.0,
+  90.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "D3 fields per cell. Hunters at long-edge midpoints. Escape right.",
+ "sourceRules": {
+  "Forces": "- Eldar: Dragonship Cerysheal (Farseer Eriel Erychien, Ld10, 1 re-roll); Wraithship Destiny (Ld9).\n- Dark Eldar Hunter Group I: Torture Class Cruiser (Ld10); Corsair Class Frigate (Ld8, Mimic Engines).\n- Dark Eldar Hunter Group II: 2 Corsair Class Frigates (Ld9, weapon batteries and torpedoes); 2 Corsair Class Frigates (Ld8, weapon batteries and phantom lance).",
+  "Battlezone and set-up": "- Table 180cm x 120cm, divided into six 60cm x 60cm squares with D3 asteroid fields in each. One long edge is the sunward edge; one short edge is the escape edge.\n- The Eldar ships are placed in the centre, 60cm onto the table from the short edge opposite the escape edge, both facing the escape edge.\n- Hunter Group I deploys on the sunward long edge, 90cm from a short edge, facing the Eldar vessels. Hunter Group II deploys on the opposite long edge, 90cm from a short edge, facing the Eldar vessels.\n- No diagram is printed.",
+  "First turn": "The Eldar (Eriel) take the first turn.",
+  "Special rules": "- At the start of each turn move all asteroid fields, vessels and ordnance markers 20cm towards the short edge opposite the escape edge. Ships keep their heading.\n- Asteroid fields falling off the table edge are removed. Both players roll D3-1; the result is the number of asteroid fields placed up to 20cm from the escape edge.\n- A ship that falls off the table edge may try to return in a following turn on a 4+ on a D6.\n- Ordnance markers that fall off the table edge are removed from play and assumed back at their home carrier for launch bay capacity.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "The Eldar vessels under Eriel's command must fly off the escape short table edge; they may not disengage any other way.",
+  "Unclear text": "- Everything moves 20cm every turn: whether this movement happens before or after the Eldar's own movement is \"at the start of each turn\" (reading: at the start of each game turn, before either player moves).\n- Where an Eldar ship falling off the table edge re-enters, and with what facing.\n- \"Both players roll a D3 - 1\": reading: each rolls D3 minus 1 (0 to 2 asteroid fields each); where along the escape edge they go is not stated.\n- Whether both Eldar vessels must leave or only one; and what happens if one is destroyed.\n- No Dark Eldar victory condition is stated.\n- Hunter Groups: \"90cm away from a short table edge\" on a 180cm table, which short edge is not stated.\n- The Dark Eldar ships also move 20cm toward the short edge each turn (text says \"all vessels\")."
+ },
+ "roster": "Eldar vs Dark Eldar",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "301",
+ "manual": true
+}

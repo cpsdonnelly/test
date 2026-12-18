@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const s=fs.readFileSync('online.js','utf8'),src=s.slice(s.indexOf('async function copyEnemy1306'),s.indexOf('async function save109'))
+const shelf={fleets:[],duels:[]},copy=Function('shelf109',`const options=[['Gothic']],time={now:1},clone109=structuredClone,loaded109=true,writing109=false;let custom109=false;async function save109(k,b){shelf109[k].push(b)};${src};return copyEnemy1306`)(shelf)
+for(const id of [0,1]){const f={team:1,list:'gothic',units:[{ships:['mars'],up:['mineSwap']}],adm:{u:0,s:0},copy1293:'old'},state={};await copy(state,f,id);await copy(state,f,id);const list=id?shelf.duels:shelf.fleets;assert.equal(list.length,1);const b=list[0].B||list[0];assert.equal(b.team,0);assert.deepEqual(b.units,f.units);assert.notEqual(b.copy1293,'old');b.units[0].ships.pop();assert.equal(f.units[0].ships.length,1)}console.log('enemy copies independent; double tap guarded')

@@ -1,0 +1,56 @@
+{
+ "code": "40131",
+ "title": "Chapter Seven, Sub-Mission Seven (The Lost Tale)",
+ "id": "dd-ch1-sub7",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 146,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-sub7.md",
+ "source": "Project Distant Darkness Chapter I: The Art of Command · pdf p. 26-28",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "r 0 0 10 120 -",
+  "o 120 60 Ship",
+  "o 90 60 Shuttle",
+  "h 85 60 14 60"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  15.0,
+  30.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "Merchant touches opposite edge; shuttle starts 30 cm away.",
+ "sourceRules": {
+  "Forces": "- Tau: Ly'tan's shuttle (marker).\n- Opposing: one Merchant (Ion Cannon variant) class vessel.\n- No points given.",
+  "Battlezone and set-up": "- 120cm x 120cm, Outer Reaches. A 10cm wide asteroid field along one table edge.\n- Merchant touching the table edge opposite the asteroid field. Ly'tan's shuttle marker 30cm from the Merchant.\n- No diagram printed.",
+  "First turn": "The shuttle has the first turn.",
+  "Special rules": "- Shuttle: speed 15cm; jinx escape, a 4+ save roll when hit by enemy fire.",
+  "Game length and end": "Not stated beyond the endtime.",
+  "Victory conditions": "Endtime: The shuttle with Ly'tan must reach the asteroid field intact.",
+  "Unclear text": "- Which side controls the Merchant and who wins if the shuttle is destroyed is not stated (reading: the Merchant's player wins).\n- \"Reach the asteroid field\": enters it, or moves off the table through it; not stated.\n- Shuttle size, turning, turrets and hitpoints are not given: does one hit destroy it unless saved on 4+?\n- Whether the Merchant may move, and which ion cannon profile it uses, is not stated.\n- \"30cm away from the Merchant class vessel\": direction not stated."
+ },
+ "roster": "Tau (Ly'tan's shuttle) vs Tau (Merchant, Ion Cannon variant)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "756 · Creator #1140735, not printed: ordnance E, 6+ to hit. Printed jinx 4+ per enemy fire hit. Test: mobile Dal’yth centred opposite top belt, straight ahead 30cm centre to centre, both face north. Unarmed 1 HP, turn 90°, no orders. Leading base contact wins; leave elsewhere and lose. No turn cap."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "401",
+ "manual": true
+}

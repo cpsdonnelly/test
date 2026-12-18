@@ -1,0 +1,72 @@
+{
+ "code": "60002",
+ "title": "Ahbtospar's Folly (Solblades, scenario five)",
+ "id": "wr-solblade-ahbtospars-folly",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 116,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md",
+ "source": "Warp Rift 42 (Solblades) · PDF p. 10 (printed 10)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 30 60 Planet",
+  "c 30 60 20 Gas",
+  "c 30 60 25 Gas",
+  "p 75 60 Guard",
+  "b 108 0 24 40 A",
+  "b 108 40 24 40 B",
+  "b 108 80 24 40 C",
+  "v 180 0 120 Solblade"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  5.0,
+  10.0,
+  30.0,
+  45.0,
+  90.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R5/wr-solblade-ahbtospars-folly.png",
+   "state": "scale conflict",
+   "cm": [
+    90.0,
+    45.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually. Draft 1044: Centre distances; equal thirds, 24 cm corridor, fixed facing toward longer run. End movement touching, test best Ld of non-silent arrivals; fail retries next turn.",
+ "sourceRules": {
+  "Forces": "- Solblade: up to 250 points (historically the Solblade Agemman list from the previous page).\n- Tyranid: a fleet of 1,500 points, with at most two Hiveships.",
+  "Battlezone and set-up": "- Primary Biosphere. A medium planet 30cm from a short table edge, with a 5cm thick gas ring at 10cm from the planet's edge. Other celestial phenomena per the rulebook or by agreement.\n- 1,000 points of the Tyranid fleet is set up in a corridor 90cm from the planet, facing one of the long table edges. Roll a D6 to see in which part: 1-2 = A, 3-4 = B, 5-6 = C.\n- The remaining 500 points of Tyranids are set up 45cm from the planet, facing the planet.\n- The Solblade enters from the short table edge furthest from the planet.\n- Diagram: a table with the planet at the left, 30cm from the left short edge (arrow on the left), the Tyranid 500 points marker 45cm from the planet, a 90cm arrow from the planet to the Tyranid fleet corridor near the right short edge. The corridor is a vertical strip split into three parts: A at the top, B in the middle, C at the bottom. \"Solblade edge\" is the right short edge. The A/B/C part sizes are not labelled.",
+  "First turn": "The Solblade takes the first turn.",
+  "Special rules": "None beyond the set-up (the gas ring around the planet).",
+  "Game length and end": "Until the Solblade successfully lands on the planet, or the Solblade is destroyed.",
+  "Victory conditions": "- The Solblade player must reach the planet with at least one ship. Success depends on how many points of the Solblade fleet made it: 0-100 points makes a Leadership test with -1; 101-200 a Leadership test without modifier; 201-250 a Leadership test with +1.\n- The Tyranid player wins if the Solblade is destroyed.",
+  "Diagram": "- Image: diagrams/wr-solblade-ahbtospars-folly.png (PDF p.10). Space-art background with white and magenta overlays; no table size printed.\n- Orientation: landscape; short edges left and right, long edges top and bottom.\n- Left: a planet in a white ring, with a short arrow labelled \"30cm\" pointing at it from the left short edge (planet 30cm from the left short edge).\n- A magenta ring labelled \"Tyranid 500pts\" to the right of the planet; an arrow from the planet's ring to it is labelled \"45cm\".\n- A long white arrow from the planet to the right labelled \"90cm\", ending at the letter \"B\" in the corridor.\n- Near the right short edge, a vertical corridor between two magenta lines, split by short magenta marks into three parts lettered \"A\" (top), \"B\" (middle) and \"C\" (bottom). The vertical text \"TYRANID FLEET\" runs down beside it.\n- At the far right, vertical text \"SOLBLADE EDGE\".\n- The 5cm gas ring around the planet and its 10cm distance are not drawn or labelled.\n- No caption or legend.",
+  "Unclear text": "- Diagram: the corridor's width and the sizes of A, B and C are not labelled; A and C look about equal and B about a third of the height (uncertain). The gas ring is not drawn.\n\n- The Leadership test result is not stated: reading: passing it is a success for the Solblade. What failing it means (Tyranid win, draw) is not stated.\n- \"Reaches the planet\" and \"lands on the planet\" are not defined (this scenario does not use the Master Node landing rules).\n- The parts A, B and C of the corridor are not sized in the text; the corridor is 90cm from the planet (reading: its centre line), and its width is not given.\n- \"Facing one of the long table edges\": whether the Tyranid player or a dice roll picks the edge is not stated.\n- Whether the 500-point Tyranid group is placed on the planet's side of the corridor along the table's centre line is read from the diagram (reading: on the line from the planet to the corridor).\n- The \"Solblade Agemman list\" is on the previous page of the issue (not transcribed here)."
+ },
+ "roster": "Solblades vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "1044 · private XR preset and deployment; Centre distances; equal thirds, 24 cm corridor, fixed facing toward longer run. End movement touching, test best Ld of non-silent arrivals; fail retries next turn."
+ ],
+ "code_rules": [
+  "folio619",
+  "Private draft · 1093–94,1103 · independent Swords, mixed option, damage control and drifting escorts · see review851 and savi-guesses"
+ ],
+ "objectives": [],
+ "family": "600",
+ "manual": true
+}

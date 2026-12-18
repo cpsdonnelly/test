@@ -1,0 +1,51 @@
+{
+ "code": "90411",
+ "title": "Boarding Party (BFG half)",
+ "id": "inv-boarding-party",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 58,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-boarding-party.md",
+ "source": "Battlefleet Gothic Invasion · printed p.16-17 (PDF p.18-19)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 I",
+  "b 0 90 180 30 II"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  30.0,
+  50.0
+ ],
+ "diagram": null,
+ "notes": "Top and bottom are one example. The 30 cm deployment strips do not replace the separate 50 cm enemy exclusion. Fleet phase only.",
+ "sourceRules": {
+  "Forces": "The Defenders have 25% more points than the Attackers (no base figure given).",
+  "Battlezone and set-up": "- Both roll a D6; the higher scorer places the first celestial phenomenon, alternating until all terrain is placed.\n- Both roll a D6; the higher scorer may choose his deployment zone and sets up a ship or squadron first. The lower scorer places a ship or squadron near the opposite table edge. Alternate until all are placed. Ships must be within 30 cm of a single table edge and no ship within 50 cm of an enemy ship.\n- No deployment diagram.",
+  "First turn": "The Attackers get the first turn.",
+  "Special rules": "- Boarding Action: if the Attackers instigate a boarding action against the Defenders' Flagship, do not make the standard boarding action roll. Pause the BFG game and play the Warhammer 40,000 Boarding Action scenario, then return to the BFG game.\n- Success: if the Attackers win the 40K scenario they detonate the Flagship's ordnance, causing D6+2 points of damage to the Flagship.",
+  "Game length and end": "Until a fleet disengages or is destroyed, whichever comes first. No turn limit is printed.",
+  "Victory conditions": "Standard Victory Points (rulebook p. 66).",
+  "Unclear text": "- The points value is not given (only the 25% difference).\n- Which player is Attacker and which is Defender is not set by any rule in this half; the roll-off decides only deployment zone.\n- Whether the \"D6+2 points of damage\" is hits against the Flagship (reading) and whether shields, armour or criticals apply is not stated.\n- What happens if the Attackers lose the 40K scenario (reading: the boarding action fails, no further effect stated).\n- \"Instigating a boarding action\" is not defined beyond the standard boarding rules; whether teleport attacks count is not stated.\n- Reading \"Warehouse\", \"Chapel\" etc. belong to the 40K half only."
+ },
+ "roster": "any with a Warhammer 40,000 army",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "904",
+ "manual": true,
+ "baseVP": "standard"
+}

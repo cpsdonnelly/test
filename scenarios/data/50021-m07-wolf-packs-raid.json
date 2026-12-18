@@ -1,0 +1,52 @@
+{
+ "code": "50021",
+ "title": "Pirate Raid scenario table (Wolf Packs)",
+ "id": "m07-wolf-packs-raid",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 36,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m07-wolf-packs-raid.md",
+ "source": "BFG Magazine 7 · Magazine 7, printed p.19-20 (PDF p.21-22)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": [
+  "Blockade Run",
+  "Surprise Attack",
+  "Raiders • check edition",
+  "Convoy Run",
+  "Planetary Assault"
+ ],
+ "notes": "This is a source dependency, not a deployment or a prescribed order. No battle table drawn.",
+ "sourceRules": {
+  "Forces": "Not stated; the Pirate fleet is chosen as normal. The table lists scenarios from the BFG rulebook (Blockade Run, Surprise Attack, Raiders, Convoy Run, Planetary Assault); \"Raiders\" is presumably the rulebook scenario, not the Magazine 1 scenario of the same name.",
+  "Battlezone and set-up": "- A pirate player may choose to play in the Outer Reaches or the Mercurial Zones, unless both players agree on another zone. Pirates do not operate in Deep Space and (unless very bold or powerful) not in the primary biosphere.\n- No table or deployment rules; they come from the scenario rolled.",
+  "First turn": "Per the scenario rolled.",
+  "Special rules": "- Pirate ships modify the starting Leadership table roll by -1, giving Leadership 6 to 8.",
+  "Game length and end": "Per the scenario rolled.",
+  "Victory conditions": "Per the scenario rolled.",
+  "Unclear text": "- \"Raiders\" (result 3) is named as a scenario with no page; reading: the original rulebook Raid scenario or the \"Raiders\" scenario in BFG Magazine 1. The source does not say which.\n- \"Convoy Run\" is not named as in the rulebook's scenario list (reading: rulebook Convoy scenario).\n- \"Surprise Attack\" and \"Raiders\" are both described only as \"the pirates are the attackers\".\n- \"Isolates colonies\" reads as a typo for \"isolated colonies\"; text kept as printed apart from this note.\n- This is a table inside a wider article (human pirates); the scenario is a roll table, not a standalone battle."
+ },
+ "roster": "Human pirates vs Imperial Navy",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "1060 · D6 chooses XR Blockade Run, Surprise Attack, Raiders, Convoy (4 or 5), Planetary Assault. See provisional ledger."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "500",
+ "manual": true,
+ "mapReference": "rolled raid"
+}

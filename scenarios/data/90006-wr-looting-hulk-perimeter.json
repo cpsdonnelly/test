@@ -1,0 +1,56 @@
+{
+ "code": "90006",
+ "title": "Looting the Hulk: The Perimeter (Option B)",
+ "id": "wr-looting-hulk-perimeter",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 33,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-perimeter.md",
+ "source": "Warp Rift 28 (Drifting Hulks article) · PDF 18–19",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "p 90 60 Hulk",
+  "c 90 60 20 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  20.0,
+  40.0,
+  60.0
+ ],
+ "diagram": [
+  "4 • hulk",
+  "≤20 cm • small force",
+  "≥40 cm • area 5",
+  "≥60 cm • areas 1–3"
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. 257 · WR28 18–19 — Area 4: up to a quarter, not exactly a quarter, within 20 cm of hulk; at least one in contact boarding. Split the actual remainder equally across 1–3, evenly spaced, ≥60 from area 4. Attack in 5, ≥40 from area 4. No boundary invented. | Earlier note (superseded where inconsistent): Area 4 is the hulk. Distances only. Positions, shapes and sizes for areas 1, 2, 3 and 5 are missing. Do not infer a central hulk or circular deployment zones.",
+ "sourceRules": {
+  "Forces": "- Defender: a fleet of any size; up to a quarter of it near the hulk with at least one ship in base contact boarding it; the rest in areas 1, 2 and 3.\n- Attacker: up to half the defending fleet's points, in area 5.\n- Anyone can fight anyone.",
+  "Battlezone and set-up": "- Table size not stated. The hulk is area 4 (lime green) region.\n- Defender small force: within 20cm of the hulk (area 4), at least one ship in base contact boarding it. The rest of the fleet is deployed equally through areas 1, 2 and 3 (green), spaced evenly; ships in areas 1 and 2 face the short table edge that area 3 borders; ships in area 3 face either long edge; no ship closer than 60cm to area 4; keep the deployment area on the other half of the board from the enemy's.\n- Attacker: area 5 (red), at least 40cm from area 4.\n- No diagram is printed: the locations of areas 1, 2, 3 and 5 are not shown.",
+  "First turn": "Not stated.",
+  "Special rules": "- Boarding, tech and towing as in Option A (Race for the Hulk), except: no disengaging by Leadership test (ships must leave the board edge) and a ship carrying tech is at -10 speed.\n- A ship being boarded by another cannot be towed.\n- The defender cannot search for tech or tow the hulk; the ship boarding the hulk at the start has found no tech. The defending side may board the hulk only to stop it moving if towed or to instigate a boarding battle if an enemy ship boards.\n- The defender may only attempt to destroy the hulk after the smaller defending fleet is destroyed.\n- Variation: the smaller defending fleet can get the tech and must find as much as it can before running for its comrades.",
+  "Game length and end": "Not stated.",
+  "Victory conditions": "Victory points are not used. Each side scores 1 point per crippled capital ship or escort squadron and 2 per destroyed capital ship or escort squadron. The attacker also scores 1 per piece of tech recovered and 4 for towing the hulk off the board. The defender scores 2 if the hulk is not destroyed, not exhausted of tech and not taken off the board.",
+  "Unclear text": "- The colour-coded areas 1 to 5 refer to a map that is not in the issue (the source text only: \"area 4 lime green\", \"areas 1, 2 and 3 (green)\", \"area 5 (red)\"). The positions and sizes of areas 1, 2, 3 and 5 are unknown. Owner to decide whether to draw them.\n- Table size, first turn, and game length are not given.\n- \"Up to a quarter of it is stationed within 20cm of the space hulk\" and \"the rest equally through areas 1, 2 and 3\": the sum is three quarters, split equally; whether the quarter is a maximum (yes, \"up to\") is stated.\n- \"Keep the deployment area on the other half of the board to the enemy deployment area\": reading: the defender's areas are on the opposite half of the table from the attacker's area 5.\n- \"Exhausted of tech\": the number of tech pieces in the hulk is not given.\n- \"Ship carrying tech is at -10 speed\": reading: -10cm.\n- Whether the attacker's disengagement by edge gives it points is not stated."
+ },
+ "roster": "any (the source says any fleet fighting anyone)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "900",
+ "manual": true
+}

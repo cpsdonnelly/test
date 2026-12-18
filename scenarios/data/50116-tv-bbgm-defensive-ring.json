@@ -1,0 +1,85 @@
+{
+ "code": "50116",
+ "title": "Defensive Ring (BBGM version)",
+ "id": "tv-bbgm-defensive-ring",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "source": "Tactica Voidis, printed p.75 (PDF p.76), scenario 44",
+ "sheet": 202,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-defensive-ring.md",
+ "table": [
+  180,
+  120
+ ],
+ "terrain": "roll",
+ "turns": 6,
+ "stated": [
+  60
+ ],
+ "rulings": [
+  "Claude ruling R-1"
+ ],
+ "sides": {
+  "a": {
+   "points": 600,
+   "minEscortFraction": 0.5
+  },
+  "d": {
+   "points": 300
+  }
+ },
+ "order": {
+  "first": "a",
+  "deploy": [
+   "a",
+   "d"
+  ]
+ },
+ "map": [
+  "p 90 60 Station",
+  "o 30.00000000 60.00000000 1",
+  "o 60.00000000 8.03847577 2",
+  "o 120.00000000 8.03847577 3",
+  "o 150.00000000 60.00000000 4",
+  "o 120.00000000 111.96152423 5",
+  "o 60.00000000 111.96152423 6",
+  "h 30 60 90 60"
+ ],
+ "objectives": [
+  {
+   "kind": "destroy",
+   "side": "a",
+   "target": "central",
+   "vp": 1
+  }
+ ],
+ "defence": {
+  "platforms": [
+   "battery",
+   "laser",
+   "torpedo"
+  ],
+  "high": [
+   "defender",
+   "commander",
+   "enforcer",
+   "minefield",
+   "minefield",
+   "minefield"
+  ],
+  "maximum": {
+   "monitor": 3,
+   "minefield": 2,
+   "battery": 3,
+   "laser": 3,
+   "torpedo": 3
+  }
+ },
+ "code_rules": [
+  "ring609",
+  "platformSquadron",
+  "wholeFleetFromContact",
+  "escortMinimum",
+  "usualDefenceLimits"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "code": "10201",
+ "title": "The Eldar Enter the War",
+ "id": "pk-corribra-eldar-enter",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 180,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-eldar-enter.md",
+ "source": "Planet Killer 1 (Fanatic Press) · pdf p. 43 (printed 41)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 45 0 90 30 I",
+  "b 45 90 90 30 II",
+  "h 90 30 90 48",
+  "h 90 90 90 72"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Parent scenario Cruiser Clash.",
+ "sourceRules": {
+  "Forces": "- Eldar: 700 points, no restrictions.\n- Chaos: 700 points, cruisers only.",
+  "Battlezone and set-up": "None printed; follows the rulebook's Cruiser Clash scenario. No diagram.",
+  "First turn": "None printed.",
+  "Special rules": "None printed.",
+  "Game length and end": "None printed.",
+  "Victory conditions": "No scenario victory conditions are printed. Campaign result: if Chaos wins, no change to the campaign; if the Eldar win, the Chaos player loses 200 points from his force in Escalation.",
+  "Unclear text": "- The Eldar fleet is \"no restrictions\" at 700 points; the historical refight Eldar force has cruisers and frigates only.\n- The Cruiser Clash scenario itself is not reproduced; it is in the rulebook (and the booklet).\n- Which Chaos ships the \"200 points\" removed from Escalation are not stated (reading: owner's choice).\n- Moved from Verbatim text (bot note, not source wording): (Refight section, printed pages 42-43: the historical forces were, Chaos: a Styx-class Heavy Cruiser, the Annihilator (Lord Janobeg the Vile, Mark of Slaanesh); a Murder-class Cruiser, the Raptor; a Slaughter-class Cruiser, the Tormentor. Eldar: two Eclipse-class Cruisers, the Star Walker and the Glide of Night; three Hellebore-class Frigates, the Drake Spinner, the Shadowfast and the Dark Wind.)"
+ },
+ "roster": "Eldar vs Chaos (Slaaneshi)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "102",
+ "manual": true
+}

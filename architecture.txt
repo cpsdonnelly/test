@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "basedOnSpecVersion": 4420,
+  "updatedAt": "2026-12-18T03:03:37.518Z",
+  "summary": "Battlefleet pairs local fleet battles, campaign and practice with shared Fleet Duel. `game.js` owns local simulation and scenario data; ship properties render units. `online.js` runs duels and `signal.js` persists captain books.",
+  "scriptPaths": [],
+  "places": [
+    "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
+  ],
+  "kit": [
+    "battle interface - `online.js`: `box()` and duel menus/table UI; `game.js`: local HUD and tactical labels; `controls181.js` supplies displayed keyboard bindings; CSS styling, glyphs and palettes are authored in each screen",
+    "screens - `game.js`: battle/HUD, solo scenario and fleet builder, academy, campaign and editor; `online.js`: Duel setup, filtered scenario/fleet pickers, configurable turn limit, direct private invitations, chart editor, orders/table and results",
+    "ship models - hull properties such as `lunar.js`, `patrol1373.js`, `sunweave253.js`, `warrant2535.js`; `game.js` `CLASSES`/`SIZES` names and positions ships with `placeUnit`; many skins delegate to shared geometry",
+    "other models and tabletop pieces - `rocks.js`, `planet.js`, `horizon775.js`, `glowball.js`; `game.js`/`online.js` spawn table terrain, markers and ordnance as positioned things",
+    "pictures and portraits - no CDN texture names found in the game and duel renderers; tactical marks and unit indicators are drawn as text/glyph boxes or board buffers",
+    "sounds - `game.js` sound map; representative `cdn/sfx-heavy-naval-cannon-broadside-volley-rolling-thunder.mp3`; `lib/sound` plays battle and event effects",
+    "effects and repeated play - `glowball.js`, `glowbar.js`, `flare910.js`, `rocks.js`; `game.js` repeats salvos, blast markers, mines, terrain hazards, fleet movement and firing across scenarios",
+    "materials - hull-specific renderers reuse shared mesh/shader helpers and fitted geometry; `transport.js` delegates to `warrant2535.js`; no CDN surface name found in the inspected renderers"
+  ],
+  "roots": [
+    "`world.yml` tool order `[lib/light, lib/sound, ribbons, game]`; lighting, sound and award progression precede battle setup",
+    "`game.js` - local battle, fleets/classes, scenarios, turns, AI, results, campaigns, saved-position editor, camera and HUD; imports scenario, academy and combat helpers; supplies sheets to `online.js`",
+    "`academy586.js` - lesson text, course gates, starter fleet compositions/positions and practice-card rendering, imported by `game.js`",
+    "`online.js` - shared Fleet Duel menus, matchmaking, mission/fleet/scenario setup, roster fitting, terrain-chart editor, orders, simulation and results; configures turn limits, Standard order priorities and private invitation/resumption",
+    "`cabinet.js` and `medallist.js` - trophy/honour cabinet and award titles/descriptions presented through `online.js`",
+    "`chronicle.js` - replay capture, validation, playback, local replay shelf and room broadcast",
+    "`fan678.js` - scenario catalog and sheet helpers consumed by `game.js`; `darkness1380.js` adds Revival profiles/mission fleets and Hunter command abilities",
+    "`sharpbench.mjs`, `curriculum.mjs`, `mega.mjs`, `evolve.mjs` and `learned/` - offline battle search, curriculum, batch workers, policy evolution and learned-policy encoding/training"
+  ],
+  "shared": [
+    "`board.js` - local bool board mesh, shader and GPU buffers `marks`/`tmarks`; `game.js` fills/uploads tactical marks, beacon records and Academy overlays; `online.js` clears duel marks on exit",
+    "`lib/sound` - ordered world tool imported by `game.js`; `sound()` plays music and battle/event effects",
+    "`signal.js` - local `route` and persistent duel backup schema; `online.js` copies captain configuration, turn limit, Standard sequence ranks and extended order data into each captain's book",
+    "`controls181.js` - `binding()` labels keyboard shortcuts; imported by `online.js` for direct duel command-selection controls",
+    "`fittings253.js` - base/yard/genes/draw/fit/valid/brood helpers; imported by `game.js`, `online.js` and `chronicle.js` for equipment-to-hull identities and Tyranid visuals",
+    "`musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` - muster costs, Tau fleets, mission rules and career benefits consumed by `game.js`; `online.js` imports `charter67`, `addFreight`, `missionExit`",
+    "`bases.js`, `heraldry.js`, `helm.js`, `capitalHelm.js`, `station272.js`, `docks.js`, `contact357.js` - footprints, fittings, course control, station mechanics, docking and XR contacts used by battle UI/simulation",
+    "`patrol1373.js` - shared Navy hull builder; used by `dauntless.js` and `picket251.js` for Dauntless and escort variants"
+  ],
+  "ownership": [
+    "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state and `CLASSES` profiles; consumes charter and scenario records",
+    "`game.js` - combat/scenario state: orbit scoring, command/flagships, installations, campaign refits; convoy cargo/treasure/boarding, AI and saved positions",
+    "`game.js` - solo fleet-builder validation, practice editor and table-editor terrain `G.map109`; tournament/narrative state and linked-campaign reinforcements",
+    "`game.js` - Magazine 16 historical named-hull continuity in `G.line1069`/`G.veterans1058`; matching by side, callsign and class, lost ships omitted",
+    "`game.js` - Magazine 1 Corsairs hunt `G.hunt1067`: sector/base/renown, raider-list choice, rosters and losses, campaign battles, setup and results",
+    "`game.js` - #9 Murder trial state, Kabal/raider readiness and planetary raid/defence; Mantis/security objectives and Revival/Barrage fleet scenarios",
+    "`game.js` - sharp AI target choice; `sharpTorp` rejects friendly-salvo clashes and blocked terrain paths and discounts clouds/blast-marker risk",
+    "`online.js` - shared captain books and local duel UI/simulation; owns `limit1407`, `sequence1411`, `extra1407`, private direct/reservation state, and convoy/blockade/Breaker objective state"
+  ],
+  "flows": [
+    "`world.yml` order `[lib/light, lib/sound, ribbons, game]` → lighting, sound and award tools precede battle; `game.js` spawns classed ships → renderer properties, terrain and tactical marks → scene",
+    "`game.js` fills/uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, and `cinematic.cinematic` gates updates; `tmarks` encode tactical marks and oriented deployment zones",
+    "Fleet-builder records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js` validation/instantiation; service records feed refits/upgrades and campaign books",
+    "`game.js` imports hull/profile modules → `CLASSES`; renderer properties draw hulls, faction/fit variants reuse shared geometry; `dauntless.js` and `picket251.js` delegate to `patrol1373.js`",
+    "`game.js` station/fortress profiles → combat; `station272.js` owns quadrant mechanics and `docks.js` handles docking, station criticals and reinforcement",
+    "`game.js`/`online.js` equipped hull records → `fittings253.js` → fitted skins or `broodFit253`; `chronicle.js` replay aliases resolve display hulls; `flights.js` `craftSaves` supplies craft save eligibility",
+    "`sharpbench.mjs` snapshots battle state → `learned/features.mjs` VERSION 13 encoder; scenario selection uses `TRAIN_FAN_SCENS`, omitting `SUBST_SCENS`; `learned/export.mjs` skips those records",
+    "`online.js` reads/writes `signal.js` backup → paired Duel books hold rosters/orders; locked movement resolves courses/collisions before fire; completion → `honours.js`; Back/private return preserves locked orders",
+    "`online.js` scenario picker and `game.js` `sheets1399(build)` → scenario catalogue/filtering and duel adaptations; selected sheet and configured `limit1407` travel in captain books and govern rounds/objectives",
+    "`online.js` Standard mode writes each captain's `sequence1411` priorities → deterministic per-phase group resolution; edited groups resolve in chosen rank order before untouched defaults",
+    "`online.js` private host selection → reciprocal `direct1414` player references and reservation fields → named guest joins; `signal.js` stores inviter/direct references and paired-books permit private resumption",
+    "`online.js` convoy/blockade/Breaker mission sheets → cargo scoring, escape VP and five fixed platforms; mission-specific verdicts combine with configured turn-limit resolution"
+  ],
+  "behaviorFamilies": [
+    "`lunar.js`, `murder.js`, `mars.js`, `dominator.js`, `desolator.js`, `carnage.js`, `slaughter.js`, `cobra.js`, `idolator.js`, `infidel.js` - core Imperial/Chaos hulls; `heraldry.js` adds faction/escort fittings",
+    "`capitals85.js` supplies Emperor, Oberon, Retribution, Apocalypse and Despoiler profiles; `astra354` reuses Emperor geometry, while `memperor472.js`/`moberon472.js` profile Mechanicus aliases",
+    "`arm396.js`/`arm396Nova244.js` - Armageddon variants; `exorcist396.js`, `vengeance396.js`, `avenger396.js` - Grand Cruiser hulls and prow skins; `dominator.js` builds geometry",
+    "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` and Mechanicus aliases reuse hulls; profiles stay in `game.js`; Tau variants share `tauYard2530.js`",
+    "`ruin249.js` builds Chaos hulls; `desecrator.js`, `relictor.js`, `retaliator.js`, `nephilim.js`, `executor.js`, `hecate.js`, `wage482.js`, `slav486.js`, `est485.js`, `scion484.js` and `*Fish280.js` select variants; `relics480.js` supplies relics",
+    "`sunweave253.js` - shared Eldar/Craftworld, Dark Eldar and fitted cargo geometry; faction renderers select rigs; `wyrmKeel440.js`, `hunter430.js` and `tube446.js` provide fit variants",
+    "`patrol1373.js` is shared Navy geometry for Dauntless and fish variants plus selected escorts; `picket251.js` varies Navy/Mechanicus light escorts by hull key",
+    "`darkness1380.js` - Revival profiles vary by class, scenario/attacker and Ry’zon Phase II; brood/night profiles customize Tyranid organs, mounts, weapons and craft; bridges assign crews and Hunter abilities vary by scenario"
+  ],
+  "probableOrphans": [
+    "`admiral.js` - dice-distribution scoring and nova-template helpers; no import/tool/data-file/spawn use found",
+    "`admiral-B.json` - offline Admiral experiment snapshot; no game/tool import found",
+    "`audit/barrage1385.mjs`, `audit/bridge1386.mjs`, `audit/brood1387.mjs`, `audit/night1388.mjs`, `audit/hunters1389.mjs` - standalone scenario assertions; no game/tool imports them",
+    "`audit/command1390.mjs`, `audit/invites1391.mjs`, `audit/rejoin1392.mjs`, `audit/mantis1393.mjs`, `audit/alarm1394.mjs`, `audit/dive1395.mjs`, `audit/dock1396.mjs` - standalone checks",
+    "`audit/standard1397.mjs`, `audit/catalogue1399.mjs`, `audit/cargo1400.mjs`, `audit/run1402.mjs`, `audit/line1403.mjs`, `audit/rescue1404.mjs`, `audit/cap1407.mjs`, `audit/free1410.mjs` - standalone checks, not runtime imports",
+    "`sharpbench.mjs` and `stats114.py` - offline analysis utilities rather than world tools; `admiral-plan.md`, `fleet-audit.md`, `sharp-ai.md` are notes"
+  ],
+  "migrationNotes": [
+    "Battle simulation and spawned things in `game.js` are local to each device; Fleet Duel is separate shared state in `online.js`. Table coordinates are x/z; 1 game cm = 0.1 world meters; tabletop is 180 × 120cm, half-extents 9m × 6m.",
+    "Keep tool order `[lib/light, lib/sound, ribbons, game]`; `game.js` uploads the same `marks`/`tmarks` arrays from `board.js`, whose records are coupled to mesh/shader layout. `board.js` zone `arc1354` encodes curved deployment bands.",
+    "Saved battle positions use `positions385` and `$i`/`$r` packing with engine spawn fields; preserve graph references, supported typed-array tags and `rules1339` edition/mode matching; slot seals validate unchanged JSON.",
+    "Fleet Duel books retain the first ten rounds' arrays; later orders, air, split fire, custom orders and sweep use `extra1407` with a 212-slot extension stride. `limit1407` 0 keeps defaults; 100 means no limit.",
+    "Standard mode (`rules391===5`) stores per-captain group priority in `sequence1411`; ranks and phase/order indices must remain consistent across book persistence, recovery and resolution. Other order modes and old books remain supported.",
+    "Private duel matching uses reciprocal `direct1414` player references for invited seats and `reserved1380` for the reservation; legacy records can still use party matching. Preserve these fields through recovery and `signal.js` backup."
+  ],
+  "basedOnManifest": "a3887e700b0f595ccac87d989b054656c5655dbfe3e314593f362fc7a64fb682"
+}

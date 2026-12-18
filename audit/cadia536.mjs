@@ -1,0 +1,2 @@
+import {loadGame} from './loadgame.mjs'
+const a=await loadGame('G newGame buildWhy buildPts commandMenu'.split(' '));a.newGame();Object.assign(a.G,{scen:'chance',atk:0,auto:false});for(const team of [0,1]){const b={team,cmd:true,list:team?'gothic':'crusade13',units:(team?[['mars'],['tyrant'],['gothic'],Array(4).fill('cobra')]:[['pk102'],['devastation'],['slaughter'],Array(3).fill('iconoclast')]).map(ships=>({ships})),adm:{u:0,s:0}};for(const [rank,c] of a.commandMenu(b).entries()){b.rank=rank;console.log(team,rank,c.title,c.ld,a.buildPts(b),a.buildWhy(b))}}

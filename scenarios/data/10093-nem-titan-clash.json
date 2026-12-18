@@ -1,0 +1,64 @@
+{
+ "code": "10093",
+ "title": "Titan Clash",
+ "id": "nem-titan-clash",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 51,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-titan-clash.md",
+ "source": "Book of Nemesis · printed p.54 (PDF p.56)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 30 A",
+  "b 0 90 180 30 B"
+ ],
+ "illustrationOnly": false,
+ "stated": [
+  30.0,
+  60.0,
+  120.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-titan-clash.png",
+   "state": "labels consistent",
+   "cm": [
+    30.0,
+    60.0,
+    30.0
+   ]
+  }
+ ],
+ "notes": "Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+ "sourceRules": {
+  "Forces": "Both fleets of equal points value (no value given).",
+  "Battlezone and set-up": "- Celestial phenomena by agreement or from organisers' tables.\n- Both players roll a D6; the winner chooses a deployment zone and deploys his fleet; the opponent deploys in the remaining zone.\n- Diagram: three bands across the page. Two 30cm deployment bands at the top and bottom edges with a 60cm band between them (dimension arrows 30cm, 60cm, 30cm). Table length is not printed (reading: the 120cm dimension across the bands implies a 120cm table width).",
+  "First turn": "Attack Rating roll decides who starts.",
+  "Special rules": "- Alternative \"Intelligence service\": the first player to carry out a successful boarding action or H&R attack on the enemy flag ship gains an additional 200VP.",
+  "Game length and end": "Until one fleet disengages or is destroyed.",
+  "Victory conditions": "Standard victory points for ships crippled or destroyed (plus the optional 200VP above).",
+  "Diagram": "- Image: diagrams/nem-titan-clash.png (PDF page 56, landscape page; printed page 54).\n- Orientation: as printed, the picture is wider than tall; the bands run along the top and bottom (long) edges. No table size printed.\n- Three horizontal bands: a lighter grey top band with a vertical double-headed arrow at the left (about 18% across) labelled \"30 cm\"; a black middle band with the arrow labelled \"60 cm\"; a lighter grey bottom band with the arrow labelled \"30 cm\".\n- No zone names, letters, markers, legend or caption. A table length of 120cm is not printed in the picture (the three arrows add up to 120cm).",
+  "Unclear text": "- The diagram is not labelled as the deployment zones; reading: the two 30cm bands are the zones.\n- Whether the Intelligence service alternative is used in addition to or in place of the standard scenario (text calls it an alternative; reading: optional extra).\n- Whether the 200VP applies to both sides (reading: yes, first to do so).\n- Table size is not printed."
+ },
+ "roster": "any",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "965 optional intelligence; if no commander use highest points flagship; standard option for bench."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "100",
+ "manual": true,
+ "baseVP": "standard"
+}

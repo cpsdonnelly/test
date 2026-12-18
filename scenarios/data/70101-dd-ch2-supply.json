@@ -1,0 +1,55 @@
+{
+ "code": "70101",
+ "title": "Chapter Two, Supply and Demand",
+ "id": "dd-ch2-supply",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 153,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-supply.md",
+ "source": "Project Distant Darkness Chapter II: Distant Sun · pdf p. 10-14",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "r 0 0 90 30 Asteroids",
+  "a 90 0 30 30 Hunt",
+  "b 110 10 10 20 -"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  30.0,
+  90.0,
+  120.0
+ ],
+ "diagram": null,
+ "notes": "90 × 30 field. Hunters in free strip. Convoy 10–30 cm deep, 20–30 from field.",
+ "sourceRules": {
+  "Forces": "- Tau Hunter fleet: 2 Protector Class Cruisers (Kor'el Tas'ka, Kor'el Sheva's).\n- Tau Empire Convoy: Hero Class Cruiser (Ld 7), 2 Emissary Class Light Cruisers (Ld 8 and Ld 6), 2 Defender Class escorts (Ld 7), 10 Tau Cargo Transports (Ld 6).\n- No points given.",
+  "Battlezone and set-up": "- Outer Reaches, 120cm x 120cm. Any table edge may be sunward. An asteroid field along one table edge, 90cm wide, extending 30cm onto the table. Two randomly decided gas/dust clouds.\n- Hunters deploy in the small free zone next to the asteroid field (the table edge not covered by the 90cm field leaves a 30cm strip), no further than 30cm onto the table, facing inwards.\n- The convoy deploys in a box on the same side as the Hunters, reaching 30cm onto the table, not closer than 10cm to the table edge behind them, and between 20 and 30cm from the asteroid field.\n- No diagram printed.",
+  "First turn": "The Tau Hunter fleet takes the first turn.",
+  "Special rules": "- The convoy fleet has a negative leadership modifier of two during the first three turns.\n- Boarding: a D6 replaces the standard boarding action; on a 4+ the mission is successful; Sheva's bonus modifier can increase this to 3+.",
+  "Game length and end": "Ends if one fleet is destroyed or has disengaged completely, or when the Tau Hunter fleet have completed their mission.",
+  "Victory conditions": "- If any Tau Hunter vessel is destroyed the game is lost to them.\n- The Hunters must get one ship into contact with a Tau Cargo transport to retrieve the medical supplies (D6, 4+, or 3+ with Sheva's bonus), and then successfully disengage in any way possible.",
+  "Unclear text": "- \"Small free zone next to the asteroid field\": the asteroid field is 90cm of a 120cm edge, which leaves 30cm; reading: the 30cm remainder of the same edge.\n- Where the \"Tau convoy box\" lies relative to the asteroid field (20 to 30cm from it) when both are on the same side.\n- \"Sheva's bonus modifier\" is not defined (the \"bonus\" is a Sheva's special rule defined elsewhere).\n- Who \"loses\" if the mission is not completed but no Hunter ship is lost: not stated; and whether the Hunters can retry the D6 on later turns.\n- Convoy fleet's own victory conditions are not given.\n- \"Have completed their mission\" as a game-end trigger versus having to disengage.\n- Whether the Tau convoy may disengage: not stated."
+ },
+ "roster": "Tau vs Tau Empire convoy",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "758 · Sheva’s 3+ (Claude, from the PDD fleet list: Kor’vre Sheva’s gets +1 in a boarding action): applies automatically whenever Sheva’s ship makes the attempt; no choice, no cost or limit. Two groups of five, fixed Hunter positions beside field, random Hunter Ld and repeat attempts are assumptions. Incomplete objective verdict still open. Convoy −2 Ld turns 1–3."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true
+}

@@ -1,0 +1,203 @@
+ok 74
+
+DIFFER (59)
+pilots "Excellent Pilots" game 10, rules near the name: 4
+ace "Superior Pilots" game 10, rules near the name: 4
+analyst "Strategic Analyst" game 10, rules near the name: 3, 4
+energy "Emergency Energy Reserves" game 0, rules near the name: 1, 2, 5
+tiger6 "Tiger Sharks" game 30, rules near the name: 5, 10
+gunn "Expert Gunnery" game 10, rules near the name: 1, 2
+eng "Skilled Engineers" game 10, rules near the name: 2, 3
+trim "Adept Trimsmen" game 10, rules near the name: 3, 4
+host "Warrior Host" game 10, rules near the name: 2, 3
+disc "Disciplined Crew" game 15, rules near the name: 5, 6
+elite "Elite Command Crew" game 25, rules near the name: 450, 3, 550, 6
+storm270 "Stormbird gunships" game 0, rules near the name: 10, 80, 365, 4, 40, 300, 60, 25, 20, 5, 250, 3, 210, 230, 2, 200, 180, 90, 420, 13, 70, 400
+bond336 "Veteran Bond-Captain" game 50, rules near the name: none
+knight367 "Gryphon Knight" game 25, rules near the name: 50, 1000
+council437 "Seer Council" game 50, rules near the name: none
+champ263 "Aspiring Champion" game 30, rules near the name: 750, 15, 1000
+undiv "Mark of Chaos Undivided" game 25, rules near the name: none
+khorne "Mark of Khorne" game 15, rules near the name: none
+nurgle "Mark of Nurgle" game 15, rules near the name: 70
+slaanesh "Mark of Slaanesh" game 15, rules near the name: 60, 1000
+tzeentch "Mark of Tzeentch" game 15, rules near the name: 90
+reach498 "Range 45cm" game 25, rules near the name: none
+tb484 "Torpedo bombers" game 90, rules near the name: 60, 40, 20, 10, 70, 5, 295, 2, 4, 30, 285, 265, 25, 15
+vamp436 "Vampire assault boats" game 10, rules near the name: none
+ab85 "Assault boats" game 5, rules near the name: 10, 20, 60, 40
+tb85 "Torpedo bombers" game 80, rules near the name: 60, 40, 20, 10, 70, 5, 295, 2, 4, 30, 285, 265, 25, 15
+sharks62 "Tiger Sharks" game 40, rules near the name: 5, 10
+cwL "Pulsar lance" game 0, rules near the name: 470, 4, 1000, 270, 3, 260, 2, 230, 140, 125, 75, 5, 50, 1, 10, 320, 180, 575, 485, 450, 550, 80, 200
+cwB "Keel launch bays" game 0, rules near the name: 2, 230, 1000
+coven7 "Haemonculi Coven" game 25, rules near the name: none
+witch5 "Wych Cult" game 15, rules near the name: none
+incubi5 "Incubi" game 20, rules near the name: none
+dracon5 "Dracon" game 25, rules near the name: none
+claws5 "Massive claws" game -5, rules near the name: 5, 25
+nightField "Nightmare field" game 25, rules near the name: 10
+bloodNano "Bloodswarm nanoscarabs" game 10, rules near the name: none
+khopesh "Khopesh" game 0, rules near the name: none
+cartouche "Cartouche" game 0, rules near the name: none
+rtguns "30cm FP6" game 0, rules near the name: 60, 1, 2, 15, 20, 25, 8, 6, 3, 40, 180, 120, 4, 10, 5, 190, 175, 110, 100
+rtbay "Launch bays S2" game 10, rules near the name: 5, 15, 1, 2, 270, 3
+phage46 "Phage mines" game 0, rules near the name: 5, 60, 30, 20
+vanes62 "Solar Vanes" game 10, rules near the name: 2, 3
+sacs62 "Adrenaline Sacs" game 10, rules near the name: 3
+scream62 "Psychic Scream" game 15, rules near the name: 4, 5
+vents62 "Extra Discharge Vents" game 10, rules near the name: 5
+link62 "Vanguard Link" game 20, rules near the name: 10
+tenacity62 "Tenacity" game 0, rules near the name: 11
+cysts62 "Extra Spore Cysts" game 15, rules near the name: 6
+shell62 "Reinforced Carapace" game 20, rules near the name: 7
+mucous62 "Mucous Membrane" game 0, rules near the name: 8
+heal62 "Accelerated Healing" game 10, rules near the name: 9
+drive62 "Spore Overdrive" game 10, rules near the name: 12
+kt "Extra Turrets" game 20, rules near the name: 1, 5, 2, 15, 10, 40, 260, 3, 200
+kp "Extra Power Field" game 20, rules near the name: 5, 6
+km "Mad Meks" game 20, rules near the name: none
+kg "Grot Riggers" game 15, rules near the name: none
+kd "More Dakka!" game 10, rules near the name: none
+ks "Soopa Tellyporta" game 10, rules near the name: none
+trial "Experimental Ship" game 0, rules near the name: 3, 4, 6, 1, 2
+
+NOT IN XR TEXT (139)
+warp283 "Daemonship · cruiser" 25
+warpGC283 "Daemonship · grand" 30
+warpBB283 "Daemonship · battleship" 50
+searle356 "Se’arle O’Mesme" 70
+raven349 "Voidraven bombers" 20
+raven341 "Voidraven bombers" 40
+raven340 "Voidraven bombers" 60
+capRoll409 "Elite Captain + re-roll" 45
+cad393 "Cadia · Veteran" 15
+cadRoll393 "Cadia · Veteran + re-roll" 30
+vetRoll352 "Veteran Captain + re-roll" 45
+pir516_1 "Pirate Captain · 1 re-roll" 50
+pir516_2 "Pirate Captain · 2 re-rolls" 75
+pir516_3 "Pirate Captain · 3 re-rolls" 100
+champR263 "Champion + re-roll" 45
+krFeed464 "Kraken · Tendrils S1" -10
+krClaw464 "Kraken · Claws S2" -5
+krBio464 "Kraken · Plasma 2" -5
+krDuct464 "Kraken · Ducts S2" -5
+edFeed464 "Drone · Tendrils S1" 0
+edBio464 "Drone · Plasma 2" 0
+edDuct464 "Drone · Ducts S2" 0
+vdFeed464 "Vanguard · Tendrils S1" 0
+shell498 "Extra shield" 15
+krootHP6 "Warsphere · 6 hits · FP8" -40
+krootHP7 "Warsphere · 7 hits · FP9" -30
+krootHP8 "Warsphere · 8 hits · FP10" -20
+krootHP9 "Warsphere · 9 hits · FP11" -10
+krootHP11 "Warsphere · 11 hits · FP13" 10
+krootHP12 "Warsphere · 12 hits · FP14" 20
+krootHP13 "Warsphere · 13 hits · FP15" 30
+krootHP14 "Warsphere · 14 hits · FP16" 40
+krootHP15 "Warsphere · 15 hits · FP17" 50
+krootHP16 "Warsphere · 16 hits · FP18" 60
+pth492 "Pthuxutl · Disruptor Cannon" 30
+fra492 "Fra’al Raider · Targeting Matrix" 30
+nek492 "Nekulli Whip · Whisperlance" 30
+fish492 "Cutter · torpedoes S2" 0
+screen472 "Improved defences · +1 turret each" 5
+bare468 "Remove minor synapse node" -5
+mind457 "Hive Mind · 1 personal re-roll" 15
+pair457 "Hive Mind · 2 personal re-rolls" 30
+alpha456 "Alpha synapse node · Ld9" 40
+tube446 "Keel torpedoes S2 · replaces fighter" 0
+keel440 "Keel pulsar · replaces both tubes" 0
+hunter430 "Phantom lance · 30cm S1" 0
+fish413 "S6 torpedoes · replaces cutters" 0
+bomb413 "Dorsal bombardment FP6 · 30cm" 0
+close396 "30cm batteries · FP10" 0
+fish280 "Prow torpedoes S6" 25
+link280 "Comms uplink · +1 Ld" 20
+drive280 "Improved thrusters · +D6" 5
+mercuryReach257 "45cm batteries to 60cm" 10
+mercuryTorp257 "Replace nova · S6 torpedoes" -20
+vicTorp250 "Prow torpedoes S9" -10
+prow85 "S9 torpedoes · lose two bays" 10
+spire85 "45cm dorsal lances S4" 10
+array83 "Sensors · +2 vs orders, no battery" 0
+lance83 "FP4 + two lances per flank" 0
+plasma83 "Plasma batteries · 45cm" 10
+dorsal83 "Dorsal lance instead of tubes" 0
+grab78 "Grabbin’ klaws" 10
+zzP70 "Zzapp gunz · D3+1" 5
+zzS70 "Zzapp sides · needs single tubes" 20
+dal62 "Dal’yth · ions, no hooks" 10
+arm62 "Advanced hull · +2 HP" 20
+ion62 "Ion pair · no hooks" 0
+grav62 "Bays → S3 missiles" 0
+defl62 "Deflector · 6+ front" 10
+reach62 "FP4 prow · 45cm ions" 0
+borKan "Bor’kan · 4 bays + S8" 0
+heroRails "Twin FP3 railguns" 0
+carrier5 "S8 glands · ducts · carapace" 55
+mine5 "Ion · mines · deflector" 20
+spore5 "Gestating · phage glands" 40
+guard5 "Acid · glands" 0
+guardT5 "Ducts · glands" 5
+vents4 "Extra discharge vents · last ship" 10
+tesla67 "Tesla pylons · +50%, equal arcs" 15
+warShell "War · +2 hull, +1 turret, no veil" 0
+wingDeck "Broadside launch decks" 20
+dauntFish "Prow torpedoes S6" 0
+longT "45cm broadside" 10
+longD "45cm · FP6" -5
+moreAA "Third turret" 10
+fang "Bio-plasma S4" -10
+spine "Bio-plasma S4" 0
+acid "Pyro-acid FP8" 10
+acidS "Pyro-acid FP4" 0
+glands "Launch glands S2" 0
+discharge "Plasma S2 each" 0
+rtfish "S6 torps · −1 Fortune" 0
+mineSwap "Bays → mines" 0
+helMine "Hellebores → mines" 5
+duct57 "Hull-borers S8" -5
+claw57 "Massive claws S3" -15
+cduct57 "Hull-borers S4" 5
+cclaw57 "Massive claws S2" 0
+feed57 "Feeder tendrils +1" -5
+feedC57 "Feeder tendrils +1" -10
+throat57 "Feeder tendrils +1" -5
+ctube57 "Excretion ducts S4" 5
+nod57 "No flank weapons" -20
+acid2x "Acid FP4 each side" 20
+plasma2x "Plasma S2 each side" 20
+gland2x "Glands S1 each side" 20
+acid3x "Acid FP4 each side" 20
+plasma3x "Plasma S2 each side" 20
+gland3x "Glands S1 each side" 20
+ad467 "Acid FP4 + Ducts S4" 5
+pd467 "Plasma S2 + Ducts S4" 5
+at467 "Acid FP4 + Tendril" -5
+pt467 "Plasma S2 + Tendril" -5
+dt467 "Ducts S4 + Tendril" 0
+gp467 "Bio-plasma S2" 0
+ga467 "Pyro-acid FP4 each" 0
+gg467 "Launch glands S1 each" 0
+moon73 "Bad Moons · higher roll" 0
+skull73 "Deathskulls · ±1 raids and hits" 0
+axe73 "Blood Axes · +2 Ld retries" 0
+goff73 "Goffs · ram and board" 0
+sun73 "Evil Sunz · +2D6 burn" 0
+snake73 "Snakebites · +1 assault" 0
+free509 "Normal escorts · 1 Fortune" 0
+karrier72 "Assault Karrier · +1 boat" 0
+cryp70 "Cryptek · +1 Ld" 30
+crypRoll70 "Cryptek · +1 Ld + re-roll" 45
+attach411Hereticus0 "Hereticus Inquisitor · Ld9" 50
+attach411Hereticus1 "Hereticus Lord · Ld10" 75
+attach411Xenos0 "Xenos Inquisitor · Ld9" 50
+attach411Xenos1 "Xenos Lord · Ld10" 75
+attach411Malleus0 "Malleus Inquisitor · Ld9" 50
+attach411Malleus1 "Malleus Lord · Ld10" 75
+pool4111 "1 fleet re-roll" 25
+pool4112 "2 fleet re-rolls" 50
+cutters421 "Gun-cutters · half bays rounded up" 0
+sisters415 "Battle Sisters + Celestians" 10
+ghost53 "Ghostship · keel batteries" 0
+kboss "Mega Armoured Parties" 15

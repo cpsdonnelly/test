@@ -1,0 +1,81 @@
+{
+ "code": "10202",
+ "title": "Escalating Engagement (BBGM version)",
+ "id": "tv-bbgm-escalating-engagement",
+ "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 188,
+ "source": "Tactica Voidis, printed p.84 (PDF p.85), scenario 51",
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-escalating-engagement.md",
+ "map": [
+  "a 30 30 120 60 Starting_forces",
+  "o 4 60 1",
+  "o 90 4 2–3",
+  "o 90 116 4–5",
+  "o 176 60 6"
+ ],
+ "table": [
+  180,
+  120
+ ],
+ "illustrativeTable": true,
+ "stated": [
+  30,
+  60,
+  10
+ ],
+ "sides": {
+  "a": {
+   "points": null
+  },
+  "d": {
+   "points": null
+  }
+ },
+ "agreeEqual": true,
+ "order": {
+  "first": "choice"
+ },
+ "turns": 0,
+ "reserve": {
+  "divisions": 5,
+  "edges": [
+   "left",
+   "top",
+   "top",
+   "bottom",
+   "bottom",
+   "right"
+  ],
+  "friendly": 30,
+  "enemy": 60,
+  "firstRadius": 10
+ },
+ "objectives": [
+  {
+   "kind": "destroy",
+   "side": "a",
+   "vp": "100%"
+  },
+  {
+   "kind": "destroy",
+   "side": "d",
+   "vp": "100%"
+  }
+ ],
+ "code_rules": [
+  "agreeOnEqualPoints",
+  "drawFiveDivisions",
+  "rollFirstMarker",
+  "deployFromMarker",
+  "endPhaseEdgeChoice",
+  "arrivalFacingAndTiming",
+  "normalVP",
+  "fleetGone"
+ ],
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-5"
+ ]
+}

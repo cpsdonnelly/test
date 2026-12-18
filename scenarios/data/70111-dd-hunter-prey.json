@@ -1,0 +1,72 @@
+{
+ "code": "70111",
+ "title": "Hunter-Prey",
+ "id": "dd-hunter-prey",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 77,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-hunter-prey.md",
+ "source": "Project Distant Darkness Main (Revival) · pdf p. 18-19",
+ "table": [
+  120,
+  120
+ ],
+ "map": [
+  "l 0 40 120 -",
+  "l 0 80 120 -",
+  "v 40 0 120 -",
+  "v 80 0 120 -",
+  "o 40 80 Mantis",
+  "o 80 100 Daedalus",
+  "r 100 0 20 20 Escape"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0,
+  40.0,
+  120.0
+ ],
+ "diagram": [
+  {
+   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R3/dd-hunter-prey.png",
+   "state": "scale conflict",
+   "cm": [
+    20.0,
+    20.0,
+    40.0,
+    40.0,
+    40.0,
+    20.0
+   ]
+  }
+ ],
+ "notes": "Partial placement study only. Read original diagram for undimensioned positions and remaining forces. Archive by cpsdonnelly/BFG. Use written distances only. Arrows disagree in scale. Verify each distance individually.",
+ "sourceRules": {
+  "Forces": "- Tau: 1 Mantis Class Emissary, commanded by Kor'vre L'ikei.\n- Novamarines: 1 Strike Cruiser (the Daedalus), commanded by Captain Veliaz, Leadership 9, 1 re-roll.",
+  "Battlezone and set-up": "- Table 120cm x 120cm, inside a dense Nebula. Divide it into nine 40cm x 40cm quadrants; place D3 + 1 gas/dust clouds in each.\n- Set-up is \"See Map\". Map: Tau Mantis 40cm from the left table edge and 40cm from the bottom edge. Novamarines Daedalus 40cm from the right table edge and 20cm from the bottom edge. Tau Escape Zone is a 20cm x 20cm corner in the top right, marked by two 20cm callouts and described as the Tau table edge.",
+  "First turn": "Kor'vre L'ikei (Tau) has the first turn.",
+  "Special rules": "- Within the Nebula the sunward edge has no effect; use a scatter dice for how the gas/dust clouds are placed length ways.\n- Gas/dust clouds block line of fire and sight and otherwise act as normal gas/dust clouds, except that movement is reduced by 10cm.\n- Ships may not go on All Ahead Full orders within the Nebula.\n- A ship receives no leadership bonus when the opponent is on special orders.\n- Ships may not disengage.",
+  "Game length and end": "Until one ship is destroyed or has left the table edge.",
+  "Victory conditions": "- Tau: Kor'vre L'ikei escapes from the Tau table edge, or the Daedalus is destroyed.\n- Novamarines: the Daedalus makes at least one successful Hit & Run or boarding action against the Tau vessel, or the Mantis is destroyed.",
+  "Diagram": "- Image: diagrams/dd-hunter-prey.png (PDF p.19, the map at the lower right of the page).\n- Orientation: square map as printed, 120cm x 120cm (table size not printed on the map). The Tau Escape Zone is at the top right, so the top of the image is the edge the zone touches; the map has no edge labels.\n- \"Tau Escape Zone\": a green line along the top edge and down the right edge at the top right corner, with callouts \"20 cm\" (above the top-edge line) and \"20 cm\" (beside the right-edge line). It is a 20cm x 20cm corner.\n- \"Tau Mantis\": cyan dot, about one third across from the left (x about 34%) and about 70% of the way down. A line runs from the left table edge to it labelled \"40 cm\", and a line runs down from it to the bottom table edge labelled \"40 cm\".\n- \"Novamarines Daedalus\": cyan dot, about two thirds across from the left (x about 67%) and about 80% of the way down. A line runs from it to the right table edge labelled \"40 cm\", and a line runs down from it to the bottom table edge labelled \"20 cm\".\n- The background is a nebula picture. No gas/dust clouds, grid or quadrant lines are drawn.",
+  "Unclear text": "- The Mantis's \"special stealth rules\" are not part of this scenario text, so the Mantis profile is needed from elsewhere in the document (ship stats not transcribed here).\n- \"Tau table edge\" versus the 20cm x 20cm corner on the map: is the Escape Zone only that corner, or the whole edge it sits on? Reading: the corner.\n- \"Use a scatter dice on how the gas/dust clouds are placed length ways\" is not fully explained.\n- \"A ship does receive no leadership bonus when the opponent is on special orders\" is garbled; reading: a ship gets no leadership bonus when the opponent is on special orders."
+ },
+ "roster": "Tau vs Novamarines (Space Marines)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "701",
+ "manual": true
+}

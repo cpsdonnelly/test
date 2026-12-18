@@ -1,0 +1,9 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {thrustDice,PRESETS,catastrophe257,stores63,upWhy,placeUnit,eligible34,name55,side55,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+for(const list of ['armageddon','bastion'])for(const team of [0,1]){const b={team,list,units:[{ships:['defiant']},{ships:['endurance']}]};assert(a.LISTS[list].ships.includes('defiant'));assert.equal(a.buildPts(b),220);assert.equal(a.buildWhy(b),'');const f=a.fleetOf(b);a.musterUnit(f,team,f.units[0]);let s=g.ships.at(-1);assert.equal(s.turrets,3);assert.equal(s.weapons[0].bays,2);assert.equal(s.weapons[2].torp,2);a.placeUnit(s.unit,{spots:[{s,x:1,z:1}],yaw:0});assert(s.thing.defiant);b.units.push({ships:['defiant']});assert.match(a.buildWhy(b),/combined/);console.log(team,list)}

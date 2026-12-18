@@ -1,0 +1,1011 @@
+[
+ [
+  "000",
+  "Emperor Battleship",
+  "365",
+  [
+   [
+    "emperor",
+    "Emperor-class Battleship",
+    365,
+    [
+     "gothic",
+     "armageddon",
+     "bastion",
+     "banisher"
+    ]
+   ]
+  ]
+ ],
+ [
+  "001",
+  "Apocalypse Battleship",
+  "365",
+  [
+   [
+    "apocalypse",
+    "Apocalypse-class Battleship",
+    365,
+    [
+     "armageddon",
+     "bastion",
+     "banisher"
+    ]
+   ]
+  ]
+ ],
+ [
+  "002",
+  "Oberon Battleship",
+  "355",
+  [
+   [
+    "oberon",
+    "Oberon-class Battleship",
+    355,
+    [
+     "armageddon",
+     "banisher"
+    ]
+   ]
+  ]
+ ],
+ [
+  "003",
+  "Retribution Battleship",
+  "355",
+  [
+   [
+    "retribution",
+    "Retribution-class Battleship",
+    355,
+    [
+     "gothic",
+     "bastion",
+     "bakka",
+     "banisher"
+    ]
+   ]
+  ]
+ ],
+ [
+  "005",
+  "The Vae Victis (unique)",
+  "330",
+  []
+ ],
+ [
+  "006",
+  "Exorcist Grand Cruiser",
+  "260",
+  [
+   [
+    "exorcist396",
+    "Exorcist-class Grand Cruiser",
+    260,
+    [
+     "bastion"
+    ]
+   ]
+  ]
+ ],
+ [
+  "007",
+  "Vengeance Grand Cruiser",
+  "230",
+  [
+   [
+    "vengeance396",
+    "Vengeance-class Grand Cruiser",
+    230,
+    [
+     "bastion"
+    ]
+   ]
+  ]
+ ],
+ [
+  "008",
+  "Avenger Grand Cruiser",
+  "200",
+  [
+   [
+    "avenger396",
+    "Avenger-class Grand Cruiser",
+    200,
+    [
+     "bastion"
+    ]
+   ]
+  ]
+ ],
+ [
+  "010",
+  "Dominion Battlecruiser",
+  "260",
+  [
+   [
+    "dominion",
+    "Dominion-class Battlecruiser",
+    260,
+    [
+     "bakka"
+    ]
+   ]
+  ]
+ ],
+ [
+  "011",
+  "Mercury Battlecruiser",
+  "255",
+  [
+   [
+    "mercury",
+    "Mercury-class Battlecruiser",
+    255,
+    [
+     "bakka"
+    ]
+   ]
+  ]
+ ],
+ [
+  "012",
+  "Armageddon Battlecruiser",
+  "235",
+  [
+   [
+    "arm396",
+    "Armageddon-class Battlecruiser",
+    235,
+    [
+     "armageddon",
+     "bastion"
+    ]
+   ]
+  ]
+ ],
+ [
+  "014",
+  "Cardinal Battlecruiser",
+  "200",
+  [
+   [
+    "cardinal",
+    "Cardinal-class Battlecruiser",
+    200,
+    [
+     "bakka"
+    ]
+   ]
+  ]
+ ],
+ [
+  "022",
+  "Endurance Light Cruiser",
+  "110",
+  [
+   [
+    "endurance",
+    "Endurance-class Light Cruiser",
+    110,
+    [
+     "armageddon",
+     "bastion",
+     "bakka"
+    ]
+   ]
+  ]
+ ],
+ [
+  "023",
+  "Defiant Light Cruiser",
+  "110",
+  [
+   [
+    "defiant",
+    "Defiant-class Light Cruiser",
+    110,
+    [
+     "armageddon",
+     "bastion"
+    ]
+   ]
+  ]
+ ],
+ [
+  "024",
+  "Siluria Light Cruiser",
+  "100",
+  [
+   [
+    "siluria",
+    "Siluria-class Light Cruiser",
+    100,
+    [
+     "bakka",
+     "expedition"
+    ]
+   ]
+  ]
+ ],
+ [
+  "027",
+  "Havoc Frigate",
+  "35",
+  [
+   [
+    "havoc",
+    "Havoc-class Raider",
+    35,
+    [
+     "wolf509",
+     "crusade13",
+     "renegades"
+    ]
+   ],
+   [
+    "nhavoc",
+    "Havoc-class Frigate",
+    35,
+    [
+     "bakka"
+    ]
+   ]
+  ]
+ ],
+ [
+  "028",
+  "Falchion Frigate",
+  "35",
+  [
+   [
+    "falchion",
+    "Falchion-class Frigate",
+    35,
+    [
+     "armageddon",
+     "explorator"
+    ]
+   ]
+  ]
+ ],
+ [
+  "029",
+  "Viper Destroyer",
+  "35",
+  [
+   [
+    "viper",
+    "Viper-class Destroyer",
+    35,
+    [
+     "bakka"
+    ]
+   ]
+  ]
+ ],
+ [
+  "031",
+  "Ramilies Star Fort",
+  "875",
+  [
+   [
+    "citadel304",
+    "Ramilies Star Fort",
+    875,
+    []
+   ]
+  ]
+ ],
+ [
+  "032",
+  "Ark Mechanicus Omnissiah's Victory (unique)",
+  "405",
+  []
+ ],
+ [
+  "033",
+  "Mechanicus Emperor Battleship",
+  "390",
+  [
+   [
+    "memperor472",
+    "Mechanicus Emperor",
+    390,
+    [
+     "explorator"
+    ]
+   ]
+  ]
+ ],
+ [
+  "035",
+  "Mechanicus Oberon Battleship",
+  "380",
+  [
+   [
+    "moberon472",
+    "Mechanicus Oberon",
+    380,
+    [
+     "explorator"
+    ]
+   ]
+  ]
+ ],
+ [
+  "048",
+  "Mechanicus Falchion Frigate",
+  "35",
+  []
+ ],
+ [
+  "050",
+  "Emperor Battle Barge",
+  "475",
+  [
+   [
+    "va480",
+    "Emperor Battle Barge",
+    475,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "051",
+  "Apocalypse Battle Barge",
+  "475",
+  [
+   [
+    "vb480",
+    "Apocalypse Battle Barge",
+    475,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "052",
+  "Oberon Battle Barge",
+  "470",
+  [
+   [
+    "vc480",
+    "Oberon Battle Barge",
+    470,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "053",
+  "Desecrator Battle Barge",
+  "465",
+  [
+   [
+    "vd480",
+    "Desecrator Battle Barge",
+    465,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "054",
+  "Retribution Battle Barge",
+  "460",
+  [
+   [
+    "ve480",
+    "Retribution Battle Barge",
+    460,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "055",
+  "Relictor Battle Barge",
+  "430",
+  [
+   [
+    "vf480",
+    "Relictor Battle Barge",
+    430,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "056",
+  "Ultima Battle Barge",
+  "450",
+  [
+   [
+    "ultima476",
+    "Ultima Battle Barge",
+    450,
+    [
+     "crusade"
+    ]
+   ]
+  ]
+ ],
+ [
+  "067",
+  "Fortress-Monastery",
+  "875",
+  [
+   [
+    "cloister304",
+    "Fortress-monastery",
+    875,
+    []
+   ]
+  ]
+ ],
+ [
+  "085",
+  "Fra'al Battlecruiser",
+  "250",
+  [
+   [
+    "fra509",
+    "Fra’al Battlecruiser",
+    250,
+    [
+     "wolf509"
+    ]
+   ]
+  ]
+ ],
+ [
+  "086",
+  "Stryxis Caravan Vessel",
+  "80",
+  [
+   [
+    "stry509",
+    "Stryxis Caravan Vessel",
+    80,
+    [
+     "wolf509"
+    ]
+   ]
+  ]
+ ],
+ [
+  "088",
+  "Pthuxutl War Cruiser (Notable Xenos)",
+  "35",
+  []
+ ],
+ [
+  "089",
+  "Fra'al Raider (Notable Xenos)",
+  "35",
+  []
+ ],
+ [
+  "090",
+  "Nekulli Whip (Notable Xenos)",
+  "35",
+  []
+ ],
+ [
+  "103",
+  "Fire Ship",
+  "10",
+  [
+   [
+    "fire503",
+    "Fire Ship",
+    10,
+    []
+   ]
+  ]
+ ],
+ [
+  "104",
+  "Escort Carrier",
+  "60",
+  [
+   [
+    "escort501",
+    "Escort Carrier",
+    60,
+    []
+   ]
+  ]
+ ],
+ [
+  "105",
+  "Q-Ship",
+  "60",
+  [
+   [
+    "decoy502",
+    "Q-Ship",
+    60,
+    []
+   ]
+  ]
+ ],
+ [
+  "106",
+  "Heavy Transport",
+  "40",
+  [
+   [
+    "bulk500",
+    "Heavy Transport",
+    40,
+    []
+   ],
+   [
+    "transport",
+    "Conventional Transport",
+    0,
+    []
+   ]
+  ]
+ ],
+ [
+  "107",
+  "Fast Clipper",
+  "20",
+  [
+   [
+    "clip500",
+    "Fast Clipper",
+    20,
+    []
+   ]
+  ]
+ ],
+ [
+  "108",
+  "Armed Freighter",
+  "10",
+  [
+   [
+    "armed500",
+    "Armed Freighter",
+    10,
+    []
+   ]
+  ]
+ ],
+ [
+  "110",
+  "Blackstone Fortress",
+  "400",
+  []
+ ],
+ [
+  "112",
+  "Despoiler Battleship",
+  "390",
+  [
+   [
+    "despoiler",
+    "Despoiler-class Battleship",
+    390,
+    [
+     "crusade13",
+     "renegades",
+     "incursion"
+    ]
+   ]
+  ]
+ ],
+ [
+  "113",
+  "Desecrator Battleship",
+  "365",
+  [
+   [
+    "desecrator",
+    "Desecrator-class Battleship",
+    365,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "115",
+  "Relictor Battleship",
+  "300",
+  [
+   [
+    "relictor",
+    "Relictor-class Battleship",
+    300,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "117",
+  "Retaliator Grand Cruiser",
+  "275",
+  [
+   [
+    "retaliator",
+    "Retaliator-class Grand Cruiser",
+    275,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "118",
+  "Nephilim Grand Cruiser",
+  "250",
+  [
+   [
+    "nephilim",
+    "Nephilim-class Grand Cruiser",
+    250,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "119",
+  "Executor Grand Cruiser",
+  "210",
+  [
+   [
+    "executor",
+    "Executor-class Grand Cruiser",
+    210,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "121",
+  "Hecate Heavy Cruiser",
+  "230",
+  [
+   [
+    "hecate",
+    "Hecate-class Heavy Cruiser",
+    230,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "137",
+  "Chaos Space Hulk",
+  "650",
+  [
+   [
+    "chulk96",
+    "Chaos Space Hulk",
+    650,
+    [
+     "crusade13",
+     "renegades"
+    ]
+   ]
+  ]
+ ],
+ [
+  "138",
+  "Scion of Prospero (Thousand Sons)",
+  "450",
+  []
+ ],
+ [
+  "139",
+  "Wage of Sin (Emperor's Children)",
+  "420",
+  []
+ ],
+ [
+  "140",
+  "Terminus Est (Death Guard)",
+  "420",
+  []
+ ],
+ [
+  "141",
+  "Slaverer (World Eaters)",
+  "400",
+  []
+ ],
+ [
+  "142",
+  "Mortalis Class Grand Cruiser",
+  "300",
+  []
+ ],
+ [
+  "148",
+  "Tormentor Class Spire",
+  "275",
+  [
+   [
+    "tormentor290",
+    "Tormentor Spire",
+    275,
+    []
+   ]
+  ]
+ ],
+ [
+  "159",
+  "Wyrm Class Battleship",
+  "470",
+  [
+   [
+    "wyrm4",
+    "Wyrm Battleship",
+    470,
+    [
+     "craftworld"
+    ]
+   ]
+  ]
+ ],
+ [
+  "160",
+  "Void Dragon Class Grand Cruiser",
+  "320",
+  [
+   [
+    "voidDragon4",
+    "Void Dragon Grand Cruiser",
+    320,
+    [
+     "corsair",
+     "craftworld"
+    ]
+   ]
+  ]
+ ],
+ [
+  "166",
+  "Bahzhakhain (Biel-Tan)",
+  "575",
+  []
+ ],
+ [
+  "167",
+  "Wild Serpent (Saim-Hann)",
+  "485",
+  []
+ ],
+ [
+  "168",
+  "Flame of Asuryan (Iyanden)",
+  "450",
+  []
+ ],
+ [
+  "169",
+  "Shadow Point (Ulthwé)",
+  "550",
+  []
+ ],
+ [
+  "170",
+  "Sword of Eldanesh (Alaitoc)",
+  "80",
+  []
+ ],
+ [
+  "172",
+  "Haven Class Spire",
+  "200",
+  [
+   [
+    "haven292",
+    "Haven Spire",
+    200,
+    []
+   ]
+  ]
+ ],
+ [
+  "210",
+  "Tau Orbital City",
+  "150",
+  [
+   [
+    "city496",
+    "Tau Orbital City",
+    150,
+    []
+   ]
+  ]
+ ],
+ [
+  "211",
+  "Tau Security Orbital",
+  "50",
+  [
+   [
+    "security489",
+    "Tau Security Orbital",
+    50,
+    []
+   ]
+  ]
+ ],
+ [
+  "212",
+  "Stronghold Commerce Vessel",
+  "350",
+  [
+   [
+    "strong499",
+    "Stronghold Commerce Vessel",
+    350,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "213",
+  "Bastion Commerce Vessel",
+  "255",
+  [
+   [
+    "bast499",
+    "Bastion Commerce Vessel",
+    255,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "214",
+  "Citadel Commerce Vessel",
+  "185",
+  [
+   [
+    "cit499",
+    "Citadel Commerce Vessel",
+    185,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "215",
+  "Nicassar Caravan",
+  "200",
+  [
+   [
+    "caravan497",
+    "Nicassar Caravan",
+    200,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "216",
+  "Nicassar Dhow",
+  "45",
+  [
+   [
+    "dhow488",
+    "Nicassar Dhow",
+    45,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "217",
+  "Nicassar Rig",
+  "20",
+  [
+   [
+    "rig495",
+    "Nicassar Rig",
+    20,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "218",
+  "Kroot Warsphere",
+  "145",
+  [
+   [
+    "kroot2530",
+    "Kroot Warsphere",
+    145,
+    [
+     "kororvesh",
+     "merchantfleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "219",
+  "Proteus Class Hive Ship",
+  "600",
+  [
+   [
+    "proteus506",
+    "Proteus Hive Ship",
+    600,
+    [
+     "hivefleet"
+    ]
+   ]
+  ]
+ ],
+ [
+  "225",
+  "Infested Space Station",
+  "150",
+  [
+   [
+    "nest494",
+    "Infested Space Station",
+    150,
+    []
+   ]
+  ]
+ ]
+]

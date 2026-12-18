@@ -1,0 +1,51 @@
+{
+ "code": "60016",
+ "title": "The Race Is On (Space Marine variant of Planetary Assault)",
+ "id": "ws-cleanse-race-is-on",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 206,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-cleanse-race-is-on.md",
+ "source": "Warp Storm (White Dwarf Presents) (To Cleanse the Stars, sidebar) · part 1 p. 61 (PDF 61)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 10 40 10 40 Marines",
+  "b 160 20 10 80 Chaos",
+  "p 90 60 World"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Equal starting distances to the contested world. Example only.",
+ "sourceRules": {
+  "Forces": "Not given as a list. The enemy has troop transports as in Planetary Assault; the Space Marines have their \"natural\" expertise (no transports). No points values.",
+  "Battlezone and set-up": "- Variant of Planetary Assault; the two fleets start an equal distance from the contested world. No further set-up printed. No diagram.",
+  "First turn": "None printed.",
+  "Special rules": "- Both sides score \"assault points\".",
+  "Game length and end": "The end of the battle, or when a side first reaches a predetermined total of assault points.",
+  "Victory conditions": "The side with the most assault points at the end of the battle, or the first to reach a predetermined total, wins.",
+  "Unclear text": "- Assault points are not defined here; the rule is in the Planetary Assault scenario of the rulebook.\n- The \"predetermined total\" is not given.\n- How the Space Marines score assault points with no transports is not stated.\n- Table size, deployment distances, and game length are not stated (taken from Planetary Assault)."
+ },
+ "roster": "Space Marines vs any enemy with troops; the enemy also has troop transports",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6",
+  "1061 · Private race. Each stem 80 cm from centre. XR assault points both sides, agreed target or compare at fleet elimination."
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "600",
+ "manual": true,
+ "mode": "race",
+ "turns": 10
+}

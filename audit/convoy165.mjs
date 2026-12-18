@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src.replace('const ask =','const ask=async q=>globalThis.answerTest?globalThis.answerTest(q):true,unusedQuestion=')+`\nexport {score4,convoyBonus165,applyHits,afterDamage,settleAA,hullLoss,UPS,kustom,upWhy,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+let n=0;for(let size=2;size<=6;size++)for(let lost=0;lost<=size;lost++)for(const extra of [0,1]){
+ const u={escort:true,team:0,ships:[],pts:size*20};for(let i=0;i<size;i++)u.ships.push({unit:u,cls:'rtsloop',team:0,escort:true,dead:i<lost,hp:i<lost?0:1,maxHp:1,pts:20});const carr={team:0,cls:'rtcarrack',pts:40,dead:!!extra,hp:extra?0:6,maxHp:6};const ships=[...u.ships,carr];Object.assign(g,{units:[u,{team:0,ships:[carr],pts:40}],ships,cargo4:ships,quest4:7,subQuestText:'',pending:null});const points=(lost===size?40*size:2*lost>=size?10*size:0)+80*extra;assert.equal(a.vp(1),points);assert.equal(a.score4(),points<=100&&(!extra||lost<size)?2:-1);n++}console.log(n,'score and renown checks')

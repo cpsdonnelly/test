@@ -1,0 +1,118 @@
+{
+ "code": "40004",
+ "title": "Raiders (BBGM version)",
+ "id": "tv-bbgm-raiders",
+ "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "source": "Tactica Voidis, printed p.72-73 (PDF p.73-74), scenario 42",
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-raiders.md",
+ "sheet": 193,
+ "table": [
+  180,
+  120
+ ],
+ "illustrativeTable": true,
+ "map": [
+  "b 30 30 120 60 Defenders"
+ ],
+ "terrain": "roll",
+ "stated": [
+  20,
+  30
+ ],
+ "sides": {
+  "a": {
+   "points": 750
+  },
+  "d": {
+   "points": 1000
+  }
+ },
+ "order": {
+  "deploy": [
+   "d",
+   "a"
+  ],
+  "first": "a"
+ },
+ "turns": 8,
+ "objectives": [],
+ "outcome": {
+  "side": "a",
+  "type": "transport",
+  "count": "maskedCargo"
+ },
+ "special": [
+  "alert:d:-1Ld:d6"
+ ],
+ "transport": {
+  "rolls": 3,
+  "escort": [
+   [
+    "ordinary",
+    "ordinary",
+    "ordinary"
+   ],
+   [
+    "armed",
+    "armed",
+    "armed"
+   ],
+   [
+    "ordinary",
+    "ordinary",
+    "q"
+   ],
+   [
+    "armed",
+    "armed",
+    "q"
+   ]
+  ],
+  "capital": [
+   "heavy",
+   "fuel",
+   "repair",
+   "high"
+  ],
+  "ork": [
+   "ordinary",
+   "landa"
+  ],
+  "tau": [
+   "tau",
+   "merchant"
+  ],
+  "eldar": 6,
+  "decoyOn": 5,
+  "real": {
+   "ordinary": 1,
+   "armed": 1,
+   "heavy": 2,
+   "fuel": 2,
+   "repair": 2,
+   "high": 4,
+   "landa": 2,
+   "tau": 1,
+   "merchant": 2,
+   "eldar": 1,
+   "q": 0,
+   "decoy": 0
+  },
+  "disguise": {
+   "q": 1,
+   "decoy": 2
+  }
+ },
+ "code_rules": [
+  "attackerEntryEdge",
+  "commonFacingAndSeparation",
+  "tauHooksException",
+  "hideUntilFire",
+  "fleetDisengaged"
+ ],
+ "rulings": [
+  "Claude ruling R-1"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "code": "90402",
+ "title": "The Corpse",
+ "id": "wr-the-corpse",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 49,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-the-corpse.md",
+ "source": "Warp Rift 49 (June 2026) · PDF p. 39 (printed 39)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 0 0 180 20 I",
+  "b 0 100 180 20 II",
+  "c 90 60 3 -",
+  "o 90 60 Corpse"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  10.0,
+  20.0
+ ],
+ "diagram": null,
+ "notes": "The corpse has a 60 mm base. The unexplained large planet remains unresolved; its absence here does not remove the requirement.",
+ "sourceRules": {
+  "Forces": "Any points level; 500-1250 recommended. May be played with more than two fleets.",
+  "Battlezone and set-up": "- Celestial phenomena from the rulebook or by agreement. The text still says it \"must include a large planet as described below\", but nothing below describes a planet (see Unclear text).\n- Corpse of a stellar fauna at the table centre on a 60mm base (battleship size).\n- Players set up opposite each other along the long edges within 20cm; roll-off decides who places first, then alternate placing a ship.",
+  "First turn": "Not stated separately; the roll-off decides who places first.",
+  "Special rules": "- Harvest squads: in the shooting phase a ship within 10cm of the corpse may launch pods instead of shooting; roll D6 for the number of squads landed. Each landed squad scores 20 VPs, and 20 more for each full turn it stays on the corpse until killed or extracted. Extracted squads bank their VPs.\n- Extraction: burn retros with any ship within 10cm of the corpse and elect to extract; roll D6 for the number of squads extracted, chosen from the squads you currently have on the corpse. Orks +2 on extraction rolls.\n- Corpse: armour 4, 15 hit points; counts as a capital ship closing on the gunnery table. Target it with any shooting action. For each hit while squads are on it, roll D6: 5 destroys D3 squads, 6 destroys D6 squads. The shooter chooses which squads are destroyed; all must be allocated, even their own.",
+  "Game length and end": "No more than 2.5 hours (real time); no turn limit.",
+  "Victory conditions": "Most victory points from harvesting wins. Other VPs still count, so the winner may have fewer overall. Destroying the corpse scores nothing extra.",
+  "Unclear text": "- The Battlezone text mentions \"a large planet as described below\" but none is described (apparently copied from Planetary Disease). Reading: no planet required.\n- Game length is a time limit only.\n- Table size not stated; with more than two fleets, deployment is not described.\n- \"Burn retros\" is not defined here (reading: the standard Burn Retros special order); whether the special order is used and whether it prevents other actions is not stated.\n- Whether a ship can both launch and extract in the same turn, and whether squads from the owner's own earlier landings are meant by \"squads you currently have on the corpse\", is not stated.\n- Whether \"20 victory points ... for each full turn\" accrues to squads of each side separately (both players can have squads on the corpse) is as printed.\n- Whether the Orks' +2 applies to the launch roll is not stated (it is for extraction rolls only).\n- What happens when the corpse is destroyed (squads, further play) is not stated.\n- Whether the \"hits\" roll applies once per hit with the corpse's armour and hit points counted by normal rules is not stated.\n- Written for Remastered/standard BFG; XR check deferred."
+ },
+ "roster": "any (Orks have a bonus to extraction rolls)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "904",
+ "manual": true
+}

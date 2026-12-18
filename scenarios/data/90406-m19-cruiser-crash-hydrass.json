@@ -1,0 +1,50 @@
+{
+ "code": "90406",
+ "title": "Scenario One: Cruiser Crash at Hydrass",
+ "id": "m19-cruiser-crash-hydrass",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": true,
+ "sheet": 89,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-cruiser-crash-hydrass.md",
+ "source": "BFG Magazine 19 (Damocles Gulf Crusade) · Magazine 19, printed p.10-11 (PDF p.12-13)",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 45 0 90 30 I",
+  "b 45 90 90 30 II",
+  "h 90 30 90 48",
+  "h 90 90 90 72"
+ ],
+ "illustrationOnly": true,
+ "stated": [],
+ "diagram": null,
+ "notes": "Cruiser Clash. Outer reaches, D3 maximum phenomena. No planets.",
+ "sourceRules": {
+  "Forces": "- Equal points both sides. Tau: at most seven capital ships, at least one a Bork'an-variant Explorer; only Explorer and Merchant class (with variants) and Orca gunships.\n- Imperial: at least two Space Marine strike cruisers (may be squadroned together, not with Navy vessels) and at least one squadron of Swords.\n- Any force selection method otherwise.",
+  "Battlezone and set-up": "Cruiser Clash set-up (rulebook p.66), individual vessel point restrictions waived. Outer reaches: roll sunward edge and phenomena normally, but roll a D3 for the maximum number of phenomena; ignore planet results.",
+  "First turn": "Both roll a D6; highest chooses first or second turn.",
+  "Special rules": "- Tau get +1 as if the enemy is on special orders even if the Imperial fleet takes no special orders; Tau suffer -1 leadership to disengage but may disengage normally via any table edge.",
+  "Game length and end": "Until one fleet is destroyed or disengages.",
+  "Victory conditions": "Victory points as normal; Imperial commander +1 renown if at least one Tau capital ship hulk is captured by holding the field (rulebook p.66). Disengaged Tau vessels count as 25% destroyed, crippled or not.",
+  "Unclear text": "- \"+1 bonus as if the enemy is on special orders\": which roll this modifies (probably leadership tests against Special Orders targets, as in \"Torch Bearers\" refits) is not stated.\n- Tau-specific rules (Bork'an, Orca, Explorer, Merchant) are not in this scenario; ships to revisit.\n- The Imperial fleet has no stated points figure or fleet list.\n- \"Hulk ... by holding the field as described on p.66\": Cruiser Clash rules not reprinted."
+ },
+ "roster": "Imperial vs Tau (Damocles Gulf Crusade)",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "904",
+ "manual": true,
+ "baseVP": "standard"
+}

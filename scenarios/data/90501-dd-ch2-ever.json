@@ -1,0 +1,56 @@
+{
+ "code": "90501",
+ "title": "Chapter Seven, Ever Dream",
+ "id": "dd-ch2-ever",
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
+ "reviewOnly": true,
+ "sheet": 144,
+ "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-ever.md",
+ "source": "Project Distant Darkness Chapter II: Distant Sun · pdf p. 42-51",
+ "table": [
+  180,
+  120
+ ],
+ "map": [
+  "a 75 50 30 20 Tau",
+  "v 0 50 20 In",
+  "v 180 50 20 In"
+ ],
+ "illustrationOnly": true,
+ "stated": [
+  15.0,
+  20.0,
+  30.0,
+  45.0,
+  120.0,
+  180.0
+ ],
+ "diagram": null,
+ "notes": "Random Tyranids 15–45 cm from Tau vessels, not box centre. ≥15 cm apart.",
+ "sourceRules": {
+  "Forces": "- Tau Hunter fleet: Protector (Kor'O Ry'zon): 5 hitpoints left, port ion cannon damaged, no attack craft available (non repairable). Protector (Kor'el L'ikei): 5 hitpoints left, starts with 2 blast markers in contact. Protector (Kor'el Sheva's): 1 hitpoint left, shields collapsed, port weaponry offline, starts on Brace for Impact, no attack craft (non repairable).\n- Eldar Void Dragon Class Grand Cruiser, \"the Spirit of Arina\" (Leadership 10, 3 re-rolls; = Flame of Asuryan, MMS rules advised).\n- Tyranid fleet: Hive ship (Ld 9); Hive ship (Ld 8, down to 9 hits); Cruiser (down to 5 hits); Cruiser (down to 3 hits, crippled); 4 Escort Drones [3 Feeder Tentacles + 1 Bio-plasma discharge]; 5 Escort Drones [3 Feeder Tentacles + 2 Pyro-acid battery]; 2 Vanguard Drone Ships [4 Pyro-acid battery]; 4 Vanguard Drone Ships [4 Feeder tentacles]; 1 fighter, 5 assault boats, 5 boarding torpedoes. Loadouts as in the verbatim text.\n- No points given.",
+  "Battlezone and set-up": "- The same celestial phenomena set-up as scenario 6 (Abandon All Hope: Primary Biosphere, 180cm x 120cm, long edge sunward chosen randomly, phenomena random).\n- The three Tau vessels in a box at the centre of the table, 20cm (short edge) by 30cm (long edge), all facing the same long table edge.\n- The Tyranid fleet is deployed randomly around the Tau vessels, 15cm to 45cm from them. Scatter dice for heading for capital ships and escort drones. Vanguard point at the Tau vessels. No Tyranid capital ship or squadron closer than 15cm to another.\n- The Spirit of Arina enters at the start of turn one from the centre of any short table edge.\n- No diagram printed.",
+  "First turn": "The Tau fleet takes the first turn.",
+  "Special rules": "- Sheva's may opt to self destruct his ship using the \"All is Lost\" option from the Tyranid rules.\n- After the first turn, for every Tyranid vessel destroyed a new one of the same profile appears at the centre of a randomly decided table edge at the start of the Tyranid turn. Wait for escorts to form a squadron of 3.\n- The Eldar vessel may make a special teleport action to rescue as many Tau as they can: it must be within \"10 range\" of any Tau vessel; the action applies to all ships at once. With shields down it succeeds on a 2+; with shields active it needs a 4+. A rescue teleport attempt excludes a regular teleport attack.",
+  "Game length and end": "The game ends if Ry'zon, L'ikei or the Eldar vessel are destroyed, or if the Eldar vessel makes a successful teleport action.",
+  "Victory conditions": "- The game ends if Ry'zon, L'ikei or the Eldar vessel are destroyed.\n- If the Eldar vessel makes a successful teleport action to rescue Ry'zon and L'ikei, the game is a Tau victory.",
+  "Unclear text": "- The Eldar vessel's name \"Spirit of Arina\" appears only in the set-up; it is the Void Dragon of the Forces list (reading).\n- \"Within 10 range\": reading 10cm.\n- \"Scenario 6\": the scenario numbering here is the sixth scenario of this book (Abandon All Hope); reading.\n- Whether Sheva's is destroyed or lost if he self destructs counts as a Tau loss: the game ends only on Ry'zon, L'ikei or the Eldar vessel being destroyed.\n- Is \"the rescue\" of Ry'zon and L'ikei only, with Sheva's allowed to be lost (reading), or does Sheva's need to be taken too?\n- \"Down to 9 hits\" is read as the starting hits remaining.\n- How many turns the game lasts if the Tyranids keep respawning and nothing is destroyed: not stated.\n- Sunward edge is not stated; follows scenario 6 (reading).\n- \"Tyranid rules\": which source for \"All is Lost\" is not named."
+ },
+ "roster": "Tau and Eldar vs Tyranids",
+ "rulebook": "XR",
+ "rulings": [
+  "Claude ruling R-1",
+  "Claude ruling R-2",
+  "Claude ruling R-3",
+  "Claude ruling R-4",
+  "Claude ruling R-5",
+  "Claude ruling R-6"
+ ],
+ "code_rules": [
+  "folio619"
+ ],
+ "objectives": [],
+ "family": "905",
+ "manual": true
+}

@@ -1,0 +1,9 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src+`\nexport {initiative66,briefing375,patrol238,raiders242,allowed236,turrets236,docks23,resolve33,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+for(let t of [0,1]){a.newGame();g=a.G;Object.assign(g,{scen:'fleet',atk:t,auto:false});const b={service:true,list:'incursion'},foe={list:'gothic'};const r=a.records.incursion={own:t?[0]:[0,1],rivals66:t?[6,5]:[6],war91:{},gifts55:[23],grades61:Array(7).fill('Uninhabited')};const rand=Math.random;Math.random=()=>.4;await a.initiative66(b,foe);assert.equal(g.atk,1-t);const p=a.briefing375(r,b,null,g.atk);assert.equal(p.cuts[t],110);r.own=t?[0,1]:[0];r.rivals66=t?[6]:[6,5];await a.initiative66(b,foe);assert.equal(g.atk,1-t);Math.random=rand}console.log('role, supply and no repeat')

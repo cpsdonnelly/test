@@ -1,0 +1,9 @@
+820 · Review of numeric flags in ships816 against XR ships.json raw rows. Compare profiles, not proof of behaviour.
+- Stronghold, Citadel: parser omits the 15 cm FP1+ cutting beam; game represents it as beam499 with a base lance. 6 conventional lances for Stronghold, zero Citadel. Keep.
+- Bastion: one printed modular S2 bay / S4 torpedo option; both profiles tagged dual74 in demi499. Keep; exclusivity still a behaviour case.
+- Savage: heavy Gunz FP2(6) is not a zero battery. Keep FP2, close effect is separate.
+- Proteus: two FP3 bio-plasma, two S6 glands and S10 ducts are in raw data. Keep. Parser missed alternate names.
+- All eight remaining numeric flags are rows with empty XR weapon arrays. Do not treat as bare hull gameplay; priced build choices require loadout review. The 31 unmatched names are separate.
+860 · Xenos L244 Kraken 30+15 acid or 30+10 ducts, L250 Vanguard and L258 Escort Drone start with free acid. Charybdis 165+30+20+20. MMS profiles 161,162,165 default, plus all six combinations of prow/keel replacements on the two capital ships. All 14 numeric checks passed. No ship price or capability changes. This resolves the eight empty-array flags, not all behaviours. Crew prices see upgrade851.
+878 · Bastion dual74: in each direction, spending one bank emptied both and reload restored both. Offline helper scope; not a live salvo.
+906 · 31 variants compared on 188 fields to their base families. Obsidian Rose (XR08:117–121) is Mortalis, not Torture. Nine remaining differences accounted for: XR13:220/224/226/242 cyst and bonded plating rules; XR05:69–85,127–136,186–205 allows Galleon +2 hits/−5, Grand +4/−5, Line +6/−10, extra turret up to twice, 6+ prow, extra shield and +2 additional on 10+ hits. All six Rogue Trader chassis deltas consistent with available refits, not tests of equipment, prices or deployed behavior. No chassis edits warranted.

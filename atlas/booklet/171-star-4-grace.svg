@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="580" viewBox="0 0 792 580">
+<defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="36" y="30" font-family="DejaVu Sans" font-weight="bold" font-size="16">171 Starblade IV: Grace</text>
+<text x="36" y="50" font-family="DejaVu Sans" font-size="12">180 x 120cm · to scale · grey: illustration only</text>
+<rect x="36" y="64" width="720" height="480" fill="none" stroke="#000" stroke-width="1.5"/>
+<rect x="36" y="64" width="120" height="480" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="1 3"/>
+<text x="96" y="304" font-family="DejaVu Sans" font-weight="bold" font-size="11" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 96 304)">BELT</text>
+<rect x="676" y="184" width="80" height="240" fill="none" stroke="#000" stroke-width="1"/>
+<rect x="276" y="424" width="240" height="120" fill="none" stroke="#000" stroke-width="1"/>
+<text x="396" y="484" font-family="DejaVu Sans" font-weight="bold" font-size="16" text-anchor="middle" dominant-baseline="middle">NAVY</text>
+<line x1="676" y1="175" x2="756" y2="175" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="694" y="167" width="44" height="16" fill="#fff"/>
+<text x="716" y="175" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">20cm</text>
+<line x1="667" y1="184" x2="667" y2="424" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="645" y="296" width="44" height="16" fill="#fff"/>
+<text x="667" y="304" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">60cm</text>
+<line x1="276" y1="415" x2="516" y2="415" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="374" y="407" width="44" height="16" fill="#fff"/>
+<text x="396" y="415" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">60cm</text>
+<line x1="267" y1="424" x2="267" y2="544" stroke="#000" stroke-width="1" stroke-dasharray="3 2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="245" y="476" width="44" height="16" fill="#fff"/>
+<text x="267" y="484" font-family="DejaVu Sans" font-weight="normal" font-size="12" text-anchor="middle" dominant-baseline="middle">30cm</text>
+</svg>

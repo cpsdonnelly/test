@@ -1,0 +1,5 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+const a=await loadGame(['G','newGame','boats1358','aiGoal','vp']);globalThis.bfgBench={left:true};Math.random=()=>.75
+for(const atk of [0,1])for(const impaler5 of [false,true])for(const mixed of [false,true]){
+a.newGame();const g=a.G;Object.assign(g,{auto:true,scen:'fan50202',atk,terrain:[{x:0,z:0,r:1,kind:'planet'}]});const s={team:atk,shadow5:true,faction:'darkeldar',name:'Fiend',hp:6,maxHp:6,x:2,z:0,ups:[],weapons:[],cls:'fiend5',impaler5};const w={from:s,team:atk,sq:mixed?['F','A']:['A'],x:-2,z:0,parts:mixed?[{},{}]:[{}],saved:mixed?[true,false]:[false]};g.waves=[w];w.goal={x:3,z:2};await a.boats1358(w,2,0);assert.equal(a.vp(atk),0);w.goal=a.aiGoal(w);await a.boats1358(w,-3,0);assert.equal(a.vp(atk),0);await a.boats1358(w,2,0);await a.boats1358(w,2,0);assert.equal(a.vp(atk),impaler5?100:50);assert.equal(g.waves.length,+mixed);assert.equal(w.sq.length,+mixed);if(mixed)assert.deepEqual(w.saved,[true])}console.log('8 passed')

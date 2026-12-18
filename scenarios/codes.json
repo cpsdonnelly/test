@@ -1,0 +1,979 @@
+{
+ "format": "FFSVV: family, sub-family, variant; similar scenarios get near codes",
+ "families": {
+  "10": "Pitched battle",
+  "20": "Ambush and surprise attack",
+  "30": "Breakthrough, blockade run and escape",
+  "40": "Convoy and escort",
+  "50": "Raid on a fixed target",
+  "60": "Planetary assault and exterminatus",
+  "70": "Hunt, search and reconnaissance",
+  "80": "Rearguard, defence and last stand",
+  "90": "Special objective"
+ },
+ "subs": {
+  "0": "standard",
+  "1": "terrain or hazard dominated",
+  "2": "reinforcements and escalation",
+  "3": "three or more sides",
+  "4": "small game or set roster",
+  "5": "campaign chapter"
+ },
+ "scenarios": {
+  "tv-bbgm-fleet-engagement": {
+   "code": "10001",
+   "title": "Fleet Engagement (BBGM version)"
+  },
+  "tv-bbgm-chance-encounter": {
+   "code": "90002",
+   "title": "Chance Encounter (BBGM version)"
+  },
+  "bk-fleet-engagement": {
+   "code": "10009",
+   "title": "Fleet Engagement"
+  },
+  "bk-chance-encounter": {
+   "code": "10013",
+   "title": "Chance Encounter"
+  },
+  "inv-head-snake": {
+   "code": "10017",
+   "title": "Head of the Snake"
+  },
+  "tp-c1-protect-salvage": {
+   "code": "10021",
+   "title": "C1 Protect the Salvage"
+  },
+  "tp-b2-supply-run": {
+   "code": "10025",
+   "title": "B2 Supply Run"
+  },
+  "tp-a1-manna": {
+   "code": "10029",
+   "title": "A1 Manna from the Heaven"
+  },
+  "inv-conquest": {
+   "code": "90003",
+   "title": "Conquest"
+  },
+  "wr-solblade-ahbtospars-folly": {
+   "code": "60002",
+   "title": "Ahbtospar's Folly (Solblades, scenario five)"
+  },
+  "wr-solblade-master-node": {
+   "code": "60003",
+   "title": "The Master Node (Solblades, scenario one)"
+  },
+  "dd-barrage": {
+   "code": "60004",
+   "title": "Barrage"
+  },
+  "wr-cat-and-mouse": {
+   "code": "80002",
+   "title": "Cat and Mouse"
+  },
+  "nem-tearing-flanks": {
+   "code": "10053",
+   "title": "Tearing the Flanks"
+  },
+  "tv-star-fort-assault": {
+   "code": "50002",
+   "title": "Star Fort Assault"
+  },
+  "tp-c4-neutron-star": {
+   "code": "10061",
+   "title": "C4 Neutron Star"
+  },
+  "wr-down-the-slot": {
+   "code": "40005",
+   "title": "Down the 'Slot' (First Scenario of the Black Star Express set)"
+  },
+  "wr-death-and-glory": {
+   "code": "10069",
+   "title": "Death and Glory!"
+  },
+  "nem-great-armada": {
+   "code": "10073",
+   "title": "The Fall of Great Armada"
+  },
+  "dd-into-darkness": {
+   "code": "10077",
+   "title": "Into Darkness"
+  },
+  "wr-diversions": {
+   "code": "90004",
+   "title": "Diversions"
+  },
+  "m13-cold-passage": {
+   "code": "10085",
+   "title": "The Battle of the Cold Passage"
+  },
+  "ws-torpedo-run": {
+   "code": "30002",
+   "title": "Torpedo Run"
+  },
+  "nem-titan-clash": {
+   "code": "10093",
+   "title": "Titan Clash"
+  },
+  "dd-ch2-nightmares": {
+   "code": "10101",
+   "title": "Chapter Three, Nightmares"
+  },
+  "dd-ch2-abandon": {
+   "code": "90102",
+   "title": "Chapter Six, Abandon All Hope"
+  },
+  "dd-ch2-spirit": {
+   "code": "10111",
+   "title": "Chapter Four, Spirit Within, Spirit Without"
+  },
+  "dd-silent-strike": {
+   "code": "50102",
+   "title": "Silent Strike"
+  },
+  "nem-gunnery-practice": {
+   "code": "80102",
+   "title": "Gunnery Practice"
+  },
+  "wr-who-goes-there": {
+   "code": "70102",
+   "title": "Who Goes There?"
+  },
+  "wr-minor-engagement": {
+   "code": "10131",
+   "title": "Minor Engagement"
+  },
+  "dd-ch2-claw": {
+   "code": "10136",
+   "title": "Chapter One, Into the Claw"
+  },
+  "tp-a2-road-to-hell": {
+   "code": "10141",
+   "title": "A2 The Road to Hell"
+  },
+  "tp-a6-black-hole": {
+   "code": "10146",
+   "title": "A6 The Black Hole"
+  },
+  "adv-black-hole": {
+   "code": "10151",
+   "title": "The Black Hole"
+  },
+  "wr-haven": {
+   "code": "50103",
+   "title": "The Haven (Eldar Haven, scenario two)"
+  },
+  "dd-ch1-m2": {
+   "code": "30102",
+   "title": "Chapter Two, Mission Two (Awakening in the Labyrinth)"
+  },
+  "dd-ch1-m9": {
+   "code": "90103",
+   "title": "Chapter Nine, Mission Nine (Cruiser Clash)"
+  },
+  "tp-c6-hide-seek": {
+   "code": "10171",
+   "title": "C6 Hide n' Seek"
+  },
+  "m01-corribra-4": {
+   "code": "70103",
+   "title": "Corribra: Mission IV, Destroy the Gork's Pay!"
+  },
+  "star-6-unravelling": {
+   "code": "90104",
+   "title": "Starblade VI: Unravelling Visions"
+  },
+  "nem-kravertus": {
+   "code": "90106",
+   "title": "Incident at Kravertus II"
+  },
+  "pk-corribra-eldar-enter": {
+   "code": "10201",
+   "title": "The Eldar Enter the War"
+  },
+  "pk-corribra-escalation": {
+   "code": "10206",
+   "title": "Escalation"
+  },
+  "m18-elaysion-campaign": {
+   "code": "10211",
+   "title": "The Elaysion Crusade (campaign frame)"
+  },
+  "m16-belis-corona-campaign": {
+   "code": "10216",
+   "title": "The Belis Corona Mini-Campaign"
+  },
+  "m13-murder": {
+   "code": "50202",
+   "title": "They Come Only to Murder"
+  },
+  "m05-cadian-line": {
+   "code": "30202",
+   "title": "Cadian Line"
+  },
+  "m06-ahriman": {
+   "code": "10231",
+   "title": "Ahriman's Arrival"
+  },
+  "m12-numitor": {
+   "code": "10236",
+   "title": "The Battle of Numitor"
+  },
+  "m01-corribra-3": {
+   "code": "10241",
+   "title": "Corribra: Mission III, Saving the Thebes"
+  },
+  "tv-patrol-war": {
+   "code": "10246",
+   "title": "Patrol War"
+  },
+  "bk-escalating-engagement": {
+   "code": "10251",
+   "title": "Escalating Engagement"
+  },
+  "tp-a3-space-power": {
+   "code": "10256",
+   "title": "A3 The Influence of Space Power"
+  },
+  "nem-recon-force": {
+   "code": "10261",
+   "title": "Recon in Force"
+  },
+  "adv-unexpected-encounter": {
+   "code": "10266",
+   "title": "An Unexpected Encounter"
+  },
+  "dd-ch1-m10": {
+   "code": "90201",
+   "title": "Chapter Ten, Mission Ten (For the Greater Good)"
+  },
+  "dd-ch1-m7": {
+   "code": "10276",
+   "title": "Chapter Seven, Mission Seven"
+  },
+  "bk-alien-intervention": {
+   "code": "10301",
+   "title": "Alien Intervention"
+  },
+  "bk-cruiser-clash": {
+   "code": "10401",
+   "title": "Cruiser Clash"
+  },
+  "wr-the-corpse": {
+   "code": "90402",
+   "title": "The Corpse"
+  },
+  "fo34-fate-of-the-abhorrence": {
+   "code": "90403",
+   "title": "The Fate of the Abhorrence"
+  },
+  "inv-deadline": {
+   "code": "10416",
+   "title": "Deadline (BFG half)"
+  },
+  "dd-ch1-m8": {
+   "code": "10501",
+   "title": "Chapter Eight, Mission Eight (The Art of Command pt.1)"
+  },
+  "star-5-tragedy": {
+   "code": "10506",
+   "title": "Starblade V: Tragedy Within the Heart"
+  },
+  "star-2-veil-sorrow": {
+   "code": "10511",
+   "title": "Starblade II: Veil of Sorrow"
+  },
+  "dd-ch1-m1": {
+   "code": "10516",
+   "title": "Chapter One, Mission One (When it all Comes Back)"
+  },
+  "dd-ch1-m3": {
+   "code": "90502",
+   "title": "Chapter Three, Mission Three (The Truth of Scheming)"
+  },
+  "pk-corribra-liberation": {
+   "code": "10526",
+   "title": "The Liberation of Phillipa II"
+  },
+  "bk-the-bait": {
+   "code": "20001",
+   "title": "The Bait"
+  },
+  "dd-another-day": {
+   "code": "20006",
+   "title": "Another Day, Another Plan"
+  },
+  "bk-surprise-attack": {
+   "code": "20011",
+   "title": "Surprise Attack"
+  },
+  "fo27-surprise-at-lachlon-ii": {
+   "code": "20101",
+   "title": "Surprise at Lachlon II"
+  },
+  "wr-the-trap": {
+   "code": "20106",
+   "title": "The Trap"
+  },
+  "dd-ch2-rising": {
+   "code": "20111",
+   "title": "Chapter Five, Rising Shadow"
+  },
+  "wr-special-surprise-attack-limante": {
+   "code": "20116",
+   "title": "Special Surprise Attack Scenario (Limante)"
+  },
+  "tv-bbgm-the-bait": {
+   "code": "20201",
+   "title": "The Bait (BBGM version)"
+  },
+  "pk-corribra-baiting-violator": {
+   "code": "20206",
+   "title": "The Baiting Violator (The Bait)"
+  },
+  "nem-ambush": {
+   "code": "20301",
+   "title": "Ambush (Book of Nemesis version)"
+  },
+  "m14-parols-bait": {
+   "code": "20401",
+   "title": "Parol's Bait"
+  },
+  "bk-blockade-run": {
+   "code": "30001",
+   "title": "Blockade Run"
+  },
+  "tv-bbgm-blockade-run": {
+   "code": "30006",
+   "title": "Blockade Run (BBGM version)"
+  },
+  "inv-breakthrough": {
+   "code": "30011",
+   "title": "Breakthrough"
+  },
+  "m04-evacuation": {
+   "code": "30016",
+   "title": "Evacuation"
+  },
+  "m19-evacuation-sylkell": {
+   "code": "60005",
+   "title": "Scenario Two: Evacuation of Sy'Lklell"
+  },
+  "wr-unknown-weapons": {
+   "code": "30026",
+   "title": "Unknown Weapons"
+  },
+  "dd-crossfire": {
+   "code": "30031",
+   "title": "Crossfire"
+  },
+  "wr-hammer-needs-anvil": {
+   "code": "30036",
+   "title": "The Hammer Needs an Anvil"
+  },
+  "m14-gauntlet": {
+   "code": "40002",
+   "title": "The Gauntlet"
+  },
+  "wr-fannons-patrol": {
+   "code": "30101",
+   "title": "Fannon's Patrol"
+  },
+  "dd-ch1-sub9": {
+   "code": "30106",
+   "title": "Chapter Nine, Sub-Mission Nine (Garit's escape)"
+  },
+  "bk-navigate-the-storm": {
+   "code": "30111",
+   "title": "Navigate the Storm"
+  },
+  "fo28-port-maw-blockade": {
+   "code": "30116",
+   "title": "The Port Maw Blockade"
+  },
+  "wr-solblade-let-them-burn": {
+   "code": "30201",
+   "title": "Let them burn! (Solblades, scenario two)"
+  },
+  "wr-solblade-do-not-falter": {
+   "code": "60203",
+   "title": "Do not falter! (Solblades, scenario six)"
+  },
+  "bk-daemon-blockade": {
+   "code": "30301",
+   "title": "Daemon Blockade"
+  },
+  "pk-corribra-blockade": {
+   "code": "30501",
+   "title": "The Blockade (Blockade Run)"
+  },
+  "m01-corribra-1": {
+   "code": "30506",
+   "title": "Corribra: Mission I, First Blood"
+  },
+  "m18-elaysion-battle-2-evacuation": {
+   "code": "30511",
+   "title": "Battle 2: Evacuation of Guidus Prime (Elaysion)"
+  },
+  "bk-convoy": {
+   "code": "40001",
+   "title": "Convoy"
+  },
+  "tv-bbgm-convoy": {
+   "code": "40006",
+   "title": "Convoy (BBGM version)"
+  },
+  "dd-light-and-darkness": {
+   "code": "40011",
+   "title": "Light and Darkness"
+  },
+  "dd-stolen-goods": {
+   "code": "40016",
+   "title": "Stolen Goods"
+  },
+  "wr-spreading-war-raid-3-counter-strike": {
+   "code": "40021",
+   "title": "Imperial Counter-Strike"
+  },
+  "wr-falling-down": {
+   "code": "40101",
+   "title": "Falling Down"
+  },
+  "star-1-dark-crescent": {
+   "code": "30103",
+   "title": "Starblade I: Dark Crescent Moon"
+  },
+  "ann-convoy-variants": {
+   "code": "40111",
+   "title": "Convoy Run Variants (with Eldar rules and variant convoy ships)"
+  },
+  "wr-engagement-at-norduun": {
+   "code": "40116",
+   "title": "The Engagement at Norduun"
+  },
+  "pk-space-hulk-convoy": {
+   "code": "40121",
+   "title": "Space Hulk Convoy"
+  },
+  "m08-execution-hour": {
+   "code": "40126",
+   "title": "Execution Hour"
+  },
+  "dd-ch1-sub7": {
+   "code": "40131",
+   "title": "Chapter Seven, Sub-Mission Seven (The Lost Tale)"
+  },
+  "m04-treasure-fleet": {
+   "code": "40201",
+   "title": "Treasure Fleet"
+  },
+  "wr-convoy-battle": {
+   "code": "40206",
+   "title": "Convoy Battle"
+  },
+  "bk-the-raiders": {
+   "code": "50001",
+   "title": "The Raiders"
+  },
+  "bk-destroy-the-docks": {
+   "code": "50006",
+   "title": "Destroy the Docks"
+  },
+  "wr-darkening-technology-raid": {
+   "code": "50011",
+   "title": "Darkening Technology Raid"
+  },
+  "wr-spreading-war-raid-1-convoy": {
+   "code": "40003",
+   "title": "Raid First Scenario: Ork raiders vs Imperial convoy"
+  },
+  "m07-wolf-packs-raid": {
+   "code": "50021",
+   "title": "Pirate Raid scenario table (Wolf Packs)"
+  },
+  "m01-raiders": {
+   "code": "50026",
+   "title": "Raiders (new scenario, Magazine 1)"
+  },
+  "tv-bbgm-raiders": {
+   "code": "40004",
+   "title": "Raiders (BBGM version)"
+  },
+  "inv-defensive-ring": {
+   "code": "50036",
+   "title": "Defensive Ring"
+  },
+  "wr-scavengers-assemble": {
+   "code": "50041",
+   "title": "Scavengers Assemble"
+  },
+  "wr-solar-collectors": {
+   "code": "50046",
+   "title": "The Solar Collectors"
+  },
+  "tp-b4-derelict-base": {
+   "code": "50051",
+   "title": "B4 Battle in the Derelict Base"
+  },
+  "wr-ork-twin-raids-2": {
+   "code": "50101",
+   "title": "Ork Twin Raids Two"
+  },
+  "wr-ork-twin-raids-1": {
+   "code": "50106",
+   "title": "Ork Twin Raids One"
+  },
+  "wr-spreading-war-raid-2-orbital": {
+   "code": "50111",
+   "title": "Raid Second Scenario: Ork raiders vs Imperial orbital installation"
+  },
+  "tv-bbgm-defensive-ring": {
+   "code": "50116",
+   "title": "Defensive Ring (BBGM version)"
+  },
+  "m14-pelucidar": {
+   "code": "50201",
+   "title": "Pelucidar"
+  },
+  "wr-commerce-raiders": {
+   "code": "40202",
+   "title": "Commerce Raiders"
+  },
+  "m18-elaysion-battle-3-centris": {
+   "code": "50401",
+   "title": "Battle 3: Liberation of Centris (Elaysion)"
+  },
+  "wr-nest-raid": {
+   "code": "50406",
+   "title": "Nest Raid"
+  },
+  "m01-pirates": {
+   "code": "50501",
+   "title": "Pirates (new scenario, Magazine 1)"
+  },
+  "star-3-path-shadows": {
+   "code": "50506",
+   "title": "Starblade III: A Path of Shadows"
+  },
+  "dd-ch1-m6": {
+   "code": "30502",
+   "title": "Chapter Six, Mission Six (Distant Darkness)"
+  },
+  "bk-planetary-assault": {
+   "code": "60001",
+   "title": "Planetary Assault"
+  },
+  "bk-exterminatus": {
+   "code": "60006",
+   "title": "Exterminatus!"
+  },
+  "fm01-assault-on-prayen": {
+   "code": "60011",
+   "title": "Scenario Four: Assault on Pra'yen"
+  },
+  "ws-cleanse-race-is-on": {
+   "code": "60016",
+   "title": "The Race Is On (Space Marine variant of Planetary Assault)"
+  },
+  "fm03-craftworld-assault": {
+   "code": "60021",
+   "title": "Craftworld Assault"
+  },
+  "wr-planetary-disease": {
+   "code": "60026",
+   "title": "Planetary Disease"
+  },
+  "fo69-planet-fall": {
+   "code": "60031",
+   "title": "Planet Fall"
+  },
+  "m14-cerberus-4-apotheosis": {
+   "code": "60101",
+   "title": "Cerberus Scenario 4: Apotheosis"
+  },
+  "tv-bbgm-planetary-assault": {
+   "code": "60106",
+   "title": "Planetary Assault (BBGM version)"
+  },
+  "wr-fall-of-arcianr": {
+   "code": "60201",
+   "title": "Fall of Ar'Cianr"
+  },
+  "tv-bbgm-exterminatus": {
+   "code": "60206",
+   "title": "Exterminatus (BBGM version)"
+  },
+  "wr-planetary-assault-spreading-war": {
+   "code": "60211",
+   "title": "Planetary Assault (Third Scenario of the Black Star Express set)"
+  },
+  "ann-sm-scenarios": {
+   "code": "60216",
+   "title": "Scenarios Involving Space Marines (five variant ideas)"
+  },
+  "nem-line-gehenna": {
+   "code": "60501",
+   "title": "Line of Gehenna"
+  },
+  "dd-hunter-cadre": {
+   "code": "70001",
+   "title": "Hunter Cadre"
+  },
+  "nem-longest-travel": {
+   "code": "30003",
+   "title": "The Longest Travel"
+  },
+  "tp-a5-scavenger-hunt": {
+   "code": "70011",
+   "title": "A5 Scavenger Hunt"
+  },
+  "tp-b5-research-platform": {
+   "code": "70016",
+   "title": "B5 Capture the Research Platform"
+  },
+  "dd-ch2-supply": {
+   "code": "70101",
+   "title": "Chapter Two, Supply and Demand"
+  },
+  "ws-hunter-prey": {
+   "code": "70106",
+   "title": "Hunter, Prey"
+  },
+  "dd-hunter-prey": {
+   "code": "70111",
+   "title": "Hunter-Prey"
+  },
+  "wr-eliarenaths-gift": {
+   "code": "70116",
+   "title": "Eliarenath's Gift"
+  },
+  "wr-space-wolf-wolf-hunt": {
+   "code": "70121",
+   "title": "Space Wolf Scenario I: Wolf Hunt"
+  },
+  "wr-space-wolf-hunter-hunted": {
+   "code": "70126",
+   "title": "Space Wolf Scenario II: Hunter Hunted"
+  },
+  "dd-ch1-m4": {
+   "code": "40102",
+   "title": "Chapter Four, Mission Four (To find the Light)"
+  },
+  "wr-haven-asteroids": {
+   "code": "70136",
+   "title": "The Asteroids (Eldar Haven, scenario one)"
+  },
+  "m08-antioc-2": {
+   "code": "70141",
+   "title": "Antioc 2: Desperate Search"
+  },
+  "tv-bbgm-escalating-engagement": {
+   "code": "10202",
+   "title": "Escalating Engagement (BBGM version)"
+  },
+  "ws-callavell": {
+   "code": "70206",
+   "title": "The Battle of Callavell"
+  },
+  "m08-antioc-4": {
+   "code": "70211",
+   "title": "Antioc 4: Carrier Clash"
+  },
+  "m16-laurentix": {
+   "code": "60202",
+   "title": "Battle 3: Laurentix"
+  },
+  "m08-antioc-1": {
+   "code": "70501",
+   "title": "Antioc 1: Reconnaissance Run"
+  },
+  "m18-elaysion-battle-1-reconnaissance": {
+   "code": "70506",
+   "title": "Battle 1: Reconnaissance Run of Antioc (Elaysion)"
+  },
+  "dd-ch1-m5": {
+   "code": "70511",
+   "title": "Chapter Five, Mission Five (No Way Out)"
+  },
+  "privateer-s2-tau-space-tau-trade": {
+   "code": "40008",
+   "title": "Privateer Scenario II: Tau Space, Tau Trade"
+  },
+  "privateer-s1-wolf-packs": {
+   "code": "40007",
+   "title": "Privateer Scenario I: The Wolf Packs"
+  },
+  "wr-fleet-engagement-variant": {
+   "code": "10002",
+   "title": "Fleet Engagement Variant"
+  },
+  "bk-rearguard-attack": {
+   "code": "80016",
+   "title": "Rearguard Attack"
+  },
+  "bk-macharias-end": {
+   "code": "80021",
+   "title": "Macharia's End"
+  },
+  "wr-death-and-glory-2-rear-guard": {
+   "code": "80026",
+   "title": "Death and Glory 2: Rear Guard Action"
+  },
+  "m07-rath-last-stand": {
+   "code": "80031",
+   "title": "Rath's Last Stand"
+  },
+  "m14-cerberus-3-hold-the-line": {
+   "code": "80101",
+   "title": "Cerberus Scenario 3: Hold the Line"
+  },
+  "inv-chart": {
+   "code": "80106",
+   "title": "The Chart"
+  },
+  "m16-crown-belt": {
+   "code": "80111",
+   "title": "Battle 1: The Crown Belt"
+  },
+  "wr-battle-of-srinagar": {
+   "code": "80116",
+   "title": "Battle of Srinagar"
+  },
+  "inv-port-maw": {
+   "code": "80121",
+   "title": "Port Maw"
+  },
+  "m13-cerberus-1-into-the-nebula": {
+   "code": "80126",
+   "title": "Cerberus Scenario 1: Into the Nebula"
+  },
+  "m09-siege": {
+   "code": "80201",
+   "title": "The Siege"
+  },
+  "wr-siege-fularis": {
+   "code": "80206",
+   "title": "Siege of Fularis"
+  },
+  "fm01-pursuit-at-resvar-six": {
+   "code": "80211",
+   "title": "Scenario Three: Pursuit at Resvar Six"
+  },
+  "fo53-battle-over-kotol": {
+   "code": "80501",
+   "title": "Battle Over Kotol (five-battle campaign)"
+  },
+  "m08-antioc-3": {
+   "code": "80506",
+   "title": "Antioc 3: Critical Intercept"
+  },
+  "nem-shadow-comet": {
+   "code": "80511",
+   "title": "Shadow of the Comet"
+  },
+  "m16-bairsten-prime": {
+   "code": "60502",
+   "title": "Battle 2: Bairsten Prime"
+  },
+  "nem-death-governor": {
+   "code": "80521",
+   "title": "Death of the Governor"
+  },
+  "nem-guns-naravona": {
+   "code": "80526",
+   "title": "Guns of Naravona"
+  },
+  "wr-looting-hulk-race": {
+   "code": "90001",
+   "title": "Looting the Hulk: Race for the Hulk (Option A)"
+  },
+  "wr-looting-hulk-perimeter": {
+   "code": "90006",
+   "title": "Looting the Hulk: The Perimeter (Option B)"
+  },
+  "nem-capture-hulk": {
+   "code": "90011",
+   "title": "Capture the Hulk"
+  },
+  "tv-bbgm-retrieval": {
+   "code": "90016",
+   "title": "Retrieval (BBGM version)"
+  },
+  "inv-retrieval": {
+   "code": "90021",
+   "title": "Retrieval"
+  },
+  "wr-solblade-kill-the-hive": {
+   "code": "90026",
+   "title": "Kill the Hive (Solblades, scenario three)"
+  },
+  "wr-fall-of-hyra": {
+   "code": "90031",
+   "title": "The Fall of Hydra (Badab Mahlstrom Komplex 2)"
+  },
+  "adv-wrecks-o-plenty": {
+   "code": "90036",
+   "title": "Wrecks O'Plenty"
+  },
+  "tp-c3-wrecks": {
+   "code": "90041",
+   "title": "C3 Wrecks O' Plenty"
+  },
+  "tp-b6-retrieve-salvage": {
+   "code": "90046",
+   "title": "B6 Retrieve the Salvage"
+  },
+  "adv-capture-station": {
+   "code": "90051",
+   "title": "Capture the Station"
+  },
+  "tp-c5-shepard-moon": {
+   "code": "90056",
+   "title": "C5 Shepard Moon"
+  },
+  "wr-down-the-slot-2-wrecking-yard": {
+   "code": "90061",
+   "title": "Down the Slot, pt. 2: Through the Wrecking Yard!"
+  },
+  "wr-thousand-voices": {
+   "code": "90066",
+   "title": "Choir of a Thousand Voices"
+  },
+  "tp-a4-edge-of-warp": {
+   "code": "90101",
+   "title": "A4 Battle on the Edge of the Warp"
+  },
+  "tp-b1-sink-bismark": {
+   "code": "90105",
+   "title": "B1 Sink the Bismark"
+  },
+  "tp-b3-unexpected-encounter": {
+   "code": "10102",
+   "title": "B3 An Unexpected Encounter"
+  },
+  "adv-road-to-hell": {
+   "code": "90113",
+   "title": "The Road to Hell"
+  },
+  "m10-macragge": {
+   "code": "90117",
+   "title": "The Defence of Macragge"
+  },
+  "star-9-starblade": {
+   "code": "90121",
+   "title": "Starblade IX: Starblade"
+  },
+  "star-8-tears": {
+   "code": "90125",
+   "title": "Starblade VIII: Tears in Motion"
+  },
+  "m14-cerberus-2-warp-space": {
+   "code": "90129",
+   "title": "Cerberus Scenario 2: Warp Space"
+  },
+  "wr-take-the-stations": {
+   "code": "90133",
+   "title": "Take the Stations!"
+  },
+  "tp-c2-brace-for-impact": {
+   "code": "10103",
+   "title": "C2 Brace for Impact"
+  },
+  "adv-brace-for-impact": {
+   "code": "90141",
+   "title": "Brace for Impact"
+  },
+  "wr-solblade-asteroids": {
+   "code": "90145",
+   "title": "Asteroids? (Solblades, scenario four)"
+  },
+  "wr-contact": {
+   "code": "90149",
+   "title": "Contact!"
+  },
+  "wr-assassination": {
+   "code": "90153",
+   "title": "Assassination"
+  },
+  "wr-pirate-hulks-scenario-2": {
+   "code": "90157",
+   "title": "Pirate Hulks (Scenario 2, untitled in the text)"
+  },
+  "tv-pirate-hulks-revised": {
+   "code": "90161",
+   "title": "Pirate Hulks (Tactica Voidis version, untitled in Tactica)"
+  },
+  "wr-shattered-gate": {
+   "code": "90165",
+   "title": "The Shattered Gate"
+  },
+  "tv-points-of-interest": {
+   "code": "90169",
+   "title": "Points of Interest"
+  },
+  "wr-eisner-incident": {
+   "code": "90173",
+   "title": "The Eisner Incident (Event Horizon)"
+  },
+  "wr-mobeel-narrows": {
+   "code": "90177",
+   "title": "Forcing the Mobeel Narrows"
+  },
+  "fo26-reunion-at-daemon-run": {
+   "code": "90181",
+   "title": "Reunion at Daemon Run"
+  },
+  "star-4-grace": {
+   "code": "90185",
+   "title": "Starblade IV: Grace"
+  },
+  "star-7-prophecy": {
+   "code": "30104",
+   "title": "Starblade VII: A Prophecy Untold"
+  },
+  "m01-corribra-2": {
+   "code": "90401",
+   "title": "Corribra: Mission II, Running the Gork's Pay to Ground"
+  },
+  "m19-cruiser-crash-hydrass": {
+   "code": "90406",
+   "title": "Scenario One: Cruiser Crash at Hydrass"
+  },
+  "inv-boarding-party": {
+   "code": "90411",
+   "title": "Boarding Party (BFG half)"
+  },
+  "dd-ch2-ever": {
+   "code": "90501",
+   "title": "Chapter Seven, Ever Dream"
+  },
+  "m16-belis-corona-battle": {
+   "code": "60503",
+   "title": "Battle 4: Belis Corona"
+  }
+ },
+ "core": {
+  "clash": "10401",
+  "fleet": "10009",
+  "engage": "10009",
+  "raid": "50001",
+  "blockade": "30001",
+  "chance": "10013",
+  "assault": "60001",
+  "bait": "20001",
+  "convoy": "40001",
+  "rear": "80016",
+  "navigate": "30111",
+  "docks": "50006",
+  "purge": "60006",
+  "alien135": "10301",
+  "surprise136": "20011",
+  "escalation": "10251",
+  "mach": "80021",
+  "daemon131": "30301",
+  "iyanden": "60021",
+  "parol132": "20401",
+  "pelu": "50201"
+ }
+}

@@ -1,0 +1,14 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+const root=pathToFileURL(process.cwd()+'/').href
+Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
+const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src.replace('const ask =','const ask=async q=>globalThis.answerTest?globalThis.answerTest(q):true,unusedQuestion=')+`\nexport {writeMarks,critRoll,bears,gunArcs195,torpAim,launch,launchCraft,lay5,torpReady,baysReady,reload46,needsLoad46,unspent181,haul167,take4,treasureOwner,applyHits,afterDamage,settleAA,hullLoss,UPS,kustom,upWhy,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
+Object.assign(globalThis,{marks:new Float32Array(512),tmarks:new Float32Array(512),gpu:{writeBuffer(){}},pointer:{touch:true}})
+const s={team:0,name:'test',cls:'lunar',faction:'imperial',hp:8,maxHp:8,x:0,z:0,yaw:0,base:.16,crit:{port:0,starboard:0,prow:0,dorsal:0},ups:[],weapons:a.CLASSES.lunar.weapons.map(w=>({...w}))};s.unit={ships:[s]};const t={...s,team:1,x:-1};Object.assign(g,{sel:0,ships:[s,t],log:[],phase:'shoot',auto:false,busy:false,arcs:true});let n=0
+function test(i,want){t.x=[0,-1,1,0][i];t.z=[-1,0,0,1][i];assert.equal(s.weapons.some(w=>a.bears(s,w,t)),want);for(const phase of ['move','shoot']){g.phase=phase;a.writeMarks();assert.equal(marks[(phase==='move'?24:8)+i]>0,want,phase+' '+i);n++}}
+Object.assign(s,{hp:10,maxHp:10,cls:'custodian',faction:'tau',order:'reload',weapons:a.CLASSES.custodian.weapons.map(w=>({...w,loaded:false,fired:false}))});g.turn=2;
+const old={front:0,left:0,right:0,rear:0};for(const w of s.weapons)if(!w.fired&&!w.torp&&!w.nova)for(const side of w.arcs||[w.arc])old[side]=Math.max(old[side],w.range*.1);console.log('1040 ranges',old);assert(Number.isNaN(old.left));
+for(const loaded of [false,true]){for(const w of s.weapons)if(w.bays||w.torp)w.loaded=loaded;for(const [i,count] of [4,2,2,0].entries()){test(i,count>0);assert.equal(s.weapons.filter(w=>a.bears(s,w,t)).length,count);assert.equal(marks[8+i],count?4.5:0)}}console.log(n,'Custodian comparisons passed');

@@ -1,0 +1,5 @@
+# The star that lights the table: high and off its left, white-gold. Its shadows fall from the hulls onto the mat.
+sun:
+  light/sun: { intensity: 3.4, angle: .02 }
+  rotation: [-.95, -1.1, 0]
+  color: [.96, .05, 80]
