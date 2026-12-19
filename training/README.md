@@ -10,6 +10,29 @@ Three trainers, all run from a copy of the game's code with a recent Node.js. Th
 
 The order matters: tuning plays the games, and with `SNAP` set it also records the positions the learned evaluation trains on. The fleet builder's preferences are tuned in the same run with `BUILD=1`.
 
+## The easy way
+
+1. Install Node.js (the LTS version) from https://nodejs.org.
+2. Download this repository: on GitHub, press **Code**, then **Download ZIP**, and unzip it. Keep the `training` and `spawn-bfg` folders side by side, as they are in the ZIP.
+3. Open the `training` folder and double-click a start file:
+
+| Start file | What it does | How long |
+|---|---|---|
+| `Quick check` | Runs a tiny version of all three trainers to make sure everything works | about 2 minutes |
+| `Tuning` | Tunes Sharp's piloting weights and saves positions for the evaluation trainer | days (1,000 updates of 2,000 games) |
+| `Evaluation trainer` | Trains the learned evaluation on the saved positions (records its own if there are none) | an hour or more |
+| `Fleet builder` | Tunes fleet-building preferences, then searches for the best Gothic fleet list | days |
+
+Use the `.bat` files on Windows and the `.command` files on a Mac. On Linux, run `bash "Tuning.command"` in a terminal. On a Mac, if it says the file can't be opened, right-click it and choose **Open**.
+
+Run `Quick check` first. Then run `Tuning` before `Evaluation trainer`, since the evaluation trainer learns from the positions tuning saves.
+
+A long run can be stopped at any time by closing its window or pressing Ctrl+C. Starting the same file again resumes where it stopped. Results go to `training/runs/`. The window says where each result is when it finishes.
+
+The start files use as many games at once as your computer has cores (minus one) and memory (about 400 MB a game). The fleet builder searches the Gothic list by default; for another list, run `node run.mjs fleet-builder --list <list name>` in the `training` folder.
+
+The sections below and the other guides explain what each trainer does and its settings, for running the commands by hand.
+
 ## Getting the code
 
 Either use the snapshot in this repository (`spawn-bfg/`, refreshed from Spawn main), or clone the live game with your Spawn login:

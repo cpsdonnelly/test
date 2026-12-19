@@ -2,6 +2,9 @@
 
 Sharp (the Hard AI) scores its options with named weights (`SHARP` in `game.js`), each with offsets per scenario seat (attacker or defender), scenario family, own faction, enemy faction, fleet list and turn mode. The tuner (`sharpbench.mjs tune`) improves them by SPSA: each step plays the weights nudged up against the same weights nudged down, on the same fixtures, and moves every weight toward the side that scored better.
 
+
+**Easy way:** double-click `Tuning` in this folder (`.bat` on Windows, `.command` on a Mac). See [README.md](README.md). The commands below are what it runs.
+
 ## Run it
 
 ```bash

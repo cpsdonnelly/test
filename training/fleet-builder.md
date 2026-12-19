@@ -2,6 +2,9 @@
 
 Two parts, both in `sharpbench.mjs`.
 
+
+**Easy way:** double-click `Fleet builder` in this folder (`.bat` on Windows, `.command` on a Mac). See [README.md](README.md). The commands below are what it runs.
+
 ## 1. Build preferences (`BUILD=1`, trained inside Sharp tuning)
 
 Weights for how much the AI favours or avoids each kind of unit when it builds a fleet: carriers, escorts, lances, speed, range, torpedoes, prow weapons, big ships, unit count, plus a slope for the points limit. They are split the same way as the Hard AI's piloting weights: scenario seat (attacker and defender separately, with family and sub-family), own faction, enemy faction and points limit.

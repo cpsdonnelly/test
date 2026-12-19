@@ -1,0 +1,6 @@
+#!/bin/bash
+# Double-click to start (Mac), or run: bash "Tuning.command" (Linux)
+cd "$(dirname "$0")" || exit 1
+node run.mjs tuning "$@"
+echo
+read -r -p "Finished. Press Enter to close."
