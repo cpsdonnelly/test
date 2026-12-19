@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 19",
+  "end": "The battle lasts until one ship is destroyed or has left the table edge.",
+  "victory": [
+   "Tau: Kor'vre L'ikei must escape from the Tau table edge. They also win if they manage to destroy the Daedalus.",
+   "Novamarines: the Daedalus must make at least one successful Hit & Run or boarding action against the Tau vessel. They also win if they manage to destroy the Mantis."
+  ]
+ },
  "code": "70111",
  "title": "Hunter-Prey",
  "id": "dd-hunter-prey",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 77,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-hunter-prey.md",

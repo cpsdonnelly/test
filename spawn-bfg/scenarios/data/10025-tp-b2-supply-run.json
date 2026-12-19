@@ -1,8 +1,31 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 11",
+  "end": "The game will last 8 full turns or 2 hours, whichever comes first.",
+  "victory": [
+   "Primary Objective (Victory Points): Calculate victory points as normal with one exception - each non-crippled ship that spends one full game turn in the gravity well of the planet will get the ship's cost in bonus VP at the end of the game.",
+   "These ships may not be on any special orders except for Burn Retros during any point of the full turn.",
+   "Each ship only gets this VP bonus once.",
+   "Secondary Objective: Each player rolls a d6 at the start of the game before deployment and consults the table below:",
+   "1-2 Revenge!!!",
+   "Randomly Select an enemy Capital Ship. This ship must be sunk at all cost.",
+   "Full: Targeted ship is destroyed.",
+   "Partial: Targeted ship is crippled.",
+   "3-4 Pyrrhic Avoidance",
+   "Your fleet must remain Operational.",
+   "Full: Have at least 50% of your capital ships not be crippled by the end of the game. These ships may have disengaged.",
+   "Partial: Have more capital ships remaining on the battlefield than your opponent at the end of the game.",
+   "5-6 Disgraced Ship",
+   "Your Admiral is vital to the running of the battle in this sector. Keep him alive at all costs.",
+   "You automatically fail this objective if your flagship is destroyed or suffers a Bridge Smashed critical.",
+   "Full: Your flagship survives the battle uncrippled.",
+   "Partial: This ship contributes to Your flagship was crippled or forced to disengage."
+  ]
+ },
  "code": "10025",
  "title": "B2 Supply Run",
  "id": "tp-b2-supply-run",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 17,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b2-supply-run.md",

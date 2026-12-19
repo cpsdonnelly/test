@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Gehenna Special Scenario, PDF page 44 (printed page 42)",
+  "end": "6 turns.",
+  "victory": "The Attacker must make a successful boarding action on the Orbital Command Center, and disengage at least one of his ships (it is assumed that captured data is sent to all remaining ships on the table)."
+ },
  "code": "80511",
  "title": "Shadow of the Comet",
  "id": "nem-shadow-comet",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 167,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-shadow-comet.md",

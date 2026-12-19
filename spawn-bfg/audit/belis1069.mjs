@@ -1,8 +1,8 @@
 import {loadGame} from './loadgame.mjs'
 import assert from 'node:assert/strict'
-globalThis.bfgBench={};const a=await loadGame('G newGame muster fleetOf armada1053 arrange1053 flotilla1051 roster1051 saveBelis1069 offer1069'.split(' '))
+globalThis.bfgBench={};const a=await loadGame('G newGame muster fleetOf armada1053 arrange1053 crownFleet prepareCrown saveBelis1069 offer1069'.split(' '))
 for(const atk of [0,1]){
- async function setup(scen,side){a.newGame();const g=Object.assign(a.G,{scen,atk:side,turn:3,phase:'move',auto:false,apl:{x:scen==='fan60503'?0:6.5,z:scen==='fan60503'?-5:0,r:1},cmd:[null,null]});delete globalThis.bfgBench;if(scen!=='fan80111')assert(await a.offer1069(()=>true));globalThis.bfgBench={};g.auto=true;a.muster([0,1].map(t=>a.fleetOf(scen==='fan80111'?a.flotilla1051(t):a.armada1053(t))));if(scen==='fan80111')a.roster1051();else a.arrange1053();return g}
+ async function setup(scen,side){a.newGame();const g=Object.assign(a.G,{scen,atk:side,turn:3,phase:'move',auto:false,apl:{x:scen==='fan60503'?0:6.5,z:scen==='fan60503'?-5:0,r:1},cmd:[null,null]});delete globalThis.bfgBench;if(scen!=='fan80111')assert(await a.offer1069(()=>true));globalThis.bfgBench={};g.auto=true;a.muster([0,1].map(t=>a.fleetOf(scen==='fan80111'?a.crownFleet(t):a.armada1053(t))));if(scen==='fan80111')a.prepareCrown();else a.arrange1053();return g}
  function commit(g){delete globalThis.bfgBench;g.auto=false;assert(a.saveBelis1069().includes('lost'));globalThis.bfgBench={}}
  const pick=(g,n)=>g.ships.find(v=>v.name===n)
  let g=await setup('fan80111',atk);pick(g,'Ghost Wing 2').dead=true;pick(g,'Chaos Eternus').hp=3;commit(g)

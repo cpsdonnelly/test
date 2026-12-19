@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "BFG Magazine 19 · PDF p.12–13",
+  "end": "The game lasts until one fleet is destroyed or disengages.",
+  "victory": [
+   "Both fleets score victory points as normal.",
+   "In addition, the Imperial fleet commander gets an additional +1 renown if they can capture at least one Tau capital ship hulk for examination by the Adeptus Mechanicus by holding the field as described on p.66 of the rulebook.",
+   "Tau vessels that disengage count as 25% destroyed, whether or not they are crippled."
+  ]
+ },
  "code": "90406",
  "title": "Scenario One: Cruiser Crash at Hydrass",
  "id": "m19-cruiser-crash-hydrass",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 89,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-cruiser-crash-hydrass.md",

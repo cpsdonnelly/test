@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "BFG Magazine 14 · PDF p.25–28 · James Parry & Friends",
+  "end": "The game lasts until the defending fleet is destroyed or has disengaged.",
+  "victory": [
+   "The defending player scores victory points for the destruction and/or crippling of enemy vessels as normal. No VPs can be scored for 'Holding the Field', however. Also, the victory points of any destroyed or disengaged defending ships are deducted from their total number of VPs.",
+   "The attacking player receives no victory points at all in this scenario, while the defending player must have 2,000 or more victory points at the end of the game to win the battle.",
+   "They must take into account the points they will lose when they have to disengage their ships, so they basically have to get a victory points total of 2,000 plus the value of their own fleet.",
+   "If at the end of the game, the defending player has not earned the 2,000 VPs, the attacker is victorious. However, each player in your campaign should take a turn at playing the defender and the overall winner of this scenario will be the person who got the most victory points while doing so."
+  ]
+ },
  "code": "80101",
  "title": "Cerberus Scenario 3: Hold the Line",
  "id": "m14-cerberus-3-hold-the-line",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 133,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-3-hold-the-line.md",

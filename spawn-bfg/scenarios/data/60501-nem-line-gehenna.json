@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Gehenna Special Scenario, PDF page 45 (printed page 43)",
+  "end": "The game continues until the Chaos Space Hulk is destroyed, disengages or enters low orbit!",
+  "victory": "If the Chaos Space Hulk enters low orbit, the Attacker wins. Otherwise the Defenders win!"
+ },
  "code": "60501",
  "title": "Line of Gehenna",
  "id": "nem-line-gehenna",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 164,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-line-gehenna.md",

@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Fanatic Online 34 · PDF p.1–2 · Nicholas Beach",
+  "end": [
+   "If the Abhorrence drifts into the planet's surface, the game ends immediately.",
+   "The game ends when the Abhorrence drifts into the planet or is towed away, or if either side is destroyed."
+  ],
+  "victory": "If you tow the Abhorrence off your table edge it's worth 500 VPs."
+ },
  "code": "90403",
  "title": "The Fate of the Abhorrence",
  "id": "fo34-fate-of-the-abhorrence",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 107,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md",

@@ -1,3 +1,4 @@
+import {reserveSpeed,dockArrival,orbitInstallation} from './rules.js'
 // BFG:XR 14_scenarios p99, 06_support-assets; src/destroy_docks.py. The 180 x 120 table, in 10cm units.
 const HW=9,HD=6;
 // Intentionally NOT in missions: the normal deployment and VP victory don't apply.
@@ -81,9 +82,9 @@ async function field(G,a,team){
   G.ter.piece=P;G.ter.turn=0;
   const sites=[];
   for(const x of [-7.7,7.7])for(const z of [-4.4,4.4])if(fieldOK(G,P,x,z)){
-   const tag=spawn({label:true,at:[1,x,.25,z],text:'✧',style:'font:bold 52px Georgia; color:#ffdb78; text-shadow:0 0 10px #ffa322; pointer-events:none;'});
-   sites.push({x,z,tag})
+   sites.push({x,z})
   }
+  const clearSites=a.showFieldSites(sites)
   a.say('Place your asteroid field','Tap a gold star or any clear spot beyond the gravity well.');
   await new Promise(resolve=>{G.dockTap=([x,z])=>{
    if(!fieldOK(G,P,x,z)){
@@ -91,7 +92,7 @@ async function field(G,a,team){
     if(!target){a.say('Not enough room','Tap a gold star outside the gravity well.');return;}
     x=target.x;z=target.z;
    }
-   for(const site of sites)destroy(site.tag);
+   clearSites();
    G.dockTap=null;a.addPiece(P,x,z);resolve();
   }});
   G.ter.piece=null;G.ter.turn=-1;
@@ -237,14 +238,13 @@ async function setup(G,a){
  G.dep=null;
 }
 function need(u){
- const v=Math.min(...u.ships.map(s=>s.speed));
- return Math.max(1,(v<=20?5:v<30?4:3)-Math.floor((u.dockFails||0)/2));
+ return dockArrival(reserveSpeed(u.ships),u.dockFails||0);
 }
 async function reinforce(G,team,a){
  if(team===G.atk||G.dockRolled===G.turn)return;
  G.dockRolled=G.turn;
  const rolls=[];
- for(const s of G.ships)if((s.dockStation||s.cls==='city496'||s.cls==='nest494'||s.cls==='security489'||s.cls==='dormant490')&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
+ for(const s of G.ships)if(orbitInstallation(s)&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
   const planets=G.dockPlanet?[G.dockPlanet]:a.planets||[];
   const range=p=>Math.hypot(s.x-(p.x??0),s.z-(p.z??0));
   const p=planets.reduce((t,q)=>!t||range(q)<range(t)?q:t,null);

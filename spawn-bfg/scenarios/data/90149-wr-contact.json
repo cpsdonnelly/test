@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 32 · PDF p. 20",
+  "victory": "Not stated in the source",
+  "ruling": "The higher victory point total wins. Equal totals give a stalemate."
+ },
  "code": "90149",
  "title": "Contact!",
  "id": "wr-contact",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 61,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-contact.md",

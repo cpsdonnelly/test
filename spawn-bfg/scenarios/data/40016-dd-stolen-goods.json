@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 21",
+  "end": "The game lasts until all transports moved of the table edge or the Tau found the stolen goods.",
+  "victory": [
+   "Tau: The Castellans must successfully board the transports to retrieve the stolen goods. When they find the correct one the Tau claim victory.",
+   "Rogue Trader: must try to escape with the stolen goods."
+  ]
+ },
  "code": "40016",
  "title": "Stolen Goods",
  "id": "dd-stolen-goods",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 97,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-stolen-goods.md",

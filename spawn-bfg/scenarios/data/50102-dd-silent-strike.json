@@ -1,8 +1,20 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 25",
+  "end": "The battle last eight turns.",
+  "victory": [
+   "The Tau fleet must destroy at least 3 depots to ensure they stop functioning.",
+   "In addition they should try to destroy as many Imperial Navy vessels as possible.",
+   "If the Tau have any hulks on the table by the end of turn 8 Distant Darkness is uncovered.",
+   "Imagine surviving ships at the end of turn 6 to leave just before the Kor'vattra arrives in turn 9.",
+   "The Imperial Navy wins if they protect the depots."
+  ]
+ },
  "code": "50102",
  "title": "Silent Strike",
  "id": "dd-silent-strike",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 93,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-silent-strike.md",

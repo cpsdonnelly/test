@@ -1,9 +1,15 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed pages 85-86 (PDF pages 86-87), Scenario Fifty-Two · BFG BBGM · BBGM team",
+  "end": "The Game ends when one Fleet Disengages, all the Attacker's Exterminators are Destroyed, or an Exterminator destroys the planet.",
+  "victory": "If one Fleet Disengages then it loses. If all the attacking Exterminators are Destroyed, the Defender wins. If the planet is destroyed then the Attacker wins!"
+ },
  "code": "60206",
  "title": "Exterminatus (BBGM version)",
  "id": "tv-bbgm-exterminatus",
  "reviewOnly": true,
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "sheet": 189,
  "table": [
   180,

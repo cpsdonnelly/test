@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Warp Rift 24 · PDF pp. 32-33 · Zhai Morenn",
+  "victory": [
+   "Conduct the battle as a skirmish. VPs as normal, except that Nua'ta's Emissary counts for double VPs if it is hulked in a boarding action.",
+   "The two transports which do not turn out to be Corsairs do not have a victory point value and are not an objective of any form once the Dark Eldar are revealed."
+  ]
+ },
  "code": "40101",
  "title": "Falling Down",
  "id": "wr-falling-down",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 73,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-falling-down.md",

@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "BFG Advanced Scenarios · PDF p. 7",
+  "end": "The game will last 8 full Game Turns or 2 hours, whichever comes first.",
+  "victory": [
+   "Score Victory Points as normal. The following Secondary Objectives can be completed for bonus Battle Points.",
+   "+4: If you have one or more Footholds at the end of the game.",
+   "+2: If your Admiral is alive and his ship has not disengaged.",
+   "+2: If your fleet draws First Blood.",
+   "Foothold: a map tile where only ships of the same player (bases fully within the tile) are present counts as a Foothold of his or hers."
+  ]
+ },
  "code": "10266",
  "title": "An Unexpected Encounter",
  "id": "adv-unexpected-encounter",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 15,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-unexpected-encounter.md",

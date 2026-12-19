@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 13 · PDF p.21 · Matt Keefe",
+  "end": "The game lasts until the Dark Eldar have disengaged or the defending fleet is entirely destroyed. The Dark Eldar are attempting a swift raid with minimal losses to themselves and any crippled ship must attempt to disengage in each turn afterwards.",
+  "victory": "Both fleets score victory points as normal (remember that the Dark Eldar also earn them through raiding). The fleet with the highest score at the end of the game wins the game."
+ },
  "code": "50202",
  "title": "They Come Only to Murder",
  "id": "m13-murder",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 9,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-murder.md",

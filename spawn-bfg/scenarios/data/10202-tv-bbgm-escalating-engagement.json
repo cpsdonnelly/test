@@ -1,8 +1,14 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed page 84 (PDF page 85), Scenario Fifty-One · BFG BBGM · BBGM team",
+  "end": "The Battle lasts until one Fleet Disengages or is Destroyed.",
+  "victory": "Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total at the end of the Battle wins."
+ },
  "code": "10202",
  "title": "Escalating Engagement (BBGM version)",
  "id": "tv-bbgm-escalating-engagement",
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 188,
  "source": "Tactica Voidis, printed p.84 (PDF p.85), scenario 51",

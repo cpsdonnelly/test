@@ -1,8 +1,21 @@
 {
+ "info": {
+  "source": "Warp Rift 45 · PDF pp. 40-41",
+  "end": "The game lasts for 10 turns.",
+  "victory": [
+   "SECESSIONISTS VICTORY CONDITIONS",
+   "Each successfully executed orbital support counts as one victory point.",
+   "Each capital ship or escort squadron that disengages over the escape zone or flies over the edge of the zone and disengages counts as one victory point.",
+   "If a ship tries to disengage while a KILL TEAM BOARDING ACTION is still taking place on it, the result of the Kill Team match will still affect the victory point.",
+   "LOYALISTS VICTORY CONDITIONS",
+   "Each successfully executed orbital support counts as one victory point.",
+   "Each destroyed secessionist capital ship or escort squadron counts as one victory point."
+  ]
+ },
  "code": "90031",
  "title": "The Fall of Hydra (Badab Mahlstrom Komplex 2)",
  "id": "wr-fall-of-hyra",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 106,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fall-of-hyra.md",

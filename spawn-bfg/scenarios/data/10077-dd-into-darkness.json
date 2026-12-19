@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 29",
+  "victory": [
+   "If both Tau ships survive the battle and L'ikei prevents Nua'ta from destroying the colony: Tau Victory!",
+   "If, somehow, both Tau ships are either destroyed or disengage and at least one Dark Eldar escort is still in play then: appaling Dark Eldar Victory!",
+   "If one of the Tau ships is destroyed, or the city is destroyed: Tau Defeat!"
+  ]
+ },
  "code": "10077",
  "title": "Into Darkness",
  "id": "dd-into-darkness",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 79,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-into-darkness.md",

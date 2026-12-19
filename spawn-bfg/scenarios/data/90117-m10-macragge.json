@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 10 · PDF p.8–11 · Tim Driscole",
+  "end": "The game lasts for 2D6 turns after the reinforcements arrive (again roll the dice and keep it secret from the Imperial player by hiding the dice).",
+  "victory": "If all the 'Nid ships are dead at the end the last turn, the Imperial player wins otherwise it is a Tyranid victory."
+ },
  "code": "90117",
  "title": "The Defence of Macragge",
  "id": "m10-macragge",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 103,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m10-macragge.md",

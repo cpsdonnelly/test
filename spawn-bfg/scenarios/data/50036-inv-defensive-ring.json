@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Battlefleet Gothic Invasion, printed page 7 (PDF page 9)",
+  "end": "The game lasts for 8 turns or until a fleet disengages or is destroyed, whichever comes first.",
+  "victory": [
+   "Use the standard Victory Points system found on p. 66 of the Battlefleet Gothic rulebook with the following modifications.",
+   "The Attackers get double the normal Victory Points for destroying the Refuelling Station (i.e., 300 points instead of 150 points) or normal Victory Points for crippling the Refuelling Station (i.e., 150 points instead of 37 points).",
+   "If the Refuelling Station is undamaged or damaged but not crippled, then the Defenders get a Victory Point bonus as if they had destroyed a Space Station (i.e., 150 points) to represent the heroic defence."
+  ]
+ },
  "code": "50036",
  "title": "Defensive Ring",
  "id": "inv-defensive-ring",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 29,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-defensive-ring.md",

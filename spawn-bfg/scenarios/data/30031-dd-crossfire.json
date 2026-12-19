@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 24",
+  "end": "The battle lasts until Kor'el Tas'ka has been detected by the Tau ECF or when he manages to escape unnoticed.",
+  "victory": [
+   "Kor'el Tas'ka wins when he manages to escape of the Tau entry zone.",
+   "The Tau ECF win when they destroy the Ork fleet.",
+   "The Ork win when they destroy the Tau ECF fleet."
+  ]
+ },
  "code": "30031",
  "title": "Crossfire",
  "id": "dd-crossfire",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 63,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-crossfire.md",

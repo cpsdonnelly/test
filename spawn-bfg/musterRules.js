@@ -18,6 +18,9 @@ export const planetary={
 export function fullMuster(b) {
  const u=b.units, set=(j,...ships)=>{u[j]={ships}};
  switch(b.list){
+  case 'merchantfleet':u[1].up=['tigerHero'];break;
+  case 'gestating':u[4].ships=['prowler'];break;
+  case 'craftworld':u[4].ships.pop();b.rank=2;u[0].up=['cwB'];u[1].up=['cwL','cwB'];u[2].up=['cwB'];u[3].up=['cwL'];break;
   case 'gothic':set(4,'firestorm','firestorm','firestorm','firestorm');break;
   case 'armageddon':set(2,'tyrant');set(3,'tyrant');b.rank=1;break;
   case 'bastion':u[4].ships.push('firestorm');break;

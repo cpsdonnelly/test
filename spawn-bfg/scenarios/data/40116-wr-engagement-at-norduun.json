@@ -1,8 +1,23 @@
 {
+ "info": {
+  "source": "Warp Rift 44 · PDF pp. 15-17 · Bleachhawk",
+  "victory": [
+   "The Imperial fleet scores victory points as normal.",
+   "Chaos transports count as 50 points each.",
+   "A disengaged Grand Cruiser counts as survived.",
+   "Table (Imperial Victory Points / Result):",
+   "below 230 and Grand Cruiser destroyed: Major Chaos Victory",
+   "below 230 and Grand Cruiser survived: Marginal Chaos Victory",
+   "above 230 and Grand Cruiser destroyed: Marginal Imperial Victory",
+   "above 230 and Grand Cruiser survived: Major Imperial Victory",
+   "Note: As an alternative to the Vengeance class Grand Cruiser, you may use a Vanquisher class Battleship with Auxiliary Power Relays refit and Expert Gunnery crew skill.",
+   "If doing so, use 300 points and the Vanquisher for the Victory Conditions and increase the number of Chaos Infidels and Iconoclast to 4 each."
+  ]
+ },
  "code": "40116",
  "title": "The Engagement at Norduun",
  "id": "wr-engagement-at-norduun",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 104,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-engagement-at-norduun.md",

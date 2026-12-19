@@ -10,13 +10,19 @@
 // (space-separated scenario ids each seed draws from; default fleet).
 // A pair plays one seed twice with the two minds swapping sides, so Normal vs Normal scores exactly 50%.
 // Fitness is the VP margin (lower noise than wins; running away or holding back costs VP, so cowardice is punished).
-import {readFileSync,writeFileSync,mkdtempSync,rmSync,existsSync,appendFileSync,mkdirSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync,appendFileSync,mkdirSync} from 'node:fs'
+import {loadGame} from './audit/loadgame.mjs'
 import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {RULES_EPOCH} from './learned/rules-epoch.mjs'
-import {pathToFileURL,fileURLToPath} from 'node:url'
+import {TRAIN_FAN_SCENS} from './learned/features.mjs'   // SCENS=all also draws every verified fan scenario
+import {fileURLToPath} from 'node:url'
 import {Worker,isMainThread,parentPort,workerData,threadId} from 'node:worker_threads'
+import {episode} from './audit/pilotReference.mjs'
+import {tune as pilotTune,resultAt,observe} from './pilotTune.mjs'
 import {SCEN_FAM} from './scenfam.js'
+/* Quick checks (about a second) warn at start and never stop the run: batch the full tools/check.sh at the end of a batch of tasks. */
+if(isMainThread&&!process.env.GOLDEN&&!process.env.NO_CHECKS){const {spawnSync}=await import('node:child_process');const r=spawnSync('bash',[new URL('./tools/check.sh',import.meta.url).pathname],{env:{...process.env,QUICK:'1'},encoding:'utf8'});if(r.status)console.error('WARNING: quick checks failing; fix before the next push:\n'+(r.stdout||'')+(r.stderr||''))}
 const mega=process.env.SHARP922==='1'
 const MATCHES=(process.env.MATCHES||'gothic,incursion incursion,gothic gothic,gothic incursion,incursion crusade,greentide greentide,renegades explorator,crusade13 harvest,armageddon hivefleet,bastion corsair,incursion kororvesh,gothic bakka,banisher craftworld,crusade13 gothic,kororvesh'+(mega?' greentide,crusade crusade13,explorator armageddon,harvest bastion,hivefleet incursion,corsair banisher,bakka':'')).split(' ')
 // the weights the tuner may move, with their search ranges (see the SHARP comment in game.js)
@@ -45,7 +51,7 @@ const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
 // every scenario in the game (SCENS=all); a worker checks this against the game's own SCENS and stops if one is missing
 const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
-const SCEN_LIST=process.env.SCENS==='all'?ALL_SCENS:(process.env.SCENS||'fleet').split(' ')
+const SCEN_LIST=process.env.SCENS==='all'?[...ALL_SCENS,...TRAIN_FAN_SCENS]:(process.env.SCENS||'fleet').split(' ')
 // one multiplier per weight per scenario (Fleet Battle included: no scenario is the default), weight#scen = x scales the
 // weight by e^x. Only products are ever observed (double a weight, halve its multipliers: the same games), so after
 // every tuning step each weight's x are re-centred to sum to zero across the scenarios and the mean moves into the
@@ -95,27 +101,41 @@ const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:S
   .concat(BUILDW?BKIND.map(k=>({k:'b_'+k+'_lim',lo:-2,hi:2,scale:4,v0:0})):[])
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
+/* Diagnostic data belongs to the observer, not to ships or search forks. */
+function hiveTrace(){
+  const events={},flights=new WeakMap()
+  return {
+    events,
+    move(s,p,ships,turn,mind,distance){
+      if(!s.sol971)return
+      const hive=ships.find(q=>q.hive971)
+      const step=[turn,mind(s.team),s.order||'-',s.silent984?'silent':'open',
+        Math.round(distance(s,hive)),Math.round(distance(p,hive)),s.hp]
+      ;(events.path??=[]).push(step)
+    },
+    drop(w,why){
+      const flight=flights.get(w)
+      if(flight?.end==='active')flight.end=why||new Error().stack.split('\n').slice(3,5).map(x=>x.trim().split(' (')[0]).join('/')
+    },
+    arrival(w,t){
+      const flight=flights.get(w)
+      if(flight)flight.end=t.cls
+      if(w.from?.sol971)(events.arrivals??=[]).push(t.cls)
+    },
+    survived(w,t){if(t.hive971&&w.from?.sol971)events.survived=(events.survived||0)+w.sq.length},
+    plan(w){if(w.from?.sol971)events.plans=(events.plans||0)+1},
+    target(m,goal){if(m.sol971)(events.targets??=[]).push(goal.ship?.cls||'intercept')},
+    launch(m,wing){
+      if(!m.sol971)return
+      const flight={end:wing?'active':'not launched'}
+      ;(events.paths??=[]).push(flight)
+      if(wing)flights.set(wing,flight)
+    }
+  }
+}
+
 if(!isMainThread){
-  const dir=mkdtempSync('/tmp/sharpb-'),root=pathToFileURL(process.cwd()+'/').href
-  Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'}})
-  let src=readFileSync('game.js','utf8').replace("=>typeof id===","=>id.units?id:typeof id===").replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
-  const patch=(a,b)=>{if(!src.includes(a))throw Error('game.js changed: cannot patch '+a);src=src.replace(a,b)}
-  patch('const winName = (team) => {','const winName = (team) => { if(globalThis.bfgBench)return "SEAT"+team;')
-  patch('function newGame() {','function newGame() { clock=0;')
-  if(mega){
-    // The actual fixture is explicitly supplied below. Skip the unrelated 3000-try menu draft per seat.
-    patch('lists: globalThis.bfgLists?.[LISTKEY()] ?', 'lists: globalThis.bfgBench?.lists ? globalThis.bfgBench.lists : globalThis.bfgLists?.[LISTKEY()] ?')
-  }
-  if(process.env.TRACE1187){
-    patch('async function moveShip(s,p){',`async function moveShip(s,p){if(s.sol971){const h=G.ships.find(q=>q.hive971);(G.path1187??=[]).push([G.turn,mindOf(s.team),s.order||'-',s.silent984?'silent':'open',Math.round(distCm(s,h)),Math.round(distCm(p,h)),s.hp])}`)
-    patch('function dropWave(w, why, color = "#ffb35a") {',`function dropWave(w, why, color = "#ffb35a") {if(w.mark1189&&w.mark1189.end==='active')w.mark1189.end=why||new Error().stack.split('\\n').slice(2,4).map(x=>x.trim().split(' (')[0]).join('/');`)
-    patch('async function attackRun(w, t) {',`async function attackRun(w, t) {if(w.mark1189)w.mark1189.end=t.cls;if(w.from?.sol971)(G.arrivals1188??=[]).push(t.cls);`)
-    patch('const raid=isAI(w.team)?',`if(t.hive971&&w.from?.sol971)G.survived1188=(G.survived1188||0)+w.sq.length;const raid=isAI(w.team)?`)
-    patch('function aiGoal(w) {',`function aiGoal(w) {if(w.from?.sol971)G.plans1187=(G.plans1187||0)+1;`)
-    patch('const wing=await combined18(m, sq, goal);',`if(m.sol971)(G.targets1187??=[]).push(goal.ship?.cls||'intercept');const wing=await combined18(m, sq, goal);if(m.sol971){const k={end:wing?"active":"not launched"};(G.paths1189??=[]).push(k);if(wing)wing.mark1189=k}`)
-  }
-  writeFileSync(dir+'/a.mjs',src+'\nexport {SC,craftSaves,rulesKeys,CLASSES,POINTS,ATK,SCENS,LISTS,chanceList235,chanceFill236,defaultBuild,buildWhy,buildPts,fixAdm,isEsc,newGame,scenarioPhase,G,SHARP,SHARP_F,LIMIT_,maxTurns,vp};export function setup(g){G=g}')
-  const a=await import(dir+'/a.mjs');rmSync(dir,{recursive:true})
+  const a=await loadGame(['SC', 'craftSaves', 'sharpList', 'sharpFac', 'rulesKeys', 'CLASSES', 'POINTS', 'ATK', 'SCENS', 'LISTS', 'chanceList235', 'chanceFill236', 'defaultBuild', 'buildWhy', 'buildPts', 'fixAdm', 'isEsc', 'newGame', 'scenarioPhase', 'G', 'SHARP', 'SHARP_F', 'LIMIT_', 'maxTurns', 'vp'],{simulation:true})
   // SEARCH=C,K[,top[,z[,obj]]]: (obj = weight on the scenario's verdict in the leaf, default 1, 0 = VP only)
   // the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -123,7 +143,7 @@ if(!isMainThread){
   if(process.env.CLONETEST)globalThis.bfgCloneTest=1;
   if(process.env.SEARCH){const [C,K,top,z,obj]=process.env.SEARCH.split(',').map(Number);globalThis.bfgSearch={C,K,top:top||3,z:Number.isFinite(z)?z:1,obj:Number.isFinite(obj)?obj:1,log:!!process.env.SEARCHLOG}}
   if(mega){
-    if(!src.includes('=>id.units?id:typeof id===')||!src.includes('=== \"sharp\" ? sharpMove')||Object.keys(playDefaults).some(k=>playDefaults[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
+    if(Object.keys(playDefaults).some(k=>playDefaults[k]!==a.SHARP[k])||String(a.SHARP_F)!==String(FEAT))throw Error('Sharp wiring changed')
   }
   {const miss=Object.keys(a.SCENS).filter(s=>!ALL_SCENS.includes(s));if(miss.length)throw Error('new scenarios not in ALL_SCENS: '+miss.join(' '))}
   const base={...a.SHARP},copy=x=>JSON.parse(JSON.stringify(x))
@@ -173,10 +193,12 @@ if(!isMainThread){
     }
     const v=bank.get(key);if(!v.length)throw Error('no legal roster '+key);return copy(v[Math.floor(r()*v.length)])
   }
+  const selectedScenario=({only,key})=>only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
   const warmed=new Set()
-  parentPort.on('message',async msg=>{try{if(!msg.gen&&!String(msg.match).startsWith('?'))for(const s of SCEN_LIST)if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
+  parentPort.on('message',async msg=>{try{if(!msg.gen&&!String(msg.match).startsWith('?'))for(const s of [selectedScenario(msg)])if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
-  const SNAP=process.env.SNAP,SNAPRATE=+(process.env.SNAPRATE||4),CODE=createHash('sha1').update(src).digest('hex').slice(0,12)
+  const gameDigest=createHash('sha256').update(readFileSync('game.js')).digest('hex')
+  const SNAP=process.env.SNAP,SNAPRATE=+(process.env.SNAPRATE||4),CODE=createHash('sha1').update(readFileSync('game.js')).digest('hex').slice(0,12)
   if(SNAP)mkdirSync(SNAP,{recursive:true})
   const hashKey=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0}
   const r1=v=>typeof v==='number'?Math.round(v*100)/100:v
@@ -207,7 +229,7 @@ if(!isMainThread){
   const sid=o=>{const i=o?a.G.ships.indexOf(o):-1;return i<0?null:i}
   const flagsOf=o=>Object.keys(o).filter(k=>o[k]===true).sort()
   let weightsTag=null
-  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922,controlCap}){
+  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922,controlCap,pilot}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
     // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
     if(match==='?pool'){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});const ok=[];for(const id of Object.keys(a.LISTS)){let good=true
@@ -215,13 +237,13 @@ if(!isMainThread){
     if(match==='?build'){a.SCENS.fleet.limit=+(process.env.LIMIT||1000);a.setup({scen:'fleet',atk:0,auto:true});const b=JSON.parse(key);b.team=0;return {why:a.buildWhy(b),def:a.defaultBuild(0,b.list,true)}}   // check a hand-built fleet
     if(match==='?factions')return {factions:Object.fromEntries(Object.entries(a.LISTS).map(([id,L])=>[id,L.fac||(L.side?'chaos':'imperial')]))}
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
-    const [L0,L1]=match.split(','),out=[]
+    const [L0,L1]=match.split(','),out=[],playedRows=[]
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
     for(const side of seat922!=null?[seat922]:seat0?[0]:[0,1]){
 globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if(!(k in base))delete a.SHARP[k];Object.assign(a.SHARP,base,weights||{});globalThis.bfgWEpoch=(globalThis.bfgWEpoch|0)+1;weightsTag=weights?createHash('sha1').update(JSON.stringify(weights)).digest('hex').slice(0,10):'default'
       // a sharp opponent flies its own weights (opp: the frozen copy); minds[0] sits at team `side`
       globalThis.bfgSharpT=null;if(minds[1]==='sharp'&&opp){const T=[];T[side]={...base,...(weights||{})};T[1-side]={...base,...opp};globalThis.bfgSharpT=T}
-      const scen=only||SCEN_LIST[Math.floor(seed('scen/'+key)()*SCEN_LIST.length)]
+      const scen=selectedScenario({only,key})
       // LIMITS="500 750 1000 1500 2000": each seed draws its points limit (scenarios with their own limits keep them)
       // Chance Encounter: XR14 "works best between 750 and 1,000"; below 750 almost no list can field its minimum forces
       // (the Blackstone fallback alone is 750), so it draws only from the sizes of 750 and up
@@ -298,34 +320,55 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         for(const b of lists){b.units=b.units.flatMap(u=>u.ships).slice(0,n).map(c=>({ships:[c]}));b.cmd=false;b.adm=null}
         for(const b of lists){const why=a.buildWhy(b);if(why)throw Error('paired Clash: '+why)}
       }
-      if(mega){for(const [i,b] of lists.entries()){
+      // A sheet replaces the pre-draw lists at muster. Only built-in stock rosters use this budget check.
+      if(mega&&a.SCENS[scen]){for(const [i,b] of lists.entries()){
         const why=a.buildWhy(b);if(scen==='iyanden'&&(!b.units?.length||why||i!==a.ATK()&&b.list!=='craftworld'))throw Error('invalid Iyanden '+i+' '+key+' '+why);if((why||!b.units.length||a.buildPts(b)>a.LIMIT_(i))&&!(scen==='pelu'&&i===a.ATK()&&a.LIMIT_(i)===0)||scen!=='chance'&&!own[i]&&!(fixed&&i===0)&&b.list!==[L0,L1][i])throw Error('muster '+match+' '+scen+' '+i+' '+why+' '+b.list)
       }}
+      if(scen.startsWith("fan"))globalThis.bfgLists={} // no previous leg menu presets consuming a different dice stream
       Math.random=seed(key)
       // SNAP=<dir>: keep positions for training a learned evaluation later. One game in SNAPRATE (default 4, chosen by
       // the seed's key, so the choice doesn't depend on play) records the position after every player turn; at the
       // end the final VP is attached and the game is appended to <dir>/<worker>.ndjson.gz. Reading only: play is unchanged
-      const snaps=SNAP&&key!=='warm'&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
-      globalThis.bfgSnap=snaps?team=>snaps.push(snapshot(team)):null
-      const B=globalThis.bfgBench={scen,left:1,lists,trials:[0,0],mode:ACT_ALL.indexOf(MODES[Math.floor(seed('mode/'+key)()*MODES.length)])};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
+      const snaps=SNAP&&key!=='warm'&&controlCap==null&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
+      /* A game whose end condition can't trigger (Cold Passage after a rift took the Soul of Hate) once ran to turn 1,000 and filled memory. Stop any game past this cap; the tuner scores it as a draw and goes on. */
+      const mt=+a.maxTurns(),cap=+process.env.TURNCAP||(Number.isFinite(mt)&&mt>0?Math.max(40,4*mt):60)
+      globalThis.bfgSnap=team=>{if(a.G.turn>cap)throw Error('RUNAWAY '+key+' '+a.G.scen+' turn '+a.G.turn);snaps?.push(snapshot(team))}
+      let balance1338
+      if(process.env.SWAP1338&&key!=='warm'){
+        if(!['fleet','engage'].includes(scen)||minds.some(m=>m!=='heur')||SNAP)throw Error('balance only')
+        if(side)lists.reverse()
+        lists.forEach((b,t)=>b.team=t)
+        balance1338=lists.map(b=>{const why=a.buildWhy(b);if(why||a.buildPts(b)!==1000)throw Error(b.list+': '+why+' '+a.buildPts(b));return [b.list,a.buildPts(b),createHash('sha1').update(JSON.stringify({...b,team:0})).digest('hex')]})
+      }
+      globalThis.bfgOwn680=process.env.OWN680==="1";const B=globalThis.bfgBench={resetClock:true,skipDraft:mega,observe:process.env.TRACE1187?hiveTrace():null,seatLabels:['SEAT0','SEAT1'],scen,left:1,lists,trials:[0,0],mode:ACT_ALL.indexOf(MODES[Math.floor(seed('mode/'+key)()*MODES.length)])};globalThis.bfgAtk=0;globalThis.bfgMind=side?[minds[1],minds[0]]:minds
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
       if(!B.done)throw Error('unfinished '+key)
       if(scen==='iyanden'&&(!a.G.ships.some(s=>s.team===1&&!s.fixed)||a.G.fleets?.[1]?.list!=='craftworld'))throw Error('empty or wrong deployed defenders: '+key)
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
-      if(mega&&((!m&&!/STALEMATE/.test(a.G.result))||!Number.isFinite(g.vpImp-g.vpChaos)||a.G.scen!==scen))throw Error('bad result '+key+' '+a.G.result)
+      // Campaign setup owns the transition; never treat an unrelated result as this fixture's.
+      const played=episode(RULES_EPOCH,gameDigest,scen,B,a.G)
+      const eligible=played===scen||SCEN_LIST.includes(played)
+      const valid=(m||/STALEMATE/.test(a.G.result))&&Number.isFinite(g.vpImp-g.vpChaos)
+      if(mega&&(!valid||a.G.scen!==played||!eligible)){
+        throw Error(`bad result ${key} ${scen} -> ${a.G.scen} (${played}) ${a.G.result} ${g.vpImp}:${g.vpChaos}`)
+      }
+      if(pilot)playedRows.push(observe(a,side,key,match,LIM))
       out.push({score:m?Number(+m[1]===side):.5,margin:side?g.vpChaos-g.vpImp:g.vpImp-g.vpChaos})
-      if(process.env.GAMEDUMP&&key!=="warm")console.error('GAME',JSON.stringify({key,side,scen,...(process.env.GOALS940?{objectives:g.objectives,hive:a.G.scen==='fan90026'?{ends:a.G.paths1189?.map(k=>k.end),arrivals:a.G.arrivals1188,survived:a.G.survived1188,path:a.G.path1187,plans:a.G.plans1187,targets:a.G.targets1187,attempt:a.G.ships.some(t=>t.attempt971),breach:a.G.ships.some(t=>t.breach971),kill:a.G.ships.some(t=>t.kill971),raids:a.G.ships.find(t=>t.hive971)?.raids971||0}:undefined,prototype:a.G.scen==='fan70141'?{found:!!a.G.find1075,owner:a.G.prize1075?.team,escaped:!!a.G.prize1075?.escaped,destroyed:!!a.G.prize1075?.dead}:undefined,packet:!!a.G.link731,progress:[0,1].map(t=>{const ships=a.G.ships.filter(s=>s.team===t),count=fn=>ships.filter(fn).length;return {exit:count(s=>s.escaped&&!s.dead),cargo:count(s=>s.freight683&&s.escaped&&!s.dead),boarded:count(s=>s.won714),capitals:count(s=>s.won714&&!s.escort),out:count(s=>s.disengaged&&!s.escaped),alive:count(s=>!s.dead&&!s.disengaged&&!s.off)}})}:{}),turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],ships:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).length),dead:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&s.dead).length)}));if(process.env.GAMEDUMP&&a.G.pk)console.error('PK',JSON.stringify({atk:a.ATK(),hp:a.G.pk.hp,max:a.G.pk.maxHp??a.G.pk.hits,charging:a.G.pk.charging,cool:a.G.pk.cool102,hit:a.G.hit102,dead:a.G.pk.dead,x:+a.G.pk.x.toFixed(2),z:+a.G.pk.z.toFixed(2),yaw:+a.G.pk.yaw.toFixed(2),log:a.G.pkLog}))
+      if(process.env.GOLDEN&&key!=="warm"){const G=a.G,r=v=>Math.round(v*1e4)/1e4;console.log('GOLDEN '+JSON.stringify({key,side,scen,result:G.result,turn:G.turn,vp:[g.vpImp,g.vpChaos],ships:G.ships.map(s=>[s.cls??s.name,s.team,r(s.x),r(s.z),s.hp,s.dead?1:0,s.gone?1:0,JSON.stringify(s.crit??null)]),blasts:(G.blasts||[]).length,salvos:(G.salvos||[]).length,waves:(G.waves||[]).length}))}
+      if(process.env.GAMEDUMP&&key!=="warm")console.error('GAME',JSON.stringify({key,side,scen,balance1338,...(process.env.GOALS940?{objectives:g.objectives,hive:a.G.scen==='fan90026'?{ends:B.observe?.events.paths?.map(k=>k.end),arrivals:B.observe?.events.arrivals,survived:B.observe?.events.survived,path:B.observe?.events.path,plans:B.observe?.events.plans,targets:B.observe?.events.targets,attempt:a.G.ships.some(t=>t.attempt971),breach:a.G.ships.some(t=>t.breach971),kill:a.G.ships.some(t=>t.kill971),raids:a.G.ships.find(t=>t.hive971)?.raids971||0}:undefined,prototype:a.G.scen==='fan70141'?{found:!!a.G.find1075,owner:a.G.prize1075?.team,escaped:!!a.G.prize1075?.escaped,destroyed:!!a.G.prize1075?.dead}:undefined,packet:!!a.G.link731,progress:[0,1].map(t=>{const ships=a.G.ships.filter(s=>s.team===t),count=fn=>ships.filter(fn).length;return {exit:count(s=>s.escaped&&!s.dead),cargo:count(s=>s.freight683&&s.escaped&&!s.dead),boarded:count(s=>s.won714),capitals:count(s=>s.won714&&!s.escort),out:count(s=>s.disengaged&&!s.escaped),alive:count(s=>!s.dead&&!s.disengaged&&!s.off)}})}:{}),turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],ships:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).length),dead:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&s.dead).length)}));if(process.env.GAMEDUMP&&a.G.pk)console.error('PK',JSON.stringify({atk:a.ATK(),hp:a.G.pk.hp,max:a.G.pk.maxHp??a.G.pk.hits,charging:a.G.pk.charging,cool:a.G.pk.cool102,hit:a.G.hit102,dead:a.G.pk.dead,x:+a.G.pk.x.toFixed(2),z:+a.G.pk.z.toFixed(2),yaw:+a.G.pk.yaw.toFixed(2),log:a.G.pkLog}))
       if(snaps){globalThis.bfgSnap=null;const rec={v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i)),bench:575,
         minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),snaps}
         appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}
     }
-    return {score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
+    return {...(pilot?{played:playedRows}:{}),score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
   }
 }else{
   const here=fileURLToPath(import.meta.url),N=+(process.env.WORKERS||4),pool=Array.from({length:N},()=>new Worker(here))
+  /* Long runs ran out of RAM: each worker holds about 300 MB, so keep WORKERS within memory, and replace each worker after RECYCLE pairs so a slow leak can't build up. */
+  const RECYCLE=+(process.env.RECYCLE||300),used=pool.map(()=>0)
   // play every job (one seeded pair each) across the workers; returns results in job order
   async function run(jobs){const res=Array(jobs.length);let next=0
-    await Promise.all(pool.map(async w=>{while(next<jobs.length){const i=next++;res[i]=await new Promise(ok=>{w.once('message',ok);w.postMessage(jobs[i])});if(res[i].error)throw Error(res[i].error)}}))
+    await Promise.all(pool.map(async (w,k)=>{while(next<jobs.length){const i=next++;if(++used[k]>RECYCLE){await w.terminate();w=pool[k]=new Worker(here);used[k]=1}res[i]=await new Promise(ok=>{const guard=jobs[i].pilot?setTimeout(()=>{console.error('Stalled pair',jobs[i].key);process.exit(2)},1200000):null;const done=m=>{clearTimeout(guard);w.off('message',done);w.off('error',fail);ok(m)},fail=e=>done({error:String(e?.stack||e)});w.on('message',done);w.on('error',fail);if(jobs[i].pilot&&mega&&i%50===0)console.log('pair',jobs[i].key,new Date().toISOString());w.postMessage(jobs[i])});if(/RUNAWAY/.test(res[i].error||'')){console.error(res[i].error.split('\n')[0]+': scored as a draw');res[i]={score:.5,margin:0,runaway:1};await w.terminate();w=pool[k]=new Worker(here);used[k]=0}if(res[i].error)throw Error(res[i].error);if(jobs[i].review1326)console.log(JSON.stringify({only:jobs[i].only,mind:jobs[i].minds[0],...res[i]}))}}))
     return res}
   const stat=v=>{const m=v.reduce((a,b)=>a+b,0)/v.length,se=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length*(v.length-1)));return {m,se}}
   const fixtures=(tag,pairs)=>RANDN?drawMatches(tag).flatMap((match,j)=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+j+'/'+match+'/'+i}))):MATCHES.flatMap(match=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+match+'/'+i})))
@@ -337,16 +380,35 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
   // the weights the run started from. Against Normal alone the tuner learns Normal's blind spots; the frozen copy makes
   // it learn play that beats a sharp opponent too
   const OPP=process.env.OPP||'heur'
-  const loadW=s=>s.trim().startsWith('{')?JSON.parse(s):JSON.parse(readFileSync(s,'utf8').trim().split('\n').at(-1)).weights
+  const loadW=s=>{if(s.trim().startsWith('{'))return JSON.parse(s);const last=JSON.parse(readFileSync(s,'utf8').trim().split('\n').at(-1));return last.pilot?JSON.parse(readFileSync(s+'.result','utf8')).weights:last.weights}
   const versus=(weights,fx,opp)=>OPP==='heur'?evaluate(['sharp','heur'],weights,fx):run(fx.map((f,i)=>({...f,minds:['sharp',OPP==='sharp'||i%2?'sharp':'heur'],weights,opp,varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
   if(mode==='factions'){console.log('trained:',FACS.join(' ')||'(one faction: no faction factor)');console.log('never in MATCHES:',ALL_FACS.filter(f=>!FACS.includes(f)).join(' ')||'none');for(const w of pool)w.terminate();process.exit(0)}
   try{
+  if(mode==='review1325'){
+    if(process.env.SNAP)throw Error('No training snapshots')
+    const {fan678}=await import('./fan678.js'), keys=Object.keys(fan678).filter(k=>!process.env.RECOVER1325||process.env.RECOVER1325.split(',').includes(k))
+    for(const mind of process.env.RECOVER1325?['sharp']:['heur','sharp']){
+      const jobs=keys.map(only=>({...fixtures('review1325/'+only,1)[0],only,minds:[mind,'heur']}))
+      await run(jobs.map(j=>({...j,review1326:true})))
+    }
+  }
+  if(mode==='pilot-preflight'){
+    if(!mega||process.env.SNAP||RULES_EPOCH!==208||SCEN_LIST.length!==209)throw Error('isolated frozen reference required; no snapshots')
+    const {collect}=await import('./pilotTune.mjs')
+    const {reference,matchedConfig}=await import('./audit/pilotReference.mjs')
+    await reference(args[0]);matchedConfig({runtime:process.versions.node,epoch:RULES_EPOCH,code:createHash('sha256').update(readFileSync('game.js')).digest('hex'),scenarios:SCEN_LIST,opponent:OPP,match:MATCHES,modes:MODES,varied:process.env.VARIED,win:WINW})
+    const jobs=['fan10211','fan10216','fan50021','fan50501'].map(only=>({key:'warmcheck/'+only,only,match:'gothic,incursion',pilot:true}))
+    const left=await versus({risk:.55},jobs,{}),right=await versus({risk:.45},jobs,{})
+    const info=collect(left,right,jobs)
+    if(info.skipped.length||jobs.some((j,i)=>left[i].played.some(o=>o.scenario===j.only)))throw Error('campaign validation lost a leg')
+    console.log('frozen campaign preflight',JSON.stringify(info.seats))
+  }
   if(mode==='pools'){
     for(const only of SCEN_LIST){const jobs=fixtures('pool922',1).map(f=>({...f,minds:['sharp','heur'],varied:true,only}));await run(jobs);console.log('ok',only)}
   }
   async function gothic(k,weights,ledger){
-    const jobs=[];for(let j=0;j<20;j++)for(const bot of ['normal','default','tuned'])jobs.push({match:'gothic,gothic',key:'control922/'+k+'/'+j,minds:[bot==='normal'?'heur':'sharp','heur'],weights:bot==='tuned'?weights:null,seat922:j%2,only:'fleet',controlCap:1000,varied:false})
+    const jobs=[];for(let j=0;j<20;j++)for(const bot of ['normal','default','tuned'])jobs.push({match:'gothic,gothic',key:(mode==='tune'&&!BUILDW?'control2m4545/':'control922/')+k+'/'+j,minds:[bot==='normal'?'heur':'sharp','heur'],weights:bot==='tuned'?weights:null,seat922:j%2,only:'fleet',controlCap:1000,varied:false})
     const res=await run(jobs);const wdl=[0,1,2].map(i=>[1,.5,0].map(score=>res.filter((q,j)=>j%3===i&&q.score===score).length).join('-'))
     const row={games:k*2000,normal:wdl[0],stock:wdl[1],sharp:wdl[2]};appendFileSync(ledger+'.checks',JSON.stringify({...row,res})+'\n');console.log('CHECKPOINT',JSON.stringify(row))
   }
@@ -375,12 +437,29 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       if(SIGNED.includes(n)){const i=idx[n],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]+m/p.scale));continue}   // additive: the mean moves into the base
       for(const k of [n,...FEAT.map(f=>n+'_'+f)])if(k in idx){const i=idx[k],p=PARAMS[i];u[i]=Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,u[i]*Math.exp(m)))}}
     return u}
-  if(mode==='tune'){
+  // New runs only. Existing records stay read-only here; the already running
+  // reference is isolated on its own frozen source, not a hot-reload target.
+  const digest=s=>createHash('sha256').update(s).digest('hex')
+  const pilotConfig=()=>({runtime:process.versions.node,scenarios:SCEN_LIST,modes:MODES,opponent:OPP,win:WINW,epoch:RULES_EPOCH,match:MATCHES,varied:process.env.VARIED,limits:process.env.LIMITS,limit:process.env.LIMIT,cap:process.env.TURNCAP,code:digest(readFileSync('game.js'))})
+  if(mode==='pilot-wins'){
+    if(BUILDW||!mega||!RANDN||process.env.SNAP||process.env.SEARCH||process.env.OPPW||OPP!=='mix'||process.env.VARIED!=='1'||process.env.SWAP1338||process.env.OWN680)throw Error('isolated mixed pilot confirmation required; no snapshots')
+    const {confirm}=await import('./audit/pilotWins.mjs')
+    await confirm({args,params:PARAMS,config:pilotConfig(),lists:POOL,factions:LIST_FAC,run,seed,digest})
+  }
+  if(mode==='tune'&&!BUILDW){
+    const [steps,pairs,ledger]=args
+    if(SCEN_LIST.some(s=>!TRAIN_FAN_SCENS.includes(s)&&!ALL_SCENS.includes(s)))throw Error('excluded scenario')
+    await pilotTune({steps:+steps,pairs:+pairs,ledger,params:PARAMS,seed,fixtures,fit,stat,gothic,mega,digest,
+      versus:(weights,fx,frozen)=>versus(weights,fx.map(f=>({...f,pilot:true})),frozen),
+      config:pilotConfig()})
+  }
+  if(mode==='tune'&&BUILDW){
     // SPSA: every step moves all weights at once by +-c of their range (random signs), plays both versions on the same
     // fresh seeds against Normal, and steps every weight toward the better side by the VP-margin difference. Two
     // evaluations a step however many weights. A step moves a weight at most a tenth of its range, so one noisy step
     // can't throw it across the range. The ledger keeps every step; a rerun resumes from its last line.
     const [steps,pairs,ledger]=args,rows=existsSync(ledger)?readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[]
+    if(rows[0]?.pilot)throw Error('separate builder ledger required')
     if(mega&&((RANDN||MATCHES.length)*+pairs!==500||process.env.VARIED!=='1'))throw Error('fixture count: 500 pairs a step (20 matchups x 25, or random:100 x 5)')
     if(mega&&rows.length&&rows.length%10===0&&(!existsSync(ledger+'.checks')||JSON.parse(readFileSync(ledger+'.checks','utf8').trim().split('\n').at(-1)).games<rows.length*2000))await gothic(rows.length,rows.at(-1).weights,ledger)
     // FROM=<older ledger>: start a fresh ledger from that run's last weights (an aborted run's are better than the defaults),
@@ -405,6 +484,8 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       u=u.map((x,i)=>{const p=PARAMS[i],n=x+Math.max(-.1,Math.min(.1,aK*(fp-fm)/(2*c*d[i])));return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
       u=centre(u)
       const row={k,k0:K0,fPlus:+(fp*100).toFixed(1),fMinus:+(fm*100).toFixed(1),diffSE:+(diff.se*100).toFixed(1),weights:val(u),u}
+      // owner 17 Dec: record games with every step's weights, to graph weight movement against games played (each fixture is two games, seats swapped)
+      row.games=2*(plus.length+minus.length);row.gamesTotal=(globalThis.gamesTotal1361??=(start.at(-1)?.gamesTotal??0))+row.games;globalThis.gamesTotal1361=row.gamesTotal
       if(mega){row.trainingGames=2000*(k+1);row.scenarios=SCEN_LIST;row.winWeight=WINW;row.scores=[plus,minus].map(r=>stat(r.map(x=>x.score)).m);if(!u.every(Number.isFinite)||!Number.isFinite(row.diffSE))throw Error('nonfinite step')}
       appendFileSync(ledger,JSON.stringify(row)+'\n');console.log(JSON.stringify({k,fPlus:row.fPlus,fMinus:row.fMinus,diffSE:row.diffSE,scores:row.scores}))
       if(mega&&(k+1)%10===0)await gothic(k+1,row.weights,ledger)}
@@ -446,11 +527,11 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
     const [pairs,ledger,back]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse),b=+(back||100)
     if(rows.length<=b)throw Error('ledger has '+rows.length+' steps, need more than '+b)
     const frozen=OPP==='heur'?null:existsSync(ledger+'.opp')?JSON.parse(readFileSync(ledger+'.opp','utf8')):{},fx=fixtures('progress'+rows.length,+pairs)
-    const [old,now]=[await versus(rows.at(-1-b).weights,fx,frozen),await versus(rows.at(-1).weights,fx,frozen)],d=stat(now.map((x,i)=>100*(fit(x)-fit(old[i]))))
+    const [old,now]=[await versus(resultAt(rows,rows.length-b),fx,frozen),await versus(resultAt(rows),fx,frozen)],d=stat(now.map((x,i)=>100*(fit(x)-fit(old[i]))))
     console.log(JSON.stringify({from:rows.at(-1-b).k,to:rows.at(-1).k,marginGain:+d.m.toFixed(2),se:+d.se.toFixed(2),improving:d.m>2*d.se}))}
   if(mode==='holdout'){
     // the tuned weights against the defaults on seeds no generation used; adopt only if the gain holds here
-    const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=rows.at(-1).weights,fx=fixtures(mega?'blind922':'holdout',+pairs)
+    const [pairs,ledger]=args,rows=readFileSync(ledger,'utf8').trim().split('\n').map(JSON.parse),w=resultAt(rows),fx=fixtures(mega?'blind922':'holdout',+pairs)
     const frozen=OPP==='heur'?null:existsSync(ledger+'.opp')?JSON.parse(readFileSync(ledger+'.opp','utf8')):process.env.OPPW?loadW(process.env.OPPW):{}
     // with a frozen opponent the bar is that copy (the incumbent), not the defaults: adopt only what beats what we have
     const [d0,d1]=[await versus(frozen,fx,frozen),await versus(w,fx,frozen)],d=stat(d1.map((x,i)=>100*(fit(x)-fit(d0[i]))))

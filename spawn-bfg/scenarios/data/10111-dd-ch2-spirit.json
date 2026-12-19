@@ -1,8 +1,14 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Chapter II: Distant Sun · PDF p. 27",
+  "end": "The game ends if one fleet is destroyed or has disengaged completely.",
+  "victory": "If the Tau vessel is destroyed the game is lost to them. If all Orks have been destroyed it is a major Tau victory."
+ },
  "code": "10111",
  "title": "Chapter Four, Spirit Within, Spirit Without",
  "id": "dd-ch2-spirit",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 139,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-spirit.md",

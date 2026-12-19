@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 21 · PDF p. 24 · Reg Steiner",
+  "end": "The game continues until one side is totally destroyed, or has exited the table.",
+  "victory": "The Imperial force is supposed to destroy the pirate presence, not knowing how big that force is. Standard Victory Points are used. Only destroyed and crippled vessels count, escaped vessels do not count for either side."
+ },
  "code": "30101",
  "title": "Fannon's Patrol",
  "id": "wr-fannons-patrol",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 74,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-fannons-patrol.md",

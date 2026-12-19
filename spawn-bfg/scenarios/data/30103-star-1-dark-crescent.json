@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Starblade (campaign of nine linked scenarios), Scenario I, PDF page 22",
+  "victory": "The game ends when the Eldar ships exit the short table edge opposite of where they are started; giving an Eldar victory, or when the Spirit of Arina is destroyed; giving a victory to the Orks."
+ },
  "code": "30103",
  "title": "Starblade I: Dark Crescent Moon",
  "id": "star-1-dark-crescent",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 168,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-1-dark-crescent.md",

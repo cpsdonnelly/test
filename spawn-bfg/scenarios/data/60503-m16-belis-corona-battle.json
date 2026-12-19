@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "BFG Magazine 16 · PDF p.31–33",
+  "end": "The game lasts until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+  "victory": [
+   "These are determined normally for planetary assaults as described on p.76 of the rulebook.",
+   "In addition, victory points for a Ramilies class star fort count normally.",
+   "If a Ramilies class star fort is in play, the attacking player gets +1 for destroying the Star Fort or +2 if it is successfully boarded (note that only a Space Hulk can attempt to board a Ramilies class star fort).",
+   "If a Chaos Space Hulk is in play, the defending player gets +1 renown for destroying the Space Hulk or +2 renown for winning a boarding action against it, including if it loses in a boarding action against a Ramilies class star fort."
+  ]
+ },
   "code": "60503",
   "title": "Battle 4: Belis Corona",
   "id": "m16-belis-corona-battle",
-  "approved": false,
+  "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
   "reviewOnly": true,
   "sheet": 129,
   "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-belis-corona-battle.md",

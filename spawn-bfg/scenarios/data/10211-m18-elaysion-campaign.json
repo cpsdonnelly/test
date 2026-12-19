@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 18 · PDF p.5 · Nate Montes",
+  "victory": "Not stated in the source",
+  "ruling": "choose a chapter at muster using child battle map, limits, roles and rules instead of generic fleet battle."
+ },
  "code": "10211",
  "title": "The Elaysion Crusade (campaign frame)",
  "id": "m18-elaysion-campaign",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 211,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-campaign.md",

@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 15",
+  "end": "All games go 8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "victory": [
+   "Primary Objective: Retrieve more salvage than the opponent. Markers retrieved by Transports are worth triple the value on the Markers. Markers retrieved by Cruisers and Battleships are worth double the value. Markers retrieved by Escorts are worth the value on the marker.",
+   "Secondary Objective: Standard Victory Points. A Victory Point margin of less than 150 VPs is considered a Draw.",
+   "Victory Points Outcomes: Win 7 points. Draw 4 points. Loss 1 point."
+  ]
+ },
  "code": "90046",
  "title": "B6 Retrieve the Salvage",
  "id": "tp-b6-retrieve-salvage",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 20,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b6-retrieve-salvage.md",

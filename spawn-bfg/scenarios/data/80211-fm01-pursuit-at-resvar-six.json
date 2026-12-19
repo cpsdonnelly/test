@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Fanatic Magazine 1 · PDF p.1–2 · Nate Montes",
+  "end": "The game ends when all Demiurg vessels in play leave the opposite short table edge or are destroyed.",
+  "victory": [
+   "Victory Points can be tallied normally for crippled and destroyed ships to determine the winner in addition to the following modifiers:",
+   "Defender's Major Victory (+2 renown): The Tau fleet not only manages to safely escort the Demiurg vessels out of harm's way (even if crippled), but every enemy capital ship that approached within 30cm of the Demiurg vessel, or any Nicassar Dhows, was completely destroyed to prevent the Imperium from discovering the extent of the Tau's relationship with other races.",
+   "If Bastion class cruisers are used for this scenario, either both must survive in any condition or the one remaining survivor must not be crippled to count this bonus.",
+   "Attacker's Victory (+1 renown): The Imperial task force manages to completely destroy the Demiurg vessels before they make good their escape regardless of the losses sustained, straining the Tau's delicate alliance and temporarily cutting off their access to advanced technology.",
+   "Attacker's Major Victory (+2 renown): Not only was the Demiurg vessel completely destroyed, but at least one capital ship that approached within 30cm of either a Demiurg or Nicassar vessel managed to escape by moving off the closest table edge."
+  ]
+ },
  "code": "80211",
  "title": "Scenario Three: Pursuit at Resvar Six",
  "id": "fm01-pursuit-at-resvar-six",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 90,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-pursuit-at-resvar-six.md",

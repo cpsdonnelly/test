@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 14 · PDF p.29–33 · James Parry & Friends",
+  "end": "The game lasts until the victory conditions have been fulfilled or until one fleet disengages or is destroyed.",
+  "victory": "At the end of each End Phase, compare the assault point scores of the two players. If one player's Assault Point score is eight points or more above the other player's score, then they have won."
+ },
  "code": "60101",
  "title": "Cerberus Scenario 4: Apotheosis",
  "id": "m14-cerberus-4-apotheosis",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 134,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-4-apotheosis.md",

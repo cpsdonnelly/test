@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 32 · PDF pp. 10-11 · Dan Lee",
+  "end": "The game lasts until one fleet is fully disengaged or totally destroyed.",
+  "victory": "Both fleets score victory points as normal. To win, a player must get more than 10% of the game size in points than their opponent. E.g. in a 1500 point engagement, you must score over 150 points more than your opponent to win."
+ },
  "code": "10002",
  "title": "Fleet Engagement Variant",
  "id": "wr-fleet-engagement-variant",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 191,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-fleet-engagement-variant.md",

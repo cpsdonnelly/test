@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Warp Rift 19 · PDF pp. 29-30 · CELS [Anargo Sector Project]",
+  "end": "The battle continues until either fleet has disengaged or been destroyed.",
+  "victory": [
+   "Naturally, the success or failure of the convoy depends on how many transports survive the attack. Calculate the percentage of surviving transports based on transport capacity points. Crippled transports count as having lost half their cargo (i.e. transport capacity points), rounding down.",
+   "0% survival - The entire convoy has been annihilated.",
+   "30% survival - Most of the convoy is destroyed, but the Imperial fleet is able to drive away the attackers. The attackers are victorious, though perhaps not to the extent that they had hoped.",
+   "60% survival - While some ships have been lost or significantly damaged, the Imperial escorts are able to avoid disaster and defend their vulnerable transports. The convoy will reach its destination with most of its supplies intact.",
+   "90% survival - The convoy is virtually unscathed. The attackers have suffered a critical defeat."
+  ]
+ },
  "code": "40206",
  "title": "Convoy Battle",
  "id": "wr-convoy-battle",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 62,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-convoy-battle.md",

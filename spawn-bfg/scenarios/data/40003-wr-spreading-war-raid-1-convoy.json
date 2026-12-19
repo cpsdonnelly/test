@@ -1,8 +1,15 @@
 {
+ "info": {
+  "source": "Warp Rift 28 · PDF p. 23 · Reg Steiner",
+  "victory": [
+   "Each scenario is purposefully \"unbalanced\" in points; players are advised to play each scenario twice, as attacker and defender, and compare scores.",
+   "The Ork mission is to attack and destroy all cargo ships. Imperial player gets double victory points for each cargo ship to leave the opposite game table edge. Each cargo ship has a value of 35 points. Normal victory points for destroying enemy warships of both sides."
+  ]
+ },
  "code": "40003",
  "title": "Raid First Scenario: Ork raiders vs Imperial convoy",
  "id": "wr-spreading-war-raid-1-convoy",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 165,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-1-convoy.md",

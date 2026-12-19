@@ -1,8 +1,21 @@
 {
+ "info": {
+  "source": "BFG Magazine 14 · PDF p.9",
+  "end": [
+   "The battle continues until one fleet is destroyed or disengages, or the Imperial fleet exits from the far short table edge.",
+   "Running Battles",
+   "In this variation of The Gauntlet, the game lasts for ten turns."
+  ],
+  "victory": [
+   "The Imperial player must exit at least three Transport ships from the opposite short table edge to the one he started on to claim a victory. Any less is considered to be an Ork victory.",
+   "Running Battles",
+   "If the Imperial player still has at least three Transports on the table by this time, he may claim victory."
+  ]
+ },
  "code": "40002",
  "title": "The Gauntlet",
  "id": "m14-gauntlet",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 196,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-gauntlet.md",

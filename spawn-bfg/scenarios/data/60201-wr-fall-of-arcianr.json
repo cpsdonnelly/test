@@ -1,8 +1,20 @@
 {
+ "info": {
+  "source": "Warp Rift 20 · PDF pp. 25-26 · Ehlijen",
+  "end": "The game lasts until the Tau player has achieved two objectives or cannot achieve any more for any reason. The Tau player may not withdraw any ship unless the Aspiration has been crippled.",
+  "victory": [
+   "Any ground defence still present at the end of the game contributes one assault point for the Tau player.",
+   "The Tau player must achieve two objectives in order to win. If he achieves only one, it is a draw, otherwise he loses.",
+   "The objectives are:",
+   "Do not lose a single Tau capital ship until all Tyranid ships are destroyed or disengaged. If Forces 1 and 2 are destroyed before Force 3 arrives, count this objective as completed until it arrives.",
+   "Deliver at least 10 assault points to the planet (ground bases only count once the game has ended through other means)",
+   "Do not let a single Tyranid capital ship from Forces 1 and 2 escape."
+  ]
+ },
  "code": "60201",
  "title": "Fall of Ar'Cianr",
  "id": "wr-fall-of-arcianr",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 72,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-fall-of-arcianr.md",

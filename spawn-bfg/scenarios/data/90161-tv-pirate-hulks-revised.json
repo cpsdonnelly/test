@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed page 259 (PDF page 260), Scenario One Hundred and Sixty-Four · Warp Rift #28 · S.A.N.G.",
+  "end": "The game continues for eight turns, or until one fleet disengages.",
+  "victory": [
+   "The main aim for both sides is to destroy the opposing hulk.",
+   "You can also try taking the enemy hulk by boarding actions, adding assault boat counters and modifying hit and run attacks into some kind of boarding action."
+  ]
+ },
  "code": "90161",
  "title": "Pirate Hulks (Tactica Voidis version, untitled in Tactica)",
  "id": "tv-pirate-hulks-revised",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 204,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-pirate-hulks-revised.md",

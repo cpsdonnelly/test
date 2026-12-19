@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Gehenna Special Scenario, PDF page 42 (printed page 40)",
+  "victory": [
+   "The Attacker must make a hit-and-run attack on the Governor's palace (0 hits, no shields, 2 turrets, cannot be destroyed) to win.",
+   "This attack is successful on a D6 roll of a 4+ (the Governor is well guarded).",
+   "If the Governor is alive at the end of turn 6, or the attacking fleet is destroyed or has disengaged, the Defender wins."
+  ]
+ },
  "code": "80521",
  "title": "Death of the Governor",
  "id": "nem-death-governor",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 158,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-death-governor.md",

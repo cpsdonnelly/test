@@ -1,8 +1,22 @@
 {
+ "info": {
+  "source": "Battlefleet Gothic 2002 Annual, printed pages 68-69 (PDF pages 70-71) · Andy Chambers, Pavel Stafa, Michael Powers “Commodore Otto”",
+  "victory": [
+   "Transports Exiting | Result",
+   "75% or more | Eldar Convoy Win",
+   "66% - 74% | Eldar Convoy Marginal Win",
+   "50% - 65% | Attacker's Marginal Win",
+   "up to 49% | Attacker's Win",
+   "An armed freighter reduces its cargo capacity to carry bigger guns and reactors; it therefore counts as only half a freighter in scenarios that involve them.",
+   "Round fractions down at the end of the game; therefore, if only one armed freighter and nothing else escapes a Convoy scenario, you lose.",
+   "Escort carriers do not count as freighters for victory conditions.",
+   "Q-ships do not count as freighters for victory conditions."
+  ]
+ },
  "code": "40111",
  "title": "Convoy Run Variants (with Eldar rules and variant convoy ships)",
  "id": "ann-convoy-variants",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 207,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-convoy-variants.md",

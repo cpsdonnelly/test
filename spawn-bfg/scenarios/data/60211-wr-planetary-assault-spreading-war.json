@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Warp Rift 29 · PDF pp. 21-22 · Reg Steiner",
+  "victory": [
+   "The Renegade objective is escape. Double victory points are earned for each rebel warship to escape off the table, using any table edge to escape.",
+   "Not only is the Renegade fleet to be destroyed, but where possible, enemy warships are to be captured.",
+   "Once again, to trade off which player is the attacker, and defender, and then compare points scored - is the preferred means of scorekeeping."
+  ]
+ },
  "code": "60211",
  "title": "Planetary Assault (Third Scenario of the Black Star Express set)",
  "id": "wr-planetary-assault-spreading-war",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 85,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-planetary-assault-spreading-war.md",

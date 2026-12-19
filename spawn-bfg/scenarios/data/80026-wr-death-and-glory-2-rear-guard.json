@@ -1,8 +1,15 @@
 {
+ "info": {
+  "source": "Warp Rift 28 · PDF p. 27 · Reg Steiner",
+  "victory": [
+   "The Renegade mission is to force all Imperial ships to retreat from the game, off any table edge. The Imperial Mission is to force all Renegade ships to retreat from the game, off any table edge.",
+   "Normal victory points are awarded for destroyed vessels. Any ship that retreats from the battle, by escaping off the table, with less than 50% damage - awards full victory points to the opponent. Ships that escape off the table with 50% or more damage - award no victory points to the opponent!"
+  ]
+ },
  "code": "80026",
  "title": "Death and Glory 2: Rear Guard Action",
  "id": "wr-death-and-glory-2-rear-guard",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 65,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-death-and-glory-2-rear-guard.md",

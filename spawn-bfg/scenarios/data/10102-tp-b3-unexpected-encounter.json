@@ -1,8 +1,29 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 12",
+  "end": "The game will last 8 full turns or 2 hours, whichever comes up first. Each player rolls 1d6, highest chooses whether to go first or second. If at the end of the second player's current turn there is not enough time to finish a full turn, do not start a new game turn.",
+  "victory": [
+   "Primary Objective (Victory Points): Score Victory Points as normal.",
+   "Secondary Objective: Each player rolls a d6 at the start of the game before deployment and consults the table below:",
+   "1-2 Headhunters",
+   "Take, cripple or destroy the enemy flagship.",
+   "Full: Destroy the enemy flagship.",
+   "Partial: Cripple or force the enemy flagship to disengage.",
+   "For the purposes of this sub mission, any Tyranid Hive Ship counts as a flagship. Necron fleets with a Sepulcher count the Sepulcher carrying ship as the flagship. Otherwise causing -4 LD worth of damage through critical hits is a full success and -2 LD of damage is a partial success.",
+   "3-4 Navigate the Warp Rift",
+   "Full: Successfully have a ship/squadron navigate the rift.",
+   "Partial: Lose a ship/squadron attempting to navigate the rift.",
+   "5-6 Protect the Flag",
+   "Your Admiral is vital to the running of the battle in this sector. Keep him alive at all costs.",
+   "Full: Your flagship survives the battle uncrippled.",
+   "Partial: Your flagship was crippled or forced to disengage.",
+   "Failure: Your flagship was destroyed or suffered a Bridge Smashed critical."
+  ]
+ },
  "code": "10102",
  "title": "B3 An Unexpected Encounter",
  "id": "tp-b3-unexpected-encounter",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 199,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md",

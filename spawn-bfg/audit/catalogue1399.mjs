@@ -1,0 +1,5 @@
+import {loadGame} from './loadgame.mjs'
+import fs from 'node:fs';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url'
+const a=await loadGame(['sheets1399','SCENS']);const dir=fs.mkdtempSync('/tmp/cat-');const src=fs.readFileSync('online.js','utf8').replace(/^import .*?chronicle.*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${pathToFileURL(process.cwd()+'/').href}`)
+fs.writeFileSync(dir+'/a.mjs',src+`\nexport function check(h,mode){sync1399(h,mode);return deck1399.map(c=>{format1270=c.id;let v=current1278();format1270=-1;pick1391({online:v});if(format1270!==c.id||c.id>=20&&scenario391(v)!==c.name)throw Error(c.k);if(c.id>=20){let s=Array.from({length:18},(_,i)=>({team:i%2,x:i/10,z:i%2?3:-3,yaw:0}));deploy1399(s,c);if(s.some(p=>!(Math.abs(p.x)<6&&Math.abs(p.z)<4)))throw Error(c.k)}return c.id})}`)
+const m=await import(dir+'/a.mjs');for(const mode of [false,true]){const ids=m.check(a,mode);assert.equal(new Set(ids).size,ids.length);if(!mode)assert.equal(ids.length,Object.keys(a.SCENS).length);console.log(mode?'Build':'Public filter',ids.length,'unique picks, join and placement')};fs.rmSync(dir,{recursive:true})

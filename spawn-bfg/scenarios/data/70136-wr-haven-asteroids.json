@@ -1,8 +1,15 @@
 {
+ "info": {
+  "source": "Warp Rift 16 · PDF p. 48",
+  "victory": [
+   "The game objective is for the hunters to search each field with the searching of all six fields revealing the Haven. The Eldar player wins big time if he can prevent this!",
+   "The game ends when the Eldar withdraw conceding a minor victory to the searcher"
+  ]
+ },
  "code": "70136",
  "title": "The Asteroids (Eldar Haven, scenario one)",
  "id": "wr-haven-asteroids",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 177,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven-asteroids.md",

@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Tournament Scenario, PDF page 54 (printed page 52)",
+  "end": "The game lasts 8 turns or until there are no ships from one side left on the battlefield.",
+  "victory": "Both fleets score victory points as normal, and the fleet with the highest victory points total at the end of the battle wins."
+ },
  "code": "10261",
  "title": "Recon in Force",
  "id": "nem-recon-force",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 43,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-recon-force.md",

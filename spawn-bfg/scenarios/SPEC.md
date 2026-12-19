@@ -62,3 +62,7 @@ text (the checker reports no unstated distance that isn't grey); it plays 20 ben
 Normal with no error and exactly 50%; and the record's `code` is added to `scenfam.js`.
 
 No scenario goes live to players until thepangaean approves it (the queue's `approved` flag).
+
+### Source card
+
+`info.source` is a citation, not the book filter label. `info.end` and `info.victory` are printed wording (string or array of consecutive lines), not a restatement of `sourceRules`. Omit end for no separate clause. If the original has no victory condition, use “Not stated in the source” for victory and put the existing decision in `info.ruling` verbatim, never in the quote. Do not fill undocumented gaps. `node scenarios/referenceIndex.mjs` projects the records into sheetInfo.js; `--check` guards against drift. The two readers use the same key, even though an adaptation may not implement the printed victory rule. XR quotes use the identical structure in xrInfo.js.

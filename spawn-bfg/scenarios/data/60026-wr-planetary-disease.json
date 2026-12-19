@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Warp Rift 49 · PDF p. 38 · Si (Grotesque Misalignment)",
+  "end": "The game must last no more than 2 and a half hours",
+  "victory": [
+   "For every ship that goes into low orbit (see BFG rulebook) from the attacker's side gain 20 victory points immediately. For every turn the ship is in low orbit without going mad gain a further 20 victory points.",
+   "The defender gains 20 victory points for every ship which caused damage to an enemy vessel whilst in low orbit in a turn. They also gain 20 victory points for every enemy vessel which did not go into low orbit at any point during the game.",
+   "The winner is the player who collected the most scenario specific victory points.",
+   "Other victory points are collected as standard, as such it is possible the loser of the game secures more victory points overall."
+  ]
+ },
  "code": "60026",
  "title": "Planetary Disease",
  "id": "wr-planetary-disease",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 37,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-planetary-disease.md",

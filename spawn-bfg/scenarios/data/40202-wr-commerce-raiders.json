@@ -1,8 +1,21 @@
 {
+ "info": {
+  "source": "Warp Rift issue 38 · PDF pp. 29-31 · Italianmoose",
+  "end": "The game lasts until all the transports move through the escape corridor, are destroyed, or the attackers are destroyed or driven off.",
+  "victory": [
+   "Each transport destroyed by the attacker is worth 100 victory points (plus any points spent upgrading the transport).",
+   "Each transport which moves off through the escape corridor is worth the same amount to the defender.",
+   "The defender additionally receives victory points from disengaged, damaged, or destroyed attacking ships as normal.",
+   "If the attacker is destroyed or driven off any transports remaining on the table are counted for the defender.",
+   "Reminder: the attacker only gains victory points from destroying transport vessels, not from destroying the escorting vessels!",
+   "Vessels capable of carrying cargo in the defending fleet selected as part of the main fleet list (for example Rogue Trader transports) do not count as transports for the purpose of victory points, only as normal members of the defending fleet.",
+   "If any units are not deployed by the time the game ends, they count as disengaged for the purposes of victory points."
+  ]
+ },
  "code": "40202",
  "title": "Commerce Raiders",
  "id": "wr-commerce-raiders",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 184,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/commerce-raiders.md",

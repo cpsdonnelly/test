@@ -1,8 +1,22 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 20",
+  "end": "The game lasts until a fleet has been destroyed or disengaged. The game also ends when all transports moved of the table edge.",
+  "victory": [
+   "Tau: As Ry'zon takes on the convoy he discovers that there are no weapons on board the freighters but only civilians on the move.",
+   "When Ry'zon gets into weapon range (45cm) of the freighters the Tau player gets the following objective:",
+   "Protect the freighters and take them as hostages. To do so he must eliminate all enemy forces before any freighter leaves the area.",
+   "Imperial Navy: Escape with as many as possible freighters from the long table edge.",
+   "5-6 transports escaped = Major Imperial Victory",
+   "3-4 transports escaped = Draw",
+   "1-2 transports escaped = Major Tau Victory"
+  ]
+ },
  "code": "40011",
  "title": "Light and Darkness",
  "id": "dd-light-and-darkness",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 80,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-light-and-darkness.md",

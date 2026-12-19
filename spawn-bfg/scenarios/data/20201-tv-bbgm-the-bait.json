@@ -1,8 +1,14 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed page 82 (PDF page 83), Scenario Forty-Nine · BFG BBGM · BBGM team",
+  "end": "The Game continues until one Fleet is Destroyed or Disengages but not more than 8 turns.",
+  "victory": "Standard Victory Points are earned for Ships Crippled or Destroyed."
+ },
  "code": "20201",
  "title": "The Bait (BBGM version)",
  "id": "tv-bbgm-the-bait",
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 195,
  "source": "Tactica Voidis, printed p.82 (PDF p.83), scenario 49",

@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Storm (White Dwarf Presents), part 1, PDF pages 14-16 (printed pages 12-14) · Gav Thorpe",
+  "end": "The battle continues until one fleet disengages or is destroyed.",
+  "victory": "Use the normal victory points and sub-plot special rules to determine the winner."
+ },
  "code": "70206",
  "title": "The Battle of Callavell",
  "id": "ws-callavell",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 100,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-callavell.md",

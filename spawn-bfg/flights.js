@@ -1,7 +1,7 @@
 // XR §§23-26. Types describe attack role; fighter behaviour depends also on carrier.
 export function intercepts(k,s){return k==='F'||k==='G'||k==='O'||(s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!=='va480')||s?.faction==='tyranids'}
-export function flySpeed(k,s){return (s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!=='va480')?(s.wings?30:20):s?.faction==='tyranids'?15:k==='F'&&s?.faction==='tau'?25:k==='O'?25:k==='T'||k==='B'||k==='G'?20:30}
-export const hawk=s=>!!s?.storm270||s?.hawk34||s?.faction==='marines'&&s?.cls!=='va480';
+import {craftSpeed,isHawkCarrier} from './rules.js'
+export const flySpeed=craftSpeed, hawk=isHawkCarrier
 export const flightRank=(k,s)=>!intercepts(k,s)?2:k==='F'&&!hawk(s)?0:1;
 export const mms=(k,s)=>k==='F'&&(s?.faction==='eldar'||s?.shadow5||s?.faction==='darkeldar');
 // A second hostile wave renews the MMS save, not the marker's movement.
@@ -46,4 +46,16 @@ export function sortie(sq,cap,needs,tv,armor,eldar){
     }
     score+=p[j]*(n*(7-armor)/6+boats*.55);
   }return score;
+}
+
+// Distant Darkness, chapter command rules. Contact and timing provisional.
+export function cadreJoin(leader,a,b,contact){
+ if(!leader||leader.hunter1389!=='T'||leader.dead||leader.off||leader.gone||leader.commandLost79||leader.bridge||a===b)return false
+ if(Math.hypot(a.x-b.x,a.z-b.z)>contact+1e-6||!!a.low!==!!b.low)return false
+ const others=new Set()
+ for(const w of [a,b]){
+  if(w.team!==leader.team||w.cap||w.goal?.cap||w.release||w.orders?.length||!w.sq.length||w.parts.length!==w.sq.length||w.drop1044||w.patrol991)return false
+  for(const p of w.parts){const src=p.carrier18||w.from;if(!src||src.team!==leader.team||src.faction!=='tau')return false;if(src!==leader)others.add(src)}
+ }
+ return others.size<=3
 }

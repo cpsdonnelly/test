@@ -1,8 +1,22 @@
 {
+ "info": {
+  "source": "Fanatic Online 27 · PDF p.1–2 · Reinout Hubbers",
+  "end": "The game lasts 10 turns or until one of the victory conditions is met.",
+  "victory": [
+   "The Chaos player wins automatically if the Legatus Stygies is destroyed completely.",
+   "The Imperial player automatically wins if he can dock his flagship by moving the Legatus Stygies into base contact with the space station and declaring it in high orbit.",
+   "Then, it must survive a single turn to win.",
+   "The ship is saved, even if the space station is out of action.",
+   "If after 10 turns no such conditions have been met, end the game and calculate Victory Points as normal.",
+   "The Imperial player can score extra by destroying the Foe-Reaper which grants 125% of its normal Victory Points in light of its fearsome reputation (only if it is destroyed).",
+   "The Chaos player, when calculating Victory Points counts the Legatus Stygies as 50% of its value if he managed to cripple but not destroy it.",
+   "Note that holding the field counts for nothing in this battle; hulks are unimportant, destruction is all that matters!"
+  ]
+ },
  "code": "20101",
  "title": "Surprise at Lachlon II",
  "id": "fo27-surprise-at-lachlon-ii",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 98,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo27-surprise-at-lachlon-ii.md",

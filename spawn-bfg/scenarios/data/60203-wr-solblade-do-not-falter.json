@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Warp Rift 42 · PDF p. 11",
+  "end": "The game continues until either the Tyranid fleet has been destroyed or the Solblade plus defences have been destroyed. The maximum number of turns is 8.",
+  "victory": [
+   "The Solblade player should last as long as possible. For each 100 points of Tyranids reaching the planet a planetary assault point is scored. Check the table to see the effect:",
+   "If the Tyranid player scores 0-7 points the Solblades have done enough, and the evacuation is a success.",
+   "If the Tyranid player scores 8-14 points the battle on the planet will be long and heavy and only a part of the evacuation was a success.",
+   "If the Tyranid player scores 15-20 points the planet is overrun and the Solblades utterly failed."
+  ]
+ },
  "code": "60203",
  "title": "Do not falter! (Solblades, scenario six)",
  "id": "wr-solblade-do-not-falter",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 159,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-do-not-falter.md",

@@ -19,6 +19,7 @@ const fits={
  desecrator:["T", "LLBB", "M", 325, 0.45],
  desolator:['T','LLLL','M',320,.47], despoiler:['B','MMBB','L',355,.39],
  repulsive:['T','MMM','L',20,.435],styx:['M','BBB','L',288,.35],
+ hellfire:['M','ML','L',5,.422],
  hades:['L','MM','L',352,.395],acheron:['M','LL','L',310,.49],
  devastation:['M','LB','',275,.415],carnage:['M','RM','',15,.365],
  inferno:['M','LM','',35,.38],murder:['L','MM','',327,.445],slaughter:['M','ML','',352,.49],
@@ -69,9 +70,17 @@ export function ruin249(m,lod,key){build(m,g=>{
    }else if(type==='L'){
     box(violet,s*.262,-.024,z,.163,.269,pitch*.83,.025)
     box(shell,s*.251,.124,z,.168,.069,pitch*.79,.014);box(gold,s*.266,.16,z,.113,.009,.033)
+    if(kind==='hellfire'){
+     for(const y of [-.082,.033]){
+      rod(gold,[s*.317,y,z],[s*.376,y,z],.052,.046,10)
+      rod(iron,[s*.374,y,z],[s*.49,y,z],.035,.023,10)
+      glow(()=>rod(pink,[s*.489,y,z],[s*.495,y,z],.016))
+     }
+    }else{
     rod(gold,[s*.317,-.026,z],[s*.376,-.026,z],.078,.069,10)
     rod(iron,[s*.374,-.026,z],[s*.49,-.026,z],.052,.034,10)
     glow(()=>rod(pink,[s*.489,-.026,z],[s*.495,-.026,z],.025))
+    }
    }else{
     const n=type==='m'?5:banks.length>=3?2:4
     box(iron,s*.239,-.045,z,.111,.252,pitch*.971,.012)
@@ -133,7 +142,7 @@ export function ruin249(m,lod,key){build(m,g=>{
  }
  if(small||prow==='M'||pk)turret(small?-.139:-.276,small?.173:.134,true)
  if(top){
-  for(let j=0;j<2;j++){
+  for(let j=0;j<(kind==='hellfire'?1:2);j++){
    const z=-.095+j*.192,y=.223+j*.106
    box(iron,0,(.155+y)/2,z,.21,y-.155,.194,.011);turret(z,y,top==='M')
   }

@@ -1,8 +1,15 @@
 {
+ "info": {
+  "source": "Warp Rift 29 · PDF p. 27 · Reg Steiner",
+  "victory": [
+   "Scoring the scenarios: All the planetary installations and ships have victory points equal to points cost.",
+   "If the Orks fail to destroy any planetary installations, or orbital platforms, then the Imperial player receives a bonus equal to the points cost of the installation, in addition to any points earned for destroying and crippling enemy ships."
+  ]
+ },
  "code": "50101",
  "title": "Ork Twin Raids Two",
  "id": "wr-ork-twin-raids-2",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 82,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-2.md",

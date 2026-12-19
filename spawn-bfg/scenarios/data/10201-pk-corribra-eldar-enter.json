@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Planet Killer 1 (Fanatic Press), Invasion of Phillipa II, PDF page 43 (printed page 41) · Matt Sprange",
+  "victory": "If Chaos win, there is no change to the campaign. If the Eldar win, the Chaos player will lose 200 points from his force in Escalation."
+ },
  "code": "10201",
  "title": "The Eldar Enter the War",
  "id": "pk-corribra-eldar-enter",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 180,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-eldar-enter.md",

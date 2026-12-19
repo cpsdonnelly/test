@@ -1,8 +1,23 @@
 {
+ "info": {
+  "source": "Warp Rift issue 43 · PDF pp. 57-58",
+  "end": [
+   "When one fleet is destroyed or has completely disengaged, the other fleet gets D3 turns to try and score Event Horizon points. At the end of those turns the Event Horizon will fall back into the warp.",
+   "The game continues until the Event Horizon is removed.",
+   "Warp bound: When the Event Horizon is reduced to 2 hit points, it will start to slip back into the warp.",
+   "Roll a D6 in each end phase: on a 4+ it is removed from the table as it is pulled back into the warp."
+  ],
+  "victory": [
+   "The player who scored the most Event Horizon points will win this scenario. Furthermore, you calculate the usual victory point to determine the winner in case the Event Horizon points are tied.",
+   "Both fleets must try to board the Event Horizon and learn of long-lost knowledge. If a ship comes into base contact with this vessel, make a leadership test on 3D6 and discard the lowest dice.",
+   "If multiple ships of the same fleet participate in the same boarding action, lower the highest dice with 1 per extra ship. If a ship is boarding and the opponent moves into the boarding action, the highest dice is upped with a value of 1 per opposing ship.",
+   "Each time a player succeeds in this action, that player gains an Event Horizon point."
+  ]
+ },
  "code": "90173",
  "title": "The Eisner Incident (Event Horizon)",
  "id": "wr-eisner-incident",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 53,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/the-eisner-incident.md",

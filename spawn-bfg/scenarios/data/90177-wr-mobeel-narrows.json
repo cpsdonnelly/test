@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Warp Rift 5 · PDF pp. 26-30 · Gaunts Ghost",
+  "victory": [
+   "Chaos objective",
+   "Destroy all 4 Imperial cruisers.",
+   "Imperial objective",
+   "Either Destroy both Forts Or Destroy a Chaos capital ship and 1 Fort and be able to trace an unbroken line between three imperial capital ships (light cruiser or above) without a chaos vessel 10cm either side of that line from either end of the board through the Mobeel narrows.",
+   "The first player to reach their objectives wins."
+  ]
+ },
  "code": "90177",
  "title": "Forcing the Mobeel Narrows",
  "id": "wr-mobeel-narrows",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 75,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-mobeel-narrows.md",

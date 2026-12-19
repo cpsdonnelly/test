@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "BFG Magazine 19 · PDF p.14–15",
+  "end": "The game lasts until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+  "victory": [
+   "These are determined normally for planetary assaults as described on p.76 of the rulebook.",
+   "In addition, the defending player gets 150 victory points for every transport Merchant that successfully disengages (75 if crippled), to account for the value of the vessel itself as well as the valuable cargo and personnel it carries."
+  ]
+ },
  "code": "60005",
  "title": "Scenario Two: Evacuation of Sy'Lklell",
  "id": "m19-evacuation-sylkell",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 91,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m19-evacuation-sylkell.md",

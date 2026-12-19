@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Warp Rift 13 · PDF pp. 38-39 · Dex 'Admiral D'Artagnan' Sy",
+  "end": "The game lasts for eight turns.",
+  "victory": [
+   "The Space Wolf player automatically wins if he can move the captured cruiser off the table edge opposite his deployment zone.",
+   "Otherwise, the side with the most Victory Points wins.",
+   "Both players score victory points for destroying or crippling enemy ships as normal.",
+   "The captured cruiser must not be destroyed.",
+   "Destruction of the captured cruiser will result in the awarding of Victory Points equal to double its value to the player whose fleet did not destroy it."
+  ]
+ },
  "code": "70126",
  "title": "Space Wolf Scenario II: Hunter Hunted",
  "id": "wr-space-wolf-hunter-hunted",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 96,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-space-wolf-hunter-hunted.md",

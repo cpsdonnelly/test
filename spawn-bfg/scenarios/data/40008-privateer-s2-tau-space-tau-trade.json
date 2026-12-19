@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Fanatic Magazine 7 · PDF p.5 · Matt Keefe",
+  "end": "The game lasts until the last defending ship has left the table or is destroyed.",
+  "victory": [
+   "The defenders are desperately trying to escape, but being so far in system makes it impossible for them to enter warp, and hence they may not disengage.",
+   "They must instead race away from the sunward edge and get far enough outsystem to jump to warp.",
+   "The defender receives Victory Points equal to the cost of any of his ships which leave via the short table edge opposite the sunwards edge.",
+   "The attacking fleet receives Victory Points equal to the total points cost of any defending ships destroyed.",
+   "No other Victory Points are awarded and the player with the highest Victory Points total at the end of the game is the winner."
+  ]
+ },
  "code": "40008",
  "title": "Privateer Scenario II: Tau Space, Tau Trade",
  "id": "privateer-s2-tau-space-tau-trade",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 41,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s2-tau-space-tau-trade.md",

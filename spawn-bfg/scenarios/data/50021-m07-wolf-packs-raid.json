@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 7 · PDF p.21–22 · James Snee and Frank Court",
+  "victory": "Not stated in the source",
+  "ruling": "Pirate attacker (including runner in 1), map/turns/AI from actual local parent, 2 Surprise, 3 XR Raiders, 4/5 Convoy, 6 XR Planetary Assault."
+ },
  "code": "50021",
  "title": "Pirate Raid scenario table (Wolf Packs)",
  "id": "m07-wolf-packs-raid",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 36,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m07-wolf-packs-raid.md",

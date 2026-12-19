@@ -1,10 +1,11 @@
+import {divisionCount,arrivalTarget,reserveSpeed,signalRules as signal} from './rules.js'
 // XR 107 · tabletop-scale distances. Manual choices for human captains.
-export async function divide71(g,{ask,isAI}){
+export async function divide71(g,{ask,isAI,random}){
  g.contacts71=[[],[]];g.roll71=[0,0];
  for(let team of [0,1]){
-  const units=g.units.filter(u=>u.team===team&&!u.orbit507),groups=Array.from({length:5},()=>[]);
-  units.forEach((u,i)=>groups[i%5].push(u));
-  if(units.length>5&&!isAI(team)&&await ask({title:'Five divisions',body:'Each contact needs a unit. Assign your units one by one or use roster order.',yes:'ASSIGN',no:'AUTO'})){
+  const units=g.units.filter(u=>u.team===team&&!u.orbit507),groups=Array.from({length:divisionCount},()=>[]);
+  units.forEach((u,i)=>groups[i%divisionCount].push(u));
+  if(units.length>divisionCount&&!isAI(team)&&await ask({title:'Five divisions',body:'Each contact needs a unit. Assign your units one by one or use roster order.',yes:'ASSIGN',no:'AUTO'})){
    groups.forEach(a=>a.length=0);
    for(const [i,u] of units.entries()){
     const choices=groups.map((a,j)=>j).filter(j=>!groups[j].length||units.length-i>groups.filter(a=>!a.length).length);
@@ -13,22 +14,22 @@ export async function divide71(g,{ask,isAI}){
     groups[choices[n]].push(u);
    }
   }
-  const start=groups.splice(Math.floor(Math.random()*5),1)[0];
+  const start=groups.splice(Math.floor(random()*divisionCount),1)[0];
   for(const u of start)u.start73=true;
   for(const group of groups){for(const u of group)u.reserve=true;g.contacts71[team].push({group})}
  }
 }
-export async function open73(g,first,{ask,isAI,layout}){
+export async function open73(g,first,{ask,isAI,layout,random}){
  let last;
  for(const team of [first,1-first]){
   const units=g.units.filter(u=>u.team===team&&u.start73),options=[];
   for(const x of [-3,3,-2,2,-1,1,0])for(const z of [0,-1,1]){
-   if(last&&dist({x,z},last)<6)continue;
+   if(last&&dist({x,z},last)<signal.exclusion)continue;
    if(!last&&Math.abs(x)!==3)continue;
    const p={x,z,x0:x-1,x1:x+1,z0:z-1,z1:z+1,yaw:team?Math.PI:0};
    if(units.every(u=>{u.zone71=p;return [[0,0],[.6,.6],[-.6,.6],[.6,-.6],[-.6,-.6]].some(([a,b])=>layout(u,[x+a,z+b]).ok)}))options.push(p);
   }
-  let p=options[Math.floor(Math.random()*options.length)];
+  let p=options[Math.floor(random()*options.length)];
   if(!p){const x=last?-last.x:team?3:-3;p={x,z:0,x0:x-1,x1:x+1,z0:-1,z1:1,yaw:team?Math.PI:0}}
   else if(!isAI(team))p=await choose73(options,'Opening contact',ask);
   for(const u of units)u.zone71=p;last=p;
@@ -37,24 +38,27 @@ export async function open73(g,first,{ask,isAI,layout}){
 async function choose73(options,title,ask){let i=0;while(options.length>1){const p=options[i],r=await ask({title:title+' · '+(i+1)+'/'+options.length,body:'From centre: '+Math.round(Math.abs(p.x)*10)+'cm '+(p.x<0?'west':'east')+' · '+Math.round(Math.abs(p.z)*10)+'cm '+(p.z<0?'north':'south'),yes:'PLACE',no:'NEXT',alt:'PREVIOUS'});if(r===true)break;i=(i+(r==='alt'?-1:1)+options.length)%options.length}return options[i]}
 function zone(edge,v,g){const w=g?.contactWidth1063||6,h=g?.contactDepth1063||4,x=[-w,w,v,v][edge],z=[v,v,-h,h][edge];return {x,z,x0:Math.max(-w,x-1),x1:Math.min(w,x+1),z0:Math.max(-h,z-1),z1:Math.min(h,z+1),yaw:[-Math.PI/2,Math.PI/2,Math.PI,0][edge]}}
 const dist=(s,p)=>Math.hypot(s.x-p.x,s.z-p.z);
-function near(g,t,p){return g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team===t&&dist(s,p)<=3)}
-export async function call71(g,t,say,{ask,isAI}){
+function near(g,t,p){return g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team===t&&dist(s,p)<=signal.support)}
+export async function call71(g,t,say,{ask,isAI,random,showContact}){
  const pool=g.contacts71[t].filter(c=>!c.p&&c.group.length);if(!pool.length)return;
- const c=pool[Math.floor(Math.random()*pool.length)],start=Math.floor(Math.random()*4);
+ const c=pool[Math.floor(random()*pool.length)],start=Math.floor(random()*4);
  for(let j=0;j<4;j++){
  const edge=(start+j)%4,w=edge<2?(g.contactDepth1063||4):(g.contactWidth1063||6),all=[];
  for(let v=-w;v<=w;v+=.5)all.push(zone(edge,v,g));
- const home=all.some(p=>near(g,t,p)),ok=all.filter(p=>(!home||near(g,t,p))&&!g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team!==t&&dist(s,p)<6));
- if(!ok.length)continue;c.p=isAI(t)?ok[Math.floor(Math.random()*ok.length)]:await choose73(ok,['West','East','North','South'][edge]+' signal',ask);c.edge=edge;
- c.tag=spawn({label:true,at:[1,c.p.x,.45,c.p.z],text:'△ CONTACT',style:`font:bold 13px Georgia;color:${t?'#ffafbc':'#98eaff'};background:#0c1027cc;padding:3px;pointer-events:none`});say('New contact · '+['west','east','north','south'][edge],'Roll to enter next turn');return;
+ const home=all.some(p=>near(g,t,p)),ok=all.filter(p=>(!home||near(g,t,p))&&!g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team!==t&&dist(s,p)<signal.exclusion));
+ if(!ok.length)continue;c.p=isAI(t)?ok[Math.floor(random()*ok.length)]:await choose73(ok,['West','East','North','South'][edge]+' signal',ask);c.edge=edge;
+ c.tag=showContact(t,c.p)
+ say('New contact · '+['west','east','north','south'][edge],'Roll to enter next turn');return;
  }
 }
 export async function enter71(g,t,a){
  if(g.roll71[t]===g.turn)return;g.roll71[t]=g.turn;
  for(const c of g.contacts71[t])if(c.p&&c.group.length){
  const swarm479=c.group.some(u=>u.ships.some(s=>s.faction==='tyranids'));
- if(!a.isAI(t)&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?2:0)+' friendly support.'+(swarm479?' +1 Tyranid shoal.':''),yes:'ROLL',no:'DEFER'}))continue;
- const v=Math.min(...c.group.flatMap(u=>u.ships.map(s=>s.speed))),need=v<=20?5:v<30?4:3,plus=(near(g,t,c.p)?2:0)+Number(swarm479),r=a.arrival426?await a.arrival426(c.group,need-plus,t):a.d6();
+ if(!a.isAI(t)&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?signal.bonus:0)+' friendly support.'+(swarm479?` +${signal.shoal} Tyranid shoal.`:''),yes:'ROLL',no:'DEFER'}))continue;
+ const v=reserveSpeed(c.group.flatMap(u=>u.ships)),need=arrivalTarget(v)
+ const plus=(near(g,t,c.p)?signal.bonus:0)+(swarm479?signal.shoal:0)
+ const r=a.arrival426?await a.arrival426(c.group,need-plus,t):a.d6();
  a.say('Contact · '+r+(plus?' +'+plus:'')+' vs '+need+'+',r+plus>=need?'Moving in':'Standing by');if(r+plus<need||c.blocked71){
   const blocked=!!c.blocked71;c.blocked71=false;const edge=c.edge,axis=edge<2?'z':'x',limit=edge<2?(g.contactDepth1063||4):(g.contactWidth1063||6),at=c.p[axis];
   const candidates=[at,Math.max(-limit,at-v/10),Math.min(limit,at+v/10)].map(n=>zone(edge,n,g));
@@ -63,11 +67,11 @@ export async function enter71(g,t,a){
    const value=q=>Math.min(12,...g.ships.filter(s=>!s.off&&!s.dead&&!s.disengaged&&s.team!==t).map(s=>dist(s,q)))+(near(g,t,q)?5:0);
    for(const q of candidates)if(value(q)>value(p))p=q;
   }else{
-   const r=await a.ask({title:'Contact · '+['west','east','north','south'][edge]+' edge',body:'Arrival failed. Slide up to '+v+'cm along the edge. Friendly ships within 30cm give +2 next roll.',yes:edge<2?'NORTH':'WEST',no:'STAY',alt:edge<2?'SOUTH':'EAST'});
+   const r=await a.ask({title:'Contact · '+['west','east','north','south'][edge]+' edge',body:'Arrival failed. Slide up to '+v+`cm along the edge. Friendly ships within ${signal.support*10}cm give +${signal.bonus} next roll.`,yes:edge<2?'NORTH':'WEST',no:'STAY',alt:edge<2?'SOUTH':'EAST'});
    p=candidates[r==='alt'?2:r?1:0];
    if(p!==candidates[0]&&Math.abs(p[axis]-at)>.5){const dir=Math.sign(p[axis]-at),opts=[p];for(let d=.5;d<Math.abs(p[axis]-at);d+=.5)opts.push(zone(edge,at+dir*d,g));p=await choose73(opts,'Slide contact',a.ask)}
   }
-  c.p=p;c.tag.at.x=p.x;c.tag.at.z=p.z;if(!blocked||r+plus<need)continue;
+  c.p=p;a.moveContact(c.tag,p);if(!blocked||r+plus<need)continue;
  }
  for(const u of [...c.group]){
    u.zone71=c.p;let placed=false;const choices=[];
@@ -79,6 +83,6 @@ export async function enter71(g,t,a){
    }
    if(choices.length){const q=await choose73(choices,u.name+' · entry',a.ask);a.placeUnit(u,q.L);placed=true}
    if(placed){u.reserve=false;c.group.splice(c.group.indexOf(u),1)}}
- if(!c.group.length){destroy(c.tag);c.tag=null}else{c.blocked71=true;a.say('Entry blocked','Contact will look for a clear approach next turn')}
+ if(!c.group.length){a.clearContact(c.tag);c.tag=null}else{c.blocked71=true;a.say('Entry blocked','Contact will look for a clear approach next turn')}
  }
 }

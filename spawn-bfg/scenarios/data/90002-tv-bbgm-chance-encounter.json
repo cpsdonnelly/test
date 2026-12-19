@@ -1,9 +1,18 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed pages 78-79 (PDF pages 79-80), Scenario Forty-Six · BFG BBGM · BBGM team",
+  "end": "The Game lasts for six turns or until one Fleet Disengages or is Destroyed. For the first 3 turns Ships cannot Disengage using Leadership Tests. Any Ship that moves off the table edge in the first 3 turns counts as Destroyed.",
+  "victory": [
+   "The player who completes the most Sub-plots is the winner.",
+   "If the number of completed Sub-plots is equal then the Game is a draw.",
+   "If the Sub-plot requires to win the Game to complete it then the player may count it as completed if he scored more Victory Points than his opponent."
+  ]
+ },
  "code": "90002",
  "title": "Chance Encounter (BBGM version)",
  "id": "tv-bbgm-chance-encounter",
  "reviewOnly": true,
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "sheet": 186,
  "table": [
   180,

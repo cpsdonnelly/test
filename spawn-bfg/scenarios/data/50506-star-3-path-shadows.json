@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Starblade (campaign of nine linked scenarios), Scenario III, PDF page 24",
+  "victory": [
+   "Assault boats from the Spirit of Arina can dock with the Space Station and retrieve the informant on a 4+, which is rolled in the end phase.",
+   "Roll once for each assault boat.",
+   "When successful the Spirit of Arina must leave the battlefield giving an Eldar win."
+  ]
+ },
  "code": "50506",
  "title": "Starblade III: A Path of Shadows",
  "id": "star-3-path-shadows",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 170,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-3-path-shadows.md",

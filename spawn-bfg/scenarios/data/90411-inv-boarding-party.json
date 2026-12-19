@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Battlefleet Gothic Invasion, printed page 16 (PDF page 18)",
+  "end": "The game lasts until a fleet disengages or is destroyed, whichever comes first.",
+  "victory": "Use the standard Victory Points system found on p. 66 of the Battlefleet Gothic rulebook."
+ },
  "code": "90411",
  "title": "Boarding Party (BFG half)",
  "id": "inv-boarding-party",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 58,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-boarding-party.md",

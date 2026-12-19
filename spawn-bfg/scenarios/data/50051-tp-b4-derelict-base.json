@@ -1,8 +1,30 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 13",
+  "end": "The game will last 8 full turns or 2 hours, whichever comes up first. Each player rolls 1d6, highest chooses whether to go first or second. If at the end of the second player's current turn there is not enough time to finish a full turn, do not start a new game turn.",
+  "victory": [
+   "Primary Objective (Victory Points): Score victory points as normal. The Defense Satellites if destroyed will be worth 200 vp to the destroyer.",
+   "Secondary Objective: Each player rolls a d6 at the start of the game before deployment and consults the table below:",
+   "1-2 Revenge!!!",
+   "Randomly Select an enemy Capital Ship. This ship must be sunk at all cost.",
+   "Full: Targeted ship is destroyed.",
+   "Partial: Targeted ship is crippled.",
+   "3-4 Pyrrhic Avoidance",
+   "Your fleet must remain Operational.",
+   "Full: Have at least 50% of your capital ships not be crippled by the end of the game. These ships may have disengaged.",
+   "Partial: Have more capital ships remaining on the battlefield than your opponent at the end of the game.",
+   "5-6 Break the Line",
+   "Your mission is to get 4 \"points\" of ships off the opponent's side of the board.",
+   "These ships will not count as disengaged for the purposes of victory points.",
+   "Battleships are worth 4 points, Cruisers are worth 2 points, and Escorts are worth 1 point for every full 3 ships in the squadron that get off the board.",
+   "Full: Get 4 points off.",
+   "Partial: Get 2 points off."
+  ]
+ },
  "code": "50051",
  "title": "B4 Battle in the Derelict Base",
  "id": "tp-b4-derelict-base",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 18,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-b4-derelict-base.md",

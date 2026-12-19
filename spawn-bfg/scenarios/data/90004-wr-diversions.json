@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 34 · PDF p. 46",
+  "end": "The game lasts until Jeremiah Crowe has successfully boarded the Metis Class Light Combat Cruiser or either one of the vessels has been destroyed.",
+  "victory": "Jeremiah Crowe wins if he boards the Metis Class Light Combat Cruiser. If it is destroyed, he will salvage it, losing precious time: a draw. If he doesn't succeed: he loses!"
+ },
  "code": "90004",
  "title": "Diversions",
  "id": "wr-diversions",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 67,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-diversions.md",

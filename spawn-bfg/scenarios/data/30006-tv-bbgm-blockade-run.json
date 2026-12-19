@@ -1,8 +1,20 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed page 80 (PDF page 81), Scenario Forty-Seven · BFG BBGM · BBGM team",
+  "end": "The Game continues for eight turns, or until one Fleet is Destroyed or Disengages.",
+  "victory": [
+   "Both players score Victory Points for Destroying and Crippling Enemy Ships as normal.",
+   "In addition, the Attacker scores Victory Points equal to half of the points value of any Ships that he can move off via the blockading player's table edge.",
+   "Crippled Ships are worth a quarter of their points value if the Attacker can get them off the table.",
+   "Those Ships count as Disengaged for the Defender's Victory Points as usual.",
+   "The side with the most Victory Points wins."
+  ]
+ },
  "code": "30006",
  "title": "Blockade Run (BBGM version)",
  "id": "tv-bbgm-blockade-run",
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "source": "Tactica Voidis, printed p.80 (PDF p.81), scenario 47",
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-blockade-run.md",

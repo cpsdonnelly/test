@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Historical Scenario, PDF pages 52-53 (printed pages 50-51)",
+  "end": "The battle continues until the Fynd'yon leaves the table or is destroyed.",
+  "victory": [
+   "If the Fynd'yon leaves the table via the opposite short table edge non-crippled, the Tau player wins.",
+   "If the Fynd'yon leaves the table via opposite table edge crippled, the Eldar player achieves a marginal victory.",
+   "If the Fynd'yon is destroyed, the Eldar player achieves total victory."
+  ]
+ },
  "code": "30003",
  "title": "The Longest Travel",
  "id": "nem-longest-travel",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 109,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-longest-travel.md",

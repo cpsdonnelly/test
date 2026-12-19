@@ -1367,3 +1367,293 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 2026-12-17 · 1275 Defer solo combat panels until read; avoid repeated solo HUD clears on unchanged multiplayer menus. No change to duel score or activation rules.
 2026-12-17 · Duel result Exit returns to lobby with latest replay retained; Replay opens viewer separately.
 2026-12-17 · Owner correction: Cruiser Clash planets are terrain only. Previously normal planet control awarded spare and bonus points outside restricted fleets. No roll, budget or purchases for either seat; other scenarios unchanged. Epoch 194. Deployment 1–6, duel groups 7–0/I, choices 1–5, order 6, Enter lock, K actions.
+2026-12-17 · Neutral planets by default (shared owner ruling). No generic planet control roll or incidental support after terrain. Mission-specific defence budgets stay. Epoch 196. Touch NEXT UNIT cycles deployment; short screens show four actions per page.
+2026-12-17 · Duel: equal 1–4 cruiser counts, 185 each. Domination duel variant, my pick: clear field with one of six scaled beacon layouts, uncontested 15cm scores once per round, first to 10 or best after ten rounds or elimination. Shared format locked through restore. Not solo tournament rules.
+2026-12-17 · Fleet Battle and Domination previously Navy/Chaos only. Add editable Marine Crusade and Explorator 1000-point forces with locked commander tier and faction picker. Clash unchanged. Keep existing duel formations and shared phase resolution.
+2026-12-17 · Marine duel Thunderhawks: 20 cm, Raid → Bomb → CAP → Hold, multirole interceptions and 4+ resilience. Attack choice locked at launch with orders, not solo post-turret prompt.
+2026-12-17 · Avoid allocating solo terrain buttons on multiplayer entry; create when terrain panel first shown.
+2026-12-17 · Selector: faction → exact fleet list → matching saved/default forces, instead of starting in an arbitrary faction. Multiplayer keeps battle settings first. Marine strike cruiser meets Clash cruiser type and 185 cap.
+2026-12-17 · Owner: multiplayer selector shows all factions → matching fleets directly. List filtering optional. Unsupported branches show solo list names without allowing illegal duels.
+2026-12-17 · All solo lists represented in 1,000-point duels via fixed starters, IDs 13–29 append-only. Shared rules, not solo special rules. Clash limited to eligible cruiser selections. See audit/savi-guesses.md.
+2026-12-17 · New duel lists: curated same-cost ship swaps where legal, chosen before joining; record variant in existing fit byte. No full editor or solo ability parity yet.
+2026-12-17 · Additional approved-by-muster 1000-point roster variants are selectable under Change ships, using full formations where individual exchanges cannot preserve cost.
+2026-12-17 · Compare swap against active roster, save a new local copy, reopen in the duel editor. Existing copies unchanged.
+2026-12-17 · Owner requested editable fleet names. Name & Save makes a new named device copy; Rename fleet only updates a selected custom copy. Names stay local.
+2026-12-17 · Owner: reserve Battlefleet for large formations; Gothic starter Task Force Agripinaa, former Wrath of Mars now Task Force Port Maw (my Navy pick). All 19 formerly starred editor presets are ordinary defaults. Identical duel starters share editor names and rows, with both edit routes. Player names untouched.
+2026-12-17 · Owner naming choice: Task Force Port Maw → Port Maw Garrison Fleet. Task Force Agripinaa unchanged.
+2026-12-17 · Owner correction: Port Maw Garrison Fleet → Port Maw Garrison because it is not a full fleet.
+2026-12-17 · unify identical Dynasty and Raider defaults under The Shrouded Court and Symphony of Torment; shared editor/duel buttons. My names for unnamed pirates, minelayers and Mechanicus escort variant. Do not rewrite user saves.
+2026-12-17 · Add six distinct 1000-point fixed lineups to shared duel selection, same names as solo. Exclude upgrade-only War of the Ancients (no War Shell effect in shared rules) and under-cap rosters. No save migration.
+2026-12-17 · Shared named lineup swaps use same commander, fixed 1000-point alternatives and unchanged roster on Reset starter.
+2026-12-17 · Owner: first roster edit to a default creates a personal, device-local copy. Further edits in that session update the copy, not the default. Opening without changing does not save.
+2026-12-17 · Navy list changes on an in-progress default edit follow the same custom copy. Rename follows the copy, never the original. Solo shows save status.
+2026-12-17 · Reopen an automatically created custom fleet to continue saving to that same copy. Older manual saves retain explicit Save New. Default rosters unchanged.
+2026-12-17 · Explicit Save New and Duplicate fleet save detached copies. Rename and automatic edits keep the existing copy identity.
+2026-12-17 · New named and duplicated fleets receive independent autosave identities when created. Reopening in the editor continues that copy. Older manual saves untouched.
+2026-12-17 · Saved solo drafts may be off cap. Show exact difference for 1000-point duel entry without changing solo validity.
+2026-12-17 · Duel swaps and starter reset retain the open personal copy identity. The default remains independent.
+2026-12-17 · Fleet autosaves retain the last edit while moving between game menus even if the first save is pending. Not a guarantee against closing the app.
+2026-12-17 · Name & Save before any ship edit starts a named copy; explicit Save New creates a detached snapshot. Matching titles never identify the save destination.
+2026-12-17 · Personal fleet titles in duel lobby and scoreboard stay local to the captain. Opposing display still uses the public list name.
+2026-12-17 · Same-device resume recovers the personal title only for matching seat salt, time, list and ship fit. Other captains never receive the title.
+2026-12-17 · Owner: Copy enemy fleet at game end. Save starting roster to Custom with independent editable identity, not surviving ships or career record. Clash goes to solo library; full duels to duel library. Scripted fleets without usable list omitted.
+2026-12-17 · Lesson 5: replace automatic weapon selection with two guided solo volleys using Select Systems. Preserve player preferences. No duel change.
+2026-12-17 · 1309 supersedes 1308. Lesson 5 requires real solo Select Systems; use battle gear, never force the picker. Explicit changes persist; existing selection counts.
+2026-12-17 · Owner split fire: solo Select Systems previously held whole systems only. Fixed batteries/lances allocate full effective strength to distinct eligible ships before resolution. All priority checks precede firing, failure cancels the split. Reuse the unit's priority result. No same-system second volley. Duel group orders separate.
+2026-12-17 · Lesson 5 optional split fire drill: two separate Murders at different ranges, real solo priority and split panel, repeat on failed leadership. No medals.
+2026-12-17 · Multiplayer split orders: one direct system per group, 2–6 distinct legal ships, full strength committed before firing. Group priority once; failed split collapses to nearest. Locked allocation travels with both order books and their backups.
+2026-12-17 · Multi-system split orders replace the single-system duel limit. Review each allocation; one group priority check after validation. My storage cap: 24 shares per group, 6 recipients per system. Unchanged systems follow standard orders.
+2026-12-17 · Duel review groups split allocations on a single sheet, paging only at system boundaries. Tap a system to revise. Report priority once per group, not once per system.
+2026-12-17 · Solo Gunz: Roll + Split keeps FP on the original system for the turn, including if cancelled. Resolve only the allocated shares. Heavy Gunz restricted to equal-strength ranges.
+2026-12-17 · Duel fpD Gunz now roll once per round per system from the shared battle seeds, replacing fixed average in allocation and fire. No fishing by reopening.
+2026-12-17 · Solo Zzapp can split rolled lance strength. Retain the result through cancellation; defer backlash until firing, once per ship per turn.
+2026-12-17 · Duel zz70 systems use the shared roll for allocation and firing. Natural 1 creates one rear blast per ship in the fire phase; fixed Zzapp escorts retain their printed profile.
+2026-12-17 · My 1,000-point Zzapp option: Green Tide final swap replaces Terror Ship and Savages with Slamblasta and a fourth Onslaught.
+2026-12-17 · Heavy Gunz duel normal fire uses close value strictly below 15 cm (Orks L44). Split in either single range band, never both, pending a mixed-band ruling. Failed priority uses full nearest-band strength.
+2026-12-17 · Creator ruling 1321 supersedes 1315/1319: instead of prohibiting mixed bands, Heavy Gunz use the lower rating for the entire split if any allocated target is at least 15 cm away. Unassigned ships do not count. Applies to solo and duels.
+2026-12-17 · Heavy Gunz: tap an assigned target to make it the source of transfers. Source order never changes leadership or nearest fallback.
+2026-12-17 · Private return points back to party setup. Back during restoration keeps the previous locked order log; explicit leave still clears it. Practice saves queue after device read, protecting unreadable slots. Replay playback rechecks the recording; repeated Save no longer consumes a second device slot. Practice wins excluded at solo credit entry too.
+17 Dec 1325 · Private disconnect still pauses 60s; remaining captain may reinvite to room then party. Pause clearance input during recovery. Reject malformed service records, do not truncate overfull device archives. Explicit solo award exclusions for drafts and edited starts.
+17 Dec 1326 · Cold Passage AI prioritizes a legal gate crossing and approach heading over combat; no change to printed escape roll or duration. Offline fan pairs clear menu fleet history each leg.
+17 Dec 1327 · New duel wins count the selected list’s actual faction, like solo, not hardcoded Navy/Chaos. No speculative reassignment of past wins. Check pending appeals before resume; replay delete confirms the exact device slot. Exclude draft/editor sink and friendly-fire medals.
+1328 · 17 Dec. Duel extended rosters preserve original unit upgrades before five-group compression, use solo yard profile for fitted weapons, shields, speed, pivot and turrets. Honour fixed Ld and use chief80 for commander effect. Not full post-roll assignment.
+1330 · 17 Dec. New two-book non-Clash Navy duels: seeded leadership before orders, keep or transfer flagship, star on table. Commander points, rerolls and Ld move once before deployment. No change to existing books. Based on solo flags80 and Appendix 4 LD_TABLE, creator #1083437.
+1331 · 17 Dec. New non-Clash duels roll Green Tide and Chaos crews. Slamblasta can exchange natural leadership with a better cruiser before orders (solo swapLead73); Chaos capital comparison includes fitted cost (capital461). Separate saved choice.
+1334 · 17 Dec. Practice saves carry a per-slot checksum. Reject damaged contents, dangling links and duplicate object IDs before replacing the board. Unsealed old positions still load subject to structural checks.
+17 Dec · 1335 · my choice: retain 32 most recent duel salt pairs per captain for settlement, including the old last pair. Same Elo formula and awards. Not an unlimited history.
+1337 · 17 Dec · Guidus freight previously hid its track until actual hull loss. Show crossed boxes for pending losses even at full HP, as on other ships. No change to activation order or settlement.
+1339 · 17 Dec · Practice slots stamp base and activation keys; reject mismatches and unsupported editions. Legacy xr means cur, unstamped valid saves still accepted. Duel rules391 is activation scheduling, not an edition selector.
+1340 · 17 Dec · A matching rival already found on the timeout frame takes precedence over expiry. No extension to the 60-second wait. Clear retired buttons with the duel screen.
+1341 · Rejoin Private now looks only for the reciprocal duel record. Other party members no longer divert recovery to new lobby setup. Back leaves locked orders unchanged.
+1346 · 17 Dec · Magazine 13 PDF 14: disclose Prince Issus 5+ lances and one right battery shift on inspection and volley selection. Nova unaffected. No combat change.
+1348 · 17 Dec · Build only #9 They Come Only to Murder: replace generic equal caps and rolled order with printed attacker 75%, defender deployment first and attacker first turn. Not release eligible.
+1349 · 17 Dec · #9 build draft: end-phase RAID PLANET or pass to ordinary targets. Award 50 VP per successful planet teleport or fixed defence raid, no damage or captive reward. Provisional range and special cases in audit/savi-guesses.md.
+1350 · 17 Dec · #9 replaces optional disengagement for crippled Dark Eldar attackers with compulsory tests each subsequent turn per Magazine 13 p19, build only.
+1351 · 17 Dec · #9 build only. Remove generic ten-turn cap. Compare normal VP including raids when one side has no ships left. Source and unresolved edge cases: audit/savi-guesses.md.
+1352 · 17 Dec · #9 build only: Magazine 13 p19 requires Dark Eldar instead of generic attacker. New editable Kabal starter, block incompatible rosters. Existing defence choices unaffected.
+1353 · 17 Dec · Build #9: replace uniformly ready defenders with printed unit readiness and reserve rolls. See audit/savi-guesses.md.
+1354 · Dec 17 #9 defender ≤60 cm, Dark Eldar ≥90 cm on attacker edge, central medium planet. Source1348, no printed figure; provisional south 15 cm edge band with maximum formation width 19.5 cm, centre-to-stem, shown as curved zones. No new approval.
+1355 · Dec 17 #9 build draft · up to a quarter of agreed total from unspent defender points for orbital shop, no bonus dice; auto-position around central world before readiness. Inventory provisional.
+1357 · Dec 17 #9 trial: replace always Primary with choice of Primary or Inner before sunward roll. Inhabited XR world type names raid target. Original table pending.
+1358 · Dec 17 #9 build draft: direct assault boats onto central world for raid VP, previously no planet contact. AI directs boats there. Other craft continue. See provisional ledger.
+1359 · 17 Dec · #9 build trial: idle hint and results now identify raids, separate their contribution from other VP, and label sides independent of seat. No scoring change. Map atlas/murder1359.svg.
+1360 · Dec 17, #9 draft: show readiness state with existing ship orders, one tag per escort group. No change to standby timing. Page 72 independent Leadership tests; no orders on waking.
+2026-12-17 · #9 build trial: planet target shortcut for attacker assault-boat launch and redirection alongside free aim. Reuse launch confirmation, mixed-wave orders and contact scoring. No change to VP or release eligibility.
+2026-12-17 · #9 trial: direct assault-boat mix shortcut when aiming eligible Dark Eldar bays. Selection only; the player still chooses destination and launches. Preserve existing free aim and mix cycling.
+2026-12-17 · A1 #10: clarify trial setup and separate grades from BP in source notes. No gameplay change.
+2026-12-17 · #11 Space Power trial: name actual excluded corner and entry turn when placing markers. No mechanics change.
+2026-12-17 · #12 show unclipped roll at edge and current heading; #13 teach pickup and withdrawal before placement. No rules changed.
+2026-12-17 · 1367 · #14–17 trial source labels and limits; see audit/source1367.md. No rule, release or training change.
+2026-12-17 · 1368 · Clarify trial prompts #18–20: satellite immunity, platform lockout and separate pirate rewards, provisional transport count and secondary margin. No mechanics change.
+2026-12-17 · #21–25 source notes and trial briefings clarified. No mechanical change.
+2026-12-17 · #26–30 source-linked review cards separate printed goals from test omissions. No change to battle rules.
+2026-12-17 · #31–35 briefing disclosures and review plates only. Printed objectives separate from trial rules.
+2026-12-17 · #36–40 source review, draft objective disclosures and cargo explanation. No rule change.
+2026-12-17 · #7 art only. Navy light patrol line, separate prow fits, no dorsal mount on either Dauntless. Title unchanged.
+2026-12-17 · Light cruiser art: class-specific flanks, raised Mechanicus lance exchange replaces tubes. No changes to stats, title or rules.
+2026-12-17 · #41–50 draft briefing distinctions and map review, not approved additions.
+
+17 Dec 1380 · Private hosting reserves a named party member before setup instead of accepting the first party join. Cancelling an unrelated queue must not erase a pending duel. Restoration offers a party invite for the matched captain. Distant Darkness trial profiles follow the Revival sheets, provisional assignments only; no training exclusions lifted.
+17 Dec 1381 · Centris Bloodlust uses Hellfire stats, lances disabled on all ahead full and burn retros. Guidus repair tender uses Goliath stats in place of bulk transport.
+17 Dec · #59 preset mouse now uses six Diasporex escorts instead of a conventional Navy force. BUILD remains an open trial.
+17 Dec 1383 · #54/149 generic forces → printed expedition groups, Ly’tan and special Wardens. #97 Revival city replaces XR station stats. Revival engines 5D6 except dockyard. Tracking no longer locks every carrier to fighters. Trials only, see guesses.
+17 Dec 1384 · #93 depot destruction replaces standard VP. #76 and #77 printed squadrons replace generic fleets; surprise and order restrictions per Revival. Trial exceptions logged.
+17 Dec 1385 · #56 Barrage trial replaces generic fleets and VP with printed forces and Reliquary victory. Destroy it with no Tau capital surviving for a draw. Trial positions logged.
+17 Dec 1386 · Revival command in six draft missions follows p17. In #80 Ry’zon starts Phase II with Elite Command Crew instead of waiting for turn-one name detection. Sheva’s gives combined attackers +1 but costs 2 Ld on brace while aboard in #97. Chapter rules unchanged.
+17 Dec 1387 · #151/#137 install Chapter II organs before miniature creation, not after deployment. Trial XR mounts separate thorax and prow damage. Nightmares starts with eight craft but regrows four launch slots, not eight.
+17 Dec 1388 · Chapter II #147/144 draft fleets replace generic battles. Turn-two Kraken and close launch for Nua’ta; damaged squadron and Spirit of Arina rescue. Trial interpretations in guesses.
+18 Dec 1389 · Distant Sun drafts: use chapter leadership and one shared Hunter retry pool, not Revival leader prices. L’ikei keeps guns on new heading, Nua’ta retries failed braces, Sheva’s braces at −1 and boards at +1. Flag assignment provisional.
+18 Dec 1390 · Chapter I trial commanders follow their hull, not their position. #145 moves Ry’zon’s entire ship to the chosen slot; #149 gives each Empire Hero one independent retry.
+18 Dec 1391 · Private duel seat shortcut in Fleet Duel. Keep recovery first. Joining still needs same party, host settings and fleet choice. Return to host list on a stale invitation.
+18 Dec 1392 · Private reconnect: when matching opposite captain records are in-room but party membership is lost, title REJOIN opens party recovery directly. No automatic party action; normal RESUME still needs matching party and valid fleets.
+18 Dec 1393 · #150 trial: replace generic rosters with Mantis infiltration and orbital guard, choose entry edge, L’ikei first. Dockyard remains proxy, not an approved mission.
+18 Dec 1394 · #150 trial: security guns asleep until detection and failed override. Check once per defending turn. Show status on orbital names and record the rolls.
+18 Dec 1395 · #150 choose hidden warp entry or edge. Marker free on initial arrival; normal speed thereafter, surface facing chosen point from following phase. Dive failure on 4+ prevents further dives.
+18 Dec 1396 · #150 trial: visible base contact at attacker End holds the Mantis through next attacker End. Then sail off any edge alive while dockyard survives. Lost contact cancels hold.
+18 Dec 1397 · Creator replaces alternating default with solo-style Standard. Captain A movement/fire then B movement/fire; commit damage before reply. Existing alternating, simultaneous and homebrew books unchanged. Mission first; Clash size and Fleet Battle length on setup. Confrontation duel uses the missions.js long-edge VP brief on compact duel table with ten rounds, not full solo deployment.
+18 Dec 1398 · Duel fleet list selection now mandatory after faction like solo; only compatible fleets offered, custom and default independently visible.
+2026-12-18 · 1399 creator requests full catalogue for multiplayer. Shared solo list, fan build gate unchanged. New picks use distinct shared variants, Standard first side and scaled deployment where available, capped at ten rounds, unrated VP. Not solo scenario automation.
+2026-12-18 · Duel Convoy: defender moves first in Standard, two five-ship freighter groups, cargo VP plus normal losses. Last cargo ends action; 10 round book cap retained.
+1402 · Fleet Duel Blockade Run: host escapes north, seeded first captain and guest thirds, six rounds and escape VP. Scaled equal-point adaptation. Catalogue parity work continues; no release.
+1403 · Line Breaker duel: five Bulwarks in one fixed command. Host wins only with all five destroyed and a capital through gold, either order. Guest defends through ten rounds. Build adaptation.
+1404 · Rescue duel draft: guest flagship centre, guest first in Standard, home short edge or double loss to host. Highest fleet VP wins.
+2026-12-18 · Creator: replace fixed duel caps and 4/10 buttons with solo’s 1–99 or no limit. Hosts set, guests read; Quick Play pairs like limits. Preserve mission defaults, alternate generic 5, Standard 10. Objective endings still apply.
+
+2026-12-18 · Creator removed Quick Play from multiplayer: join lobby already serves this purpose. Keep public and private host/join and private recovery.
+2026-12-18 · Standard: captain turns, free group selection in movement and fire; edit until End Move / End Fire. Retire multiplayer-only alternating locks from new games. Preserve old book IDs and optional simultaneous play. Solo unchanged.
+2026-12-18 · Standard resolves edited command groups in first-order sequence, then untouched defaults. Store phase ranks per captain for deterministic recovery. Empty public list offers hosting directly.
+2026-12-18 · Duel 1412: replace cycling movement orders with direct choice. Reset group removes its current draft and priority; CAP assignment via target buttons, friendly hulls select. No change to battle rules.
+2026-12-18 · Duel: explicit ship target replaces saved split for that group. Back preserves prior split; nearest preserves bay and torpedo choices. R cycles live groups, X cycles wings. Keyboard alongside pointer.
+2026-12-18 · Private duels: host selects an existing Spawn captain in this room. Reciprocal player references for new seats instead of party gate. Old records retain party requirement. No password.
+2026-12-18 · Private setup before reservation. Closed to everyone until host picks a Spawn captain in this room; named recipient can enter from title.
+2026-12-18 · Share ordnance geometry and risk across solo and Sharp without changing odds or rolls. Touch: make the contextual Actions drawer available in duels as well as solo; direct buttons and gestures remain.
+2026-12-18 · First scenario registry entry: Convoy muster, deployment, cargo, end and report. Reuse the same cargo VP calculation in Fleet Duel, no scoring change intended.
+2026-12-18 · Line Breaker: use one calculation for platform losses plus capital escape in both modes. Existing solo variable counts and duel standard count retained.
+2026-12-18 · Rescue uses a common first-turn restriction and double-value adjustment while preserving each mode’s regular VP calculation.
+2026-12-18 · Grouped XR setup and results by mission. No intended rule changes. Preserve existing beacon contact tolerances across modes.
+2026-12-18 · Shared blockade stations, breakthrough and escort awards; moved siege and navigation muster into mission hooks. No intended balance change.
+2026-12-18 · Centralized Cruiser Clash and Chance Encounter fleet restrictions. Preserve Tyranid exception and flagship costs including fittings.
+2026-12-18 · Move deployment and objective rules into scenario records, retaining existing timing, thresholds, surrender paths and solo scoring.
+2026-12-18 · XR setup: group existing starter, entry and role choices with scenario records. Keep Parol reserve budget, mine award and reinforcement scoring together. No new ruling.
+2026-12-18 · Fan scoring: preserve existing cargo losses, escape divisors, captures and command bonuses in shared sheet awards. No approval or change to source status.
+2026-12-18 · Shared claim ledger for moon, wrecks, codes and related objectives. Retain surviving-wreck requirement and specific award amounts.
+2026-12-18 · Fan objectives: share exit directions across AI and movement, retain selected-edge tolerances, separate early stops from victory, draw and normal VP fallback. Preserve cargo thresholds, report wording and draft status. No intended gameplay changes.
+2026-12-18 · Sharp mission movement: use each sheet’s named tactic with live position and table size during forks. Retain existing positional weights and additive card priorities separately from the actual scoring rules.
+2026-12-18 · Task 0 · Fan setup: the current chapter selects the fleet, field, deployment and initiative. Keep printed roster overrides after custom selection, campaign transitions, draw order, historical names, late zones and Standard-only flags. No intended gameplay changes.
+2026-12-18 · Task 0 · Preserve mission timing, scores, seat labels and setup rolls. The dock and its guns carry different jobs through muster even on identical hulls. Hostage/colony checks return facts to commit at battle end. Chance Encounter reports a verdict, not playback commands. No rule change intended.
+2026-12-18 · Task 0 · Destroy the Docks still accepts the same asteroid sites and taps. The mission owns placement legality, the table owns the gold stars and their cleanup. No change to scores, deployment, timing or controls.
+2026-12-18 · Task 0 · Reuse slowest-ship thresholds for patrols, contacts and docks, retaining support and retry modifiers. Declare reinforcement, pre-service and post-clearance jobs separately. Keep triggered entries ahead of contacts, stations and optional reserves. The engine owns marker graphics; missions request random choices and marker updates. No rule, mode or eligibility changes intended.
+
+18 Dec 2026 · Task 0. One roster recipe supplies previews, starting fleets and fixed-preset validation. Keep Thebes editable within its escort and point limits, Light order-sensitive, and Warp Rift 28 insensitive to squadron order. Keep each template separate from the player's editable copy. No intended changes to lineups, points, commander choices or rolls.
+
+18 Dec · Task 0: search, boarding, prize capture, withdrawal. The active sheet owns the boarding mode, flight variant, early penalties and escape exceptions. Public search orders never consult a hold’s contents. Sharp, end conditions and reports use the same number of wins and capital ships. Preserve distinct restrictions on voluntary disengagement and crossing the table edge. Saved prize checks read the saved mission, not the active table. No rule or training change intended.
+
+2026-12-18 · Task 0 · A position belongs to its own table. Editor and restore share hull, marker, formation and mission constraints. Validate against the saved dimensions without installing that battle; only load a valid position. Use the actual Guidus squadron sizes, Slot contact rows, prototype choices, Hive bay cap and Scavenger cache count at creation and validation. Keep the existing save format, choices, rolls, point values and draft gates.
+2026-12-18 · Creator via Claude · INFO on scenario choice and live table, one local scrollable reference card in both modes. Only printed ending and victory wording with publication credit, not the active ruleset, the chosen turn limit, or a promise a duel implements the printed mission. Missing printed victory conditions get only the marked ruling from the ledger where available. No pause, captain sync, scoring change or new eligibility. The local Fleet Battle is not a printed XR scenario. The printed Convoy (pp.94–95) and the tournament Convoy (p.120) must stay distinct.
+2026-12-18 · Architecture / training recovery. Campaign series and chapters declared together for filters, picker and episode selection. Simulation setup reports the scenario it actually launched so a legitimate chapter isn't rejected as a different battle. Validate the finished key against that handoff and the eligible pool. Normal scoring, turn caps, selection and scenario eligibility unchanged. Live tuning keeps its isolated copy.
+2026-12-18 · #102 owner ruling, BFG Magazine 13. A failed warp rift test destroys Soul of Hate; no normal end-of-game return die or disengagement. Apply to older saved lost states as well. Gate entry stays distinct. The Imperial win is unchanged; ship state and narration now agree. The running training copy predates the ship-state fix; it already awards the Imperial win.
+
+18 Dec 2026 · #141, #146: replace Orca aliases and lance-based marker fire with named counters. One source for direct weapon dice, movement and jinx. Normal fire stays in E at 6+, Barracudas use their own 5+ shot; keep firing and movement under the scenario’s control. #150 warp contact is untargetable while hidden. Drafts only.
+
+2026-12-18 · Special ships, architecture 0. A single experimental drive handles #77/#79/#143/#150. The mission selects the deployment window; the hull grants the ability. Hidden contact remains off-table for combat, can move again or emerge to a chosen heading. A broken drive on emergence now costs disengagement VP without removing L’ikei. Separate deployment interpretations logged in audit/savi-guesses.md. Drafts excluded as before.
+2026-12-18 · Special ships / architecture. Cat and Mouse preset: pick a Diasporex wing, including two cruisers, scouts and fitted Terran escorts (Warp Rift 15). Replace the old post-muster Firestorm/Sword swap with actual classes from roster through display and replay. Keep the 25% draft ceiling, centre deployment, first turn and withdrawal threshold. Separate custom trial, no eligibility change. Source interpretations logged.
+18 Dec · Antioc II now offers Planet Killer’s eight-hit Fra’al prize instead of the ten-hit pirate. Existing saves keep the old hull. Normal pirate unchanged. Ether dice bypass shields, overload before lance absorption and do not reroll. Rulings in master ledger.
+18 Dec · Guidus P-481 now musters a Goliath forge tender from its own profile, not a renamed heavy transport. Old saved tenders remain readable. Printed ship data from Magazine 4 p12 and Magazine 18 p5; existing contact interpretation retained.
+18 Dec · Centris Bloodlust musters directly as a Hellfire, no Hades substitution. Magazine 18 uses 295 for this encounter vs Annual 2002 p60 generic 285. No alteration to historical point discrepancy or eligibility.
+18 Dec · #97 Stolen Goods · Revival p21 launch bay all round, remove inherited forward-only arc on this fit. City profile owns the squadron cost, decks, tracking and model; XR city unchanged.
+18 Dec · Owner ruling per 7888612 supersedes Lunar proxy in Centris, Bairsten Prime and Belis Corona: Aegis is 180 points with FP8 batteries per flank and S8 torpedoes. Eight tubes, eight macro ports per flank, no lances. Lunar chassis and 30 cm range still provisional. No new list access.
+18 Dec · #97 replaces XR stand-ins and two surplus Swords with Warp Rift 17 historical ships. Armed holds retain the secret D6 selection. No change to normal expedition lists.
+
+18 Dec · Falling Down dev starts at belt ambush rather than generic fleet pick. Fixed even muster with provisional Tau fit, double boarding hulk VP, edge withdrawal only. See audit/savi-guesses.md.
+
+18 Dec · Falling Down trial swaps Phase III for Fanatic 75 profiles and fittings. Direct IA III match unresolved.
+
+18 Dec · Revival paired bays use one order with separate side damage. Ly’tan opens Mission Ten with three usable of six.
+
+18 Dec · Revival Protector II/III and Phase III Emissary launch damage follows dorsal location, not unspecified bays.
+
+18 Dec · Revival pp10–11 emissaries: dorsal Barracuda deck, Marauder salvo loses only damaged mounts.
+
+18 Dec · Marauder advanced missiles enable exclusive low orbit bombardment ignoring shields. Ordinary barrage unchanged.
+
+18 Dec · Marauder full strength reserve headings for 7, 5+2 or 3+2+2 before launch. Damaged banks still combine.
+
+18 Dec · Marauder split trial: previously combined below seven, now offer intact remaining banks if full surviving output. Track launch clearance per pair so a third lane does not collide at origin.
+
+18 Dec · #56 Barrage: Sharp prioritizes a clear one-run Reliquary shot before guns and craft; uses combined barrage.
+
+18 Dec · #56 automatic orbital heading: instead of the capital broadside default, nose toward the surviving Reliquary for the forward missile banks. Human helm unchanged.
+
+18 Dec · Barrage replaces rectangular Chaos area with shared orbital band for chart, table, human and AI placements per p22; dimensions provisional.
+
+18 Dec · Revival Advanced Missile System: barrage is the payload, not the drive. Preserve normal Tau steering and drive attrition instead of a straight 30cm run.
+
+18 Dec · Barrage ground models distinguish unarmed Reliquary and trial surface battery. No combat changes.
+
+18 Dec · Silent Strike #93 · Dedicated silo and battery geometry for four connected supply depots. Combat unchanged.
+
+18 Dec · #93 patrol centre now follows map arrows provisionally, replacing corner anchor.
+
+18 Dec · Silent Strike Tau guns now target own hulks under existing friendly wreck policy per Revival p25. No nearest-target change.
+
+18 Dec · Silent Strike full-width asteroid collision and sight belt, matching flank strips, superseding ellipse and mismatched entries per p25.
+
+18 Dec · #93 Starking previously free. Charge XR Ld8 two-roll package including extra reroll, preserve printed title and penalty.
+
+18 Dec · #93 Revival p17 and p25: Custodian requires 1500, Wardens require hooks. Replace illegal preset with three Protectors, one standard Emissary and two Castellan triples. Printed fleet list 125 for Emissary here, not shared 130. No optional Tau commander. Reconcile both in-battle totals after command assignment.
+
+18 Dec · #93 Silent Strike · Equal points standing ruling supersedes unequal default. 995 each: 500 patrol + Mars 260 + command 75 + 3 Cobras and 2 Firestorms 160. Full Navy retains 1490 under printed cap.
+
+18 Dec · #93 Put Equal first; charge Starking at muster rather than deployment so the opening tally reflects the fitted fleet.
+
+18 Dec · #93 Revival p17/p25 optional boarding wing trades Emissary 125 for Sheva’s 75 plus Castellan 50. Both 995. Uses existing brace and boarding modifiers.
+
+18 Dec · Chapter hunter cadres · Tas’ka combines separate touching waves before movement, retaining craft and origins. Three other ships maximum. Revival one-bay Protector cannot pool separate wings.
+
+18 Dec · Chapter I, fleet-list-pdd special characters: Survival Instinct “may re-roll” replaces forced free brace retry with choice. AI takes it, decline accepts failure. Never spend a fleet re-roll after retry.
+
+18 Dec · #56 Barrage · Revival p17 Ambush Specialist previously absent. Nua’ta deploys openly: improved enemy critical checks turns 1 and 2. Count his 90 points on refitting.
+
+18 Dec · #56 fixed muster: skip discarded builder step before printed roster override.
+
+18 Dec · Local captain included in unit display; only separately itemised fleet commander deducted.
+
+18 Dec · #79 and 70511: move named Marauder fitting from placement to muster. #79 has separate captain pools and early critical bonus. Chapter I uses the free brace retry instead. Shared Revival command setup also handles #56.
+
+18 Dec · #77 Hunter-Prey: map deployment replaces generic roll. L’ikei may redeploy up to Mantis speed after placement, then Tau first. Preserve heading and movement allowance. Include captain in group.
+
+18 Dec · #77 Hunter-Prey: generic terrain replaced by nine D3+1 sectors; sight/fire blocked separately from physical hazards. 10cm slowdown supersedes blast slowdown, sun disabled. Chart now holds 36 terrain pieces.
+
+18 Dec · #77 Hunter-Prey · generic VP replaced by printed destruction, escape or successful offensive raid/boarding objectives, evaluated only on exit/destruction. Both marked edges count; both/neither draw provisionally.
+
+18 Dec · #77 Hunter-Prey: replace provisional turn-two lockout with start of first movement after fixed deployment. Emergence failure is VP-only, not a physical exit.
+
+18 Dec · #77 dense nebula course hint previews distance under the existing speed cap, stopping at contact when already past the shortened cap.
+
+18 Dec · #77 staged course shows dense cloud distance, projected hull stops at predicted endpoint. No rule changes.
+
+18 Dec · #77 AI evaluates projected nebula position and swept path for standard ship courses, escape bonus and lock-on; keeps original course for movement. No training restart.
+
+18 Dec · #77 #76 #93 defender captain and hull now declared in setup rather than conditional defaults. Same pricing; Veliaz Ld9 one reroll and DuPouzin Ld8 two per Revival mission texts.
+
+18 Dec · #77 first actual boundary crossing determines escape on diagonal orders, not the off-board destination.
+
+18 Dec · Task 2: materialising daemonships now rank with the same base speed bonus as at round start. No reranking of existing units.
+
+18 Dec · Task 2 solo: one draw at a time, starting pools doubled once only in bag modes, contested redraw before replacement, force first in initiative. Standard stays default.
+
+18 Dec · Duel flagship pools use the same bag multiplier as solo; initiative speed shared.
+
+18 Dec · Duel bag commits a single activation at a time; deterministic reconstruction from order counts.
+
+18 Dec · Task 3 Fleet Duel: captain books persist per-activation redraws, contests, admiral dice-off retries and force-first choices. Apply costs once before resolving orders.
+
+2026-12-18 · Owner #1190073: replace planned 10 min normal timer with optional default-on real 20 min per phase / 5 per alternate activation; both must pause. Prevent abandoned wins. Shared clock in captain books, separate from turn limit. Provisional expiry and resume policy in guesses ledger.
+
+18 Dec · Timed duel recovery: same restoration for either entry; matching completed opposing book presents the outcome instead of reopening orders. No rating mutation from a notice.
+
+2026-12-18 · Rated timed result on return uses the live Elo change once, retaining intervening results. Matching last captain books only; unrated missions excluded.
+
+2026-12-18 · Duel recovery keeps 32 compact timed results per captain separately from current orders; exact pair, opposite seat and same setup only. Same-room delivery.
+
+18 Dec · During mutual pause signal loss no longer forfeits after 60s. Remaining captain may resume with full grace, unchanged clock balance. Explicit concessions still stand.
+
+18 Dec · Redraw and contest decisions share the activation budget per captain. Switching sides cannot erase expiry.
+
+18 Dec · During duel clock catch-up, wait for matching orders before enabling decisions. Returning to duels retains the book.
+
+18 Dec · Alternate duel movement hits: roll mitigation once at contact, hold hull deduction to shared End. Standard immediate.
+
+18 Dec · Duel replays carry unresolved hull losses on movement frames, cleared once settled at End.
+
+18 Dec · Held hull counts toward lethal hit attribution, not reduced firepower. Later overkill cannot replace that credit.
+
+18 Dec · Brace saves consume hits in resolution order. Credit follows the unsaved lethal hit, never displacing lethal held damage.
+
+18 Dec · Show resolved alternate firing losses with movement losses immediately before shared End in replay; brief END track on live labels.
+
+18 Dec · Both duel bag modes: separate gold/violet remaining dice and used activations. A redraw or contested decision does not consume a second group.
+
+18 Dec · Solo bag readout: die count excludes current draw; used is completed units this phase, never passes or redraws.
+
+18 Dec · Adjusted duel passes follow solo: only Pass consumes spare dice, not acting on a bonus draw. Sequence and timer window advance only on completed activations.
+
+18 Dec · Adjusted duels use solo’s rounded initiative gap. At 0.5 choose opening side each phase, at 1.5 or 3 grant spare dice as in solo. First choice is not a random draw.
+
+18 Dec · Task 3 · Chaos Incursion and 13th Black Crusade editable duel formations: non-flag capital Aspiring Champion with one ship-only reroll costs 45 (Chaos §Secondary). +1 Ld, max 9. Initiative forces only its own ship, never a fleet contest. Local before fleet on force and special-order retry. Doubled only in bag modes. Bit 6 of fit byte, existing hull IDs <64.
+18 Dec · New paired Dice Bag and Adjusted duels: colour assigns captain; captain picks any remaining live order group, after pass/redraw resolution, within the same activation window. Last group automatic. Old books retain seeded group assignment.
+19 Dec · Initiative ties: first compare group Ld then admiral Ld then seeded tie, reversing all comparisons in shooting as solo does. Old paired books retain old sorting. No change to Standard or bag.
+19 Dec · New paired Initiative and Adjusted duels follow solo roundRanks: keep opening ranks, exact ties and fleet advantage through firing, excluding departed groups. Force and bag choices remain per phase. Recovery rebuilds the snapshot by replaying movement. Earlier books keep their original phase calculations.
+19 Dec · Newly paired duels follow solo on a tied force or redraw contest: fresh 2D6 and fresh admiral offers to the trailing captain while funded. Initial costs once only; same activation clock. Older books continue automatic tie resolution.
+19 Dec · Editable Incursion and 13th Crusade duel fleets: cycle the existing fitting to choose Aspiring Champion 30 (+1 Ld up to 9) or Champion + RR 45 (ship-only). No new controls. Existing 45-point books unchanged; basic variant in unused rank bits. As solo, do not lower superior leadership.
+19 Dec · Duel clearance: previously only committed orders survived reconstruction. Keep partial picks in the captain backup to avoid repeat taps after reconnect, never apply them as a submitted sweep.
+19 Dec · Duel blast removal: checked buttons previously ignored repeat taps; allow undo while still choosing to correct a mistaken pick. The last required pick and Auto Remove still commit immediately.
+19 Dec · Duel clearance drafts survive pauses and temporary loss of signal, not terminal clock results. No marker submissions while reconnecting.
+19 Dec · Previously a first Leave tap carried over between active and paused duel screens. Reset it on clock votes and mutual pause transitions so resuming cannot leave a one-tap concession armed.
+19 Dec · A first Leave tap previously stayed armed indefinitely on the same screen. My UI choice: expire it after five real seconds in play and mutual pause, independent of the match timer.
+19 Dec · Five-second Leave safeguard uses the earlier of room and wall deadlines, not the frozen duel budget.
+19 Dec · Leave used to carry across quick signal changes. Clear the first tap on loss, replacement, return or resuming a paused reconnect countdown; two taps still work while continuously disconnected.
+19 Dec · Timed duels: previously a returning seat could clear an observed outage before checking its deadline. Resolve the earlier of clock expiry and reconnect deadline before rebind, keeping mutual freezes and existing clock-first ties.
+19 Dec · Previously both captains had to tap Resume for expiry after both lost seats. A waiting captain can now settle an expired clock from matching reciprocal, active, unpaused saved windows and balances in the same room. Mismatches wait for reconstruction. No unilateral clock estimate or new disconnect deadline.
+19 Dec · Standard expiry recovery: equal order counts alone excluded normal waiting captains. Accept the passive captain’s automatic one-phase lead only for the exact shared regular clock window, with the acting captain still unsubmitted. Other unequal states still wait. No clock budget change.
+19 Dec · Task 2/17 · Previously recovered results changed Elo without counting the rated victory, and a transient menu message could be lost. Use the same deduplicated rating and win/faction path as a live duel, retain the unread verdict on the captain until Return to Duels, and accept a matching rival receipt while waiting. Unrated sheets stay unrated. No combat feats inferred from an absent board.

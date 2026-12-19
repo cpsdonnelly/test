@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 5 · PDF pp. 33-35 · Ray Bell",
+  "end": "The game ends when one fleet disengages or is destroyed, one of the Blackstones is crippled or the planet is successfully exterminated by the super-mega-death shot.",
+  "victory": "If one fleet disengages or is destroyed it loses. If one of the Blackstones is crippled the defender wins. If the planet is destroyed the attacker wins!"
+ },
  "code": "80206",
  "title": "Siege of Fularis",
  "id": "wr-siege-fularis",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 92,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-siege-fularis.md",

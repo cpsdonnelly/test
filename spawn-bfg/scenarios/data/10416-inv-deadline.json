@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Battlefleet Gothic Invasion, printed pages 18-19 (PDF pages 20-21)",
+  "end": "The game lasts until one fleet is destroyed or disengages.",
+  "victory": "Use the standard Victory Points system found on p. 66 of the Battlefleet Gothic rulebook."
+ },
  "code": "10416",
  "title": "Deadline (BFG half)",
  "id": "inv-deadline",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 64,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-deadline.md",

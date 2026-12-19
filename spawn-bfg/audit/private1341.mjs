@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert/strict'
+const s=fs.readFileSync('online.js','utf8'),i=s.indexOf(' if(private1255===3){'),code=s.slice(i,s.indexOf(' if(private1255){',i));const run=Function('having','box','open',`${s.slice(s.indexOf('function lostParty1392'),s.indexOf('function pick1391'))}const me={party:{id:5}},rejoin1392=null,otherLog=having().find(q=>q.signal.salt===12&&q.player.party.id===5),rival=null,r={privateMatch:true,side:0,salt:11,foe:12},party=5,scenario391=()=>'',pos=()=>'',ice='',h={};let private1255=3;${code}`)
+for(const id of [0,3,5]){const a={player:{party:{id:5}},signal:{privateMatch:true,salt:15,foe:11}},b={player:{party:{id},name:'Rival',toString:()=> 'Rival'},signal:{privateMatch:true,side:1,salt:12,foe:11}};let action='';run(()=>id?[a,b]:[a],k=>k!=='cancel',v=>action=v);assert.equal(action,id===5?'':id?'spawn:party/add/Rival':'spawn:invite')}
+console.log('3 private return routes with unrelated party member')

@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 22 · PDF p. 29 · Andy \"Ruckdog\" Rucker",
+  "end": "The game lasts until one fleet disengages or is destroyed.",
+  "victory": "Both fleets score victory points as normal and the fleet with the highest victory points total wins."
+ },
  "code": "10131",
  "title": "Minor Engagement",
  "id": "wr-minor-engagement",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 34,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-minor-engagement.md",

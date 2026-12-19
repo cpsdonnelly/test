@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Planet Killer 1 (Fanatic Press), Invasion of Phillipa II, PDF page 43 (printed page 41) · Matt Sprange",
+  "victory": "Not stated in the source",
+  "ruling": "The higher victory point total wins. Equal totals give a stalemate."
+ },
  "code": "10206",
  "title": "Escalation",
  "id": "pk-corribra-escalation",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 160,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-escalation.md",

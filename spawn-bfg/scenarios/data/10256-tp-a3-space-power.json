@@ -1,8 +1,29 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 6",
+  "end": "The game will last eight (8) turns.",
+  "victory": [
+   "Calculate victory points as normal. In addition, each enemy ship destroyed (not crippled or disengaged) is worth double the normal victory points.",
+   "Secondary Objectives:",
+   "Each player rolls a d6 at the beginning of the game and consults the table below:",
+   "1-2: Redemption of Honor",
+   "One of your capital ships disgraced itself in a previous battle and seeks to make amends. Before deployment, randomly select one of your capital ships to seek redemption.",
+   "Full – Destroy at least one enemy ship of equal or greater points value.",
+   "Partial – Cripple at least one enemy ship of equal or greater points value.",
+   "3-4: Pyrrhic Avoidance",
+   "Your fleet must remain operational.",
+   "Full – Have 50% of your capital ships alive or disengaged without being crippled.",
+   "Partial – Have more capital ships remaining at the end of the game than your opponent.",
+   "5-6: Vendetta",
+   "One enemy ship has made herself infamous. Before deployment, randomly select one enemy capital ship to become the target.",
+   "Full – Destroy the target with extreme prejudice.",
+   "Partial – Cripple the target."
+  ]
+ },
  "code": "10256",
  "title": "A3 The Influence of Space Power",
  "id": "tp-a3-space-power",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 11,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a3-space-power.md",

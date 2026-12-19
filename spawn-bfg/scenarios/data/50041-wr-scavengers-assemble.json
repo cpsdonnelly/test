@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Warp Rift 50 · PDF p. 38 · Benitzcvf",
+  "end": "The game continues until one fleet disengages or is destroyed.",
+  "victory": [
+   "When the game ends both fleets gain 1d6 x 10 victory points from each token their ships still hold including those held by disengaged ships. The fleet that controls the battlefield at the end of the game automatically gains any tokens left unclaimed.",
+   "The fleet with the highest victory points total wins. Both fleets gain victory points as normal and may gain additional victory points from the tokens collected."
+  ]
+ },
  "code": "50041",
  "title": "Scavengers Assemble",
  "id": "wr-scavengers-assemble",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 45,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-scavengers-assemble.md",

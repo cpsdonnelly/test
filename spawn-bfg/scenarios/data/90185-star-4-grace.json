@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Starblade (campaign of nine linked scenarios), Scenario IV, PDF page 25",
+  "end": "The battle lasts until either fleet is destroyed or disengaged.",
+  "victory": "In addition the Spirit of Arina must exit from the board from the short sunward table edge."
+ },
  "code": "90185",
  "title": "Starblade IV: Grace",
  "id": "star-4-grace",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 171,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-4-grace.md",

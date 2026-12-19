@@ -2,11 +2,12 @@ import {base253,broods253,valid255} from './fittings253.js'
 // One explicitly published film per admiral, visible to companions in this room.
 export const schema={film:'u8[]',stamp:'u32'}
 const key='heretek-film-1', off='display:none;', ink='#efdfc0',blue='#94dcf7',gold='#ffd071';
+let deleteTarget1327=null;
 let cleanedLaunchers=false,readFault79=false;
 let shelf=[],loaded=false,index=0,tab=0,note='',boxes={},active=false,busy=false,boxList=null,visible=new Set();
 const decoder=new TextDecoder();
-async function load(){try{const bytes=await storage.read(key);const data=bytes?JSON.parse(decoder.decode(bytes)):[];if(!Array.isArray(data))throw Error();shelf=data.slice(0,5);}catch{readFault79=true;note='Device storage unavailable'}loaded=true;}
-async function store(list){if(readFault79||!loaded){note='Device slots unavailable · existing saves protected';return}busy=true;try{await storage.write(key,JSON.stringify(list));note=list.length<shelf.length?'Replay removed':'Saved on this device';shelf=list;index=0;tab=1;}catch{note='Save failed · check device space'}busy=false;}
+async function load(){try{const bytes=await storage.read(key);const data=bytes?JSON.parse(decoder.decode(bytes)):[];if(!Array.isArray(data)||data.length>5)throw Error();shelf=data;}catch{readFault79=true;note='Device storage unavailable'}loaded=true;}
+async function store(list){if(busy)return;if(readFault79||!loaded){note='Device slots unavailable · existing saves protected';return}busy=true;try{await storage.write(key,JSON.stringify(list));note=list.length<shelf.length?'Replay removed':'Saved on this device';shelf=list;index=0;tab=1;}catch{note='Save failed · check device space'}busy=false;}
 // Integrity of the stored snapshots, not a resimulation or authentication.
 function sum(o){const s=JSON.stringify(o);let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0;}
 function heading({frames,checks,seal,...header}){return sum([header,frames.length]);}
@@ -60,12 +61,33 @@ export function capture(r,g,title,match){
  const film={v:2,title,match,result:g.result,score36:g.resultSub,layout67:g.relay67?.n,terrain,sun:g.sun,low:!!(g.apl||g.lop),meta:r.meta,frames,date:new Date().toISOString().slice(0,16).replace('T',' ')};
  film.seal=heading(film);film.checks=frames.map(sum);r.film=film;
 }
+// Expand only the playback copy, after validation. No extra combat snapshots,
+// dice, or bytes in a saved film. Older End logs without counts stay intact.
+function splitDispatches(snaps){
+ const out=[]
+ for(const frame of snaps){
+  const sub=frame.log?.[0]?.sub
+  if(frame.who!=='Fire · End phase'||!sub?.includes(' · Split Ld ')){out.push(frame);continue}
+  const cut=sub.indexOf('   /   End ')
+  if(cut<0){out.push(frame);continue}
+  const entries=sub.slice(0,cut).split(/ · (?=(?:Gold|Violet) [1-5] · Split Ld )/)
+  const rows=entries.map(x=>/^(Gold|Violet) ([1-5]) · Split Ld (\d+|–)\/(\d+) (passed|failed → nearest) · (\d+) hits? before saves · shields (\d+) · brace (\d+) · (\d+) through$/.exec(x))
+  if(!rows.length||rows.length>10||rows.some(x=>!x)){out.push(frame);continue}
+  for(const [,team,group,roll,ld,verdict,hits,shields,brace,through] of rows){
+   const line=`${team} ${group} · Split Ld ${roll}/${ld} ${verdict==='passed'?'✓':'→ nearest'}`
+   out.push({...frame,who:'Split fire',log:[{line,sub:`Shields ${shields} · Brace ${brace} · ${through} through`}]})
+  }
+  out.push({...frame,log:[{...frame.log[0],sub:sub.slice(cut+7)},...frame.log.slice(1)]})
+ }
+ return out
+}
 export function project(film,g,classes){
- const err=status(film);if(err)throw Error(err);
+ const err=problem(film,classes);if(err)throw Error(err);
  if(classes)for(const m of film.meta)if(m&&!Object.hasOwn(classes,base253(m.cls)))throw Error("Unknown hull class");
  // Playback only reads positions. Log-only and ordnance frames can share the last pose.
  let prior=new Float32Array(0);
- const snaps=film.frames.map(({n,diff,...q})=>{if(!diff.length&&n===prior.length)return {...q,ships:prior};const ships=new Float32Array(n);ships.set(prior);for(let j=0;j<diff.length;j+=2)ships[diff[j]]=diff[j+1];prior=ships;return {...q,ships};});
+ const decodedFrames=film.frames.map(({n,diff,...q})=>{if(!diff.length&&n===prior.length)return {...q,ships:prior};const ships=new Float32Array(n);ships.set(prior);for(let j=0;j<diff.length;j+=2)ships[diff[j]]=diff[j+1];prior=ships;return {...q,ships};});
+ const snaps=splitDispatches(decodedFrames);
  if(film.title==='FLEET DUEL'){
   snaps[0].who='DEPLOYMENT';snaps[0].turn=0;
   const final=snaps[snaps.length-1];
@@ -82,6 +104,7 @@ let started=false,latestDuel=null;
 export function duelResult(f,show=false){latestDuel=f;if(show){category188="";active=true;tab=0;index=0;note='';cover.len=0;}}
 export function cover(hud,put,rp){
  if(hud.aa)put(hud.aa,'style',off);
+ if(rp?.film&&hud.banner&&hud.log?.[0])lastPanel={list:globalThis.bfgBoxes,mode:active,head:hud.banner,log:hud.log[0],film:true};
  if(!active)return;
  if(cover.list!==globalThis.bfgBoxes){cover.list=globalThis.bfgBoxes;cover.len=0;}
  if(cover.len!==cover.list.length||cover.play!==!!rp){cover.len=cover.list.length;cover.play=!!rp;for(const b of cover.list)put(b,'style',off);}
@@ -143,7 +166,7 @@ function phoneFilm(put){
  }
  // The live and archived players have different HUD owners, but use
  // the same transport. Cache their banner and latest dispatch per HUD.
- if(!lastPanel||lastPanel.list!==boxList||lastPanel.mode!==active||!lastPanel.head||!lastPanel.log){
+ if(!lastPanel||lastPanel.list!==boxList||!lastPanel.film&&lastPanel.mode!==active||!lastPanel.head||!lastPanel.log){
   const head=boxList.find(b=>b.text?.startsWith('REPLAY · '));
   const log=boxList.find(b=>b.style?.includes(active?'color:#ffeecb;white-space:pre-line':'color: #f6ead2; text-align: center; white-space: pre-wrap'));
   lastPanel={list:boxList,mode:active,head,log};
@@ -197,14 +220,14 @@ export function archive(g,r,playing,play,put,kp,launch){
  part('head',category188&&tab===1?category188+' REPLAYS':'✦   BATTLE ARCHIVE',.04,6,.78,46,`letter-spacing:.1em;color:${gold};font-size:${W<280?12:rail?14:17}px;`);
  if(part('exit','✕',.82,5,.17,49,'',true)||wasOpen&&!returning&&kp('rp'))active=false;
  ['RESULT','DEVICE','ROOM'].forEach((label,i)=>{if(part('tab'+i,label,.035+i*.315,58,.30,48,(W<280?'font-size:12px;':'')+(i===tab?`color:${gold};border-color:${gold};`:''),true)){tab=i;index=0;note='';}});
- const list=tab===2?room:tab===1?shelf.map(f=>({f})).filter(({f})=>!category188||(f.title==='FLEET DUEL')===(category188==='MULTIPLAYER')):current?[{f:current}]:[];if(index>=list.length)index=0;
+ const list=tab===2?room:tab===1?shelf.map((f,slot)=>({f,slot})).filter(({f})=>!category188||!f?.title||(f.title==='FLEET DUEL')===(category188==='MULTIPLAYER')):current?[{f:current}]:[];if(index>=list.length)index=0;
  const item=list[index],raw=item?.t?read(item.t):item?.f,err=raw===copying?'Reading broadcast…':raw===oversize?'Too large to share':item?status(raw):'',f=err?null:raw;
  part('by',raw===copying?'ROOM BROADCAST':err?`${index+1} / ${list.length}   ·   UNAVAILABLE`:f?`${index+1} / ${list.length}   ·   ${item.t?item.t.player.name:f.date+' UTC'}`:['No finished battle','No saved battles','No broadcasts yet'][tab],.04,108,.92,30,`color:${blue}`);
  part('record',f?`${f.title}\n${f.match}\n${f.result}\n${f.frames.length} moments` : raw===copying?'Reading broadcast…':err?'RECORDING ERROR\n'+err:['Finish a battle to save or share it.','Save from RESULT or ROOM.','Share from RESULT or DEVICE.'][tab],list.length>1?.17:.035,140,list.length>1?.66:.93,108,`line-height:1.2;overflow-wrap:anywhere;font-size:${unit<.9||W<330?12:14}px;`);
  if(list.length>1)for(const d of [-1,1])if(part('turn'+d,d===1?'▶':'◀',d===1?.835:.005,168,.16,60,'',true)){index=(index+d+list.length)%list.length;note='';}
- part('tip',note||(raw===copying?'':err?'Playback unavailable':f?(f.v===2?'Snapshot checksums OK':'Legacy · structure checked'):['Share replaces your room broadcast.','Five device slots · newest first','Visible while together in this room'][tab]),.025,246,.95,38,`color:${blue};font-size:13px;`);
+ part('tip',(tab===1&&readFault79?'Device unavailable · saves protected':busy?'Saving…':note)||(raw===copying?'':err?'Playback unavailable':f?(f.v===2?'Snapshot checksums OK':'Legacy · structure checked'):['Share replaces your room broadcast.','Five device slots · newest first','Visible while together in this room'][tab]),.025,246,.95,38,`color:${blue};font-size:13px;`);
  if(item){if(f&&part('watch','▶   WATCH',.04,286,.92,48,`color:${gold};`,true)){try{play(f);}catch{note='This recording is incompatible';}}
- if((f||tab===1)&&part('save',tab===1?'DELETE':'SAVE',.04,340,.45,48,'',true)&&loaded&&!busy){if(tab===1){if(note==='Delete? Press again')store(shelf.filter(x=>x!==item.f));else note='Delete? Press again';}else if(shelf.length>=5)note='Delete a device replay to make space';else store([f,...shelf]);}
+ if((f||tab===1)&&part('save',tab===1?'DELETE':'SAVE',.04,340,.45,48,'',true)&&loaded&&!busy){if(tab===1){if(note==='Delete? Press again'&&deleteTarget1327?.shelf===shelf&&deleteTarget1327.slot===item.slot){deleteTarget1327=null;store(shelf.filter((x,i)=>i!==item.slot))}else{deleteTarget1327={shelf,slot:item.slot};note='Delete? Press again';}}else if(shelf.some(q=>q&&q.v===2&&f.v===2&&q.seal===f.seal&&JSON.stringify(q.checks)===JSON.stringify(f.checks)))note='Already saved on this device';else if(shelf.length>=5)note='Delete a device replay to make space';else store([f,...shelf]);}
  if(tab!==2?!!f:item.t===own){if(part('share',tab===2?'UNSHARE':'SHARE HERE',.51,340,.45,48,`color:${blue};font-size:${W<280?12:14}px;`,true)){const bytes=tab===2?[]:new TextEncoder().encode(JSON.stringify(f));if(!own)note='Waiting for player';else if(bytes.length>900000)note='Too large to share · save locally';else{own.chronicle.film=tab===2?[]:bytes;own.chronicle.stamp=tab===2?0:(Date.now()>>>0)||1;own.filmStamp=null;note=tab===2?'Broadcast removed':'Shared in this room';}}}}
  finish();
 }

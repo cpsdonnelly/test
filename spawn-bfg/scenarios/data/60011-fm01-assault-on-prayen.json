@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Fanatic Magazine 1 · PDF p.3–4 · Nate Montes",
+  "end": "The game lasts until one fleet is destroyed or disengages, or the attacker has scored 10 or more Assault Points.",
+  "victory": "These are determined normally for Planetary Assaults as described on p.76 of the rulebook."
+ },
  "code": "60011",
  "title": "Scenario Four: Assault on Pra'yen",
  "id": "fm01-assault-on-prayen",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 88,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-assault-on-prayen.md",

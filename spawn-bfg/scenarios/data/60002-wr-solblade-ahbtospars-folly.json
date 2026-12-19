@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Warp Rift 42 · PDF p. 10",
+  "end": "The game continues until the Solblade successfully lands on the planet or the Solblade is destroyed.",
+  "victory": [
+   "The Solblade player must reach the planet with at least one ship.",
+   "The number of success is dependent on how many points of the Solblade fleet made it: 0-100 make a Leadership test with a -1 modifier to see if it is a success. 101-200 make a Leadership test without modifier and between 201-250 make the Leadership test with a +1 modifier.",
+   "The Tyranid player wins if the Solblade is destroyed."
+  ]
+ },
  "code": "60002",
  "title": "Ahbtospar's Folly (Solblades, scenario five)",
  "id": "wr-solblade-ahbtospars-folly",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 116,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md",

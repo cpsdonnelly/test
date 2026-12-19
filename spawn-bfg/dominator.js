@@ -86,6 +86,14 @@ export function navy244(m,lod,kind,nova,forge=false,tubes=false){build(m,g=>{
  g.color(...ice);g.cylinder([side*.35,.018,z],[side*.478,.018,z],.025,.019,8)
  }}
  if(kind==='tyrant'){for(const i of [-1,1]){box(red,i*.239,.146,-.126,.106,.074,.207,.014);box(trim,i*.24,.184,-.112,.092,.012,.018,.003)}}
+ if(kind==='relentless'){
+  // Paired armoured feed trunks and a white recognition band across each shoulder.
+  for(const side of [-1,1]){
+   box(blue,side*.19,.154,-.026,.104,.06,.368,.012)
+   box(trim,side*.19,.186,-.026,.024,.009,.351,.003)
+   for(const z of [-.146,-.105])box(ice,side*.19,.191,z,.108,.012,.022,.003)
+  }
+ }
  if(kind==='lunar')box(ice,0,.202,.004,.071,.02,.368,.006)
  if(kind==='gothic'){for(const side of [-1,1]){g.color(...trim);g.cylinder([side*.113,.278,.289],[side*.113,.463,.289],.03,.004,8)}}
  const rim=[[0,-.454],[.058,-.446],[.225,-.385],[.316,-.339],[.333,-.278]];for(const side of [-1,1]){
@@ -98,7 +106,17 @@ export function navy244(m,lod,kind,nova,forge=false,tubes=false){build(m,g=>{
  for(const y of [-.156,.03]){pipe(steel,side*.154,y,.362,.105,.102,.115);pipe(trim,side*.154,y,.461,.018,.119);pipe(black,side*.154,y,.478,.012,.088);g.save();g.emissive(.8,.12,211,2);pipe(ice,side*.154,y,.49,.006,.059);g.restore()}
  }
  box(ice,0,-.05,-.278,.658,.366,.035);if(nova){box(blue,0,-.257,-.34,.251,.12,.174,.018);box(trim,0,-.249,-.424,.208,.105,.018);pipe(ice,0,-.268,-.611,.191,.047,.047);for(const z of [-.577,-.562,-.547,-.444])pipe(trim,0,-.268,z,.007,.055);pipe(black,0,-.268,-.615,.005,.039)
- }else if(grand&&!tubes){box(steel,0,-.198,-.382,.394,.105,.112,.021);box(trim,0,-.197,-.439,.27,.042,.009,.004)}else if(!carrierBB){box(steel,0,-.216,-.362,.502,.144,.145,.02);for(const x of [-.146,0,.146])for(const y of kind==='retribution'||kind==='victory'?[-.284,-.216,-.148]:[-.249,-.181]){pipe(trim,x,y,-.451,.039,.04);pipe(black,x,y,-.454,.005,.029)}}
+ }else if(grand&&!tubes){box(steel,0,-.198,-.382,.394,.105,.112,.021);box(trim,0,-.197,-.439,.27,.042,.009,.004)}else if(kind==='relentless'){
+  // Twin armoured launch racks stand clear of the curved ram.
+  for(const side of [-1,1]){
+   box(steel,side*.119,-.19,-.426,.234,.186,.134,.015)
+   box(trim,side*.119,-.19,-.488,.227,.178,.018,.006)
+   box(black,side*.119,-.19,-.496,.213,.166,.014,.005)
+   for(const x of [.066,.172])for(const y of [-.231,-.149]){
+    pipe(trim,side*x,y,-.524,.035,.037);pipe(black,side*x,y,-.529,.007,.028)
+   }
+  }
+ }else if(!carrierBB){box(steel,0,-.216,-.362,.502,.144,.145,.02);for(const x of [-.146,0,.146])for(const y of kind==='retribution'||kind==='victory'?[-.284,-.216,-.148]:[-.249,-.181]){pipe(trim,x,y,-.451,.039,.04);pipe(black,x,y,-.454,.005,.029)}}
  if(battlecruiser){
   // Raised gallery and heat fins aft of the stepped dorsal pair.
   box(blue,0,.242,.288,.446,.218,.124,.021);box(ice,0,.344,.287,.399,.044,.109)

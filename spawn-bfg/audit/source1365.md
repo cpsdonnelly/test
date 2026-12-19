@@ -1,0 +1,7 @@
+# 11 · The Influence of Space Power · review only
+[Pack pp2,6](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf) · [sheet](../scenarios/data/10256-tp-a3-space-power.json) · [trial diagram](../atlas/power1365.svg)
+
+High attack roll chooses zone, lower places first, alternate units. Fresh high d6 chooses first player; eight turns. Secret simultaneous stratagem reveal: all now; larger now then smaller T3; smaller now then larger T4. Two or four markers the preceding turn. First two outside enemy zone, additional two unrestricted. Entry within 15 cm, act normally. Standard VP plus a second destruction value, no double for cripples or disengagements. Secondary d6: 1–2 random friendly capital must kill/cripple equal or higher value; 3–4 retain half capital ships uncrippled including disengaged / outnumber opposing remaining capitals; 5–6 destroy/cripple a random enemy capital. No extra BP assigned to grades. Pack rules see [#10](source1363.md).
+
+Diagram: printed two parallel diagonals, horizontal and vertical arrows at top left, only one 45 cm callout. No zone labels, table dimensions or bottom-right offsets. Existing sheet coordinates 180,80 and 153,120 are illustrative, NOT measurements. Trial mirrors to 180,75 and 135,120; long edges alternative is not on the plate. No release or study approval.
+High d6 starts alternate terrain placement. No restriction on terrain types printed on p6.

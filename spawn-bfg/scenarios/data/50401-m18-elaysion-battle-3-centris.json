@@ -1,8 +1,14 @@
 {
+ "info": {
+  "source": "BFG Magazine 18 · PDF p.9–10 · Nate Montes",
+  "victory": "Not stated in the source",
+  "ruling": "Cruiser Clash scoring: 1 point per hit point lost by the enemy, plus 1 per crippled ship or 3 per destroyed ship, not both. Highest total wins; equal totals give a stalemate."
+ },
  "code": "50401",
  "title": "Battle 3: Liberation of Centris (Elaysion)",
  "id": "m18-elaysion-battle-3-centris",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 128,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-3-centris.md",

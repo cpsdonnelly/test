@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Planet Killer 1 (Fanatic Press), Invasion of Phillipa II, PDF page 42 (printed page 40) · Matt Sprange",
+  "victory": "If the Imperials win, they gain an extra 200 points to be used in Escalation. If Chaos wins, they gain an extra 200 points to be used in Escalation."
+ },
  "code": "20206",
  "title": "The Baiting Violator (The Bait)",
  "id": "pk-corribra-baiting-violator",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 178,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-baiting-violator.md",

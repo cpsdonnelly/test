@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Starblade (campaign of nine linked scenarios), Scenario II, PDF page 23",
+  "victory": "Standard victory conditions apply."
+ },
  "code": "10511",
  "title": "Starblade II: Veil of Sorrow",
  "id": "star-2-veil-sorrow",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 169,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-2-veil-sorrow.md",

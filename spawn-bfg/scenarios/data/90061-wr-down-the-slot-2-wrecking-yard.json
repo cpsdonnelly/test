@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Warp Rift 29 · PDF pp. 20-21 · Reg Steiner",
+  "victory": [
+   "Mission: This scenario is played exactly as stated above, except that the Imperial commander has the additional option of capturing nearly destroyed, crippled enemy cruisers.",
+   "Captured ships count victory points as if destroyed, for the capturing player.",
+   "Destroyed Iconoclasts are again at an extra 25 victory points.",
+   "Remember to change sides, and replay this scenario, with or without special torpedoes.",
+   "Compare scores for final player victory."
+  ]
+ },
  "code": "90061",
  "title": "Down the Slot, pt. 2: Through the Wrecking Yard!",
  "id": "wr-down-the-slot-2-wrecking-yard",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 69,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot-2-wrecking-yard.md",

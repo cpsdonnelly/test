@@ -1,8 +1,21 @@
 {
+ "info": {
+  "source": "Warp Rift 49 · PDF p. 37 · Si (Grotesque Misalignment)",
+  "end": "The game must last no more than 2 and a half hours",
+  "victory": [
+   "Full Victory points are awarded for each egg successfully held in the egg carrier at the end of the game - the carrier may disengage from the game as per standard rules, the eggs it leaves the game with are retained. If the carrier is destroyed during the game any eggs it was carrying are lost.",
+   "Half victory points are awarded for each egg held by any other ship which has survived or left the game.",
+   "The winner of the game is the player that has the most eggs held by any ship at the end of the game.",
+   "All other victory points are awarded as normal - as such the loser of the game may still attain more victory points overall.",
+   "Egg victory points",
+   "200 for each egg in carrier",
+   "100 for each in other ships"
+  ]
+ },
  "code": "50406",
  "title": "Nest Raid",
  "id": "wr-nest-raid",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 35,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-nest-raid.md",

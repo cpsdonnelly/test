@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Main (Revival) · PDF p. 22",
+  "end": "The battle lasts until the Reliquary has been destroyed or one fleet has been destroyed.",
+  "victory": [
+   "The Tau win if the Reliquary Structure has been destroyed (from low orbit) and at least one capital ship survived the battle to salvage destroyed Tau vessels.",
+   "If no cruiser remains it only counts as a draw.",
+   "If the Reliquary Structure survives it is a Chaos victory."
+  ]
+ },
  "code": "60004",
  "title": "Barrage",
  "id": "dd-barrage",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 56,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-barrage.md",

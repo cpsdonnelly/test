@@ -1,0 +1,7 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {capitals85} from '../capitals85.js'
+const s=fs.readFileSync('game.js','utf8'),code=s.slice(s.indexOf(' for(const t of [ATK(),DEF()])',s.indexOf('async function start882')),s.indexOf(' spawnFx({label:true,at:[1,-HW+NOVA_R',s.indexOf('async function start882')));assert(code.includes('placeUnit'))
+for(const team of [0,1]){
+ const G={cmd:[],units:[0,1].flatMap(t=>Array.from({length:t===team?2:3},()=>({team:t,ships:[{...structuredClone(capitals85.retribution),turn:45,ups:[]}]})))}
+ Function('G','ATK','DEF','keys','k','applyUps','placeUnit',code)(G,()=>team,()=>1-team,['nurgle'],0,()=>{},(u,l)=>Object.assign(u.ships[0],{x:l.spots[0].x,z:l.spots[0].z,yaw:l.yaw}))
+ const ships=G.units.map(u=>u.ships[0]),pick=name=>ships.find(s=>s.name===name),m=pick('Huud');assert.deepEqual([m.hp,m.speed,m.turn,m.shields,m.armor,m.armorFront,m.turrets,m.pts,m.ponderous],[8,25,45,2,5,6,4,290,false]);assert.deepEqual(m.weapons.map(w=>[w.range||w.speed,w.fp||w.lance||w.torp,w.arc||w.arcs]),[[60,12,'left'],[60,12,'right'],[60,4,['left','front','right']],[30,6,'front']]);for(const n of ['Huud','Prince Issus']){const q=pick(n);assert(q.z>=-6&&q.z<=-5.5&&q.yaw===3*Math.PI/4)}for(const n of ['Soul of Hate','Tormentation']){const q=pick(n);assert(q.x>=4&&q.x<pick('Faithful').x&&q.yaw===Math.PI/2)}assert.equal(pick('Faithful').yaw,Math.PI/2)
+}console.log('Cold Passage staging and Huud profile both sides')

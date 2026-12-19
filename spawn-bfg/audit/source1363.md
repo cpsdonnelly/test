@@ -1,0 +1,12 @@
+# 10 · A1 Manna from the Heaven · trial only
+[Mission pack, PDF 2 and 4](https://github.com/cpsdonnelly/BFG-Scenarios/blob/d6fe2e9ffb206ca7935ccfdfc7edc11d4e7b9f26/sources/Advanced_Tournament_Nemesis_Starblade/BFG%20Tournament%20Mission%20Pack.pdf) read directly, including diagram. [Transcription](../scenarios/data/10029-tp-a1-manna.json). [Distance study](../atlas/manna1363.svg).
+
+P4: central planet, high d6 starts alternating other terrain; high attack roll picks zone, low places first, alternate units. High fresh d6 chooses first or second. Eight turns. Ordinary VP plus each ship’s cost once for a complete round inside the well (both player turns); no special order including Brace at any instant except Burn Retros. No exclusion for crippled ships stated. D6 each: 1–2 enemy flagship destroyed full, crippled or forced off partial (any Hive Ship; Necron Sepulcher carrier, otherwise critical Ld losses 4/2). 3–4 remove all enemy escort squadrons full, below half partial. 5–6 secretly nominate enemy capital before deployment: hit-and-run or board full, destruction without either partial.
+
+P2: official list, 1250/1500 ceiling, cruiser or battleship required, Discipline and Mechanicus upgrades rolled per battle. No subplots. Two or 2½ hours; stop before an incomplete round, never simulate it. VP margins 0/150/750/1350 pay 9:9/11:7/14:3/17:0 BP. Sole remaining side on turns 2–5 gets 1000/750/500/250 extra VP unless primary focuses on leaving. Survive a rift jump: +1 BP. **Neither page gives Full/Partial a numeric reward.** Keep grades separate.
+
+Map check: printed lower band labelled 30 cm only; text applies to both. Original shows no planet or 50 cm restriction. Trial map overlays both: along the inner edge 30 cm off centre, exclusion extends 40 cm either way (30² + 40² = 50²). The 50 cm circle is not the gravity well. See ledger for unknowns. No release or training.
+
+## 1364 · counter semantics
+Standard afterTurn advances G.turn **before** the limit comparison and calls finish immediately when it exceeds maxTurns(). Alternating also increments before its comparison. A terminal counter of nine alone does not mean a ninth round took place. Check actual afterTurn player completions separately from the terminal sentinel. No alteration of turn limits or shared counters.
+The isolated clock fixture must also assign SC().turns to limit112 as scenario setup does. The raw default of ten is not this mission’s limit.

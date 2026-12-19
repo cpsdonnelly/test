@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 1 · PDF p.32–33 · Matt Sprange",
+  "end": "The campaign ends when either one fleet is completely annihilated or the pirate base has been destroyed. Naturally, either player may concede at any time.",
+  "victory": "However, if the pirate player manages to accumulate over 50 points of Renown whilst the Imperial player tries to track him down, then he may consider himself a successful pirate king and can start looking for new systems to plunder, systems where the Imperial Navy has little or no presence."
+ },
  "code": "50501",
  "title": "Pirates (new scenario, Magazine 1)",
  "id": "m01-pirates",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 208,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-pirates.md",

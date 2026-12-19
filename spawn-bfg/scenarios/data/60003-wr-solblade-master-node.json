@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Warp Rift 40 · PDF p. 15",
+  "end": "The game continues until the Solblade makes a successful landing or has been destroyed.",
+  "victory": [
+   "The Solblade must try to reach the planet. If they manage to land at least two Thunderhawks or Assault Craft on the planet it counts as a win. In order to do so a Solblade vessel must be within the gravity well of the planet and launch the attack craft; in the ordnance phase they must reach the planet's edge.",
+   "Then the Solblade needs to roll a dice: on a 4+ the landing has been a success. For each attack craft or drop pod above the two first the roll for success is lowered by 1.",
+   "The Solblade wins if the drop has been a success. It would be a major victory if the Tyranid fleet failed to reach the feeding threshold.",
+   "The Tyranid fleet wins if the Solblade has been destroyed. For a major victory it should feed at least 50% of the total fleet value."
+  ]
+ },
  "code": "60003",
  "title": "The Master Node (Solblades, scenario one)",
  "id": "wr-solblade-master-node",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 183,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-master-node.md",

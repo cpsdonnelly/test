@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "BFG Magazine 13 · PDF p.14–17 · John Lambshead",
+  "end": [
+   "The game ends when the Soul of Hate is destroyed or enters the warp through the warp gate.",
+   "When the Chaos battleship enters the warp, the Imperial player rolls a dice.",
+   "If the number rolled is equal to or greater than the total number of hit points remaining then the Soul of Hate is ripped apart by warp turbulence and demons feed on the souls of its crew."
+  ],
+  "victory": "The Imperial player wins if the Soul of Hate is destroyed but the Chaos player wins if the ship successfully enters the warp."
+ },
  "code": "10085",
  "title": "The Battle of the Cold Passage",
  "id": "m13-cold-passage",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 102,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-cold-passage.md",

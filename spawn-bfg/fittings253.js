@@ -1,9 +1,11 @@
+import {markerTypes,colonyHulls} from './rules.js'
 // Only recognized display identities. The replay loader checks the base class in both paths.
 const aliases253={cutterFish492:'rtcutter',courier487:'transport',tube446:'hellebore',wyrmKeel440:'wyrm4',hunter430:'hunt4',inqOne413:'inqcruiser',inqTwo413:'inqcruiser',inqBoth413:'inqcruiser',arm396Nova244:"arm396",exorcist396Fish280:"exorcist396",vengeance396Fish280:"vengeance396",avenger396Fish280:"avenger396",executorFish280:'executor',nephilimFish280:'nephilim',retaliatorFish280:'retaliator',mercuryFish257:'mercury',smWing2532:'smstrike',murderLance249:'murder',despoilerFish249:'despoiler',scope251:'cobra',forgeNova250:'mretribution',victoryHull247:'victory',victoryFish250:'victory',dauntfish235:'dauntless',sunCargo253:'hellebore',thornCargo253:'hook5',trader62Ion2530:'trader62',hero4Mine2530:'hero4',protectorMine2530:'protector'}
-Object.assign(aliases253,{heroRails257:'hero4',heroRailsMine257:'hero4',borKan257:'explorer4'})
+Object.assign(aliases253,{relicVault:'abase',surfaceGun:'wplat',supplyDepot:'wplat',mantisDive:'emissary',marauderVolley:'emissary',revivalEnvoy:'emissary',ryzonProtector:'protector',revivalProtector:'protector',lytanExplorer:'explorer4',lytanGuard:'warden5',revivalCarrier:'custodian',heroRails257:'hero4',heroRailsMine257:'hero4',borKan257:'explorer4'})
 for(const key of ['lunar','tyrant','mgothic','mlunar','mtyrant','mdictator'])aliases253[key+'Nova244']=key
 for(const key of ['mendeavour','mendurance','mdefiant'])aliases253[key+'Step251']=key
 for(const key of ['dragon4','wraith4'])for(const suffix of ['L','B','LB','G','LG'])aliases253[key+suffix+'253']=key
+aliases253.envoyTrap='emissary';aliases253.picketTrap='castellan'
 for(const suffix of ['Ion','Mine','MineIon','Grav','GravIon'])aliases253['emissary'+suffix+'2530']='emissary'
 for(let i=1;i<=7;i++)aliases253['shroud'+i+'Fit255']='shroud'
 export function base253(k){return Object.hasOwn(aliases253,k)?aliases253[k]:k}
@@ -31,12 +33,12 @@ export function yard253(s){
 export const broods253=['charybdis','scylla','guardian','prowler','carnivore','kraken','duct5','vdrone','edrone']
 // Stable visual data, never a rule input: bits for installed organs and spore count.
 export function genes253(s){
- if(!broods253.includes(s.cls)||!s.ups?.length)return 0
+ if(!broods253.includes(s.cls)||(!s.ups?.length&&!s.brood1387))return 0
  const a=s.weapons,prow=a.find(w=>w.mount==='prow'),thorax=a.filter(w=>['thorax','dorsal'].includes(w.mount)),port=a.filter(w=>w.arc==='left'&&!w.bays)
  const has=k=>Number(s.ups.includes(k)),decks=a.find(w=>w.bays),split=decks?.decks45||decks?.split57
  return (prow?.torp?1:prow?.lance?2:prow?.fp?3:0)|(Number(!!s.claws5)<<2)|(Number(!!s.tendrils5)<<3)|(Number(thorax.some(w=>w.torp))<<4)|(Number(thorax.some(w=>w.fp))<<5)|(Number(thorax.some(w=>w.lance))<<6)|(Number(!!split?.thorax)<<7)|(Math.min(3,Math.ceil((port.find(w=>w.fp)?.fp||0)/4))<<8)|(Math.min(3,Math.ceil((port.find(w=>w.lance)?.lance||0)/2))<<10)|(Math.min(3,split?.port||0)<<12)|(has('vanes62')<<14)|(has('shell62')<<15)|(has('vents62')<<16)|(has('cysts62')<<17)|(Number(s.claws5>2)<<18)|(Math.min(s.tendrils5||0,3)<<19)|(Number((prow?.torp||0)>4||has('bare468'))<<21)|(1<<22)
 }
-export function draw253(cls,genes,fit){if(fit&&valid255(cls,fit))return {yardFit255:{kind:yards257.indexOf(cls),fit}};const i=broods253.indexOf(cls);return genes&&i!==-1?{broodFit253:{kind:i,genes}}:{[cls]:true}}
+export function draw253(cls,genes,fit){if(colonyHulls[cls])return {colonyHull:colonyHulls[cls].rig};if(markerTypes[cls])return {tauToken:markerTypes[cls].token};if(fit&&valid255(cls,fit))return {yardFit255:{kind:yards257.indexOf(cls),fit}};const i=broods253.indexOf(cls);return genes&&i!==-1?{broodFit253:{kind:i,genes}}:{[cls]:true}}
 export const hulls255=['basha','killkroozer','terrorship','rtbrig','rtgalleon','rtgcarrier','rtgrandbay','rtgrand','rtline']
 // Keep 0..8 and old film codes stable. Low three bits = main swap; upper bits are independent kit.
 export const yards257=[...hulls255,'grunt','brute','ravager','onslaught','zzons','savage','hammer74','kroolboy','gorbag','slamblasta','dethdeala']

@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Warp Rift 11 · PDF pp. 30-32 · Roy 'Horizon' Amkreutz",
+  "victory": [
+   "Standard victory conditions are applied.",
+   "Sub plots",
+   "The Ork player gains 100 victory points if the Eliarenath's Gift escapes off the short table edge opposing the sunward table edge.",
+   "The Imperial Navy gains 200 victory points for the first ship or escort squadron that moves off the short table edge opposing the sunward table edge."
+  ]
+ },
  "code": "70116",
  "title": "Eliarenath's Gift",
  "id": "wr-eliarenaths-gift",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 70,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-eliarenaths-gift.md",

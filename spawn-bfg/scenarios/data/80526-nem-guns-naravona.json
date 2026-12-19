@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Gehenna Special Scenario, PDF page 43 (printed page 41)",
+  "end": "The game lasts until the Attacker destroys Naravona, or his fleet is destroyed/disengaged!",
+  "victory": "The Attacker must destroy Naravona at all costs!"
+ },
  "code": "80526",
  "title": "Guns of Naravona",
  "id": "nem-guns-naravona",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 161,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-guns-naravona.md",

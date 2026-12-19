@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Warp Rift 9 · PDF pp. 31-33 · CyberShadow",
+  "end": "The game ends when the Inquisition Black Ship exits the table via one of the short table edges (see above), or is destroyed (reduced to a hulk, etc).",
+  "victory": [
+   "The game ends when one of four conditions are reached:",
+   "Imperial Major Victory - The Imperial player may claim a major victory if the Inquisition Black Ship exits the table via the opposite, short table edge.",
+   "Imperial Minor Victory - The Imperial player gains a minor victory if the Chaos player successfully manages to defile the Black Ship, but the Imperial player subsequently destroys the vessel.",
+   "Chaos Minor Victory - The Chaos player achieves a minor victory if he manages to destroy the Inquisition Black Ship.",
+   "Chaos Major Victory - The Chaos player may claim a major victory if he manages to successfully conduct a hit and run attack on the Black Ship, desecrate it to turn it to a Daemon vessel, and then escort it off the same short table edge which it began the game at."
+  ]
+ },
  "code": "90066",
  "title": "Choir of a Thousand Voices",
  "id": "wr-thousand-voices",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 60,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-thousand-voices.md",

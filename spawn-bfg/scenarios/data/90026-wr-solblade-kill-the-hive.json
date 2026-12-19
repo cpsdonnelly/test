@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift issue 41 · PDF p. 17",
+  "end": "The game continues until the Solblade makes a boarding attack or the Solblade is destroyed",
+  "victory": "The Solblade player must score a critical hit through a boarding action versus the Hiveship. Or kill the Hiveships through boarding damage only. The Tyranid player wins if the Solblade is destroyed."
+ },
  "code": "90026",
  "title": "Kill the Hive (Solblades, scenario three)",
  "id": "wr-solblade-kill-the-hive",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 115,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_shortlist/kill-the-hive.md",

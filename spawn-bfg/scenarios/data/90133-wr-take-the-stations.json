@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Warp Rift 29 · PDF pp. 23-24 · Reg Steiner",
+  "victory": [
+   "Mission Complete: Victory points are as normally awarded from the rulebooks, except that each captured ship is worth normal victory points, plus an extra 50% in points.",
+   "The large station is worth 30 points destroyed, and 60 points captured, the small orbital station is worth 15 points if destroyed, and 30 points if captured.",
+   "The planet's air base is worth 15 points if captured and only 5 points if destroyed."
+  ]
+ },
  "code": "90133",
  "title": "Take the Stations!",
  "id": "wr-take-the-stations",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 99,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-take-the-stations.md",

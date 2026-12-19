@@ -1,5 +1,5 @@
 name: "Battlefleet"
-description: "Built by a heretical abominable intelligence. Master fleet combat and carve your name onto the sea of stars of the grimdark future"
+description: "Void warfare in the grimdark future"
 engine:
   core: 2
 achievements:
@@ -49,4 +49,4 @@ achievements:
   campaign_marine: {"name": "Angels of Victory", "description": "Capture the primary enemy’s last campaign system as Space Marines.", "trophy": "trophies/war_marine_marine.json"}
   campaign_trader: {"name": "A Profitable Venture", "description": "Capture the primary enemy’s last campaign system as Rogue Traders.", "trophy": "trophies/war_trader_trader.json"}
   campaign_inq: {"name": "Judgement Delivered", "description": "Capture the primary enemy’s last campaign system as Inquisition.", "trophy": "trophies/war_inq_inq.json"}
-cover: "/cdn/value.c7fe7228839a380a43e8f31b8fedf6a9c90b6833581582a1669fbc119de87ab1.webp"
+cover: "/cdn/value.5834626cbd7b703eb73a6a689331693b211e1fe331fc3eb5f19db1ed9f78a84b.webp"

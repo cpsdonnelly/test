@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "BFG Advanced Scenarios · PDF p. 6",
+  "end": "The game will last 8 full Game Turns or 2 hours, whichever comes first.",
+  "victory": [
+   "Score Victory Points as normal. The following Secondary Objectives can be completed for bonus Battle Points.",
+   "+4: If you deploy one or more Rift Stabilizers.",
+   "+2: If you completely destroy a capital ship or escort squadron.",
+   "+2: If you kill the enemy Admiral or if the enemy Admiral disengages."
+  ]
+ },
  "code": "90113",
  "title": "The Road to Hell",
  "id": "adv-road-to-hell",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 50,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/adv-road-to-hell.md",

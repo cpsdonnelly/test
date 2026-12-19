@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Warp Rift 49 · PDF p. 39 · Si (Grotesque Misalignment)",
+  "end": "The game must last no more than 2 and a half hours",
+  "victory": [
+   "In the shooting phase you may elect to fire pods of harvest squads at the corpse instead of shooting.",
+   "When within 10cm of the corpse Roll 1D6: this is the number of squads you have successfully launched at the corpse.",
+   "For each squad successfully landed you gain 20 victory points and subsequently for each full turn they are on the corpse until they are killed or extracted; if they are extracted you bank the victory points they harvested.",
+   "The winner is the player with the most victory points from harvesting. Other victory points are still in play - as such the winner may have less victory points than the loser overall.",
+   "Destroying the corpse does not carry additional victory points."
+  ]
+ },
  "code": "90402",
  "title": "The Corpse",
  "id": "wr-the-corpse",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 49,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-the-corpse.md",

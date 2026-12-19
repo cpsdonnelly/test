@@ -4,7 +4,7 @@ export const lessons586=[null,
  ['Port arc','Bring the stationary Murder into the left broadside. Your batteries reach 30 cm. Port is on the left when looking ahead.','Target in the port arc and within 30 cm.'],
  ['Batteries', 'Tap the Murder or FIRE. A closing capital is easier to hit than one moving away or abeam. Near and far range shift the column. Score two hits.', 'Two hits. Firepower becomes dice through the gunnery table. Each die still has to beat or equal the armour.'],
  ['Shields', 'Each absorbed hit leaves a blast marker. Each marker touching the Murder suppresses one shield. Fire through markers shifts the column right. Keep firing until the hull takes damage.', 'Shields down and a hit through to the hull.'],
- ['Lances', 'Use batteries first, then port lances. Lances hit on 4+ without the gunnery table or an armour check. Shields can still stop them.', 'Both weapons fired.'],
+ ['Lances & split fire', 'Fast Fire groups your shots. Tap ⚙ → Volley → Select Systems to fire batteries and lances separately. This setting stays on in solo battles.', 'Both weapons fired.'],
  ['Torpedoes', 'Launch in shooting. In the ordnance phase the salvo runs straight before the enemy moves. Turrets fire first. Survivors test armour, bypassing shields.', 'Salvo resolved.'],
  ['Orders', 'One special order per ship. Try Lock On before moving. Roll 2D6 no higher than leadership. On success, hold course and reroll misses.', 'Lock On check resolved.'],
  ['Brace', 'The Murder closes and fires. Use Brace for Impact. Success gives a 4+ save past shields and halves your guns. Hull damage may cause criticals. At half hull you’re crippled.', 'Brace drill complete.'],
@@ -22,7 +22,7 @@ export function group586(n){
  return fleet}
  if(n===9)return [[['lunar']],[['iconoclast']]]
  if(n===10)return [[['lunar'],['lunar']],[['murder'],['slaughter']]];return [[['lunar']],[['murder']]]}
-export function fleets586(n,cmd,names){return group586(n).map((rows,t)=>{
+export function fleets586(n,cmd,names,split=false){return (split?[[["lunar"]],[["murder"],["murder"]]]:group586(n)).map((rows,t)=>{
  const used={};const units=rows.map((row,i)=>{const ships=row.map(c=>{const j=used[c]||0;used[c]=j+1;return [c,names[c]?.[j]||c+' '+(j+1)]});return {name:ships.length>1?ships[0][0].toUpperCase()+' wing':ships[0][1],ships,up:[],slot80:i}})
  return {side:t?'CHAOS':'IMPERIAL NAVY',list:t?'incursion':'gothic',units,cmd:n>=12?{...cmd[t],aboard:units[n===13?units.length-1:0].ships[0][1]}:null}
 })}
@@ -45,11 +45,12 @@ export function card586(A,ui,put,plate,action){
    item((done&&!A.repeat?'✓  ':'')+String(n).padStart(2,'0')+'    /    '+lesson[0].toUpperCase(),y,42,null,l,w,true)
    item(done?A.report||lesson[2]:lesson[1]+'\n\nPractice only · no medals or wins',y+44,137,null,l,w,false,'font-size:'+Math.min(small?12:14,w/21)+'px;')
    item(done&&n===lessons586.length-1?'TITLE':'LESSONS',y+185,44,done&&n===lessons586.length-1?'home':'list',l,half);item(A.repeat?'TRY AGAIN':done?(n+1<lessons586.length?'NEXT   ›':'LESSONS'):'BEGIN   ›',y+185,44,A.repeat?'retry':done?(n+1<lessons586.length?'next':'list'):'begin',l+half+6,half,true)
-   if(done&&!A.repeat)item('↶   RETRY',y+232,39,'retry')
+   if(n===5&&!A.split1311)item('PRACTISE SPLIT FIRE  ·  2 TARGETS',y+232,39,'split1311',l,w,true)
+   else if(done&&!A.repeat)item('↶   RETRY',y+232,39,'retry')
   }
  }else if(A.early){
    const y=ay+5;item('‹  LIST',y,36,'list',l,68);item(n+'   /   '+lesson[0].toUpperCase(),y,36,null,l+71,w-147,true);item('RESET',y,36,'retry',l+w-73,73)
-   item(A.note,y+40,small?43:65,null,l,w,false,'background:#111a29e6;')
+   item(A.note,y+40,small?48:65,null,n===5?l+48:l,n===5?w-48:w,false,'background:#111a29e6;'+(n===5?'font-size:12px;':''))
    A.keys.forEach(([label,key],j)=>{const b=(w+6)/A.keys.length;item(label,base,46,key,l+j*b,b-6,j===A.keys.length-1)})
    if(A.detail)item(A.detail,base-(small?44:82),small?41:76,null,l,w,false,'background:#141222eb;')
  }

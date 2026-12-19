@@ -1,8 +1,27 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 7",
+  "victory": [
+   "Score victory points as normal with no special additions.",
+   "SECONDARY OBJECTIVE",
+   "Each player rolls a d6 at the start of the game before deployment and consults the table below.",
+   "1-2: Navigate the warp rift.",
+   "FULL - Successfully have a ship/squadron navigate the rift.",
+   "PARTIAL - Lose a ship/squadron attempting to navigate the rift.",
+   "3-4: Deplete the enemy's escort screen",
+   "FULL - Destroy or force to disengage all the enemy's escorts.",
+   "PARTIAL - Destroy or force to disengage half the enemy's escorts.",
+   "Reroll your submission if your opponent's fleet has no escorts.",
+   "5-6: Break the line",
+   "Your mission is to get 4 \"points\" of ships off the opponent's side of the board. These ships will not count as disengaged for the purposes of victory points. Battleships are worth 4 points, Cruisers are worth 2 points, Escorts are worth 1 point for every full 3 ships in the squadron that get off the board.",
+   "FULL - Get 4 points off.",
+   "PARTIAL - Get 2 points off."
+  ]
+ },
  "code": "90101",
  "title": "A4 Battle on the Edge of the Warp",
  "id": "tp-a4-edge-of-warp",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 12,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a4-edge-of-warp.md",

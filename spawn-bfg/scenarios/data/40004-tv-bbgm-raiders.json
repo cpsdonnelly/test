@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed pages 72-73 (PDF pages 73-74), Scenario Forty-Two · BFG BBGM · BBGM team",
+  "end": "The Game continues for eight turns, or until one Fleet Disengages. Transport Ships may only Disengage by moving off the table.",
+  "victory": [
+   "The Attacker must Destroy the Transports so that the Real Capacity of Destroyed Transports is more than half of the Target Capacity.",
+   "Due to the random nature of this Scenario it's possible to roll Real Capacity so low that victory is unachievable, in that case the Attacker has to destroy every Transport to win."
+  ]
+ },
  "code": "40004",
  "title": "Raiders (BBGM version)",
  "id": "tv-bbgm-raiders",
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "source": "Tactica Voidis, printed p.72-73 (PDF p.73-74), scenario 42",
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-raiders.md",

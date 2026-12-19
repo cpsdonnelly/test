@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed page 74 (PDF page 75), Scenario Forty-Three · BFG BBGM · BBGM team",
+  "end": "The Game continues until one Fleet is Destroyed or Disengages but not more than six turns.",
+  "victory": "The player who completes the most Points of Interest is the winner. In case of a tie the Game is a draw."
+ },
  "code": "90169",
  "title": "Points of Interest",
  "id": "tv-points-of-interest",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 38,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-points-of-interest.md",

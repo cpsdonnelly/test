@@ -1,7 +1,10 @@
 // XR06:81–86. Trade a whole hold for a pair of half holds or two for a heavy.
 const broad=(fp,range)=>({name:'Macrobatteries',fp,range,arcs:['front','left','right']})
 const stock={escort:true,transport:.5,hp:1,speed:15,pivot:0,turn:45,shields:1,armorFront:5,armor:5,turrets:1}
-export const freight500={decoy502:{...stock,title:'Q-Ship',transport:1,noCredit501:true,shields:2,turrets:2,weapons:[broad(3,30),{name:'Lance',arc:'front',range:30,lance:1}]},escort501:{...stock,title:'Escort Carrier',transport:1,noCredit501:true,hp:2,turrets:2,weapons:[{...broad(2,15),mount:'dorsal'},{name:'Launch bays',mount:'bays',bays:2,arc:'front',decks45:{port:1,starboard:1},loaded:true}]},clip500:{...stock,title:'Fast Clipper',speed:20,weapons:[]},armed500:{...stock,title:'Armed Freighter',weapons:[broad(3,30)]},bulk500:{...stock,escort:false,title:'Heavy Transport',transport:2,kind:'cv',hp:6,pivot:10,shields:2,turrets:2,weapons:[...['left','right'].map(arc=>({name:'Side batteries',fp:3,range:15,arc})),{...broad(2,15),mount:'dorsal'}]}}
+// Magazine 4, p12. Printed Ld including the penalty belongs to the manifest.
+export const forgeTender={title:'Goliath Forge Tender',kind:'cr',transport:1,tender1081:true,hp:6,speed:15,pivot:10,turn:45,shields:2,armor:5,armorFront:5,turrets:2,weapons:[
+ ...['port','starboard'].map((mount,j)=>({mount,name:mount+' battery',range:15,fp:3,arc:j?'right':'left'})),{...broad(3,15),mount:'dorsal'}]}
+export const freight500={forgeTender,decoy502:{...stock,title:'Q-Ship',transport:1,noCredit501:true,shields:2,turrets:2,weapons:[broad(3,30),{name:'Lance',arc:'front',range:30,lance:1}]},escort501:{...stock,title:'Escort Carrier',transport:1,noCredit501:true,hp:2,turrets:2,weapons:[{...broad(2,15),mount:'dorsal'},{name:'Launch bays',mount:'bays',bays:2,arc:'front',decks45:{port:1,starboard:1},loaded:true}]},clip500:{...stock,title:'Fast Clipper',speed:20,weapons:[]},armed500:{...stock,title:'Armed Freighter',weapons:[broad(3,30)]},bulk500:{...stock,escort:false,title:'Heavy Transport',transport:2,kind:'cv',hp:6,pivot:10,shields:2,turrets:2,weapons:[...['left','right'].map(arc=>({name:'Side batteries',fp:3,range:15,arc})),{...broad(2,15),mount:'dorsal'}]}}
 export async function book500(fs,d,capacity,left,ask,charge=()=>{}){
  const initial=left;
  const full=[],heavy=[];let n=capacity;

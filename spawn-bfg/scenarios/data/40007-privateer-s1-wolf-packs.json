@@ -1,8 +1,21 @@
 {
+ "info": {
+  "source": "Fanatic Magazine 7 · PDF p.1–3 · Matt Keefe",
+  "end": "The game continues until the last member of the defending fleet leaves the table or is destroyed. The game can also end once the attacker's disengage, representing the raiders having had their fill of stolen cargo and fleeing with the spoils.",
+  "victory": [
+   "Victory Points are used to determine victory. Victory Points are not determined in the normal manner in this scenario, instead the following system is used:",
+   "Destroyed Transports - for each transport destroyed, the attacker earns a number of Victory Points equal to the total cost of the ship (ie, the cost allotted as its cargo before the game).",
+   "Escaping Transports - any transports which leave the table via the opposite short table edge earn the defending player a number of Victory Points equal to the total cost of the ship.",
+   "Neither player earns Victory Points for destroying enemy vessels in this scenario.",
+   "The player with the highest Victory Points total at the end of the game is the winner.",
+   "The defender earns no Victory Points for attacking vessels which disengage - the attackers can freely disengage once they think they have enough captured cargo to win the game.",
+   "If for any reason defending ships disengage, they count as destroyed."
+  ]
+ },
  "code": "40007",
  "title": "Privateer Scenario I: The Wolf Packs",
  "id": "privateer-s1-wolf-packs",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 40,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/privateer-s1-wolf-packs.md",

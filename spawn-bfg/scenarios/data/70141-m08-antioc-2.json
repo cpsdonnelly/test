@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "BFG Magazine 8 · PDF p.7–8",
+  "victory": [
+   "Besides the obvious objective of slugging it out with the opponent, the experimental ship must be located, boarded and escorted off the table.",
+   "Both sides gain Victory points for crippling or destroying enemy ships as normal.",
+   "The experimental ship cannot disengage using a dice roll, since every ship on the tabletop within range will probably have sensors closely tracking it.",
+   "It must escape via the table edge opposite the asteroid field in order to successfully disengage."
+  ]
+ },
  "code": "70141",
  "title": "Antioc 2: Desperate Search",
  "id": "m08-antioc-2",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 119,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-2.md",

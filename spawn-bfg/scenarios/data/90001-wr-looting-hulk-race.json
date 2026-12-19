@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Warp Rift 28 · PDF p. 18 · S.A.N.G.",
+  "victory": "VPs are awarded as normal plus 50 points for each piece of recovered tech, to recover tech you must disengage or move off the edge of the table a ship with tech inside it, each piece of tech inside the ship gives you 50 points, if you manage to tow the hulk off the table you get D6 x 75 points, if you board a ship with tech in it and win then all the tech inside it is transferred to your ship, if a ship with tech in is destroyed, the tech is lost."
+ },
  "code": "90001",
  "title": "Looting the Hulk: Race for the Hulk (Option A)",
  "id": "wr-looting-hulk-race",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 32,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-race.md",

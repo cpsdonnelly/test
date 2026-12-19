@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Historical Scenario, PDF pages 50-51 (printed pages 48-49)",
+  "end": "The game lasts eight turns.",
+  "victory": "Calculate the victory points as normal. In addition the player gains a number of points equal to 50% (10% if crippled) of the ship's value for every Imperial vessel which leaves the table by the Chaos table edge."
+ },
  "code": "10073",
  "title": "The Fall of Great Armada",
  "id": "nem-great-armada",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 105,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-great-armada.md",

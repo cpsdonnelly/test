@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Special Scenario, PDF page 59 (printed page 57)",
+  "end": "The game lasts six complete turns or until your cruiser is destroyed (sic!).",
+  "victory": "If you have your cruiser on the table, undamaged at the end of the sixth turn, and you have destroyed at least one asteroid you may claim yourself the winner."
+ },
  "code": "80102",
  "title": "Gunnery Practice",
  "id": "nem-gunnery-practice",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 31,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md",

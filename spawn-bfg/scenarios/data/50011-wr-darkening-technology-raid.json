@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "Warp Rift 25 · PDF pp. 11-12 · Reg Steiner (\"Reg\")",
+  "victory": [
+   "Scoring: The attacker force must exit the battle along the short table edge, opposite of the short edge used to enter the battle. 50 points for each destroyed cargo class ship, and normal points for destroyed enemy warships.",
+   "Any lost attacker vessels subtract their points cost from the total.",
+   "Being a raid, any number of destroyed enemy ships is a victory.",
+   "It is only a larger, or smaller, victory judged against attacker losses and enemy losses."
+  ]
+ },
  "code": "50011",
  "title": "Darkening Technology Raid",
  "id": "wr-darkening-technology-raid",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 28,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-darkening-technology-raid.md",

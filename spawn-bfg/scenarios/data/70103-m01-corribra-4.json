@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "BFG Magazine 1 · PDF p.42–43 · Matt Sprange",
+  "end": "The game ends when either the fleet or the Gork's Pay has been destroyed or has disengaged.",
+  "victory": [
+   "If the Imperials manage to destroy the Gork's Pay, then Captain Leigh has fulfilled all his orders and may return in triumph to the Corribra Sector. If the Gork's Pay manages to destroy or drive back the entire Imperial fleet, then surely he is destined for great things.",
+   "Now, Gutztoof can disengage during this battle but such a cowardly thing should never even enter an Ork Warlord's mind!",
+   "In this case, the Imperial player can consider himself as drawing the campaign, but the Ork player has most certainly lost!"
+  ]
+ },
  "code": "70103",
  "title": "Corribra: Mission IV, Destroy the Gork's Pay!",
  "id": "m01-corribra-4",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 157,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md",

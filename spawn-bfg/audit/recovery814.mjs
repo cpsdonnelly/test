@@ -13,7 +13,7 @@ if(dir){
  globalThis.bfgBench={}
  const a=await loadGame('newGame G records readyLog readFailure saveService LISTS defaultBuild'.split(' '));for(let i=0;i<50&&!a.readyLog;i++)await new Promise(r=>setTimeout(r,5));assert(a.readyLog&&!a.readFailure);a.newGame();Object.assign(a.G,{scen:'fleet',atk:0,auto:false})
  if(+pass)assert.deepEqual(a.records,JSON.parse(readFileSync(dir+'/expected','utf8')))
- for(const id of Object.keys(a.LISTS)){const r=a.records[id]??={roster:a.defaultBuild(0,id,true),renown:1,turn:0,hulls:{}};r.turn++;r.renown+=2;r.pending33={honours:id,trial:+pass};assert.equal(r.turn,+pass+1)}
+ for(const id of Object.keys(a.LISTS)){const r=a.records[id]??={roster:a.defaultBuild(0,id,true),renown:1,turn:0,hulls:{}};r.turn++;r.renown+=2;r.pending33={options:[],queue34:[],honours:id,trial:+pass};assert.equal(r.turn,+pass+1)}
  writeFileSync(dir+'/expected',JSON.stringify(a.records));await a.saveService();console.log('process',pass,Object.keys(a.records).length,'campaigns');process.exit(0)
 }
 const tmp=mkdtempSync('/tmp/recovery814-');let failed=0

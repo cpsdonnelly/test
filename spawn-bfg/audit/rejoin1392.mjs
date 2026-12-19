@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import './private1341.mjs'
+const s=fs.readFileSync('online.js','utf8'),run=Function(s.slice(s.indexOf('function lostParty1392'),s.indexOf('function pick1391'))+'return lostParty1392')(),me={party:{id:3}},r={privateMatch:true,salt:41,foe:52,side:0,rules391:4,variant1278:5},q={player:{party:{id:2}},signal:{...r,salt:52,foe:41,side:1}}
+for(const bad of [{privateMatch:false},{salt:42},{foe:42},{side:0},{rules391:1},{variant1278:3},{short1270:true},{clash1271:true}]){let b={...q,signal:{...q.signal,...bad}};assert.equal(run(r,me,[b]),null);assert.equal(run(r,me,[b,q]),q)}q.player.party.id=3;assert.equal(run(r,me,[q]),null);console.log('party shortcut filters passed')

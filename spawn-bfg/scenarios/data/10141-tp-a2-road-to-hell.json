@@ -1,8 +1,29 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 5",
+  "end": "The game will last eight (8) turns.",
+  "victory": [
+   "Calculate victory points as normal. In addition, each non-crippled ship within 20 cm of the warp rift at the end of the game earns a VP bonus equal to the cost of the ship.",
+   "Secondary Objectives:",
+   "Each player rolls a d6 at the beginning of the game and consults the table below:",
+   "1-2: Into the Rift",
+   "Have at least one ship attempt to navigate the rift.",
+   "Full – Have one capital ship or escort squadron successfully enter and exit the warp rift.",
+   "Partial – Have one capital ship or escort squadron enter the warp rift, but be destroyed.",
+   "3-4: Protect the Planet",
+   "Clear the space around the planet of all enemy ships.",
+   "Full – At the end of the game, you have at least one non-crippled capital ship or escort squadron at 50+% of their starting strength within 20 cm of the planet, and your opponent has none.",
+   "Partial – You have more non-crippled capital ships and escort squadrons at 50+% of their starting strength within 20 cm of the planet than your opponent does.",
+   "5-6: Rally to the Flag",
+   "Protect the flagship from enemy attacks.",
+   "Full – Your flagship is not crippled and has not disengaged by the end of the game.",
+   "Partial – Your flagship was crippled and/or disengaged."
+  ]
+ },
  "code": "10141",
  "title": "A2 The Road to Hell",
  "id": "tp-a2-road-to-hell",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 197,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a2-road-to-hell.md",

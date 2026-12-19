@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 16 · PDF p.25–27",
+  "end": "The game lasts until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.",
+  "victory": "These are determined normally for planetary assaults as described on p.76 of the rulebook."
+ },
   "code": "60502",
   "title": "Battle 2: Bairsten Prime",
   "id": "m16-bairsten-prime",
-  "approved": false,
+  "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
   "reviewOnly": true,
   "sheet": 125,
   "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m16-bairsten-prime.md",

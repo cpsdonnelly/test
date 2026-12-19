@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Battlefleet Gothic 2002 Annual, printed pages 72-73 (PDF pages 74-75)",
+  "victory": [
+   "Both sides score 'assault points', and the victor is the side with the most assault points at the end of the battle, or the first to reach a predetermined total.",
+   "This is kind of a reverse Planetary Assault. The Space Marines start on the low orbit table, within assault distance of the planet's table edge, and must prevent the enemy from landing any troops on the world.",
+   "However, rather than attempting to destroy as much of the enemy as possible, the first time a Space Marine ship approaches within 45cm of an enemy capital ship or escort squadron, it scans and identifies it (this doesn't affect either vessel's ability to move or shoot).",
+   "The Space Marine ships can exit off the table edge or disengage without giving away victory points (unless they have been crippled).",
+   "The Space Marines score VPs equal to the points value of each enemy vessel or squadron they identify, the enemy score VPs for destroying or crippling ships as normal."
+  ]
+ },
  "code": "60216",
  "title": "Scenarios Involving Space Marines (five variant ideas)",
  "id": "ann-sm-scenarios",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 209,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-sm-scenarios.md",

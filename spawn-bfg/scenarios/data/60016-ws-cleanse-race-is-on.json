@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Warp Storm (White Dwarf Presents), part 1, PDF page 61 · To Cleanse the Stars · Gav Thorpe and Andy Chambers",
+  "victory": "Both sides score 'assault points', and the victor is the side with the most assault points at the end of the battle, or the first to reach a predetermined total."
+ },
  "code": "60016",
  "title": "The Race Is On (Space Marine variant of Planetary Assault)",
  "id": "ws-cleanse-race-is-on",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 206,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-cleanse-race-is-on.md",

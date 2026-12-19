@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 18",
+  "end": "All games go 8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "victory": [
+   "Primary Objective: Standard Victory Conditions.",
+   "Wrecks: There are 7 wrecks. Each one of these wrecks is worth 200 VP.",
+   "Secondary Objective: Wrecks",
+   "Each Wreck (to a maximum of +3 points): 1 point",
+   "Your Auxiliary Fleet claimed a Wreck: 1 point"
+  ]
+ },
  "code": "90041",
  "title": "C3 Wrecks O' Plenty",
  "id": "tp-c3-wrecks",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 201,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c3-wrecks.md",

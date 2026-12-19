@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Fanatic Online 26 · PDF p.1–2 · Michael Pike",
+  "end": "The game lasts until the Favoured Concubine is destroyed or escapes via the short edge opposite its set up area.",
+  "victory": [
+   "Favoured Concubine escapes without being boarded - Major Chaos Victory",
+   "Favoured Concubine escapes after being boarded - Minor Chaos Victory",
+   "Favoured Concubine is destroyed without being boarded - Minor Grey Knight Victory",
+   "Favoured Concubine is destroyed after being boarded - Major Grey Knight Victory",
+   "Any other result is a draw."
+  ]
+ },
  "code": "90181",
  "title": "Reunion at Daemon Run",
  "id": "fo26-reunion-at-daemon-run",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 87,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo26-reunion-at-daemon-run.md",

@@ -1,8 +1,29 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 9",
+  "end": "The game will last 8 full turns or 2 hours, whichever comes first.",
+  "victory": [
+   "Primary Objective (Victory Points): Score Victory Points as normal with this exception: any ships destroyed by being sucked into the black hole give 1/2 their cost in Victory Points to the opposing player.",
+   "Secondary Objective: Each player rolls a d6 at the start of the game before deployment and consults the table below:",
+   "1-2 Headhunters",
+   "Take, cripple or destroy the enemy flagship.",
+   "Full: Destroy the enemy flagship.",
+   "Partial: Cripple or force the enemy flagship to disengage.",
+   "For the purposes of this sub mission, any Tyranid Hive Ship counts as a flagship. Necron fleets with a Sepulcher count the Sepulcher carrying ship as the flagship. Otherwise causing -4 LD worth of damage through critical hits is a full success and -2 LD of damage is a partial success.",
+   "3-4 Deplete the Enemy's Escort Screen",
+   "Full: Destroy or force to disengage all the enemy's escorts.",
+   "Partial: Destroy or force half the enemy's escorts to disengage.",
+   "Reroll if your opponent's fleet has no escorts.",
+   "5-6 Break the Line!",
+   "Your mission is to get 4 'points' of ships off the opponent's side of the board. These ships will not count as disengaged for the purposes of Victory Points. Battleships are worth 4 points, Cruisers are worth 2 points, and Escorts are worth 1 point for every 3 ships in the squadron that exits the board.",
+   "Full: Get 4 points off.",
+   "Partial: Get 2 points off."
+  ]
+ },
  "code": "10146",
  "title": "A6 The Black Hole",
  "id": "tp-a6-black-hole",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 198,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a6-black-hole.md",

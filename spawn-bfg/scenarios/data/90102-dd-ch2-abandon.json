@@ -1,8 +1,14 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Chapter II: Distant Sun · PDF p. 41",
+  "end": "The game ends when Nua'ta manages to launch the orbital mines or if one of the Tau vessels is destroyed.",
+  "victory": "If any of the Tau vessels is destroyed the game is lost to them. Nua'ta must deploy his mines within 15cm of the Kraken Group. At the moment of launch the game ends."
+ },
  "code": "90102",
  "title": "Chapter Six, Abandon All Hope",
  "id": "dd-ch2-abandon",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 147,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-abandon.md",

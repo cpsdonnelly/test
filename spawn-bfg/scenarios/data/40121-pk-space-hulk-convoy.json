@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Planet Killer 1 (Fanatic Press), PDF page 50 (printed page 48) · Uwe Wegner",
+  "victory": [
+   "The Imperial fleet must get the Space Hulk off the opposite table edge.",
+   "If the Space Hulk has taken over 15 points of damage then the ambushers win, the Space Hulk is useless for research after taking so much damage.",
+   "The Imperial fleet also wins if it destroys or chases away the enemy fleet."
+  ]
+ },
  "code": "40121",
  "title": "Space Hulk Convoy",
  "id": "pk-space-hulk-convoy",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 94,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-space-hulk-convoy.md",

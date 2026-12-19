@@ -1,8 +1,20 @@
 {
+ "info": {
+  "source": "Warp Rift 48 · PDF p. 27 · Gagassi",
+  "victory": [
+   "The Attacker goal is to deploy troops on the astropathic relay station of Srinagar and then leave the battlefield.",
+   "To achieve these objectives the Attacker needs to launch at least one planetary assault on the planet.",
+   "To launch a planetary assault a capital ship needs to be in the gravity well of the planet during its turn, when a ship launches a planetary assault, it can't do anything else (including firing, move, turn or be on special orders).",
+   "After that, the Attacker needs to leave the battlefield with at least half his capital ships at one edge of the table that is not sunward. The flagship of the Attacker must be part of the leaving ships.",
+   "The Defender goal is to prevent the planetary assault and destroy as many Chaos ships as he can.",
+   "If after 10 rounds there is no planetary assault or if the enemy flagship is destroyed, the Defender win the battle.",
+   "If the Attacker succeeds in launching a planetary assault but leaves with less than half of his ships, it is considered only a Pyrrhic victory."
+  ]
+ },
  "code": "80116",
  "title": "Battle of Srinagar",
  "id": "wr-battle-of-srinagar",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 57,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-battle-of-srinagar.md",

@@ -1,6 +1,7 @@
+import {lineRules as line,lineAllowance,breachReport,platformCount} from './rules.js'
 // XR14 Line Breaker on the 180 x 120 table: defender within 60cm of its long edge, attacker within 15cm of the
 // other, platforms more than 30cm from every edge and more than 15cm from each other.
-export const breach={name:'LINE BREAKER',turns:0,limits:{atk:1000,def:850},defFirst:true,atkFirst:true,
+export const breach={name:'LINE BREAKER',turns:0,limits:{atk:line.attack,def:lineAllowance},defFirst:true,atkFirst:true,
  sub:'1000 each. Defenders reserve 150 for five satellites.\nClear every platform and exit a capital ship across\nthe opposite long edge. Attackers move first.'};
 const HW=9,HD=6;
 // the AI's platform spots: 20cm apart along the centre line, then rows 15cm either side
@@ -17,16 +18,51 @@ export function lineOK(G,u,spots,touch){
  return true
 }
 export async function barrier(G,a){
- const team=1-G.atk,count=G.barrierCount553=a.count??5;
- const auto=a.isAI(team)||await a.ask({title:`Line Breaker · ${30*count} pts`,body:'Independent platforms, 30 points each. Use a mixed formation?',yes:'BALANCED',no:'CUSTOM'});
+ const team=1-G.atk,count=G.barrierCount553=a.count??line.mix.length;
+ const auto=a.isAI(team)||await a.ask({title:`Line Breaker · ${line.price*count} pts`,body:'Independent platforms, 30 points each. Use a mixed formation?',yes:'BALANCED',no:'CUSTOM'});
  for(let i=0;i<count;i++){
-  const pick=auto?[true,false,'alt',false,true][i%5]:await a.ask({title:'Platform '+(i+1)+' / '+count,body:'All round · battery FP6, laser S1 or torpedoes S6',yes:'BATTERY',no:'LASER',alt:'TORPS'});
-  const name='Bulwark '+(i+1),key=pick===true?'wplat':pick===false?'lplat':'otorp';
+  const pick=auto?null:await a.ask({title:'Platform '+(i+1)+' / '+count,body:'All round · battery FP6, laser S1 or torpedoes S6',yes:'BATTERY',no:'LASER',alt:'TORPS'});
+  const name='Bulwark '+(i+1),key=auto?line.mix[i%line.mix.length]:pick===true?'wplat':pick===false?'lplat':'otorp';
   const u=a.musterUnit({},team,{name,ships:[[key,name]]});u.barrier58=true;u.ships[0].dockTarget=true;
  }
 }
 export function status58(G){
  let lost=0,exit=false;
  for(const q of G.ships){if(q.unit.barrier58&&q.dead)lost++;if(q.team===G.atk&&!q.escort&&q.escaped&&!q.dead)exit=true}
- return {won:lost===(G.barrierCount553??5)&&exit,lost,exit,line:'Platforms '+lost+'/'+(G.barrierCount553??5)+' · Capital '+(exit?'through':'must cross')}
+ return breachReport(lost,exit,G.barrierCount553??line.mix.length)
+}
+
+
+export const lineScenario={
+ guardStarter:true,
+ defencePatrol(list){
+  const rows={
+   expedition:[['rtgalleon'],['rtbrig'],['tyrant'],['rtconveyor'],Array(6).fill('rtcaravel')],
+   hivefleet:[['charybdis'],['scylla'],[...Array(7).fill('edrone'),'vdrone','vdrone'],
+    [...Array(4).fill('edrone'),'kraken','kraken']],
+   gestating:[['scylla'],['scylla'],['prowler'],['carnivore'],Array(5).fill('edrone'),Array(5).fill('edrone')]
+  }
+  return rows[list]?.map(ships=>({ships,...(list==='gestating'&&ships[0]==='scylla'?{up:['spore5']}:{})}))
+ },
+ zone:line.zone,formation:lineZone,valid:lineOK,objective:status58,
+ defenceError(points,limit){
+  const count=platformCount(limit),minimum=line.interval*(count-1)
+  if(points+line.price*count<=minimum)return 'Defence · need over '+minimum+' points including platforms'
+ },
+ defenceLabel(points){
+  const n=line.mix.length,cost=n*line.price
+  return `${n} platforms · ${cost} pts reserved · ${points+cost} total defence`
+ },
+ prepare:(g,limit,helpers)=>barrier(g,{...helpers,count:platformCount(limit)}),
+ obstructs:(x,z,r)=>lineSpots.slice(0,7).some(([a,b])=>Math.hypot(a-x,b-z)<r+line.clearance),
+ crosses:(s,p,atk,depth)=>s.team===atk&&!s.escort&&(s.team?p.z>depth-line.edge:p.z< -depth+line.edge),
+ target:t=>t.unit?.barrier58,
+ runner:(g,s)=>!s.escort&&!g.ships.some(q=>q.team===s.team&&q.escaped),
+ finish(g,surrender,winName,moment){
+  if(surrender)return
+  const r=status58(g),winner=r.won?g.atk:1-g.atk
+  g.result=g.auto?winName(winner)+' WINS':winner?'DEFEAT':'VICTORY'
+  g.resultSub=(r.won?'Blockade broken':'The line holds')+'\n'+r.line
+  if(r.won)try{moment('Broke through the orbital blockade',8,4)}catch{}
+ }
 }

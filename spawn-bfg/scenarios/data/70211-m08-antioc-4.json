@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 8 · PDF p.10–11",
+  "end": "The game ends when one fleet disengages or is destroyed.",
+  "victory": "Victory points are tallied normally for crippled and destroyed ships. An additional 25% of the points value toward total victory points is given for every ship capable of carrying attack craft that is destroyed, or an additional 10% if such vessels are crippled."
+ },
  "code": "70211",
  "title": "Antioc 4: Carrier Clash",
  "id": "m08-antioc-4",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 121,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-4.md",

@@ -1,8 +1,21 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed pages 76-77 (PDF pages 77-78), Scenario Forty-Five · BFG BBGM · BBGM team",
+  "end": "The Game continues until the last Transport leaves the table or is Destroyed.",
+  "victory": [
+   "The success or failure of the convoy depends on the number of Transports which get through. Only Transports which cross the board and move off the opposite short table edge count for victory purposes.",
+   "Transports exiting | Result",
+   "None | Attackers Win",
+   "One | Attackers Marginal Win",
+   "Two | Convoy Marginal Win",
+   "Three or more | Convoy Win"
+  ]
+ },
  "code": "40006",
  "title": "Convoy (BBGM version)",
  "id": "tv-bbgm-convoy",
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "source": "Tactica Voidis, printed p.76-77 (PDF p.77-78), scenario 45",
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-convoy.md",
@@ -98,9 +111,6 @@
   "endOnLastTransport"
  ],
  "rulings": [
-  "Claude ruling R-1",
-  "Contact payloads use standard profiles across the fleet list. Skip unsupported payloads when neither type is available; optional refits unresolved.",
-  "Build test: draw whole mustered squadrons in roll order; preserve triples on 4 where possible. First convoy group enters now, reserves follow its entry lane on turn two.",
-  "760 · Convoy 45: “above” = next lower number repeatedly. Concealed placement grid, first cargo group guaranteed and turn-two arrivals on same lane are build choices."
+  "Claude ruling R-1"
  ]
 }

@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Warp Rift 29 · PDF pp. 19-20 · Reg Steiner",
+  "victory": "Scoring: This battle is best as a repeat battle, where opponents change sides, and replay the scenario, add together the results, then compare scores. Each ship is normal victory points values, plus, the Iconoclasts are worth an extra 25 points each, on top of the normal 30 points."
+ },
  "code": "40005",
  "title": "Down the 'Slot' (First Scenario of the Black Star Express set)",
  "id": "wr-down-the-slot",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 68,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-down-the-slot.md",

@@ -1,9 +1,14 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed pages 87-88 (PDF pages 88-89), Scenario Fifty-Three · BFG BBGM · BBGM team",
+  "end": "The Game lasts until one Fleet Disengages or is Destroyed.",
+  "victory": "Both Fleets score Victory Points as normal and the Fleet with the highest Victory Points total wins."
+ },
  "code": "10001",
  "title": "Fleet Engagement (BBGM version)",
  "id": "tv-bbgm-fleet-engagement",
  "reviewOnly": true,
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "sheet": 190,
  "table": [
   180,

@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Warp Rift 20 · PDF p. 27 · Volandum",
+  "victory": [
+   "Tau: The enemy must be swiftly destroyed and not permitted to escape. Destroy the Tyranid fleet within ten turns.",
+   "Destroy a Tau carrier, and the ship or squadron dealing the final blow to the carrier must disengage. Only units disengaging for this objective may attempt to disengage - ships which leave the table are considered destroyed.",
+   "If the Tyranids achieve their objective, they are considered to have won. If not, and the Tau achieve their objective, the scenario is a Tau victory. Otherwise it is a draw."
+  ]
+ },
  "code": "30026",
  "title": "Unknown Weapons",
  "id": "wr-unknown-weapons",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 113,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-unknown-weapons.md",

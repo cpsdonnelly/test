@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 9 · PDF p.24–25 · Eric Kelley",
+  "end": "The battle continues until the Primary Defence is destroyed or the attacking force disengages.",
+  "victory": "The attacker's objective is to destroy the Primary Defence. The defender's objective, obviously, is to stop him."
+ },
  "code": "80201",
  "title": "The Siege",
  "id": "m09-siege",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 2,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m09-siege.md",

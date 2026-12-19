@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Warp Storm (White Dwarf Presents), part 2, PDF pages 58-59 · David Camburn",
+  "end": "The scenario lasts until the lone warship leaves the opposite edge of the table, or is destroyed. This is really death or glory.",
+  "victory": [
+   "If the lone warship leaves the table on the opposite edge without being crippled, then it is a Decisive victory for him.",
+   "If the ship is crippled but still manages to escape then it is a Marginal victory.",
+   "If the lone ship is destroyed or immobilised it is a Decisive victory for his opponent.",
+   "However if the attacker has lost more than half of his original force it is only a Marginal victory, there is a limit to the price higher command will pay!"
+  ]
+ },
  "code": "30002",
  "title": "Torpedo Run",
  "id": "ws-torpedo-run",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 112,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md",

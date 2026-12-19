@@ -1,8 +1,15 @@
 {
+ "info": {
+  "source": "Planet Killer 1 (Fanatic Press), Invasion of Phillipa II, PDF page 42 (printed page 40) · Matt Sprange",
+  "victory": [
+   "If the Imperials win, they may include another 100 points in The Baiting Violator.",
+   "If Chaos wins, they may discount one of their ships in The Baiting Violator in terms of Imperial Victory points - one ship may be brought on as reinforcements without any penalty to the Chaos player."
+  ]
+ },
  "code": "30501",
  "title": "The Blockade (Blockade Run)",
  "id": "pk-corribra-blockade",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 179,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/pk-corribra-blockade.md",

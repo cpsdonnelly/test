@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Warp Rift 28 · PDF pp. 18-19 · S.A.N.G.",
+  "victory": "Victory points are not awarded, instead each side awards itself a point for each crippled capital ship or escort squadron and two points for each destroyed capital ship or escort squadron, the attacking side gets a point for each piece of recovered tech and four points for towing the hulk off the board, the defending side gets two points if the hulk isn't destroyed or exhausted of tech or taken off the board."
+ },
  "code": "90006",
  "title": "Looting the Hulk: The Perimeter (Option B)",
  "id": "wr-looting-hulk-perimeter",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 33,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-looting-hulk-perimeter.md",

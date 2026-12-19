@@ -303,3 +303,194 @@ A/B area codes in the old atlas are artwork labels, not guaranteed attacker/defe
 1273 · Changing exit(h,lost) left four tests searching for exit(lost); position -1 included unrelated imports. Updated maps1253, backup242, fresh1218, resume277. In phone play, matching 'default' tapped 'Saved + defaults'; use actual fleet name. Full width list under rail corrected.
 1275 · Result exit activated replay viewer while lobby blocked non-menu input. Separate Exit (keep latest film) from Replay (release multiplayer screen before viewer).
 1276 · Cruiser Clash allowed normal planetary support to spend leftover points and add random defences despite restricted muster. Guard both seats before allocating any planetary support. Regression: mirror the 540 vs 540 screenshot and retain Fleet Battle support.
+1277 · 1276 guarded Clash but ordinary Fleet Battle could still grant support on a random world. Disable incidental support generally, separate from printed mission allowances. Optional variety switch stays last per shared task priority.
+1300 · Refits and reset replaced the roster without its custom identity. Carry both title and copy key; include variant id in change tracking.
+1301 · Prior autosave could forget changes behind an unfinished write if the editor closed. Keep latest snapshot per copy until dispatched, including after menu navigation.
+1302 · Title comparisons could attach the working key to another saved fleet with the same name during rename. Use copy identity only.
+1304 · Paired phone test displayed the preset name on the scoreboard even after picking a personal copy. Keep personal name local.
+1309 · Lesson 5 previously bypassed Fast Fire, teaching a different interaction. Require actual setting and teach its persistence.
+1324 · Awaiting a device write after deleting a practice slot interrupted immediate navigation in two tests. Start idle writes immediately, queue overlapping ones, keep navigation synchronous.
+1325 · The 211-map review is a drawing review, not source certification. Keep both side execution separate from a victory-rule verdict; same-seed mirrored scores do not measure faction balance. Private menu check reached both simulated invitation options only. Two 51–56ms frame warnings at the battle log routine in one simulated phone; cause unconfirmed.
+1325 audit: Hard summaries flush together, so one timeout flagged every sheet for missing evidence even though 210 Hard pairs logged individual games. Normal mirror disagreement is separate, not excused by missing summaries. Keep per-leg evidence.
+1326 · Fan mirror trace The Trap: leg one consumes random stream in aiBuild menu draft, leg two goes directly to muster via bfgLists cache. Clear before every fan leg. Cold Passage Sharp traced toward corner instead of gate. Preserve partial batch records per pair.
+1327 · Duel win credit still used old numeric list IDs after expansion. Use actual seat's fleet list. Old aggregate wins cannot reveal historical fleets.
+1327 · recovery814's mock pending appeal omitted options required by resume33. Supply an empty list in the mock, retain damaged-data rejection in reopen1327.
+1328 · Extended duel rosters discarded fits when joining order groups. Bind via unique fleetOf names before grouping. Check replay skin and profile.
+1330 · Initial test used Crusade13 as Navy. Corrected coverage to IDs 1,3,4. Legacy rejoin fixture needed roll guard before turn.
+1335 · Earlier dedup only remembered one duel; an older result after another settlement could count again. Added bounded history and delayed replay regression.
+1337 · Missed full-health freight tags in pending hull display. Covered undamaged, damaged, lethal and overkill.
+1338 · First balance run missing roster signatures; excluded, do not treat swapped pilots as reversed fleets.
+1340 · Reconnect and timeout could both happen on one frame. Also 1336 menu tracking could retain removed controls after exit; clear both sets.
+1341 · Rejoin Private used host setup; unrelated party members could hide the original rival invitation. Separate recovery route.
+1342 · First test wrapper reopened recovery during the wait stage, causing a false failure. Only open it on initial entry.
+1343 · Duel test imported the solo runtime after installing mocked seats. Ensure rows resolve to the paired test books, never press Back in a restore.
+1345 · 1344 repeated outdated transcribed percentages without checking the newer schematic. Original plate and existing corrected JSON agree. Use plate before inferring placement defects.
+1347 · Nested batches 1344–46 unnecessarily reran duel tests while working on Cold Passage. Retire passed checks by scope; consolidate affected tests only.
+1348 · #9 generic draft equal points and roll-offs contradicted PDF 21. Corrected caps and sequencing, not the remaining scenario rules.
+1349 · draft objective predicate initially returned undefined for mobile defences. Explicit boolean for ineligible targets.
+1350 · simulated hull lacked bridge state, invalidating leadership. Set bridge to 0 for undamaged bridge in test.
+1353 · Readiness fixture omitted opposing unit ships array, breaking standby iteration. Added empty array in test only.
+1360 · standby test first fixture: second group remained on standby unexpectedly. Do not mark passed until resolved.
+1360 · fixture omitted bridge:0, so Leadership subtraction produced NaN. Fixed test fixture only, no change to game dice.
+1364 · do not equate setting a scenario key on a fresh game with completing scenario setup. #10 clock fixture had a 10 turn limit, full runs each played 8 rounds.
+2026-12-17 · 1369 #24 test harness: both full runs completed but combined briefing/cap assertion failed. I required one common limit; 90056 uses separate attacker/defender limits in fan678 even when both 1250. Accept either representation if equal. Check other 9-prefixed scenarios before inferring a mismatch. Corrected assertion not rerun; briefing remains unverified.
+2026-12-17 · #30 source discrepancy, not a demonstrated play fault. Evacuation transcript says Q-ships fire; original Magazine 4 p9 says fired upon. Recorded corrected trigger in briefing and comparison. Standard trial has no Q-ships; don't extend to other convoy variants without checking their sources.
+2026-12-17 21:26 UTC · Priority summary omitted C Sharp tuning and E learned evaluation training despite both remaining in the detailed backlog. Restored as 9a/9b. No run status inferred. Future summaries: list labels, tuning, evaluation and search separately.
+
+17 Dec 22:34 UTC · Sharp 1378 stopped in warm-up with bad result SEAT1 WINS. The original guard assumed every draw retained its original scenario id; campaign frames can select an episode. First exception lacked the id and score, so cause not proven. Quarantined partial snapshots, zero completed steps. Allow only explicit linked campaign redirects in the run copy, require eligible destination and finite score, print both ids and VP on failure. Watch for preset fleet identities and caps differing from draw in later export.
+17 Dec · 1380 host picker: two simulated phone players, undefined captain name before profile available. Use Captain until the name arrives. Keep matching by player, not text.
+17 Dec 1383 · My 1380 tracking flag also forced fighter-only presets on Protector and Custodian. Restricted that condition to Emissaries. Check unrelated consumers of reused scenario flags on future fits.
+17 Dec 1387 · Chapter II: nightmare825 applied organs after placeUnit chose miniature genes, and used eight starting craft as eight glands. Moved fitting to muster; XR trial gives four, deployment still launches eight. Watch for late weapon replacements after placement and separate starting ordnance from capacity.
+18 Dec 1389 · Ever Dream: 1388 gave the Eldar both a legend and a wing with independent retries. Now reference one three-use pool. Check other local/fleet overlaps when fitting guest commanders.
+18 Dec 1392 · First phone play landed on Fleet Duel instead of recovery: the illustrated title uses its own multiplayer button. Wired that path too. Same-party fixture needed to pass its matched book, not null.
+18 Dec 1397 · Multiplayer. Treated format buttons and alternating locks as enough; creator reports missing solo-style picker and Standard. v4370 used rule 4 and no Standard. Separate mission from size/length, give Standard its own schedule, preserve older books. Check Quick Play and guest inheritance alongside host.
+18 Dec 1398 · Creator reports duel fleet picker unlike solo. Separate branch naming and optional list filter bypassed solo list selection. Use faction1249, solo list labels and independent custom/default toggles. Duel compatibility still restricts selections.
+1399 · creator rejected 4 Duel choices. Avoid parallel hardcoded menus; compare visible keys for both room types.
+1405 · Rename follow-up: front and spine still showed the subtitle after Battlefleet rename. Include both in future title checks alongside back, share, inside, menus and metadata; do not rename save keys.
+1406 · Creator flagged cycling duel filters instead of solo popups. Check interaction as well as catalogue coverage.
+1407 · Matched the scenario filters but left duel duration fixed. Review interactive parity as well as labels and account for order storage beyond ten rounds.
+1408 · Creator identified inaccurate generated cruiser on phone page. It’s the right half of the inside spread, not the front. Use actual title render without redrawing. Old description also printed on back.
+1410 · Standard phased captains but reused the forced group cursor. Prior resolver checks never exercised picking the last group first. Creator wants free selection like solo, not multiplayer-only alternating locks.
+1411 · Cursor alone was insufficient: movement, leadership and fire still read the roster schedule. Empty public lists also offered useless paging.
+1412 · Duel order cycling could silently replace a plotted turn while passing through other orders. CAP also intercepted friendly hull selection. Prefer direct picks.
+1413 · Previously an explicit target could leave a hidden split in force. Show Split and replace on explicit hull pick.
+1414 · Requiring party acceptance even for a named seat blocked same-room duels. Allow direct reservation; guard missing captain record on menu entry.
+18 Dec · Removed straightRun import while a second caller remained. Check all consumers when extracting rules; restored.
+18 Dec · Creator flagged repeated single-sheet checks during architecture work. Keep verification closed. Batch related edits, then one combined regression, not a separate test cycle per scenario.
+18 Dec · First grouped XR script failed before moving hooks; first output is baseline only. Reuse baseline, require comparison against actual changes.
+18 Dec · Renamed tally function left a bare reference outside call sites. Engine caught it; include bare references when renaming.
+18 Dec · Moving Sharp's convoy escort weighting to sheet metadata left an absent hostage option undefined rather than false for 40111. Strict comparison with a boolean let the wrong ships influence the screen. Normalized the flag before comparison; keep the old false/absent distinction in mind when moving optional fields.
+18 Dec · Setup refactor: four renamed convoy functions left as shorthand references in the practice interface; engine rejected those names. Keep the exported keys, bind each explicitly, include the practice interface when checking future renames.
+18 Dec · Sharp bench required exact formatting of the winner label function. First comparison timed out with no new-build results. Replaced the text rewrite with explicit seat labels supplied by the bench and a ratchet guard; resume previous logs rather than replay completed baselines.
+18 Dec · Optional armada flag evaluated to undefined instead of false. Numeric coercion made standby leadership NaN outside the Armada mission. Put a numeric default on the shared modifier, guard unsafe conversions, recheck only affected mismatches.
+18 Dec · Comparison trap: golden.txt was not established as a green reference here. The differences on 4485 also occur on 4478 before this batch: Iyanden 5, Fleet 1, Assault 2, Navigate 1, Domination 1, Clash Line 1, Spaceport 1, Alien 2, Strike 1, Pelu 4, fan10266 2, fan40006 1, fan60005 1, fan60502 1, fan90056 2. 344 exact local before/after matches. Never re-record to hide drift; establish original revision, runtime and settings first. The older boundary regex also counted hook parameters named G as globals; count reductions alone are not proof.
+18 Dec · Runtime identity: the command named node here reports v26.3.0 but identifies itself as Bun 1.4.4 via process.versions.bun. Do not identify a runtime by the executable's name or compatibility version. The old harness also inherited training variables and allowed a subset record to overwrite the full reference. Isolate settings, fail closed on incomplete seats and print the real runtime. This does not establish who recorded the old games or which implementation detail might cause differences.
+18 Dec · The original global check covered G and globalThis but missed direct platform calls in dock setup. The mission now hands valid sites to a renderer and releases its markers through a returned cleanup callback. Keep a human placement contract; computer seats bypass those stars.
+18 Dec, task 0. The contact contract omitted Tau Space (#41), which uses the hidden grid but returns before the convoy delay roll. I also included an old Slot test expecting the full 5/7 capacity on reveal, instead of one flight per real origin. Keep 3 for a legacy single decoy and 2 for the creator’s two-real-contact starts. Test old upper bounds explicitly, not by incrementing a smaller deployed count. No runtime or reference changes for either failure.
+18 Dec · Sharp two-million restart: when rebuilding the isolated trainer I carried over on-demand warmup but missed the campaign-to-episode check, rejecting a valid seat result before checkpoint one. Kept that partial snapshot directory separate. Re-enabled declared episode/raid/corsair transitions with current eligible-pool check; second launch logged 10216 → 80111. Don't equate process start with a completed step. Fix the bench at its shared result validator, not an edit to the played rules.
+18 Dec · #102: a correct early stop and Imperial verdict could still produce the ordinary “finds its way out” message in settlement. Check the ship record, notice and return die as well as the verdict on special losses. #160 Escalation source omits victory text; separate local scoring fallback from parent Cruiser Clash, do not present a guessed quote.
+18 Dec · INFO preview: the first phone layout put a few words under the right rail and occupied an existing shortcut’s slot; move the card inside the safe width and put the button beside FILTERS. A click check read the child's own style after hiding its parent: use the parent or the picture to confirm dismissal, not the child's text.
+18 Dec · Marker change: the old dev inspection list still referred to the two retired helpers. Update inspection exports with every rename; the offline adapter alone does not catch engine binding errors. The initial radius was also lost during fitting. Resolve the footprint at the shared base rule, not deployment.
+18 Dec · INFO close test mistake: looking only for the child’s own display style cannot determine whether the parent card is hidden. Inspect the card or the resulting frame instead.
+18 Dec · Mantis drive extraction: deleting a mission predicate still needed by movement scoring broke the dev build. Restored the binding. Reusing legacy save fields at new sites also increased numbered ship-field checks; moved their decoding into a one-way save migration. No relaxation of either baseline. Recheck affected integrations only.
+18 Dec · Deployment froze on a missing effect step while placing the first Diasporex cruiser (both direct placement and tap). The shared loop called step unconditionally even though a fixed glow has no animation. Tick only animated entries; keep end cleanup for both. The observed stack identifies the consumer, not which producer. Retire turn947’s brittle first-line source splice in favour of actual turn starts.
+18 Dec · Restored real turn start test: the unset result in a new game is undefined, not the null the old synthetic test supplied. Match the actual initial state without changing the game.
+18 Dec · Colony setup boundary checker classified .fill() and pushing into a filter result as mutations across a module boundary. Use Array.from and a clearly owned array; no rule change, no checker exception. The consolidated run matched 344 reference outcomes; only the boundary check failed.
+18 Dec · Antioc gate: default node invoked Bun again; reference check correctly refused. Use the installed fleet-runtime Node binary explicitly for reference checks, do not replace baseline.
+18 Dec · #97 the forward bay helper left arc:front beside the all-round arcs. Avoid conflicting fields; check both, deck independence and unchanged core fit.
+18 Dec · expedition check assumed a bomber option even for the Tiger Shark flagship of For the Greater Good. Require T in that case; keep B for Another Day.
+
+18 Dec · Falling Down: independent bay entries counted only one launch. Use combined capacity and preserve side damage via deck map.
+
+18 Dec · Paired launch entries also affected Ly’tan and Phase III Custodian. Test intact, both sides independently, total loss and restoration, not weapon entry count.
+
+18 Dec · #56 split test previously injected plans rather than answering the prompt. Two-way collision immunity also cleared too early for three siblings. Exercise prompt answers and independent clearance.
+
+18 Dec · #56 barrage payload displaced missile guidance. Test movement and later attrition as well as impact.
+
+18 Dec · #93 Pilot preset had Custodian below minimum. Starking charge missed unit-based roster display. Check final fitted hull totals against displayed groups.
+
+18 Dec · #93 Unequal printed caps need not mean unequal defaults. Keep equal matchup and separate printed-cap option.
+
+18 Dec · #93 Opening comparison used unfitted builder costs; now reads the post-command totals.
+
+18 Dec · #93 Script kept picker state; phone simulation got 920 without Sheva’s. Carry selection on the actual fleet instead.
+
+18 Dec · Chapter rally draft duplicated marker contact arithmetic. Reuse waveContact.
+
+18 Dec · Nua’ta: automatic human retry hid a printed choice. Preserve original dice in battle log.
+
+18 Dec · #56 Marauder refit dropped captain from group price and did not apply Ambush Specialist. Preserve fitted price with captain.
+
+18 Dec · #56 builder edits were replaced by mission forces. Fixed muster skips that picker.
+
+18 Dec · #56 roster crash: local captain without fleet admiral. Deduct only the separately listed admiral from the matching group.
+
+18 Dec · #56 I called 130 a mistake before checking Revival p11 against p17. The existing profile-first choice stands provisionally: 130 hull plus 90 captain. Deployment reached 220 without the roster exception.
+
+18 Dec · Into Darkness and Comet assigned hull names after muster without captain abilities. Check edition as well as miniature and captain cost.
+
+18 Dec · Hunter-Prey was asking for generic deployment and omitted the captain from the refitted unit total. Check named ships after refit.
+
+18 Dec · Rendering terrain stopped at 24, below #77 maximum 36. Reserve separate overflow rows beyond chart overlays.
+
+18 Dec · #77 boundary check caught raid state written inside sheet goals. Battle now owns the mutation, goals only decide eligibility.
+
+18 Dec · #77 course evaluation used requested destination even when nebula stopped movement before the edge. Compare evaluated and executed paths.
+
+18 Dec · #77 overshooting along a diagonal could credit an exit beyond the marked segment. Use actual intersection for game and AI.
+
+18 Dec · Alternate activation entry omitted speed in a second initiative formula. Shared the opening calculator.
+
+18 Dec · Activation audit originally omitted the live and local callbacks from the fixture; supplied both. Draw prompt previously counted the die already drawn and showed the preceding phase.
+
+18 Dec · First duel choice batch left the decision engine disconnected; replay assertion detected absent cost ledger. Connected before continuing.
+
+18 Dec · Duel recovery · duplicated restore literals risked missing future clock fields. Single constructor, paired identity check on result notice; no cross-room guarantee.
+
+18 Dec · Timed notice showed the result without updating the returning captain’s rating. Shared deduplicated update; avoid overwriting later matches with a stale starting rating.
+
+18 Dec · Timeout simulation: sampling initial Elo after either captain can trigger expiry is a race. Capture both initial values before hosting. 36 scripted receipt and 16 restoration cases passed; no real-device interruption tested.
+
+18 Dec · Absence grace ran during mutual pause and could override earlier expiry after suspension. Compare deadlines together and hold both on pause.
+
+18 Dec · Decision handoff at zero used to check only the incoming captain. Check both masks within the same activation.
+
+18 Dec · A newer clock window suppressed the timer but let stale order controls through. Gate controls while catching up.
+
+18 Dec · Alternate duel movement hits bypassed shared End; separate held losses from unprocessed firing damage to avoid double saves.
+
+18 Dec · Misplaced held hull label inside dust constructor blocked parsing. Moved it inside ship label loop.
+
+18 Dec · Duel snapshots omitted the damage track solo replays already used. Record it directly and avoid two writes per frame to held tags.
+
+18 Dec · Duel finish thresholds and brace cleanup omitted held movement losses. Use one remaining hull calculation for both.
+
+18 Dec · Subtracting only the number saved could leave a blocked weapon credited on mixed overkill. Track the source by roll position.
+
+18 Dec · X labels covered movement but fire resolved in one step. Capture pre-deduction state for replay and brief live feedback.
+
+18 Dec · Solo bag test borrowed the prior force-first test’s reordered fleet. Isolated it with fresh teams.
+
+18 Dec · Phone watch view: INFO obscured the rerolls and Pause clipped the active die. Separate the bag row below controls and move rolls away from the report.
+
+18 Dec · Adjusted duel bonus draws previously consumed both a bonus and a group without a choice. Separate pass slots from completion counts.
+
+18 Dec · Adjusted duel previously skipped solo opening choice and compared unrounded averages. Share gap calculation.
+
+18 Dec · Opening-choice audit expected null rather than absent prompt after selection. Correct test only.
+18 Dec · Duel phone: long Clash names wrapped across timer, Actions covered DRAW and local pick said Awaiting rival. Compact team names, bounded header and pick ownership; shift dice clear of Actions. Inspect both sides at decision and after tap.
+19 Dec · Duel rank ties had skipped solo group and commander leadership and did not reverse the final tie for firing. Check equal rank with unequal leadership both ways and retain old order books.
+19 Dec · Reversing the comparator was insufficient: firing rolled fresh ties and recalculated fleet averages after departures. Test fully equal ranks and removal of the highest-ranked group between phases, including reconstruction.
+19 Dec · Duel dice-off skipped admiral decisions after a tie; test two successive ties with the same trailing captain, separate votes and payment in both force and redraw.
+19 Dec · Duel Champion applied min(9,Ld+1) even above 9. Match solo by incrementing only below 9. Test after Force with and without fleet retry funds.
+19 Dec · Duel header reported only flagship funds; ship rerolls visible only on eligible orders. Keep separate C subtotal including committed Force deductions, never subtract twice after payment.
+19 Dec · Duel Actions overlapped lower edge of Pause in simulated 390×699 Standard, short layout also put it up beside Leave. Offset below timer instead.
+19 Dec · 844×326 Dice Bag opening: third status row touched Pause, and a five-choice picker had only ~30px per row. Compact the header and use two columns for group picks on short wide screens.
+19 Dec · INFO covered first landscape course; reserve the rightmost 79px of that row for the reference button.
+19 Dec · Landscape HUD edits saved: compacted status/header and two-columned group choices, moved Actions clear of the left choices, and reserved the first course's INFO space. Simulated two-seat 844×326 play reached group 5; no layout assertion or handset validation, so check both columns, clock, INFO and Pause on a physical landscape phone.
+19 Dec · Wide duel firing inherited portrait bottom offsets for Split Fire (in the right target column), Nearest and Reset, while Waves used a separate offset. Reserve one non-overlapping central strip above the hint. No change to which orders are legal.
+19 Dec · Split allocation shade at layer 98 covered the ticking duel timer at layer 20. Raise timer during allocation/review, reserve its own safe-area row, apply compact button type after shared defaults. No change to mutual pause or elapsed-time rules.
+19 Dec · Split review was skipped on the frame of the first captain’s pause request. Keep it drawn while awaiting agreement. Freeze remains mutual; no time or activation reset.
+19 Dec · Split verdict was buried after long End totals in clipped status; show group, test vs Ld, pass or nearest fallback and hits before saves first. Test harness now includes extended book reader.
+19 Dec · First paging change built pages but status still consumed full log. Connect at status fallback, leaving scenario readouts alone.
+19 Dec · Split hits previously reported only after shields but before brace. Track split sources by original pending index alongside kill credit so interleaved ordinary fire cannot steal a split save. Through counts are not net HP after overkill or criticals.
+19 Dec · Multi-group split details were retained in the saved End log but exceeded the short phone replay panel. Expand recognized complete records into two-line dispatches on playback only, leaving unmatched older logs intact.
+19 Dec · Simulated landscape archived film left the report centered across the battle table. Pass actual archived banner and log handles instead of relying on text/style matching before first replay frame.
+19 Dec · Mission objective text masked live split reports. Alternate up to two pages with the current objective in the same row. Keep ordinary duels unchanged and ignore stale pages after log replacement.
+19 Dec · Blast numbers were pointer-transparent: direct label press unavailable even though nearby board taps were handled. Give labels their own press and keep board fallback.
+19 Dec · Overlapping world labels: aiming at 6 recorded index 6 (7). Add a compact exact-number row during the active choice only; keep map taps for isolated markers.
+19 Dec · Marker label cleanup ran inside the picker, after the mutual freeze early return. Move cleanup ahead of table exits so paused buttons do not remain on the board.
+19 Dec · Clock result left a stale partial clearance draft in the backup. Clear on terminal result and guard marker input independently during reconnect grace.
+19 Dec · The mirrored duel verdict treated every code above four as a rival concession, including disconnects. Preserve reason and perspective on both receipts. No scoring rule change.
+19 Dec · Shared confirmation flag survived pause/resume. Clear on clock votes and changes of mutual pause state, including when the other player resumes.
+19 Dec · Wall time alone did not expire confirmation within eight simulated seconds in active or paused play. Bound it by room time as well. Match timer remains wall-only.
+19 Dec · Pause transition guard skipped reconnect grace. A quick drop could transfer an armed confirmation to another screen. Check the signal transition before early returns, including direct seat replacement.
+19 Dec · Signal loss header counted down 60 seconds even when a running clock would expire first. Use the deadline already chosen by lostSignal and identify the clock. Remove the unconditional 60s promise on resume.
+19 Dec · An original or replacement seat arriving on the first frame after expiry could skip the disconnect check. Resolve observed deadline before rebind. This is local observation, not authoritative network adjudication.
+19 Dec · Unexpected live seat removal sent captains straight to selecting=true, bypassing the Resume prompt on the multiplayer entry screen. Return to the prompt rather than auto-enter selection.
+19 Dec · Artificially advancing both live balances left both captain backups at 300:300. Clock sync only updated the backup if the live field differed. Compare each destination independently. Synthetic divergence, not proof of live network frequency.
+19 Dec · Matching-clock recovery assumed equal order counts. Standard locks the waiting seat automatically; unequal counts are normal. Recognize only the expected active/passive pair for the saved phase, not differing shared End or alternate counts.
+19 Dec · A six-word archive length never established delivery. Recovered wins bypassed duel/faction counters; a captain already waiting also missed a later rival receipt. Share basic win posting with live results, retain unread state by match, check archive fields and displayed outcomes separately. Clock checks now included in the architecture batch.
+19 Dec · Receipt fixture called the live rated-only helper directly for unrated scenarios even though snapshot excludes them. Mirror that exclusion; keep the two recovered attempts and the zero credit assertions on both paths. First paired check ran against the preceding save, not the new unread fields.
+19 Dec · Sharp matched-trial preparation: I checked the new tuner on current battles, but the locked reference runs epoch 208. That older campaign setup lacks the playedScenario field. Reusing the current-only handoff would reject valid episodes under four scenario wrappers. Guard a reference adapter by both game digest and epoch, and require real frozen campaign fixtures before a long comparison. No change to the active run or live campaign rules.

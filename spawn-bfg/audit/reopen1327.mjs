@@ -1,0 +1,13 @@
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {settle,fleet89} from '../honours.js'
+import {citations} from '../citations.js'
+const disk=new Map();globalThis.storage={read:async k=>disk.get(k),write:async(k,v)=>disk.set(k,new TextEncoder().encode(v))}
+const boot=async()=>{const a=await loadGame(['LISTS','records','readyLog','readFailure','saveService','newGame','G','return24']);await new Promise(r=>setImmediate(r));a.newGame();assert(a.readyLog);return a}
+let a=await boot();a.records.gothic={turn:4,hulls:{ark:{damage:3,back24:5,loss27:[1]},wing:{damage:2,loss27:[2]}},own:[2],pending33:{options:[{register:'ark'}],queue34:[]}};await a.saveService();a=await boot();const R=a.records.gothic;assert.equal(R.pending33.options[0].register,'ark');R.turn++;a.return24(R);await a.saveService();a=await boot();assert.equal(a.records.gothic.hulls.ark.damage,0);assert.equal(a.records.gothic.hulls.wing.damage,2);a.records.gothic.pending33.options=null;await a.saveService();assert((await boot()).readFailure)
+const dir=fs.mkdtempSync('/tmp/reopen1327-');async function archive(n){const p=dir+'/'+n+'.mjs';fs.writeFileSync(p,fs.readFileSync('chronicle.js','utf8').replace('./fittings253.js',pathToFileURL('fittings253.js').href)+'\nexport {store,load,shelf}');const c=await import(p);await c.load();return c}
+let c=await archive(0);const r={meta:[{name:'Ark',cls:'lunar',size:[1,1,1],team:0,maxHp:8}],snaps:[1,2].map(turn=>({turn,who:'A',log:[],ships:new Float32Array([turn,0,0,9-turn,1]),blasts:[]}))};c.capture(r,{result:'Victory'},'FLEET DUEL','Trial');await c.store([r.film]);c=await archive(1);assert.equal(c.project(c.shelf[0],{}).snaps.at(-1).ships[3],7);fs.rmSync(dir,{recursive:true})
+const s=fs.readFileSync('online.js','utf8'),opts=Function(s.slice(s.indexOf('const options=['),s.indexOf('const starters1284='))+';return options')(),get=Function('modern','ids','h','options','return '+s.split('awardLists1327:')[1].split(',beacons1278')[0]);let count=0
+for(let i=1;i<=opts.length;i++)for(const side of [0,1]){const ids=[1,1];ids[side]=i;const groups=get(true,ids,{lists:a.LISTS},opts);assert(groups[side]);const f=fleet89(groups[side],side),r={flags:new Uint8Array(256),wins:0,duelWins:0,soloWins:0,splitWins:true,factions:Array(12).fill(19)};globalThis.having=()=>[{player:me,ribbons:r}];const B={side,end:'Victory',books:ids.map((list,i)=>({online:{list,salt:i+3}})),awardLists1327:groups};settle(B);settle(B);assert.equal(r.duelWins,1);assert(r.flags[citations.indexOf('rank_'+f)],f);count++}console.log('Fresh module campaign, replay and faction threshold checks',count)

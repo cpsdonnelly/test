@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Warp Rift 41 · PDF p. 18",
+  "end": "The game continues until either the Tyranid fleet has been destroyed or the Solblade plus defences have been destroyed. The maximum number of turns is 8.",
+  "victory": [
+   "The goal of the Tyranid fleet is to hurdle as many asteroids as possible past the Imperial defences in eight turns.",
+   "+10 = major Tyranid Victory",
+   "7-10 = minor Tyranid Victory",
+   "3-7 = draw",
+   "3 or less = Solblade Victory"
+  ]
+ },
  "code": "90145",
  "title": "Asteroids? (Solblades, scenario four)",
  "id": "wr-solblade-asteroids",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 122,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-asteroids.md",

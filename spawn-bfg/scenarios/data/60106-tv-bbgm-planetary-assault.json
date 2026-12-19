@@ -1,9 +1,23 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed pages 89-90 (PDF pages 90-91), Scenario Fifty-Four · BFG BBGM · BBGM team",
+  "end": "The Game lasts until one Fleet is Destroyed or Disengages, or victory conditions are met.",
+  "victory": [
+   "The Defender wins if the Attacker's Fleet is Destroyed, Disengaged or if the Attacker cannot possibly score 6 assault points or more with Ships remaining on the table.",
+   "The Attacker wins if he scores 6-10 assault points or if the Defender's Fleet is Destroyed or Disengaged while the Attacker still has enough Ships to score at least 6 assault points.",
+   "Total assault points | Result",
+   "0-1 | Defender's victory",
+   "2-5 | Defender's marginal win",
+   "6-9 | Attacker's marginal win",
+   "10 | Attacker's victory"
+  ]
+ },
  "code": "60106",
  "title": "Planetary Assault (BBGM version)",
  "id": "tv-bbgm-planetary-assault",
  "reviewOnly": true,
  "approved": false,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "sheet": 192,
  "table": [
   180,

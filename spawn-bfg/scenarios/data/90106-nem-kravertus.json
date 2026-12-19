@@ -1,8 +1,30 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Historical Scenario, PDF pages 48-49 (printed pages 46-47)",
+  "end": "Battle ends after 12 turns or when the Event Horizon is destroyed or disengages.",
+  "victory": [
+   "To determine the winner, add the following points and compare it with the table.",
+   "+3 Event Horizon escapes",
+   "+1 Arbitrum crippled",
+   "+3 Arbitrum destroyed (not cumulative with crippling)",
+   "+1 Orbital station crippled",
+   "+3 Orbital station destroyed (not cumulative with crippling)",
+   "+1 Patrol Group Thames destroyed",
+   "+1 Patrol Group Rhein destroyed",
+   "-1 Event Horizon crippled",
+   "-3 Event Horizon destroyed (not cumulative with crippling)",
+   "POINTS | RESULT",
+   "0 OR LESS | IMPERIAL MAJOR VICTORY",
+   "1 | IMPERIAL MINOR VICTORY",
+   "2 | DRAW",
+   "3 | CHAOS MINOR VICTORY",
+   "4 OR MORE | CHAOS MAJOR VICTORY"
+  ]
+ },
  "code": "90106",
  "title": "Incident at Kravertus II",
  "id": "nem-kravertus",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 78,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-kravertus.md",

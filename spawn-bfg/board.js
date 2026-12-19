@@ -12,7 +12,8 @@ export const local = true;
 export const marks = new Float32Array(64 * 4);
 // tmarks: celestial phenomena, two rows each: [x, z, a (radius / half length / outer radius), kind] [b (half width), turn, gravity well, inner radius]
 //   kind 1 planet, 2 asteroid field, 5 gas/dust cloud, 6 warp rift, 7 gas ring, 8 asteroid ring, 9 moon; +20 a piece being placed, +40 where it can't go
-export const tmarks = new Float32Array(64 * 4);
+// Rows 48–63 reserved for overlays; overflow terrain starts at 64.
+export const tmarks = new Float32Array(88 * 4);
 export const buffers = { marks, tmarks };
 export function mesh(m) {
   m.vertex(-.5, 0, -.5); m.vertex(.5, 0, -.5); m.vertex(.5, 0, .5);
@@ -77,7 +78,8 @@ fn fragment(c: VertexOutput) -> vec4f {
     }
   }
   // celestial phenomena (core s.39)
-  for (var i = 0; i < 62; i += 2) {
+  for (var rowT = 0; rowT < 72; rowT += 2) {
+    let i = select(rowT,rowT+16,rowT>=48);
     let A = tmarks[i]; let B = tmarks[i + 1]; if (A.w < .5) { break; }
     var k = A.w; var ghost = 0.;
     if (k > 39.5) { k -= 40.; ghost = 2.; } else if (k > 19.5) { k -= 20.; ghost = 1.; }
@@ -119,6 +121,14 @@ fn fragment(c: VertexOutput) -> vec4f {
     if (ghost > .5) { col += select(vec3f(.4, 1., .5), vec3f(1., .15, .1), ghost > 1.5) * (tedge * 1.5 + .06) * (.75 + .25 * sin(t * 6.)); }
   }
   // Brass astrolabes. Split orange/violet sectors when both fleets contest.
+  if(tmarks[63].w<0.){
+    let gate=tmarks[63];let delta=vec2f(gate.z-p.x,gate.z+p.y);
+    let reach=2.*(vec2f(gate.z)-vec2f(gate.x,-gate.y));
+    if(all(delta>=vec2f(0.))&&all(delta<=reach)){
+      let rim=min(delta.x,delta.y);
+      col+=vec3f(.045,.94,.52)*(.06+.88*(1.-smoothstep(.06,.09,rim))+.28*exp(-rim*6.));
+    }
+  }
   if(tmarks[63].w>8.){col+=vec3f(1.,.62,.13)*ring(length(p-tmarks[63].xy),tmarks[63].z,.036);}
   if(tmarks[60].w>.5){
     for(var ix=60;ix<64;ix++){
@@ -185,10 +195,16 @@ fn fragment(c: VertexOutput) -> vec4f {
     let zr = tmarks[i]; let zi = tmarks[i + 1]; if (zi.y < .5) { continue; }
     if (p.x > zr.x && p.x < zr.z && p.y > zr.y && p.y < zr.w) {
       let tz = select(vec3f(1., .55, .1), vec3f(.7, .15, .85), zi.x > .5);
-      let diagonal764 = zi.w * (p.x * 5. / 9. - p.y) - 3.5;
-      if (abs(zi.w) > .5 && diagonal764 < 0.) { continue; }
+      let arc1354 = zi.w > 5.;
+      let diagonal764 = select(zi.w,0.,arc1354) * (p.x * 5. / 9. - p.y) - 3.5;
+      if (!arc1354 && abs(zi.w) > .5 && diagonal764 < 0.) { continue; }
       var e2 = min(min(abs(p.y - zr.y), abs(p.y - zr.w)), min(abs(p.x - zr.x), abs(p.x - zr.z)));
-      if (abs(zi.w) > .5) { e2 = min(e2, diagonal764 * .87416); }
+      if(zi.w>10.){
+        let radial=length(p-(zr.xy+zr.zw)*.5);
+        e2=min(radial-(zi.w-10.),(zr.z-zr.x)*.5-radial);
+        if(e2<0.){continue;}
+      }else if (arc1354) {let edge1354=select(6.-length(p),length(p)-9.,zi.w>8.);if(edge1354<0.){continue;}e2=min(e2,edge1354);}
+      else if (abs(zi.w) > .5) { e2 = min(e2, diagonal764 * .87416); }
       col += tz * select(1., .45, zi.z > .5) * (.155 + .025 * sin(t * 2. + p.x * 2.) + .78 * (1. - smoothstep(.025, .07, e2)));
     }
   }

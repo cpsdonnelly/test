@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Tactica Voidis, printed page 81 (PDF page 82), Scenario Forty-Eight · BFG BBGM · BBGM team",
+  "end": "The Game lasts for six turns or until one of the Fleets is Destroyed or Disengages, whichever comes first.",
+  "victory": [
+   "The Fleet in possession of the artefact at the end of the Game is the winner.",
+   "If neither Fleet has possession, the Game is a draw."
+  ]
+ },
  "code": "90016",
  "title": "Retrieval (BBGM version)",
  "id": "tv-bbgm-retrieval",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "source": "Tactica Voidis, printed p.81 (PDF p.82), scenario 48",
  "sheet": 205,

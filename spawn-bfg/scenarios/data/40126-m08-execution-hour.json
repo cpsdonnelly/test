@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "BFG Magazine 8 · PDF p.23–25 · Tim Driscole",
+  "end": "The game lasts until all the Imperial transports have left the board or have been destroyed.",
+  "victory": [
+   "To see who wins consult the table below.",
+   "   /   Belatis Destroyed   /   Belatis not destroyed   /   Planet Killer destroyed",
+   "0-5 transports escape   /   Chaos Victory   /   Draw   /   Imperial Major Victory",
+   "6-10 transports escape   /   Chaos Minor Victory   /   Imperial Minor Victory   /   Imperial Major Victory",
+   "11-15 transports escape   /   Draw   /   Imperial Victory   /   Imperial Major Victory"
+  ]
+ },
  "code": "40126",
  "title": "Execution Hour",
  "id": "m08-execution-hour",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 71,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-execution-hour.md",

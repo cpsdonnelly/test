@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "BFG Magazine 1 · PDF p.30–31 · Matt Sprange",
+  "end": "The battle continues for ten turns or until one side is destroyed and/or disengages.",
+  "victory": [
+   "The hunters and raiders score standard victory points for destroying and crippling ships, but the hunter receives no victory points for raider ships that disengage.",
+   "Instead the hunter scores bonus VPs equal to the points value of any of his ships which are in low orbit over the raiders' planetoid at the end of the game (they can quickly land and capture the raiders' base).",
+   "The raiding player scores bonus VPs equal to 10% of the points value of any ships which disengage by the end of the game."
+  ]
+ },
  "code": "50026",
  "title": "Raiders (new scenario, Magazine 1)",
  "id": "m01-raiders",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 42,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m01-raiders.md",

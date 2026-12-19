@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 18 · PDF p.7–9 · Nate Montes",
+  "victory": "As described in the scenario, standard transports are worth 10 points for purposes of victory points, with heavy transports from the 2002 Annual extrapolated to be worth 20 points each."
+ },
  "code": "30511",
  "title": "Battle 2: Evacuation of Guidus Prime (Elaysion)",
  "id": "m18-elaysion-battle-2-evacuation",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 126,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-2-evacuation.md",

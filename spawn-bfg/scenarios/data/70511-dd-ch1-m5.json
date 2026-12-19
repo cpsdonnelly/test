@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Chapter I: The Art of Command · PDF p. 21",
+  "victory": [
+   "Endtime: Nua'ta must get his Marauder within 10cm of the Merchant and pass a Leadership test to signify the successful transfer of an encrypted data packet.",
+   "Both Tau ships must survive by either escaping off a table edge or by destroying the Imperial vessels."
+  ]
+ },
  "code": "70511",
  "title": "Chapter Five, Mission Five (No Way Out)",
  "id": "dd-ch1-m5",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 136,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-m5.md",

@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Warp Rift 10 · PDF pp. 36-40 · Ray Bell",
+  "end": "The game continues until all targets are destroyed or disengaged, or the attacking fleet has been destroyed or disengages.",
+  "victory": "The attacker must destroy or force the disengagement of all targets. If he succeeds he is the winner, if he fails he is the loser."
+ },
  "code": "90153",
  "title": "Assassination",
  "id": "wr-assassination",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 55,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-assassination.md",

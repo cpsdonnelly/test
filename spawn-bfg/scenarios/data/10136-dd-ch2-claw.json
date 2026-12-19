@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Chapter II: Distant Sun · PDF p. 9",
+  "end": "The game ends if one fleet is destroyed or has disengaged completely.",
+  "victory": [
+   "If any of the Tau vessels is destroyed the game is lost to them.",
+   "Tau vessels may disengage.",
+   "If all Tau vessels have disengaged the game is considered a losing draw if more then 50% of the Tyranids have survived, a winning draw is less then 50% survived.",
+   "If all Tyranids have been destroyed it is a major Tau victory."
+  ]
+ },
  "code": "10136",
  "title": "Chapter One, Into the Claw",
  "id": "dd-ch2-claw",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 142,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-claw.md",

@@ -44,3 +44,28 @@ Landscape adjustment: formations left and courses right, centered air controls s
 M6 result exit repro: both simulated phones finished but no lobby 0.22s after Save replay / exit. 71ms frame reported at game.js:5053. Investigate separately from mid-duel leave.
 1275 · Post-fix wide phone pair finished 114–98. Exit → lobby clear, Replay → Battle Archive 29 moments. Defeat showed host-first scores so changed to labelled viewer-first at capture. No general physical performance conclusion.
 12:43 · Cruiser Clash screenshot live 3889: AI 540 Carnage + 140 planetary defences vs 540 Lunar. No defence stations wanted.
+13:00 · Extend 1276: normal planets must not generate free AI defences in other battles either. Preserve explicit scenario support. Optional board mix-up ranked last per shared note. Check phone deployment actions.
+13:02 · Continue multiplayer scenario and roster coverage. Keep private invite, reconnect and phone frame checks separate from simulation.
+1278 · Simulated Domination 6:6, single cruiser 2:0, 210 offline paired restores. Added homogeneous Clash fleets at actual price and cached saved-roster eligibility; clone on edit. Only two factions. No active players for a real interruption/invite check. Do not count simulated passes as physical.
+1279 · Next gap: duel roster coverage. Add Marine and Mechanicus five-group 1000 pt choices with own commands, validation and touch filters. Keep Clash restrictions.
+1280 · Follow-up to 1279: check Marine Thunderhawk interceptions and raids and both new lists in battle.
+1281 · Startup pause still seen in simulated second phone (79ms, game:5051). Separate from physical checks.
+1282 · Fleet selector still partial. Make faction and fleet list explicit before roster, no implicit first faction; show scenario compatibility.
+1283 · Owner: show all factions like solo, menu > Imperial Navy > fleet1. Skip compulsory intervening list filter. Distinguish unsupported lists.
+1284 · Fix remaining unavailable multiplayer factions; keep direct faction → fleet flow.
+1284 · Starter selection built. Both simulated phones reached Orks vs Tyranids turn one, 1,000 each. Fixed list filter layout to clear Back.
+1285 · Remaining restriction: new starters fixed. Add legal, synced fleet changes before joining.
+1286 · Five remaining fixed starters: Banisher, Harvest, Dynasty, Craftworld, Vanguard.
+1287 · New variants need readable differences and reusable saves, not just a number.
+1289 · Owner: Gothic starter is Task Force Agripinaa (not battlefleet scale), replace Wrath of Mars with Navy name, integrate all 19 as defaults, same fleet names across multiplayer.
+1295 · Simulated phone after rename returned underlying editor controls among visible library labels. Isolate library controls from editor.
+1295 · Explicitly hide editor tray children and save button when entering library; previous test listed child labels, not proof of visible overlap.
+1306 · Owner wants Copy enemy fleet at game end. Existing duel action saved unnamed records without an autosave identity; solo needs the starting roster.
+1308 · Owner: explain how to fire the Lunar’s lances and batteries separately in the tutorial.
+1309 · Creator: tutorial fired separately without teaching how to enable that in game. Lesson 5 still forced picker even after adding text.
+1310 · Owner: split battery/lance strength only between distinct targets, allocate all before shooting, failed leadership means no split.
+
+2026-12-17 21:19 UTC · “you have been stuck on task 3 for over 2 days” — pacing report. Consecutive source passes through #40; not a claim all earlier scenarios are certified.
+2026-12-17 21:21 UTC · creator report: “you have been making tests over and over and making no progress and then testing the same thing over again and making even less progress you are starting to annoy me”
+2026-12-17 21:26 UTC · creator: “where are ai tuning task and training learned evaluation task I dont see them on task list” · Both missing in the priority summary, retained in C and E.
+2026-12-17 21:28 UTC · “AI tasks are not the same as scenario task they are not 3a and 3b”

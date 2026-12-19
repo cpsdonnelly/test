@@ -1,8 +1,20 @@
 {
+ "info": {
+  "source": "Warp Rift 28 · PDF p. 24",
+  "victory": [
+   "Victory points are calculated as normal, except the cargo ships are worth 50 points each, to whomever owns one at the end of the game.",
+   "Renegade owned cargo ships must exit the short table edge opposite the planet, from the Renegade cruisers starting positions.",
+   "As can all Renegade ships wishing to escape.",
+   "Leaving the table by that route awards zero victory points to the opponent.",
+   "To leave the table anywhere else gives full victory points to the Imperial player.",
+   "Imperial ships can \"disengage\" by exiting any table edge.",
+   "Of Course, the Renegade player can attempt to destroy all Imperial ships, instead of departing."
+  ]
+ },
  "code": "40021",
  "title": "Imperial Counter-Strike",
  "id": "wr-spreading-war-raid-3-counter-strike",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 162,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-3-counter-strike.md",

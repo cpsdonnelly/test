@@ -1,8 +1,20 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Chapter II: Distant Sun · PDF p. 14",
+  "end": "The game ends if one fleet is destroyed or has disengaged completely. Or when the Tau Hunter Fleet have completed their mission.",
+  "victory": [
+   "If any of the Tau vessels is destroyed the game is lost to them.",
+   "The Tau Hunters must get one ship into contact with a Tau Cargo transport to retrieve the medical supplies, in order to succeed a D6 is rolled instead of a standard boarding action.",
+   "On a 4+ the mission was successful.",
+   "Sheva's bonus modifier can increase this to 3+.",
+   "If succeeded the Tau hunters must successfully disengage in any way possible."
+  ]
+ },
  "code": "70101",
  "title": "Chapter Two, Supply and Demand",
  "id": "dd-ch2-supply",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 153,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch2-supply.md",

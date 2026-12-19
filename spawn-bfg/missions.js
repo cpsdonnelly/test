@@ -1,3 +1,4 @@
+import {beaconRules,stationRules} from './rules.js'
 // XR 14_scenarios, rearguard (p97), tournament games pp117-122.
 // All zones at XR's printed sizes on the 180 x 120 cm table (HW 9, HD 6 meters).
 const even={atk:1000,def:1000}, raid={atk:500,def:1000};
@@ -36,18 +37,6 @@ export function missionZones(key,team,def){
  if(key==='rear'&&team===def)return [lateral(true,6,2*HW,HD-3)];
  if(key==='ambush'&&team!==def)return [...edge(0,3),...edge(2*HD-3,2*HD).map(z=>({...z,yaw:team?0:Math.PI})),lateral(true,0,3),lateral(false,0,3)];
 }
-export function prepMission(G,def,place){
- const line=G.units.filter(u=>u.team===def&&!u.orbit507);
- if(G.scen==='rear'){
-   let outstanding=line.reduce((n,u)=>n+u.pts,0)/4;
-   for(const u of line.reverse()){if(outstanding<=0)break;u.reserve=true; outstanding-=u.pts;}
- }
- if(G.scen==='ambush')for(const u of line)for(const s of u.ships)for(const w of s.weapons)if(w.torp||w.bays)w.loaded=false;
- if(G.scen==='rescue'){
-   const s=G.ships.find(q=>q.team===def&&q.cmd);
-   if(s){s.rescue=true;place(s.unit,{spots:[{s,x:0,z:0}],yaw:def?-Math.PI/2:Math.PI/2});}
- }
-}
 export function addFreight(fleets,def,pts,names){
  const list=[...names,'Bright Oath','Sanctuary','Gethsemane','Jade Crown'].slice(0,Math.ceil(pts/100));
  let i=0;
@@ -79,7 +68,7 @@ export function claim67(p,ships,frame){
   const s=ships[i],j=i*5;if(!s)continue;
   if(frame?((frame[j+4]&13)!==9):s.dead||s.off||s.low||s.spectral66)continue;
   const dx=(frame?frame[j]:s.x)-p.x,dz=(frame?frame[j+1]:s.z)-p.z;
-  if(dx*dx+dz*dz<=2.250001)mask|=1<<s.team;
+  if(dx*dx+dz*dz<=beaconRules.squared)mask|=1<<s.team;
  }
  return mask;
 }
@@ -158,4 +147,4 @@ export async function port65(g,a){
   const n='Sentinel '+(i+1);a.musterUnit({},team,{name:n,ships:[[cls,n]]});
  }
 }
-export function portPoints65(g,team){return g.port65&&team===(g.port65.dead?g.atk:1-g.atk)?250:0}
+export function portPoints65(g,team){return g.port65&&team===(g.port65.dead?g.atk:1-g.atk)?stationRules.bonus:0}

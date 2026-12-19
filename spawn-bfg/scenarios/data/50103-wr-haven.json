@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Warp Rift 16 · PDF p. 49",
+  "victory": "The searchers win if they destroy the Haven or force it to disengage. The Eldar have a minor victory if they prevent this."
+ },
  "code": "50103",
  "title": "The Haven (Eldar Haven, scenario two)",
  "id": "wr-haven",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 181,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-haven.md",

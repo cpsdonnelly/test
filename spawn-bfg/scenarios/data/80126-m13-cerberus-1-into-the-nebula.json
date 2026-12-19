@@ -1,8 +1,22 @@
 {
+ "info": {
+  "source": "BFG Magazine 13 · PDF p.29–32",
+  "end": [
+   "First turn & game length",
+   "These are no different to those in a standard Blockade Run scenario."
+  ],
+  "victory": [
+   "If the Venturer exits the table by the defending player's table edge without the Secret Intelligence sub-plot being successfully carried out against it, and the requirements of both the attacker's sub-plots have been fulfilled, then the attacker has achieved a heroic victory.",
+   "If the Venturer exits the table by the defending player's table edge without the Secret Intelligence sub-plot being successfully carried out against it, then the Attacker has achieved a marginal victory.",
+   "If the defending player is unable to fulfil the Secret Intelligence sub-plot against the Venturer but the Venturer is then destroyed or is unable to exit the table, then the defender has achieved a marginal victory.",
+   "If the defending player is able to fulfil the Secret Intelligence sub-plot against the Venturer, as well as its Vendetta sub-plot and the Venturer is then destroyed or is unable to exit the table, the defender has achieved a heroic victory.",
+   "Any other result is a tie. If a player achieves a marginal or heroic victory, then they will gain an advantage in the next scenario."
+  ]
+ },
  "code": "80126",
  "title": "Cerberus Scenario 1: Into the Nebula",
  "id": "m13-cerberus-1-into-the-nebula",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 131,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m13-cerberus-1-into-the-nebula.md",

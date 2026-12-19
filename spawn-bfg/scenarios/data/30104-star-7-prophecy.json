@@ -1,8 +1,12 @@
 {
+ "info": {
+  "source": "Starblade (campaign of nine linked scenarios), Scenario VII, PDF page 28",
+  "victory": "The Eldar vessels under command of Eriel must fly off the escape short table edge. Due to the density of the Asteroid Field they may not disengage in any other way."
+ },
  "code": "30104",
  "title": "Starblade VII: A Prophecy Untold",
  "id": "star-7-prophecy",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 175,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/star-7-prophecy.md",

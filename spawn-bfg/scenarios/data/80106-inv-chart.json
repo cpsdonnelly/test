@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Battlefleet Gothic Invasion, printed page 2 (PDF page 4)",
+  "end": "The game lasts for 8 turns or until a fleet is destroyed or disengages, whichever comes first.",
+  "victory": [
+   "Use the standard Victory Points system found on p. 66 of the Battlefleet Gothic rulebook.",
+   "In addition, the Defender is awarded bonus Victory Points equal to half the value of any of his ships that manage to exit the table edge opposite his deployment zone."
+  ]
+ },
  "code": "80106",
  "title": "The Chart",
  "id": "inv-chart",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 48,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/inv-chart.md",

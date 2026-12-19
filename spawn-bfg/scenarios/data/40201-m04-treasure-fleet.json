@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "BFG Magazine 4 · PDF p.8–9 · Pendrigh Redford",
+  "end": "The game continues until one side disengages or is destroyed.",
+  "victory": [
+   "The attackers score one point for each transport under his control at the end of the game.",
+   "The defenders score one point for each transport under his control at the end of the game.",
+   "Any inactive transports are claimed by the player in possession of the table.",
+   "Any transports that disengage by Ld test are claimed by the player in possession of the table."
+  ]
+ },
  "code": "40201",
  "title": "Treasure Fleet",
  "id": "m04-treasure-fleet",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 7,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m04-treasure-fleet.md",

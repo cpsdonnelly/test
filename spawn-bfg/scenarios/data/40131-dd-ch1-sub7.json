@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "Project Distant Darkness Chapter I: The Art of Command · PDF p. 26",
+  "victory": "Endtime: The shuttle with Ly'tan must reach the asteroid field intact."
+ },
  "code": "40131",
  "title": "Chapter Seven, Sub-Mission Seven (The Lost Tale)",
  "id": "dd-ch1-sub7",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "incomplete": "Incomplete: uses substitute ships; excluded from tuning and learned evaluation (owner, 17 Dec)",
  "reviewOnly": true,
  "sheet": 146,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/distant_darkness/dd-ch1-sub7.md",

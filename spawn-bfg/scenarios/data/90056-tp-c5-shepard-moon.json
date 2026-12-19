@@ -1,8 +1,19 @@
 {
+ "info": {
+  "source": "BFG Tournament Mission Pack · PDF p. 20",
+  "end": "All games go 8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.",
+  "victory": [
+   "Primary Objective: Standard Victory Conditions.",
+   "Boarding and controlling the Moon is worth 345 Victory Points.",
+   "Secondary Objective: Shepard Moon",
+   "Controlling the Moon First: 1 point",
+   "Having Your Auxiliary Fleet Control the Moon: 1 point"
+  ]
+ },
  "code": "90056",
  "title": "C5 Shepard Moon",
  "id": "tp-c5-shepard-moon",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 24,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-c5-shepard-moon.md",

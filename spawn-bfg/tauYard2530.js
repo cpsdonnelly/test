@@ -2,6 +2,9 @@
 import {build,material} from 'lib/mesh'
 export const shader=material(),detailRange=[.25,1]
 export function yard(m,lod,id,fit=''){build(m,g=>{
+ const dive=fit==='mantisDive',volley=fit==='marauderVolley',special=dive||volley||fit==='revivalEnvoy'
+ const phase=fit==='PhaseII'?2:fit==='PhaseIII'?3:0
+ const revival=fit==='Revival'
  const bor=id==='explorer4'&&fit==='Bor'
  const C=id==='custodian',P=id==='protector',E=id==='emissary',W=id==='warden5',A=id==='castellan',X=id==='explorer4',H=id==='hero4',T=id==='trader62',D=id==='defender62',M=id==='messenger4',O=id==='orca4',mer=X||H||T||D||M||O,small=A||W||M||O||D
  const gold=[.73,.143,70],ivory=[.91,.026,87],rust=[.54,.145,35],night=[.235,.03,250],tin=[.51,.052,226],cyan=[.79,.128,211],jade=[.55,.092,181],shell=mer?gold:ivory,accent=mer?ivory:gold
@@ -23,7 +26,23 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
  }
  if(fit==='City'){
   disc(tin,0,-.21,0,.18,.19,.34);disc(night,0,-.02,0,.36,.076);disc(ivory,0,.056,0,.354,.066,.275);disc(jade,0,.122,0,.18,.233,.065);lit(()=>disc(cyan,0,.355,0,.066,.028))
-  for(let i=0;i<4;i++){g.save();g.rotate(0,i*Math.PI/2,0);deck(0,0,-.369,.197);g.rotate(0,Math.PI/4,0);egg(gold,0,.009,-.318,.129,.084,.146);rail(0,.132,-.3,3);if(i%2===0)hook(0,-.192);g.restore()}return
+  const port=id==='orbitalPort'
+  if(port){
+   disc(night,0,.222,0,.157,.047,.166);lit(()=>disc(cyan,0,.254,0,.168,.009));disc(gold,0,.265,0,.167,.023,.124)
+   for(const x of sides){b(ivory,x*.092,.347,0,.028,.203,.036);lit(()=>egg(cyan,x*.092,.454,0,.014,.014,.014))}
+  }
+  for(let i=0;i<4;i++){
+   g.save();g.rotate(0,i*Math.PI/2,0)
+   if(!port||i%2===0)deck(0,0,-.369,.197)
+   else{
+    b(jade,0,0,-.344,.263,.16,.169,.033);b(gold,0,0,-.423,.238,.124,.035,.014)
+    for(const x of [-.074,0,.074]){
+     pipe(tin,x,0,-.473,.034,.058);pipe(night,x,0,-.48,.026,.013)
+     lit(()=>pipe(cyan,x,0,-.483,.013,.005))
+    }
+   }
+   g.rotate(0,Math.PI/4,0);egg(gold,0,.009,-.318,.129,.084,.146);rail(0,.132,-.3,3);if(i%2===0)hook(0,-.192);g.restore()
+  }return
  }
  if(fit==='Rig'){
   disc(night,0,-.18,0,.22,.26,.18);disc(jade,0,.08,0,.197,.14,.125);egg(ivory,0,.22,0,.124,.083,.124)
@@ -61,21 +80,32 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
   const x=s*(X?.323:H?.268:T?.302:C?.286:M?.307:O?.334:.26),z=X?.395:H?.362:T?.377:C?.35:P?.321:E?.22:W?.337:A?.251:O?.367:M?.293:.215
   egg(mer?tin:gold,x,.003,z-.133,.099,.139,.167);drive(x,z,.084)
   if(mer&&!small){for(let j=0;j<(X?4:2);j++)b(j%2?ivory:shell,x,bor?.139:.131,-.076+j*.082,.145,.106,.078,.018)}
-  if(C||X||H){const count=X?(bor?2:4):C?3:1;for(let j=0;j<count;j++)deck((bor?.435:.419)*s,-.049,(j-(count-1)*.5)*.103,.097,s)}
-  if(C||E||P||T)rail(s*(P?.274:E?.344:.301),C?.204:.153,C?-.212:E?-.184:P?-.085:-.03,C?3:E?2:1)
+  if(C||X||H){const count=revival?(X?3:2):X?(bor?2:4):C?3:1;for(let j=0;j<count;j++)deck((bor?.435:.419)*s,-.049,(j-(count-1)*.5)*.103,.097,s)}
+  if(C||E&&!volley||P||T)rail(s*(P?.274:E?.344:.301),C?.204:.153,C?-.212:E?-.184:P?-.085:-.03,C?(revival?4:3):E||phase?2:1)
   if(H&&fit.includes('Rails'))rail(.26*s,.18,-.294,3)
   else if(C||P||H||((T||E)&&fit.includes('Ion')))ion(s*(C?.405:P?.409:H?.26:E?.207:.425),C?.141:H?.18:E?.241:.116,H?-.294:C?-.144:P?.093:E?-.132:.05)
-  if((E||T)&&!fit.includes('Ion'))hook(.229*s,E?.052:.122)
+  if(volley){const x=.342*s;b(tin,x,.104,-.198,.165,.124,.21,.021);for(const d of [-1,1]){pipe(gold,x+d*.035,.105,-.326,.032,.05);pipe(night,x+d*.035,.105,-.329,.022,.012)}}
+  else if(dive){for(let j=0;j<3;j++){pipe(j===1?jade:night,.221*s,.125,.065+j*.046,.068,.042);lit(()=>pipe(cyan,.221*s,.125,.102+j*.046,.069,.007))}}
+  else if(E&&fit==='Trap')deck(.393*s,-.068,.023,.153,s)
+  else if(!special&&(E||T)&&!fit.includes('Ion'))hook(.229*s,E?.052:.122)
   if(C||X)hook(.189*s,.155)
-  if(W||P)b(tin,.098*s,.042,-.364,.051,.072,.254)
+  if((W&&!revival)||P&&!phase)b(tin,.098*s,.042,-.364,.051,.072,.254)
  }
  if(C||X)hook(0,.264)
- if(A||D||mer)rail(0,.243,-.283,D||X?3:H||A||O?2:1)
- if(W)ion(0,.244,-.208)
+ if(E&&fit==='Trap')rail(0,.235,-.286,4)
+ if(revival&&X){
+  // Separate prow banks and elevated dorsal battery above the launch spine.
+  for(const s of sides){rail(.106*s,.17,-.293,4);rail(.107*s,.27,-.11,3)}
+ }else if(A||D||mer)rail(0,.243,-.283,D||X||A&&fit==='Trap'?3:H||A||O?2:1)
+ if(W){if(revival){for(const s of sides)ion(.095*s,.226,-.208)}else ion(0,.244,-.208)}
  if(O)ion(0,-.165,-.305)
- if((E&&!fit.includes('Grav'))||P){for(let j=0;j<(P?1:2);j++)deck(P?0:(j-.5)*.129,-.068,-.396,P?.174:.127,0)}
- const n=C||bor?8:P?5:H?6:A?2:D?1:E&&fit.includes('Grav')?3:0
- if(n){const count=n>=6?n/2:n,yy=P?.099:-.012;b(tin,0,yy,-.384,.057*count+.046,n>=6?.189:.111,.155,.018);for(let i=0;i<n;i++){const x=(i%count-(count-1)*.5)*.057,y=yy+(n>=6?(i<count?-.046:.046):0);pipe(gold,x,y,-.481,.026,.032);pipe(night,x,y,-.484,.018,.011)}}
+ if(special){if(!dive)rail(0,.234,-.293,2);deck(0,.186,.267,.164,0);b(dive?jade:volley?rust:ivory,0,.28,.265,.151,.022,.102,.009)}else if(phase){
+  for(const s of sides)rail(.104*s,.193,-.292,phase===2?3:2)
+  const decks=phase===2?2:1
+  for(let i=0;i<decks;i++){const x=(i-(decks-1)*.5)*.157;deck(x,.189,.269,.145,0);b(phase===2?jade:rust,x,.284,.268,.11,.02,.11,.006)}
+ }else if((E&&fit!=='Trap'&&!fit.includes('Grav'))||P){for(let j=0;j<(P?1:2);j++)deck(P?0:(j-.5)*.129,-.068,-.396,P?.174:.127,0)}
+ const n=C||bor?8:P?(phase===3?4:5):H?6:A?2:D?1:E&&(special||fit==='Trap'||fit.includes('Grav'))?3:0
+ if(n){const count=n>=6?n/2:n,yy=P&&!phase?.099:-.012;b(tin,0,yy,-.384,.057*count+.046,n>=6?.189:.111,.155,.018);for(let i=0;i<n;i++){const x=(i%count-(count-1)*.5)*.057,y=yy+(n>=6?(i<count?-.046:.046):0);pipe(gold,x,y,-.481,.026,.032);pipe(night,x,y,-.484,.018,.011)}}
  // Tiered command cupola, inset glass wrap and coloured sept badge.
  const f=small?.108:.065
  disc(night,0,.157,f,.15,.092,.137);disc(accent,0,.245,f,.145,.049,.134);disc(night,0,.29,f,.125,.055,.114);lit(()=>disc(cyan,0,.302,f,.127,.015,.124));disc(shell,0,.341,f,.137,.046,.105);disc(rust,0,.384,f,.064,.01);disc(ivory,0,.392,f,.034,.007)
@@ -86,7 +116,7 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
   b(rust,.102*s,.164,-.136,.027,.104,.13)
   if(!small){
    b(tin,.19*s,.153,-.024,.066,.061,.113,.016);b(accent,.19*s,.188,-.026,.041,.024,.075)
-   if(X||C||H){for(let j=0;j<(X?(bor?2:4):C?3:1);j++){const z=(j-(X?(bor?.5:1.5):C?1:0))*.103;b(tin,(bor?.462:.446)*s,.059,z,.084,.07,.094);b(gold,(bor?.485:.469)*s,.098,z,.019,.012,.066,.003)}}
+   if(X||C||H){const count=revival?(X?3:2):X?(bor?2:4):C?3:1;for(let j=0;j<count;j++){const z=(j-(count-1)*.5)*.103;b(tin,(bor?.462:.446)*s,.059,z,.084,.07,.094);b(gold,(bor?.485:.469)*s,.098,z,.019,.012,.066,.003)}}
   }
   if(!lod)egg(accent,s*.06,-.15,.02,.046,.112,.27)}
 })}

@@ -1,8 +1,18 @@
 {
+ "info": {
+  "source": "Book of Nemesis, Tournament Scenario, PDF page 56 (printed page 54)",
+  "end": "The game continues until one fleet disengages or is destroyed.",
+  "victory": [
+   "Standard victory points are earned for ships crippled or destroyed.",
+   "ALTERNATIVES",
+   "Intelligence service: both sides have to capture information about the enemy (by rescuing a spy, capturing documents, gathering DNA samples, etc).",
+   "The first player to perform a successful boarding action or H&R attack on the enemy flag ship gains an additional 200VP."
+  ]
+ },
  "code": "10093",
  "title": "Titan Clash",
  "id": "nem-titan-clash",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 51,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-titan-clash.md",

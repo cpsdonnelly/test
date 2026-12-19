@@ -11,6 +11,7 @@ import { createReadStream, readdirSync, mkdirSync, openSync, writeSync, closeSyn
 import { createGunzip } from 'node:zlib'
 import { createInterface } from 'node:readline'
 import * as F from './features.mjs'
+import {pilotIdentity} from './pilotIdentity.mjs'
 import { RULES_EPOCH, epochOf } from './rules-epoch.mjs'
 
 const [src, out] = process.argv.slice(2)
@@ -50,6 +51,11 @@ class Split {
 }
 
 const splits = { train: new Split('train'), val: new Split('val'), test: new Split('test'), ...(HOLD.length || HOLDRULES.length ? { holdout: new Split('holdout') } : {}) }
+// Optional provenance is never read as a prediction input. game.u32 links a
+// split row to its global game index; 'side' is not the side about to play.
+const audit210=process.env.PILOT_RUN==='sharp210'
+if(process.env.PILOT_RUN&&!audit210)throw Error('unknown pilot provenance mode')
+const pilots=audit210?openSync(out+'/pilots.ndjson','w'):null
 const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {} }
 let gi = 0
 for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()) {
@@ -57,7 +63,7 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
   for await (const line of lines) {
     if (!line.trim()) continue
     const rec = JSON.parse(line)
-    if (rec.key?.startsWith('control922/')) { stats.controls=(stats.controls||0)+1; continue }
+    if (/^control(?:922|2m4545)\//.test(rec.key)) { stats.controls=(stats.controls||0)+1; continue }
     if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
     // recordings from before ordnance carried its launchers, saves and flags (feature version 9) would show every salvo,
@@ -67,17 +73,25 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
     if(rec.rules>=27&&rec.bench!==575)throw Error('missing paired budget validation '+rec.key)
     if(rec.rules>=27&&(!rec.caps?.length||!rec.muster?.length||![0,1].every(i=>Number.isFinite(rec.muster[i])&&rec.muster[i]<=rec.caps[i]&&(rec.muster[i]>0||rec.scen==='pelu'&&i===0))))throw Error('invalid paired budget '+rec.key)
     if(rec.scen==='iyanden'&&rec.rules>=26&&(rec.lists?.[1]!=='craftworld'||!(rec.pts?.[1]>0)))throw Error('invalid Craftworld Assault defender '+rec.key)
+    if (F.SUBST_SCENS.has(rec.scen)) { stats.subst = (stats.subst || 0) + 1; continue }   // substitute-ship sheet: never trained on
     if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m))) throw Error('invalid pilot or scenario '+rec.key)
+    const identity=audit210?pilotIdentity(rec):null
     if (rec.snaps.length) stats.usable++
     const id = rec.key + '/' + rec.side, u = hash('split/' + rec.key) % 100
     const sp = HOLD.includes(rec.scen) || heldRules(rec) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
     let ks = rec.snaps.map((_, k) => k)
     if (PER_GAME > 0 && ks.length > PER_GAME) { const r = rng('pick/' + id); ks = ks.map(k => [r(), k]).sort((a, b) => a[0] - b[0]).slice(0, PER_GAME).map(x => x[1]).sort((a, b) => a - b) }
+    if(identity){
+      const after=ks.map(k=>rec.snaps[k].after)
+      if(after.some(t=>t!==0&&t!==1))throw Error('invalid moving team '+rec.key)
+      writeSync(pilots,JSON.stringify({game:gi,...identity,positions:ks,after})+'\n')
+    }
     for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi); stats.positions++ }
     stats.games++; gi++; stats.codes[rec.code] = (stats.codes[rec.code] || 0) + 1; stats.scen[rec.scen] = (stats.scen[rec.scen] || 0) + 1
   }
 }
 for (const s of Object.values(splits)) s.close()
+if(audit210){closeSync(pilots);stats.pilotSource='sharp210';stats.pilotFile='pilots.ndjson'}
 const meta = { rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, CTX_N: F.CTX_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD, HOLDRULES,
   splits: Object.fromEntries(Object.entries(splits).map(([k, s]) => [k, { positions: s.n, rows: s.rows }])), ...stats }
 writeFileSync(out + '/meta.json', JSON.stringify(meta, null, 1))

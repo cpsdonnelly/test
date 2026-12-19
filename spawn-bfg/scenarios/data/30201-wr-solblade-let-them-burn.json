@@ -1,8 +1,16 @@
 {
+ "info": {
+  "source": "Warp Rift 40 · PDF p. 16",
+  "end": "The game continues until either the Tyranid fleet has been destroyed or escaped.",
+  "victory": [
+   "The Tyranid fleet wins if it manages to escape the shockwave with at least 50% of its fleet value.",
+   "The Solblade wins if they can prevent this."
+  ]
+ },
  "code": "30201",
  "title": "Let them burn! (Solblades, scenario two)",
  "id": "wr-solblade-let-them-burn",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 163,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-solblade-let-them-burn.md",

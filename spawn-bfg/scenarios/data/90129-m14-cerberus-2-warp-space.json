@@ -1,8 +1,13 @@
 {
+ "info": {
+  "source": "BFG Magazine 14 · PDF p.22–24 · James Parry & Friends",
+  "end": "After each player has taken eight turns, warp turbulence increases and both sides are forced to disengage, ending the game.",
+  "victory": "Use victory points to determine the winner of this scenario, except that no points are gained for 'Holding The Field' as neither fleet has time to recover any hulks after the battle. Whoever wins in this battle will gain an advantage in the next scenario."
+ },
  "code": "90129",
  "title": "Cerberus Scenario 2: Warp Space",
  "id": "m14-cerberus-2-warp-space",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 132,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m14-cerberus-2-warp-space.md",

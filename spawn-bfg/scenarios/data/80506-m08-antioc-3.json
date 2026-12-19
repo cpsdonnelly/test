@@ -1,8 +1,17 @@
 {
+ "info": {
+  "source": "BFG Magazine 8 · PDF p.9–10",
+  "end": "The game ends when all Chaos vessels disengage (by rolling or leaving the table edge) or are destroyed.",
+  "victory": [
+   "Victory points can be tallied normally for crippled and destroyed ships to determine the winner in addition to the following modifiers.",
+   "Defenders Win (+1 renown): Defenders are successful in routing the attack and are able to leave the system with their venerated Warmaster aboard one of their cruisers (even if crippled).",
+   "Raiders Win (+1 renown): Both enemy cruisers are destroyed, or Attalid's cruiser is destroyed, and there was no opportunity for Attalid to teleport to the other ship."
+  ]
+ },
  "code": "80506",
  "title": "Antioc 3: Critical Intercept",
  "id": "m08-antioc-3",
- "approved": false,
+ "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
  "reviewOnly": true,
  "sheet": 120,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m08-antioc-3.md",
