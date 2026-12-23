@@ -17,6 +17,8 @@ Older dated sections are in `handoff-archive.md`. Read them only when you need h
 **Goal-driven AI (23 Dec, main `42b072f0`).** Normal, tuned and search now play for the mission's goal through firing solutions, shared targets and guards that block. Method, results, dropped ideas and the plan for each gap (team plans, the Commerce Raiders deployment loop) are in `audit/goal-ai.md`. Not on live until main is published.
 
 **Later on 23 Dec (main `09774885`).** AI fixes for tuning are finished: new tunable weights `fire`, `guard`, `dash`; the Commerce Raiders hang and Tau Space's illegal fleet are fixed; all released missions were swept. Savi was asked to start a new tuning run on epoch 218 (task 7); not confirmed started. Fleet plans in the search were tried and shelved (about 48%). Shadow of the Comet is built and released solo: 101 ready, 77 held, 33 with substitute ships. Savi published live v6189 at 09:52 UTC, before this mission. Next held missions: the BFG Advanced Scenarios versions in `audit/held-missions.md` (The Black Hole, Wrecks O'Plenty, The Road to Hell, Brace for Impact), whose tournament versions are already released.
+**Evening of 23 Dec (main `4dbbdb93`).** Live is v6317 (Savi), with the new menus and Shadow of the Comet. All five BFG Advanced Scenarios missions are built and released solo on main, not live yet: 106 ready, 72 held, 33 with substitute ships. Their scoring is data in `advancedPack.js`. Next held missions: the lists in `audit/held-missions.md`, in order. Campaign setup now goes Back to the sector map, then the Campaigns page, and "CAMPAIGN OFF" is "ADD TO CAMPAIGN". Menu leftover: Back sits lower on trophies, campaign and lesson cards.
+
 - Token: `~/.spawn/token`. Never print it, commit it or ask for it. A new container has none: ask the owner to press reconnect and run the `spawn login --reconnect ...` they give you.
 - Fan game: pushing its code to the public cpsdonnelly/test repo is fine.
 
@@ -42,8 +44,8 @@ Spawn refuses a `.claude` folder in a game, so the deny rules and the Stop hook 
 ## Menu overhaul (23 Dec)
 
 Owner agreed the plan. The full scenario list stays on the battle screen.
-- Done on Spawn main, not live: Back goes one step and keeps choices (`menuSteps.js`), one FILTERS window instead of four dropdowns, turn order on the battle list, MULTI PLAYER / MEDALS / REPLAYS links removed from it.
-- Stage 2 done on Spawn main, not live: `goBack()` in `online.js` is the one Back button; title is PLAY, CAMPAIGNS, MULTI PLAYER, SHIPYARD, LEARN, RECORD, SETTINGS; Record holds trophies, medals, replays and campaign honours; Shipyard holds fleets, maps and ship models.
-- Left: Back sits at the bottom on trophies, campaign and lesson cards; confusing "CAMPAIGN OFF" button in the fleet screen; campaign battles still leave to the title.
+- Done and live: Back goes one step and keeps choices (`menuSteps.js`), one FILTERS window instead of four dropdowns, turn order on the battle list, MULTI PLAYER / MEDALS / REPLAYS links removed from it.
+- Stage 2 done and live: `goBack()` in `online.js` is the one Back button; title is PLAY, CAMPAIGNS, MULTI PLAYER, SHIPYARD, LEARN, RECORD, SETTINGS; Record holds trophies, medals, replays and campaign honours; Shipyard holds fleets, maps and ship models.
+- Left: Back sits at the bottom on trophies, campaign and lesson cards.
 - Test menus with `spawn play`; it plays the last push, not local edits. `spawn preview` crashes on this container's software GPU.
 - Held missions after that: The Black Hole, Wrecks O'Plenty, The Road to Hell, Brace for Impact.
