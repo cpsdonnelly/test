@@ -43,6 +43,7 @@ Spawn refuses a `.claude` folder in a game, so the deny rules and the Stop hook 
 
 Owner agreed the plan. The full scenario list stays on the battle screen.
 - Done on Spawn main, not live: Back goes one step and keeps choices (`menuSteps.js`), one FILTERS window instead of four dropdowns, turn order on the battle list, MULTI PLAYER / MEDALS / REPLAYS links removed from it.
-- Next: same Back label and corner in campaigns, editor and multiplayer; three steps Battle, Fleets, Battlefield; trim the title to PLAY, CAMPAIGNS, MULTI PLAYER, SHIPYARD, LEARN plus RECORD and SETTINGS; merge duplicate doors. No features removed.
+- Stage 2 done on Spawn main, not live: `goBack()` in `online.js` is the one Back button; title is PLAY, CAMPAIGNS, MULTI PLAYER, SHIPYARD, LEARN, RECORD, SETTINGS; Record holds trophies, medals, replays and campaign honours; Shipyard holds fleets, maps and ship models.
+- Left: Back sits at the bottom on trophies, campaign and lesson cards; confusing "CAMPAIGN OFF" button in the fleet screen; campaign battles still leave to the title.
 - Test menus with `spawn play`; it plays the last push, not local edits. `spawn preview` crashes on this container's software GPU.
 - Held missions after that: The Black Hole, Wrecks O'Plenty, The Road to Hell, Brace for Impact.
