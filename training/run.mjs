@@ -3,7 +3,7 @@
 // --quick runs a tiny version (a few minutes) to check everything works before a long run.
 // Results go to training/runs/<job>/. Long runs can be stopped with Ctrl+C and resumed by starting them again.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync } from 'node:fs'
 import { cpus, totalmem } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,6 +38,12 @@ console.log(`Trainer: ${job}${quick ? ' (quick check)' : ''}\nGame code: ${game}
 if (job === 'tuning') {
   // shared weights first, from the live Hard AI, on finished missions: 100 updates of 2,000 games, positions saved for
   // the evaluation trainer, then a comparison with live Hard on fresh battles (the same run as spawn-bfg/tools/tune-sharp.sh)
+  // A run made by an older version of the trainer can't be continued: keep it under another name and start afresh
+  const ledger = join(out, 'ledger.ndjson'), version = /version='([^']+)'/.exec(readFileSync(join(game, 'pilotTune.mjs'), 'utf8'))?.[1]
+  if (existsSync(ledger) && version && !readFileSync(ledger, 'utf8').slice(0, 200).includes('"pilot":"' + version + '"')) {
+    const old = out + '-old-' + Date.now(); renameSync(out, old); mkdirSync(out)
+    console.log('The trainer has changed since your last run. That run is kept in ' + old + ' and a new one starts now.')
+  }
   const stage = { PILOT_STAGE: 'base', START: 'hard', GOALW: '2' }
   const env = quick ? { SCENS: 'raid fleet', MATCHES: 'random:4', SNAP: join(out, 'snaps'), ...stage }
                     : { SHARP922: '1', SCENS: 'all', MATCHES: 'random:100', OPP: 'mix', SNAP: join(out, 'snaps'), SNAPRATE: '24', ...stage }
