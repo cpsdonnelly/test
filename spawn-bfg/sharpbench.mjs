@@ -415,7 +415,8 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
   const GOALW=+(process.env.GOALW||1),START=process.env.START||'defaults'
   if(!Number.isInteger(GOALW)||GOALW<1||!['defaults','hard'].includes(START))throw Error('GOALW is a whole number from 1, START is defaults or hard')
   const loadW=s=>{if(s.trim().startsWith('{'))return JSON.parse(s);const last=JSON.parse(readFileSync(s,'utf8').trim().split('\n').at(-1));return last.pilot?JSON.parse(readFileSync(s+'.result','utf8')).weights:last.weights}
-  const versus=(weights,fx,opp)=>OPP==='heur'?evaluate(['sharp','heur'],weights,fx):run(fx.map((f,i)=>({...f,minds:['sharp',OPP==='sharp'||i%2?'sharp':'heur'],weights,opp,varied:process.env.VARIED==='1'})))
+  // weights: one set for every fixture, or a function giving each fixture its own
+  const versus=(weights,fx,opp)=>run(fx.map((f,i)=>({...f,minds:['sharp',OPP==='heur'?'heur':OPP==='sharp'||i%2?'sharp':'heur'],get weights(){return typeof weights==='function'?weights(i):weights},...(OPP==='heur'?{}:{opp}),varied:process.env.VARIED==='1'})))
   const [mode,...args]=process.argv.slice(2)
   if(mode==='factions'){console.log('trained:',FACS.join(' ')||'(one faction: no faction factor)');console.log('never in MATCHES:',ALL_FACS.filter(f=>!FACS.includes(f)).join(' ')||'none');for(const w of pool)w.terminate();process.exit(0)}
   try{

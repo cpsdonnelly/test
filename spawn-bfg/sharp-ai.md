@@ -192,6 +192,14 @@ With `SCENS=all` the list search plays its candidates in every scenario where th
 
 `bash tools/tune-sharp.sh <new folder>` does everything: a private copy of the game, 200,000 games on the shared weights, checks every 20,000 games, then a comparison with the live Hard AI. `WORKERS` sets how many games run at once. The settings are in the script; SAVI-TASKS.md task 7 says why.
 
+### How an update works (23 Dec, `perpair-1`)
+
+1. For each matchup, every weight in play is nudged up or down at random by about 0.1 of its scale. The matchup is played with those nudges and again with all of them reversed, on the same seeds.
+2. For each weight, average (plus result minus minus result) x its nudge, over only the matchups it was in: a Tau offset uses only Tau matchups.
+3. Move the weight by that average divided by its usual size (Adam: 0.9 and 0.99 memory). Steps start near 0.012 of the weight's scale and shrink. A weight that wasn't played doesn't move.
+
+`audit/pilotRedesign.mjs` tests all three. The earlier rule nudged every matchup the same way, so 2,000 games gave one number for all weights.
+
 ## 19 Dec · Next pilot trial (9a6460f; supersedes all-weight tuning for piloting)
 
 The in-progress 2M control is on a frozen copy. **Do not restart, modify or duplicate it.** The task-7 trial starts later with a clean destination, same frozen battle rules and eligible 209-scenario catalogue, same order of parameters, opponents, seeds, 2,000 games/update. No BUILD or SEARCH. For an isolated copy of this project with the new bench and pilotTune.mjs:

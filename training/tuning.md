@@ -24,6 +24,8 @@ SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix PILOT_STAGE=base
 
 `tune STEPS PAIRS LEDGER`: STEPS updates, PAIRS games per matchup (with `MATCHES=random:100` that makes 2,000 games per update), results added to LEDGER. Rerunning the same command resumes. Don't change the game's code during a run: the trainer refuses to resume on changed code.
 
+How it learns: every matchup gets its own small random changes to the weights and is played twice, once with the changes and once with them reversed. Each weight then moves according to the matchups it took part in, in steps sized to how steady its signal is.
+
 | Setting | Meaning |
 |---|---|
 | `PILOT_STAGE=base` | move only the shared weights: the base weights, how they change with the fleet, and the faction offsets. Offsets for single missions come in later stages |
@@ -52,7 +54,7 @@ Every 20,000 games the trainer also adds a line to `ledger.ndjson.checks`: wins,
 
 ## Status (23 Dec)
 
-Two long runs came before this set-up. The first (112,000 games) moved every weight on every step, so 86% of them wandered at random. The second (540,000 games, rules epoch 210) fixed that but still trained 15,348 weights at once: it won about 65% of its checks against Normal in its first third and in its last, so it had stopped improving early. The new set-up tunes the shared weights first, leaves out unfinished missions, plays goal missions more, and checks itself against the live Hard AI. It has passed its tests and a short trial, but no full run has finished yet.
+Two long runs came before this set-up. The first (112,000 games) moved every weight on every step, so 86% of them wandered at random. The second (540,000 games, rules epoch 210) fixed that but still trained 15,348 weights at once: it won about 65% of its checks against Normal in its first third and in its last, so it had stopped improving early. The new set-up tunes the shared weights first, leaves out unfinished missions, plays goal missions more, and checks itself against the live Hard AI. On 23 Dec the update rule was replaced too: before, all 2,000 games of an update gave one number shared by every weight; now each weight learns from its own matchups. It has passed its tests and a short trial, but no full run has finished yet.
 
 ## Use the result in the game
 

@@ -3,14 +3,14 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
-import {Tail,version,collect,advance,allowed,stagePlan,resultAt,drawScenario} from '../pilotTune.mjs'
+import {Tail,version,collect,advance,allowed,stagePlan,resultAt,drawScenario,nudges,freshState,stepSize} from '../pilotTune.mjs'
 import {GOAL_SCENS,liveHard} from '../learned/trainingGoals.mjs'
 import {TRAIN_FAN_SCENS} from '../learned/features.mjs'
 import {releasedKeys} from '../publicSheets.js'
 import {compare} from './matchedPilot.mjs'
 const obs={scenario:'fleet',role:'a',own:'imperial',enemy:'chaos',list:'gothic',other:'incursion',rules:['a:std'],key:'s',match:'a,b',side:0}
 const pair={played:[obs,{...obs,role:'d',side:1,own:'chaos',enemy:'imperial',list:'incursion',other:'gothic'}]}
-const fx=[{key:'s',match:'a,b'}],{active,seats}=collect([pair],[pair],fx)
+const fx=[{key:'s',match:'a,b'}],{seats,tags}=collect([pair],[pair],fx)
 assert.deepEqual(seats,{'fleet:a':2,'fleet:d':2})
 assert.throws(()=>collect([pair],[{played:[obs,obs]}],fx));assert.throws(()=>collect([pair],[{runaway:1}],fx))
 const yes=['risk','wear_car','risk@imperial','wear!chaos','wear@Lgothic','lead!Lincursion','goal#fleet:a','bold#F10:d','risk#S100:a','risk%a:std']
@@ -18,8 +18,25 @@ const no=['risk@tau','risk!tau','risk@Lbastion','risk!Lharvest','risk#clash:a','
 const params=[...yes,...no].map(k=>({k,lo:-1,hi:1,scale:1})),u=params.map(()=>.2)
 for(const stage of ['masked','base','family','seat']){
  const can=params.map(p=>allowed(p.k,stage,new Set(['fleet:a'])))
- const moved=advance(params,u,can,active,u.map(()=>1),.05).flatMap((x,i)=>x===.2?[]:[params[i].k])
+ const moved=advance(params,u,can,freshState(params.length),{diffs:[1],tags,dirs:[u.map(()=>1)],c:.1,step:.01}).u.flatMap((x,i)=>x===.2?[]:[params[i].k])
  assert.deepEqual(moved,stage==='masked'?yes:stage==='base'?yes.slice(0,4):stage==='family'?yes.slice(7,9):[yes[6]])
+}
+{ // a weight learns only from its own matchups, and finds its value through heavy noise
+ const P=['a','b@tau','c@orks'].map(k=>({k,lo:-1,hi:1,scale:1})),goal=[.3,.3,-.3];let x=[0,0,0],st=freshState(3),seen=0
+ const rnd=(()=>{let n=7;return()=>(n=Math.imul(n,1664525)+1013904223>>>0)/4294967296})(),tail=[]
+ for(let k=0;k<150;k++){
+  const c=.1,dirs=[],own=[],diffs=[]
+  for(let i=0;i<200;i++){const D=nudges(k,i,3),tau=i%5===0;dirs.push(D);own.push(new Set(tau?['@tau']:[]))
+   let d=(goal[0]-x[0])*D[0]*2*c*3;if(tau)d+=(goal[1]-x[1])*D[1]*2*c*3;diffs.push(d+(rnd()+rnd()+rnd()-1.5)*2)}
+  const o=advance(P,x,[1,1,1],st,{diffs,tags:own,dirs,c,step:stepSize(k)});x=o.u;st=o;if(k>=120)tail.push(x)
+ }
+ const m=[0,1,2].map(i=>tail.reduce((a,q)=>a+q[i],0)/tail.length)
+ assert(Math.abs(m[0]-.3)<.08&&Math.abs(m[1]-.3)<.15,m.join());assert.equal(x[2],0)
+ // nudges are balanced and unrelated between weights and between matchups
+ const D=Array.from({length:500},(_,i)=>nudges(3,i,300));let worst=0
+ for(let a=0;a<300;a+=3)for(let b=0;b<a;b+=7)worst=Math.max(worst,Math.abs(D.reduce((q,r)=>q+r[a]*r[b],0))/500)
+ for(let i=1;i<500;i++)worst=Math.max(worst,Math.abs(D[i].reduce((q,v,j)=>q+v*D[i-1][j],0))/300*.77)
+ assert(worst<.25,'related nudges '+worst)
 }
 const t=new Tail();for(let i=1;i<=200;i++){t.add({x:i});assert.equal(t.mean().x,i-(Math.ceil(i/5)-1)/2)}
 assert.equal(stagePlan('base').eligible.size,0);assert.throws(()=>stagePlan('family'))
