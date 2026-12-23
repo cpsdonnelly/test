@@ -38,3 +38,11 @@ Spawn refuses a `.claude` folder in a game, so the deny rules and the Stop hook 
 ## Access
 - Git for the world: the clone line from GET https://www.spawn.co/api/agent/v1/me sets up the git helper.
 - Push verdicts: `tools/push.sh` prints them. Spawn client: `bun add -g https://www.spawn.co/agent/spawnco-client.tgz`.
+
+## Menu overhaul (23 Dec)
+
+Owner agreed the plan. The full scenario list stays on the battle screen.
+- Done on Spawn main, not live: Back goes one step and keeps choices (`menuSteps.js`), one FILTERS window instead of four dropdowns, turn order on the battle list, MULTI PLAYER / MEDALS / REPLAYS links removed from it.
+- Next: same Back label and corner in campaigns, editor and multiplayer; three steps Battle, Fleets, Battlefield; trim the title to PLAY, CAMPAIGNS, MULTI PLAYER, SHIPYARD, LEARN plus RECORD and SETTINGS; merge duplicate doors. No features removed.
+- Test menus with `spawn play`; it plays the last push, not local edits. `spawn preview` crashes on this container's software GPU.
+- Held missions after that: The Black Hole, Wrecks O'Plenty, The Road to Hell, Brace for Impact.
