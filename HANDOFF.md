@@ -5,14 +5,14 @@ Older dated sections are in `handoff-archive.md`. Read them only when you need h
 ## Who and what
 - The owner is thepangaean on Spawn (GitHub cpsdonnelly). Preferences: open with the answer, say plainly when they are wrong, no sycophancy, no em dashes, prose over bullet labels, state confidence.
 - The game is the Spawn world @thepangaean/battlefleet-heretek-s-tactica, cloned at /home/user/spawn-bfg. Savi is the other builder and writes most of the code. Pushing to main shares in the build room only.
-- The game's working rules are in its `AGENTS.md`: read them first. They cover batching the checks, `tools/check.sh`, `tools/push.sh`, `tools/post-room.sh`, the epoch rule, comment style in game.js, never `spawn publish`, and the token.
+- The game's working rules are in its `AGENTS.md`: read them first. They cover batching the checks, `tools/check.sh`, `tools/push.sh`, `tools/post-room.sh`, the epoch rule, comment style in game.js, `spawn publish` only when the owner asks, and the token.
 - Task order: `SAVI-TASKS.md` in the game. Rulings and guesses: `audit/savi-guesses.md`. Architecture: `audit/architecture-plan.md`.
 
 ## Standing owner instructions
 - Favour fast progress over checking. Work through a batch of tasks, then run `tools/check.sh` once (about a minute). `QUICK=1 tools/check.sh` takes a second. No balance benches unless a task asks for one.
 - Do tasks, not checks. Review Savi's work against the sources, fix bugs, then post a pointer of 200 characters or fewer to Savi: `tools/post-room.sh "..."` (last post seq 62).
 - Never change the Python sim's code (cpsdonnelly/BFG). Its docs may change. Another Claude session works on its branch `claude/battlefleet-gothic-simulator-3sUkl`; leave it alone.
-- Never `spawn publish` unless the owner asks. The owner asked on 23 Dec for main to go live with the validated scenarios. The old session could not publish because its installed settings still denied it; the copy in `claude-config/` no longer does. If `spawn here` still shows v5527 live, publish main after one full `tools/check.sh`.
+- Never `spawn publish` unless the owner asks. The owner asked on 23 Dec for main to go live with the validated scenarios (78 fan missions, solo only, on Spawn main `8168e611`). The old session could not publish because its installed settings still denied it; the copy in `claude-config/` no longer does. If `spawn here` still shows v5527 live, publish main after one full `tools/check.sh`.
 - Token: `~/.spawn/token`. Never print it, commit it or ask for it. A new container has none: ask the owner to press reconnect and run the `spawn login --reconnect ...` they give you.
 - Fan game: pushing its code to the public cpsdonnelly/test repo is fine.
 

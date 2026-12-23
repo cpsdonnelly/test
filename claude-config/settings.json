@@ -8,8 +8,6 @@
       "Bash(git reset --hard:*)",
       "Bash(cat ~/.spawn/token:*)",
       "Read(~/.spawn/token)",
-      "Edit(.claude/**)",
-      "Write(.claude/**)",
       "Edit(spawn-bfg/tools/check.sh)",
       "Write(spawn-bfg/tools/check.sh)"
     ]
