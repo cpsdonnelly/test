@@ -75,7 +75,7 @@ export const encounterLimits={hits:12,value:500,leadership:9,proteus:2000,pull:.
 /* Existing fan sheet limits. The entry-selected Tau crossing uses the segment tolerance. */
 export const edgeSlack=.05, crossingSlack=.00001
 export const deliveryGoals={
- 30:{wait:true},40:{secret:true},80:{need:5,draw:3},97:{goods:true},
+ 30:{transports:true},40:{secret:true},80:{need:5,draw:3},97:{goods:true},
  126:{ledger:true,wait:true},138:{need:2,wait:true,decided:true},
  165:{},154:{},187:{need:2,wait:true,graded:true},196:{need:3,running:true},
  207:{percent:66,full:75,loss:50,wait:true}
@@ -102,6 +102,8 @@ export const reserveSpeed=ships=>Math.min(...ships.map(s=>s.speed))
 export const dockArrival=(speed,failures)=>Math.max(1,arrivalTarget(speed)-Math.floor(failures/2))
 export const orbitInstallation=s=>!!s.dockStation||s.cls==='city496'||s.cls==='nest494'||
  s.cls==='security489'||s.cls==='dormant490'
+/* Stations that fall towards the planet on an Orbit Lost critical. */
+export const losesOrbit=s=>orbitInstallation(s)||s.cls==='rig495'
 export const signalRules={support:3,bonus:2,exclusion:6,shoal:1}
 export const trapRules={advanceCm:30,promptLimitCm:120,commitTurn:3,threatCm:45}
 export const edgeAdvance=turn=>Math.max(0,turn-1)*trapRules.advanceCm
@@ -264,4 +266,28 @@ export function ambushCritical(target,source,turn,normal){
  const s=source?.from??source
  if(!s?.ambushStart||s.commandLost79||turn<s.ambushStart||turn>=s.ambushStart+2||s.team===target.team||normal>6)return normal
  return Math.max(1,Math.min(normal-1,target.faction==='eldar'&&!target.ghost53?3:5))
+}
+
+// XR Imperial Navy, shared sector list • secondary commanders.
+export const strategicCommand={limit:3,base:30,retry:15,maxLd:9}
+
+// XR Navy, Secondary. Shared by the fleet editor and the compact two-seat roster.
+export const strategicList=b=>['gothic','bastion','armageddon'].includes(b.list)&&!b.cadia393&&!b.inq
+export const strategicKey=k=>k==='strategist'||k==='strategistRetry'
+export const strategicPrice=level=>level?strategicCommand.base+(level===2?strategicCommand.retry:0):0
+export const strategicLd=ld=>ld<strategicCommand.maxLd?ld+1:ld
+export const strategicRolls=level=>Number(level===2)
+// Keep old saved formations and order bytes readable. Convert a copy only.
+export function officerRoster(b,compact){
+ if(!b.units.some(u=>compact?u.up?.some(strategicKey):u.strategic))return b
+ return {...b,units:b.units.map(u=>{
+  if(compact){
+   const keys=u.up?.filter(strategicKey)||[]
+   if(keys.length!==1||u.strategic)return u
+   return {...u,up:u.up.filter(k=>!strategicKey(k)),strategic:keys[0]==='strategistRetry'?2:1}
+  }
+  if(!u.strategic)return u
+  const {strategic,...row}=u
+  return {...row,up:[...(u.up||[]),strategic===2?'strategistRetry':'strategist']}
+ })}
 }

@@ -37,7 +37,7 @@ console.log('16 restored books; matched and stale result receipts passed')
 }
 // First frame of an outage, stable grace, replacement seat and rejoin.
 {
- const start=s.indexOf(' const missing=!other.online'),end=s.indexOf(' const now=Date.now()/1000,o=seat.online',start)
+ const start=s.indexOf(' const missing=!other.online'),end=s.indexOf(' const now=B.roomSecond,o=seat.online',start)
  assert(start>=0&&end>start)
  const run=Function('other','grace','replacement',`let confirm=true;const seat={player:1,online:{salt:11,foe:12,rules391:5}},B={},side=0,books=[seat,other],same1407=()=>true,having=()=>replacement?[replacement]:[];function step(){${s.slice(start,end)}}}step();return [confirm,seat.online.peer===replacement&&!!replacement]`)
  const rival={player:2,online:{salt:12,foe:11,rules391:5}}
@@ -52,10 +52,10 @@ import {lostSignal} from '../duelClock.js'
 {
  const start=s.indexOf(' if(!B.end&&B.signalLostAt!=null'),end=s.indexOf(' if(!grace&&!B.end&&seat.online.roll1330',start)
  assert(start>0&&end>start)
- const run=Function('B','seat','rival','nowSec','replacement','lostSignal',`let grace=1,confirm=false;const side=B.side,other=replacement?{}:rival,books=[],having=()=>[rival],same1407=()=>true,Date={now:()=>1000*nowSec},clockFinish=(b,n,why)=>{b.end=n;b.why=why};${s.slice(start,end)}`)
+ const run=Function('B','seat','rival','nowSec','replacement','lostSignal',`let grace=1,confirm=false;const turn=null,mapBearings=()=>false,h={},side=B.side,other=replacement?{}:rival,books=[],having=()=>[rival],same1407=()=>true,Date={now:()=>{throw Error('device time used')}},clockFinish=(b,n,why)=>{b.end=n;b.why=why};${s.slice(start,end)}`)
  let cases=0
  for(const side of [0,1])for(const replacement of [true,false])for(const frozen of [true,false])for(const seconds of [15,60,80])for(const offset of [-.25,0,5]){
-  const B={side,signalLostAt:100},seat={player:1,online:{salt:11,foe:12,rules391:5,dial:5,ticked:100,goldTime:seconds,violetTime:seconds,running:1<<side,frozen}},rival={player:2,online:{salt:12,foe:11,rules391:5}}
+  const B={side,signalLostAt:100,roomSecond:100+Math.min(60,seconds)+offset},seat={player:1,online:{salt:11,foe:12,rules391:5,dial:5,ticked:100,goldTime:seconds,violetTime:seconds,running:1<<side,frozen}},rival={player:2,online:{salt:12,foe:11,rules391:5}}
   run(B,seat,rival,100+Math.min(60,seconds)+offset,replacement,lostSignal)
   if(frozen||offset<0){assert(!B.end);if(replacement)assert.equal(seat.online.peer,rival)}else{assert.equal(B.end,seconds<=60?side+1:2-side);assert.equal(B.why,seconds<=60?'Time expired':'Rival disconnected');assert(!seat.online.peer)}cases++
  }

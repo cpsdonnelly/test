@@ -1,3 +1,4 @@
+import {recordDrill23,drillDone23,academyHeading23} from './academyProgress23.js'
 // Flight school is a practice layer on the existing solo table, never a scenario credit.
 export const lessons586=[null,
  ['Helm','Move 10–20 cm. Fly through the three gates in order. After 10 cm you can turn up to 45°.', 'Three gates cleared. Turn only after the first 10 cm.'],
@@ -10,7 +11,7 @@ export const lessons586=[null,
  ['Brace', 'The Murder closes and fires. Use Brace for Impact. Success gives a 4+ save past shields and halves your guns. Hull damage may cause criticals. At half hull you’re crippled.', 'Brace drill complete.'],
  ['Winning on points', 'Sink the lone Iconoclast for its full 25 VP. You have two turns. Move straight 10 cm, then fire port batteries and lances. It has one shield and one hull point.', 'Battle complete.'],
  ['Cruiser Clash', 'Two Lunars face a Murder and a Slaughter. Normal AI, 10 turns. Here each hull hit earns 1 point, crippling adds 1 and destruction adds 3.', 'Cruiser Clash complete.'],
- ['First Battle', 'Four turns only. Two Lunars and a Dauntless against two Murders and a Slaughter. Crippling a ship scores a quarter of its value, even if nobody sinks.', 'First Battle complete.'],
+ ['First Battle', 'Win in four turns for ✓. Navy: two Lunars and a Dauntless. Chaos: two Murders and a Slaughter. Crippling a ship scores a quarter of its value, even if nobody sinks.', 'First Battle complete.'],
  ['Second Battle', 'Commanders give Ld 8 and one fleet reroll. Five Firestorms and three Cobras join you. Move each squadron together. Chaos adds three Idolators and three Infidels.', 'Second Battle complete.'],
  ['Third Battle', 'Mars faces Styx. Select your carrier in shooting and choose Launch Attack Craft. Fighters intercept, bombers attack ships. Reload Ordnance before launching again.', 'Third Battle complete.'],
 ]
@@ -32,27 +33,42 @@ export function card586(A,ui,put,plate,action){
  let used=0;const item=(title,y,h,fn=null,x=l,b=w,lit=false,extra='')=>{
  const i=used++;let o=ui[i];if(!o){o=ui[i]=spawn({text:'',style:'display:none;',press:{}});globalThis.bfgBoxes.push(o)}
  put(o,'text',title);put(o,'style',plate+`position:absolute;left:${x}px;top:${y}px;width:${b}px;height:${h}px;z-index:${65+i};display:flex;align-items:center;justify-content:center;white-space:pre-wrap;text-align:center;padding:3px 7px;font:bold ${small?12:14}px/1.26 Georgia;color:${lit?'#ffdf85':'#c0dfec'};${lit?'background:#3d2a19;border-color:#d3a051;':''}${fn?'&:active{background:#634529}':'pointer-events:none;'}${extra}`)
- if(fn&&o.press.pressed)action(fn)
+ if(fn&&(globalThis.deckPress1046?.(o)??o.press.pressed))action(fn)
  }
- if(A){const n=A.n,lesson=lessons586[n],base=ay+H-54,half=(w-6)/2
+ if(A){recordDrill23(A);const n=A.n,lesson=lessons586[n],base=ay+H-54,half=(w-6)/2
  if(A.page){
   const full=A.page==='index',done=A.page==='done',y=ay+H/2-(full?145:139)
   item('',0,canvas.height,'block',0,canvas.width,false,'background:#060c19cf;border:none;')
-  if(full){const from=A.tab*5+1;item('NAVAL ACADEMY    /    PRACTICE',y,40,null,l,w,true)
-   for(let j=0;j<5;j++){const k=from+j;if(lessons586[k])item(String(k).padStart(2,'0')+'     '+lessons586[k][0],y+46+j*40,37,'pick'+k,l,w,k===n)}
-   const more=lessons586.length>6;item('TITLE',y+251,40,'home',l,more?half:w);if(more)item('PAGE '+(A.tab+1)+' / '+Math.ceil((lessons586.length-1)/5)+'    ›',y+251,40,'tab',l+half+6,half)
+  if(full){const from=A.tab*5+1;item(academyHeading23(lessons586),y,40,null,l,w,true)
+   for(let j=0;j<5;j++){const k=from+j;if(lessons586[k]){
+    const complete=drillDone23(k)
+    item(String(k).padStart(2,'0')+'     '+lessons586[k][0]+(complete?'    ✓':''),y+46+j*40,37,'pick'+k,l,w,k===n,complete?'color:#a6f1c7;border-color:#639e84;':'')
+   }}
+   const more=lessons586.length>6;item('◂ BACK',ay+10,35,'home',ax+10,80);if(more)item('PAGE '+(A.tab+1)+' / '+Math.ceil((lessons586.length-1)/5)+'    ›',y+251,40,'tab',l,w)
   }else{
    item((done&&!A.repeat?'✓  ':'')+String(n).padStart(2,'0')+'    /    '+lesson[0].toUpperCase(),y,42,null,l,w,true)
-   item(done?A.report||lesson[2]:lesson[1]+'\n\nPractice only · no medals or wins',y+44,137,null,l,w,false,'font-size:'+Math.min(small?12:14,w/21)+'px;')
-   item(done&&n===lessons586.length-1?'TITLE':'LESSONS',y+185,44,done&&n===lessons586.length-1?'home':'list',l,half);item(A.repeat?'TRY AGAIN':done?(n+1<lessons586.length?'NEXT   ›':'LESSONS'):'BEGIN   ›',y+185,44,A.repeat?'retry':done?(n+1<lessons586.length?'next':'list'):'begin',l+half+6,half,true)
+   item(done?A.report||lesson[2]:lesson[1]+(n===11?'\n\nAcademy credit only':'\n\nPractice only · no medals or wins'),y+44,137,null,l,w,false,'font-size:'+Math.min(small?12:14,w/21)+'px;')
+   const last=done&&!A.repeat&&n===lessons586.length-1,side=Math.min(94,(w-10)*.29)
+   item('TITLE',y+185,44,'home',l,last?half:side)
+   if(!last)item('◂ BACK',y+185,44,'list',l+side+5,side)
+   const off=last?half+6:2*side+10
+   if(n===11&&!done){item('CHOOSE SIDE ↓',y+185,44,null,l+off,w-off);item('IMPERIAL NAVY',y+232,44,'navy',l,half,true);item('CHAOS',y+232,44,'chaos',l+half+6,half,true)}
+   else item(A.repeat?'TRY AGAIN':last?'LESSONS':done?'NEXT   ›':'BEGIN   ›',y+185,44,A.repeat?'retry':last?'list':done?'next':'begin',l+off,w-off,true)
    if(n===5&&!A.split1311)item('PRACTISE SPLIT FIRE  ·  2 TARGETS',y+232,39,'split1311',l,w,true)
    else if(done&&!A.repeat)item('↶   RETRY',y+232,39,'retry')
   }
  }else if(A.early){
-   const y=ay+5;item('‹  LIST',y,36,'list',l,68);item(n+'   /   '+lesson[0].toUpperCase(),y,36,null,l+71,w-147,true);item('RESET',y,36,'retry',l+w-73,73)
-   item(A.note,y+40,small?48:65,null,n===5?l+48:l,n===5?w-48:w,false,'background:#111a29e6;'+(n===5?'font-size:12px;':''))
+   const y=ay+5,narrow=w<370,name=n+'   /   '+lesson[0].toUpperCase(),side=narrow?(w-8)/3:62
+   item('TITLE',y,36,'home',l,side)
+   item('◂ BACK',y,36,'list',l+side+4,side)
+   if(!narrow)item(name,y,36,null,l+side*2+8,w-side*3-12,true,n===5?'font-size:12px;':'')
+   item('RESET',y,36,'retry',l+w-side,side)
+   const indent=n===5&&l<ax+54?ax+54-l:0
+   item((narrow?name+'\n':'')+A.note,y+40,narrow?88:small?48:65,null,l+indent,w-indent,false,'background:#111a29e6;'+(n===5||narrow?'font-size:12px;':''))
    A.keys.forEach(([label,key],j)=>{const b=(w+6)/A.keys.length;item(label,base,46,key,l+j*b,b-6,j===A.keys.length-1)})
    if(A.detail)item(A.detail,base-(small?44:82),small?41:76,null,l,w,false,'background:#141222eb;')
+ }else{
+   item('LIST',45,35,'list',ax+55,54,false,'font-size:12px;')
  }
  }
  for(let j=used;j<ui.length;j++)put(ui[j],'style','display:none;')

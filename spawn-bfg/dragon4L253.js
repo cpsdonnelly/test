@@ -1,4 +1,1 @@
-import {weave} from './sunweave253.js'
-export {attributes,shader,detailRange} from './sunweave253.js'
-export const schema='bool',local=true
-export function mesh(m,lod){weave(m,lod,'dragon4','L')}
+export const schema='bool',local=true,model='cdn/value.7af8b513c7b37b3fbd870beca6f951b1c4186df03b5ea9de013bf1511c66fb2f.glb'

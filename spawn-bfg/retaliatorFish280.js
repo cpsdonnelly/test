@@ -1,4 +1,1 @@
-import {ruin249} from './ruin249.js'
-export {shader,attributes,detailRange} from './ruin249.js'
-export const schema='bool',local=true
-export function mesh(m,lod){ruin249(m,lod,'retaliatorFish280')}
+export const schema='bool',local=true,model='cdn/value.070632f1d40d08e674e4b3b976c828189f5bb269c28c423d364e1e8c1d4abbbd.glb'

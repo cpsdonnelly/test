@@ -1,0 +1,516 @@
+BATTLEFLEET / WHAT WOULD HARD SEARCH REACH?    22 DEC 2026
+Tuned 400k vs Normal · 62 below-40% sides · same numbering as the investigation
+
+Proven resolved: none. Actual number unknown. This is my source-based triage, not a measurement or a forecast of wins. The three explanations per side compete; several may be false. “Direct” means a way to act, not proof it was used or successful.
+
+D   30 direct tactical candidates. A different shortlisted move could address the stated mechanism within this turn and the next reply.
+C   34 conditional or indirect. Depends on a particular timing, mover, objective signal or side effect, rather than changing the decision itself.
+N   122 not directly addressed. The hypothesized cause is outside the choice, disabled, or needs a missing rule or action. A different move could still compensate for a disadvantage.
+
+Sides, counted once: 26 have a D; 19 more have a C but no D; 17 have neither. This classifies hypotheses across the scenario side, not just one replay or one faction. A particular fleet may not even generate a shortlist. These are judgment calls, not mathematical bounds.
+
+WHAT HARD ADDS
+The current Hard pilot uses a different frozen tuning snapshot (marked 304k); the report studied 400k without search. To isolate the effect add the search only, not Hard's other weights. Standard turns, eligible units only. Hard skips Destroy the Docks and Hidden. Scripted actions, an executed speed dash, some forced contact and Planet Killer routes, and movement loops which never collect alternatives can bypass it.
+
+For one squadron it compares up to eight movement choices, including straight Lock On when available. It finishes the turn and simulates the enemy reply using Sharp on both sides, not the actual Normal opponent. Four shared dice samples initially per candidate, then more on survivors. A challenger needs an advantage over the baseline greater than one estimated standard error in the last comparison. That is a choice rule, not statistical proof of improvement. The evaluation includes VP lead, partial hull wear and a time-weighted mission verdict probed with VP equalized. A scripted gun, boarding or launch decision can change downstream of a move but is not independently searched.
+
+Source anchors in game.js: courseGrid, searchPick, forkPlay, leafValue, judge93, EXPERT_CFG, expert, W and aiTurn. No search intervention was run.
+
+TEST TO SETTLE IT
+Freeze 400k weights on both arms against the same Normal opponents, with live eligibility gates reproduced in the bench. Include wins and draws as well as losses, check performed scenario, seat, fleets and rules, then use fresh paired seeds. Log skips, shortlist, actual switch, objective event, VP and final W/D/L. Check the mechanism named in each H as well as net improvement across seeds. A win flip alone does not establish why. Count no independent test twice for the same seat. Keep training separate.
+
+CASE 01  |  TUNED DEFENDER — Navigate The Storm [navigate]
+ H1 [C] One waypoint funnels ships into danger
+    Exit detour needs a searchable mover, not a sail-only grid.
+ H2 [N] Cargo resolves before the screen
+    Cargo settlement order is fixed.
+ H3 [N] Squadron losses erase evacuated value
+    The squadron discount is unchanged.
+
+CASE 02  |  TUNED ATTACKER — Destroy The Docks [docks]
+ H1 [N] The pincer duplicates work
+    Hard excludes docks even for flanking routes.
+ H2 [N] Relief arrives but the wrong ship attracts fire
+    Docks excluded; reserve target selection is separate.
+ H3 [N] Too little reserve value becomes reachable
+    Arrival rolls and reachable reinforcement budget are not searched.
+
+CASE 03  |  TUNED ATTACKER — Line Breaker [breaker]
+ H1 [D] Too many capitals commit to escape
+    Compare crossing now with keeping guns on platforms.
+ H2 [D] Clearance succeeds but no capital survives to exit
+    A less exposed runner can survive the reply.
+ H3 [N] The automatic platform layout stretches firing coverage
+    Platform layout is upstream.
+
+CASE 04  |  TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+ H1 [C] Generic escape rewards the wrong edge
+    An eligible alternate exit must survive filtering and register in time.
+ H2 [N] The wave may advance twice per numbered turn
+    Wave cadence stays fixed.
+ H3 [D] Guns remove the expensive survivors
+    Reduce exposure of the foremost valuable ship to the next volley.
+
+CASE 05  |  TUNED ATTACKER — Cadian Line [fan30202]
+ H1 [N] Spread deployment trips a fleet-wide alarm
+    Starting spread is fixed.
+ H2 [D] A turn looks safer than its actual path
+    Travel the actual bend and observe detection in the simulation.
+ H3 [N] Orders sacrifice concealment for speed
+    Order or brace detection penalty is not independently varied.
+
+CASE 06  |  TUNED DEFENDER — The Gauntlet [fan40002]
+ H1 [D] The screen wins the wrong fight
+    A different escort line can change immediate exposure of freight.
+ H2 [N] Withdrawals are not deliveries
+    Withdrawal is not a delivery decision in the course picker.
+ H3 [N] The test convoy may lack staying power
+    Transport selection is fixed.
+
+CASE 07  |  TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+ H1 [N] Silent running spends the approach window
+    Silent drift already consumed movement.
+ H2 [C] The two ships arrive separately
+    Joint arrival helps only if both landings can be seen within the simulation.
+ H3 [N] Conversion dice rather than approach quality
+    Cannot change the landing dice distribution.
+
+CASE 08  |  TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+ H1 [D] Interception happens one phase late
+    Intercept before the imminent landing instead of after it.
+ H2 [C] Low-orbit weapons underperform their forecast
+    Geometry can expose a better battery shot but cannot correct lance estimates.
+ H3 [D] Losing the last mobile defender changes settlement
+    A safer line can save the last mobile defender against the reply.
+
+CASE 09  |  TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+ H1 [C] Killing the screen stops the landings
+    A course might deny an early final shot, but there is no explicit hold-fire alternative.
+ H2 [N] Reserve timing makes enough value unreachable
+    Arrival schedule is not a course.
+ H3 [C] Near misses do not count as contact
+    Only helps if the qualifying endpoint is already proposed.
+
+CASE 10  |  TUNED ATTACKER — Diversions [fan90004]
+ H1 [D] Explosions distort the chase
+    Actual segment crossings can distinguish dangerous approaches.
+ H2 [N] The boarding evaluator rejects the mission action
+    No alternative boarding declaration searched.
+ H3 [C] A boarding attempt lacks numbers
+    A different approach could keep siblings together if available before boarding.
+
+CASE 11  |  TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+ H1 [N] The direct approach exposes the only attacker
+    Forced shell contact returns before the regular grid.
+ H2 [N] Boarding comes before shell weakening
+    Automatic boarding timing is unchanged.
+ H3 [N] Contact converts poorly even with preparation
+    Decisive critical probability is not controlled.
+
+CASE 12  |  TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+ H1 [C] Akaeris closes before support can engage
+    Support timing might be visible but sail-step routes do not populate the regular shortlist.
+ H2 [N] Fire goes to easier supporting ships
+    No independent flagship target branch.
+ H3 [N] Fixed supporting strength overwhelms the duel
+    Support force is fixed.
+
+CASE 13  |  TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+ H1 [C] The whole fleet chases one wounded cruiser
+    Splitting a chase requires eligible non-forced courses; cannot assign quarry.
+ H2 [C] The next materialisation finds escorts misplaced
+    Future reappearance may be too late and sail choices may bypass search.
+ H3 [N] Losing the last anchor ends the hunt
+    Stranding and anchor requirement are unchanged.
+
+CASE 14  |  TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+ H1 [D] The ships cannot bear
+    Different facing can put a mount on a rock immediately.
+ H2 [N] The wrong rock gets the volley
+    Interception sort is fixed.
+ H3 [N] Too many launches to intercept
+    Production versus interception capacity is not a course decision.
+
+CASE 15  |  TUNED DEFENDER — Pelucidar [pelu]
+ H1 [N] The Navy cuts off its recovery
+    Recall threshold is scripted.
+ H2 [D] The orbit incentive costs concentration
+    Different radius-equivalent positions can concentrate fire this turn.
+ H3 [N] The arrival sequence determines the opportunity
+    Wave composition is drawn.
+
+CASE 16  |  TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+ H1 [D] Close enough is not protective
+    Choose between nearby positions by whether a battery can fire.
+ H2 [N] The benchmark omits a defensive purchase
+    No purchase stage searched.
+ H3 [N] A critical disables the anchor
+    Cannot remove the critical effect or choose its roll.
+
+CASE 17  |  TUNED ATTACKER — Craftworld Assault [iyanden]
+ H1 [C] Ships arrive at the wrong part of orbit
+    A better heading matters if descent and scoring follow soon enough.
+ H2 [N] The fortress rejects the first foothold
+    Foothold rejection is stochastic.
+ H3 [C] Losing one healthy scorer costs twice
+    Health can be protected, but final credit may be distant.
+
+CASE 18  |  TUNED ATTACKER — Warp Storm [storm]
+ H1 [N] Withdrawal becomes destruction
+    Return test resolution does not change.
+ H2 [D] A corner group fights alone
+    Regroup rather than expose the isolated wing to a reply.
+ H3 [D] Exposure is underestimated even with support
+    The reply tests concentrated fire on the candidate position.
+
+CASE 19  |  TUNED DEFENDER — The Longest Travel [fan30003]
+ H1 [N] The benchmark may be deciding another contest
+    No missing verdict supplied.
+ H2 [N] The smaller fleet pays for a missing ambush
+    No ambush activation supplied.
+ H3 [N] Fire chases immediate damage rather than the mission hull
+    No flagship target choice added.
+
+CASE 20  |  TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+ H1 [D] The jump pull creates predictable exposure
+    Compare actual paths clipping the gate against fire received.
+ H2 [N] The relay keeps replenishing the threat
+    No explicit relay targeting decision.
+ H3 [C] Escort losses are amplified by scoring
+    Avoiding fire helps only if alternative routes and escort credit line up.
+
+CASE 21  |  TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+ H1 [N] The manifest concentrates the wager
+    Loading is fixed.
+ H2 [C] Escorts run instead of screening
+    A stay-behind course can help if escort candidates exist and cargo comes under fire soon.
+ H3 [N] A transport triggers its own ambush
+    Activation order itself is not searched.
+
+CASE 22  |  TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+ H1 [N] The alert force is too late
+    Wake sequence precedes selection.
+ H2 [N] Fire kills the original scout after copying
+    No search over copied-intel targets.
+ H3 [C] Defenders expose fresh targets by closing
+    Remaining out of range helps if the scan affects the short evaluation.
+
+CASE 23  |  TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+ H1 [C] An otherwise salvageable cruiser becomes a prize
+    Avoiding a cripple may prevent capture; crew resolution and later attacks are not planned.
+ H2 [N] The carrier spends its bays on the wrong job
+    Bay assignment is not branched.
+ H3 [D] The fastest escorts attract replacement strikes
+    An escort can delay exposure to the next replacement strike.
+
+CASE 24  |  TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+ H1 [N] Reserve order creates local inferiority
+    Reserve draw is fixed.
+ H2 [N] Identification delays the useful volley
+    Wave scouting routes are not searched.
+ H3 [N] Crippling is mistaken for finishing
+    No independent carrier finishing priority.
+
+CASE 25  |  TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+ H1 [N] Separate escapees pool information too effectively
+    Information pooling is a verdict rule.
+ H2 [N] A second escort changes the verdict
+    Hypothesis concerns shooting the pivotal escort, not steering.
+ H3 [N] The historical roster changes scanning density
+    Roster density is fixed.
+
+CASE 26  |  TUNED ATTACKER — Daemon Blockade [daemon131]
+ H1 [C] Progress is too slow for the deadline
+    A timely crossing must be offered, not a forced exit or sail step.
+ H2 [C] Small mine rewards mask disproportionate damage
+    Safer lanes must actually enter the shortlist; the selected Eldar run ended immediately.
+ H3 [N] Squadron attrition devalues ships already through
+    The unit discount on escaped escorts remains.
+
+CASE 27  |  TUNED DEFENDER — Alien Intervention [alien135]
+ H1 [D] The fleet commits before strength arrives
+    Avoid an immediate crossfire before allies arrive.
+ H2 [N] Arrival is timely but the chosen edge is a trap
+    Entry-edge formula is separate.
+ H3 [N] The scheduled reinforcement is not the force the diagnosis assumes
+    No change to allied budget or force.
+
+CASE 28  |  TUNED ATTACKER — Macharia’s End [mach]
+ H1 [N] A safe-range test makes the firing window too late
+    Forced early approach and charge predicate are unchanged.
+ H2 [N] The gun has already been spent on ships
+    No branch withholds the regular beam.
+ H3 [C] The defense reaches the firing lane before the screen
+    Other ships might screen via positioning, not a forced escort target switch.
+
+CASE 29  |  TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+ H1 [D] The damaged cruiser draws fire away from the relief force
+    A different course can avoid relief fire while chasing Thebes.
+ H2 [N] A sensible retreat strands the victory condition
+    No choice to veto the retreat predicate.
+ H3 [N] The initiative deficit precedes any target choice
+    Initiative and opening geometry are fixed.
+
+CASE 30  |  TUNED ATTACKER — Unknown Weapons [fan30026]
+ H1 [C] Pressure spreads across several decks
+    A course can concentrate arcs but not allocate gunnery jointly.
+ H2 [N] The kill occurs but attribution breaks
+    No change to kill attribution.
+ H3 [C] A marked unit cannot pass the escape test
+    Distance might improve later disengagement odds if a move is available first.
+
+CASE 31  |  TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+ H1 [C] Freight spends too long in the killing zone
+    Exit timing helps if the freighter gets alternatives rather than a scripted dash.
+ H2 [D] Escorts optimize their own exposure
+    Another escort position may reduce incoming fire on a freighter.
+ H3 [N] The trial concentrates the raid too early
+    Raider setup stays fixed.
+
+CASE 32  |  TUNED ATTACKER — Convoy [fan40006]
+ H1 [C] The policy waits until the second escape is already inevitable
+    If two imminent exits occur in the simulation, a course covering one may matter.
+ H2 [N] Contacts cluster in the wrong half
+    Initial cell placement is upstream.
+ H3 [N] The rolled force lacks repeat attacks
+    The rolled force is unchanged.
+
+CASE 33  |  TUNED DEFENDER — The Engagement at Norduun [fan40116]
+ H1 [N] The measured loss is a different verdict
+    Missing threshold scoring cannot be supplied.
+ H2 [N] The force generator changes the problem
+    Roster stays fixed.
+ H3 [D] Tuned discounts concentrated retaliation
+    Fewer guns bearing on an exposed ship can improve the ordinary trial, not repair its verdict.
+
+CASE 34  |  TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+ H1 [C] The transport group misses its entry window
+    A whole group entry may be visible soon; followers are not optimized independently.
+ H2 [N] Automatic scoring sacrifices a decisive interception
+    Automatic assault acceptance stands.
+ H3 [N] The race is decided by opening tempo
+    Opening tempo is fixed.
+
+CASE 35  |  TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+ H1 [C] The approach reward fades before contact
+    Closing now helps only if contact is offered and the benefit arrives soon.
+ H2 [N] The strongest-looking crew is not the best hacker
+    Cannot select the hacking crew.
+ H3 [N] Pirates decide otherwise close finishes
+    Pirate kills and tally are not a course choice.
+
+CASE 36  |  TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+ H1 [C] The valuation misses the enemy-kill premium
+    Actual lethal attribution might show through the verdict; synthetic stake remains wrong.
+ H2 [C] A safe endpoint hides a fatal next leg
+    Next own forced leg is beyond the usual horizon unless the penalty resolves sooner.
+ H3 [C] Rift duty draws off the screen
+    Moving an escort back could help if support matters in the reply.
+
+CASE 37  |  TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+ H1 [N] Boarding looks profitable only in isolation
+    Boarding decision is fixed for a given position.
+ H2 [N] Bracing sacrifices the countervolley
+    No independent brace alternative.
+ H3 [N] A poor matchup suppresses both policies
+    Matchup is fixed.
+
+CASE 38  |  TUNED ATTACKER — Planetary Assault [assault]
+ H1 [C] The wrong hulls receive approach priority
+    Capacity matters if a scoring arrival is imminent; no fleet scheduler.
+ H2 [C] A small concession costs a whole point
+    Actual threshold swing must register despite the equal-VP objective probe.
+ H3 [N] The fleet misses the held-field payoff
+    Cannot direct fire at the last mobile defender.
+
+CASE 39  |  TUNED DEFENDER — Parol’s Bait [parol132]
+ H1 [N] Automatic mines consume the available margin
+    Mine purchases are earlier.
+ H2 [N] Reinforcement timing leaves too little combat return
+    Reserve trigger is scripted.
+ H3 [D] The bait turns to fight instead of extending pursuit
+    Compare bait extension with turning into enemy fire.
+
+CASE 40  |  TUNED ATTACKER — Space Assault [spaceport]
+ H1 [N] The finishing shot goes elsewhere
+    No station finishing-shot branch.
+ H2 [D] The assault costs more than it can win
+    Compare station approach lanes by the resulting exchange.
+ H3 [N] Orbital guard geometry determines access
+    Cannot rebuy or place guard assets.
+
+CASE 41  |  TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+ H1 [D] Interdiction opens the flagship flank
+    A different screen position can keep guns off the flagship.
+ H2 [N] A zero-price transport is the decisive target
+    No alternate freight target order.
+ H3 [N] Flagship accounting magnifies a normal trade
+    Cannot correct double accounting.
+
+CASE 42  |  TUNED DEFENDER — Death and Glory! [fan10069]
+ H1 [N] The first command failure costs the whole attack
+    Does not plan the command budget or reroll sequence.
+ H2 [D] The Navy advances between two threats
+    A less exposed course can avoid simultaneous fire from both wings.
+ H3 [N] Expensive damage never becomes a destroyed squadron
+    No squadron-finishing gun selection.
+
+CASE 43  |  TUNED ATTACKER — A2 The Road to Hell [fan10141]
+ H1 [D] The approach starts before the protection is there
+    Delay central exposure to the next volley.
+ H2 [N] The jump breaks a nominal tie
+    Jump increment is a scoring rule, not an independently selected course in this hypothesis.
+ H3 [N] Control is lost through enemy eligibility
+    No target priority branch.
+
+CASE 44  |  TUNED ATTACKER — Deadline (BFG half) [fan10416]
+ H1 [N] Repeated battery fire changes the exchange rate
+    No change to battery cadence or linked ground action.
+ H2 [D] The same costly target keeps qualifying
+    Move the expensive hull beyond the next automatic battery shot.
+ H3 [N] The attacker fails to cash in its own fire
+    No independent decision to finish a gun target.
+
+CASE 45  |  TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+ H1 [D] Chaos follows a receding target
+    Compare a pursuit line with one retaining broadside arcs.
+ H2 [N] The pursuit is sound but the guns switch away
+    No switch of fire to Destiny at fixed position.
+ H3 [D] The damaged Chaos line breaks first
+    Protect an already damaged hull from the next threshold hit.
+
+CASE 46  |  TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+ H1 [N] The automatic rescue route is unavailable
+    Missing port and docking event cannot be added.
+ H2 [N] The fallback prices the wrong casualties
+    Special casualties remain mispriced.
+ H3 [C] The narrow deployment creates an ordinary gunnery loss
+    A safer ordinary route requires eligible movement; sail steps can bypass the shortlist.
+
+CASE 47  |  TUNED DEFENDER — The Bait [fan20201]
+ H1 [N] The hunt has become a frontal engagement
+    No restoration of hunt deployment.
+ H2 [N] The smaller force runs out of firing units
+    Force allowance and gun counts are upstream.
+ H3 [N] Withdrawal is valued against the wrong ledger
+    No replacement withdrawal ledger.
+
+CASE 48  |  TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+ H1 [D] An attractive shot costs the last crossing
+    Trade an immediate shot for an available crossing.
+ H2 [C] Contact placement punishes the shortest course
+    Potentially avoid contact clusters if reveal occurs soon and the course is offered.
+ H3 [N] A lethal hit becomes a drift instead of an exit
+    Drift roll is fixed.
+
+CASE 49  |  TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+ H1 [C] The screen protects the wrong member
+    A different eligible screen can cover freight threatened now, not allocate the whole convoy.
+ H2 [N] The solar heading costs a movement phase
+    Solar step alternatives are not collected by the ordinary search.
+ H3 [N] The battle is won on damage and lost on capacity
+    No new target priority for the interceptor.
+
+CASE 50  |  TUNED DEFENDER — Execution Hour [fan40126]
+ H1 [N] There is no evacuation fleet to save
+    Cannot add the evacuation fleet.
+ H2 [N] The decisive kill is not a decisive event
+    Cannot supply the missing kill trigger.
+ H3 [N] An open approach favours the attacking guns
+    Cannot supply missing terrain.
+
+CASE 51  |  TUNED DEFENDER — Commerce Raiders [fan40202]
+ H1 [N] The leader strip exposes actual scoring ships
+    Initial strips and roster are unchanged.
+ H2 [N] Crossing the corridor has no learned value
+    No corridor predicate or freight scoring supplied.
+ H3 [N] A profitable last kill is underestimated
+    Cannot supply a missing final-raider award.
+
+CASE 52  |  TUNED DEFENDER — Defensive Ring [fan50116]
+ H1 [N] A station label substitutes for a target
+    No new station target.
+ H2 [N] Nominal force disparity becomes real attrition
+    Point disparity is upstream.
+ H3 [N] A six-turn clock rewards immediate conversions
+    No direct last-turn gun choice.
+
+CASE 53  |  TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+ H1 [D] The approach overspends on physical contact
+    An eligible carrier can compare launching from the well against exposing itself at contact.
+ H2 [N] Protective bracing locks out the delivery
+    No independent brace choice.
+ H3 [N] The landing die decides after successful delivery
+    Cannot change the conditional landing roll.
+
+CASE 54  |  TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+ H1 [D] The Navy overextends before relief arrives
+    Avoid early crossfire before relief.
+ H2 [N] The relief draw sets the effective fleet strength
+    Assistance roll is unchanged.
+ H3 [N] The attacker targets the wrong part of the ambush
+    No alternate target priority.
+
+CASE 55  |  TUNED ATTACKER — Line of Gehenna [fan60501]
+ H1 [N] The ship that must win never enters play
+    Cannot create the mandatory hulk.
+ H2 [N] The hull succeeds but the verdict ignores it
+    Cannot repair the orbit verdict.
+ H3 [N] Once the rule works, the reachable approach is absent from the menu
+    A missing approach is not among the choices.
+
+CASE 56  |  TUNED DEFENDER — Hunter, Prey [fan70106]
+ H1 [N] The trainer sees the wrong price for leaving
+    Cannot replace withdrawal pricing.
+ H2 [N] Early exposure removes the raider’s ambush advantage
+    Reveal setup is not searched.
+ H3 [N] Withdrawal decisions ignore the last profitable chance to deny orbit
+    No voluntary withdrawal policy branch.
+
+CASE 57  |  TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+ H1 [N] There is no persistent six-field objective in the tested battle
+    Cannot add persistent fields.
+ H2 [N] Search exists but the policy cannot distribute the work
+    No field assignment system or underlying objective.
+ H3 [N] The search fails because enemy craft contest it
+    Cannot add contest mechanics or plan fighter deployment.
+
+CASE 58  |  TUNED DEFENDER — Rath's Last Stand [fan80031]
+ H1 [N] The last live hull has little immediate damage value
+    No direct target switch to last survivor.
+ H2 [N] Disengagement produces a third outcome
+    Cannot alter the disengagement verdict.
+ H3 [N] The sampled defender cannot reproduce the intended pursuit
+    No change to roster.
+
+CASE 59  |  TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+ H1 [N] The decisive choice is fighter cover before capture
+    Fighter assignment is not a candidate.
+ H2 [C] The defender chases the carrier instead of the escape lane
+    Cutting off an exit may beat pursuit if the escape is imminent and covered by a candidate.
+ H3 [N] Fire priorities lag the transfer of the captain
+    No cache-key repair or forced target switch.
+
+CASE 60  |  TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+ H1 [N] There is no legal objective target for the AI
+    Cannot create a legal objective hulk.
+ H2 [N] Air superiority is being optimized at the wrong time
+    No alternative air allocation or missing target.
+ H3 [N] The engine rewards ordinary casualties rather than the first hulk kill
+    Cannot restore kill scoring.
+
+CASE 61  |  TUNED ATTACKER — The Shattered Gate [fan90165]
+ H1 [N] The terminal comparison lacks the gate bonuses
+    Gate bonus not supplied.
+ H2 [N] The wrong distance is used to decide who contests
+    Cannot restore a missing contest predicate.
+ H3 [N] Taking the immediate 200 destroys a better option
+    No gate ledger or explicit destroy-versus-hold plan.
+
+CASE 62  |  TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+ H1 [N] The learning signal favors preserving points over preserving presence
+    Cannot rewrite retreat fitness or force a stay decision.
+ H2 [N] The last defender is a low-value transport
+    No independent fire choice against transport.
+ H3 [N] A setup or stop condition is deciding a different battle
+    No change to setup or stop test.

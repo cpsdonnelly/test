@@ -21,7 +21,7 @@ export function magician198(r,ships,side,mine,theirs,opening){
 // Scenario indices are persistent. Append only; a win on Hard also earns the regular medal.
 export function count269(r,hard){return scenarios.filter((k,i)=>hard?r?.hardWins269?.[i]:r?.flags[citations.indexOf('ai_'+k)]).length}
 export function check269(r){if(count269(r,false)>=30)grant(r,'conquer');if(count269(r,true)>=30)grant(r,'bane')}
-export function solo(G,lists,mine,theirs,points){if(G.practice385||G.edit385||G.custom823||G.auto||G.scen?.startsWith("fan"))return;const r=recordOf(me);if(!r||G.credited)return;G.credited=true;separate(r)
+export function solo(G,lists,mine,theirs,points){if(G.underStrength||G.practice385||G.edit385||G.custom823||G.auto||G.scen?.startsWith("fan"))return;const r=recordOf(me);if(!r||G.credited)return;G.credited=true;separate(r)
  if(points&&!G.auto&&G.result==='VICTORY')magician198(r,G.ships,0,mine,theirs,G.opening363)
  const fac=team=>fleet89(lists[G.fleets?.[team]?.list],team)
  const f=fac(0);victory(r,f);qualify(r,G.composition);grant(r,'ai_'+G.scen);if(G.fleets?.[0]?.service){grant(r,'war_'+f+'_'+fac(1))}const i=scenarios.indexOf(G.scen);if(i>=0&&G.hard193&&!G.auto&&/VICTORY/.test(G.result)&&r.hardWins269)r.hardWins269[i]=1;if(!G.auto&&/VICTORY/.test(G.result))check269(r)}
@@ -99,5 +99,8 @@ export function separate(r){
 }
 export function winLine(r){
  const a=r?.soloWins||0,b=r?.duelWins||0,c=(r?.wins||0)-a-b
- return `Wins: Solo ${a}  ·  Multiplayer ${b}`+(c>0?`  ·  Unsorted ${c}`:'')
+ return `Single Player ${a}  ·  Multi Player ${b}`+(c>0?`  ·  Unsorted ${c}`:'')
 }
+export function sectorCup(co,f){const r=recordOf(me);if(r){grant(r,co?'joint_co':'joint_vs');victory(r,f,true)}}
+
+export function playedScenario23(key){const i=scenarios.indexOf(key),r=recordOf(me);if(i>=0&&r?.played23)r.played23[i]=1}

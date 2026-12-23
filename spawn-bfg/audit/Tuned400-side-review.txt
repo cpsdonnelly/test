@@ -1,0 +1,1315 @@
+BATTLEFLEET   /   TUNED AGAINST NORMAL
+400k blind test • 22 Dec 2026 • lowest win rate first
+
+62 of 410 played sides below 40%: 29 attackers, 33 defenders. 15 without a win. Draws are NOT wins. Each row is Tuned playing the named side against Normal. Both sides can perform poorly in different games. Ties sorted by number of trials. This is not the entire training history, self-play, the latest live game or a human balance test.
+
+WHAT THE DATA CAN ANSWER
+The 400k test used the trailing average of the frozen epoch 210 training run. 2,080 valid four-game groups after excluding 3 capped and 7 mismatched groups. 4,160 Tuned results across 205 distinct scenarios, with 2,440 wins, 89 draws and 1,631 losses. Most individual roles have only ten trials. The two records per fixture for Tuned use opposite seats; they are not two independent observations of the same role.
+
+The blind records retain results and margins, not turn-by-turn orders. I can show which side failed, how often, and whether it lost despite a positive recorded margin. I cannot reconstruct the decisive action from these records. Margin is the bench's signed points difference, sometimes a mission-specific quantity, NOT always ordinary victory points (VP). No new games were run. “Diagnosis” is a testable explanation or a specific missing check, not a claim that I saw that move. Source clauses below are from the game's saved reference transcriptions, not a fresh verification against every original PDF. A source rule and a simulated verdict need not agree.
+
+HOW TUNED DECIDES
+1. The trainer tries two opposite changes to many numbers together on matched battles. It rewards margin / 100 plus 3 for a win, zero for a draw or minus 3 for a loss. A 600-point margin difference can cancel a win versus a loss in that signal. This matters most when victory depends on a single event, not points. Training opponents alternate Normal and a frozen Sharp; this evaluation uses only Normal.
+2. The adjustment comes from the batch, not a separate learner that knows why each mission failed. Only observed contexts are eligible in the masked stage. Scenario and role, related groups, fleet and opposing faction can change the values of existing preferences. The numeric ID does not teach the text of a rule. A settled label does not freeze the number.
+3. Candidate courses start with ordinary scoring, escape incentives and a weighted change in objective value. Tuned also values expected gun and torpedo damage, incoming danger, forced moves and the changing cost of risk. These local scores can miss a chain of actions. A close approach is not automatically a boarding action, landing or legal exit. Specialized mission routines can override this. Where listed, a positional tag is evidence of a preference, not proof it fired on every move. No tag does not mean no AI.
+4. The final verdict is separate: some missions use a special trigger, others cargo, assault points, a threshold, or ordinary VP. First check that the verdict and roles match the source. Then replay the same fleets with the missing gate logged. Only then try a policy change on fresh seeds. Do not buff a fleet or change a rule to fix a low bot score.
+
+Matched comparison under each entry: the Normal control played the same seat against Normal. Shared defeats are not evidence of a Tuned-specific regression. These comparisons do not reveal the actual orders.
+
+FIRST FINDINGS
+Macharia’s End (#28) — Tuned ATTACKER (Chaos): 2 wins, 0 draws, 8 losses. All eight losses had positive recorded margins.
+Starblade VI — Tuned DEFENDER: all seven losses also had positive recorded margins.
+ These are the clearest places to test whether pursuing points competes with the mission. In contrast the research platform Tuned ATTACKER drew five times in ten games. Its 20% win rate is not an 80% defeat rate. For a first replay batch I would start with the two winless 0/12 cases, logging each required exit and each remaining installation.
+
+THE BAIT — ATTACKER EXAMPLE (outside the 62)
+XR The Bait: XR p.86. 500 points pursue 750. The fleeing unit is at most 250, starts more than 60 cm ahead, moves first and can call relief. Highest final VP wins. Catching the bait is not by itself a win. A chase into arriving relief can trade a cheap prize for more expensive losses. Check the VP lead before relief, after first contact and when deciding whether to withdraw. The trap setup and reserve routine exist; there is no evidence in these results that the attacker always fails.
+
+bait — Tuned ATTACKER: 4 wins, 0 draws, 6 losses
+bait — Tuned DEFENDER: 6 wins, 0 draws, 4 losses
+fan20201 — Tuned ATTACKER: 9 wins, 0 draws, 1 loss
+fan20201 — Tuned DEFENDER: 3 wins, 0 draws, 7 losses
+The below-40% entry is the DEFENDER in Tactica Voidis 20201, not the XR attacker. Its eight-turn limit and force setup are distinct.
+
+
+──────────────────────────────────
+01  TUNED DEFENDER — Navigate The Storm [navigate]
+0.0% wins  •  0 wins / 0 draws / 12 losses
+Goal: Save cargo AND intact fleet through the marked exit. A tie on cargo goes against you.
+
+Why Tuned can lose (hypothesis): Tuned can save the transports by sacrificing the screen, then fail the separate intact-fleet quota. A screen that stays to fight may have no safe route through the rifts by the time the cargo clears.
+
+Evidence: 5 of 12 losses had a positive recorded margin.
+On these 12 defeats, Normal in the same seat: 1W / 0D / 11L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, eldar, imperial, inquisition, mechanicus, necrons, orks.
+Source: BFG:XR Rulebook · p. 98
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: Cargo alone is not enough. Check whether escorts clear the rifts but miss the exit or arrive crippled. Plot both quotas separately before steering extra cargo.
+
+Recorded end: The game lasts until victory conditions are met, or no transport capacity remains in play.
+
+Recorded victory: The attacking player needs to destroy at least 8 transport capacity worth of enemy ships and score at least 50% of the defending fleet's point value in victory points. Ships lost in warp rifts count towards this total, but those that evacuate via the exit point do not. The defending player needs to move at least 5 transport capacity and 25% of their fleet (by point total, ignoring crippled ships and squadrons) off the table via the exit point (see the deployment diagram). If only one player meets their objective, that player wins. Otherwise (both or neither do), the player that destroyed or evacuated the most transport capacity is the winner. If the players' totals are equal, the attacker wins.
+
+
+──────────────────────────────────
+02  TUNED ATTACKER — Destroy The Docks [docks]
+0.0% wins  •  0 wins / 0 draws / 12 losses
+Goal: Clear every required installation AND meet the relief fleet kill quota.
+
+Why Tuned can lose (hypothesis): The movement score takes the best single nearby target. The relief force gets a weaker pull than a yard even when its kill quota is the remaining obstacle. That lets several ships chase one yard rather than divide the two jobs.
+
+Evidence: 0 of 12 losses had a positive recorded margin.
+On these 12 defeats, Normal in the same seat: 0W / 0D / 12L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos, darkeldar, eldar, inquisition, mechanicus, necrons, orks, tau.
+Source: BFG:XR Rulebook · p. 99
+Diagnosis / next check: Shipyard movement takes the best single proximity bonus. Inner targets get 40, other yards 48, needed relief 25. Finishing the final cheap platform or relief quota can matter more than any nearby high-value target. Log the last unmet gate.
+
+Recorded end: The game lasts for eight turns or until the attacking fleet has completely disengaged or been destroyed.
+
+Recorded victory: In order to win, the attacker must destroy both space stations, the orbital dock, all of the inner platforms, and at least 25% of the defender's reinforcement fleet (by point value). Otherwise, the defender wins.
+
+
+──────────────────────────────────
+03  TUNED ATTACKER — Line Breaker [breaker]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Destroy every platform AND exit a capital across the far long edge.
+
+Why Tuned can lose (hypothesis): The last platform tempts the same capitals needed for the exit. An extra turn bringing guns to bear can leave no capital with enough straight-line travel and turning room to cross, even after a favorable exchange.
+
+Evidence: 4 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 1W / 0D / 9L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, eldar, mechanicus, necrons, tyranids.
+Source: BFG:XR Rulebook · p. 118
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: Running and clearing compete for the same ships. Count platform survivors and capitals still able to turn onto an exit course separately; reserve an exit ship before the last kill.
+
+Recorded end: The game lasts until the attacker destroys all defence platforms and moves one capital ship off the defender's long table edge, or until one fleet disengages or is destroyed in its entirety.
+
+Recorded victory: The attacker must destroy all of the opposing defence platforms and move at least one of their capital ships off the defender's long table edge in order to win. Otherwise, victory is awarded to the defender.
+
+
+──────────────────────────────────
+04  TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Save half the swarm’s value; the build checks 750 points.
+
+Why Tuned can lose (hypothesis): The wave sets a different escape deadline for each hull. A move closer to safety can still leave a slow, expensive ship inside the next sweep. Cheap survivors cannot replace its share of the 750 points.
+
+Evidence: 0 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: tyranids.
+Source: Warp Rift 40 · PDF p. 16
+Sheet positioning: aim:solar
+Diagnosis / next check: The escape heuristic rewards proximity to a safe boundary, not the value guaranteed to beat the moving wave. Check expensive slow ships against the front before committing fast escorts.
+
+Recorded end: The game continues until either the Tyranid fleet has been destroyed or escaped.
+
+Recorded victory: The Tyranid fleet wins if it manages to escape the shockwave with at least 50% of its fleet value.
+The Solblade wins if they can prevent this.
+
+
+──────────────────────────────────
+05  TUNED ATTACKER — Cadian Line [fan30202]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Escape with at least half by ship count, not cost.
+
+Why Tuned can lose (hypothesis): Infiltration rewards individual progress. Concentrating protection on one costly ship can let several escorts die. Here each escort is worth exactly as much as the expensive ship toward the escape count.
+
+Evidence: 0 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos.
+Source: BFG Magazine 5 · PDF p.16–18 · Noamaan Siddiqi
+Sheet positioning: aim:infiltration
+Diagnosis / next check: Tuned has an infiltration route but the objective counts hulls. Check whether protecting a large infiltrator costs several small exits; count revealed and intercepted ships separately.
+
+Recorded end: The game ends when either a) All the Chaos ships are destroyed, or b) All remaining Chaos ships exit off the opposite table edge.
+
+Recorded victory: If 75-100% of the Chaos ships escape then it is a Chaos major victory.
+If 50-74% (rounding down) of the Chaos ships escape then it is a Chaos minor victory.
+If 25-49% of the Chaos ships escape then it is an Imperial minor victory.
+If 0-24% of the Chaos ships escape then it is an Imperial major victory.
+
+
+──────────────────────────────────
+06  TUNED DEFENDER — The Gauntlet [fan40002]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Bring at least three Imperial transports through in the ordinary game.
+
+Why Tuned can lose (hypothesis): The first two successful runs buy no victory without the third. A strong combat exchange can therefore coincide with defeat if the last screen breaks off before transport three reaches the short edge. Seven positive-margin defeats make this distinction material.
+
+Evidence: 7 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos, imperial.
+Source: BFG Magazine 14 · PDF p.9
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: The third ship is pivotal. Check short-edge crossings rather than ordinary withdrawals. The optional scrolling-table survivor rule must not be assumed to apply.
+
+Recorded end: The battle continues until one fleet is destroyed or disengages, or the Imperial fleet exits from the far short table edge.
+Running Battles
+In this variation of The Gauntlet, the game lasts for ten turns.
+
+Recorded victory: The Imperial player must exit at least three Transport ships from the opposite short table edge to the one he started on to claim a victory. Any less is considered to be an Ork victory.
+Running Battles
+If the Imperial player still has at least three Transports on the table by this time, he may claim victory.
+
+
+──────────────────────────────────
+07  TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Get a Solblade to the planet and pass the arrival test.
+
+Why Tuned can lose (hypothesis): Rushing one Solblade ahead maximizes its chance to arrive but can leave too little strength for the leadership test. The policy has to trade speed for a stronger group, and even a correct arrival can fail the die roll.
+
+Evidence: 0 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 1W / 0D / 9L. At least one was winnable by Normal.
+Tuned factions recorded: imperial.
+Source: Warp Rift 42 · PDF p. 10
+Sheet positioning: aim:solar
+Diagnosis / next check: Landing strength changes the leadership odds. Distinguish failed arrival rolls from no attempt before changing navigation; a solo dash can worsen the roll.
+
+Recorded end: The game continues until the Solblade successfully lands on the planet or the Solblade is destroyed.
+
+Recorded victory: The Solblade player must reach the planet with at least one ship.
+The number of success is dependent on how many points of the Solblade fleet made it: 0-100 make a Leadership test with a -1 modifier to see if it is a success. 101-200 make a Leadership test without modifier and between 201-250 make the Leadership test with a +1 modifier.
+The Tyranid player wins if the Solblade is destroyed.
+
+
+──────────────────────────────────
+08  TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Deny enough assault points to keep the attacker below the winning band.
+
+Why Tuned can lose (hypothesis): The assault movement bonus is for the other side. A defender choosing the most damaging volley can leave a less threatening transport in position to score again. Once it reaches orbit the defender has already missed its cheapest interception.
+
+Evidence: 2 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: imperial.
+Source: BFG Magazine 16 · PDF p.28–30
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:planetAssault
+Diagnosis / next check: Planetary approach value focuses on attackers. Defenders should intercept repeat scorers before low orbit; separate points gained through landings from VP adjustments. Verify the cited p.76 rules rather than importing XR thresholds.
+
+Recorded end: The game lasts until one fleet is destroyed or disengages, or the attacker has scored 10 or more assault points.
+
+Recorded victory: These are determined normally for planetary assaults as described on p.76 of the rulebook.
+
+
+──────────────────────────────────
+09  TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: As the swarm, reach 15 assault points for the decisive outcome; 8–14 is intermediate.
+
+Why Tuned can lose (hypothesis): Under the simulated thresholds every outright defeat means missing even the intermediate result, not just falling short of 15. Trading ships before landing can improve the fighting margin while removing the very hull value needed on the ground.
+
+Evidence: 8 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: tyranids.
+Source: Warp Rift 42 · PDF p. 11
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:solar
+Diagnosis / next check: The simulation uses 1500 landed value for a win and 800 for a draw. Ten non-wins need not mean ten failed approaches. Measure landed value and time lost fighting the screen.
+
+Recorded end: The game continues until either the Tyranid fleet has been destroyed or the Solblade plus defences have been destroyed. The maximum number of turns is 8.
+
+Recorded victory: The Solblade player should last as long as possible. For each 100 points of Tyranids reaching the planet a planetary assault point is scored. Check the table to see the effect:
+If the Tyranid player scores 0-7 points the Solblades have done enough, and the evacuation is a success.
+If the Tyranid player scores 8-14 points the battle on the planet will be long and heavy and only a part of the evacuation was a success.
+If the Tyranid player scores 15-20 points the planet is overrun and the Solblades utterly failed.
+
+
+──────────────────────────────────
+10  TUNED ATTACKER — Diversions [fan90004]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Board the Metis with Crowe. Destruction is only a draw.
+
+Why Tuned can lose (hypothesis): Crowe loses 255 movement points per blast crossing in this tactic, against 75 gained per unit of closing. A detour that avoids a blast can cost the last contact window. Guns cannot substitute: destroying Metis only draws.
+
+Evidence: 5 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 2D / 8L.
+Tuned factions recorded: imperial.
+Source: Warp Rift 34 · PDF p. 46
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:crowe
+Diagnosis / next check: Crowe’s pull rewards closing distance and penalizes blast crossings. Near is not legal contact. Count blocked approaches, boarding attempts and premature kills. Do not diagnose gun accuracy from this result.
+
+Recorded end: The game lasts until Jeremiah Crowe has successfully boarded the Metis Class Light Combat Cruiser or either one of the vessels has been destroyed.
+
+Recorded victory: Jeremiah Crowe wins if he boards the Metis Class Light Combat Cruiser. If it is destroyed, he will salvage it, losing precious time: a draw. If he doesn't succeed: he loses!
+
+
+──────────────────────────────────
+11  TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Obtain a boarding critical or boarding-only kill on the hive.
+
+Why Tuned can lose (hypothesis): The 500-point contact reward buys a chance to board, not a critical. A weak boarder touching first can earn the full movement reward with poor odds of the decisive result. Conventional fire can also remove the target by the wrong method.
+
+Evidence: 0 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 1D / 9L.
+Tuned factions recorded: marines.
+Source: Warp Rift issue 41 · PDF p. 17
+Sheet positioning: aim:hive
+Diagnosis / next check: There is already a large contact bonus. Check whether contact produces an eligible boarding roll, then how often it converts. Shooting damage is not a substitute.
+
+Recorded end: The game continues until the Solblade makes a boarding attack or the Solblade is destroyed
+
+Recorded victory: The Solblade player must score a critical hit through a boarding action versus the Hiveship. Or kill the Hiveships through boarding damage only. The Tyranid player wins if the Solblade is destroyed.
+
+
+──────────────────────────────────
+12  TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Defeat Barha’desh with Akaeris’s side.
+
+Why Tuned can lose (hypothesis): The flagship pull rewards getting close even when Barha’desh has better supporting fire. Exposing Akaeris to force an exchange risks losing the required survivor; taking both flagships off the board is not equivalent to winning cleanly.
+
+Evidence: 0 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 1W / 2D / 7L. At least one was winnable by Normal.
+Tuned factions recorded: eldar.
+Source: Starblade (campaign of nine linked scenarios), Scenario IX, PDF page 30
+Sheet positioning: aim:flagship
+Diagnosis / next check: The flagship approach rewards proximity, not a favorable exchange. The build distinguishes mutual destruction. Check which flagship falls first and whether support can fire on that same activation.
+
+Recorded victory: Akaeris must defeat Barha'desh to fulfil his path.
+
+
+──────────────────────────────────
+13  TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: Kill all four grand cruisers.
+
+Why Tuned can lose (hypothesis): Focusing visible damaged targets is good for immediate kills but can leave the fleet far from the last cruiser when it becomes targetable. The fourth kill matters more than the damage already dealt to the other three combined.
+
+Evidence: 1 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: eldar.
+Source: Starblade (campaign of nine linked scenarios), Scenario VIII, PDF page 29
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:daemons
+Diagnosis / next check: The daemon tactic prefers damaged visible ships and skips spectral ones. A surviving fourth cruiser erases the benefit of three kills. Count targetable turns and surviving cruisers.
+
+Recorded victory: Akaeris must destroy all four of the Chaos Grand Cruisers.
+
+
+──────────────────────────────────
+14  TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+0.0% wins  •  0 wins / 0 draws / 10 losses
+Goal: As Solblade stop the rocks. Build awards a win at 0–3 through.
+
+Why Tuned can lose (hypothesis): The rock targeting rule can only exploit shots the fleet has positioned itself to take. The solar movement term gives no guidance here, so an uncovered lane can leak enough rocks to lose even with excellent shooting elsewhere. The printed bands also overlap.
+
+Evidence: 1 of 10 losses had a positive recorded margin.
+On these 10 defeats, Normal in the same seat: 0W / 0D / 10L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: imperial.
+Source: Warp Rift 41 · PDF p. 18
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:solar
+Diagnosis / next check: The source bands overlap. Build uses 4–6 draw, 7+ enemy win. The Solblade-specific movement term returns zero here despite a rock shooting routine. Check interception arcs before the leading rock moves.
+
+Recorded end: The game continues until either the Tyranid fleet has been destroyed or the Solblade plus defences have been destroyed. The maximum number of turns is 8.
+
+Recorded victory: The goal of the Tyranid fleet is to hurdle as many asteroids as possible past the Imperial defences in eight turns.
++10 = major Tyranid Victory
+7-10 = minor Tyranid Victory
+3-7 = draw
+3 or less = Solblade Victory
+
+
+──────────────────────────────────
+15  TUNED DEFENDER — Pelucidar [pelu]
+0.0% wins  •  0 wins / 0 draws / 3 losses
+Goal: Navy must lead by 2000 VP without field control.
+
+Why Tuned can lose (hypothesis): Positive trades are too small if the Navy lacks control and needs a 2,000-point lead. Fighting each new Ork wave at a modest profit can still miss that target. Three trials cannot establish a recurring tactical error.
+
+Evidence: 2 of 3 losses had a positive recorded margin.
+On these 3 defeats, Normal in the same seat: 0W / 0D / 3L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: imperial.
+Source: BFG:XR Rulebook · p. 111
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: A modest positive trade still loses. Check whether renewed Ork waves cost the Navy too much for its cumulative margin. Only three trials; weakest evidence in the list.
+
+Recorded end: The game lasts until the Imperial fleet disengages or is destroyed (it will continue even if there are no Ork ships on the board at the end of a turn).
+
+Recorded victory: Both fleets score victory points as normal, except that neither fleet counts as holding the field at the end of the game. If the Imperial fleet scores at least 2000 more victory points than the Orks, they win. Any other result is a triumph for the Orks.
+
+
+──────────────────────────────────
+16  TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+5.0% wins  •  1 wins / 0 draws / 19 losses
+Goal: Keep the station alive and drive off the attackers for the explicit defensive win.
+
+Why Tuned can lose (hypothesis): The attacking station pull is 160 versus 55 for the defense. A defending escort earns proximity without actually cutting a firing lane. Attackers can concentrate on the fixed objective while defenders peel off for ordinary kills.
+
+Evidence: 2 of 19 losses had a positive recorded margin.
+On these 19 defeats, Normal in the same seat: 0W / 0D / 19L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: imperial.
+Source: BFG Magazine 16 · PDF p.23–24
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:adelphia
+Diagnosis / next check: The station proximity incentive is 55 for defenders versus 160 for attackers. Nearby escorts need not block fire. Log first undefended firing lane and station death versus fallback VP.
+
+Recorded end: The game lasts until one fleet is destroyed or disengages, or the orbital dock is destroyed.
+
+Recorded victory: Both fleets score victory points as normal. In addition, attackers win if the station is destroyed, and defenders win if the attacking fleet is driven off and the station remains intact (even if crippled).
+
+
+──────────────────────────────────
+17  TUNED ATTACKER — Craftworld Assault [iyanden]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Earn at least six adjusted assault points; ten for full victory.
+
+Why Tuned can lose (hypothesis): The approach reward values getting into the ring, not the extra future contribution of a healthy ship holding the field. Losing a scoring ship to fortress fire can both end its contribution and worsen the adjustment against the attacker.
+
+Evidence: 4 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 1W / 0D / 8L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, eldar, imperial, inquisition, mechanicus, necrons, tau.
+Source: BFG:XR Rulebook · p. 115
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: A healthy scoring ship matters again if holding the field. Check losses to fortress fire before the first scoring pass and the rounded-up defensive VP penalty.
+
+Recorded end: The game lasts until the attacker scores 10 or more assault points, or one fleet disengages or is destroyed.
+
+Recorded victory: Tally up the attacker's total assault points, adding +1 for every full 500 victory points they earned and subtracting 1 for every 500 victory points (or portion thereof) earned by the defender. If the attacker holds the field, each attacking capital ship and convoy ship on the table (not counting crippled ships) scores one final time (as described above). Look up the total result below:
+Total   ·   Result
+0-1   ·   Defender's Victory.
+2-5   ·   Defender's Marginal Win.
+6-9   ·   Attacker's Marginal Win.
+10+   ·   Attacker's Victory.
+
+
+──────────────────────────────────
+18  TUNED ATTACKER — Warp Storm [storm]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Outscore the opponent after testing disengaged ships for warp loss.
+
+Why Tuned can lose (hypothesis): Breaking off normally saves some value. The warp test can turn that choice into a full loss, so ordinary retreat logic may undervalue regrouping the separated forces. The record cannot distinguish a bad withdrawal from an unlucky roll.
+
+Evidence: 0 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 0W / 0D / 9L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: eldar, imperial, inquisition, mechanicus, necrons, orks, rogue, tau.
+Source: BFG:XR Rulebook · p. 123
+Diagnosis / next check: A withdrawal can become a full loss. Check post-test VP reversals and whether split starting groups fight unsupported before merging.
+
+Recorded end: The game lasts until one fleet disengages or is destroyed.
+
+Recorded victory: Both fleets score victory points as normal, and the fleet with the highest victory point total at the end of the game wins. Each ship or squadron that disengaged during the battle must also take a leadership test at the end of the game; those that fail are lost in the warp and count as being destroyed instead.
+
+
+──────────────────────────────────
+19  TUNED DEFENDER — The Longest Travel [fan30003]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Check the side assignment: Tau need an intact Fynd’yon exit; Eldar win even on a crippled exit.
+
+Why Tuned can lose (hypothesis): The key difference is transport health, not distance travelled. If defending the transport, a fast but exposed run can hand the Eldar a win at the exit. If opposing it, chasing kills instead of crippling that one hull wastes the interception. The faction mapping must be established before preferring either explanation.
+
+Evidence: 0 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 1W / 0D / 8L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, eldar, imperial, mechanicus, necrons, rogue.
+Source: Book of Nemesis, Historical Scenario, PDF pages 52-53 (printed pages 50-51)
+Diagnosis / next check: Do not equate leaving the table with success. Check transport health at crossing and whether the test actually enforces the marginal result. No bespoke positional tag found for this sheet.
+
+Recorded end: The battle continues until the Fynd'yon leaves the table or is destroyed.
+
+Recorded victory: If the Fynd'yon leaves the table via the opposite short table edge non-crippled, the Tau player wins.
+If the Fynd'yon leaves the table via opposite table edge crippled, the Eldar player achieves a marginal victory.
+If the Fynd'yon is destroyed, the Eldar player achieves total victory.
+
+
+──────────────────────────────────
+20  TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Win the VP exchange including the extra 25 per Iconoclast destroyed.
+
+Why Tuned can lose (hypothesis): An Iconoclast is worth more to the enemy than its ordinary price suggests. Trading one to set up a jump or buy an extra volley can look affordable locally while the repeated 25-point premiums reverse the exchange.
+
+Evidence: 0 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 0W / 0D / 9L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos.
+Source: Warp Rift 29 · PDF pp. 19-20 · Reg Steiner
+Diagnosis / next check: A single leg is not the suggested swapped-side aggregate. The defender has a scripted movement preference; check exposure at the jump approach and who loses bonus hulls.
+
+Recorded victory: Scoring: This battle is best as a repeat battle, where opponents change sides, and replay the scenario, add together the results, then compare scores. Each ship is normal victory points values, plus, the Iconoclasts are worth an extra 25 points each, on top of the normal 30 points.
+
+
+──────────────────────────────────
+21  TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Exit more cargo value than is destroyed.
+
+Why Tuned can lose (hypothesis): A combat ship can win a duel while the fog route closes behind it. Without that escort the most valuable freighter may withdraw or be destroyed. Neither the duel nor a safe withdrawal earns the required cargo exit value.
+
+Evidence: 0 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 1W / 0D / 8L. At least one was winnable by Normal.
+Tuned factions recorded: darkeldar, imperial, marines, mechanicus, necrons, rogue.
+Source: Fanatic Magazine 7 · PDF p.1–3 · Matt Keefe
+Diagnosis / next check: Killing enemy combatants scores nothing directly. Check how much value is trapped by the fog route or lost by withdrawal. Screen the most expensive cargo first.
+
+Recorded end: The game continues until the last member of the defending fleet leaves the table or is destroyed. The game can also end once the attacker's disengage, representing the raiders having had their fill of stolen cargo and fleeing with the spoils.
+
+Recorded victory: Victory Points are used to determine victory. Victory Points are not determined in the normal manner in this scenario, instead the following system is used:
+Destroyed Transports - for each transport destroyed, the attacker earns a number of Victory Points equal to the total cost of the ship (ie, the cost allotted as its cargo before the game).
+Escaping Transports - any transports which leave the table via the opposite short table edge earn the defending player a number of Victory Points equal to the total cost of the ship.
+Neither player earns Victory Points for destroying enemy vessels in this scenario.
+The player with the highest Victory Points total at the end of the game is the winner.
+The defender earns no Victory Points for attacking vessels which disengage - the attackers can freely disengage once they think they have enough captured cargo to win the game.
+If for any reason defending ships disengage, they count as destroyed.
+
+
+──────────────────────────────────
+22  TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Destroy the reconnaissance force before escape, or beat its intelligence and combat score.
+
+Why Tuned can lose (hypothesis): The scan routine gives the defender no counter-position reward. Killing a scout after it has passed intelligence within 15 cm may leave the actual courier untouched. Denying that link earlier is worth more than the late kill.
+
+Evidence: 4 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 2W / 0D / 7L. At least one was winnable by Normal.
+Tuned factions recorded: chaos.
+Source: BFG Magazine 8 · PDF p.6
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:scans
+Diagnosis / next check: The scan movement term rewards attackers but returns zero for defenders. Deny the courier route and 15cm information links; measure escapes after scans, not simply scouts killed.
+
+Recorded end: The game ends when all flotilla vessels disengage (by rolling or leaving the table edge) or are destroyed.
+
+Recorded victory: Flotilla ships score 25% Victory points for each defending ship on Alert Status approached within 45cm for scanning and identification, or within 30cm of ships remaining on Standby Status or still in orbit of the planet for one full turn.
+Regardless of how the flotilla ships are organized, they must be within 15cm of each other to share reconnaissance information via datalink, for at least one turn.
+For example, if the flotilla force is spread out to gather as much information as possible, the disengaging ship must have been within 15cm of each ship after resolving a new contact to have received the information and have those Victory points count.
+If carriers are used, they may launch fighters on reconnaissance patrol, but at least one fighter squadron marker (if several are used together in a wave) must physically return to the carrier vessel's base to successfully relay its data.
+Counters removed from play for any reason before physically returning do not count.
+Defenders do not gain any Victory points for reconnaissance ships that disengage, but both sides gain victory points for crippling or destroying enemy ships as normal.
+Victory points can be tallied normally for crippled and destroyed ships and as described in the Special Rules to determine the winner in addition to the following modifiers.
+Defenders Win (+1 renown)
+Reconnaissance force is completely destroyed with no ships escaping.
+Raiders Win (+2 renown)
+Raiders overcome incredible odds despite being hopelessly outnumbered, to identify the entire enemy fleet and escape with vital intelligence with at least one squadron or capital ship (even if crippled).
+Raiders Marginal Win (+1 renown)
+Raiders identify entire enemy fleet and escape with at least one escort, or they identify at least 50% of the enemy fleet and escape with at least one squadron or capital ship (even if crippled).
+
+
+──────────────────────────────────
+23  TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+10.0% wins  •  1 wins / 0 draws / 9 losses
+Goal: Win the exchange including capture credit and bonus Iconoclasts.
+
+Why Tuned can lose (hypothesis): A disabled ship is still a capture opportunity. Moving on to the next healthy threat can leave a cripple where the opponent collects the capture premium, making an apparently even damage exchange unequal.
+
+Evidence: 0 of 9 losses had a positive recorded margin.
+On these 9 defeats, Normal in the same seat: 2W / 0D / 7L. At least one was winnable by Normal.
+Tuned factions recorded: chaos.
+Source: Warp Rift 29 · PDF pp. 20-21 · Reg Steiner
+Diagnosis / next check: Check disabled ships left within capture reach. A cripple can still be a full capture swing. Single-leg results omit the intended reversed replay.
+
+Recorded victory: Mission: This scenario is played exactly as stated above, except that the Imperial commander has the additional option of capturing nearly destroyed, crippled enemy cruisers.
+Captured ships count victory points as if destroyed, for the capturing player.
+Destroyed Iconoclasts are again at an extra 25 victory points.
+Remember to change sides, and replay this scenario, with or without special torpedoes.
+Compare scores for final player victory.
+
+
+──────────────────────────────────
+24  TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+11.1% wins  •  1 wins / 0 draws / 8 losses
+Goal: Win VP with carrier premiums.
+
+Why Tuned can lose (hypothesis): A bonus for firing at carriers does not guarantee finishing one. Switching fire once a carrier is less dangerous leaves the remaining premium unclaimed, especially costly if the enemy finishes Tuned’s own carrier.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 0W / 0D / 8L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: imperial.
+Source: BFG Magazine 8 · PDF p.10–11
+Diagnosis / next check: The targeting routine includes a carrier bonus. Check whether crippled carriers survive while the attacker chases fresh targets, and compare own carrier losses including the premium.
+
+Recorded end: The game ends when one fleet disengages or is destroyed.
+
+Recorded victory: Victory points are tallied normally for crippled and destroyed ships. An additional 25% of the points value toward total victory points is given for every ship capable of carrying attack craft that is destroyed, or an additional 10% if such vessels are crippled.
+
+
+──────────────────────────────────
+25  TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+15.0% wins  •  3 wins / 0 draws / 17 losses
+Goal: No independent victory clause in the recorded source.
+
+Why Tuned can lose (hypothesis): This implementation reuses the scan contest without a separate printed victory clause. A defender can improve its margin yet allow the intelligence carrier off the table because its scan term does not reward blocking the exit. This explains a simulation risk, not a historical rule.
+
+Evidence: 8 of 17 losses had a positive recorded margin.
+On these 17 defeats, Normal in the same seat: 0W / 0D / 17L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos.
+Source: BFG Magazine 18 · PDF p.6–7 · Nate Montes
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:scans
+Diagnosis / next check: The simulation shares the reconnaissance verdict. Check courier escapes under that implementation, but do not claim the printed historical mission requires the same result.
+
+Recorded victory: Not stated in the source
+
+Recorded ruling: 25% per distinct target returned, count by hull for thresholds. Two returning squadron mates count as squadron. No bonus for unrecovered scans. Modifier modeled as +1 effective Ld after cap. Compare VP for unlisted outcome.
+
+
+──────────────────────────────────
+26  TUNED ATTACKER — Daemon Blockade [daemon131]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Beat defensive VP using exits and mine bonuses.
+
+Why Tuned can lose (hypothesis): Clearing another mine is worth ten points. Exposing an intact runner to do it risks three quarters of its exit award if crippled. Repeating that small trade can make a successful crossing a losing one.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 0W / 0D / 8L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: eldar, imperial.
+Source: BFG:XR Rulebook · pp. 92–93
+Diagnosis / next check: An intact exit pays four times the crippled rate. Check damage taken while clearing mines versus the 10 points per mine; do not divert an expensive ship for a small bonus.
+
+Recorded end: The game lasts six turns, or until one fleet disengages or is destroyed.
+
+Recorded victory: Both fleets score victory points as normal. In addition, the attacker scores bonus victory points for any vessels that he or she can move off the board (i.e. disengage) via the blockading player's table edge. Capital ships and escort squadrons that escape this way are worth 100% of their total points value if not crippled, otherwise they are only worth 25%. The side with the most victory points at the end of the game wins. Note that this means it is possible for the attacker to be completely destroyed and still win the scenario!
+The scenario uses the same victory conditions as Blockade Run. In addition, each daemon mine destroyed by the attacker before it contacts one of his or her vessels adds +10 victory points to his or her final total.
+
+
+──────────────────────────────────
+27  TUNED DEFENDER — Alien Intervention [alien135]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Win combined defender and reinforcement VP.
+
+Why Tuned can lose (hypothesis): An ally arriving late adds a fresh target before it necessarily adds effective fire. Bringing it in beyond mutual support can let the enemy score against two isolated groups instead of facing one combined defense.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 2W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: darkeldar, imperial, inquisition, marines, mechanicus, necrons, orks, tyranids.
+Source: BFG:XR Rulebook · p. 103
+Diagnosis / next check: Late allies can donate points. Check the tally immediately before and after their arrival and whether they enter supporting range before taking fire.
+
+Recorded end: The game lasts eight turns, or until one side disengages or is destroyed.
+
+Recorded victory: Both fleets score victory points as normal, and the fleet with the highest victory points total at the end of the game wins. Note that all ships and squadrons from the "alien reinforcements" fleet are counted as part of the defender's forces for the purpose of scoring victory points.
+
+
+──────────────────────────────────
+28  TUNED ATTACKER — Macharia’s End [mach]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal for the Tuned attacker (Chaos): Destroy Macharia before the Planet Killer is crippled.
+
+Why Tuned can lose (hypothesis): Chaos needs an uninterrupted firing run. The AI starts charging only when the planet is ahead, lateral error is at most 80% of its radius and minimum movement suffices for range. It then needs three straight moves before firing. A turn spent lining up gives the Navy another chance to cripple the Planet Killer. All eight defeats had positive margins: winning exchanges did not secure the shot. The records cannot tell late alignment from damage during charge.
+
+Evidence: 8 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 0W / 0D / 8L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos.
+Source: BFG:XR Rulebook · p. 112
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: This is a race, not an attrition contest. Check time to the first legal planet shot versus time to the crippling hit; prioritize protection of the firing lane.
+
+Recorded victory: The game lasts until Chaos wins by destroying Macharia, or the Imperial Navy wins by crippling or destroying the Planet Killer.
+
+
+──────────────────────────────────
+29  TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+20.0% wins  •  2 wins / 4 draws / 4 losses
+Goal: Keep Orks alive and eliminate active Imperial opposition.
+
+Why Tuned can lose (hypothesis): Keeping Thebes in play does not clear the remaining Imperial ships. Concentrating around the named ship can leave a single enemy escort active, denying a clean win. Four draws account for as many missed wins as defeats.
+
+Evidence: 0 of 4 losses had a positive recorded margin.
+On these 4 defeats, Normal in the same seat: 0W / 1D / 3L.
+Tuned factions recorded: orks.
+Source: BFG Magazine 1 · PDF p.41–42 · Matt Sprange
+Sheet positioning: aim:thebes
+Diagnosis / next check: The build gives the attacker the win if all defenders die. Thebes survival is not the sole switch. Check final surviving escorts and distinguish mutual attrition from mission completion.
+
+Recorded end: The game ends when one fleet has been destroyed or has disengaged.
+
+Recorded victory: If the Imperials manage to destroy the entire Ork fleet, they may claim a victory as this will now leave Gutztoof with virtually no Escorts supporting the Gork's Pay.
+If they manage to save the Thebes as well, then it is likely that the Gork's Pay will be destroyed very soon so some celebrations will be starting within the less disciplined Escorts already.
+If the Orks win this battle, they will have ended all Imperial opposition within their own area of space and will soon be readying their new Kroozers for invasion into the Corribra Sector.
+Consider the whole campaign a victory for the Orks!
+
+
+──────────────────────────────────
+30  TUNED ATTACKER — Unknown Weapons [fan30026]
+20.0% wins  •  2 wins / 4 draws / 4 losses
+Goal: As Tyranids kill a carrier and disengage the actual killer.
+
+Why Tuned can lose (hypothesis): The attacker needs the same ship to finish the carrier and escape. The carrier pull helps close, but the best gun for the last hit may belong to a trapped ship. Another unit withdrawing cannot rescue that result. Half the non-wins were draws.
+
+Evidence: 0 of 4 losses had a positive recorded margin.
+On these 4 defeats, Normal in the same seat: 0W / 0D / 4L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: tyranids.
+Source: Warp Rift 20 · PDF p. 27 · Volandum
+Sheet positioning: aim:deck
+Diagnosis / next check: The carrier approach bonus helps phase one only. Trace final-blow identity and legal withdrawal; another ship escaping does not finish the job. Timeout may draw.
+
+Recorded victory: Tau: The enemy must be swiftly destroyed and not permitted to escape. Destroy the Tyranid fleet within ten turns.
+Destroy a Tau carrier, and the ship or squadron dealing the final blow to the carrier must disengage. Only units disengaging for this objective may attempt to disengage - ships which leave the table are considered destroyed.
+If the Tyranids achieve their objective, they are considered to have won. If not, and the Tau achieve their objective, the scenario is a Tau victory. Otherwise it is a draw.
+
+
+──────────────────────────────────
+31  TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Get Imperial freighters across for double cargo VP while trading warships.
+
+Why Tuned can lose (hypothesis): A freighter lost before crossing gives up a potential 70 points of exit credit. An escort lured out of the corridor by a cheaper kill can make a profitable gun attack and still worsen the convoy’s score.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 0W / 0D / 8L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: imperial.
+Source: Warp Rift 28 · PDF p. 23 · Reg Steiner
+Diagnosis / next check: A 35-point cargo ship yields 70 on exit. Check whether escorts choose low-value combat instead of keeping the corridor open. Intended two-leg comparison differs from this test.
+
+Recorded victory: Each scenario is purposefully "unbalanced" in points; players are advised to play each scenario twice, as attacker and defender, and compare scores.
+The Ork mission is to attack and destroy all cargo ships. Imperial player gets double victory points for each cargo ship to leave the opposite game table edge. Each cargo ship has a value of 35 points. Normal victory points for destroying enemy warships of both sides.
+
+
+──────────────────────────────────
+32  TUNED ATTACKER — Convoy [fan40006]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Let no more than one transport exit.
+
+Why Tuned can lose (hypothesis): The second escape decides the game. Piling more damage onto one group has little value if two transports on the other route remain unopposed. The three positive-margin defeats fit that failure better than a simple lack of firepower.
+
+Evidence: 3 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 3W / 0D / 5L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, imperial, marines, orks, tau.
+Source: Tactica Voidis, printed pages 76-77 (PDF pages 77-78), Scenario Forty-Five · BFG BBGM · BBGM team
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: The second escape flips the winner. Check split entry and whether the raiders overkill the first group instead of covering the opposite short edge.
+
+Recorded end: The Game continues until the last Transport leaves the table or is Destroyed.
+
+Recorded victory: The success or failure of the convoy depends on the number of Transports which get through. Only Transports which cross the board and move off the opposite short table edge count for victory purposes.
+Transports exiting | Result
+None | Attackers Win
+One | Attackers Marginal Win
+Two | Convoy Marginal Win
+Three or more | Convoy Win
+
+
+──────────────────────────────────
+33  TUNED DEFENDER — The Engagement at Norduun [fan40116]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Apply the Imperial VP threshold and grand cruiser survival table.
+
+Why Tuned can lose (hypothesis): A flat measure of damage cannot represent the change in outcome around 230 Imperial VP and grand cruiser survival. Sacrificing the cruiser to finish a transport can change the result category, not just the points. Side mapping and equality at 230 remain uncertain.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 4W / 0D / 4L. At least one was winnable by Normal.
+Tuned factions recorded: eldar, imperial, inquisition, marines, necrons, orks, tau, tyranids.
+Source: Warp Rift 44 · PDF pp. 15-17 · Bleachhawk
+Diagnosis / next check: The printed above/below 230 split does not settle equality. Check which faction occupies this seat, whether 50-point transports were correctly priced and whether the cruiser escaped. Do not infer a normal VP race.
+
+Recorded victory: The Imperial fleet scores victory points as normal.
+Chaos transports count as 50 points each.
+A disengaged Grand Cruiser counts as survived.
+Table (Imperial Victory Points / Result):
+below 230 and Grand Cruiser destroyed: Major Chaos Victory
+below 230 and Grand Cruiser survived: Marginal Chaos Victory
+above 230 and Grand Cruiser destroyed: Marginal Imperial Victory
+above 230 and Grand Cruiser survived: Major Imperial Victory
+Note: As an alternative to the Vengeance class Grand Cruiser, you may use a Vanquisher class Battleship with Auxiliary Power Relays refit and Expert Gunnery crew skill.
+If doing so, use 300 points and the Vanquisher for the Victory Conditions and increase the number of Chaos Infidels and Iconoclast to 4 each.
+
+
+──────────────────────────────────
+34  TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Outscore the other fleet in assault points.
+
+Why Tuned can lose (hypothesis): Treating this as ordinary defense gives up scoring turns. A ship pursuing an enemy outside the ring may deny one attack yet miss multiple opportunities to add its own assault points. The opponent can win without destroying that ship.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 1W / 0D / 7L. At least one was winnable by Normal.
+Tuned factions recorded: chaos.
+Source: Warp Storm (White Dwarf Presents), part 1, PDF page 61 · To Cleanse the Stars · Gav Thorpe and Andy Chambers
+Sheet positioning: aim:planetRing
+Diagnosis / next check: Both sides need scoring opportunities. Check when each enters the planet ring and whether defensive combat forfeits repeated scoring turns.
+
+Recorded victory: Both sides score 'assault points', and the victor is the side with the most assault points at the end of the battle, or the first to reach a predetermined total.
+
+
+──────────────────────────────────
+35  TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+20.0% wins  •  2 wins / 5 draws / 3 losses
+Goal: Win standard scoring with a 400-point platform capture available.
+
+Why Tuned can lose (hypothesis): The approach value scales down with remaining hull strength and pays for proximity before capture. A damaged ship can lose its incentive to finish the job precisely when 400 points would break a tie. Five draws, not five defeats, dominate the missed wins.
+
+Evidence: 0 of 3 losses had a positive recorded margin.
+On these 3 defeats, Normal in the same seat: 1W / 1D / 1L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, eldar, imperial, mechanicus, orks, rogue, tau, tyranids.
+Source: BFG Tournament Mission Pack · PDF p. 14
+Sheet positioning: aim:platformCodes
+Diagnosis / next check: Compare turns inside capture range with actual changes of ownership. A platform approach bonus is not capture. Pirate frigate secondary points must be accounted separately.
+
+Recorded end: All games go 8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.
+
+Recorded victory: Primary Objective: Standard Victory Conditions. Capturing the Research Platform gives the capturing player 400 VP.
+Secondary Objective: Destroy pirate frigates.
+Number of Pirate Frigates Destroyed: More than your opponent: 5 points. Same as your opponent: 3 points. Less than your opponent: 1 point.
+
+
+──────────────────────────────────
+36  TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+20.0% wins  •  2 wins / 2 draws / 6 losses
+Goal: Win the exchange while protecting your double-value Bismark.
+
+Why Tuned can lose (hypothesis): The board edge is lethal to Bismark even without a killing hit. A course that preserves hull points but leaves no legal turn back risks a double-value loss. A secondary card can also reward diverting ships that would keep the escape lane clear.
+
+Evidence: 0 of 6 losses had a positive recorded margin.
+On these 6 defeats, Normal in the same seat: 4W / 0D / 2L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, eldar, marines, mechanicus, necrons, orks, tau.
+Source: BFG Tournament Mission Pack · PDF p. 10
+Sheet positioning: cards:true
+Diagnosis / next check: Its forced exit counts as destruction and it cannot choose to leave. Check board-edge traps and whether a secondary card diverts its escort.
+
+Recorded end: The game will last 8 full turns or 2 hours, whichever comes first.
+
+Recorded victory: Primary Objective (The Bismark): Calculate victory points as normal with one exception - each fleet has a 'Bismark'.
+This ship is your most expensive capital ship including the cost of a character if on that ship (Cruiser or Battleship in profile, not a Defense so a Space Hulk CANNOT be chosen as the Bismark).
+This ship may not voluntarily disengage.
+If the ship moves off the board involuntarily it counts as being destroyed.
+This ship is worth double VP if destroyed by the opposing player.
+Secondary Objective: Each player rolls a d6 at the start of the game before deployment and consults the table below. The Bismark may not be the targeted ship for any secondary objective.
+1-2 Pickup and Retrieval
+Before deployment, secretly nominate one enemy capital ship. On board this ship is a critical archaeotech technology that must be kept out of enemy hands. Ideally you will successfully deliver the valuable cargo, but denying it to the enemy takes priority.
+Full: Perform a hit-and-run attack or boarding action on the selected enemy ship.
+Partial: Destroy the selected enemy ship. Without first performing a hit and run attack or a boarding action.
+3-4 Navigate the Warp Rift
+Full: Successfully have a ship/squadron navigate the rift.
+Partial: Lose a ship/squadron attempting to navigate the rift.
+5-6 Disgraced Ship
+Randomly select one of your capital ships. The captain of this ship is disgraced. In order to redeem his honor he must take part in the destruction of an enemy capital ship. This captain's ship must contribute at least one weapon battery die or lance die as part of a squadron salvo.
+Full: This ship contributes at least one point of damage in the attack that finally destroys the ship.
+Partial: This ship contributes to the wave of damage that cripples the ship.
+
+
+──────────────────────────────────
+37  TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+20.0% wins  •  2 wins / 0 draws / 8 losses
+Goal: Win ordinary fleet VP in the space battle.
+
+Why Tuned can lose (hypothesis): There is no special boarding payout in this space result. Committing a valuable hull to close contact can expose it to several broadsides for no extra victory credit. Ordinary fleet mismatch is also plausible; the scores do not identify a boarding attempt.
+
+Evidence: 0 of 8 losses had a positive recorded margin.
+On these 8 defeats, Normal in the same seat: 1W / 0D / 7L. At least one was winnable by Normal.
+Tuned factions recorded: darkeldar, inquisition, marines, mechanicus, necrons, tyranids.
+Source: Battlefleet Gothic Invasion, printed page 16 (PDF page 18)
+Diagnosis / next check: Do not treat the title as an automatic boarding win. Compare losses on approach with VP actually taken and verify the tabletop crossover is not being scored as a separate fleet objective.
+
+Recorded end: The game lasts until a fleet disengages or is destroyed, whichever comes first.
+
+Recorded victory: Use the standard Victory Points system found on p. 66 of the Battlefleet Gothic rulebook.
+
+
+──────────────────────────────────
+38  TUNED ATTACKER — Planetary Assault [assault]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Reach six adjusted assault points, ten for full victory.
+
+Why Tuned can lose (hypothesis): The movement reward grows with scoring capacity near the planet. It does not itself subtract the rounded defender penalty. Tuned can get ships into the ring and still lose an entire assault point by conceding a little more VP, a serious risk near six.
+
+Evidence: 6 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 0W / 0D / 7L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos, eldar, imperial, marines, mechanicus, necrons, orks, rogue, tyranids.
+Source: BFG:XR Rulebook · pp. 105–106
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: Audit cargo and capital scoring passes, then the defender’s rounded penalty. A small VP concession can erase an entire landing point. Preserve intact scorers for the final field bonus.
+
+Recorded end: The game lasts until the attacker scores 10 or more assault points, or one fleet disengages or is destroyed.
+
+Recorded victory: Tally up the attacker's total assault points, adding +1 for every full 500 victory points they earned and subtracting 1 for every 500 victory points (or portion thereof) earned by the defender. If the attacker holds the field, each attacking capital ship and convoy ship on the table (not counting crippled ships) scores one final time (as described above). Look up the total result below:
+Total   ·   Result
+0-1   ·   Defender's Victory.
+2-5   ·   Defender's Marginal Win.
+6-9   ·   Attacker's Marginal Win.
+10+   ·   Attacker's Victory.
+
+
+──────────────────────────────────
+39  TUNED DEFENDER — Parol’s Bait [parol132]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Outscore the Orks after automatic mine and reinforcement concessions.
+
+Why Tuned can lose (hypothesis): Mines and reserve calls put points on the opponent’s side before combat pays anything back. A reserve that merely stabilizes the fight may never earn or prevent losses equal to half its own cost.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: imperial.
+Source: BFG:XR Rulebook · pp. 86–87
+Diagnosis / next check: Calling the whole reserve hands over half its value. Compare the points it prevents or earns against that cost before treating reinforcement strength as free.
+
+Recorded end: The game continues until one fleet disengages or is destroyed.
+
+Recorded victory: Standard victory points are earned for ships crippled or destroyed. In addition, the Orks gain bonus victory points equal to half the value of any reinforcements brought on to help the pursued Imperial ships. If mines are taken, the victory points for these are automatically awarded to the attacker.
+
+
+──────────────────────────────────
+40  TUNED ATTACKER — Space Assault [spaceport]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Win VP after the station bonus.
+
+Why Tuned can lose (hypothesis): The station’s last hit changes the comparison by 500 points. A weakened but surviving station still denies that swing. A damage-based choice to finish an easier ship instead can leave the most valuable shot untaken.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: eldar, inquisition, marines, mechanicus, orks.
+Source: BFG:XR Rulebook · p. 121
+Diagnosis / next check: Survival versus destruction swings the comparison by 500. Check how often the station is left damaged but alive while shooting easier ships.
+
+Recorded end: The game lasts until one fleet disengages or is destroyed.
+
+Recorded victory: Both fleets score victory points as normal, and the fleet with the highest victory point total at the end of the game wins. The attacker earns an additional 250 victory points if the space station is destroyed at the end of the game. Otherwise, the defender scores an additional 250 victory points if the station survives.
+
+
+──────────────────────────────────
+41  TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+30.0% wins  •  3 wins / 4 draws / 3 losses
+Goal: Win VP while keeping the double-value flagship safe.
+
+Why Tuned can lose (hypothesis): The cargo guard term pulls escorts toward freighters. That can split protection away from the double-value flagship. Saving cargo may earn a secondary result without winning the main exchange, consistent with four draws against three defeats.
+
+Evidence: 0 of 3 losses had a positive recorded margin.
+On these 3 defeats, Normal in the same seat: 0W / 1D / 2L.
+Tuned factions recorded: darkeldar, marines, necrons, orks, tau.
+Source: BFG Tournament Mission Pack · PDF p. 16
+Sheet positioning: aim:cargoGuard
+Diagnosis / next check: The cargo survival secondary is relative. Check whether guarding transports leaves the flagship exposed and whether its double loss outweighs secondary success.
+
+Recorded end: All games go 8 turns or until time is called. Do not start a new game turn unless both players can finish their half of the turn.
+
+Recorded victory: Primary Objective: Standard Victory Conditions. Your Flagship is worth double VP.
+Secondary Objective: You have been assigned a flotilla of transports that were going to take the salvage off your flagship. You must keep yours alive while interdicting your enemy's.
+Number of Transports Still Alive: More than your opponent: 5 points. Same as your opponent: 3 points. Less than your opponent: 1 point.
+
+
+──────────────────────────────────
+42  TUNED DEFENDER — Death and Glory! [fan10069]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Win normal VP.
+
+Why Tuned can lose (hypothesis): No special mission trigger explains these defeats. An early capital cripple can both concede VP and reduce return fire, making later local trades progressively worse. None of the seven losses had a positive margin. The available results cannot separate this from a weaker fleet draw.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 3W / 0D / 4L. At least one was winnable by Normal.
+Tuned factions recorded: imperial.
+Source: Warp Rift 28 · PDF p. 26
+Diagnosis / next check: Check the first capital cripple and any points lost disengaging. There is no special victory shortcut in the clause; separate fleet composition from target choice.
+
+Recorded end: Play continues until all ships from one side are either destroyed, captured, or have escaped from any table edge.
+
+Recorded victory: Victory points are as normally awarded.
+
+
+──────────────────────────────────
+43  TUNED ATTACKER — A2 The Road to Hell [fan10141]
+30.0% wins  •  3 wins / 2 draws / 5 losses
+Goal: Win VP including intact hulls near the rift at the end.
+
+Why Tuned can lose (hypothesis): The central pull can pay too early. An intact ship entering first absorbs fire for longer, but the bonus is judged at the end. Arriving later with fewer uncrippled enemies nearby can be worth more than holding the center throughout.
+
+Evidence: 0 of 5 losses had a positive recorded margin.
+On these 5 defeats, Normal in the same seat: 3W / 0D / 2L. At least one was winnable by Normal.
+Tuned factions recorded: eldar, inquisition, mechanicus, necrons, rogue, tau.
+Source: BFG Tournament Mission Pack · PDF p. 5
+Sheet positioning: aim:centralRoad,cards:true
+Diagnosis / next check: The central approach can bring ships in too early. A ship crippled before the final check loses its full bonus. Log healthy value in the zone at the last two turns.
+
+Recorded end: The game will last eight (8) turns.
+
+Recorded victory: Calculate victory points as normal. In addition, each non-crippled ship within 20 cm of the warp rift at the end of the game earns a VP bonus equal to the cost of the ship.
+Secondary Objectives:
+Each player rolls a d6 at the beginning of the game and consults the table below:
+1-2: Into the Rift
+Have at least one ship attempt to navigate the rift.
+Full – Have one capital ship or escort squadron successfully enter and exit the warp rift.
+Partial – Have one capital ship or escort squadron enter the warp rift, but be destroyed.
+3-4: Protect the Planet
+Clear the space around the planet of all enemy ships.
+Full – At the end of the game, you have at least one non-crippled capital ship or escort squadron at 50+% of their starting strength within 20 cm of the planet, and your opponent has none.
+Partial – You have more non-crippled capital ships and escort squadrons at 50+% of their starting strength within 20 cm of the planet than your opponent does.
+5-6: Rally to the Flag
+Protect the flagship from enemy attacks.
+Full – Your flagship is not crippled and has not disengaged by the end of the game.
+Partial – Your flagship was crippled and/or disengaged.
+
+
+──────────────────────────────────
+44  TUNED ATTACKER — Deadline (BFG half) [fan10416]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Win standard fleet VP, not merely the generator fight.
+
+Why Tuned can lose (hypothesis): The cannon can remove more fleet value during the approach than the generator attack earns back. Completing the narrative task does not cancel those casualties under fleet VP. Earlier cannon concerns are not proof of seven cannon-caused defeats.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 0W / 0D / 7L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos, darkeldar, imperial, mechanicus, tau, tyranids.
+Source: Battlefleet Gothic Invasion, printed pages 18-19 (PDF pages 20-21)
+Diagnosis / next check: Earlier project tests implicated the cannon in some losses but the earlier zero-win streak did not reproduce. Compare cannon casualties with final margin; do not infer an automatic objective from the title.
+
+Recorded end: The game lasts until one fleet is destroyed or disengages.
+
+Recorded victory: Use the standard Victory Points system found on p. 66 of the Battlefleet Gothic rulebook.
+
+
+──────────────────────────────────
+45  TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Win standard scoring.
+
+Why Tuned can lose (hypothesis): The Destiny pull can concentrate ships around a story objective that does not independently settle fleet VP. An escort giving up a broadside to remain close can preserve the named ship while losing the actual exchange.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 2W / 0D / 5L. At least one was winnable by Normal.
+Tuned factions recorded: chaos.
+Source: Starblade (campaign of nine linked scenarios), Scenario II, PDF page 23
+Sheet positioning: aim:destiny
+Diagnosis / next check: Check whether the Destiny positioning pull draws ships away from profitable fire. Verify the actual scored objectives before treating narrative survival as a win.
+
+Recorded victory: Standard victory conditions apply.
+
+
+──────────────────────────────────
+46  TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Dock Legatus Stygies in high orbit and survive a turn, or win the turn-ten fallback.
+
+Why Tuned can lose (hypothesis): Reaching the orbital area is only preparation. An exposed docking declaration leaves Legatus Stygies vulnerable through a further turn; delaying to improve cover can instead run down the ten-turn clock. Both routes can defeat a seemingly successful approach.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 2W / 0D / 5L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, eldar, imperial, inquisition, necrons, orks, tau.
+Source: Fanatic Online 27 · PDF p.1–2 · Reinout Hubbers
+Diagnosis / next check: Check for actual high-orbit declaration, not proximity alone. Distinguish destruction before docking from a failed survival turn and from ordinary fallback losses.
+
+Recorded end: The game lasts 10 turns or until one of the victory conditions is met.
+
+Recorded victory: The Chaos player wins automatically if the Legatus Stygies is destroyed completely.
+The Imperial player automatically wins if he can dock his flagship by moving the Legatus Stygies into base contact with the space station and declaring it in high orbit.
+Then, it must survive a single turn to win.
+The ship is saved, even if the space station is out of action.
+If after 10 turns no such conditions have been met, end the game and calculate Victory Points as normal.
+The Imperial player can score extra by destroying the Foe-Reaper which grants 125% of its normal Victory Points in light of its fearsome reputation (only if it is destroyed).
+The Chaos player, when calculating Victory Points counts the Legatus Stygies as 50% of its value if he managed to cripple but not destroy it.
+Note that holding the field counts for nothing in this battle; hulks are unimportant, destruction is all that matters!
+
+
+──────────────────────────────────
+47  TUNED DEFENDER — The Bait [fan20201]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Defender: outscore pursuers on cripples and kills in the eight-turn version.
+
+Why Tuned can lose (hypothesis): Before relief, the lone bait can concede cripple credit that remains even if it escapes later. Relief then has only the remaining portion of eight turns to earn it back. Trading distance for an early shot risks giving the pursuers that lead. This is the defender in 20201.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 0W / 0D / 7L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: chaos, darkeldar, eldar, marines, necrons, orks, tyranids.
+Source: Tactica Voidis, printed page 82 (PDF page 83), Scenario Forty-Nine · BFG BBGM · BBGM team
+Diagnosis / next check: Check whether the initial ship is crippled before relief can support it. Verify the special early-exit concession separately. This is not the XR attacker example below.
+
+Recorded end: The Game continues until one Fleet is Destroyed or Disengages but not more than 8 turns.
+
+Recorded victory: Standard Victory Points are earned for Ships Crippled or Destroyed.
+
+
+──────────────────────────────────
+48  TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Escape outsystem with more ship value than is destroyed.
+
+Why Tuned can lose (hypothesis): The outsystem edge is compulsory. Turning a valuable trader to improve a volley consumes distance it cannot recover by ordinary withdrawal. If it cannot reach that short edge its survival alone does not earn escape credit.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 1D / 5L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, imperial, marines, mechanicus, orks.
+Source: Fanatic Magazine 7 · PDF p.5 · Matt Keefe
+Diagnosis / next check: Only the correct short edge pays. Ordinary withdrawal is barred. Check heading and exit time of high-value ships; shooting the attackers does not directly score.
+
+Recorded end: The game lasts until the last defending ship has left the table or is destroyed.
+
+Recorded victory: The defenders are desperately trying to escape, but being so far in system makes it impossible for them to enter warp, and hence they may not disengage.
+They must instead race away from the sunward edge and get far enough outsystem to jump to warp.
+The defender receives Victory Points equal to the cost of any of his ships which leave via the short table edge opposite the sunwards edge.
+The attacking fleet receives Victory Points equal to the total points cost of any defending ships destroyed.
+No other Victory Points are awarded and the player with the highest Victory Points total at the end of the game is the winner.
+
+
+──────────────────────────────────
+49  TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Get at least 66% of counted cargo out for a marginal win.
+
+Why Tuned can lose (hypothesis): The screen term uses proximity to freighters. Protecting an armed ship can earn similar positioning value to protecting a full freighter, but only half the cargo credit. Enough ships can escape by count while falling short of 66% by capacity.
+
+Evidence: 4 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 0W / 0D / 7L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: eldar, imperial, inquisition, mechanicus, necrons, orks, tau.
+Source: Battlefleet Gothic 2002 Annual, printed pages 68-69 (PDF pages 70-71) · Andy Chambers, Pavel Stafa, Michael Powers “Commodore Otto”
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:screen
+Diagnosis / next check: Armed freighters count half, some auxiliaries zero. Check effective capacity after rounding, not hull count; screening an excluded ship may save no scoring capacity.
+
+Recorded victory: Transports Exiting | Result
+75% or more | Eldar Convoy Win
+66% - 74% | Eldar Convoy Marginal Win
+50% - 65% | Attacker's Marginal Win
+up to 49% | Attacker's Win
+An armed freighter reduces its cargo capacity to carry bigger guns and reactors; it therefore counts as only half a freighter in scenarios that involve them.
+Round fractions down at the end of the game; therefore, if only one armed freighter and nothing else escapes a Convoy scenario, you lose.
+Escort carriers do not count as freighters for victory conditions.
+Q-ships do not count as freighters for victory conditions.
+
+
+──────────────────────────────────
+50  TUNED DEFENDER — Execution Hour [fan40126]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Save Belatis with enough escapes or kill the Planet Killer.
+
+Why Tuned can lose (hypothesis): The best target changes when Belatis falls. After that even the top evacuation band only draws without a Planet Killer kill. Continuing to escort transports can preserve a draw while spending the last chance to win.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 3W / 0D / 4L. At least one was winnable by Normal.
+Tuned factions recorded: darkeldar, imperial, inquisition, marines, mechanicus, necrons.
+Source: BFG Magazine 8 · PDF p.23–25 · Tim Driscole
+Diagnosis / next check: With Belatis lost even 11–15 exits only draw. Check whether convoy routing continues after planet destruction when only killing the Planet Killer can still win.
+
+Recorded end: The game lasts until all the Imperial transports have left the board or have been destroyed.
+
+Recorded victory: To see who wins consult the table below.
+   /   Belatis Destroyed   /   Belatis not destroyed   /   Planet Killer destroyed
+0-5 transports escape   /   Chaos Victory   /   Draw   /   Imperial Major Victory
+6-10 transports escape   /   Chaos Minor Victory   /   Imperial Minor Victory   /   Imperial Major Victory
+11-15 transports escape   /   Draw   /   Imperial Victory   /   Imperial Major Victory
+
+
+──────────────────────────────────
+51  TUNED DEFENDER — Commerce Raiders [fan40202]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Beat destroyed cargo value through escapes, surviving cargo credit and raider losses.
+
+Why Tuned can lose (hypothesis): Escorting one more ship down the corridor competes with finishing the final raider. If the latter would credit several surviving transports at once, individual escape progress undervalues the fleet-wide benefit of ending the raid.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: eldar, inquisition, necrons, rogue, tau, tyranids.
+Source: Warp Rift issue 38 · PDF pp. 29-31 · Italianmoose
+Diagnosis / next check: Check whether convoy ships use the corridor rather than an arbitrary edge. Clearing the last raider can score remaining transports, changing the best late target.
+
+Recorded end: The game lasts until all the transports move through the escape corridor, are destroyed, or the attackers are destroyed or driven off.
+
+Recorded victory: Each transport destroyed by the attacker is worth 100 victory points (plus any points spent upgrading the transport).
+Each transport which moves off through the escape corridor is worth the same amount to the defender.
+The defender additionally receives victory points from disengaged, damaged, or destroyed attacking ships as normal.
+If the attacker is destroyed or driven off any transports remaining on the table are counted for the defender.
+Reminder: the attacker only gains victory points from destroying transport vessels, not from destroying the escorting vessels!
+Vessels capable of carrying cargo in the defending fleet selected as part of the main fleet list (for example Rogue Trader transports) do not count as transports for the purpose of victory points, only as normal members of the defending fleet.
+If any units are not deployed by the time the game ends, they count as disengaged for the purposes of victory points.
+
+
+──────────────────────────────────
+52  TUNED DEFENDER — Defensive Ring [fan50116]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Deny destruction of the central station.
+
+Why Tuned can lose (hypothesis): The enemy only needs the central station destroyed under the recorded clause. Destroying an expensive attacker after it fires can be less useful than crippling a cheaper threat before it fires. If the simulation uses ordinary scoring instead, this is a verdict problem, not proven defensive neglect.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 3W / 0D / 4L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, imperial, mechanicus, necrons, orks, rogue, tau, tyranids.
+Source: Tactica Voidis, printed page 75 (PDF page 76), Scenario Forty-Four · BFG BBGM · BBGM team
+Diagnosis / next check: Check station survival at termination and whether the scorer implements the clause. A positive fleet VP margin does not prove successful defense. This is 50116, not 50036.
+
+Recorded end: The Game lasts for 6 turns or until victory conditions are met or the Attacker Disengages.
+
+Recorded victory: The Attacker has to destroy the central orbital dock/space station to win.
+
+
+──────────────────────────────────
+53  TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Deliver two assault craft to the planet and pass the landing roll.
+
+Why Tuned can lose (hypothesis): A ship reaching the well is not a landing. A minimum launch has no spare craft for interception and leaves worse odds on the final roll. Committing the first pair immediately can waste the best launch position without a second wave ready.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: marines.
+Source: Warp Rift 40 · PDF p. 15
+Sheet positioning: aim:solar
+Diagnosis / next check: Approach, launch inside the well, wave survival and the roll are separate gates. Extra craft improve the roll. Check where the first two are lost.
+
+Recorded end: The game continues until the Solblade makes a successful landing or has been destroyed.
+
+Recorded victory: The Solblade must try to reach the planet. If they manage to land at least two Thunderhawks or Assault Craft on the planet it counts as a win. In order to do so a Solblade vessel must be within the gravity well of the planet and launch the attack craft; in the ordnance phase they must reach the planet's edge.
+Then the Solblade needs to roll a dice: on a 4+ the landing has been a success. For each attack craft or drop pod above the two first the roll for success is lowered by 1.
+The Solblade wins if the drop has been a success. It would be a major victory if the Tyranid fleet failed to reach the feeding threshold.
+The Tyranid fleet wins if the Solblade has been destroyed. For a major victory it should feed at least 50% of the total fleet value.
+
+
+──────────────────────────────────
+54  TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Variant-dependent. Do not merge the five ideas into one mission.
+
+Why Tuned can lose (hypothesis): The simulated patrol preference can favor avoiding detection when a particular variant would reward direct assault. Five distinct outlines share this heading. Without the active variant a more specific claim would invent a mission, so this is an assignment risk rather than a diagnosed maneuver.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 5W / 0D / 2L. At least one was winnable by Normal.
+Tuned factions recorded: imperial.
+Source: Battlefleet Gothic 2002 Annual, printed pages 72-73 (PDF pages 74-75)
+Sheet positioning: aim:patrol
+Diagnosis / next check: The simulation selects a patrol tactic. First verify which variant the verdict uses. A scan and withdrawal plan is wrong for an assault-point race; no unique printed loss cause can be assigned.
+
+Recorded victory: Both sides score 'assault points', and the victor is the side with the most assault points at the end of the battle, or the first to reach a predetermined total.
+This is kind of a reverse Planetary Assault. The Space Marines start on the low orbit table, within assault distance of the planet's table edge, and must prevent the enemy from landing any troops on the world.
+However, rather than attempting to destroy as much of the enemy as possible, the first time a Space Marine ship approaches within 45cm of an enemy capital ship or escort squadron, it scans and identifies it (this doesn't affect either vessel's ability to move or shoot).
+The Space Marine ships can exit off the table edge or disengage without giving away victory points (unless they have been crippled).
+The Space Marines score VPs equal to the points value of each enemy vessel or squadron they identify, the enemy score VPs for destroying or crippling ships as normal.
+
+
+──────────────────────────────────
+55  TUNED ATTACKER — Line of Gehenna [fan60501]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Move the Chaos Space Hulk into low orbit.
+
+Why Tuned can lose (hypothesis): The hulk needs a legal transition into low orbit. Its slow turn rate makes a detour for a firing angle disproportionately expensive. Returning to the planet later can be geometrically impossible even with most of its hull intact.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 3W / 0D / 4L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, eldar, inquisition, mechanicus, necrons, orks, tau.
+Source: Book of Nemesis, Gehenna Special Scenario, PDF page 45 (printed page 43)
+Diagnosis / next check: A slow hull can win without killing anything. Check legal low-orbit transition and remaining turns before attributing failure to its combat loadout.
+
+Recorded end: The game continues until the Chaos Space Hulk is destroyed, disengages or enters low orbit!
+
+Recorded victory: If the Chaos Space Hulk enters low orbit, the Attacker wins. Otherwise the Defenders win!
+
+
+──────────────────────────────────
+56  TUNED DEFENDER — Hunter, Prey [fan70106]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Raider side: win VP, withdraw for bonuses and deny hunter low-orbit value.
+
+Why Tuned can lose (hypothesis): A safe early withdrawal earns a tenth of value but removes a ship that could contest the final orbit. Several small withdrawal awards can be outweighed by the hunter scoring full value over the planetoid.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, eldar, imperial, inquisition, mechanicus, rogue, tau.
+Source: Warp Storm (White Dwarf Presents), part 2, PDF page 31 (printed page 95), Scenario Eleven: Hunter, Prey
+Diagnosis / next check: Check the final turn over the planetoid. A full-value hunter orbital bonus can outweigh several 10% withdrawals. Leaving too early may concede the orbit.
+
+Recorded end: The battle continues for ten turns or until one side is destroyed and/or disengages.
+
+Recorded victory: The hunters and raiders score standard victory points for destroying or crippling ships, but the hunter receives no victory points for raider ships which disengage.
+Instead the hunter scores bonus vps equal to the points value of any of his ships which are in low orbit over the raiders' planetoid at the end of the game (they can quickly land and capture the raider's base).
+The raiding player scores bonus vps equal to 10% of the points value of any ships which disengage by the end of the game.
+
+
+──────────────────────────────────
+57  TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Search all six fields to expose the Haven or force Eldar withdrawal.
+
+Why Tuned can lose (hypothesis): The sixth distinct search is the bottleneck. Two ships drawn to the same nearby field can leave the farthest field more than a remaining move away. Extra local firepower does not compensate unless it forces Eldar withdrawal.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 2W / 0D / 5L. At least one was winnable by Normal.
+Tuned factions recorded: darkeldar, eldar, inquisition, marines, mechanicus, necrons, orks.
+Source: Warp Rift 16 · PDF p. 48
+Diagnosis / next check: Measure distinct fields searched. A locally attractive contact can draw several searchers to a completed field. Check whether the sixth field remains reachable.
+
+Recorded victory: The game objective is for the hunters to search each field with the searching of all six fields revealing the Haven. The Eldar player wins big time if he can prevent this!
+The game ends when the Eldar withdraw conceding a minor victory to the searcher
+
+
+──────────────────────────────────
+58  TUNED DEFENDER — Rath's Last Stand [fan80031]
+30.0% wins  •  3 wins / 3 draws / 4 losses
+Goal: As Tyranids remove every Imperial ship before the survival check.
+
+Why Tuned can lose (hypothesis): The last surviving Imperial ship matters more than the cost of the rest. Concentrating on a valuable capital can let a cheap survivor run out the turn-eight clock. Three of four defeats had positive margins, so inflicting more total damage is not a sufficient remedy.
+
+Evidence: 3 of 4 losses had a positive recorded margin.
+On these 4 defeats, Normal in the same seat: 1W / 0D / 3L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, marines, necrons, orks, tyranids.
+Source: BFG Magazine 7 · PDF p.8–11 · Tim Driscole
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Diagnosis / next check: The build checks attacker survival on turn eight. A single live hull is decisive. Check the last straggler rather than total destroyed value, and audit ships that left the board.
+
+Recorded end: The game lasts eight turns or until one fleet is destroyed.
+
+Recorded victory: This scenario does not use Victory points. Instead, if all the Imperial ships are destroyed it is a Tyranid victory. If one Imperial ship (not ordnance or disengaged ships) is left on the table at the end of Turn 8 it is an Imperial victory.
+
+
+──────────────────────────────────
+59  TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Prevent Eldar capture followed by escape.
+
+Why Tuned can lose (hypothesis): The defensive pull points toward the trader or captive holder’s current location. The captor can head for any edge. Following its wake rather than occupying the nearest exit leaves no second interception after a capture near the boundary. All seven defeats had positive margins.
+
+Evidence: 7 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 5W / 0D / 2L. At least one was winnable by Normal.
+Tuned factions recorded: tau.
+Source: Starblade (campaign of nine linked scenarios), Scenario VI, PDF page 27
+A favorable margin did not secure victory in those losses. Check the special verdict before increasing damage incentives.
+Sheet positioning: aim:captive
+Diagnosis / next check: Movement follows the trader or captive holder. After capture any edge works; chasing from behind may be too late. Check distance to nearest edge at the capture event.
+
+Recorded victory: The Eldar must make a successful hit and run attack (assault boats may be used as well) on the Rogue Trader's cruiser to capture its captain. Then they must leave the board from any table edge.
+
+
+──────────────────────────────────
+60  TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Destroy the opposing hulk before losing yours.
+
+Why Tuned can lose (hypothesis): Fighters offer immediate damage opportunities, but destroying them does not win the hulk race. Diverting even one decisive volley can leave the opposing hulk alive to finish yours. This explanation depends on the simulated result honoring the destruction clause.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: chaos, darkeldar, inquisition, marines, necrons, orks, rogue.
+Source: Warp Rift 28 · PDF p. 19 · S.A.N.G.
+Diagnosis / next check: Check whether damage is diverted to fighters instead of the hulk and whether the build actually scores hulk destruction rather than normal losses. The source states the aim, not a complete tie rule.
+
+Recorded victory: the main aim for both sides is to destroy the opposing hulk
+
+
+──────────────────────────────────
+61  TUNED ATTACKER — The Shattered Gate [fan90165]
+30.0% wins  •  3 wins / 0 draws / 7 losses
+Goal: Win VP with the appropriate faction gate bonus.
+
+Why Tuned can lose (hypothesis): Gate destruction and control are not interchangeable. For non-Eldar, destroying it early can forfeit a richer end-position bonus; for Eldar the incentives differ. The played faction matters more than the attacker label alone.
+
+Evidence: 0 of 7 losses had a positive recorded margin.
+On these 7 defeats, Normal in the same seat: 1W / 0D / 6L. At least one was winnable by Normal.
+Tuned factions recorded: inquisition, marines, mechanicus, orks, rogue, tau.
+Source: Warp Rift issue 47 (October 2025) · PDF pp. 27-28 · Turbidious Tom
+Diagnosis / next check: Non-Eldar control pays more than destruction. Check surviving capital distance and nearby enemies at the final test, plus which fleet got the Eldar condition.
+
+Recorded end: The battle lasts 6 turns or until one fleet disengages.
+
+Recorded victory: Calculate victory conditions as normal, with the following additions:
+For Non-Eldar Players:
+If a player was able to destroy the webway gate then they claim 200 victory points. If they were able to claim the gate without destroying it, they claim 300 victory points.
+To control the Gate, at the end the game have at least one friendly capital ship within 10cm and no enemy ships within 10cm of that ship.
+For Eldar Players:
+If the Eldar player can keep the Gate intact and free from enemy control at the end of the game, they will claim 300 victory points.
+Total up Victory Points from objectives and enemy ships destroyed.
+The side with the most Victory Points is the winner.
+
+
+──────────────────────────────────
+62  TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+33.3% wins  •  3 wins / 0 draws / 6 losses
+Goal: Be the only side with ships still present.
+
+Why Tuned can lose (hypothesis): Sinking the largest ship does not force the last escort off the table. A damaged survivor that disengages to save points may surrender the only remaining friendly presence. The deciding resource is a live ship on the board, not the value saved by withdrawing.
+
+Evidence: 0 of 6 losses had a positive recorded margin.
+On these 6 defeats, Normal in the same seat: 0W / 0D / 6L. All defeats shared; no evidence here of a loss unique to Tuned.
+Tuned factions recorded: eldar, inquisition, marines, necrons, rogue.
+Source: BFG Magazine 1 · PDF p.40–41 · Matt Sprange
+Diagnosis / next check: A mutual exit or both sides staying can draw. Track last active hulls and off-table departures. Destroying more points does not decide this verdict.
+
+Recorded end: The game ends when one fleet has been destroyed or has disengaged.
+
+Recorded victory: The fleet that has ships still on the table when the game ends is considered to be the winner.
+
+End of 62. Evidence: independent400k-v1; role from played record, not requested fleet. Architecture: frozen Sharp training and battle scoring, objectiveAI, scenario hooks and sheet verdicts. No gameplay, training or pilot-label changes.

@@ -3,6 +3,8 @@ description: "Void warfare in the grimdark future"
 engine:
   core: 2
 achievements:
+  joint_vs: {name: Sector Rival, description: Take the last enemy system in a versus command campaign., trophy: trophies/onlinewin.json}
+  joint_co: {name: Two Admirals, description: Conquer a sector together against the machine., trophy: trophies/war_navy_navy.json}
   magician: { name: "The Magician", description: "Win on points without losing a ship. You must start with no more fleet points than the enemy.", trophy: trophies/magician.json }
   admiral: { name: "Lord of the Line", description: "Command a fleet to victory against the computer.", trophy: trophies/admiral.json }
   bane: {"name":"Bane of the Machine","description":"Win 30 different scenarios on Hard. Repeats count once.","trophy":"trophies/bane.json"}
@@ -49,4 +51,4 @@ achievements:
   campaign_marine: {"name": "Angels of Victory", "description": "Capture the primary enemy’s last campaign system as Space Marines.", "trophy": "trophies/war_marine_marine.json"}
   campaign_trader: {"name": "A Profitable Venture", "description": "Capture the primary enemy’s last campaign system as Rogue Traders.", "trophy": "trophies/war_trader_trader.json"}
   campaign_inq: {"name": "Judgement Delivered", "description": "Capture the primary enemy’s last campaign system as Inquisition.", "trophy": "trophies/war_inq_inq.json"}
-cover: "/cdn/value.5834626cbd7b703eb73a6a689331693b211e1fe331fc3eb5f19db1ed9f78a84b.webp"
+cover: "/cdn/value.cbfbf815b8cff6beb893d41acc3ba8ca244f1f027e21e4ba7c04ae077a2b83e8.webp"

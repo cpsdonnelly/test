@@ -10,8 +10,9 @@
  "code": "80521",
  "title": "Death of the Governor",
  "id": "nem-death-governor",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 158,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-death-governor.md",
  "source": "Book of Nemesis · printed p.40 (PDF p.42)",
@@ -63,5 +64,11 @@
  ],
  "objectives": [],
  "family": "805",
- "manual": true
+ "manual": true,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Built 23 Dec: 500 against 1,000, D3 on full alert, the rest on standby in orbit under XR's Surprise Attack rules, printed bases, attackers enter turn one from any edge, palace raided by teleport or assault boats on a 4+, six turns."
+ }
 }

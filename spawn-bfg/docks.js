@@ -1,4 +1,4 @@
-import {reserveSpeed,dockArrival,orbitInstallation} from './rules.js'
+import {reserveSpeed,dockArrival,losesOrbit} from './rules.js'
 // BFG:XR 14_scenarios p99, 06_support-assets; src/destroy_docks.py. The 180 x 120 table, in 10cm units.
 const HW=9,HD=6;
 // Intentionally NOT in missions: the normal deployment and VP victory don't apply.
@@ -130,11 +130,12 @@ function crit(s,v,roll){
 }
 async function assets(G,a,D){
  const add=(role,cls,name,second)=>{
+  if(role==='station'&&a.infested){cls='nest494';name='Infested '+name}
   const ships=[[cls,name]];if(second)ships.push([cls,second]);
   const u=a.musterUnit({},D,{ships,name});u.reserve=true;u.dockRole=role;
   for(const s of u.ships){
    s.dockRole=role;s.dockTarget=objectives.includes(role);s.faction='support';
-   if(role==='station'||role==='dock')station(s,role==='dock');
+   if((role==='station'&&cls!=='nest494')||role==='dock')station(s,role==='dock');
   }
   u.pts=u.ships.reduce((n,s)=>n+s.pts,0);
  };
@@ -145,7 +146,9 @@ async function assets(G,a,D){
   const choice=auto?[true,true,false,'alt'][i]:await a.ask({title:label+' · choose one',body:'All round: FP6 batteries or 1 lance at 60 cm,\nor strength 6 torpedoes.',yes:'BATTERY',no:'LASER',alt:'TORPEDO'});
   add(group,choice===true?'wplat':choice===false?'lplat':'otorp',label+(choice===true?' Battery':choice===false?' Laser':' Torps'));
  }
- add('monitor','dmon','Monitor Ash');add('escort','sysesc','Picket Dawn','Picket Dusk');
+ const patrol=await a.aid22?.(D,100,'monitor + two system escorts');
+ if(patrol){patrol.reserve=true;patrol.dockRole='escort';for(const s of patrol.ships)s.dockRole='escort'}
+ else{add('monitor','dmon','Monitor Ash');add('escort','sysesc','Picket Dawn','Picket Dusk')}
 }
 // Few deterministic candidates instead of searching the full table per platform.
 function position(G,a,u,i){
@@ -244,7 +247,7 @@ async function reinforce(G,team,a){
  if(team===G.atk||G.dockRolled===G.turn)return;
  G.dockRolled=G.turn;
  const rolls=[];
- for(const s of G.ships)if(orbitInstallation(s)&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
+ for(const s of G.ships)if(losesOrbit(s)&&s.team===team&&!s.dead&&!s.off&&s.crit.orbit48){
   const planets=G.dockPlanet?[G.dockPlanet]:a.planets||[];
   const range=p=>Math.hypot(s.x-(p.x??0),s.z-(p.z??0));
   const p=planets.reduce((t,q)=>!t||range(q)<range(t)?q:t,null);
@@ -260,6 +263,10 @@ async function reinforce(G,team,a){
  for(const u of G.units)if(u.reserve&&u.dockRole==='reserve'){
   const n=need(u),v=a.arrival426?await a.arrival426([u],n,team):a.d6();
   if(v<n){u.dockFails=(u.dockFails||0)+1;rolls.push(`${u.name} ${v}/${n}+`);continue;}
+  if(a.edgeReserve23&&!a.isAI(team)){
+   if(await a.edgeReserve23(u)){rolls.push(`${u.name} ${v} joins`);continue}
+   rolls.push(`${u.name}: edge blocked`);u.dockFails=(u.dockFails||0)+1;continue
+  }
   const L=position(G,a,u,0);
   if(!L){rolls.push(`${u.name}: edge blocked`);u.dockFails=(u.dockFails||0)+1;continue;}
   a.placeUnit(u,L);u.reserve=false;rolls.push(`${u.name} ${v} joins`);

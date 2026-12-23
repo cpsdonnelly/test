@@ -7,8 +7,9 @@
  "code": "10236",
  "title": "The Battle of Numitor",
  "id": "m12-numitor",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 101,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/m12-numitor.md",
  "source": "BFG Magazine 12 · Magazine 12, printed p.12-17 (PDF p.14-19)",
@@ -62,5 +63,11 @@
  "objectives": [],
  "family": "102",
  "manual": true,
- "baseVP": "standard"
+ "baseVP": "standard",
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Printed fleets and arrival map. Unprinted Leadership is rolled, hulls keep their XR price, and re-rolls are pooled under the senior commander."
+ }
 }

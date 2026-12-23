@@ -69,9 +69,9 @@ export function resultAt(rows,end=rows.length){
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 function save(p,data){fs.writeFileSync(p+'.tmp',JSON.stringify(data)+'\n');fs.renameSync(p+'.tmp',p)}
 export function stagePlan(stage,gate,prior,minGames){
- if(stage==='masked')return {eligible:new Set()}
- if(gate?.version!==version||gate?.games!==110000||!gate.reference||!gate.masked||!gate.tail||gate.reviewed!==true)throw Error('review matched 110k comparison before stages')
- if(stage==='base')return {eligible:new Set()}
+ // The shared weights come first and need no earlier run. Later stages freeze a reviewed parent.
+ if(stage==='masked'||stage==='base')return {eligible:new Set()}
+ if(gate?.version!==version||gate.reviewed!==true)throw Error('review the previous stage first')
  const need=stage==='family'?'base':stage==='seat'?'family':null
  if(!need||prior?.version!==version||prior.stage!==need||prior.steps<1||prior.gamesTotal<100000||!prior.weights||!prior.coverage||gate.confirmed?.[need]!==prior.id||!prior.id)throw Error('confirm previous stage settlement and paired wins before freeze')
  const eligible=new Set()
@@ -82,10 +82,15 @@ export function stagePlan(stage,gate,prior,minGames){
  }
  return {eligible,prior}
 }
-export async function tune({steps,pairs,ledger,params,seed,fixtures,versus,fit,stat,gothic,mega,config,digest}){
+/* Scenario for one fixture. Missions with a goal beyond sinking ships hold `weight` tickets each. */
+export function drawScenario(seed,key,list,goals,weight){
+ const tickets=list.flatMap(s=>Array(goals.has(s)?weight:1).fill(s))
+ return tickets[Math.floor(seed('scen/'+key)()*tickets.length)]
+}
+export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,versus,fit,stat,gothic,mega,config,digest}){
  const e=process.env,stage=e.PILOT_STAGE||'masked'
  if(!Number.isSafeInteger(steps)||steps<1||!Number.isSafeInteger(pairs)||pairs<1||!ledger)throw Error('tune <steps> <pairs> <new ledger>')
- if(e.FROM||e.OPPW||e.BUILD==='1'||e.SEARCH)throw Error('use a separate pilot ledger, no build/search/legacy warm start')
+ if(e.FROM||e.OPPW&&!start||e.BUILD==='1'||e.SEARCH)throw Error('use a separate pilot ledger, no build/search/legacy warm start')
  if(mega&&(!e.SNAP||e.VARIED!=='1'||fixtures('count',pairs).length!==500||steps>1000))throw Error('production needs SNAP, VARIED, 500 pairs per sign, <=1000 updates')
  const {prior,eligible}=stagePlan(stage,e.PILOT_GATE&&read(e.PILOT_GATE),e.PILOT_PARENT&&read(e.PILOT_PARENT),Number(e.PILOT_MIN_GAMES))
  const layout=digest(JSON.stringify({config,params,pairs,mega,stage,prior:prior?.id,eligible:[...eligible],version}))
@@ -103,11 +108,12 @@ export async function tune({steps,pairs,ledger,params,seed,fixtures,versus,fit,s
   caps.push(r.skipped.length);last=r;games=r.gamesTotal;tail.add(r.weights);count(r.seatGames)
  })
  if(!last&&['.opp','.checks','.result'].some(x=>fs.existsSync(ledger+x)))throw Error('orphan run sidecars')
- const can=params.map(p=>allowed(p.k,stage,eligible)),frozen={}
+ const can=params.map(p=>allowed(p.k,stage,eligible)),frozen={...start}
  if(!can.some(Boolean))throw Error('stage has no active parameters')
  if(prior&&params.some(p=>!Number.isFinite(prior.weights[p.k])))throw Error('parent weight schema differs')
- let u=last?.u??params.map(p=>(prior?.weights[p.k]??p.v0)/p.scale)
- const val=v=>Object.fromEntries(params.map(({k,scale,lo,hi},i)=>[k,!can[i]&&prior?prior.weights[k]:+Math.min(hi,Math.max(lo,v[i]*scale)).toFixed(4)]))
+ const from=prior?.weights??start??{}
+ let u=last?.u??params.map(p=>(from[p.k]??p.v0)/p.scale)
+ const val=v=>Object.fromEntries(params.map(({k,scale,lo,hi},i)=>[k,!can[i]&&k in from?from[k]:+Math.min(hi,Math.max(lo,v[i]*scale)).toFixed(4)]))
  if(!last)save(ledger+'.opp',frozen)
  async function report(){
   const weights=tail.mean(),info={version,stage,steps:tail.n,tailSteps:tail.q.length,gamesTotal:games,layout,coverage,weights}
@@ -126,7 +132,7 @@ export async function tune({steps,pairs,ledger,params,seed,fixtures,versus,fit,s
   // Exactly the reference draw namespace for the matched trial. Both signs
   // receive identical seeds, sides, limits, opponent schedule and fixtures.
   if(mega)console.log('STEP',k+1,'of',steps,stage,'epoch',config.epoch,config.scenarios.length,'scenarios',params.length,'weights',new Date().toISOString())
-  const fx=fixtures((stage==='masked'?'sharp2m4545-':'stage-'+stage+'-')+k,pairs)
+  const fx=fixtures((stage==='masked'?'sharp2m4545-':'stage-'+stage+'-')+k,pairs).map(f=>draw?{...f,only:draw(f.key)}:f)
   const probe=sign=>val(u.map((x,i)=>can[i]?x+sign*c*d[i]:x))
   const plus=await versus(probe(1),fx,frozen),minus=await versus(probe(-1),fx,frozen)
   const {active,seats,samples,skipped}=collect(plus,minus,fx)
@@ -135,7 +141,7 @@ export async function tune({steps,pairs,ledger,params,seed,fixtures,versus,fit,s
   u=advance(params,u,can,active,d,a*(fp-fm)/(2*c))
   if(!u.every(Number.isFinite))throw Error('nonfinite pilot update')
   const n=4*fx.length;games+=n;count(seats)
-  const row={pilot:version,layout,config,stage,...(k===0?{initial:prior?.weights??Object.fromEntries(params.map(p=>[p.k,p.v0]))}:{}),k,k0:0,games:n,gamesTotal:games,trainingGames:games,scenarios:config.scenarios,winWeight:config.win,weights:val(u),u,fPlus:100*fp,fMinus:100*fm,diffSE:samples.length>1?100*diff.se:null,scores:[plus,minus].map(xs=>stat(samples.map(i=>xs[i].score)).m),matched:samples.length,skipped,seatGames:seats,observed:[...active].sort(),paired:digest(JSON.stringify(samples.map(i=>plus[i].played)))}
+  const row={pilot:version,layout,config,stage,...(k===0?{initial:Object.fromEntries(params.map(p=>[p.k,from[p.k]??p.v0]))}:{}),k,k0:0,games:n,gamesTotal:games,trainingGames:games,scenarios:config.scenarios,winWeight:config.win,weights:val(u),u,fPlus:100*fp,fMinus:100*fm,diffSE:samples.length>1?100*diff.se:null,scores:[plus,minus].map(xs=>stat(samples.map(i=>xs[i].score)).m),matched:samples.length,skipped,seatGames:seats,observed:[...active].sort(),paired:digest(JSON.stringify(samples.map(i=>plus[i].played)))}
   fs.appendFileSync(ledger,JSON.stringify(row)+'\n');last=row;caps.push(skipped.length);tail.add(row.weights);await report()
   console.log(JSON.stringify({k,games,matched:row.matched,skipped:skipped.length,observed:active.size,tail:tail.q.length}))
  }

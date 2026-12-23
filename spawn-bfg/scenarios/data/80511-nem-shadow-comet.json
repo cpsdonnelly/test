@@ -1,68 +1,75 @@
 {
- "info": {
-  "source": "Book of Nemesis, Gehenna Special Scenario, PDF page 44 (printed page 42)",
-  "end": "6 turns.",
-  "victory": "The Attacker must make a successful boarding action on the Orbital Command Center, and disengage at least one of his ships (it is assumed that captured data is sent to all remaining ships on the table)."
- },
- "code": "80511",
- "title": "Shadow of the Comet",
- "id": "nem-shadow-comet",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
- "sheet": 167,
- "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-shadow-comet.md",
- "source": "Book of Nemesis · printed p.42 (PDF p.44)",
- "table": [
-  180,
-  120
- ],
- "map": [
-  "p 15 60 World",
-  "o 35 35 Moon",
-  "o 35 85 Moon",
-  "h 35 85 80 85",
-  "v 80 0 120 Comet"
- ],
- "illustrationOnly": true,
- "stated": [
-  10.0,
-  45.0
- ],
- "diagram": [
-  {
-   "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-shadow-comet.png",
-   "state": "one label",
-   "cm": [
+  "info": {
+    "source": "Book of Nemesis, Gehenna Special Scenario, PDF page 44 (printed page 42)",
+    "end": "6 turns.",
+    "victory": "The Attacker must make a successful boarding action on the Orbital Command Center, and disengage at least one of his ships (it is assumed that captured data is sent to all remaining ships on the table)."
+  },
+  "code": "80511",
+  "title": "Shadow of the Comet",
+  "id": "nem-shadow-comet",
+  "approved": true,
+  "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+  "reviewOnly": false,
+  "sheet": 167,
+  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/nemesis_starblade/nem-shadow-comet.md",
+  "source": "Book of Nemesis · printed p.42 (PDF p.44)",
+  "table": [
+    180,
+    120
+  ],
+  "map": [
+    "p 15 60 World",
+    "o 35 35 Moon",
+    "o 35 85 Moon",
+    "h 35 85 80 85",
+    "v 80 0 120 Comet"
+  ],
+  "illustrationOnly": true,
+  "stated": [
+    10.0,
     45.0
-   ]
+  ],
+  "diagram": [
+    {
+      "archive": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/redrawn/R4/nem-shadow-comet.png",
+      "state": "one label",
+      "cm": [
+        45.0
+      ]
+    }
+  ],
+  "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
+  "sourceRules": {
+    "Forces": "- Attacker: 500 points.\n- Defender: 500 points, plus in high orbit around the second moon: 1 Orbital Command Center, 2 Orbital Weapon Platforms, 1 Orbital Flak Platform, 2 Orbital Torpedo Launchers.",
+    "Battlezone and set-up": "- A large planet and its two moons on one table edge. The comet's path is 45cm from the second moon and starts from a random table edge.\n- Standard deployment rules, but on 4+ the Attacker deploys a Defender ship or squadron.\n- Diagram (PDF 44 recheck): planet at left with two moons. The 45cm arrow runs horizontally from the lower moon to the vertical comet path. Attacker caption below. This does not choose the random start edge.",
+    "First turn": "The Attacker has the first turn.",
+    "Special rules": "- Comet cover: while all attacking ships are within 10cm of the comet and have not opened fire (including ordnance, H&R, etc) and have not been placed on special orders, they cannot be attacked.\n- Detection: rolled at the beginning of each of the Defender's turns; detected on a 6 on a D6, +1 if any defending ship is within 10cm of any attacking ship.\n- Until detected, the Defenders are on patrol: roll a D6 in the movement phase for each Defender ship/squadron; on 4+ the Attacker may move it.",
+    "Game length and end": "6 turns.",
+    "Victory conditions": "The Attacker must make a successful boarding action on the Orbital Command Center and disengage at least one of his ships.",
+    "Diagram": "- Image: diagrams/nem-shadow-comet.png (PDF page 44, landscape page; printed page 42).\n- Orientation: as printed, the planet side is the left edge and the Attacker's area is the bottom edge. The picture is roughly square. No table size printed.\n- A black square (the table area) with a large planet partly visible outside its left edge, and two small round bodies (the moons) inside the left part, one above the other (about 40% and 60% down). The planet and moons are not labelled.\n- \"DEFENDER'S DEPLOYMENT AREA\" in capitals, upper left of the square, near the moons.\n- A white dashed vertical line at about 65% across, full height, labelled \"Comet path\" at the top right of it.\n- A horizontal double-headed arrow from the lower moon to the dashed line, labelled \"45 cm\". It is horizontal, so the 45cm is measured sideways from the second moon.\n- \"ATTACKER'S DEPLOYMENT AREA (10 cm to comet)\" along the bottom edge, below the square, with a small lighter patch under the comet path.\n- No other callouts, legend or caption.",
+    "Unclear text": "- The superseded set-up note described the 45cm dimension as vertical; in the picture it is horizontal, with the comet path running vertically.\n- Which moon the arrow starts from: it starts at the lower of the two moons (read as the second moon).\n\n- How the comet moves (speed, direction, whether it is a terrain piece or a ship) is not given; only \"the path of the comet, which starts from a random table edge\".\n- Whether the comet's path passes the point 45cm from the second moon (reading: the path runs at 45cm distance from the moon).\n- What happens to the \"cannot be attacked\" protection once any attacking ship leaves the 10cm range (text says \"while all attacking ships are within 10cm\", reading: all must remain within).\n- What \"detected\" changes (reading: the patrol roll and the cover both end).\n- Whether the Attacker wins if the boarding succeeds but no ship disengages by turn 6; the victory text implies a loss."
+  },
+  "roster": "any",
+  "rulebook": "XR",
+  "rulings": [
+    "Claude ruling R-1",
+    "Claude ruling R-2",
+    "Claude ruling R-3",
+    "Claude ruling R-4",
+    "Claude ruling R-5",
+    "Claude ruling R-6"
+  ],
+  "code_rules": [
+    "folio619"
+  ],
+  "objectives": [],
+  "family": "805",
+  "manual": true,
+  "turns": 6,
+  "publicCheck": {
+    "solo": true,
+    "checked": "2026-12-23",
+    "settled": 0,
+    "reading": "Built 23 Dec: 500 points each. The comet moves 10 cm a turn, from BFG Magazine 17, because this page gives no speed. Detection ends both the patrols and the comet's cover. The planet, moons and comet path follow the printed map; no other phenomena."
   }
- ],
- "notes": "Illustrated offsets only. Archive by cpsdonnelly/BFG. Use written distances only. Do not infer any unlabelled coordinate or width from this image.",
- "sourceRules": {
-  "Forces": "- Attacker: 500 points.\n- Defender: 500 points, plus in high orbit around the second moon: 1 Orbital Command Center, 2 Orbital Weapon Platforms, 1 Orbital Flak Platform, 2 Orbital Torpedo Launchers.",
-  "Battlezone and set-up": "- A large planet and its two moons on one table edge. The comet's path is 45cm from the second moon and starts from a random table edge.\n- Standard deployment rules, but on 4+ the Attacker deploys a Defender ship or squadron.\n- Diagram (PDF 44 recheck): planet at left with two moons. The 45cm arrow runs horizontally from the lower moon to the vertical comet path. Attacker caption below. This does not choose the random start edge.",
-  "First turn": "The Attacker has the first turn.",
-  "Special rules": "- Comet cover: while all attacking ships are within 10cm of the comet and have not opened fire (including ordnance, H&R, etc) and have not been placed on special orders, they cannot be attacked.\n- Detection: rolled at the beginning of each of the Defender's turns; detected on a 6 on a D6, +1 if any defending ship is within 10cm of any attacking ship.\n- Until detected, the Defenders are on patrol: roll a D6 in the movement phase for each Defender ship/squadron; on 4+ the Attacker may move it.",
-  "Game length and end": "6 turns.",
-  "Victory conditions": "The Attacker must make a successful boarding action on the Orbital Command Center and disengage at least one of his ships.",
-  "Diagram": "- Image: diagrams/nem-shadow-comet.png (PDF page 44, landscape page; printed page 42).\n- Orientation: as printed, the planet side is the left edge and the Attacker's area is the bottom edge. The picture is roughly square. No table size printed.\n- A black square (the table area) with a large planet partly visible outside its left edge, and two small round bodies (the moons) inside the left part, one above the other (about 40% and 60% down). The planet and moons are not labelled.\n- \"DEFENDER'S DEPLOYMENT AREA\" in capitals, upper left of the square, near the moons.\n- A white dashed vertical line at about 65% across, full height, labelled \"Comet path\" at the top right of it.\n- A horizontal double-headed arrow from the lower moon to the dashed line, labelled \"45 cm\". It is horizontal, so the 45cm is measured sideways from the second moon.\n- \"ATTACKER'S DEPLOYMENT AREA (10 cm to comet)\" along the bottom edge, below the square, with a small lighter patch under the comet path.\n- No other callouts, legend or caption.",
-  "Unclear text": "- The superseded set-up note described the 45cm dimension as vertical; in the picture it is horizontal, with the comet path running vertically.\n- Which moon the arrow starts from: it starts at the lower of the two moons (read as the second moon).\n\n- How the comet moves (speed, direction, whether it is a terrain piece or a ship) is not given; only \"the path of the comet, which starts from a random table edge\".\n- Whether the comet's path passes the point 45cm from the second moon (reading: the path runs at 45cm distance from the moon).\n- What happens to the \"cannot be attacked\" protection once any attacking ship leaves the 10cm range (text says \"while all attacking ships are within 10cm\", reading: all must remain within).\n- What \"detected\" changes (reading: the patrol roll and the cover both end).\n- Whether the Attacker wins if the boarding succeeds but no ship disengages by turn 6; the victory text implies a loss."
- },
- "roster": "any",
- "rulebook": "XR",
- "rulings": [
-  "Claude ruling R-1",
-  "Claude ruling R-2",
-  "Claude ruling R-3",
-  "Claude ruling R-4",
-  "Claude ruling R-5",
-  "Claude ruling R-6"
- ],
- "code_rules": [
-  "folio619"
- ],
- "objectives": [],
- "family": "805",
- "manual": true,
- "turns": 6
 }

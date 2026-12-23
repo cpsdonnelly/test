@@ -1,0 +1,250 @@
+TUNED 400k / replay index — 62 selected defeats vs Normal.
+One paired rerun per side, chosen for contrast. Not a new performance test. Numbers index the full report.
+
+CASE 01  |  TUNED DEFENDER — Navigate The Storm [navigate]
+Tuned 0W / 0D / 12L (0.0% wins)   |   Normal same seat: 1/0/11 W/D/L
+The fleet cleared its recorded intact threshold (440 against 248); the cargo tally was only 3 against 5. Normal got 5. Start with transport timing and loss locations, not a bigger general exit reward.
+
+CASE 02  |  TUNED ATTACKER — Destroy The Docks [docks]
+Tuned 0W / 0D / 12L (0.0% wins)   |   Normal same seat: 0/0/12 W/D/L
+Relief destruction reached 360 against 188, so the reserve quota was not the missing part in this game. One station and two inner installations still stood. Test assignment to the remaining installations first.
+
+CASE 03  |  TUNED ATTACKER — Line Breaker [breaker]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+Only one of five platforms was destroyed and the crossing was absent; Normal cleared all five and crossed. Look for the first lost platform attack opportunity before examining late steering.
+
+CASE 04  |  TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+Only 200 of 750 escaped. Normal also failed at 335. A tiny adjustment around the threshold is not enough evidence here; reconstruct reachability at the first wave.
+
+CASE 05  |  TUNED ATTACKER — Cadian Line [fan30202]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+Both runs delivered four of twelve. Two more successful crossings were needed for half. Eight attackers were dead in the Tuned final roster; this is not simply eight healthy ships waiting near an exit.
+
+CASE 06  |  TUNED DEFENDER — The Gauntlet [fan40002]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+Zero transports escaped, none were reported lost and all ten opposing ship records were dead. Test the timing of elimination versus transport credit first. This is not evidence that the enemy shot the cargo down.
+
+CASE 07  |  TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+Both attacking hulls were dead and the summary says no landing. Normal reached a leadership check. A bad final landing roll alone cannot explain this selected defeat.
+
+CASE 08  |  TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+The attacker’s total of 11 included eight for holding the field. Without that component the displayed arithmetic gives three. Loss of field control is more informative here than just counting approach passes.
+
+CASE 09  |  TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+Only 265 reached, below even the intermediate value. All six opposing hull entries were dead at settlement. Killing the enemy did not substitute for delivery.
+
+CASE 10  |  TUNED ATTACKER — Diversions [fan90004]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/2/8 W/D/L
+All three attackers survived; the only opposing hull was off and flagged disengaged, not dead. Inspect the last contact opportunity rather than a theory that Crowe shot the prize to pieces.
+
+CASE 11  |  TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/1/9 W/D/L
+The sole Solblade died and the Hive still had ten hull. Normal also failed, by contact loss. Test whether contact was available before interpreting a failed boarding roll.
+
+CASE 12  |  TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 1/2/7 W/D/L
+All three attacking ships died while the opposing Despoiler had thirteen hull. This particular battle was not a mutual flagship kill. Review exposure on approach.
+
+CASE 13  |  TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+Two of four daemonships were killed and all six attackers died. This is not a narrow fourth-kill miss. Check target availability and cost of the first two kills.
+
+CASE 14  |  TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+Tuned 0W / 0D / 10L (0.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+Twenty-five rocks got through, far above the draw band. Normal allowed thirty. A single missed last shot cannot explain either result; inspect coverage and the volume of rocks generated.
+
+CASE 15  |  TUNED DEFENDER — Pelucidar [pelu]
+Tuned 0W / 0D / 3L (0.0% wins)   |   Normal same seat: 0/0/3 W/D/L
+The Navy lead was 701 against a required 2,000. Normal reached 645. Verify whether the force and replacement schedule offers enough attainable margin before testing a late withdrawal preference.
+
+CASE 16  |  TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+Tuned 1W / 0D / 19L (5.0% wins)   |   Normal same seat: 0/0/20 W/D/L
+Adelphia was destroyed in both runs. The station survival condition failed, regardless of ordinary score. Compare enemy station shot opportunities before assuming all escort positioning was wrong.
+
+CASE 17  |  TUNED ATTACKER — Craftworld Assault [iyanden]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+The selected loss had zero direct assault points and one for holding the field. Normal got two direct and four for control. Study both entry and preservation; the final adjustment alone is not enough.
+
+CASE 18  |  TUNED ATTACKER — Warp Storm [storm]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+The storm summary shows zero return tests. An unlucky return roll cannot have caused this loss. The 460:515 score and fourteen dead attacker records point to the preceding exchange.
+
+CASE 19  |  TUNED DEFENDER — The Longest Travel [fan30003]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+The selected defender was eliminated. The roster includes Necron hulls rather than the expected Eldar force. The 850:20 settlement does not demonstrate failure to catch the named Tau transport.
+
+CASE 20  |  TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+No jump was credited. A 50-point Iconoclast bonus appears in a 50:35 score. Test escort exposure and bonus attribution before changing jump navigation.
+
+CASE 21  |  TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+Eight defender entries escaped but none of the three cargo ships did. Normal saved two. This separates general route availability from the actual cargo protection problem.
+
+CASE 22  |  TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+Five of six opposing hull records were dead, yet 17 of 18 intelligence units returned. Normal allowed zero. Prioritize transfer, return timing and the last courier over total kills.
+
+CASE 23  |  TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+Tuned 1W / 0D / 9L (10.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+No jump was credited in either game. The Iconoclast premium was 50 versus 25 while opposing points were otherwise displayed as 35 in both. Reconcile this premium before blaming a capture.
+
+CASE 24  |  TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+Tuned 1W / 0D / 8L (11.1% wins)   |   Normal same seat: 1/0/8 W/D/L
+The displayed carrier bonus gap was 79 against a total gap of 340. Equalizing just that bonus cannot reverse the displayed result. Check ordinary fleet losses too.
+
+CASE 25  |  TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+Tuned 3W / 0D / 17L (15.0% wins)   |   Normal same seat: 2/0/18 W/D/L
+Thirteen of seventeen returned even though five of six opposing records were dead. Normal allowed eleven. The common leak warrants a shared defensive-policy test, not a claim about a printed independent victory condition.
+
+CASE 26  |  TUNED ATTACKER — Daemon Blockade [daemon131]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+The game settled on turn counter one with all nine attacker records disengaged, none escaped and no mine credit. Test starting direction and off-board classification before late mine tactics.
+
+CASE 27  |  TUNED DEFENDER — Alien Intervention [alien135]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+Fourteen of sixteen defender records died. The control turned a large defeat into a win. Reconstruct whether the losses came before or after allied entry; final VP alone cannot tell.
+
+CASE 28  |  TUNED ATTACKER — Macharia’s End [mach]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+The Planet Killer reached seven hull from fourteen. No charge increment appeared. Recorded charge-window entries showed neither spent nor broken. Temporarily deprioritize the reload theory in this fixture and inspect geometry and incoming fire first.
+
+CASE 29  |  TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+Tuned 2W / 4D / 4L (20.0% wins)   |   Normal same seat: 0/1/9 W/D/L
+All eight Orks died; Thebes survived. Withdrawal-driven draws are a separate question. This selected loss reached the defender-eliminated branch.
+
+CASE 30  |  TUNED ATTACKER — Unknown Weapons [fan30026]
+Tuned 2W / 4D / 4L (20.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+All nine attackers died and no defender was marked dead. Start before the kill: this example is not a failure to withdraw an already credited killer.
+
+CASE 31  |  TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+The score was 271:270, with zero of twelve escaped and four lost. Even one additional legal exit would matter at that margin, but verify whether a crossing was reachable before inferring a route error.
+
+CASE 32  |  TUNED ATTACKER — Convoy [fan40006]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 5/0/5 W/D/L
+The second escape happened: two through versus one in the winning control. Compare the coverage of the route taken by that extra transport.
+
+CASE 33  |  TUNED DEFENDER — The Engagement at Norduun [fan40116]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 4/0/6 W/D/L
+The display gives 391:320 ordinary points. Do not equate this with having run the printed Imperial threshold table. Check actual role and the grand cruiser first.
+
+CASE 34  |  TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+Chaos reached seven to the Marines’ ten. The control reached ten while the Marines got six. Check exactly when entries diverge; the defender is able to score.
+
+CASE 35  |  TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+Tuned 2W / 5D / 3L (20.0% wins)   |   Normal same seat: 4/1/5 W/D/L
+Neither side had a code in the displayed final count. The winning control also showed zero codes. All 28 attacking records were dead in the selected loss. Check survival before assuming better hacking alone would solve it.
+
+CASE 36  |  TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+Tuned 2W / 2D / 6L (20.0% wins)   |   Normal same seat: 5/0/5 W/D/L
+The banner says Draw at 9:10 BP while the archived seat result is a loss. Neither got a Bismark bonus. Audit the grade-versus-winner mapping before attributing the outcome to flagship loss.
+
+CASE 37  |  TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+Tuned 2W / 0D / 8L (20.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+Fifteen of 22 attacker records died against seven of 13. Normal reversed the points outcome. Compare the value and timing of the first losses rather than inferring a compulsory boarding objective.
+
+CASE 38  |  TUNED ATTACKER — Planetary Assault [assault]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+Zero direct assault points, two from attacker VP, minus one from defender VP and two from control gave three. Positive margin did not purchase enough landings.
+
+CASE 39  |  TUNED DEFENDER — Parol’s Bait [parol132]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+The 265 trap award exceeded the 252 final gap. Subtracting it arithmetically reverses the lead, but the winning control paid the same award. Audit the return on that spend rather than assuming it is fatal by itself.
+
+CASE 40  |  TUNED ATTACKER — Space Assault [spaceport]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+The station held for a defender bonus; Normal destroyed it. A 500-point reversal alone would not close this 604-point gap. The rest of the exchange also mattered.
+
+CASE 41  |  TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+Tuned 3W / 4D / 3L (30.0% wins)   |   Normal same seat: 3/4/3 W/D/L
+The opponent took 650 orbital points versus zero. The defender had sixteen dead records out of nineteen. Check whether a viable scoring force survived before assessing late objective selection.
+
+CASE 42  |  TUNED DEFENDER — Death and Glory! [fan10069]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+Both ran under the Navy leadership penalty; the paired result reversed. A fixed handicap may contribute to difficulty, but cannot alone explain the difference between the two decision paths.
+
+CASE 43  |  TUNED ATTACKER — A2 The Road to Hell [fan10141]
+Tuned 3W / 2D / 5L (30.0% wins)   |   Normal same seat: 6/1/3 W/D/L
+The attacker had 80 rift-control points while the opponent had none, yet lost the broader BP contest. Check opportunity cost, not just willingness to approach the rift.
+
+CASE 44  |  TUNED ATTACKER — Deadline (BFG half) [fan10416]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+Both summaries show 3/3 generators. The fleet score still went against the attacker. Generator count alone cannot separate victory from failure here.
+
+CASE 45  |  TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+Both summaries say Destiny crippled. The points winner changes. Treat the text as a scenario/status label until verified, not proof that a Destiny objective decided either result.
+
+CASE 46  |  TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 4/0/6 W/D/L
+The replay displays 552:289 VP, not a docking event. Check the flagship, legal orbit declaration and verdict before assigning blame for poor station keeping.
+
+CASE 47  |  TUNED DEFENDER — The Bait [fan20201]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+The replay reports 243:205. The defender lost by 38 points and had seven dead records. This is not a record of a lone bait stranded before relief. Verify that the scenario produces that sequence at all.
+
+CASE 48  |  TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 1/2/7 W/D/L
+Four defender records escaped and six died. This was not total failure to find the exit. Compare which values were saved and how much earlier a larger ship could have turned.
+
+CASE 49  |  TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 0/0/10 W/D/L
+All six transports were lost. Normal saved only one. Mixed-capacity rounding cannot explain the complete absence of successful deliveries here.
+
+CASE 50  |  TUNED DEFENDER — Execution Hour [fan40126]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 4/0/6 W/D/L
+The selected roster shows Necron and Dark Eldar classes, not a Planet Killer. The plain 510:286 score is not evidence about evacuating Belatis.
+
+CASE 51  |  TUNED DEFENDER — Commerce Raiders [fan40202]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+No defender was marked escaped; five defender records died. Compare actual freighter identity with the printed corridor before treating that as a failed cargo run.
+
+CASE 52  |  TUNED DEFENDER — Defensive Ring [fan50116]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 5/0/5 W/D/L
+No fixed central station is apparent among the recorded ship classes. Check whether it exists outside that array and whether its life affects the verdict. A 150:132 score alone cannot certify that objective.
+
+CASE 53  |  TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 1/0/9 W/D/L
+The attacker had one hull, destroyed on turn counter one. No craft were credited ashore. Normal delivered two and passed. Test the pre-launch window, not just the die after delivery.
+
+CASE 54  |  TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 7/0/3 W/D/L
+The summary explicitly names Distress call. The first study should compare its relief and target decisions. A patrol scan or planetary landing experiment would not reproduce this fixture.
+
+CASE 55  |  TUNED ATTACKER — Line of Gehenna [fan60501]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 5/0/5 W/D/L
+The roster shows conventional ships including a Custodian and Rogue Trader hulls. No Chaos Space Hulk appears. Establish the intended game before testing any of its steering hypotheses.
+
+CASE 56  |  TUNED DEFENDER — Hunter, Prey [fan70106]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+Fifteen of sixteen defender records were dead. A withdrawal-only correction cannot by itself explain that destruction. Verify reveal and contact timing before studying the final orbit award.
+
+CASE 57  |  TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 4/0/6 W/D/L
+No attacker was marked dead but two of three were disengaged. The 319:352 score has no six-field completion count. Check the objective ledger rather than assuming the last field was missed.
+
+CASE 58  |  TUNED DEFENDER — Rath's Last Stand [fan80031]
+Tuned 3W / 3D / 4L (30.0% wins)   |   Normal same seat: 2/4/4 W/D/L
+Twenty-one of 31 attacker records were not dead. This selected loss is not a single survivor slipping the net. Test the force matchup and the ability to close on several targets.
+
+CASE 59  |  TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 7/0/3 W/D/L
+Capture occurred on turn three; the holder escaped on six hull. In the control capture occurred on turn four and the holder died. There was a post-capture opportunity in at least one trajectory.
+
+CASE 60  |  TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 3/0/7 W/D/L
+Both rosters show conventional ship classes; no paired objective hulks are apparent. A fighter allocation diagnosis depends on establishing those targets first.
+
+CASE 61  |  TUNED ATTACKER — The Shattered Gate [fan90165]
+Tuned 3W / 0D / 7L (30.0% wins)   |   Normal same seat: 2/0/8 W/D/L
+The final counter reads ten rather than the printed six. The attacker had twelve dead records and one disengagement. Audit the clock and gate before claiming the attacker mispriced control.
+
+CASE 62  |  TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+Tuned 3W / 0D / 6L (33.3% wins)   |   Normal same seat: 0/0/9 W/D/L
+All three attacker records were disengaged and none dead. All six transports were still uncredited as escaped or lost. Inspect voluntary versus forced departures before prioritizing freighter targeting.

@@ -1,5 +1,1 @@
-import {forge2534} from './scrap2534.js'
-import {material} from 'lib/mesh'
-export {attributes} from 'lib/mesh'
-export const schema='bool',local=true,detailRange=[.25,1],shader=material()
-export function mesh(m,lod){forge2534(m,lod,'dethdeala')}
+export const schema='bool',local=true,model='cdn/value.7f99d640d4da20aec1666bcfa1a8a1149e0e25e8e76cc691978b757367b3e625.glb'

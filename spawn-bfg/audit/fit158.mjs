@@ -1,14 +1,15 @@
+import {marine127,secondment} from '../musterRules.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 const root=pathToFileURL(process.cwd()+'/').href
 Object.assign(globalThis,{canvas:{width:1280,height:720},on(){},spawn:t=>t,having:()=>[],destroy(){},opened:()=>false,scenery(){},capture(){},project(){},me:{name:'bench'},bfgBench:{}})
 const src=fs.readFileSync('game.js','utf8').replace(/^import .*?(?:lib\/sound|online.js|chronicle.js|board.js).*$/gm,'').replaceAll(/from (['"])\.\//g,`from $1${root}`)
-const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src.replace('const ask =','const ask=async q=>globalThis.answerTest?globalThis.answerTest(q):true,unusedQuestion=')+`\nexport {kindOf,POINTS,UPS,kustom,upWhy,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
+const dir=fs.mkdtempSync('/tmp/reg-');fs.writeFileSync(dir+'/game.mjs',src.replace('const ask =','const ask=async q=>globalThis.answerTest?globalThis.answerTest(q):true,unusedQuestion=')+`\nexport {commandMenu,kindOf,POINTS,UPS,kustom,upWhy,records,perks111,promote111,rerollOK,reservePool,fleetOf,musterUnit,fitProfile,applyUps,CLASSES,disengageTests,turnKey,boss51,priorityOK,stormReturn921,through921,orkGear921,newGame,G,service54,cmdLd,checkLd111,test111,disengageLd,crippled,vp,buildWhy,buildPts,defaultBuild,SCENS,fixAdm,LISTS,isEsc,LIMIT_,maxTurns};export function setup(g){G=g}`)
 const a=await import(dir+'/game.mjs');fs.rmSync(dir,{recursive:true});a.newGame();let g=a.G;Object.assign(g,{scen:'fleet',turn:1,first:0,phase:'end',auto:true,terrain:[],waves:[],salvos:[],units:[],ships:[],blasts:[],cmd:[null,null]})
 g.auto=false
 const source=fs.readFileSync('online.js','utf8'),mine=await import('../mineFits.js');const {options,roster,pools,encode,unpack,inspect}=Function('allowed46','fee46','limit46',source.slice(source.indexOf('const options'),source.indexOf('let edit=null'))+';return {options,roster,pools,encode,unpack,inspect}')(mine.allowed46,mine.fee46,mine.limit46)
-const {kindOf,LISTS,POINTS}=a;const h={classes:a.CLASSES,points:POINTS,quota:B=>{const n={cls:{},cr:0,lc:0,bc:0,hc:0,gc:0,bb:0,esc:0};for(const u of B.units)for(const c of u.ships){n[kindOf(c)]++;n.cls[c]=(n.cls[c]||0)+1}return LISTS[B.list].rule(n,1000,B)}};let checked=0,legal=0
+const {kindOf,LISTS,POINTS}=a;const h={marine127,secondment:(b,m)=>secondment(b,m,c=>!!a.CLASSES[c].escort,()=>false),commandMenu:a.commandMenu,classes:a.CLASSES,points:POINTS,quota:B=>{const n={cls:{},cr:0,lc:0,bc:0,hc:0,gc:0,bb:0,esc:0};for(const u of B.units)for(const c of u.ships){n[kindOf(c)]++;n.cls[c]=(n.cls[c]||0)+1}return LISTS[B.list].rule(n,1000,B)}};let checked=0,legal=0
 for(let id=1;id<=options.length;id++){
 const base=roster(0,id);console.log(id,inspect(h,base));for(const rank of [0,1])for(let j=0;j<5;j++)for(const cls of pools[base.list])for(const up of [[],['mineSwap']]){
  const B=roster(0,id);B.rank=rank;B.units[j]={ships:[cls],up};checked++;if(inspect(h,B).error)continue;const fit=encode(B);const copy=unpack(h,{list:id,fit},1);assert(copy);assert.deepEqual(encode(copy),fit);assert.equal(inspect(h,copy).total,1000);legal++}}

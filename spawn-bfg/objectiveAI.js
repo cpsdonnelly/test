@@ -1,3 +1,4 @@
+import {besideComet,stayHidden} from './cometCover.js'
 import {outstanding,uncheckedHold} from './boardingPolicy.js'
 import {boardingGoal,supplyThreshold,searchHull} from './rules.js'
 import {beaconRules} from './rules.js'
@@ -17,6 +18,11 @@ export const sheetTactics={
  '10103':{aim:'stones'},
  '10141':{aim:'centralRoad',cards:true},
  '10146':{aim:'rift',cards:true},
+ '10151':{aim:'rift',visit:true},
+ '90036':{aim:'wrecks'},
+ '90113':{aim:'stabilise'},
+ '90051':{aim:'dataCores'},
+ '90141':{aim:'stones',visit:true},
  '10171':{aim:'cover'},
  '10241':{aim:'thebes'},
  '10276':{aim:'protectors'},
@@ -42,6 +48,10 @@ export const sheetTactics={
  '60002':{aim:'solar'},
  '60003':{aim:'solar'},
  '60016':{aim:'planetRing'},
+ '40206':{aim:'cargoDefence'},
+ '90401':{aim:'grapple'},
+ '80511':{aim:'comet'},
+ '80521':{aim:'palace'},
  '60202':{aim:'planetAssault'},
  '60203':{aim:'solar'},
  '60211':{aim:'airfields'},
@@ -142,6 +152,12 @@ export function makeObjectiveAI(board,api){
  function infiltrate(s,x,z,yaw=s.yaw){let threat=0;const plan=!s.seen1071&&mindOf(s.team)==='sharp';const r=range1071(s)+.25
   for(const t of board.current().ships)if(t.team!==s.team&&alive(t)&&!t.low){const d=segDist(s.x,s.z,x,z,t.x,t.z);threat=Math.max(threat,Math.max(0,r-d)*(s.seen1071?5:plan?48:16),plan?patrolRisk(t,x,z,r):0)}
   return 48*x-12*Math.sin(yaw)-threat-26*Math.max(0,Math.abs(z)-5.25)}
+ /* A bonus for ending the game inside the enemy's deployment zone: worth one ship, late on. */
+ function visitValue(s,z){
+  const g=board.current(),left=maxTurns()-g.turn,edge=s.team===ATK()?z:-z
+  if(left>2||s.fixed||s.low||!alive(s))return 0
+  return 45*Math.max(0,1-Math.max(0,3-edge)/(4*Math.max(.5,speedM(s))))
+ }
  function cardValue(s,x,z){
   const task=board.current().tasks750?.[s.team];if(!task||task.empty||s.fixed||s.low||!alive(s))return 0
   const own=t=>t.team===s.team,live=t=>alive(t)&&!t.disengaged&&!t.off
@@ -159,7 +175,7 @@ export function makeObjectiveAI(board,api){
  }
  const aims={
   fieldSalvage:salvageValue,platformCodes:platformValue,cargoCache:cacheValue,
-   rift:(s,x,z)=>-shipPts(s)*Math.max(0,1-(board.width()-board.current().side775*x)/(.6*(board.current().turn+1)))**2,centralRoad:(s,x,z)=>alive(s)&&!s.fixed&&!s.low&&!crippled(s)?shipPts(s)*proximity(s,x,z,0,0,2)*(board.current().turn>=maxTurns()?1:.35):0,orbit:orbitValue,transfer:packetValue,
+   rift:(s,x,z)=>!board.current().side775?0:-shipPts(s)*Math.max(0,1-(board.width()-board.current().side775*x)/(.6*(board.current().turn+1)))**2,centralRoad:(s,x,z)=>alive(s)&&!s.fixed&&!s.low&&!crippled(s)?shipPts(s)*proximity(s,x,z,0,0,2)*(board.current().turn>=maxTurns()?1:.35):0,orbit:orbitValue,transfer:packetValue,
    boarding:boardingValue,
  /* Planet Strike: a stationary attacker touching the planet adds its hits + capacity in bombardment points each turn; */
  /* 31 points wins */
@@ -167,6 +183,7 @@ export function makeObjectiveAI(board,api){
  /* Planetary Assault and Iyanden: an attacker that can land troops holds the orbit band; */
  /* legacy positional weight per landing: 2 for a transport, 1 for other capacity */
    patrol:(s,x,z)=>patrol1062()?scout1062(s,x,z):ground1062()||race1061()?s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,board.current().apl.x,board.current().apl.z,1.55):0,
+   palace:(s,x,z)=>s.team!==ATK()||s.low||s.escort||s.hp<=s.maxHp/2?0:winValue()*.6*ringValue(s,x,z,0,0,1.3),
    planetRing:(s,x,z)=>s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,0,0,1.55),
    planetAssault:assaultValue,hulkTow:(s,x,z)=>s===board.current().hulk1053?proximity(s,x,z,board.current().fort1053.x,board.current().fort1053.z,.5)*150:assaultValue(s,x,z),
    
@@ -200,37 +217,31 @@ export function makeObjectiveAI(board,api){
   const d=board.current().ships.find(q=>q.cls==='city496');
   return d?-200*Math.abs(Math.hypot(x-d.x,z-d.z)-s.base-d.base):0}
  aims.colony=(s,x,z)=>s===board.current().mantis895?-50*Math.hypot(x-board.current().nua895.x,z-board.current().nua895.z):s===board.current().nua895&&clear895()?-60*Math.hypot(x+6,z):0
- aims.runner=(s,x,z)=>s.runner882?-55*Math.hypot(x+8.75,z):board.current().soul882?90*proximity(s,x,z,board.current().soul882.x-1.5,board.current().soul882.z,1.5):0
- aims.arina=(s,x,z)=>s===board.current().arina877?0:(s.team===ATK()?30:90)*proximity(s,x,z,board.current().arina877.x,board.current().arina877.z,1.8)
+ aims.runner=(s,x,z)=>s.runner882?-55*Math.hypot(x+8.75,z):0
  aims.captive=(s,x,z)=>{
   const t=board.current().holder877||board.current().trader877;
   return s.captive877?180*Math.max(Math.abs(x)/9,Math.abs(z)/6):t?125*proximity(s,x,z,t.x,t.z,.7):0}
- aims.daemons=(s,x,z)=>Math.max(0,
-   ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)&&!q.spectral66).map(q=>(q.hp<q.maxHp?60:25)*proximity(s,x,z,q.x,q.z,1.5)))
- aims.pursuit=(s,x,z)=>s.team===ATK()?30*x-Math.abs(z)*3:Math.max(0,
-   ...board.current().ships.filter(q=>q.team===ATK()&&alive(q)).map(q=>75*proximity(s,x,z,q.x+1,q.z,1)))
- aims.flagship=(s,x,z)=>{
-  const target=board.current().ships.find(q=>q.flag873&&q.team!==s.team);
-  return target?70*proximity(s,x,z,target.x,target.z,2):0}
- aims.flagEscape=(s,x,z)=>s.flag871?-20*x:alive(board.current().arina871)?(s.team===ATK()?32:80)*proximity(s,x,z,board.current().arina871.x-1,board.current().arina871.z,1.2):0
- aims.spy=(s,x,z)=>s===board.current().arina868?s.spy868?100*Math.max(Math.abs(x)/9,Math.abs(z)/6):150*proximity(s,x,z,6,0,2):55*proximity(s,x,z,board.current().arina868.x,board.current().arina868.z,1.5)
- aims.destiny=(s,x,z)=>{
-  const d=board.current().ships.find(q=>q.name==='Destiny'&&alive(q));
-  if(!d)return 0;
-  if(s===d)return -48*Math.max(0,
-   ...board.current().ships.filter(q=>q.team===DEF()&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1.5)));
-  return (s.team===ATK()?28:45)*proximity(s,x,z,d.x,d.z,1)}
- aims.evade=(s,x,z)=>{
-  const foes=board.current().ships.filter(q=>q.team!==s.team&&alive(q));
-  return s.team===ATK()?-55*Math.max(0,...foes.map(q=>proximity(s,x,z,q.x,q.z,1.5))):Math.max(0,...foes.map(q=>(q.hp<q.maxHp?85:55)*proximity(s,x,z,q.x,q.z,1)))}
- aims.dragon=(s,x,z)=>s.team===ATK()?18*(x-s.x)-Math.abs(z)*2:Math.max(0,
-   ...board.current().ships.filter(q=>alive(q)&&q.team===ATK()).map(q=>(q.cls==='voidDragon4'?95:35)*proximity(s,x,z,q.x+1,q.z,1)))
- aims.flame=(s,x,z)=>{
-  const e=board.current().ships.find(t=>t.cls==='flame4'&&alive(t));
-  if(!e)return 0;
-  if(s===e)return -45*Math.max(0,
-   ...board.current().ships.filter(t=>t.team===DEF()&&alive(t)).map(t=>proximity(s,x,z,t.x,t.z,1)));
-  return (s.team===ATK()?30:38)*proximity(s,x,z,e.x,e.z,2)}
+ /* Ride beside the comet until the command centre is one move away, take it, then get clear of the enemy. */
+ aims.comet=(s,x,z,yaw=s.yaw)=>{
+  const g=board.current(),c=g.comet,hub=g.relayPost
+  if(!c||s.team!==ATK()||s.low)return 0
+  if(s.cometData)return 25*Math.min(6,...g.ships.filter(q=>q.team!==s.team&&alive(q)).map(q=>Math.hypot(q.x-x,q.z-z)))
+  if(!hub||!alive(hub))return 0
+  const reach=s.base+hub.base,gap=Math.hypot(x-hub.x,z-hub.z)
+  if(stayHidden(c,Math.hypot(c.x-hub.x,c.z-hub.z),speedM(s),maxTurns()-g.turn))return besideComet(c,x,z)?winValue():-200*Math.hypot(x-c.x,z-c.z)
+  // a ship too close and pointing past it cannot turn onto it next turn
+  const ahead=gap<=reach+.02?1:-(Math.sin(yaw)*(hub.x-x)+Math.cos(yaw)*(hub.z-z))/gap
+  return winValue()*(1.2*proximity(s,x,z,hub.x,hub.z,reach)+(gap<=reach+.02?.6:.4*ahead))}
+ aims.pursuit=(s,x,z)=>s.team===ATK()?30*x-Math.abs(z)*3:0
+ aims.flagEscape=(s,x)=>s.flag871?-20*x:0
+ aims.spy=(s,x,z)=>s!==board.current().arina868?0:s.spy868?100*Math.max(Math.abs(x)/9,Math.abs(z)/6):150*proximity(s,x,z,6,0,2)
+ aims.destiny=(s,x,z)=>s.name!=='Destiny'?0:-48*Math.max(0,
+   ...board.current().ships.filter(q=>q.team===DEF()&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1.5)))
+ aims.evade=(s,x,z)=>s.team!==ATK()?0:-55*Math.max(0,
+   ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1.5)))
+ aims.dragon=(s,x,z)=>s.team===ATK()?18*(x-s.x)-Math.abs(z)*2:0
+ aims.flame=(s,x,z)=>s.cls!=='flame4'?0:-45*Math.max(0,
+   ...board.current().ships.filter(t=>t.team===DEF()&&alive(t)).map(t=>proximity(s,x,z,t.x,t.z,1)))
  aims.scans=(s,x,z)=>s.team===ATK()?board.current().ships.reduce((v,t,i)=>v+(t.team===DEF()&&alive(t)&&!s.scan973?.includes(i)?Math.max(0,10-2*Math.hypot(x-t.x,z-t.z)):0),0):0
  aims.adelphia=(s,x,z)=>s.fixed||!board.current().dock1051?0:proximity(s,x,z,board.current().dock1051.x,board.current().dock1051.z,s.team===ATK()?2.5:1.8)*(s.team===ATK()?160:55)
  aims.solar=aim1044
@@ -240,13 +251,10 @@ export function makeObjectiveAI(board,api){
   const gap=Math.hypot(t.x-x,t.z-z)-s.base-t.base;
   return s.sol971?(gap<=.005?500:0)-26*Math.abs(gap):s.hive971?6*gap:-4*gap}
  aims.prize=goal1075
- aims.infiltration=(s,x,z)=>s.infiltrate1071?infiltrate(s,x,z):Math.max(0,
-   ...board.current().ships.filter(q=>q.infiltrate1071&&alive(q)).map(t=>55*proximity(s,x,z,Math.min(8,t.x+2),t.z,1.5)))
- aims.intercept=(s,x,z)=>s.team===DEF()?20*x-3*Math.abs(z):Math.max(0,...hulls1070().filter(alive).map(t=>70*proximity(s,x,z,Math.min(8,t.x+2),t.z,2.4)))
+ aims.infiltration=(s,x,z)=>s.infiltrate1071?infiltrate(s,x,z):0
+ aims.intercept=(s,x,z)=>s.team===DEF()?20*x-3*Math.abs(z):0
  aims.deck=(s,x,z)=>s.team===ATK()?Math.max(0,
    ...board.current().ships.filter(m=>alive(m)&&m.deck959).map(m=>120*proximity(s,x,z,m.x,m.z,1.5))):0
- aims.depots=(s,x,z)=>s.team===ATK()?45*Math.max(0,
-   ...board.current().ships.filter(q=>q.depot1384&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,2))):0
  aims.mines=(s,x,z)=>s.mines1388?-80*Math.hypot(x-8.2,z):0
  aims.rescue=(s,x,z)=>s.key1388?-45*Math.hypot(x,z):0
  aims.scout=(s,x,z)=>s.taska967?35*x-65*Math.max(0,
@@ -262,54 +270,72 @@ export function makeObjectiveAI(board,api){
   return best}
  aims.moon=(s,x,z)=>board.current().owner845==null&&!s.braced?175*proximity(s,x,z,0,0,s.base+.25):0
  aims.wrecks=(s,x,z)=>Math.max(0,...(board.current().wreck844||[]).filter(w=>!w.gone&&w.claim840==null).map(w=>80*proximity(s,x,z,w.x,w.z,s.base+w.base)))
+ /* Each ship gets one try at the station, and only a big crew is likely to win cores. */
+ aims.dataCores=(s,x,z)=>{
+  const post=board.current().lab779
+  return !post||s.escort||s.low||s.fixed||s.denied779||crippled(s)?0:12*s.hp*proximity(s,x,z,post.x,post.z,s.base+post.base)}
+ /* One Stabilizer a side is all that scores. */
+ aims.stabilise=(s,x,z)=>board.current().pack?.stabilised[s.team]||s.fixed||s.low?0:
+  90*Math.max(0,...terr().filter(t=>t.kind==='rift').map(t=>proximity(s,x,z,t.x,t.z,2-s.base+.25)))
  aims.stones=(s,x,z)=>(board.current().stones844||[]).some(b=>segDist(b.x,b.z,b.x+3*Math.cos(b.a),b.z+3*Math.sin(b.a),x,z)<s.base+.1)?-48:0
  aims.cover=(s,x,z)=>cover843(x,z)?0:-12*(Math.hypot(x,z)<=1?3:Math.hypot(x,z)<=3?2:1)
  aims.star=(s,x,z)=>{
   const w=board.current().wreck840;
   return (w&&!w.gone&&w.claim840==null?135*proximity(s,x,z,w.x,w.z,s.base+w.base):0)-shipPts(s)*Math.max(0,1-Math.hypot(x,z)/2)}
- aims.cargoGuard=(s,x,z)=>{
-  const targets=board.current().ships.filter(q=>q.team!==s.team&&alive(q)&&(s.cargo832||q.cargo832||q.flag832));
-  return (s.cargo832?-50:35)*Math.max(0,...targets.map(q=>proximity(s,x,z,q.x,q.z,1.5)))}
+ aims.cargoGuard=(s,x,z)=>!s.cargo832?0:-50*Math.max(0,
+   ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1.5)))
  aims.fireship=(s,x,z)=>s.cls==='fire503'?60*Math.max(0,
    ...board.current().ships.filter(t=>t.team===DEF()&&alive(t)).map(t=>proximity(s,x,z,t.x,t.z,.75))):0
- aims.thebes=(s,x,z)=>{
-  const h=board.current().ships.find(q=>q.thebes816&&alive(q));
-  if(!h)return 0;
-  if(s===h)return -35*Math.max(0,
-   ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1)));
-  return (s.team===ATK()?24:32)*proximity(s,x,z,h.x,h.z,1.5)}
- /* Protect the most exposed survivor, not just the lead hull. */
- aims.protectors=(s,x,z)=>{
-  const tau=s.team===ATK(),q=board.current().ships.filter(m=>m!==s&&m.team===ATK()&&alive(m)).sort((a,b)=>a.hp-b.hp)[0];
-  if(!q)return 0;
-  return (tau?18:38)*proximity(s,x,z,q.x,q.z,tau?1.5:2)}
+ aims.thebes=(s,x,z)=>!s.thebes816?0:-35*Math.max(0,
+   ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1)))
  /* Annual and Light and Darkness: prefer crossing to lining up a gun pass. */
  aims.screen=(s,x,z,yaw)=>{
   if(s.low||s.fixed)return 0
   if(s.freight683){const dir=escapeDirection(s);return dir*x*30+3*dir*fwd(yaw??s.yaw)[0]-Math.max(0,Math.abs(z)-board.depth()+1)*5}
-  const screen=s.team===DEF(),host=!!board.plan().hostages&&board.current().host703&&!screen
-  let v=0
-  for(const q of board.current().ships){if(!alive(q)||q.low||q.team!==DEF()||!!q.freight683===host)continue
-   v=Math.max(v,proximity(s,x,z,q.x+(host?0:screen?1:1.5),q.z,1.6))}
-  return (screen?15:24)*v
+  // Hostages have to be boarded, so there the attackers do close in.
+  if(!board.plan().hostages||s.team===DEF())return 0
+  const host=!!board.current().host703
+  return 24*Math.max(0,...board.current().ships.filter(q=>alive(q)&&!q.low&&q.team===DEF()&&!!q.freight683!==host).map(q=>proximity(s,x,z,q.x+(host?0:1.5),q.z,1.6)))
  }
- aims.convoy=(s,x,z)=>s.freight683?25*x:Math.max(0,
-   ...board.current().ships.filter(q=>q.freight683&&alive(q)).map(q=>(s.team===DEF()?24:40)*proximity(s,x,z,q.x+1,q.z,1.5)))
- aims.cargoDefence=(s,x,z)=>{
-  if(s.freight683)return 0;
-  let v=0;
-  for(const q of board.current().ships)if(q.freight683&&alive(q))v=Math.max(v,proximity(s,x,z,q.x,q.z,1.2));
-  return (s.team===DEF()?26:38)*v}
- aims.castellans=(s,x,z)=>s.team===ATK()?0:32*Math.max(0,
-   ...board.current().ships.filter(q=>q.team===ATK()&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,1)))
+ aims.convoy=(s,x)=>s.freight683?25*x:0
+ aims.grapple=(s,x,z)=>s.team!==ATK()||s.escort?0:Math.max(0,
+   ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)&&onTable(q)).map(q=>(q.hp<q.maxHp?80:55)*proximity(s,x,z,q.x,q.z,s.base+q.base)))
+ /* Which ships the mission turns on, as a share of a whole win. The other side hunts them and their own side
+    shoots whoever threatens them (goalFire.js). Only for goals the victory rules can't price hull by hull. */
+ const attacker=q=>q.team===ATK(),freight=q=>q.freight683||q.transport
+ const marks={
+  arina:q=>q===board.current().arina877?.5:0,
+  castellans:q=>attacker(q)&&q.escort?.15:0,
+  cargoDefence:q=>freight(q)?.2:0,
+  cargoGuard:q=>q.cargo832||q.flag832?.3:0,
+  convoy:q=>freight(q)?.2:0,
+  daemons:q=>q.spectral66?0:.15,
+  depots:q=>q.depot1384?.3:0,
+  destiny:q=>q.name==='Destiny'?.5:0,
+  dragon:q=>q.cls==='voidDragon4'?.4:attacker(q)?.15:0,
+  evade:q=>attacker(q)?.25:0,
+  flagEscape:q=>q.flag871?.5:0,
+  flagship:q=>q.flag873?.5:0,
+  flame:q=>q.cls==='flame4'?.5:0,
+  infiltration:q=>q.infiltrate1071?.3:0,
+  intercept:q=>hulls1070().includes(q)?.3:0,
+  protectors:q=>attacker(q)?.25:0,
+  pursuit:q=>attacker(q)?.2:0,
+  runner:q=>q.runner882?.5:0,
+  screen:q=>freight(q)?.2:0,
+  spy:q=>q===board.current().arina868?.5:0,
+  thebes:q=>q.thebes816?.5:0,
+ }
+ // goals with no aim of their own: the scenario's rule row says which ships it turns on
+ const mark=q=>marks[board.plan()?.aim]?.(q)||(board.target(q)?.3:board.runs(q)?.2:0)
  function value(s,x,z,yaw){
   const plan=board.plan()
   if(!plan)return 0
   const aim=aims[plan.aim]
   try{
    const v=aim?aim(s,x,z,yaw):0
-   return (plan.cards?v+cardValue(s,x,z):v)||0
+   return (plan.cards?v+cardValue(s,x,z):plan.visit?v+visitValue(s,z):v)||0
   }catch{return 0}
  }
- return {value,aims,proximity,cardValue,patrolRisk,infiltrate}
+ return {value,mark,aims,proximity,cardValue,patrolRisk,infiltrate}
 }

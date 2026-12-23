@@ -45,6 +45,6 @@ cd learned && npm i && cd ..                                 # once; never commi
    node learned/test.mjs arrays nets/a/net.json
    ```
 
-## Status (19 Dec)
+## Status (23 Dec)
 
-The pipeline is built and tested on small batches. It waits for clean data: positions recorded under the current rules (epoch 210) by the redesigned tuning run. A network is only worth using if it beats the baselines on the test and holdout splits, and then wins more games when the search uses it.
+The pipeline is built and tested on small batches. It needs positions recorded under the current rules (epoch 218), which the next tuning run saves in its `snaps` folder. Games from the earlier runs are refused, because the rules have changed since. `SCENS=all` now means finished battles only. A network is only worth using if it beats the baselines on the test and holdout splits, and then wins more games when the search uses it.

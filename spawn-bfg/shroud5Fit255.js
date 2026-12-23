@@ -1,5 +1,1 @@
-import {tomb255} from './necronYard255.js'
-export {shader} from './necronYard255.js'
-export {attributes} from 'lib/mesh'
-export const schema='bool',local=true,detailRange=[.25,1]
-export function mesh(m,lod){tomb255(m,lod,'shroud',5)}
+export const schema='bool',local=true,model='cdn/value.eb7ac023869dc9f3d6df9f7565e84e467a450ff25278e607a68cecff250fc022.glb'

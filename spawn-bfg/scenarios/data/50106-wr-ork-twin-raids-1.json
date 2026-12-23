@@ -9,8 +9,9 @@
  "code": "50106",
  "title": "Ork Twin Raids One",
  "id": "wr-ork-twin-raids-1",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 81,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-1.md",
  "source": "Warp Rift 29 (The Spreading War pt.2, fifth entry: Rebellion) · PDF p. 26-27",
@@ -54,5 +55,11 @@
  ],
  "objectives": [],
  "family": "501",
- "manual": true
+ "manual": true,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Forces, bases, late entry and base points as printed. The page gives no length, so ten turns is ours."
+ }
 }

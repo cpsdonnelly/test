@@ -23,8 +23,15 @@
  "code": "10256",
  "title": "A3 The Influence of Space Power",
  "id": "tp-a3-space-power",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 6,
+  "reading": "Corner zones as labelled in Tactica Voidis. If a fleet loses every ship on the table, the game goes on until its reserves arrive on turn 3 or 4. A group with no clear edge tries again next turn."
+ },
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 11,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/tournament_advanced/tp-a3-space-power.md",
  "source": "BFG Tournament Mission Pack · PDF p.6",
@@ -73,9 +80,9 @@
   "755 · use 30cm long edges pending clarification of ambiguous diagonal 45cm drawing; 3 pieces each. Strictly smaller by ship cost, preset greedy, optional custom. Markers at start of own turn, inbound facing, free placement then normal move. Blocked retry next turn. Redemption attributed to damage source crossing threshold; review delayed damage, ordnance and AA. Existing destroyed ship bonus unchanged.",
   "762 · Tournament Mission Pack p.2 requires cruiser or battleship in profile. Eight turns on mission page; applying general 2h or 2½h limit alongside is our reading. Estimating time from completed rounds is provisional.",
   "763 · A3 p6 all reserves due together on T3 or T4. Check every unit independently. Only units without any fitting marker retry next turn, a provisional fallback not specified in print.",
-  "764 · A3 p6 optional test only: assume both arrows mean 45 cm, mirror offsets at bottom right for parallel diagonals (45,0)–(180,75) and (0,45)–(135,120). Outer triangles by stem, not measured plate proportions. Original long edges still selectable. Needs owner review.",
+  "764 · Settled 23 Dec: Tactica Voidis p.48 labels the two corner zones and both 45 cm offsets. Always used.",
   "765 · A3 p6 double normal destruction VP: use actual capital destruction value including special premiums, not sticker cost. Individual destroyed escorts still add their printed cost over normal squadron scoring (provisional). No extra for cripple or disengagement alone.",
-  "767 · A3 provisional: surviving unwithdrawn reserves contest the field for wipeout, You Cowards and wreck salvage until entry. Pack p2 mentions ships on the mat, not this interaction. Review a timed end before arrival."
+  "767 · Owner ruling 23 Dec: losing every ship on the table before the reserves are due changes nothing. The game goes on and they arrive on turn 3 or 4."
  ],
  "code_rules": [
   "folio619"

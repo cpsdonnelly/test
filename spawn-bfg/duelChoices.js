@@ -6,7 +6,7 @@ export function settleDraw(B,k,mode,pool,rand,bonus,edge,gap=0){
  const ld=fleets.map(f=>Math.max(0,...f.map(s=>s.ld??8)))
  const draw={k,total,left,seq,spent,funds}
  let passes=0
- const key=()=>k*128+(seq.length+passes)*8
+ const key=()=>k*(B.units.some(f=>f.length>5)?1024:128)+(seq.length+passes)*8
  function ask(team,slot,title,options){
   const index=key()+slot,v=books[team].decisions?.[index]||0
   if(v&&v<=options.length)return v-1
@@ -45,7 +45,7 @@ export function settleDraw(B,k,mode,pool,rand,bonus,edge,gap=0){
    const local=u=>u.team===t&&B.units[t][u.j].some(s=>s.hp&&!s.bridge&&s.shipRolls)
    const choices=pool.slice(1).filter(u=>local(u)||can(t))
    if(!choices.length)continue
-   const v=ask(t,0,`First: ${name(pool[0])}\nForce first for 1 re-roll?`,['Keep order',...choices.map(u=>local(u)?`Champion · #${u.j+1} · ${B.units[t][u.j][0].name||'Group'}`:name(u))])
+   const v=ask(t,0,`First: ${name(pool[0])}\nForce first for 1 re-roll?`,['Keep order',...choices.map(u=>local(u)?`${B.units[t][u.j].some(s=>s.strategic)?'Strategic':'Champion'} · #${u.j+1} · ${B.units[t][u.j][0].name||'Group'}`:name(u))])
    if(v<0)return draw
    if(v){const u=choices[v-1];picks[t]=u;if(local(u))draw.localSpent[t]=u.j;else spent[t]++}
   }

@@ -1,1 +1,1 @@
-export const schema='bool',local=true,model='cdn/value.53a3c48805fc7eceba2e40e2027bf98b72277b51f6a467b50f120feb96e0a83b.glb'
+export const schema='bool',local=true,model='cdn/value.4c2e930a95a6ded18db429dbcbd7286f81159dcf8a5c8a173031ba31f50e56fd.glb'

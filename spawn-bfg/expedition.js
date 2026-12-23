@@ -1,5 +1,5 @@
 // XR 05, worked builds 1–6. Each hull's yard changes the example, not its chassis.
-const presets={rtbrig:[0,1,0,0,1,2,0,0],rtgalleon:[0,1,1,2,3,6,9,0],rtgcarrier:[1,1,1,2,3,4,10,0],rtgrandbay:[1,1,0,0,2,4,10,0],rtgrand:[2,3,0,0,2,9,7,7],rtline:[2,3,0,2,2,9,6,7]};
+export const presets={rtbrig:[0,1,0,0,1,2,0,0],rtgalleon:[0,1,1,2,3,6,9,0],rtgcarrier:[1,1,1,2,3,4,10,0],rtgrandbay:[1,1,0,0,2,4,10,0],rtgrand:[2,3,0,0,2,9,7,7],rtline:[2,3,0,2,2,9,6,7]};
 const hull=c=>c==='rtbrig'?0:c==='rtline'?3:c.startsWith('rtgrand')?2:1;
 const origins=['Exiled from Power','Imperial Trade Mandate','Recognition of Service','Cloak and Dagger Scheme','Ministorum Bequest','Self-Promotion'];
 const notes=['+1 per allied capital','Convoy ×1½ ↓','Imperial refits only · max 3','Xenos refits only · max 3','Convoy ×½ ↑','1 cost per allied capital'];

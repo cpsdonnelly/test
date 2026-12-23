@@ -1,5 +1,1 @@
-import {yard} from './tauYard2530.js'
-export {shader,detailRange} from './tauYard2530.js'
-export {attributes} from 'lib/mesh'
-export const schema='bool',local=true
-export function mesh(m,lod){yard(m,lod,'explorer4','')}
+export const schema='bool',local=true,model='cdn/value.7995cd7fc22ce7c1b24a0ebe828bedae496d208eb3412c8ab73ce9c0a6e3838a.glb'

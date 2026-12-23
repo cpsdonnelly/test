@@ -40,3 +40,19 @@ export function fullMuster(b) {
  }
  b.full=true;return b;
 }
+
+// XR 01 Armageddon: the same muster restrictions in solo and Fleet Duel.
+export const marine127=c=>['smbarge','smstrike','nova','gladius','hunter'].includes(c);
+export function secondment(B,master,isEsc,isFort){
+  for(const u of B.units)if(u.ships.some(marine127)){
+   if(!u.ships.every(marine127))return 'Seconded Marines need a separate squadron';
+   if(u.up?.length||u.tk)return 'Seconded Marines cannot use Navy upgrades';
+  }
+  const joined=B.units.flatMap(u=>u.ships);
+  if(joined.filter(c=>c==='smstrike').length>4)return 'At most four Strike Cruisers';
+  if(joined.filter(c=>c==='smbarge').length>1)return 'At most one Battle Barge';
+  if(master&&B.units[B.adm?.u]?.ships[B.adm?.s]!=='smbarge')return 'Master of the Fleet must command the Battle Barge';
+  if(B.cmd&&!master&&marine127(B.units[B.adm?.u]?.ships[B.adm?.s]))return 'Admiral must embark on a Navy vessel';
+  if(B.cmd&&!master&&!B.units.some(u=>u.ships.some(c=>!marine127(c)&&!isEsc(c)&&!isFort(c))))return 'Admiral requires a Navy capital ship';
+ return '';
+}

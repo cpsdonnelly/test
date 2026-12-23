@@ -1,4 +1,1 @@
-import {warrant} from './warrant2535.js'
-export {shader,attributes,detailRange} from './warrant2535.js'
-export const schema='bool',local=true
-export function mesh(m,lod){warrant(m,lod,'grand')}
+export const schema='bool',local=true,model='cdn/value.52bae286f77a5798e06ae325e5db629be81442235efefc3b6274e419f875cb85.glb'

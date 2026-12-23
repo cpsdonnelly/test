@@ -1,4 +1,1 @@
-import {navy244} from './dominator.js'
-export {attributes,shader,detailRange} from './dominator.js'
-export const local=true,schema='bool'
-export function mesh(m,lod){navy244(m,lod,'oberon',false)}
+export const schema='bool',local=true,model='cdn/value.6f5877979f16f0b913cd19cd5787bfc853273afc35442c7b40e1ea0094112d24.glb'

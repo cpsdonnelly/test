@@ -1,3 +1,4 @@
+import {bore} from "./hullPorts.js"
 // XR 06:55–74. Local patrol boats, orbital watches and surface emplacements.
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -31,6 +32,7 @@ export function support(m,lod,k){build(m,g=>{
   box(red,0,y+.19*dy,z,.52,.055*dy,d*.95)
   for(const x of [-.17,0,.17]){
    box(silver,x,y+.222*dy,z,.113,.029,d*.75)
+   if(k==="otorp"){for(const b of sides)bore(g,x,y+b*.081*dy,.066,.066*dy,()=>z-d/2);continue}
    for(const b of sides){g.save();g.translate(x,y+b*.081*dy,z-d/2);g.scale(1,dy,1);tube(steel,0,0,-.085,.094,.079);tube(gold,0,0,-.096,.026,.081);tube(black,0,0,-.1,.009,.063);if(fine)tube(red,0,0,-.112,.013,.018,.046);g.restore()}
   }
  }

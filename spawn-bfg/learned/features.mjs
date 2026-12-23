@@ -12,6 +12,7 @@ export const MAX_ENT = 64
 const ORDERS = ['aaf', 'ctnh', 'retros', 'lock', 'reload', 'brace']
 const CRITS = ['prow', 'engine', 'thrusters', 'fire', 'starboard', 'port', 'dorsal', 'bridge', 'shields', 'bulkhead', 'thorax', 'spores', 'link', 'sail', 'strain', 'keel']
 import { SCEN_FAM } from '../scenfam.js'
+import { releasedKeys } from '../publicSheets.js'
 const FACS = ['imperial', 'chaos', 'orks', 'eldar', 'darkeldar', 'tau', 'necrons', 'tyranids', 'marines', 'inquisition', 'mechanicus', 'rogue', 'support']
 const KINDS = ['bb', 'bc', 'gc', 'cr', 'lc', 'cv', 'vc', 'rok', 'rtf', '']
 const ARCS = ['front', 'left', 'right', 'rear']
@@ -22,8 +23,16 @@ export const FAN_SCENS = 'fan10001 fan10002 fan10021 fan10025 fan10029 fan10053 
 // Owner 17 Dec: sheets that use substitute ships are incomplete and stay out of tuning and learned evaluation:
 // every Project Distant Darkness scenario, Guidus Prime (tanker, liner, tender), Centris (Relentless, Hellfire), Antioc 2 (prototype), Cat and Mouse (Diasporex).
 export const SUBST_SCENS = new Set('fan10077 fan10101 fan10111 fan10136 fan10276 fan10501 fan10516 fan20006 fan20111 fan30031 fan30102 fan30106 fan30502 fan30511 fan40011 fan40016 fan40101 fan40102 fan40131 fan50102 fan50401 fan60004 fan70001 fan70101 fan70111 fan70141 fan70511 fan80002 fan90102 fan90103 fan90201 fan90501 fan90502'.split(' '))
-export const TRAIN_FAN_SCENS = FAN_SCENS.filter(s => !SUBST_SCENS.has(s))
-SCENARIOS.push(...TRAIN_FAN_SCENS)
+// Never compact the recorded feature slots: pairedBudget needs the original order.
+const recordedFans = FAN_SCENS.filter(s => !SUBST_SCENS.has(s))
+SCENARIOS.push(...recordedFans)
+export const soloDrill = s => s === 'fan80102'
+// 19 Dec: explicit generic/print-only trials. Keep the ids reserved until source and runtime agree.
+const draftTrials = new Set('fan10261 fan50002 fan50011 fan50026 fan50036 fan80121 fan90001 fan90006 fan90011 fan90021 fan90169'.split(' '))
+export const heldTrial = s => soloDrill(s) || draftTrials.has(s)
+// Owner, 23 Dec: only finished missions train. Each joins the next run once it is released.
+const finished = new Set(releasedKeys)
+export const TRAIN_FAN_SCENS = recordedFans.filter(s => finished.has(s) && !heldTrial(s))
 export const MINDS = ['sharp', 'heur']
 // the rule set (game.js rulesKeys): one block of slots per axis, base rules then turn structure. Each block keeps spare
 // slots so a new rule set or mode takes a free slot without changing the input layout; the block's last slot catches

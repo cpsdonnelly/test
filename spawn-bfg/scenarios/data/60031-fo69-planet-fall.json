@@ -11,8 +11,9 @@
  "code": "60031",
  "title": "Planet Fall",
  "id": "fo69-planet-fall",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 84,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fo69-planet-fall.md",
  "source": "Fanatic Online 69 (Planet Fall) · Fanatic Online file 69pf, PDF p.1-2",
@@ -60,5 +61,11 @@
  "objectives": [],
  "family": "600",
  "manual": true,
- "turns": 8
+ "turns": 8,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Forces, landings and points as printed. Planet fall is read as low orbit."
+ }
 }

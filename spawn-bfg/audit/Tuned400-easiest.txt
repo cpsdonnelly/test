@@ -1,0 +1,1183 @@
+BATTLEFLEET   /   EASIEST TEST FIRST
+400k Tuned vs Normal • all 186 hypotheses, 62 weak sides • 22 Dec 2026
+
+Rank = effort to get a useful answer, not likelihood or potential win gain. Start with the cheapest check that could rule a cause out for a particular loss. A full causal test can cost more. Within each group near-ties are my suggested work order. All interventions below are diagnostic, not new scenario rules. Most sides have only ten original battles. One paired trace per side is not a frequency estimate.
+
+The two-digit case ID and H1/H2/H3 refer to the original worst-first investigation. D = directly reachable by Hard movement search, C = conditional/indirect; N:A = possible capability gap, N:P = existing decision, N:R = rules or setup, N:E = circumstances or dice. These are provisional. Search candidates are not counted as architecture failures. Rank and code are independent.
+
+SEARCH COMPARISON (separate from a causal test)
+Hold the 400k checkpoint, seats, scenarios, rosters as drawn, seeds and actual Normal opponent constant. Repeat all accepted fixtures for these sides, not just the defeats. Compare outright wins and record changes in both directions. Show which sides clear 50% with search, which improve but stay below, and which had no opportunity for search to affect a choice. Keep the excluded Docks gate separate. A majority in the original sample is an encouraging flag, not proof: selection on weak results, tiny samples, different use of dice after a switch and many comparisons matter. Confirm on independent openings before declaring a fix. No gain could mean no choice, no switch, a bad ranking, a missing objective, an imbalanced setup or simply noise. A win can bypass a bug rather than repair it.
+
+RANKED INDEX
+
+1   Existing records · check prerequisites and arithmetic first   /   ranks 1–29
+Use the selected paired replay read, roster, status flags, verdict or source binding. Reject only for that replay if an essential event is missing. Confirm unrecorded events in a trace; absence of a field is not an observed zero.
+
+001   55.H1    TUNED ATTACKER — Line of Gehenna [fan60501] — The ship that must win never enters play  [N:R]
+      First: Inventory the attacking fleet and reserves for a Chaos Space Hulk. No hulk means no way to fly one into low orbit.
+002   18.H1    TUNED ATTACKER — Warp Storm [storm] — Withdrawal becomes destruction  [N:E]
+      First: Count failed Warp Storm return tests. With zero tests in the selected loss, a bad return roll cannot explain it.
+003   28.H2    TUNED ATTACKER — Macharia’s End [mach] — The gun has already been spent on ships  [N:A]
+      First: Check whether the Planet Killer already spent its gun before the first charge window. Compare spent, broken and charge flags.
+004   30.H2    TUNED ATTACKER — Unknown Weapons [fan30026] — The kill occurs but attribution breaks  [N:R]
+      First: Count enemy carrier kills first. With no carrier destroyed there is no kill credit to misassign.
+005   52.H1    TUNED DEFENDER — Defensive Ring [fan50116] — A station label substitutes for a target  [N:R]
+      First: Look for an actual damageable station ID, not merely a map label. Also check the structures stored outside the ship list.
+006   50.H1    TUNED DEFENDER — Execution Hour [fan40126] — There is no evacuation fleet to save  [N:R]
+      First: Count mission-designated evacuation ships before asking why none escaped.
+007   07.H3    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002] — Conversion dice rather than approach quality  [N:E]
+      First: Was a landing roll reached? A ship destroyed on approach never rolled poorly at the planet.
+008   29.H2    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241] — A sensible retreat strands the victory condition  [N:P]
+      First: Separate withdrawals from deaths. If the Orks all died, last-ship retreat did not produce a draw.
+009   20.H3    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005] — Escort losses are amplified by scoring  [C]
+      First: Subtract the recorded escort premium from the end score and check for a lead reversal. That is sensitivity, not proof of bad steering.
+010   09.H1    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203] — Killing the screen stops the landings  [C]
+      First: Check whether opposition was eliminated below the landing threshold, then inspect stop timing. The final roster alone does not say which happened first.
+011   23.H1    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061] — An otherwise salvageable cruiser becomes a prize  [C]
+012   27.H3    TUNED DEFENDER — Alien Intervention [alien135] — The scheduled reinforcement is not the force the diagnosis assumes  [N:R]
+013   33.H1    TUNED DEFENDER — The Engagement at Norduun [fan40116] — The measured loss is a different verdict  [N:R]
+014   50.H2    TUNED DEFENDER — Execution Hour [fan40126] — The decisive kill is not a decisive event  [N:R]
+015   11.H1    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026] — The direct approach exposes the only attacker  [N:A]
+016   38.H3    TUNED ATTACKER — Planetary Assault [assault] — The fleet misses the held-field payoff  [N:P]
+017   53.H3    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003] — The landing die decides after successful delivery  [N:E]
+018   60.H1    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157] — There is no legal objective target for the AI  [N:R]
+019   58.H3    TUNED DEFENDER — Rath's Last Stand [fan80031] — The sampled defender cannot reproduce the intended pursuit  [N:E]
+020   47.H1    TUNED DEFENDER — The Bait [fan20201] — The hunt has become a frontal engagement  [N:R]
+021   52.H2    TUNED DEFENDER — Defensive Ring [fan50116] — Nominal force disparity becomes real attrition  [N:E]
+022   50.H3    TUNED DEFENDER — Execution Hour [fan40126] — An open approach favours the attacking guns  [N:R]
+023   57.H1    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136] — There is no persistent six-field objective in the tested battle  [N:R]
+024   61.H1    TUNED ATTACKER — The Shattered Gate [fan90165] — The terminal comparison lacks the gate bonuses  [N:R]
+025   19.H1    TUNED DEFENDER — The Longest Travel [fan30003] — The benchmark may be deciding another contest  [N:R]
+026   46.H1    TUNED DEFENDER — Surprise at Lachlon II [fan20101] — The automatic rescue route is unavailable  [N:R]
+027   51.H1    TUNED DEFENDER — Commerce Raiders [fan40202] — The leader strip exposes actual scoring ships  [N:R]
+028   19.H3    TUNED DEFENDER — The Longest Travel [fan30003] — Fire chases immediate damage rather than the mission hull  [N:P]
+029   56.H1    TUNED DEFENDER — Hunter, Prey [fan70106] — The trainer sees the wrong price for leaving  [N:R]
+
+2   Re-score or stage a small state   /   ranks 30–53
+Freeze the board or final ledger. Vary one threshold, eligibility flag, price or event. Check the sign and the size of the possible effect before spending a whole match. Re-scoring cannot tell us how the pilots would adapt.
+
+030   43.H2    TUNED ATTACKER — A2 The Road to Hell [fan10141] — The jump breaks a nominal tie  [N:R]
+031   41.H3    TUNED DEFENDER — C1 Protect the Salvage [fan10021] — Flagship accounting magnifies a normal trade  [N:R]
+032   58.H2    TUNED DEFENDER — Rath's Last Stand [fan80031] — Disengagement produces a third outcome  [N:R]
+033   62.H3    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506] — A setup or stop condition is deciding a different battle  [N:R]
+034   25.H1    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506] — Separate escapees pool information too effectively  [N:R]
+035   47.H3    TUNED DEFENDER — The Bait [fan20201] — Withdrawal is valued against the wrong ledger  [N:R]
+036   55.H2    TUNED ATTACKER — Line of Gehenna [fan60501] — The hull succeeds but the verdict ignores it  [N:R]
+037   04.H2    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201] — The wave may advance twice per numbered turn  [N:R]
+038   01.H2    TUNED DEFENDER — Navigate The Storm [navigate] — Cargo resolves before the screen  [N:R]
+039   01.H3    TUNED DEFENDER — Navigate The Storm [navigate] — Squadron losses erase evacuated value  [N:R]
+040   26.H3    TUNED ATTACKER — Daemon Blockade [daemon131] — Squadron attrition devalues ships already through  [N:R]
+041   17.H2    TUNED ATTACKER — Craftworld Assault [iyanden] — The fortress rejects the first foothold  [N:E]
+042   30.H3    TUNED ATTACKER — Unknown Weapons [fan30026] — A marked unit cannot pass the escape test  [C]
+043   36.H1    TUNED ATTACKER — B1 Sink the Bismark [fan90105] — The valuation misses the enemy-kill premium  [C]
+044   38.H2    TUNED ATTACKER — Planetary Assault [assault] — A small concession costs a whole point  [C]
+045   60.H3    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157] — The engine rewards ordinary casualties rather than the first hulk kill  [N:R]
+046   46.H2    TUNED DEFENDER — Surprise at Lachlon II [fan20101] — The fallback prices the wrong casualties  [N:R]
+047   51.H3    TUNED DEFENDER — Commerce Raiders [fan40202] — A profitable last kill is underestimated  [N:R]
+048   61.H2    TUNED ATTACKER — The Shattered Gate [fan90165] — The wrong distance is used to decide who contests  [N:R]
+049   11.H3    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026] — Contact converts poorly even with preparation  [N:E]
+050   17.H3    TUNED ATTACKER — Craftworld Assault [iyanden] — Losing one healthy scorer costs twice  [C]
+051   34.H3    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016] — The race is decided by opening tempo  [N:E]
+052   48.H1    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008] — An attractive shot costs the last crossing  [D]
+053   40.H1    TUNED ATTACKER — Space Assault [spaceport] — The finishing shot goes elsewhere  [N:P]
+
+3   One local hook or decision log   /   ranks 54–114
+Add a narrow counter or change one threshold, target tie-break, action or roll at its first eligible occurrence. Record whether it ever fires. For a null result distinguish no opportunity from an ineffective intervention.
+
+054   28.H3    TUNED ATTACKER — Macharia’s End [mach] — The defense reaches the firing lane before the screen  [C]
+055   09.H3    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203] — Near misses do not count as contact  [C]
+056   10.H2    TUNED ATTACKER — Diversions [fan90004] — The boarding evaluator rejects the mission action  [N:P]
+057   45.H1    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511] — Chaos follows a receding target  [D]
+058   07.H1    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002] — Silent running spends the approach window  [N:A]
+059   16.H3    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111] — A critical disables the anchor  [N:E]
+060   05.H3    TUNED ATTACKER — Cadian Line [fan30202] — Orders sacrifice concealment for speed  [N:P]
+061   23.H3    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061] — The fastest escorts attract replacement strikes  [D]
+062   42.H1    TUNED DEFENDER — Death and Glory! [fan10069] — The first command failure costs the whole attack  [N:P]
+063   62.H2    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506] — The last defender is a low-value transport  [N:P]
+064   27.H1    TUNED DEFENDER — Alien Intervention [alien135] — The fleet commits before strength arrives  [D]
+065   15.H2    TUNED DEFENDER — Pelucidar [pelu] — The orbit incentive costs concentration  [D]
+066   26.H1    TUNED ATTACKER — Daemon Blockade [daemon131] — Progress is too slow for the deadline  [C]
+067   31.H1    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003] — Freight spends too long in the killing zone  [C]
+068   29.H1    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241] — The damaged cruiser draws fire away from the relief force  [D]
+069   33.H3    TUNED DEFENDER — The Engagement at Norduun [fan40116] — Tuned discounts concentrated retaliation  [D]
+070   42.H2    TUNED DEFENDER — Death and Glory! [fan10069] — The Navy advances between two threats  [D]
+071   40.H2    TUNED ATTACKER — Space Assault [spaceport] — The assault costs more than it can win  [D]
+072   44.H1    TUNED ATTACKER — Deadline (BFG half) [fan10416] — Repeated battery fire changes the exchange rate  [N:R]
+073   44.H3    TUNED ATTACKER — Deadline (BFG half) [fan10416] — The attacker fails to cash in its own fire  [N:P]
+074   52.H3    TUNED DEFENDER — Defensive Ring [fan50116] — A six-turn clock rewards immediate conversions  [N:P]
+075   15.H1    TUNED DEFENDER — Pelucidar [pelu] — The Navy cuts off its recovery  [N:A]
+076   04.H1    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201] — Generic escape rewards the wrong edge  [C]
+077   13.H1    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125] — The whole fleet chases one wounded cruiser  [C]
+078   45.H3    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511] — The damaged Chaos line breaks first  [D]
+079   43.H1    TUNED ATTACKER — A2 The Road to Hell [fan10141] — The approach starts before the protection is there  [D]
+080   41.H2    TUNED DEFENDER — C1 Protect the Salvage [fan10021] — A zero-price transport is the decisive target  [N:P]
+081   14.H2    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145] — The wrong rock gets the volley  [N:P]
+082   23.H2    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061] — The carrier spends its bays on the wrong job  [N:P]
+083   12.H2    TUNED ATTACKER — Starblade IX: Starblade [fan90121] — Fire goes to easier supporting ships  [N:P]
+084   24.H3    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211] — Crippling is mistaken for finishing  [N:P]
+085   20.H2    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005] — The relay keeps replenishing the threat  [N:P]
+086   25.H2    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506] — A second escort changes the verdict  [N:P]
+087   30.H1    TUNED ATTACKER — Unknown Weapons [fan30026] — Pressure spreads across several decks  [C]
+088   37.H1    TUNED ATTACKER — Boarding Party (BFG half) [fan90411] — Boarding looks profitable only in isolation  [N:P]
+089   37.H2    TUNED ATTACKER — Boarding Party (BFG half) [fan90411] — Bracing sacrifices the countervolley  [N:P]
+090   53.H2    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003] — Protective bracing locks out the delivery  [N:P]
+091   59.H3    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104] — Fire priorities lag the transfer of the captain  [N:A]
+092   59.H1    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104] — The decisive choice is fighter cover before capture  [N:P]
+093   62.H1    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506] — The learning signal favors preserving points over preserving presence  [N:P]
+094   08.H3    TUNED DEFENDER — Battle 3: Laurentix [fan60202] — Losing the last mobile defender changes settlement  [D]
+095   02.H3    TUNED ATTACKER — Destroy The Docks [docks] — Too little reserve value becomes reachable  [N:E]
+096   09.H2    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203] — Reserve timing makes enough value unreachable  [N:E]
+097   15.H3    TUNED DEFENDER — Pelucidar [pelu] — The arrival sequence determines the opportunity  [N:E]
+098   39.H1    TUNED DEFENDER — Parol’s Bait [parol132] — Automatic mines consume the available margin  [N:A]
+099   39.H2    TUNED DEFENDER — Parol’s Bait [parol132] — Reinforcement timing leaves too little combat return  [N:A]
+100   14.H3    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145] — Too many launches to intercept  [N:E]
+101   13.H3    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125] — Losing the last anchor ends the hunt  [N:R]
+102   18.H3    TUNED ATTACKER — Warp Storm [storm] — Exposure is underestimated even with support  [D]
+103   45.H2    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511] — The pursuit is sound but the guns switch away  [N:P]
+104   54.H3    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216] — The attacker targets the wrong part of the ambush  [N:P]
+105   04.H3    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201] — Guns remove the expensive survivors  [D]
+106   02.H2    TUNED ATTACKER — Destroy The Docks [docks] — Relief arrives but the wrong ship attracts fire  [N:P]
+107   35.H2    TUNED ATTACKER — B5 Capture the Research Platform [fan70016] — The strongest-looking crew is not the best hacker  [N:A]
+108   35.H1    TUNED ATTACKER — B5 Capture the Research Platform [fan70016] — The approach reward fades before contact  [C]
+109   39.H3    TUNED DEFENDER — Parol’s Bait [parol132] — The bait turns to fight instead of extending pursuit  [D]
+110   11.H2    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026] — Boarding comes before shell weakening  [N:A]
+111   06.H2    TUNED DEFENDER — The Gauntlet [fan40002] — Withdrawals are not deliveries  [N:P]
+112   10.H1    TUNED ATTACKER — Diversions [fan90004] — Explosions distort the chase  [D]
+113   42.H3    TUNED DEFENDER — Death and Glory! [fan10069] — Expensive damage never becomes a destroyed squadron  [N:P]
+114   43.H3    TUNED ATTACKER — A2 The Road to Hell [fan10141] — Control is lost through enemy eligibility  [N:P]
+
+4   Matched setup or constrained replay   /   ranks 115–162
+Prepare a matched opening or fork at a legal decision. Hold setup, roles and previous actions fixed. Compare the immediate mechanism and final result. Verify both branches were legal or explicitly mark a sensitivity-only intervention.
+
+115   03.H3    TUNED ATTACKER — Line Breaker [breaker] — The automatic platform layout stretches firing coverage  [N:E]
+116   05.H1    TUNED ATTACKER — Cadian Line [fan30202] — Spread deployment trips a fleet-wide alarm  [N:A]
+117   06.H3    TUNED DEFENDER — The Gauntlet [fan40002] — The test convoy may lack staying power  [N:E]
+118   12.H3    TUNED ATTACKER — Starblade IX: Starblade [fan90121] — Fixed supporting strength overwhelms the duel  [N:E]
+119   17.H1    TUNED ATTACKER — Craftworld Assault [iyanden] — Ships arrive at the wrong part of orbit  [C]
+120   21.H3    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007] — A transport triggers its own ambush  [N:A]
+121   22.H1    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501] — The alert force is too late  [N:E]
+122   24.H1    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211] — Reserve order creates local inferiority  [N:E]
+123   24.H2    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211] — Identification delays the useful volley  [N:P]
+124   27.H2    TUNED DEFENDER — Alien Intervention [alien135] — Arrival is timely but the chosen edge is a trap  [N:A]
+125   29.H3    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241] — The initiative deficit precedes any target choice  [N:E]
+126   32.H3    TUNED ATTACKER — Convoy [fan40006] — The rolled force lacks repeat attacks  [N:E]
+127   33.H2    TUNED DEFENDER — The Engagement at Norduun [fan40116] — The force generator changes the problem  [N:R]
+128   34.H2    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016] — Automatic scoring sacrifices a decisive interception  [N:A]
+129   37.H3    TUNED ATTACKER — Boarding Party (BFG half) [fan90411] — A poor matchup suppresses both policies  [N:E]
+130   40.H3    TUNED ATTACKER — Space Assault [spaceport] — Orbital guard geometry determines access  [N:E]
+131   46.H3    TUNED DEFENDER — Surprise at Lachlon II [fan20101] — The narrow deployment creates an ordinary gunnery loss  [C]
+132   47.H2    TUNED DEFENDER — The Bait [fan20201] — The smaller force runs out of firing units  [N:E]
+133   48.H3    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008] — A lethal hit becomes a drift instead of an exit  [N:E]
+134   54.H2    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216] — The relief draw sets the effective fleet strength  [N:E]
+135   35.H3    TUNED ATTACKER — B5 Capture the Research Platform [fan70016] — Pirates decide otherwise close finishes  [N:R]
+136   54.H1    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216] — The Navy overextends before relief arrives  [D]
+137   06.H1    TUNED DEFENDER — The Gauntlet [fan40002] — The screen wins the wrong fight  [D]
+138   03.H1    TUNED ATTACKER — Line Breaker [breaker] — Too many capitals commit to escape  [D]
+139   03.H2    TUNED ATTACKER — Line Breaker [breaker] — Clearance succeeds but no capital survives to exit  [D]
+140   05.H2    TUNED ATTACKER — Cadian Line [fan30202] — A turn looks safer than its actual path  [D]
+141   21.H2    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007] — Escorts run instead of screening  [C]
+142   22.H3    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501] — Defenders expose fresh targets by closing  [C]
+143   26.H2    TUNED ATTACKER — Daemon Blockade [daemon131] — Small mine rewards mask disproportionate damage  [C]
+144   32.H1    TUNED ATTACKER — Convoy [fan40006] — The policy waits until the second escape is already inevitable  [C]
+145   32.H2    TUNED ATTACKER — Convoy [fan40006] — Contacts cluster in the wrong half  [N:E]
+146   36.H3    TUNED ATTACKER — B1 Sink the Bismark [fan90105] — Rift duty draws off the screen  [C]
+147   38.H1    TUNED ATTACKER — Planetary Assault [assault] — The wrong hulls receive approach priority  [C]
+148   41.H1    TUNED DEFENDER — C1 Protect the Salvage [fan10021] — Interdiction opens the flagship flank  [D]
+149   48.H2    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008] — Contact placement punishes the shortest course  [C]
+150   53.H1    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003] — The approach overspends on physical contact  [D]
+151   21.H1    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007] — The manifest concentrates the wager  [N:E]
+152   31.H3    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003] — The trial concentrates the raid too early  [N:R]
+153   18.H2    TUNED ATTACKER — Warp Storm [storm] — A corner group fights alone  [D]
+154   22.H2    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501] — Fire kills the original scout after copying  [N:P]
+155   13.H2    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125] — The next materialisation finds escorts misplaced  [C]
+156   01.H1    TUNED DEFENDER — Navigate The Storm [navigate] — One waypoint funnels ships into danger  [C]
+157   12.H1    TUNED ATTACKER — Starblade IX: Starblade [fan90121] — Akaeris closes before support can engage  [C]
+158   44.H2    TUNED ATTACKER — Deadline (BFG half) [fan10416] — The same costly target keeps qualifying  [D]
+159   08.H2    TUNED DEFENDER — Battle 3: Laurentix [fan60202] — Low-orbit weapons underperform their forecast  [C]
+160   25.H3    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506] — The historical roster changes scanning density  [N:E]
+161   16.H2    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111] — The benchmark omits a defensive purchase  [N:R]
+162   58.H1    TUNED DEFENDER — Rath's Last Stand [fan80031] — The last live hull has little immediate damage value  [N:P]
+
+5   New route, coordination, or source-dependent follow-up   /   ranks 163–186
+Additional geometry, unit coordination, a source-valid fixture or a prerequisite mechanic is needed. First prove the legal action and scoring event exist. No claim about printed gameplay from substitute units or proxy victory points.
+
+163   55.H3    TUNED ATTACKER — Line of Gehenna [fan60501] — Once the rule works, the reachable approach is absent from the menu  [N:A]
+164   57.H2    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136] — Search exists but the policy cannot distribute the work  [N:A]
+165   57.H3    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136] — The search fails because enemy craft contest it  [N:P]
+166   61.H3    TUNED ATTACKER — The Shattered Gate [fan90165] — Taking the immediate 200 destroys a better option  [N:P]
+167   56.H3    TUNED DEFENDER — Hunter, Prey [fan70106] — Withdrawal decisions ignore the last profitable chance to deny orbit  [N:A]
+168   60.H2    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157] — Air superiority is being optimized at the wrong time  [N:P]
+169   51.H2    TUNED DEFENDER — Commerce Raiders [fan40202] — Crossing the corridor has no learned value  [N:R]
+170   49.H2    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111] — The solar heading costs a movement phase  [N:A]
+171   49.H1    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111] — The screen protects the wrong member  [C]
+172   49.H3    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111] — The battle is won on damage and lost on capacity  [N:P]
+173   07.H2    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002] — The two ships arrive separately  [C]
+174   08.H1    TUNED DEFENDER — Battle 3: Laurentix [fan60202] — Interception happens one phase late  [D]
+175   10.H3    TUNED ATTACKER — Diversions [fan90004] — A boarding attempt lacks numbers  [C]
+176   14.H1    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145] — The ships cannot bear  [D]
+177   20.H1    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005] — The jump pull creates predictable exposure  [D]
+178   28.H1    TUNED ATTACKER — Macharia’s End [mach] — A safe-range test makes the firing window too late  [N:A]
+179   31.H2    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003] — Escorts optimize their own exposure  [D]
+180   34.H1    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016] — The transport group misses its entry window  [C]
+181   36.H2    TUNED ATTACKER — B1 Sink the Bismark [fan90105] — A safe endpoint hides a fatal next leg  [C]
+182   02.H1    TUNED ATTACKER — Destroy The Docks [docks] — The pincer duplicates work  [N:A]
+183   16.H1    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111] — Close enough is not protective  [D]
+184   59.H2    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104] — The defender chases the carrier instead of the escape lane  [C]
+185   19.H2    TUNED DEFENDER — The Longest Travel [fan30003] — The smaller fleet pays for a missing ambush  [N:R]
+186   56.H2    TUNED DEFENDER — Hunter, Prey [fan70106] — Early exposure removes the raider’s ambush advantage  [N:R]
+
+TEST CARDS  /  SAME ORDER
+
+1   Existing records · check prerequisites and arithmetic first   /   ranks 1–29
+
+001   55.H1    TUNED ATTACKER — Line of Gehenna [fan60501]
+The ship that must win never enters play  [N:R]
+First: Inventory the attacking fleet and reserves for a Chaos Space Hulk. No hulk means no way to fly one into low orbit.
+Game test: Inventory every attacking hull and reserve before deployment. Compare with a source-verified hulk fixture at the same start line. Demand one identified, controllable objective hull with a legal orbit action; finding it in all original starts rebuts absence.
+Code audit: Follow sharpbench.pair from requested list to actual muster and fan678 sheet 164. Check whether the roster description is enforced or only displayed. Distinguish a playable Space Hulk class from a wreck with the hulk flag.
+
+002   18.H1    TUNED ATTACKER — Warp Storm [storm]
+Withdrawal becomes destruction  [N:E]
+First: Count failed Warp Storm return tests. With zero tests in the selected loss, a bad return roll cannot explain it.
+Game test: Replay the same end state with only the first failed attacking return test passed. A flipped final VP lead supports this; a deficit already larger than the recovered value rules it out for that battle.
+Code audit: Check stormReturn921 grouping, test111 target, warpDeath63 and the second finish call before comparing vp totals.
+
+003   28.H2    TUNED ATTACKER — Macharia’s End [mach]
+The gun has already been spent on ships  [N:A]
+First: Check whether the Planet Killer already spent its gun before the first charge window. Compare spent, broken and charge flags.
+Game test: Pair with a branch declining only optional regular shots before the first planet attempt. Compare ready turns, reload attempts, lead at first charge, and eventual planet destruction. If the gun never fired in ship mode or was ready at every geometric opening, discard this explanation for that loss.
+Code audit: Log the regularSight227 target set, regular129 guard returns, spent129, cool102, last129 and broken129 through recharge129 and charge102. Separate a normal shot, a failed reload, a malfunction and a miss on Macharia. A status still set at the end does not establish when it arose.
+
+004   30.H2    TUNED ATTACKER — Unknown Weapons [fan30026]
+The kill occurs but attribution breaks  [N:R]
+First: Count enemy carrier kills first. With no carrier destroyed there is no kill credit to misassign.
+Game test: For a verified attacker kill missing credit, restore only the responsible unit's marker in a paired continuation. A new successful exit supports attribution failure; complete original attribution or no ensuing opportunity weakens it.
+Code audit: Follow mark959 through by.from, pending damage, settled766 and prize959 to withdrawal.js; distinguish unrelated environmental deaths.
+
+005   52.H1    TUNED DEFENDER — Defensive Ring [fan50116]
+A station label substitutes for a target  [N:R]
+First: Look for an actual damageable station ID, not merely a map label. Also check the structures stored outside the ship list.
+Game test: Add only a shadow station-survival verdict to paired traces, requiring a real designated hull. Missing identity or surviving-station defeats support a mismatch; consistent destruction at defeat weakens it.
+Code audit: Check sheet 202 map parsing, actual fixed ships, sheetStop and sheetOutcome; never infer destruction from absence.
+
+006   50.H1    TUNED DEFENDER — Execution Hour [fan40126]
+There is no evacuation fleet to save  [N:R]
+First: Count mission-designated evacuation ships before asking why none escaped.
+Game test: Add only a shadow evacuation counter to a matched replay, requiring actual mission transports. An empty eligible set supports a setup gap; a full tracked convoy with credited departures challenges it. Do not score absence as zero escapes.
+Code audit: Trace setup683, freight683 creation, cargoReport and the sheetStop branch reached.
+
+007   07.H3    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+Conversion dice rather than approach quality  [N:E]
+First: Was a landing roll reached? A ship destroyed on approach never rolled poorly at the planet.
+Game test: Branch matched pre-test states varying only the landing dice across their distribution. Frequent changed outcomes support conversion variance; absent tests or little verdict movement refute it.
+Code audit: Check disengageTests timing, tried1044 reset by turn, success1044 and sheetOutcome landing against survivors after failure.
+
+008   29.H2    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+A sensible retreat strands the victory condition  [N:P]
+First: Separate withdrawals from deaths. If the Orks all died, last-ship retreat did not produce a draw.
+Game test: Veto only elective retreat by the last active Ork in paired continuations. Converting draws into eliminations of the Navy supports this; no eligible retreats or merely more Ork deaths refute it.
+Code audit: Trace sharpFlee versus forced branches in disengageTests and the live/dead tests in sheetOutcome, including escort eligibility.
+
+009   20.H3    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+Escort losses are amplified by scoring  [C]
+First: Subtract the recorded escort premium from the end score and check for a lead reversal. That is sensitivity, not proof of bad steering.
+Game test: Rescore the identical paired battle without only the Iconoclast premium. Reversed leads support premium sensitivity; a large residual deficit points elsewhere.
+Code audit: Reconcile force1146 and vp’s individual dead count with report1148, then inspect how stakeOf93 averages hypothetical losses across the escort unit.
+
+010   09.H1    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+Killing the screen stops the landings  [C]
+First: Check whether opposition was eliminated below the landing threshold, then inspect stop timing. The final roster alone does not say which happened first.
+Game test: Pair battles withholding only the lethal volley against the final opposing survivor while short of 800. Additional landings reversing the verdict support premature termination; endings by time or swarm destruction weaken it.
+Code audit: Trace game.js 12231–12233 sol and swarm predicates against contact1044 timestamps and final landedValue.
+
+011   23.H1    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+An otherwise salvageable cruiser becomes a prize  [C]
+Game test: In a paired diagnostic disable only successful prize transfer, retaining combat damage. A surviving cripple and reversed VP lead support capture as decisive; no transfers or unchanged losses weaken it.
+Code audit: Follow canTakePrize, capture923’s crew crossing below zero, prize1159 and vp’s exclusion of prize units from ordinary scoring.
+
+012   27.H3    TUNED DEFENDER — Alien Intervention [alien135]
+The scheduled reinforcement is not the force the diagnosis assumes  [N:R]
+Game test: Build a ledger from actual deployed and reserve hulls, separating ineligible lists. Compare matched eligible forces with full legal allied allocation against their original muster, preserving policies. Test one known wing casualty with no other damage. Reject if muster, casualty credit and support odds agree throughout.
+Code audit: Follow ally553, alone456, startAlienBattle and the wing group assignment through vp and benchDone. Check team ownership, whether unused reserves are charged, and whether an allied kill or loss is counted once. Separate a source discrepancy from an unfavorable but legal fleet.
+
+013   33.H1    TUNED DEFENDER — The Engagement at Norduun [fan40116]
+The measured loss is a different verdict  [N:R]
+Game test: For role-verifiable paired records change only the final judge to the printed table, excluding equality and unmappable fleets. Flipped losses support scoring mismatch; agreement on all eligible cases weakens it.
+Code audit: Trace fan678.js n=104 through finish, sheetResult and sheetOutcome's undefined fallback; check transport valuation and record cruiser grade separately.
+
+014   50.H2    TUNED DEFENDER — Execution Hour [fan40126]
+The decisive kill is not a decisive event  [N:R]
+Game test: On matched fixtures with a verified mission Planet Killer, change only terminal adjudication to honour its destruction. Converted losses support this; survival throughout refutes that mechanism. No designated hull means unavailable, not a missed shot.
+Code audit: Inspect game.js finish around lines 12398–12432, sheetResult and the separate G.pk handling.
+
+015   11.H1    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+The direct approach exposes the only attacker  [N:A]
+Game test: Pair runs changing only the ordering of valid touching paths to lowest forecast incoming damage first. More surviving boarders and attempts support approach exposure; no alternate paths or deaths before contact range contradict it.
+Code audit: Inspect shell1187 pathFor samples, immediate return at game.js 10503 and fleet971 actual attackers.
+
+016   38.H3    TUNED ATTACKER — Planetary Assault [assault]
+The fleet misses the held-field payoff  [N:P]
+Game test: Prioritize only a legal finishing shot on the last active nonfixed defender in paired endings. A new field award crossing six supports missed closure; no eligible survivors or continued shortfall refutes it.
+Code audit: Compare groundEnd's mobile counts with assaultResult's heldF and last filters; do not substitute ordinary landing capacity for that count.
+
+017   53.H3    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+The landing die decides after successful delivery  [N:E]
+Game test: In paired replays replace only the first failed qualifying landing die with the minimum success. Converted losses support roll sensitivity; no qualifying rolls or unchanged verdicts reject it.
+Code audit: Reconcile arrive1044 surviving assault craft, pod contributions, drop1044 totals, landed1044 and sheetOutcome’s landing branch.
+
+018   60.H1    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+There is no legal objective target for the AI  [N:R]
+Game test: Inventory the two objective IDs, then stage one clear legal attack by each permitted weapon type. Compare target lists before and after eligibility filtering with the player’s legal list. If both parties have the required bases and identical legal targets, reject.
+Code audit: Inspect fan678 roster resolution, hull flags, alive, sharpValue’s hulk guard, and sharpWave. Verify 8 hits, 5+ armor, no turrets or shields and critical immunity separately. Do not globally allow wreck targeting.
+
+019   58.H3    TUNED DEFENDER — Rath's Last Stand [fan80031]
+The sampled defender cannot reproduce the intended pursuit  [N:E]
+Game test: Separate actual Tyranid defenders from substitutions. On fresh matched seeds compare source-legal Bakka versus Tyranid forces and the diagnostic lists. Measure the earliest reachable interception of the farthest attacker before choosing targets. Reject if reachable opportunities are equally common and passed up.
+Code audit: Check bench list resolution, illustrative deployment in fan678, sharpFac versus actual ship classes, and sheet 86’s attacker mapping. Do not generalize from faction metadata alone.
+
+020   47.H1    TUNED DEFENDER — The Bait [fan20201]
+The hunt has become a frontal engagement  [N:R]
+Game test: In paired trials change only the defender’s opening deployment depth within its legal strip. A later first broadside and fewer early cripples support opening exposure; unchanged contact timing weakens it.
+Code audit: Trace zones678 and deployed reserves against scenarioHooks.js bait; verify which path actually runs.
+
+021   52.H2    TUNED DEFENDER — Defensive Ring [fan50116]
+Nominal force disparity becomes real attrition  [N:E]
+Game test: In paired diagnostics reduce only the attacking allowance to the defender’s actual deployed value. Smaller early fire disparities and recovered results support material pressure; persistent losses at parity point elsewhere.
+Code audit: Compare fan678.js sheet 202 allowances, actual buildPts, free fixed units and effective weapons after the first cripple.
+
+022   50.H3    TUNED DEFENDER — Execution Hour [fan40126]
+An open approach favours the attacking guns  [N:R]
+Game test: If dimensions are verified, add only the missing planet at the marked location in paired trials. Changed sight lines and fewer early defender casualties support this; unchanged firing opportunities weaken it.
+Code audit: Compare the sheet 71 map with field678 output, actual terrain and sharpMove’s incoming estimates.
+
+023   57.H1    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+There is no persistent six-field objective in the tested battle  [N:R]
+Game test: With opposition still present elsewhere and VP held constant, occupy five fields and revisit one, then occupy the sixth. Only the latter should reveal the Haven. Check the alternative Eldar withdrawal route separately. A correct transition and verdict rebut this gap.
+Code audit: Inspect fan678 map construction, sheetStop and finish for 177, looking for a stored set rather than a total of visits. Do not substitute another scenario’s boarding search.
+
+024   61.H1    TUNED ATTACKER — The Shattered Gate [fan90165]
+The terminal comparison lacks the gate bonuses  [N:R]
+Game test: With equal fleet points test intact uncontested control, enemy contest, destruction by the attacker, and intact denial by an Eldar protector. Expect the proper 300, zero control, 200, and 300 bonuses respectively. If all four are credited to the right parties, move to tactics.
+Code audit: Check gate object creation, team identity, destructor credit, sheetPoints.awards, claimScore and vp. Distinguish the turn-six printed end from a fallback turn count in the catalogue.
+
+025   19.H1    TUNED DEFENDER — The Longest Travel [fan30003]
+The benchmark may be deciding another contest  [N:R]
+Game test: Where a designated hull exists, change only terminal adjudication in a paired replay to the recorded exit rule. Reversals support mismatch; identical verdicts weaken it. No hull makes this comparison undefined.
+Code audit: Follow fan678.js record 109 through sheetGoals.js goals, sheetResult and game.js finish; identify the actual winner branch.
+
+026   46.H1    TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+The automatic rescue route is unavailable  [N:R]
+Game test: Pair the replay with a read-only contact tracker at the printed port using verified flagship identity and dimensions. Surviving contact windows in losses support missed opportunities; none weakens it. Missing identity makes this untestable.
+Code audit: Check field678, sheetStop and sheetResult for station creation, declaration and survival state.
+
+027   51.H1    TUNED DEFENDER — Commerce Raiders [fan40202]
+The leader strip exposes actual scoring ships  [N:R]
+Game test: In paired deployments put only the highest-value forward unit into a legal rear slot. Reduced first-turn incoming fire and smaller VP deficits support exposure; unchanged exchanges argue against it.
+Code audit: Compare zones678’s two defender rectangles, actual unit roles and vp credit for each loss.
+
+028   19.H3    TUNED DEFENDER — The Longest Travel [fan30003]
+Fire chases immediate damage rather than the mission hull  [N:P]
+Game test: On a verified intercepting roster change only first legal target priority to that hull until crippled. More crippled crossings support target dilution; no shot opportunities or unchanged health weaken it.
+Code audit: Check sharpLoss, stakeOf93 and stakes93’s hypothetical cripple value against actual flagship identity and crossing state.
+
+029   56.H1    TUNED DEFENDER — Hunter, Prey [fan70106]
+The trainer sees the wrong price for leaving  [N:R]
+Game test: Compare identical endings with a healthy 200-point raider present versus legally disengaged and no other changes. Demand +20 raider bonus and no hunter withdrawal credit. Independently put a hunter worth 180 into orbit and expect +180. Correct deltas disfavor a reward error.
+Code audit: Reconcile vp, relicScore480, sheetPoints.awards[203], sheetTotal and the score passed to benchDone. Log escape, voluntary withdrawal and forced exit as different causes.
+
+
+2   Re-score or stage a small state   /   ranks 30–53
+
+030   43.H2    TUNED ATTACKER — A2 The Road to Hell [fan10141]
+The jump breaks a nominal tie  [N:R]
+Game test: Rejudge paired endings with only the jump increment removed. Losses turning into ties isolate its effect; unchanged winners above the band reject it.
+Code audit: Compare points751 inputs with benchDone totals and the central rift passage setting jump751, separately from grade750.
+
+031   41.H3    TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+Flagship accounting magnifies a normal trade  [N:R]
+Game test: Regrade identical paired records suppressing only overlapping command credit on the flagged victim as a diagnostic. Changed bands and verdicts support accounting sensitivity; no overlap or stable outcomes refute it.
+Code audit: Follow sheetTotal, objectiveTally and vp call guards through relicScore480; confirm actual additions before calling anything duplicated.
+
+032   58.H2    TUNED DEFENDER — Rath's Last Stand [fan80031]
+Disengagement produces a third outcome  [N:R]
+Game test: Compare the final Imperial ship dead, disengaged, off board, and live on turn eight. Repeat at turn seven. Record winner and exact stop turn. If none of the three drawn records contains a non-dead absentee, set this aside for them.
+Code audit: Check sheetOutcome’s local dead and live predicates, limits.turn and ordinary termination. Mark ambiguous printed cases unresolved; do not award the defender an invented win.
+
+033   62.H3    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+A setup or stop condition is deciding a different battle  [N:R]
+Game test: With warships on both sides, remove the final freighter alone. Expect continued play unless another valid stop applies. Then remove the last defending warship and compare the result with an independent on-table inventory. Reject a stop fault if both transitions agree.
+Code audit: Inspect deliveryGoals[154], cargoReport.done, sheetStop fall-through, ordinary elimination and the survival verdict. Verify actual class lists and initial positions against the specified encounter before generalizing beyond this fixture.
+
+034   25.H1    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+Separate escapees pool information too effectively  [N:R]
+Game test: Rescore the paired terminal state changing only the union to the largest individual returned set. Rank reversals support pooling; identical sets or ranks weaken it.
+Code audit: Compare each ship’s scan973 history, copied IDs and disengagement status with intel973’s Set and finish override.
+
+035   47.H3    TUNED DEFENDER — The Bait [fan20201]
+Withdrawal is valued against the wrong ledger  [N:R]
+Game test: Rescore paired endings using only destroyed and crippled credit, holding all actions fixed. Losses disappearing support ledger sensitivity; unchanged deficits reject that explanation. Keep any disputed early-exit charge separate.
+Code audit: Compare sharpFlee decisions, vp’s disengagement and salvage terms, sheetPoints.js awards and the actual sheetResult fallback.
+
+036   55.H2    TUNED ATTACKER — Line of Gehenna [fan60501]
+The hull succeeds but the verdict ignores it  [N:R]
+Game test: In a source-valid diagnostic state put the hulk one legal step from low orbit while behind on VP. Compare entering to stopping outside. Require an immediate attacker win only on entry. Repeat ahead on points with the hulk destroyed. Opposite VP must not overturn the objective.
+Code audit: Inspect sheetStop, sheetResult, finish and the earlier special-case returns for 164. Track whether the low flag is set before the end check. If these tests fail, do not treat the old sample as descent evidence.
+
+037   04.H2    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+The wave may advance twice per numbered turn  [N:R]
+Game test: In an isolated paired sensitivity replay allow one pulse per numbered turn only. Substantial additional saved value from previously swept ships supports cadence pressure; one observed pulse already or unchanged casualties refutes it.
+Code audit: Match game.js 4879 calls to pulse1044, actor transitions and burnShip1044; verify intended timing independently.
+
+038   01.H2    TUNED DEFENDER — Navigate The Storm [navigate]
+Cargo resolves before the screen  [N:R]
+Game test: Replay delaying only the last live transport one legal activation when a capital can cross. A newly completed quarter and reversed verdict support timing; no reachable intact value or an already decisive raid refutes it.
+Code audit: Timestamp count98 done checks in game.js 12262 against saved, live, out and raid.
+
+039   01.H3    TUNED DEFENDER — Navigate The Storm [navigate]
+Squadron losses erase evacuated value  [N:R]
+Game test: On paired runs prioritize bracing only the squadron one casualty from disqualification. Retained credited points at similar cargo counts support this; no contested threshold or unchanged credit argues against it.
+Code audit: Reconstruct count98 per unit, separating transport and escort dead counts from individual capital hurt checks.
+
+040   26.H3    TUNED ATTACKER — Daemon Blockade [daemon131]
+Squadron attrition devalues ships already through  [N:R]
+Game test: In an escort-bearing pair change only the exposed trailing escort’s first legal brace decision. Keeping deaths below half and restoring full escape credit supports this; no threshold crossing or equivalent losses weaken it.
+Code audit: Reconcile blockade.escortVP’s dead count and escaped subtotal with stakeOf93’s averaged escort stakes and final unit membership.
+
+041   17.H2    TUNED ATTACKER — Craftworld Assault [iyanden]
+The fortress rejects the first foothold  [N:E]
+Game test: Flip only the first rejected assault point to accepted in a paired diagnostic. Earlier fort damage and additional later conversions beyond that point support feedback; a one-point difference alone weakens it.
+Code audit: Log ap138 inputs, stop138 rolls, G.ap and fort138 before each damage138 check.
+
+042   30.H3    TUNED ATTACKER — Unknown Weapons [fan30026]
+A marked unit cannot pass the escape test  [C]
+Game test: Replay the same marked positions with just the nearby-enemy modifier removed diagnostically. More successful tests before extinction support suppression; no test before destruction or identical failures point elsewhere.
+Code audit: Record disengageLd components, group membership, dice and won959 in disengageTests; reconcile with sheetOutcome's hunt branch and turn limit rather than VP.
+
+043   36.H1    TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+The valuation misses the enemy-kill premium  [C]
+Game test: Set only the hypothetical killer to the opposing team for Bismark death probes in paired runs. Changed defensive or firing choices yielding better credited kill trades support undervaluation; unchanged stakes or outcomes weaken it.
+Code audit: Compare stakes93 clone mutations with actual damage attribution, objectiveTally and sheetPoints.js claimScore's sunk handler.
+
+044   38.H2    TUNED ATTACKER — Planetary Assault [assault]
+A small concession costs a whole point  [C]
+Game test: In paired near-threshold positions add only a movement cost for expected exposure crossing the next defender rounding boundary. Fewer penalty steps converting otherwise similar raw AP into wins support this; unchanged steps or deficits exceeding the saving weaken it.
+Code audit: Reconstruct assaultResult from actual va and vd, not their difference, alongside sharpBold's risk input.
+
+045   60.H3    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+The engine rewards ordinary casualties rather than the first hulk kill  [N:R]
+Game test: Hold ship losses strongly against the defender. Flip only the opposing objective’s final hit and record stopping time and winner; repeat with sides reversed. Consistent objective wins rule out this explanation. Quarantine simultaneous destruction until the source resolves it.
+Code audit: Check sheetStop, sheetResult, finish and awards[83]. Record which path settles, including an undefined sheet verdict leaving the default VP winner in place.
+
+046   46.H2    TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+The fallback prices the wrong casualties  [N:R]
+Game test: For time-limit pairs with verified named hulls, change only the fallback scorer to the printed ledger. Reversed winners support misvaluation; identical rankings weaken it. Do not substitute arbitrary flagships.
+Code audit: Reconcile sheetPoints.js awards, vp’s hulk award and sheetTotal with named casualty records and termination reason.
+
+047   51.H3    TUNED DEFENDER — Commerce Raiders [fan40202]
+A profitable last kill is underestimated  [N:R]
+Game test: In paired endings with identified cargo, add only the surviving-cargo payout on verified raider clearance. Reversed losses support a missing collective award; no surviving cargo at clearance weakens it.
+Code audit: Check sheetStop, sheetPoints.js awards and sheetTotal against reserves and final raider status; avoid borrowing another raid’s stop rule.
+
+048   61.H2    TUNED ATTACKER — The Shattered Gate [fan90165]
+The wrong distance is used to decide who contests  [N:R]
+Game test: Create two endings with identical capital-to-gate distance, placing an enemy 9 then 11 cm from the capital at a constant gate distance. Verify scoring first, then compare candidate ranks for positions producing those states. Reject if both verdict and preference react correctly.
+Code audit: Check ship bases, centimeters versus table units, capital eligibility, distCm, objectiveValue and pathFor. A score change without any movement response indicates missing representation, not a scoring bug.
+
+049   11.H3    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+Contact converts poorly even with preparation  [N:E]
+Game test: Branch identical boarding states varying only opposed boarding dice. Frequent switches from attacker elimination to breach support resolution variance; losses before any contest refute it.
+Code audit: Inspect game.js 7679–7717, BOARD_CRIT thresholds, kill971 and breach971 against sheetOutcome hive.
+
+050   17.H3    TUNED ATTACKER — Craftworld Assault [iyanden]
+Losing one healthy scorer costs twice  [C]
+Game test: Change only the first eligible brace decision on a near-crippled capital in the pair. Preserving it and crossing six adjusted points supports this; no held field or unchanged total weakens it.
+Code audit: Reconcile assaultResult’s heldF, last, floor and ceiling terms with hull status and final stop138 rolls.
+
+051   34.H3    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+The race is decided by opening tempo  [N:E]
+Game test: Swap only first actor in matched starts. If the winning side follows initiative and the trailing side had enough ready points next activation, tempo is credible; persistent Marine leads weaken it.
+Code audit: Inspect deploy1061, start1061, the race branch in over and each side's potential next assault yield.
+
+052   48.H1    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+An attractive shot costs the last crossing  [D]
+Game test: For paired final approaches force a legal scoring exit whenever already offered. More escaped value and fewer deaths support hesitation; no bypassed exits or unchanged results refute it.
+Code audit: Compare sharpMove rankings with crossesExit, G.entry685, escapeDirection and the escaped flag at removal.
+
+053   40.H1    TUNED ATTACKER — Space Assault [spaceport]
+The finishing shot goes elsewhere  [N:P]
+Game test: Force only the first available attacker volley with a credible station kill chance that was instead aimed elsewhere, in paired continuations. More station deaths reversing results support missed conversion; prior lethal pending damage or unchanged results weaken it.
+Code audit: Compare dockBonus49, doomed50, sharpValue, weighted target rankings and final portPoints65 before counting a missed shot.
+
+
+3   One local hook or decision log   /   ranks 54–114
+
+054   28.H3    TUNED ATTACKER — Macharia’s End [mach]
+The defense reaches the firing lane before the screen  [C]
+Game test: Keep the Planet Killer’s choices fixed. At the last pre-volley activation divert a single legal escort shot toward the highest expected incoming damage source. Compare hostile firing opportunities and time above half hull through charge three. Reject if the lane is uncontested, the beam fires and misses, or the intervention cannot change incoming fire.
+Code audit: Trace intercept105, bestMoves, sharpValue, stakes93 and the G.pk checks in the battle end logic. Record shot resolution, cripple transition, hit102 and machDown in event order. Test simultaneous crippling and planet hit separately; do not assume the signed margin picks the winner.
+
+055   09.H3    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+Near misses do not count as contact  [C]
+Game test: Add only a legal tangent-contact candidate per unlanded unit in paired replays. More credited points from previously near ships support sampling failure; available contact moves already rejected indicate valuation instead.
+Code audit: Compare pathFor validity and aim1044 ranking to post-movement contact1044 and rim1044 tolerance.
+
+056   10.H2    TUNED ATTACKER — Diversions [fan90004]
+The boarding evaluator rejects the mission action  [N:P]
+Game test: In paired contact states override only a negative sharpBoard decision for an otherwise eligible Crowe attacker. More declarations converting to captures support refusal; no eligible refusals or uniformly failed actions weaken it.
+Code audit: Trace game.js 11848–11851, fired flags, sharpBoardOdds and declareBoard.
+
+057   45.H1    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+Chaos follows a receding target  [D]
+Game test: Remove only the defender’s Destiny attraction in paired courses. Better broadside availability and VP despite longer pursuit distances support diversion; fewer kills and worse trades contradict it.
+Code audit: Trace objectiveAI.js aims.destiny by team, the exact name match and sharpMove’s goal delta for each candidate.
+
+058   07.H1    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+Silent running spends the approach window  [N:A]
+Game test: Pair openings disabling only the first optional silent drift. Earlier eligible rim arrivals and more rolls support wasted tempo; faster destruction or unchanged contact timing favors concealment instead.
+Code audit: Inspect drift1044 distance and rim gates, moved state and landing1044 exclusion of silent ships.
+
+059   16.H3    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+A critical disables the anchor  [N:E]
+Game test: In an isolated pair suppress only the first dock battery disable while retaining hull damage. Restored shots that drive off the last attackers support this; no relevant critical or unchanged outcome weakens it.
+Code audit: Follow critRoll into dock.crit, then disabled’s battery48 check and won1051’s attacker-presence branch.
+
+060   05.H3    TUNED ATTACKER — Cadian Line [fan30202]
+Orders sacrifice concealment for speed  [N:P]
+Game test: On matched runs withhold only voluntary special orders on unseen infiltrators. Fewer detections in that extra band and more exits support this; slower losses without delayed detection argue against it.
+Code audit: Trace dash1119, order assignment at game.js 7919, range1071 and the safe1071 shooting skip.
+
+061   23.H3    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+The fastest escorts attract replacement strikes  [D]
+Game test: Change only the escort group’s first legal speed to keep a cruiser ahead in the pair. Redirected strikes and a lower net loss including premiums support lead exposure; compensating cruiser losses weaken it.
+Code audit: Record flights1146’s sorted targets separately for boat and non-boat groups, jump1146 timing and report1148’s bonus count.
+
+062   42.H1    TUNED DEFENDER — Death and Glory! [fan10069]
+The first command failure costs the whole attack  [N:P]
+Game test: In paired openings reserve the first available reroll for a capital order. More successful decisive orders and better opening exchanges support this; unchanged order completion or worse trades argue against it.
+Code audit: Trace start961 leadership changes through ldNow and sharpReroll; record order sequence, roll, remaining rerolls and failed tests.
+
+063   62.H2    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+The last defender is a low-value transport  [N:P]
+Game test: Keep attacker retreats unchanged. At the first safe opportunity compare one legal volley against a freighter with the original target. Measure enemy live counts by class, last reachable contact and result. Reject if no transport actually counted or if escorts alone determined all endings.
+Code audit: Follow setup683, freightLoss, stakes93 and sheetOutcome’s survival branch. Check the difference between scoring no cargo VP and counting as a surviving ship.
+
+064   27.H1    TUNED DEFENDER — Alien Intervention [alien135]
+The fleet commits before strength arrives  [D]
+Game test: For identical eligible rosters, keep the reinforcement schedule fixed. In one branch constrain only the first defender move to keep two supporting ships in range of the threatened flank. Compare VP and crippled hull value immediately before entry, then final result. If the deficit only opens later, reject early commitment.
+Code audit: Inspect sharpMove’s return-fire sharing divisor and sharpBold’s use of current VP. Compare nearby allies counted within 45 cm with those actually able to bear next activation. In startAlienBattle verify the reinforcement is initially in reserve and that the fleet can take allies at all.
+
+065   15.H2    TUNED DEFENDER — Pelucidar [pelu]
+The orbit incentive costs concentration  [D]
+Game test: Zero only Tuned’s goal weight in the pair. More guns bearing on the same newcomer and higher net VP per wave support this; unchanged courses or worse exchanges undermine it.
+Code audit: Inspect moonRing and ringValue in objectiveAI.js beside sharpMove’s best outgoing gain and shared threat estimate.
+
+066   26.H1    TUNED ATTACKER — Daemon Blockade [daemon131]
+Progress is too slow for the deadline  [C]
+Game test: Increase only Tuned’s run weight in a paired replay. More timely intact crossings and higher net VP support underpriced urgency; unchanged exits or offsetting destruction weaken it.
+Code audit: Compare sharpObj, runPull and remaining legal movement with scenarioHooks.js blockade.breakthrough and actual escaped flags at expiry.
+
+067   31.H1    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+Freight spends too long in the killing zone  [C]
+Game test: Increase only the freight run coefficient in paired starts. Earlier crossings with more survivors and improved net cargo points support delay; faster advance into equivalent or worse losses refutes it.
+Code audit: Compare sharpObj, runPull and escapeDirection against the actual freight direction, then reconcile sheetTotal and freightLoss separately.
+
+068   29.H1    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+The damaged cruiser draws fire away from the relief force  [D]
+Game test: In matched openings switch off only the Ork Thebes proximity reward. Earlier relief casualties followed by fewer active Imperials at closure support diversion; the same engagement order or more survivors argue against it.
+Code audit: Compare objectiveAI.js aims.thebes with thebes816 and sharpMove; log actual weighted deltas, repairs and alternative firing arcs.
+
+069   33.H3    TUNED DEFENDER — The Engagement at Norduun [fan40116]
+Tuned discounts concentrated retaliation  [D]
+Game test: Remove only the defender's threat-sharing discount in paired continuations. Fewer focused cripplings and a better frozen result support optimism; unchanged casualties or lost attacks outweighing savings refute it.
+Code audit: Inspect sharpMove's share, evThreat and sharpHits predictions against actual return targets and credited losses.
+
+070   42.H2    TUNED DEFENDER — Death and Glory! [fan10069]
+The Navy advances between two threats  [D]
+Game test: Remove only that sharing discount in paired Navy moves. Fewer concentrated hits and later first cripples at comparable outgoing damage support it; unchanged exposure weakens it.
+Code audit: Compare start961 coordinates with sharpMove’s share, evThreat estimates and actual enemy target concentration.
+
+071   40.H2    TUNED ATTACKER — Space Assault [spaceport]
+The assault costs more than it can win  [D]
+Game test: Remove only the station-specific movement attraction in paired starts, retaining target valuation. Lower attacker casualties and improved outcomes despite later station damage support tunnel vision; reduced captures of the bonus without survival gains refute it.
+Code audit: Separate normal75's yard50 contribution from sharpMove exposure and stakes93, and compare ordinary VP excluding both station bonuses.
+
+072   44.H1    TUNED ATTACKER — Deadline (BFG half) [fan10416]
+Repeated battery fire changes the exchange rate  [N:R]
+Game test: In paired trials neutralize only battery damage, retaining aim and scatter draws. Later cripples and reversed VP deficits support the battery explanation; similar losses without damage weaken it.
+Code audit: Link deadline1150 shots to novaFire impacts, shields stripped, subsequent fleet hits and final hull awards.
+
+073   44.H3    TUNED ATTACKER — Deadline (BFG half) [fan10416]
+The attacker fails to cash in its own fire  [N:P]
+Game test: Zero only the attacker’s threat coefficient in matched shooting decisions. More confirmed kills and improved fleet VP with similar battery exposure support under-finishing; stronger return fire and worse VP reject it.
+Code audit: Decompose sharpWorth into sharpVP and weapon or threat terms and compare selected targets with actual casualties.
+
+074   52.H3    TUNED DEFENDER — Defensive Ring [fan50116]
+A six-turn clock rewards immediate conversions  [N:P]
+Game test: Remove only the defender’s threat premium in paired last-turn target choices. More destruction credit and improved verdicts support horizon error; unchanged rankings or greater retaliatory losses weaken it.
+Code audit: Compare sharpThreatOf and sharpWorth components with remaining activations, maxTurns and final vp.
+
+075   15.H1    TUNED DEFENDER — Pelucidar [pelu]
+The Navy cuts off its recovery  [N:A]
+Game test: In the paired run postpone only the stagnation trigger by one turn. A recovered post-exit lead reaching 2000 supports premature departure; further erosion or no triggered delay weakens it.
+Code audit: Log pelLeave83’s projected exit charges, history and all flag against the signed final lead in scenarioHooks.js pelu.marginResult.
+
+076   04.H1    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+Generic escape rewards the wrong edge  [C]
+Game test: Pair runs suppressing only the nearest-left-edge contribution to pull681. Greater early clearance from the front and saved value support conflict; identical rankings or deaths well ahead of the wave weaken it.
+Code audit: Compare sharpObj, aim1044 and crossesExit for each candidate.
+
+077   13.H1    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+The whole fleet chases one wounded cruiser  [C]
+Game test: Pair runs removing only the quarry multiplier in yard953. More distinct cruisers engaged before disappearance and more complete clears support excessive concentration; slower kills without better coverage oppose it.
+Code audit: Compare hunt956 movement and quarry956 selections against shield state and pending damage.
+
+078   45.H3    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+The damaged Chaos line breaks first  [D]
+Game test: In matched setups restore only Chagranathar’s two missing hits as a sensitivity control. Delayed crippling and better outgoing fire support initial fragility; unchanged losses argue elsewhere.
+Code audit: Verify the defender damage array in game.js lines 2893–2898, then trace sharpBrace decisions and subsequent effective batteries.
+
+079   43.H1    TUNED ATTACKER — A2 The Road to Hell [fan10141]
+The approach starts before the protection is there  [D]
+Game test: Suppress only pre-final centralRoad attraction in paired attacks. More healthy value inside at expiry supports premature entry; more healthy ships stranded outside refutes the remedy.
+Code audit: Log proximity, selected endpoint, first cripple and secure754 status against score754 at expiry.
+
+080   41.H2    TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+A zero-price transport is the decisive target  [N:P]
+Game test: Prioritize only a legal enemy cargo finisher when counts are tied late. A new bounty advantage converting otherwise tied primary bands supports underpricing; unchanged counts or primary losses swamping it weaken the idea.
+Code audit: Compare count832, bonus832 and points751 against stakes93 and sharpValue before the shot.
+
+081   14.H2    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+The wrong rock gets the volley  [N:P]
+Game test: Replace only that sort with earliest projected defended-edge crossing in the paired battle. Fewer wasted kills and lower past1048 support misallocation; identical targets or unchanged crossings weaken it.
+Code audit: Trace game.js:11864 through fireAtOrd and rocksMove1048, recording direction, stops, exit edge and remaining hits.
+
+082   23.H2    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+The carrier spends its bays on the wrong job  [N:P]
+Game test: Change only the first eligible Styx launch to fighter cover in a paired run. Fewer bomber hits and more uncrippled jump arrivals support air defence; unused cover or unchanged damage weakens it.
+Code audit: Compare force1146, flights1146 replacement types and sharpStrike versus the cap weight in launch valuation.
+
+083   12.H2    TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+Fire goes to easier supporting ships  [N:P]
+Game test: Pair runs breaking target choice in favor of the enemy flagship whenever legally available, leaving movement unchanged as policy. More flagship damage and clean wins support distraction; few legal shots or unchanged outcomes oppose it.
+Code audit: Compare sharpValue and sharpVolley rankings with actual flag873 targets and pending losses.
+
+084   24.H3    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+Crippling is mistaken for finishing  [N:P]
+Game test: Give only the first eligible follow-up volley priority on a revealed crippled carrier in the pair. More confirmed kills and improved final VP support dilution; worse exchanges weaken it.
+Code audit: Reconcile dockBonus49 and target alternatives with bonus1154 and report1154, avoiding double-counted premiums.
+
+085   20.H2    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+The relay keeps replenishing the threat  [N:P]
+Game test: Redirect only the first available anti-ship volley toward the relay in a paired replay. Earlier relay loss followed by fewer replacements and better net VP supports suppression; surviving waves doing the same damage weakens it.
+Code audit: Inspect flights1146’s alive and remaining checks and over’s separate requirement that attacking waves be gone.
+
+086   25.H2    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+A second escort changes the verdict  [N:P]
+Game test: Redirect only the last legal shot toward the prospective second escort in a pair. Losing full status and reverting to VP supports this; another qualifying return weakens it.
+Code audit: Trace intel973’s unit equality check and fleet973’s historicalWing escort membership.
+
+087   30.H1    TUNED ATTACKER — Unknown Weapons [fan30026]
+Pressure spreads across several decks  [C]
+Game test: In paired battles give the existing deck shooting bonus only to the lowest remaining hull among legal carrier targets. Earlier first credited kills and more attempts support fragmentation; unchanged kill timing or no overlapping options refute it.
+Code audit: Check start959 deck flags, aims.deck, dockBonus49 and sharpValue rankings against remaining hull and pending losses.
+
+088   37.H1    TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+Boarding looks profitable only in isolation  [N:P]
+Game test: Decline only the first optional attacker boarding in paired contact states. More net VP through the following reply supports overcommitment; no attempt or a worse exchange weakens it.
+Code audit: Check sharpBoardOdds, grip, sharpRank and boardFight outcomes, distinguishing flagship contact from ordinary targets and recording subsequent lost activations.
+
+089   37.H2    TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+Bracing sacrifices the countervolley  [N:P]
+Game test: Raise only the attacker brace opportunity-cost coefficient in paired battles. More net credited damage after the next activation supports excessive bracing; greater own losses without compensating output refute it.
+Code audit: Inspect sharpBrace, by.weapons eligibility and actual next-turn firing arcs versus its stationary estimate.
+
+090   53.H2    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+Protective bracing locks out the delivery  [N:P]
+Game test: In paired branches decline only the first optional brace while launch-ready in the well. More successful drops support opportunity cost; destruction before launch or no change argues against it.
+Code audit: Trace sharpBrace, disabled bays, reserve983 and the first failing standby1044 guard for each carrier.
+
+091   59.H3    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+Fire priorities lag the transfer of the captain  [N:A]
+Game test: At the first same-turn defensive shot after capture, compare cached scores with a fresh computation in a separate copy. Invalidate solely on transfer. Require a changed target rank and better escape denial. If the turn always advances or no cached stakes exist, reject this mechanism.
+Code audit: Trace capture877, STAKES93, stakes93, stakeOf93 and sharpValue. Compare cached and fresh entries for the exact holder index. Exclude hypothetical judge93 events from the real capture count.
+
+092   59.H1    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+The decisive choice is fighter cover before capture  [N:P]
+Game test: Match initial patrol timing. Change only the first eligible defensive launch to legal fighter cover over the trader. Compare boats reaching contact, raid rolls, capture time and winner. If capture is always by direct raid or happens despite effective cover, deprioritize this.
+Code audit: Follow the isVisions launch branch, sharpLaunch, wave survival and both capture877 call paths. Distinguish the attacking wave from its parent ship and verify which becomes the holder.
+
+093   62.H1    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+The learning signal favors preserving points over preserving presence  [N:P]
+Game test: On the last active attacker’s legal retreat decision, replay with voluntary withdrawal suppressed only for that hull. Compare survival through the next activation and winner. Reject if every last ship was destroyed without a retreat choice.
+Code audit: Trace sharpFlee, sharpRank, disengagement order resolution and the final live predicate. Confirm that another fixed, reserve or off-board unit is not mistakenly counted as a replacement.
+
+094   08.H3    TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+Losing the last mobile defender changes settlement  [D]
+Game test: Pair runs increasing only survival priority for the last mobile defender. Similar raw landings but a removed bonus flipping the total below six supports this; zero bonus in baseline losses refutes it.
+Code audit: Recompute assaultResult heldF, last and both 500-point roundings at siege1053 termination.
+
+095   02.H3    TUNED ATTACKER — Destroy The Docks [docks]
+Too little reserve value becomes reachable  [N:E]
+Game test: Pair each setup with only the first failed reserve arrival converted to success as a diagnostic. Earlier legal shots closing the reserve gap while installations still fall support scheduling pressure; ample early targets already present refute scarcity.
+Code audit: Log docks.js need, reinforce and report by unit, including arrival, exposure, death and total cost.
+
+096   09.H2    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+Reserve timing makes enough value unreachable  [N:E]
+Game test: Replay converting only the first failed wave check to success. More reachable points and earlier threshold crossings support arrival pressure; ample reachable value already deployed or no failed checks refute it.
+Code audit: Match callWave1044 and deployWave1044 to each unit’s reserve state, speed and minimum rim distance.
+
+097   15.H3    TUNED DEFENDER — Pelucidar [pelu]
+The arrival sequence determines the opportunity  [N:E]
+Game test: Swap only the order of two adjacent reinforcement die results in a paired replay, preserving edge rolls. A large change in Navy survival and attainable lead supports wave sensitivity; stable losses despite different arrivals weaken it.
+Code audit: Reconstruct orkReinforcements thresholds, actual unit costs and kills; confirm pelu.noSalvage excludes field recovery.
+
+098   39.H1    TUNED DEFENDER — Parol’s Bait [parol132]
+Automatic mines consume the available margin  [N:A]
+Game test: Choose zero mines only in matched setups with positive original spend. A better net result after accounting for changed routes and damage supports waste; zero original spend or compensating Ork losses refute it.
+Code audit: Trace room, minePrice, pMines, orbitalMine locations and trapBonus separately from reserve charges.
+
+099   39.H2    TUNED DEFENDER — Parol’s Bait [parol132]
+Reinforcement timing leaves too little combat return  [N:A]
+Game test: Advance only the compulsory call by one turn in paired battles. More bait surviving to joint fire and better final VP at equal arrived cost support delay; unchanged entry or worse results weaken it.
+Code audit: Check rule.commitTurn, threatCm, aiPlace failures and the turn each reserve flag actually clears.
+
+100   14.H3    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+Too many launches to intercept  [N:E]
+Game test: In the paired opening, redirect only the first discretionary anti-ship volley to an eligible repeat thrower. Fewer subsequent throws and crossings support suppression; losing that launcher without reducing leakage argues against it.
+Code audit: Check sling1048’s facing cutoff, throw1048’s fired and disabled checks, and actual launches per surviving hull against grade1048.
+
+101   13.H3    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+Losing the last anchor ends the hunt  [N:R]
+Game test: Pair battles raising only flagship danger cost while an enemy is off-table. Continued translations and additional deaths after previously stranded endings support anchor loss; no stranded endings refute it.
+Code audit: Reconstruct sheetStop daemons, including both teams’ qualifying ships, haunting66 returns and sheetOutcome’s exact dead count.
+
+102   18.H3    TUNED ATTACKER — Warp Storm [storm]
+Exposure is underestimated even with support  [D]
+Game test: Remove only the threat divisor for Tuned in a paired battle. Lower concentrated damage and improved VP before recall support this; unchanged focus losses or lost offensive output without survival gains weaken it.
+Code audit: Compare sharpMove’s share and evThreat inputs to actual attackers per target and defensive brace timing.
+
+103   45.H2    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+The pursuit is sound but the guns switch away  [N:P]
+Game test: Give Destiny first refusal on the first legal high-probability finishing volley in paired runs. Earlier destruction and net gains support this; no feasible finisher or higher losses elsewhere weaken it.
+Code audit: Inspect game.js lines 2893–2898 and sharpWorth’s prior damage adjustment against incremental sharpVP.
+
+104   54.H3    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+The attacker targets the wrong part of the ambush  [N:P]
+Game test: In paired shooting phases prioritize the first feasible Infidel squadron finisher. Lower subsequent Navy losses and improved VP support target mispricing; stronger capital retaliation or unchanged outcomes weaken it.
+Code audit: Compare sharpValue’s escort and capital branches, squad79 credit and actual return damage under force1062.
+
+105   04.H3    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+Guns remove the expensive survivors  [D]
+Game test: Replay changing only the opponent’s pursuit target from foremost to nearest. More expensive hulls escaping with similar sweep losses supports concentrated interception; identical target choices or predominantly wave deaths oppose it.
+Code audit: Join aim1044 target identity to damage causes and sheetOutcome savedValue, checking actual s.pts against escaped1044 totals.
+
+106   02.H2    TUNED ATTACKER — Destroy The Docks [docks]
+Relief arrives but the wrong ship attracts fire  [N:P]
+Game test: In paired battles remove only the twelve-point single-hull completion bonus. More destroyed dockCost before turn eight with equivalent installation damage supports target fixation; unchanged selection or an even larger deficit weakens it.
+Code audit: Inspect game.js 11702–11708 and yard953 against dock.report, excluding disengaged value.
+
+107   35.H2    TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+The strongest-looking crew is not the best hacker  [N:A]
+Game test: Change only candidate ordering to expected positive lock progress. Higher net codes per contested turn and more captures support selection error; no competing crews or unchanged progress refute it.
+Code audit: Reconstruct hack779's pool, boardStrength, boardMods, denied779, link779 and both code counters across attempts.
+
+108   35.H1    TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+The approach reward fades before contact  [C]
+Game test: Remove only the HP multiplier for eligible attackers in paired trials. More actual contacts leading to codes and claims support premature abandonment; extra approaches without successful hacks weaken it.
+Code audit: Log platformValue's proximity discontinuity, sharpMove alternatives and touching eligibility at hack779, excluding already denied crews.
+
+109   39.H3    TUNED DEFENDER — Parol’s Bait [parol132]
+The bait turns to fight instead of extending pursuit  [D]
+Game test: Suppress only the direct-fire gain term for marked bait before reinforcement in matched openings. More intact light hulls and improved combat VP net of bonuses support premature engagement; equal damage or missed decisive kills refute it.
+Code audit: Trace layTrap's bait flags, sharpMove candidate arcs, closest pursuit distance and any induced trigger change.
+
+110   11.H2    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+Boarding comes before shell weakening  [N:A]
+Game test: Replay delaying only the first declaration by one legal opportunity when a raid is inbound. Larger raid bonuses and more decisive boarding results support sequencing; no arriving raids or attacker death during delay weighs against it.
+Code audit: Correlate raid1187, raidCrit48, raids971 modifier and sheetStop attempt971 in resolution order.
+
+111   06.H2    TUNED DEFENDER — The Gauntlet [fan40002]
+Withdrawals are not deliveries  [N:P]
+Game test: Pair runs vetoing only voluntary nonqualifying departures by freight when a legal on-table alternative exists. More third crossings support navigation loss; no such departures or subsequent destruction instead refutes it.
+Code audit: Compare G.entry685, crossesExit and escaped flags to sheetGoals.js lostShip and cargoReport with G.run698 zero.
+
+112   10.H1    TUNED ATTACKER — Diversions [fan90004]
+Explosions distort the chase  [D]
+Game test: Pair pursuits changing only predicted crossings to use the sailed segments. More safe legal contacts support excessive detours; matching crossings or unchanged contact frequency refute it.
+Code audit: Compare aims.crowe and cross908 to hit908 paths after each shift908 repositioning.
+
+113   42.H3    TUNED DEFENDER — Death and Glory! [fan10069]
+Expensive damage never becomes a destroyed squadron  [N:P]
+Game test: In matched fire phases prefer the nearly eliminated squadron only on close target scores. More completed groups and higher net VP support fragmentation; no eligible switches or lower returns weaken it.
+Code audit: Compare glory961 groups, sharpValue’s escort calculation and squad79 awards at each casualty.
+
+114   43.H3    TUNED ATTACKER — A2 The Road to Hell [fan10141]
+Control is lost through enemy eligibility  [N:P]
+Game test: In paired final volleys prioritize a legal shot most likely to cripple a current enemy holder. Falling opposing score754 and improved battle points support denial; no bonus removed or worse net results weaken it.
+Code audit: Compare sharpValue, stakes93 cripple simulations and secure754 before and after fire.
+
+
+4   Matched setup or constrained replay   /   ranks 115–162
+
+115   03.H3    TUNED ATTACKER — Line Breaker [breaker]
+The automatic platform layout stretches firing coverage  [N:E]
+Game test: Pair the same terrain and forces with only a legal compact platform arrangement replacing the automatic spread. A drop in time between first and last kills and more completed breaches supports geometry; similar untouched platforms despite proximity weaken it.
+Code audit: Map lineSpots actually accepted by lineOK, barrier58 deaths and status58 required count.
+
+116   05.H1    TUNED ATTACKER — Cadian Line [fan30202]
+Spread deployment trips a fleet-wide alarm  [N:A]
+Game test: Pair identical patrols with only the north-flank opening substituted. Later first detection followed by more hulls across supports formation exposure; same alarm timing or worse congestion despite stealth weakens it.
+Code audit: Record begin1071, line1138 and position1071 placements, then reveal1071 initiator and first patrol1071 reserve test.
+
+117   06.H3    TUNED DEFENDER — The Gauntlet [fan40002]
+The test convoy may lack staying power  [N:E]
+Game test: In an isolated paired fixture substitute one heavy transport only. A third survivor completing the route despite lower speed supports durability pressure; delays or losses concentrated elsewhere weaken it.
+Code audit: Verify chooseConvoySize and fitConvoyHolds output, actual hull profiles and deliveryGoals 196; do not infer source approval.
+
+118   12.H3    TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+Fixed supporting strength overwhelms the duel  [N:E]
+Game test: In a diagnostic pair delay only one Murder’s fire by one activation. Better Akaeris survival through first contact and reversed verdicts support support-fire pressure; unchanged losses to Barha’desh alone refute it.
+Code audit: Verify fleet873, start873 and sheetStop flags against damage sources and simultaneous deaths.
+
+119   17.H1    TUNED ATTACKER — Craftworld Assault [iyanden]
+Ships arrive at the wrong part of orbit  [C]
+Game test: Change only one transport’s approach tie-break toward earliest legal assault in the paired run. Earlier attempts and more accepted points support transit delay; unchanged attempts despite faster entry weaken it.
+Code audit: Trace assaultPull and assaultValue through lowPhase to the low, capacity and distance filters in assaults.
+
+120   21.H3    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+A transport triggers its own ambush  [N:A]
+Game test: Swap only the lead scout and freighter’s movement order where legal in the pair. Earlier scout reveals followed by fewer lost cargo points support timing; unchanged activation and casualties weaken it.
+Code audit: Log scanEcho, revealEcho and G.fog685 positions against first damage and disengaged-but-not-escaped ledger entries.
+
+121   22.H1    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+The alert force is too late  [N:E]
+Game test: In the paired opening change only which eligible unit occupies the first alert slot to a fast interceptor. Earlier shots and fewer returning scouts support readiness; unchanged contact timing weakens it.
+Code audit: Check startSurpriseBattle’s pick order, standby136 flags and wakeDefenders’s break against first scans.
+
+122   24.H1    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+Reserve order creates local inferiority  [N:E]
+Game test: Swap only the first attacker carrier’s entry order with the opening unit in a pair. Earlier friendly sorties and reduced opening losses support timing; equal losses despite cover weaken it.
+Code audit: Reconstruct setup1073, berth1122’s pool draw and lane1122’s first available lane, including blocked entries.
+
+123   24.H2    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+Identification delays the useful volley  [N:P]
+Game test: Change only the first eligible scouting wave’s path to pass within detection distance of an unresolved contact. Earlier identification and more subsequent legal carrier shots support this; no extra shots despite reveal weakens it.
+Code audit: Compare air1073 and detect1073 timestamps with spot1073, disabled and objective1170.
+
+124   27.H2    TUNED DEFENDER — Alien Intervention [alien135]
+Arrival is timely but the chosen edge is a trap  [N:A]
+Game test: Fork immediately after the successful arrival roll. Compare both legal edges with the same wing and initial facing convention. Measure first hostile volley received, turns to mutual support and wing VP conceded. Disfavor if both edges are equally safe or the result was decided before arrival.
+Code audit: Trace arrival426, G.roll135, G.wingUnits255 and safeEntry. Verify that the AI edge test really runs for these lists; compare actual enemy fire arcs with the piece count. Do not change arrival dice in this comparison.
+
+125   29.H3    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+The initiative deficit precedes any target choice  [N:E]
+Game test: Reverse first actor alone in a diagnostic pair with identical placements. Measure uncontested opening volleys and surviving Ork guns at first mutual fire; reversal of both advantage and result supports tempo, unchanged exchanges weaken it.
+Code audit: Inspect thebes816 for G.first, team edges, commander assignment and the additional muster.
+
+126   32.H3    TUNED ATTACKER — Convoy [fan40006]
+The rolled force lacks repeat attacks  [N:E]
+Game test: In a matched force diagnostic replace one payload draw with one eligible unused ship group, retaining its marker location. Additional repeat attacks preventing delivery two support hand composition; failures even with repeated clean shots weaken it.
+Code audit: Follow roll687 through hand687 and payload689, counting skipped payloads, actual deployed groups and their attacks rather than roster value.
+
+127   33.H2    TUNED DEFENDER — The Engagement at Norduun [fan40116]
+The force generator changes the problem  [N:R]
+Game test: Where a source counterpart is identifiable, substitute only the defender's prescribed roster in an isolated pair under the same frozen judge. A reversal in firepower exchanged and result supports roster dependence; stable losses weaken it.
+Code audit: Compare fan678.js roster text with actual musterUnit classes, costs, side assignment and sharpFac, including the alternate battleship exception.
+
+128   34.H2    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+Automatic scoring sacrifices a decisive interception  [N:A]
+Game test: In paired low-orbit positions decline only one Chaos capital's assault when it can shoot a Marine poised to finish. Delaying the finish enough to recover the forgone points supports the trade; unchanged Marine timing or a bigger deficit weakens it.
+Code audit: Trace assaults, noAct and gain1061 alongside legal low-table targets and win1061.
+
+129   37.H3    TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+A poor matchup suppresses both policies  [N:E]
+Game test: Swap only the two fleet assignments in matched diagnostic battles, leaving attacker initiative and policies in their seats. If first effective fire and victory follow the roster, matchup is plausible; continued attacker losses weaken it.
+Code audit: Compare fan678.js sheet 58, actual list and fitting records, sharpFleet summaries and turns until legal reciprocal fire.
+
+130   40.H3    TUNED ATTACKER — Space Assault [spaceport]
+Orbital guard geometry determines access  [N:E]
+Game test: Change only the placement of one covering sentinel to another legal position in a matched setup. A safer first firing lane and improved attack result support geometry; unchanged incoming fire or losses after clean access weaken it.
+Code audit: Inspect missions.js port65 purchases, scenarioHooks.js spaceport clearance, actual placement and blocked lines to Vesper.
+
+131   46.H3    TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+The narrow deployment creates an ordinary gunnery loss  [C]
+Game test: In paired deployments shift only the costliest mobile defender to the legal eastern end. Fewer early enemy arcs and improved VP support geometry; unchanged concentration rejects it.
+Code audit: Compare zones678’s rectangles and actual placements against sharpDeploy’s fire and danger estimates.
+
+132   47.H2    TUNED DEFENDER — The Bait [fan20201]
+The smaller force runs out of firing units  [N:E]
+Game test: In paired diagnostics trim only the attacking roster toward equal deployed value. A smaller late volley imbalance and recovered results support force pressure; persistent losses at parity weaken it.
+Code audit: Compare fan678.js sheet 195 allowances with actual buildPts, deployed weapons and turn-by-turn surviving value.
+
+133   48.H3    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+A lethal hit becomes a drift instead of an exit  [N:E]
+Game test: In paired replays change only the first affected defender’s drift result to the fight-on result. An additional valuable escape reversing the ledger supports roll sensitivity; no qualifying hit or unchanged outcome weakens it.
+Code audit: Follow save691, repair691, subsequent movement eligibility and sheetTotal’s dead versus escaped branches.
+
+134   54.H2    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+The relief draw sets the effective fleet strength  [N:E]
+Game test: In matched branches replace only the relief package with one strike cruiser. Outcomes converging across original package types support roster sensitivity; persistent differences weaken it.
+Code audit: Record choose1062 rolls, G.help1062, force1062 composition and actual deployed aid value.
+
+135   35.H3    TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+Pirates decide otherwise close finishes  [N:R]
+Game test: In paired close endgames prioritize only a legal pirate finisher over an ordinary shot when pirate kills are tied. More bounty leads converted to wins support secondary neglect; unavailable shots or unchanged results weaken it.
+Code audit: Compare pirates779, bounty779, points751 and claimScore with actual attacker credit, not pirate casualties alone.
+
+136   54.H1    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+The Navy overextends before relief arrives  [D]
+Game test: In paired openings choose the least exposed legal first course for the leading Navy capital. Fewer pre-relief cripples and better VP support premature commitment; unchanged timing weakens it.
+Code audit: Trace G.idea1062, annualHelp1062, call71 arrival and sharpMove exposure estimates.
+
+137   06.H1    TUNED DEFENDER — The Gauntlet [fan40002]
+The screen wins the wrong fight  [D]
+Game test: Replay adding only a movement preference for one escort to stay just ahead of the third projected finisher. Lower incoming damage there and three saved support screen separation; no change despite sustained cover weakens it.
+Code audit: Check sheetTactics absence for 40002, escapeDirection and pull681 against ship-by-ship cargoReport credit.
+
+138   03.H1    TUNED ATTACKER — Line Breaker [breaker]
+Too many capitals commit to escape  [D]
+Game test: Replay limiting only the run incentive to the fastest surviving capital. Earlier platform clearance with one successful exit supports premature collective departure; fewer exits without better clearance contradict it.
+Code audit: Compare breaker.js runner with sharpObj, runPull and status58, noting headings when the first capital crosses.
+
+139   03.H2    TUNED ATTACKER — Line Breaker [breaker]
+Clearance succeeds but no capital survives to exit  [D]
+Game test: In paired replays increase only incoming-danger cost for the last unescaped capital while no exit is banked. More surviving crossings after equivalent platform kills support attrition; intact capitals stranded with no route or incomplete clearance point elsewhere.
+Code audit: Inspect sharpMove loss, sharpBold and lineScenario.crosses alongside status58 at each casualty.
+
+140   05.H2    TUNED ATTACKER — Cadian Line [fan30202]
+A turn looks safer than its actual path  [D]
+Game test: Replay replacing only chord threat with the maximum over actual segments. Fewer unexpected reveals and higher escape counts support geometry error; matching clearances or alarms mostly during enemy movement oppose it.
+Code audit: Compare objectiveAI.js infiltrate and patrolRisk to sweep1071 with order-dependent range1071 and the same coordinates.
+
+141   21.H2    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+Escorts run instead of screening  [C]
+Game test: Change only the nearest escort’s course preference to remain beside the richest transport in a paired run. More overlapping firing opportunities and higher delivered value support separation; unchanged exposure weakens it.
+Code audit: Trace goals[40], escapeDirection, sharpObj and escort-to-cargo distance through each contact reveal.
+
+142   22.H3    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+Defenders expose fresh targets by closing  [C]
+Game test: Alter only the last unscanned alert capital’s legal course to remain outside scan range in the pair. A delayed escape attempt and lower rank support self-exposure; unchanged rank through other scans weakens it.
+Code audit: Compare scan973’s distance branch with disengageTests’s half-fleet trigger and the resulting intel973 rank.
+
+143   26.H2    TUNED ATTACKER — Daemon Blockade [daemon131]
+Small mine rewards mask disproportionate damage  [C]
+Game test: Change only the first runner’s legal opening lane toward fewer mines in the pair. Less mine damage and higher intact exit value despite fewer clearances support exposure; equal damage from guns weakens it.
+Code audit: Trace daemon131.stations, removeMine’s detonated guard and vp’s hurt check per capital.
+
+144   32.H1    TUNED ATTACKER — Convoy [fan40006]
+The policy waits until the second escape is already inevitable  [C]
+Game test: Add only a shooting tie-break by shortest legal time to exit among freight targets. Fewer second deliveries with similar total damage support urgency; unchanged deliveries despite changed targeting weaken it.
+Code audit: Compare stakes93 escape deltas before and after delivery one with cargoReport, deliveryGoals[187] and dockBonus49.
+
+145   32.H2    TUNED ATTACKER — Convoy [fan40006]
+Contacts cluster in the wrong half  [N:E]
+Game test: Change only automatic cell selection to spread contacts evenly along the crossing axis, keeping hand and entry roll fixed. More pre-exit firing opportunities and fewer second crossings support placement; equivalent reveal times and arcs refute it.
+Code audit: Trace seed685 cell occupancy, G.entry685, revealed positions and turns remaining to intercept each transport.
+
+146   36.H3    TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+Rift duty draws off the screen  [C]
+Game test: Zero only the attacker's rift card movement term on paired navigation draws. More supporting arcs and fewer credited Bismark losses outweighing lost secondary progress support diversion; unchanged spacing or worse outcomes weaken it.
+Code audit: Trace tasks750, cardValue, passed754 and the actual pack verdict, separating displayed card grade from points that decide victory.
+
+147   38.H1    TUNED ATTACKER — Planetary Assault [assault]
+The wrong hulls receive approach priority  [C]
+Game test: Replace only the movement reward's capacity numerator with actual projected assault yield. Earlier high-yield entries and more raw points support misranking; identical rankings or no extra points weaken it.
+Code audit: Compare assaultValue, capacity75, capOf and assaults ship by ship, including Tyranid capacity loss and exclusions.
+
+148   41.H1    TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+Interdiction opens the flagship flank  [D]
+Game test: Remove only enemy cargo from defender warships' proximity targets in matched battles. More supporting arcs and fewer flagship deaths improving battle points support distraction; unchanged spacing or lost secondary wins weaken it.
+Code audit: Trace aims.cargoGuard target identities, fleet832 leader selection and sharpMove's competing shot values.
+
+149   48.H2    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+Contact placement punishes the shortest course  [C]
+Game test: In paired openings penalize only simultaneous contact approaches using visible markers. Fewer concurrent reveals and higher escaped value support this; unchanged reveal density or slower fatal crossings weaken it.
+Code audit: Inspect game.js lines 6698–6725, marker positions, activation times and the targets included in sharpMove.
+
+150   53.H1    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+The approach overspends on physical contact  [D]
+Game test: In paired routes remove only the extra contact premium for reserve-equipped carriers already inside launch range. More surviving launches support overcommitment; fewer arrivals despite survival weaken it.
+Code audit: Compare aim1044, rim1044, actual planet well and standby1044 eligibility at guns1044.
+
+151   21.H1    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+The manifest concentrates the wager  [N:E]
+Game test: Redistribute only cargo evenly across the same standard transports in the paired setup. Similar hull outcomes but a reversed cargo lead support concentration; losses of nearly every hold weaken it.
+Code audit: Compare sealManifest’s sequential caps and final remainder with per-hull cargo690 and cargoReport’s secret ledger, excluding fitting fees.
+
+152   31.H3    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+The trial concentrates the raid too early  [N:R]
+Game test: Hold only the raiders' first movement for one turn in paired diagnostic games, preserving their numbers and guns. Later first interception and increased exit credit support setup pressure; unchanged contact timing or losses dominated by warship VP weaken it.
+Code audit: Check fan678.js row 165 zones, first side and actual mustered points against sheetSetup.js, not nominal equal budgets.
+
+153   18.H2    TUNED ATTACKER — Warp Storm [storm]
+A corner group fights alone  [D]
+Game test: Give only the isolated lead unit a legal opening course toward its partner in the pair. Earlier mutual fire coverage and reduced pre-withdrawal losses support isolation; no improvement despite reunion weakens it.
+Code audit: Map scenarioHooks.js storm.division and actual corner assignments against sharpMove’s nearby-friendly threat divisor and first volleys.
+
+154   22.H2    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+Fire kills the original scout after copying  [N:P]
+Game test: Change only target priority on a legal pre-copy volley to break the most valuable pending link. Fewer copied IDs and a lower returned rank support this; identical returned sets despite interruption weaken it.
+Code audit: Trace scan973’s link973 timestamps and copies into intel973’s distinct-ID union, retaining sender and recipient identities.
+
+155   13.H2    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+The next materialisation finds escorts misplaced  [C]
+Game test: Pair encounters adding only escort positioning toward the nearest spectral threat, without permitting early fire. More legal shots immediately after materialisation support anticipation failure; unchanged exposure or fewer kills weakens it.
+Code audit: Contrast game.js 10323 with aims.daemons, spectral66 changes and first legal bears checks.
+
+156   01.H1    TUNED DEFENDER — Navigate The Storm [navigate]
+One waypoint funnels ships into danger  [C]
+Game test: In matched replays replace only the point distance with distance to the admissible segment. Fewer rift losses and more qualifying exits support funneling; unchanged paths or losses elsewhere weaken it.
+Code audit: Compare game.js 10538–10567 candidate scores and risk104 with storm98.js exit98 interpolated crossings.
+
+157   12.H1    TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+Akaeris closes before support can engage  [C]
+Game test: In paired battles suspend only Akaeris’s proximity reward until one escort can fire on the flagship. More supported exchanges and flag survival support premature closure; unchanged exposure weakens it.
+Code audit: Trace aims.flagship, sharpMove and bears at each first engagement.
+
+158   44.H2    TUNED ATTACKER — Deadline (BFG half) [fan10416]
+The same costly target keeps qualifying  [D]
+Game test: Select the highest ranked alternative outside battery reach for that hull whenever legal in paired approaches. Lower total value lost supports avoidable exposure; equally damaging substitution onto the next target argues against it.
+Code audit: Record deadline1150 choices, masked8 exclusions, novaAim validity and sharpMove alternatives.
+
+159   08.H2    TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+Low-orbit weapons underperform their forecast  [C]
+Game test: Replay halving only predicted low-orbit non-ground lance contribution. More battery engagements and fewer repeat awards support forecast bias; already discounted forecasts or no relevant lance opportunities refute it.
+Code audit: Compare sharpShip and sharpVolley predictions with lowGate rejection rolls and surviving attackers before assaults.
+
+160   25.H3    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+The historical roster changes scanning density  [N:E]
+Game test: Change only the legal starting spacing of one defending escort group in a pair. Fewer distinct first-pass scans and delayed threshold attainment support density; unchanged scan timing weakens it.
+Code audit: Compare fleet973’s historical branch, startSurpriseBattle placement and scan973 distances to intel973’s total hull denominator.
+
+161   16.H2    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+The benchmark omits a defensive purchase  [N:R]
+Game test: Add only one legal optional defence lot to the paired setup. A delayed first damaging salvo and surviving station support insufficient coverage; identical dock losses weaken it.
+Code audit: Reconcile crownFleet, prepareCrown and the buyCrownDefences guard at game.js:5375 with actual deployed missionRole values.
+
+162   58.H1    TUNED DEFENDER — Rath's Last Stand [fan80031]
+The last live hull has little immediate damage value  [N:P]
+Game test: On turn six identify the hardest survivor to catch. Compare the chosen volley with early interdiction of that ship, preserving the same legal target set. Count live attackers at turn eight, not VP. Reject if the runner was already targeted or could never be reached.
+Code audit: Log stakes93 dead entries as the number of live ships changes, sharpValue ranks, target eligibility and remaining intercept moves.
+
+
+5   New route, coordination, or source-dependent follow-up   /   ranks 163–186
+
+163   55.H3    TUNED ATTACKER — Line of Gehenna [fan60501]
+Once the rule works, the reachable approach is absent from the menu  [N:A]
+Game test: On the last viable approach compare the existing menu with a finer legal search at identical scores. Record whether ONLY the augmented set contains a path ending in legal descent. If that path already exists and loses the ranking, the problem is preference instead.
+Code audit: Follow bestMoves through pathFor, moveRules and the hulk96 adjustment in move733. Compare proposed and executed bearings and the real low-orbit transition. Run only after H1 and H2 pass.
+
+164   57.H2    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+Search exists but the policy cannot distribute the work  [N:A]
+Game test: After verifying H1, use two squadrons and two remaining fields, only one reachable by the slower squadron. Compare independent choice with one-to-one allocation under the same move rules. Measure distinct completions and latest possible sixth arrival. Reject if paths were already disjoint.
+Code audit: Inspect makeObjectiveAI.value and bestMoves for per-unit assignment state and whether later activations see committed destinations, not merely fields occupied last turn.
+
+165   57.H3    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+The search fails because enemy craft contest it  [N:P]
+Game test: Place one hostile craft in an otherwise secured last field. Compare clearing it by a legal fighter intercept with sending the same launch after an enemy ship. Record field occupancy at the actual scoring instant. If both earn equal valid credit, inspect the rule rather than blaming launch choice.
+Code audit: Verify source timing and which craft count; trace sharpLaunch, wave arrival/removal and the search ownership check with stable field IDs. Do not infer control from ship positions alone.
+
+166   61.H3    TUNED ATTACKER — The Shattered Gate [fan90165]
+Taking the immediate 200 destroys a better option  [N:P]
+Game test: At a legal late gate shot with control still reachable, decline only that shot. Measure control probability, collateral hits and net final score across paired continuations. If no gate attack was available, or loss of control was unavoidable, discard.
+Code audit: Compare sharpValue, sharpAfter, the actual explosion and rift handler, and the end-of-game award. Do not model the special 15 cm blast using ordinary ship destruction odds without verifying them.
+
+167   56.H3    TUNED DEFENDER — Hunter, Prey [fan70106]
+Withdrawal decisions ignore the last profitable chance to deny orbit  [N:A]
+Game test: On turns nine and ten compare legal withdrawal and staying to fire on the leading hunter. Hold earlier reveal history fixed. Measure denied orbital value minus losses and forgone bonus. Reject if the preferred action is already selected in both branches of the trade.
+Code audit: Inspect sharpFlee’s escort, cripple and fixed guards, other exit paths in bestMoves, and what stakes93 models as escaped rather than disengaged. Verify final scoring time.
+
+168   60.H2    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+Air superiority is being optimized at the wrong time  [N:P]
+Game test: From one launch state compare the chosen legal package with one trading a fighter group for bombers. Measure survivors, effective base hits, next enemy launch and first hulk destroyed. Reject if changing the package cannot alter the strike window or the original package already dominates.
+Code audit: Follow PRESETS, sharpLaunch and sharpWave through ordnance arrival. Verify the printed elite-versus-ordinary hit table and separate missing combat rules from allocation errors.
+
+169   51.H2    TUNED DEFENDER — Commerce Raiders [fan40202]
+Crossing the corridor has no learned value  [N:R]
+Game test: For verified mission cargo only, add a corridor-directed course preference in paired runs. More valid crossings without added recorded credit support a missing reward; credited crossings undermine it. No eligible cargo blocks this test.
+Code audit: Trace setup683, escapeDirection, crossesExit and sheetTotal, excluding ordinary roster transports.
+
+170   49.H2    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+The solar heading costs a movement phase  [N:A]
+Game test: In paired courses replace only the freight heading bonus with projected next-phase legal forward reach. Earlier fourth exits support a heading problem; identical reachable endpoints or worse delivery weaken it.
+Code audit: Check sheetSetup.js transports setting, actual hull sail profile, aims.screen yaw and crossesExit at each move.
+
+171   49.H1    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+The screen protects the wrong member  [C]
+Game test: In paired movements point the existing screen term only toward the most threatened reachable freighter. Better coverage and more fourth crossings support misallocation; no change in losses to exposed ships weakens it.
+Code audit: Log the maximizing freight identity per escort, nearby hostile arcs and cargoReport’s saved count.
+
+172   49.H3    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+The battle is won on damage and lost on capacity  [N:P]
+Game test: In paired fire phases prioritize the legal interceptor of the projected fourth finisher. More convoy wins despite lower margins support mispriced denial; unchanged cargo survival refutes it.
+Code audit: Compare stakes93 simulations and sharpValue against cargoReport, deliveryGoals[207] and sheetResult rather than benchDone totals alone.
+
+173   07.H2    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+The two ships arrive separately  [C]
+Game test: Replay changing only the trailing ship’s course to minimize arrival separation. More joint rolls in the upper band and successful landings support coordination; no modifier change or fewer attempts argues against it.
+Code audit: Log fleet1044 actual fit, rim1044, shipPts and ldNow for every landing1044 participant.
+
+174   08.H1    TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+Interception happens one phase late  [D]
+Game test: Pair runs adding only defender movement attraction to the highest-capacity imminent entrant. Fewer first entries and lower raw assault points support late interception; unchanged scoring despite earlier contact weakens it.
+Code audit: Follow lowPhase transitions through assaults, capOf and gain1061, separating first from repeat awards.
+
+175   10.H3    TUNED ATTACKER — Diversions [fan90004]
+A boarding attempt lacks numbers  [C]
+Game test: Pair approaches changing only wingmen’s formation to maximize simultaneous eligible contact. Higher attacking totals and captures support numerical weakness; full groups already losing similarly refute separation.
+Code audit: Check start908 crew flags, actual boarding group, numbers modifier and A greater than D at game.js 7687.
+
+176   14.H1    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+The ships cannot bear  [D]
+Game test: In a paired replay change only the first mobile defender of the line’s legal heading to cover the densest incoming track. More eligible batteries followed by fewer crossings supports geometry; unchanged coverage or leakage argues against it.
+Code audit: Compare aim1044 and sharpMove endpoints with ordReach exclusions for arc, mount type, obstruction and range.
+
+177   20.H1    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+The jump pull creates predictable exposure  [D]
+Game test: In a pair rank only gate-crossing paths equally on distance. Safer crossings and fewer hits before escape support this discrepancy; no alternative crossing paths or identical losses weaken it.
+Code audit: Compare score’s distance to (7,0) with jump1146’s half-unit segment test and the remaining sharpMove terms.
+
+178   28.H1    TUNED ATTACKER — Macharia’s End [mach]
+A safe-range test makes the firing window too late  [N:A]
+Game test: For each uncharged turn, enumerate legal straight continuations through the third shot. Fork only at the first reachable window rejected by the AI, starting a charge if permitted by the actual rules. Record earliest hit, shield state, crippling and survival. If no earlier legal hit exists or both paths die before it, reject.
+Code audit: Compare charge102, pkReach102, sight227 and shot102. Check base-to-stem offsets, minimum rather than maximum travel, start-of-turn timing, first reserve entry and the actual 60 cm segment. Never infer a legal shot just from distance to the center.
+
+179   31.H2    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+Escorts optimize their own exposure  [D]
+Game test: Add only a defender escort movement preference for bearing on the biggest immediate freight threat. Fewer enemy freight volleys and a better net result support missing cover; unchanged targeting weakens it.
+Code audit: Inspect sharpMove's share divisor and sharpThreat's best victim versus actual Ork selections.
+
+180   34.H1    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+The transport group misses its entry window  [C]
+Game test: Add only a movement preference for getting the last eligible member inside the well. Earlier group entry and more Chaos points before the Marine finish support synchronization failure; simultaneous baseline entry refutes it.
+Code audit: Compare aims.planetRing with lowPhase's ms.some exclusion and wellOf for every surviving member at turn start.
+
+181   36.H2    TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+A safe endpoint hides a fatal next leg  [C]
+Game test: Penalize only starred endpoints with no legal in-bounds following move in matched branches. Fewer forced losses with better results support the trap; no such endpoints or only enemy gun deaths refute it.
+Code audit: Check pathFor's off-board validity, withdrawal.js, sharpForced and actual forced-movement resolution; distinguish death from entitlement to double credit.
+
+182   02.H1    TUNED ATTACKER — Destroy The Docks [docks]
+The pincer duplicates work  [N:A]
+Game test: Replay with only one wing’s movement target restricted to the farthest outstanding inner platform. More complete installation clears without losing reserve credit support duplication; unchanged survivors or reduced clears oppose it.
+Code audit: Trace objectiveAI.js aims.shipyards, doomed50 and G.yard56 against pending damage and each wing’s reachable arcs.
+
+183   16.H1    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+Close enough is not protective  [D]
+Game test: Break only equal proximity scores toward firing arcs on dock threats in a paired replay. Earlier suppression and fewer dock hits support this; equal pressure despite better arcs refutes it.
+Code audit: Compare aims.adelphia, dockBonus49 and won1051 with the first unanswered attack on Adelphia.
+
+184   59.H2    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+The defender chases the carrier instead of the escape lane  [C]
+Game test: Branch after capture only, with identical carrier health and bearing. Compare pursuit against covering the nearest reachable exit before the carrier’s next move. Measure legal volleys before departure and whether the holder actually escaped. No reachable interception shifts attention to H1.
+Code audit: Check aims.captive, the captive877 exception in runs, sheetStop’s captive branch and sheetOutcome’s escape marker. Compute intercept time after compulsory movement, not radial distance alone.
+
+185   19.H2    TUNED DEFENDER — The Longest Travel [fan30003]
+The smaller fleet pays for a missing ambush  [N:R]
+Game test: In a diagnostic pair change only one defender unit’s deployment to concealed arrival at first close contact. Improved local numbers and first-exchange VP support exposure; similar trades weaken it.
+Code audit: Compare record 109’s map and forces680 with actual muster totals, G.fog685 creation and scanEcho calls before assuming contact play.
+
+186   56.H2    TUNED DEFENDER — Hunter, Prey [fan70106]
+Early exposure removes the raider’s ambush advantage  [N:R]
+Game test: Hold the muster constant, track visible targets and VP lost before first lawful reveal in a source-checked counter layout. Compare with original setup and one legal delayed reveal. Equal eligibility and comparable pre-contact losses weaken this.
+Code audit: Check fan678’s missing notes, missionPlan and deployment filters. Verify the 30 cm trigger, voluntary counter limit, order-dependent extra activation and leadership requirement for undocking independently of policy.

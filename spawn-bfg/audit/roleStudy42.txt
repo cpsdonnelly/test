@@ -1,0 +1,233 @@
+@@ 42
+Learning limit: Tuned can price losing an Imperial capital, reducing enemy fire and spending a reroll. It cannot change the Navy leadership penalty, opening formation or prescribed forces. A generic fleet draw is a weak explanation here; distinguish fixed matchup pressure from choices that diverge from Normal within a fixture.
+
+H1 / The first command failure costs the whole attack
+A leadership penalty makes an ambitious early order more likely to fail. Tuned could spend scarce command support on a modest local improvement and miss the order that would bring a major battery to bear.
+Game test: In paired openings reserve the first available reroll for a capital order. More successful decisive orders and better opening exchanges support this; unchanged order completion or worse trades argue against it.
+Audit: Trace start961 leadership changes through ldNow and sharpReroll; record order sequence, roll, remaining rerolls and failed tests.
+
+H2 / The Navy advances between two threats
+The Navy moves first from a compact centre against separated wings. In sharpMove the best outgoing opportunity competes with incoming danger divided among nearby friends. Several ships could each expect others to absorb the same fire while offering one obvious victim.
+Game test: Remove only that sharing discount in paired Navy moves. Fewer concentrated hits and later first cripples at comparable outgoing damage support it; unchanged exposure weakens it.
+Audit: Compare start961 coordinates with sharpMove’s share, evThreat estimates and actual enemy target concentration.
+
+H3 / Expensive damage never becomes a destroyed squadron
+The renegade order of battle includes several escort groups. Scoring a prospective loss from the squadron’s remaining strength differs from ranking individual weapons removed. Tuned might harvest valuable guns across groups without collecting the last destruction credit.
+Game test: In matched fire phases prefer the nearly eliminated squadron only on close target scores. More completed groups and higher net VP support fragmentation; no eligible switches or lower returns weaken it.
+Audit: Compare glory961 groups, sharpValue’s escort calculation and squad79 awards at each casualty.
+
+@@ 43
+Learning limit: Tuned can scale centralRoad and the supplied card attraction together, and evaluate damage to potential holders. That does not give independent control of arrival timing, survival or the battle-point conversion. The recorded margin is not the points751 verdict; the decisive component needs reconstruction.
+
+H1 / The approach starts before the protection is there
+centralRoad rewards healthy value near the centre at reduced strength before the last turn. Even this can entice a costly hull into repeated fire when it needs to qualify only at the finish. Losing eligibility can outweigh damage dealt during occupation.
+Game test: Suppress only pre-final centralRoad attraction in paired attacks. More healthy value inside at expiry supports premature entry; more healthy ships stranded outside refutes the remedy.
+Audit: Log proximity, selected endpoint, first cripple and secure754 status against score754 at expiry.
+
+H2 / The jump breaks a nominal tie
+points751 gives equal base battle points for a VP gap below 150, then checks jump751. An attacker optimizing small VP trades could lose that band to a single opposing transit. Printed secondary grades should not be assumed to determine this calculation.
+Game test: Rejudge paired endings with only the jump increment removed. Losses turning into ties isolate its effect; unchanged winners above the band reject it.
+Audit: Compare points751 inputs with benchDone totals and the central rift passage setting jump751, separately from grade750.
+
+H3 / Control is lost through enemy eligibility
+A large enemy capital just above half strength can keep its entire centre bonus. Ordinary target rankings may prefer finishing another vessel outside. Even a good route then fails because the opponent retains more eligible value than Tuned can bring in.
+Game test: In paired final volleys prioritize a legal shot most likely to cripple a current enemy holder. Falling opposing score754 and improved battle points support denial; no bonus removed or worse net results weaken it.
+Audit: Compare sharpValue, stakes93 cripple simulations and secure754 before and after fire.
+
+@@ 44
+Learning limit: Tuned can change approach and fleet trades, not conduct a linked ground assault in the frozen benchmark. setup1150 initializes three generators and the interactive update is gated out. The battery is not an ordinary enemy hull in sharpMove’s threat loop. Separate that shared scenario pressure from learned target selection.
+
+H1 / Repeated battery fire changes the exchange rate
+With all generators online cycle1150 permits consecutive defender turns. Ordinary fleet attrition may be roughly even while unanswerable shots accumulate against the attacker. The cannon need not destroy a ship outright to expose it to the next volley.
+Game test: In paired trials neutralize only battery damage, retaining aim and scatter draws. Later cripples and reversed VP deficits support the battery explanation; similar losses without damage weaken it.
+Audit: Link deadline1150 shots to novaFire impacts, shields stripped, subsequent fleet hits and final hull awards.
+
+H2 / The same costly target keeps qualifying
+The automated battery sorts eligible attackers by cost. One valuable hull repeatedly inside the firing envelope could draw more danger than its movement estimate suggests. This predicts a position-dependent failure rather than overwhelming fire against every formation.
+Game test: Select the highest ranked alternative outside battery reach for that hull whenever legal in paired approaches. Lower total value lost supports avoidable exposure; equally damaging substitution onto the next target argues against it.
+Audit: Record deadline1150 choices, masked8 exclusions, novaAim validity and sharpMove alternatives.
+
+H3 / The attacker fails to cash in its own fire
+Even without special objectives, a threat-heavy target score can favour degrading future enemy guns over finishing a damaged capital. Under recurring battery fire there may be fewer future exchanges in which that choice pays back.
+Game test: Zero only the attacker’s threat coefficient in matched shooting decisions. More confirmed kills and improved fleet VP with similar battery exposure support under-finishing; stronger return fire and worse VP reject it.
+Audit: Decompose sharpWorth into sharpVP and weapon or threat terms and compare selected targets with actual casualties.
+
+@@ 45
+Learning limit: Destiny is an enemy Eldar vessel for Tuned’s Chaos defenders, not their charge. The approach incentive is scripted; weight changes can temper pursuit but cannot change initial damage or make this a named-ship victory. Whether the chase displaced better shots is unknown.
+
+H1 / Chaos follows a receding target
+The defender gets a proximity reward toward Destiny while Destiny gets a penalty for approaching defenders. This can draw several Chaos units down the same pursuit line, surrendering firing arcs against healthier Eldar ships without earning a kill.
+Game test: Remove only the defender’s Destiny attraction in paired courses. Better broadside availability and VP despite longer pursuit distances support diversion; fewer kills and worse trades contradict it.
+Audit: Trace objectiveAI.js aims.destiny by team, the exact name match and sharpMove’s goal delta for each candidate.
+
+H2 / The pursuit is sound but the guns switch away
+Destiny begins damaged enough to be crippled. Its remaining threat reduction may look modest beside disabling a fresh attacker, although destruction still adds VP. Tuned might get the right hull into range and then leave the kill unfinished.
+Game test: Give Destiny first refusal on the first legal high-probability finishing volley in paired runs. Earlier destruction and net gains support this; no feasible finisher or higher losses elsewhere weaken it.
+Audit: Inspect game.js lines 2893–2898 and sharpWorth’s prior damage adjustment against incremental sharpVP.
+
+H3 / The damaged Chaos line breaks first
+Chagranathar and The Locust Torch also start below full strength. A modest incoming volley could cross a damage breakpoint before these ships contribute enough. That vulnerability could explain poor exchanges even when Destiny is destroyed promptly.
+Game test: In matched setups restore only Chagranathar’s two missing hits as a sensitivity control. Delayed crippling and better outgoing fire support initial fragility; unchanged losses argue elsewhere.
+Audit: Verify the defender damage array in game.js lines 2893–2898, then trace sharpBrace decisions and subsequent effective batteries.
+
+@@ 46
+Learning limit: The frozen sheet for Lachlon appears to run a fleet VP trial. I find no sheet 98 docking verdict, dedicated positioning aim or named flagship setup. Weights cannot learn a declaration that is not offered or produce a station from a map label. A loss here does not establish a failed docking attempt.
+
+H1 / The automatic rescue route is unavailable
+The map distinguishes World from Port. The generic terrain reader recognizes world names but does not turn Port into a docking station. Even an excellent eastward approach may therefore have no event that can end the battle in the defender’s favour.
+Game test: Pair the replay with a read-only contact tracker at the printed port using verified flagship identity and dimensions. Surviving contact windows in losses support missed opportunities; none weakens it. Missing identity makes this untestable.
+Audit: Check field678, sheetStop and sheetResult for station creation, declaration and survival state.
+
+H2 / The fallback prices the wrong casualties
+Even without a rescue, a destroyed Foe-Reaper, a crippled Legatus or salvage can change the fallback comparison. Ordinary VP can favour holding the field instead. This predicts a scoring discrepancy without any difference in movement.
+Game test: For time-limit pairs with verified named hulls, change only the fallback scorer to the printed ledger. Reversed winners support misvaluation; identical rankings weaken it. Do not substitute arbitrary flagships.
+Audit: Reconcile sheetPoints.js awards, vp’s hulk award and sheetTotal with named casualty records and termination reason.
+
+H3 / The narrow deployment creates an ordinary gunnery loss
+Both deployment strips occupy the same half of the long axis. A forward concentration there may expose the defender’s highest-value unit to overlapping fire well before any eastern route matters. This could explain the simulated losses without invoking special scoring.
+Game test: In paired deployments shift only the costliest mobile defender to the legal eastern end. Fewer early enemy arcs and improved VP support geometry; unchanged concentration rejects it.
+Audit: Compare zones678’s rectangles and actual placements against sharpDeploy’s fire and danger estimates.
+
+@@ 47
+Learning limit: This is fan20201, not the separate bait hook. Sheet 195 lists Hunt, Ship and Relief annotations but I find no corresponding special setup or verdict there. Tuned can improve eight-turn fleet trades; a delayed relief plan and early concession cannot be inferred from this sample.
+
+H1 / The hunt has become a frontal engagement
+zones678 reads deployment rectangles, not the annotated centre ship or relief lines. Without matching rectangles it supplies fallback strips. If the whole defending fleet starts exposed together, losses need not involve a lone bait ship being overtaken at all.
+Game test: In paired trials change only the defender’s opening deployment depth within its legal strip. A later first broadside and fewer early cripples support opening exposure; unchanged contact timing weakens it.
+Audit: Trace zones678 and deployed reserves against scenarioHooks.js bait; verify which path actually runs.
+
+H2 / The smaller force runs out of firing units
+The sheet lists a larger attacker allowance. If the generated lists spend it, comparable individual trades can leave an extra attacking battery active for the decisive turns. Both policies could face the same material problem despite choosing different courses.
+Game test: In paired diagnostics trim only the attacking roster toward equal deployed value. A smaller late volley imbalance and recovered results support force pressure; persistent losses at parity weaken it.
+Audit: Compare fan678.js sheet 195 allowances with actual buildPts, deployed weapons and turn-by-turn surviving value.
+
+H3 / Withdrawal is valued against the wrong ledger
+A crippled defender choosing to disengage can alter generic scoring or leave salvage uncontested. The quoted kill-and-cripple clause and separate early-exit concern make it unsafe to equate every simulated concession with pursuit damage.
+Game test: Rescore paired endings using only destroyed and crippled credit, holding all actions fixed. Losses disappearing support ledger sensitivity; unchanged deficits reject that explanation. Keep any disputed early-exit charge separate.
+Audit: Compare sharpFlee decisions, vp’s disengagement and salvage terms, sheetPoints.js awards and the actual sheetResult fallback.
+
+@@ 48
+Learning limit: The escape direction and defenceOnly ledger are represented. Tuned can weight progress by value, but the same linear pull cannot independently choose a safe approach to unrevealed contacts or control the escort survival die. The title alone does not identify the benchmark fleets.
+
+H1 / An attractive shot costs the last crossing
+sharpObj values incremental progress, while sheetTotal pays only on completed exits. A high-value defender may turn for a favourable shot near safety and remain exposed another turn. Damage to attackers has no independent payoff in this ledger.
+Game test: For paired final approaches force a legal scoring exit whenever already offered. More escaped value and fewer deaths support hesitation; no bypassed exits or unchanged results refute it.
+Audit: Compare sharpMove rankings with crossesExit, G.entry685, escapeDirection and the escaped flag at removal.
+
+H2 / Contact placement punishes the shortest course
+The hidden-contact cells extend along both sides of the outbound lane. A course maximizing forward distance may activate several threats at once, while the immediate combat estimate sees only available ships. More speed could then make the ambush worse.
+Game test: In paired openings penalize only simultaneous contact approaches using visible markers. Fewer concurrent reveals and higher escaped value support this; unchanged reveal density or slower fatal crossings weaken it.
+Audit: Inspect game.js lines 6698–6725, marker positions, activation times and the targets included in sharpMove.
+
+H3 / A lethal hit becomes a drift instead of an exit
+Privateer escort survival has a special roll. A saved escort may drift and face another test rather than move normally. That can decide a close value race independently of whether its original route was sensible.
+Game test: In paired replays change only the first affected defender’s drift result to the fight-on result. An additional valuable escape reversing the ledger supports roll sensitivity; no qualifying hit or unchanged outcome weakens it.
+Audit: Follow save691, repair691, subsequent movement eligibility and sheetTotal’s dead versus escaped branches.
+
+@@ 49
+Learning limit: The frozen trial uses six Eldar transports, not a mixed half-capacity convoy. cargoReport counts marked hulls. Tuned can value crossing and screening, but the fourth escape is a discontinuity and positive recorded margins need not win. No evidence here isolates an armed-freighter rounding error.
+
+H1 / The screen protects the wrong member
+For defenders aims.screen takes the maximum proximity to a point ahead of any live freight hull. Several escorts can collect that benefit near the same safe leader while an exposed fourth potential escape receives no help.
+Game test: In paired movements point the existing screen term only toward the most threatened reachable freighter. Better coverage and more fourth crossings support misallocation; no change in losses to exposed ships weakens it.
+Audit: Log the maximizing freight identity per escort, nearby hostile arcs and cargoReport’s saved count.
+
+H2 / The solar heading costs a movement phase
+The freight aim rewards horizontal advance and a forward-facing endpoint. Solar movement can make a different heading more productive over successive phases. A small immediate advance could leave a transport unable to complete the crossing before interception.
+Game test: In paired courses replace only the freight heading bonus with projected next-phase legal forward reach. Earlier fourth exits support a heading problem; identical reachable endpoints or worse delivery weaken it.
+Audit: Check sheetSetup.js transports setting, actual hull sail profile, aims.screen yaw and crossesExit at each move.
+
+H3 / The battle is won on damage and lost on capacity
+The percentage verdict overrides fleet returns. A volley destroying an expensive opponent can be inferior to crippling the one vessel able to intercept the deciding transport. Single-hull stakes may not yet show a verdict change several escapes short.
+Game test: In paired fire phases prioritize the legal interceptor of the projected fourth finisher. More convoy wins despite lower margins support mispriced denial; unchanged cargo survival refutes it.
+Audit: Compare stakes93 simulations and sharpValue against cargoReport, deliveryGoals[207] and sheetResult rather than benchDone totals alone.
+
+@@ 50
+Learning limit: The printed evacuation matrix is not apparent in frozen sheet 71. I find no dedicated transport batch, Belatis state or Planet Killer victory branch for this sheet. Tuned can learn ordinary combat preferences, not a switch between columns that the trial never exposes. Verify the objects before testing any evacuation tactic.
+
+H1 / There is no evacuation fleet to save
+The article’s exit bands require identifiable transports. Sheet 71 is absent from fleets683, so the normal cargo constructor need not supply them. A generic VP defeat could therefore say nothing about moving enough civilians out.
+Game test: Add only a shadow evacuation counter to a matched replay, requiring actual mission transports. An empty eligible set supports a setup gap; a full tracked convoy with credited departures challenges it. Do not score absence as zero escapes.
+Audit: Trace setup683, freight683 creation, cargoReport and the sheetStop branch reached.
+
+H2 / The decisive kill is not a decisive event
+Even if the generated attacker happens to include a Planet Killer, the fan verdict precedes other special battle branches. Ordinary destruction value might leave a defender behind where the printed table grants victory outright.
+Game test: On matched fixtures with a verified mission Planet Killer, change only terminal adjudication to honour its destruction. Converted losses support this; survival throughout refutes that mechanism. No designated hull means unavailable, not a missed shot.
+Audit: Inspect game.js finish around lines 12398–12432, sheetResult and the separate G.pk handling.
+
+H3 / An open approach favours the attacking guns
+The map marks Belatis by name. Generic field678 recognizes selected world labels, not every named planet. Without that body an exposed defender could face a different opening fire pattern; ordinary VP losses might reflect geometry rather than target priorities.
+Game test: If dimensions are verified, add only the missing planet at the marked location in paired trials. Changed sight lines and fewer early defender casualties support this; unchanged firing opportunities weaken it.
+Audit: Compare the sheet 71 map with field678 output, actual terrain and sharpMove’s incoming estimates.
+
+@@ 51
+Learning limit: The escape corridor is drawn in the sheet data, but I find no sheet 184 convoy batch, freight awards or special finish. Tuned can reweight fire and survival under generic VP; it cannot infer a cargo designation or collective rescue payout from a map annotation. Separate the trial from the article.
+
+H1 / The leader strip exposes actual scoring ships
+There are two defender rectangles, one ahead of the other. Generic placement may put a valuable combat unit forward without a protected freight column behind it. Raiders can then profit from destroying the screen itself under ordinary scoring.
+Game test: In paired deployments put only the highest-value forward unit into a legal rear slot. Reduced first-turn incoming fire and smaller VP deficits support exposure; unchanged exchanges argue against it.
+Audit: Compare zones678’s two defender rectangles, actual unit roles and vp credit for each loss.
+
+H2 / Crossing the corridor has no learned value
+The right-edge Escape line is not itself an exit predicate. Without a freight marker or a goal direction, sharpObj may assign no runner pull. A legitimate transport, if present, could fight in place instead of leaving.
+Game test: For verified mission cargo only, add a corridor-directed course preference in paired runs. More valid crossings without added recorded credit support a missing reward; credited crossings undermine it. No eligible cargo blocks this test.
+Audit: Trace setup683, escapeDirection, crossesExit and sheetTotal, excluding ordinary roster transports.
+
+H3 / A profitable last kill is underestimated
+Driving off the final raider should secure all remaining mission transports together. A simulator valuing only the target hull could favour several easier cripples rather than clearing the board. This differs from failure to navigate an exit.
+Game test: In paired endings with identified cargo, add only the surviving-cargo payout on verified raider clearance. Reversed losses support a missing collective award; no surviving cargo at clearance weakens it.
+Audit: Check sheetStop, sheetPoints.js awards and sheetTotal against reserves and final raider status; avoid borrowing another raid’s stop rule.
+
+@@ 52
+Learning limit: Sheet 202 carries a central destruction objective in its description, but the generic terrain and verdict paths do not appear to create and judge that station. Tuned cannot learn station defence from an absent target. A six-turn VP trial with unequal allowances would test a different problem.
+
+H1 / A station label substitutes for a target
+The map says Station, but field678’s generic planet matcher does not create a damageable station from that word. Without a designated hull there is no station death to stop the battle and no special loss for stakes93 to price.
+Game test: Add only a shadow station-survival verdict to paired traces, requiring a real designated hull. Missing identity or surviving-station defeats support a mismatch; consistent destruction at defeat weakens it.
+Audit: Check sheet 202 map parsing, actual fixed ships, sheetStop and sheetOutcome; never infer destruction from absence.
+
+H2 / Nominal force disparity becomes real attrition
+The listed attacker allowance is twice the defender’s. If no compensating platforms arrive, ordinary VP exchanges can turn quickly when one defender loses guns. A capable defensive policy might still lose because fewer batteries can respond.
+Game test: In paired diagnostics reduce only the attacking allowance to the defender’s actual deployed value. Smaller early fire disparities and recovered results support material pressure; persistent losses at parity point elsewhere.
+Audit: Compare fan678.js sheet 202 allowances, actual buildPts, free fixed units and effective weapons after the first cripple.
+
+H3 / A six-turn clock rewards immediate conversions
+A defender valuing future enemy fire reduction may attack a healthy high-threat hull late instead of completing a cheaper kill. With little time left, reduced future danger may never repay the abandoned VP. This predicts losses even at comparable deployed strength.
+Game test: Remove only the defender’s threat premium in paired last-turn target choices. More destruction credit and improved verdicts support horizon error; unchanged rankings or greater retaliatory losses weaken it.
+Audit: Compare sharpThreatOf and sharpWorth components with remaining activations, maxTurns and final vp.
+
+@@ 53
+Learning limit: Tuned can steer toward the planet and influence survival. standby1044 scripts AI deployment of available craft or contact pods; drop1044 accumulates arrivals and rolls again, not a free choice of wave size. Feeding changes the grade, not the landing requirement. Determine where the chain breaks before blaming launch timing.
+
+H1 / The approach overspends on physical contact
+The solar aim gives a larger reward at contact than nearby. A bay-equipped attacker with standby craft may already be able to launch within the well. Closing farther could attract lethal fire before the shooting step, even though contact is useful for pods.
+Game test: In paired routes remove only the extra contact premium for reserve-equipped carriers already inside launch range. More surviving launches support overcommitment; fewer arrivals despite survival weaken it.
+Audit: Compare aim1044, rim1044, actual planet well and standby1044 eligibility at guns1044.
+
+H2 / Protective bracing locks out the delivery
+A carrier may reach a valid launch position alive and still fail because standby1044 rejects braced vessels. A brace valued for ordinary damage prevention can sacrifice the last available launch window, unlike a route that never enters the well.
+Game test: In paired branches decline only the first optional brace while launch-ready in the well. More successful drops support opportunity cost; destruction before launch or no change argues against it.
+Audit: Trace sharpBrace, disabled bays, reserve983 and the first failing standby1044 guard for each carrier.
+
+H3 / The landing die decides after successful delivery
+Two arrivals trigger a roll rather than victory. Further arrivals improve the requirement cumulatively, but a failed first attempt may be the only attempt before destruction. This predicts completed delivery in at least some losses, not merely launches.
+Game test: In paired replays replace only the first failed qualifying landing die with the minimum success. Converted losses support roll sensitivity; no qualifying rolls or unchanged verdicts reject it.
+Audit: Reconcile arrive1044 surviving assault craft, pod contributions, drop1044 totals, landed1044 and sheetOutcome’s landing branch.
+
+@@ 54
+Learning limit: Frozen choose1062 starts at idea one and skips the chooser under bfgBench. That points to Distress call, not scan and escape. The patrol aim returns zero for this variant. Tuned can adapt combat choices around reinforcements, not select another idea or train scanning through these fixtures. Confirm the variant in replay state.
+
+H1 / The Navy overextends before relief arrives
+annualHelp1062 places the Navy on the table but leaves Marine aid in reserve. With the opposing side moving first, a forward Navy course may commit to a fight before the reserve can contribute. The generic patrol label supplies no rendezvous incentive here.
+Game test: In paired openings choose the least exposed legal first course for the leading Navy capital. Fewer pre-relief cripples and better VP support premature commitment; unchanged timing weakens it.
+Audit: Trace G.idea1062, annualHelp1062, call71 arrival and sharpMove exposure estimates.
+
+H2 / The relief draw sets the effective fleet strength
+The assistance die can give Hunters, a strike cruiser or a battle barge. Their ability to reverse a deficit differs, even with identical Navy decisions. This could explain fixture difficulty, although a shared draw alone cannot explain different results against Normal on the same seed.
+Game test: In matched branches replace only the relief package with one strike cruiser. Outcomes converging across original package types support roster sensitivity; persistent differences weaken it.
+Audit: Record choose1062 rolls, G.help1062, force1062 composition and actual deployed aid value.
+
+H3 / The attacker targets the wrong part of the ambush
+The opposing force includes a Devastation, Slaughter and Infidel squadron. Tuned’s estimate of enduring weapons removed could favour capital damage while escorts remain able to concentrate on vulnerable Navy groups. This predicts divergence after identical opening and aid draws.
+Game test: In paired shooting phases prioritize the first feasible Infidel squadron finisher. Lower subsequent Navy losses and improved VP support target mispricing; stronger capital retaliation or unchanged outcomes weaken it.
+Audit: Compare sharpValue’s escort and capital branches, squad79 credit and actual return damage under force1062.

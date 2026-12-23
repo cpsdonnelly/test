@@ -1,3 +1,4 @@
+import {inventory} from '../learned/recordings.mjs'
 // Saved games (sharpbench SNAP) to training arrays, through learned/features.mjs (learned/DESIGN.md).
 //   node learned/export.mjs <snapsDir> <outDir>
 // Env: PER_GAME (positions sampled per game, default 4; 0 keeps all), CODES (comma-separated game.js fingerprints to
@@ -11,6 +12,7 @@ import { createReadStream, readdirSync, mkdirSync, openSync, writeSync, closeSyn
 import { createGunzip } from 'node:zlib'
 import { createInterface } from 'node:readline'
 import * as F from './features.mjs'
+import {pairedBudget,staleDraft,correctedBudget} from './pairedBudget.mjs'
 import {pilotIdentity} from './pilotIdentity.mjs'
 import { RULES_EPOCH, epochOf } from './rules-epoch.mjs'
 
@@ -53,16 +55,20 @@ class Split {
 const splits = { train: new Split('train'), val: new Split('val'), test: new Split('test'), ...(HOLD.length || HOLDRULES.length ? { holdout: new Split('holdout') } : {}) }
 // Optional provenance is never read as a prediction input. game.u32 links a
 // split row to its global game index; 'side' is not the side about to play.
+const freshSearch=process.env.PILOT_RUN==='freshSearch22'
 const audit210=process.env.PILOT_RUN==='sharp210'
-if(process.env.PILOT_RUN&&!audit210)throw Error('unknown pilot provenance mode')
-const pilots=audit210?openSync(out+'/pilots.ndjson','w'):null
+if(process.env.PILOT_RUN&&!freshSearch&&!audit210)throw Error('unknown pilot provenance mode')
+const pilots=audit210||freshSearch?openSync(out+'/pilots.ndjson','w'):null
 const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {} }
+const firstRecording=inventory()
+stats.duplicates=0
 let gi = 0
 for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()) {
   const lines = createInterface({ input: createReadStream(src + '/' + file).pipe(createGunzip()), crlfDelay: Infinity })
   for await (const line of lines) {
     if (!line.trim()) continue
-    const rec = JSON.parse(line)
+    let rec = JSON.parse(line)
+    if(rec.purpose && (rec.purpose!=='candidate'||rec.scen.startsWith('fan'))){stats.skipped++;continue}
     if (/^control(?:922|2m4545)\//.test(rec.key)) { stats.controls=(stats.controls||0)+1; continue }
     if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
@@ -71,11 +77,22 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
     if(rec.snaps.some(s=>s.salvos.some(v=>!('fids' in v))||s.waves.some(w=>!('saves' in w))||(s.mines||[]).some(m=>!('flags' in m)))){stats.skipped++;continue}
     if(rec.rules>=27&&(rec.snaps.some(s=>!Array.isArray(s.mines))||Object.values(rec.fleet).some(s=>s.weapons.some(w=>!Array.isArray(w.tr))))){stats.skipped++;continue}
     if(rec.rules>=27&&rec.bench!==575)throw Error('missing paired budget validation '+rec.key)
-    if(rec.rules>=27&&(!rec.caps?.length||!rec.muster?.length||![0,1].every(i=>Number.isFinite(rec.muster[i])&&rec.muster[i]<=rec.caps[i]&&(rec.muster[i]>0||rec.scen==='pelu'&&i===0))))throw Error('invalid paired budget '+rec.key)
+    if(staleDraft(rec)){
+      stats.campaignHolds=(stats.campaignHolds||0)+1
+      stats.skipped++;continue
+    }
+    if(!pairedBudget(rec))throw Error('invalid paired budget '+rec.key)
+    if(!firstRecording(rec)){stats.duplicates++;continue}
+    const source=rec
+    rec=correctedBudget(source)
+    if(rec!==source)stats.campaignRepairs=(stats.campaignRepairs||0)+1
     if(rec.scen==='iyanden'&&rec.rules>=26&&(rec.lists?.[1]!=='craftworld'||!(rec.pts?.[1]>0)))throw Error('invalid Craftworld Assault defender '+rec.key)
+    if (F.soloDrill(rec.scen)) { stats.soloDrill = (stats.soloDrill || 0) + 1; continue }
+    if (F.heldTrial(rec.scen)) { stats.draftTrials = (stats.draftTrials || 0) + 1; continue }
     if (F.SUBST_SCENS.has(rec.scen)) { stats.subst = (stats.subst || 0) + 1; continue }   // substitute-ship sheet: never trained on
-    if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m))) throw Error('invalid pilot or scenario '+rec.key)
-    const identity=audit210?pilotIdentity(rec):null
+    if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m)||freshSearch&&m==='search')) throw Error('invalid pilot or scenario '+rec.key)
+    if(freshSearch&&(!rec.key.startsWith('freshEval22-')||rec.scen.startsWith('fan')||rec.minds[1-rec.side]!=='heur'||!['sharp','search'].includes(rec.minds[rec.side])))throw Error('unexpected fresh game '+rec.key)
+    const identity=audit210?pilotIdentity(rec):freshSearch?{key:rec.key,side:rec.side,teams:rec.minds,weights:rec.weights,lookahead:rec.lookahead}:null
     if (rec.snaps.length) stats.usable++
     const id = rec.key + '/' + rec.side, u = hash('split/' + rec.key) % 100
     const sp = HOLD.includes(rec.scen) || heldRules(rec) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
@@ -84,15 +101,15 @@ for (const file of readdirSync(src).filter(f => f.endsWith('.ndjson.gz')).sort()
     if(identity){
       const after=ks.map(k=>rec.snaps[k].after)
       if(after.some(t=>t!==0&&t!==1))throw Error('invalid moving team '+rec.key)
-      writeSync(pilots,JSON.stringify({game:gi,...identity,positions:ks,after})+'\n')
+      writeSync(pilots,JSON.stringify({game:gi,...identity,positions:ks,after,...(rec!==source?{chapter:{selected:rec.selected,played:rec.scen,muster:rec.muster,caps:rec.caps}}:{})})+'\n')
     }
     for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi); stats.positions++ }
     stats.games++; gi++; stats.codes[rec.code] = (stats.codes[rec.code] || 0) + 1; stats.scen[rec.scen] = (stats.scen[rec.scen] || 0) + 1
   }
 }
 for (const s of Object.values(splits)) s.close()
-if(audit210){closeSync(pilots);stats.pilotSource='sharp210';stats.pilotFile='pilots.ndjson'}
-const meta = { rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, CTX_N: F.CTX_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD, HOLDRULES,
+if(pilots!==null){closeSync(pilots);stats.pilotSource=process.env.PILOT_RUN;stats.pilotFile='pilots.ndjson'}
+const meta = { ...(freshSearch?{pilotSlots:['sharp','heur','search']}:{}), rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, CTX_N: F.CTX_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD, HOLDRULES,
   splits: Object.fromEntries(Object.entries(splits).map(([k, s]) => [k, { positions: s.n, rows: s.rows }])), ...stats }
 writeFileSync(out + '/meta.json', JSON.stringify(meta, null, 1))
-console.log(JSON.stringify({ games: stats.games, usable:stats.usable, positions: stats.positions, skipped: stats.skipped, oldRules: stats.oldRules || 0, overflow: stats.overflow, splits: meta.splits }))
+console.log(JSON.stringify({ games: stats.games, usable:stats.usable, positions: stats.positions, skipped: stats.skipped, campaignHolds: stats.campaignHolds||0, campaignRepairs: stats.campaignRepairs||0, oldRules: stats.oldRules || 0, overflow: stats.overflow, splits: meta.splits }))

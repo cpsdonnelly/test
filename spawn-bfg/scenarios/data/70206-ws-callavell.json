@@ -7,8 +7,9 @@
  "code": "70206",
  "title": "The Battle of Callavell",
  "id": "ws-callavell",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 100,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ws-callavell.md",
  "source": "Warp Storm (White Dwarf Presents) · part 1 p. 12-14 (PDF 14-16)",
@@ -58,5 +59,11 @@
  "objectives": [],
  "family": "702",
  "manual": true,
- "baseVP": "standard"
+ "baseVP": "standard",
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Printed stacks by class. Each stack holds the middle of its short edge. A double on Reload Ordnance ends ordnance for that ship or squadron."
+ }
 }

@@ -36,12 +36,15 @@ const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 console.log(`Trainer: ${job}${quick ? ' (quick check)' : ''}\nGame code: ${game}\nResults: ${out}\nGames at once: ${workers}`)
 
 if (job === 'tuning') {
-  // the masked trainer (sharp-ai.md, 19 Dec): 1000 updates of 2,000 games each, positions saved for the evaluation trainer
-  const env = quick ? { SCENS: 'raid fleet', MATCHES: 'random:4', SNAP: join(out, 'snaps') }
-                    : { SHARP922: '1', SCENS: 'all', MATCHES: 'random:100', OPP: 'mix', SNAP: join(out, 'snaps'), SNAPRATE: '24' }
-  run('Tuning Sharp (stop any time with Ctrl+C; start again to resume)', ['sharpbench.mjs', 'tune', quick ? '2' : '1000', quick ? '1' : '5', join(out, 'ledger.ndjson')], env)
+  // shared weights first, from the live Hard AI, on finished missions: 100 updates of 2,000 games, positions saved for
+  // the evaluation trainer, then a comparison with live Hard on fresh battles (the same run as spawn-bfg/tools/tune-sharp.sh)
+  const stage = { PILOT_STAGE: 'base', START: 'hard', GOALW: '2' }
+  const env = quick ? { SCENS: 'raid fleet', MATCHES: 'random:4', SNAP: join(out, 'snaps'), ...stage }
+                    : { SHARP922: '1', SCENS: 'all', MATCHES: 'random:100', OPP: 'mix', SNAP: join(out, 'snaps'), SNAPRATE: '24', ...stage }
+  run('Tuning Sharp (stop any time with Ctrl+C; start again to resume)', ['sharpbench.mjs', 'tune', quick ? '2' : '100', quick ? '1' : '5', join(out, 'ledger.ndjson')], env)
   run('Checking which weights have settled', [join(game, 'audit', 'settleTest.mjs'), join(out, 'ledger.ndjson')], {}, game, true)
-  console.log('\nDone. Weights: ' + join(out, 'ledger.ndjson') + ' (last line). Saved positions for the evaluation trainer: ' + join(out, 'snaps'))
+  run('Comparing the result with the live Hard AI on fresh battles', ['sharpbench.mjs', 'holdout', quick ? '1' : '5', join(out, 'ledger.ndjson')], { ...env, SNAP: '' })
+  console.log('\nDone. "adopt" above says whether the tuned weights beat the live Hard AI. Weights: ' + join(out, 'ledger.ndjson.result') + '. Saved positions for the evaluation trainer: ' + join(out, 'snaps'))
 }
 
 if (job === 'evaluation') {

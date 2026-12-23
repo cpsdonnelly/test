@@ -1,0 +1,1633 @@
+[
+  {
+    "id": "adv-road-to-hell",
+    "key": 50,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/adv-road-to-hell.md#L39"
+  },
+  {
+    "id": "adv-unexpected-encounter",
+    "key": 15,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/adv-unexpected-encounter.md#L41"
+  },
+  {
+    "id": "adv-brace-for-impact",
+    "key": 21,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/adv-brace-for-impact.md#L41"
+  },
+  {
+    "id": "adv-capture-station",
+    "key": 27,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/adv-capture-station.md#L45"
+  },
+  {
+    "id": "adv-black-hole",
+    "key": 47,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/adv-black-hole.md#L40"
+  },
+  {
+    "id": "adv-wrecks-o-plenty",
+    "key": 52,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/adv-wrecks-o-plenty.md#L40"
+  },
+  {
+    "id": "inv-chart",
+    "key": 48,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-chart.md#L35"
+  },
+  {
+    "id": "inv-conquest",
+    "key": "conquest",
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-conquest.md#L30"
+  },
+  {
+    "id": "inv-breakthrough",
+    "key": 5,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-breakthrough.md#L34"
+  },
+  {
+    "id": "inv-head-snake",
+    "key": "snake",
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-head-snake.md#L33"
+  },
+  {
+    "id": "inv-retrieval",
+    "key": 44,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-retrieval.md#L43"
+  },
+  {
+    "id": "inv-defensive-ring",
+    "key": 29,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-defensive-ring.md#L45"
+  },
+  {
+    "id": "inv-port-maw",
+    "key": 39,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-port-maw.md#L47"
+  },
+  {
+    "id": "inv-boarding-party",
+    "key": 58,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-boarding-party.md#L39"
+  },
+  {
+    "id": "inv-deadline",
+    "key": 64,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/invasion_storm_tv/inv-deadline.md#L41"
+  },
+  {
+    "id": "ann-convoy-variants",
+    "key": 207,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/ann-convoy-variants.md#L97"
+  },
+  {
+    "id": "ann-sm-scenarios",
+    "key": 209,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/invasion_storm_tv/ann-sm-scenarios.md#L29"
+  },
+  {
+    "id": "m01-raiders",
+    "key": 42,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/bfg_magazine_a/m01-raiders.md#L48"
+  },
+  {
+    "id": "m01-pirates",
+    "key": 208,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m01-pirates.md#L44"
+  },
+  {
+    "id": "m01-corribra-1",
+    "key": 154,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m01-corribra-1.md#L21"
+  },
+  {
+    "id": "m01-corribra-2",
+    "key": 155,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m01-corribra-2.md#L19"
+  },
+  {
+    "id": "m01-corribra-3",
+    "key": 156,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m01-corribra-3.md#L19"
+  },
+  {
+    "id": "m01-corribra-4",
+    "key": 157,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m01-corribra-4.md#L25"
+  },
+  {
+    "id": "m04-treasure-fleet",
+    "key": 7,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/bfg_magazine_a/m04-treasure-fleet.md#L57"
+  },
+  {
+    "id": "m04-evacuation",
+    "key": 30,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_a/m04-evacuation.md#L64"
+  },
+  {
+    "id": "m05-cadian-line",
+    "key": 3,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_a/m05-cadian-line.md#L51"
+  },
+  {
+    "id": "m06-ahriman",
+    "key": 117,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m06-ahriman.md#L80"
+  },
+  {
+    "id": "m07-rath-last-stand",
+    "key": 86,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_a/m07-rath-last-stand.md#L33"
+  },
+  {
+    "id": "m07-wolf-packs-raid",
+    "key": 36,
+    "factions": "review",
+    "type": "raid",
+    "source": "scenarios/fanzine/bfg_magazine_a/m07-wolf-packs-raid.md#L27"
+  },
+  {
+    "id": "m08-antioc-1",
+    "key": 118,
+    "factions": "open",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m08-antioc-1.md#L57"
+  },
+  {
+    "id": "m08-antioc-2",
+    "key": 119,
+    "factions": "open",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m08-antioc-2.md#L34"
+  },
+  {
+    "id": "m08-antioc-3",
+    "key": 120,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_a/m08-antioc-3.md#L38"
+  },
+  {
+    "id": "m08-antioc-4",
+    "key": 121,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_a/m08-antioc-4.md#L56"
+  },
+  {
+    "id": "m08-execution-hour",
+    "key": 71,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/bfg_magazine_a/m08-execution-hour.md#L88"
+  },
+  {
+    "id": "m09-siege",
+    "key": 2,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_a/m09-siege.md#L52"
+  },
+  {
+    "id": "m10-macragge",
+    "key": 103,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_a/m10-macragge.md#L43"
+  },
+  {
+    "id": "m12-numitor",
+    "key": 101,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m12-numitor.md#L45"
+  },
+  {
+    "id": "m13-cold-passage",
+    "key": 102,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m13-cold-passage.md#L29"
+  },
+  {
+    "id": "m13-murder",
+    "key": 9,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/bfg_magazine_b/m13-murder.md#L38"
+  },
+  {
+    "id": "m13-cerberus-1-into-the-nebula",
+    "key": 131,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m13-cerberus-1-into-the-nebula.md#L67"
+  },
+  {
+    "id": "m14-cerberus-2-warp-space",
+    "key": 132,
+    "factions": "review",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m14-cerberus-2-warp-space.md#L63"
+  },
+  {
+    "id": "m14-cerberus-3-hold-the-line",
+    "key": 133,
+    "factions": "review",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m14-cerberus-3-hold-the-line.md#L97"
+  },
+  {
+    "id": "m14-cerberus-4-apotheosis",
+    "key": 134,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m14-cerberus-4-apotheosis.md#L74"
+  },
+  {
+    "id": "m14-gauntlet",
+    "key": 196,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m14-gauntlet.md#L38"
+  },
+  {
+    "id": "m14-parols-bait",
+    "key": "parol132",
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m14-parols-bait.md#L34"
+  },
+  {
+    "id": "m14-pelucidar",
+    "key": "pelu",
+    "factions": "named",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L842"
+  },
+  {
+    "id": "m16-belis-corona-campaign",
+    "key": 210,
+    "factions": "review",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m16-belis-corona-campaign.md#L21"
+  },
+  {
+    "id": "m16-crown-belt",
+    "key": 124,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m16-crown-belt.md#L31"
+  },
+  {
+    "id": "m16-bairsten-prime",
+    "key": 125,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m16-bairsten-prime.md#L33"
+  },
+  {
+    "id": "m16-laurentix",
+    "key": 127,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m16-laurentix.md#L34"
+  },
+  {
+    "id": "m16-belis-corona-battle",
+    "key": 129,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m16-belis-corona-battle.md#L38"
+  },
+  {
+    "id": "m18-elaysion-campaign",
+    "key": 211,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m18-elaysion-campaign.md#L44"
+  },
+  {
+    "id": "m18-elaysion-battle-1-reconnaissance",
+    "key": 123,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-1-reconnaissance.md#L13"
+  },
+  {
+    "id": "m18-elaysion-battle-2-evacuation",
+    "key": 126,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-2-evacuation.md#L55"
+  },
+  {
+    "id": "m18-elaysion-battle-3-centris",
+    "key": 128,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m18-elaysion-battle-3-centris.md#L18"
+  },
+  {
+    "id": "m19-cruiser-crash-hydrass",
+    "key": 89,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m19-cruiser-crash-hydrass.md#L20"
+  },
+  {
+    "id": "m19-evacuation-sylkell",
+    "key": 91,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/m19-evacuation-sylkell.md#L27"
+  },
+  {
+    "id": "nem-death-governor",
+    "key": 158,
+    "factions": "review",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-death-governor.md#L28"
+  },
+  {
+    "id": "nem-guns-naravona",
+    "key": 161,
+    "factions": "open",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-guns-naravona.md#L30"
+  },
+  {
+    "id": "nem-shadow-comet",
+    "key": 167,
+    "factions": "open",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-shadow-comet.md#L35"
+  },
+  {
+    "id": "nem-line-gehenna",
+    "key": 164,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-line-gehenna.md#L27"
+  },
+  {
+    "id": "nem-kravertus",
+    "key": 78,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-kravertus.md#L52"
+  },
+  {
+    "id": "nem-great-armada",
+    "key": 105,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-great-armada.md#L37"
+  },
+  {
+    "id": "nem-longest-travel",
+    "key": 109,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-longest-travel.md#L40"
+  },
+  {
+    "id": "nem-recon-force",
+    "key": 43,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-recon-force.md#L42"
+  },
+  {
+    "id": "nem-tearing-flanks",
+    "key": 4,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-tearing-flanks.md#L27"
+  },
+  {
+    "id": "nem-titan-clash",
+    "key": 51,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-titan-clash.md#L30"
+  },
+  {
+    "id": "nem-capture-hulk",
+    "key": 26,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-capture-hulk.md#L32"
+  },
+  {
+    "id": "nem-ambush",
+    "key": 14,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-ambush.md#L30"
+  },
+  {
+    "id": "nem-gunnery-practice",
+    "key": 31,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/nemesis_starblade/nem-gunnery-practice.md#L30"
+  },
+  {
+    "id": "bk-cruiser-clash",
+    "key": "clash",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L213"
+  },
+  {
+    "id": "bk-the-bait",
+    "key": "bait",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L255"
+  },
+  {
+    "id": "bk-chance-encounter",
+    "key": "chance",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L299"
+  },
+  {
+    "id": "bk-the-raiders",
+    "key": "raid",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L360"
+  },
+  {
+    "id": "bk-blockade-run",
+    "key": "blockade",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L384"
+  },
+  {
+    "id": "bk-daemon-blockade",
+    "key": "daemon131",
+    "factions": "named",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L408"
+  },
+  {
+    "id": "bk-convoy",
+    "key": "hidden",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L424"
+  },
+  {
+    "id": "bk-rearguard-attack",
+    "key": "rear",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L506"
+  },
+  {
+    "id": "bk-navigate-the-storm",
+    "key": "navigate",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L532"
+  },
+  {
+    "id": "bk-destroy-the-docks",
+    "key": "docks",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L560"
+  },
+  {
+    "id": "bk-exterminatus",
+    "key": "purge",
+    "factions": "open",
+    "type": "raid",
+    "source": "bfgxr/rules/14_scenarios.md#L598"
+  },
+  {
+    "id": "bk-alien-intervention",
+    "key": "alien135",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L641"
+  },
+  {
+    "id": "bk-surprise-attack",
+    "key": "surprise136",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L673"
+  },
+  {
+    "id": "bk-planetary-assault",
+    "key": "assault",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L697"
+  },
+  {
+    "id": "bk-escalating-engagement",
+    "key": "escalation",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L734"
+  },
+  {
+    "id": "bk-fleet-engagement",
+    "key": "engage",
+    "factions": "open",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L770"
+  },
+  {
+    "id": "bk-macharias-end",
+    "key": "mach",
+    "factions": "named",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L877"
+  },
+  {
+    "id": "dd-hunter-prey",
+    "key": 77,
+    "factions": "named",
+    "type": "small-game",
+    "source": "scenarios/fanzine/distant_darkness/dd-hunter-prey.md#L40"
+  },
+  {
+    "id": "dd-light-and-darkness",
+    "key": 80,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-light-and-darkness.md#L41"
+  },
+  {
+    "id": "dd-stolen-goods",
+    "key": 97,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-stolen-goods.md#L44"
+  },
+  {
+    "id": "dd-barrage",
+    "key": 56,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-barrage.md#L47"
+  },
+  {
+    "id": "dd-crossfire",
+    "key": 63,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-crossfire.md#L50"
+  },
+  {
+    "id": "dd-silent-strike",
+    "key": 93,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-silent-strike.md#L38"
+  },
+  {
+    "id": "dd-hunter-cadre",
+    "key": 76,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-hunter-cadre.md#L40"
+  },
+  {
+    "id": "dd-another-day",
+    "key": 54,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-another-day.md#L51"
+  },
+  {
+    "id": "dd-into-darkness",
+    "key": 79,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/distant_darkness/dd-into-darkness.md#L34"
+  },
+  {
+    "id": "dd-ch1-m1",
+    "key": 143,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m1.md#L20"
+  },
+  {
+    "id": "dd-ch1-m2",
+    "key": 152,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m2.md#L15"
+  },
+  {
+    "id": "dd-ch1-m3",
+    "key": 150,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m3.md#L18"
+  },
+  {
+    "id": "dd-ch1-m4",
+    "key": 138,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m4.md#L16"
+  },
+  {
+    "id": "dd-ch1-m5",
+    "key": 136,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m5.md#L16"
+  },
+  {
+    "id": "dd-ch1-m6",
+    "key": 148,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m6.md#L19"
+  },
+  {
+    "id": "dd-ch1-sub7",
+    "key": 146,
+    "factions": "named",
+    "type": "small-game",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-sub7.md#L14"
+  },
+  {
+    "id": "dd-ch1-m7",
+    "key": 145,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m7.md#L17"
+  },
+  {
+    "id": "dd-ch1-m8",
+    "key": 135,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m8.md#L29"
+  },
+  {
+    "id": "dd-ch1-sub9",
+    "key": 141,
+    "factions": "named",
+    "type": "small-game",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-sub9.md#L17"
+  },
+  {
+    "id": "dd-ch1-m9",
+    "key": 140,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m9.md#L31"
+  },
+  {
+    "id": "dd-ch1-m10",
+    "key": 149,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch1-m10.md#L20"
+  },
+  {
+    "id": "dd-ch2-claw",
+    "key": 142,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-claw.md#L41"
+  },
+  {
+    "id": "dd-ch2-supply",
+    "key": 153,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-supply.md#L44"
+  },
+  {
+    "id": "dd-ch2-nightmares",
+    "key": 151,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-nightmares.md#L47"
+  },
+  {
+    "id": "dd-ch2-spirit",
+    "key": 139,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-spirit.md#L41"
+  },
+  {
+    "id": "dd-ch2-rising",
+    "key": 137,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-rising.md#L41"
+  },
+  {
+    "id": "dd-ch2-abandon",
+    "key": 147,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-abandon.md#L53"
+  },
+  {
+    "id": "dd-ch2-ever",
+    "key": 144,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/distant_darkness/dd-ch2-ever.md#L51"
+  },
+  {
+    "id": "fm01-pursuit-at-resvar-six",
+    "key": 90,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/fm01-pursuit-at-resvar-six.md#L31"
+  },
+  {
+    "id": "fm01-assault-on-prayen",
+    "key": 88,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/fm01-assault-on-prayen.md#L34"
+  },
+  {
+    "id": "privateer-s1-wolf-packs",
+    "key": 40,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/bfg_magazine_b/privateer-s1-wolf-packs.md#L54"
+  },
+  {
+    "id": "privateer-s2-tau-space-tau-trade",
+    "key": 41,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/privateer-s2-tau-space-tau-trade.md#L25"
+  },
+  {
+    "id": "fo26-reunion-at-daemon-run",
+    "key": 87,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/fo26-reunion-at-daemon-run.md#L49"
+  },
+  {
+    "id": "fo27-surprise-at-lachlon-ii",
+    "key": 98,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/fo27-surprise-at-lachlon-ii.md#L35"
+  },
+  {
+    "id": "fo28-port-maw-blockade",
+    "key": 110,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/fo28-port-maw-blockade.md#L36"
+  },
+  {
+    "id": "fo34-fate-of-the-abhorrence",
+    "key": 107,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/bfg_magazine_b/fo34-fate-of-the-abhorrence.md#L21"
+  },
+  {
+    "id": "fo53-battle-over-kotol",
+    "key": 130,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/bfg_magazine_b/fo53-battle-over-kotol.md#L116"
+  },
+  {
+    "id": "fo69-planet-fall",
+    "key": 84,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/bfg_magazine_b/fo69-planet-fall.md#L25"
+  },
+  {
+    "id": "fm03-craftworld-assault",
+    "key": "iyanden",
+    "factions": "named",
+    "type": "battle",
+    "source": "bfgxr/rules/14_scenarios.md#L909"
+  },
+  {
+    "id": "star-1-dark-crescent",
+    "key": 168,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-1-dark-crescent.md#L38"
+  },
+  {
+    "id": "star-2-veil-sorrow",
+    "key": 169,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-2-veil-sorrow.md#L45"
+  },
+  {
+    "id": "star-3-path-shadows",
+    "key": 170,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-3-path-shadows.md#L50"
+  },
+  {
+    "id": "star-4-grace",
+    "key": 171,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-4-grace.md#L53"
+  },
+  {
+    "id": "star-5-tragedy",
+    "key": 173,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-5-tragedy.md#L46"
+  },
+  {
+    "id": "star-6-unravelling",
+    "key": 174,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-6-unravelling.md#L50"
+  },
+  {
+    "id": "star-7-prophecy",
+    "key": 175,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-7-prophecy.md#L48"
+  },
+  {
+    "id": "star-8-tears",
+    "key": 176,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-8-tears.md#L39"
+  },
+  {
+    "id": "star-9-starblade",
+    "key": 172,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/nemesis_starblade/star-9-starblade.md#L33"
+  },
+  {
+    "id": "tv-bbgm-raiders",
+    "key": 193,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-raiders.md#L51"
+  },
+  {
+    "id": "tv-bbgm-defensive-ring",
+    "key": 202,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-defensive-ring.md#L44"
+  },
+  {
+    "id": "tv-bbgm-convoy",
+    "key": 187,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-convoy.md#L63"
+  },
+  {
+    "id": "tv-bbgm-chance-encounter",
+    "key": 186,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-chance-encounter.md#L46"
+  },
+  {
+    "id": "tv-bbgm-blockade-run",
+    "key": 185,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-blockade-run.md#L28"
+  },
+  {
+    "id": "tv-bbgm-retrieval",
+    "key": 205,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-retrieval.md#L42"
+  },
+  {
+    "id": "tv-bbgm-the-bait",
+    "key": 195,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-the-bait.md#L35"
+  },
+  {
+    "id": "tv-bbgm-escalating-engagement",
+    "key": 188,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-escalating-engagement.md#L36"
+  },
+  {
+    "id": "tv-bbgm-exterminatus",
+    "key": 189,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-exterminatus.md#L47"
+  },
+  {
+    "id": "tv-bbgm-fleet-engagement",
+    "key": 190,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-fleet-engagement.md#L44"
+  },
+  {
+    "id": "tv-bbgm-planetary-assault",
+    "key": 192,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-bbgm-planetary-assault.md#L95"
+  },
+  {
+    "id": "tv-points-of-interest",
+    "key": 38,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-points-of-interest.md#L43"
+  },
+  {
+    "id": "tv-star-fort-assault",
+    "key": 46,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-star-fort-assault.md#L32"
+  },
+  {
+    "id": "tv-patrol-war",
+    "key": 8,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-patrol-war.md#L32"
+  },
+  {
+    "id": "tv-pirate-hulks-revised",
+    "key": 204,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/tv-pirate-hulks-revised.md#L36"
+  },
+  {
+    "id": "tp-a1-manna",
+    "key": 10,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-a1-manna.md#L43"
+  },
+  {
+    "id": "tp-a2-road-to-hell",
+    "key": 197,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-a2-road-to-hell.md#L43"
+  },
+  {
+    "id": "tp-a3-space-power",
+    "key": 11,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-a3-space-power.md#L57"
+  },
+  {
+    "id": "tp-a4-edge-of-warp",
+    "key": 12,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-a4-edge-of-warp.md#L41"
+  },
+  {
+    "id": "tp-a5-scavenger-hunt",
+    "key": 13,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-a5-scavenger-hunt.md#L44"
+  },
+  {
+    "id": "tp-a6-black-hole",
+    "key": 198,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-a6-black-hole.md#L49"
+  },
+  {
+    "id": "tp-b1-sink-bismark",
+    "key": 16,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-b1-sink-bismark.md#L42"
+  },
+  {
+    "id": "tp-b2-supply-run",
+    "key": 17,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-b2-supply-run.md#L44"
+  },
+  {
+    "id": "tp-b3-unexpected-encounter",
+    "key": 199,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-b3-unexpected-encounter.md#L50"
+  },
+  {
+    "id": "tp-b4-derelict-base",
+    "key": 18,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-b4-derelict-base.md#L46"
+  },
+  {
+    "id": "tp-b5-research-platform",
+    "key": 19,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-b5-research-platform.md#L46"
+  },
+  {
+    "id": "tp-b6-retrieve-salvage",
+    "key": 20,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-b6-retrieve-salvage.md#L32"
+  },
+  {
+    "id": "tp-c1-protect-salvage",
+    "key": 22,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-c1-protect-salvage.md#L34"
+  },
+  {
+    "id": "tp-c2-brace-for-impact",
+    "key": 200,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-c2-brace-for-impact.md#L34"
+  },
+  {
+    "id": "tp-c3-wrecks",
+    "key": 201,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-c3-wrecks.md#L36"
+  },
+  {
+    "id": "tp-c4-neutron-star",
+    "key": 23,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-c4-neutron-star.md#L49"
+  },
+  {
+    "id": "tp-c5-shepard-moon",
+    "key": 24,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-c5-shepard-moon.md#L41"
+  },
+  {
+    "id": "tp-c6-hide-seek",
+    "key": 25,
+    "factions": "open",
+    "type": "tournament/matched",
+    "source": "scenarios/fanzine/tournament_advanced/tp-c6-hide-seek.md#L39"
+  },
+  {
+    "id": "wr-mobeel-narrows",
+    "key": 75,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-mobeel-narrows.md#L58"
+  },
+  {
+    "id": "wr-siege-fularis",
+    "key": 92,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-siege-fularis.md#L57"
+  },
+  {
+    "id": "wr-thousand-voices",
+    "key": 60,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-thousand-voices.md#L35"
+  },
+  {
+    "id": "wr-assassination",
+    "key": 55,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-assassination.md#L77"
+  },
+  {
+    "id": "wr-eliarenaths-gift",
+    "key": 70,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-eliarenaths-gift.md#L37"
+  },
+  {
+    "id": "wr-space-wolf-wolf-hunt",
+    "key": 95,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-space-wolf-wolf-hunt.md#L32"
+  },
+  {
+    "id": "wr-space-wolf-hunter-hunted",
+    "key": 96,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-space-wolf-hunter-hunted.md#L29"
+  },
+  {
+    "id": "wr-who-goes-there",
+    "key": 114,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-who-goes-there.md#L23"
+  },
+  {
+    "id": "wr-cat-and-mouse",
+    "key": 59,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-cat-and-mouse.md#L31"
+  },
+  {
+    "id": "wr-solar-collectors",
+    "key": 111,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-solar-collectors.md#L34"
+  },
+  {
+    "id": "wr-convoy-battle",
+    "key": 62,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-convoy-battle.md#L36"
+  },
+  {
+    "id": "wr-fall-of-arcianr",
+    "key": 72,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-fall-of-arcianr.md#L82"
+  },
+  {
+    "id": "wr-unknown-weapons",
+    "key": 113,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-unknown-weapons.md#L26"
+  },
+  {
+    "id": "wr-fannons-patrol",
+    "key": 74,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-fannons-patrol.md#L28"
+  },
+  {
+    "id": "wr-minor-engagement",
+    "key": 34,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/warp_rift_a/wr-minor-engagement.md#L31"
+  },
+  {
+    "id": "wr-special-surprise-attack-limante",
+    "key": 194,
+    "factions": "review",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-special-surprise-attack-limante.md#L38"
+  },
+  {
+    "id": "wr-falling-down",
+    "key": 73,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-falling-down.md#L36"
+  },
+  {
+    "id": "wr-darkening-technology-raid",
+    "key": 28,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-darkening-technology-raid.md#L36"
+  },
+  {
+    "id": "wr-looting-hulk-race",
+    "key": 32,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-looting-hulk-race.md#L19"
+  },
+  {
+    "id": "wr-looting-hulk-perimeter",
+    "key": 33,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-looting-hulk-perimeter.md#L14"
+  },
+  {
+    "id": "wr-pirate-hulks-scenario-2",
+    "key": 83,
+    "factions": "review",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-pirate-hulks-scenario-2.md#L14"
+  },
+  {
+    "id": "wr-spreading-war-raid-1-convoy",
+    "key": 165,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-1-convoy.md#L27"
+  },
+  {
+    "id": "wr-spreading-war-raid-2-orbital",
+    "key": 166,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-2-orbital.md#L29"
+  },
+  {
+    "id": "wr-spreading-war-raid-3-counter-strike",
+    "key": 162,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_a/wr-spreading-war-raid-3-counter-strike.md#L28"
+  },
+  {
+    "id": "wr-death-and-glory",
+    "key": 66,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_a/wr-death-and-glory.md#L29"
+  },
+  {
+    "id": "wr-death-and-glory-2-rear-guard",
+    "key": 65,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-death-and-glory-2-rear-guard.md#L42"
+  },
+  {
+    "id": "wr-down-the-slot",
+    "key": 68,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_b/wr-down-the-slot.md#L32"
+  },
+  {
+    "id": "wr-down-the-slot-2-wrecking-yard",
+    "key": 69,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_b/wr-down-the-slot-2-wrecking-yard.md#L30"
+  },
+  {
+    "id": "wr-planetary-assault-spreading-war",
+    "key": 85,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-planetary-assault-spreading-war.md#L40"
+  },
+  {
+    "id": "wr-take-the-stations",
+    "key": 99,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-take-the-stations.md#L49"
+  },
+  {
+    "id": "wr-ork-twin-raids-1",
+    "key": 81,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-1.md#L25"
+  },
+  {
+    "id": "wr-ork-twin-raids-2",
+    "key": 82,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_b/wr-ork-twin-raids-2.md#L22"
+  },
+  {
+    "id": "wr-fleet-engagement-variant",
+    "key": 191,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-fleet-engagement-variant.md#L56"
+  },
+  {
+    "id": "wr-contact",
+    "key": 61,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-contact.md#L48"
+  },
+  {
+    "id": "wr-hammer-needs-anvil",
+    "key": 108,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/warp_rift_b/wr-hammer-needs-anvil.md#L41"
+  },
+  {
+    "id": "wr-diversions",
+    "key": 67,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-diversions.md#L54"
+  },
+  {
+    "id": "wr-haven-asteroids",
+    "key": 177,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/warp_rift_b/wr-haven-asteroids.md#L32"
+  },
+  {
+    "id": "wr-haven",
+    "key": 181,
+    "factions": "named",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/warp_rift_b/wr-haven.md#L36"
+  },
+  {
+    "id": "wr-commerce-raiders",
+    "key": 184,
+    "factions": "open",
+    "type": "campaign-linked",
+    "source": "scenarios/fanzine/warp_rift_shortlist/commerce-raiders.md#L41"
+  },
+  {
+    "id": "wr-solblade-master-node",
+    "key": 183,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-solblade-master-node.md#L39"
+  },
+  {
+    "id": "wr-solblade-let-them-burn",
+    "key": 163,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-solblade-let-them-burn.md#L39"
+  },
+  {
+    "id": "wr-solblade-kill-the-hive",
+    "key": 115,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_shortlist/kill-the-hive.md#L39"
+  },
+  {
+    "id": "wr-solblade-asteroids",
+    "key": 122,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-solblade-asteroids.md#L43"
+  },
+  {
+    "id": "wr-solblade-ahbtospars-folly",
+    "key": 116,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-solblade-ahbtospars-folly.md#L33"
+  },
+  {
+    "id": "wr-solblade-do-not-falter",
+    "key": 159,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-solblade-do-not-falter.md#L40"
+  },
+  {
+    "id": "wr-the-trap",
+    "key": 1,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/warp_rift_shortlist/the-trap.md#L45"
+  },
+  {
+    "id": "wr-eisner-incident",
+    "key": 53,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_shortlist/the-eisner-incident.md#L59"
+  },
+  {
+    "id": "wr-engagement-at-norduun",
+    "key": 104,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-engagement-at-norduun.md#L78"
+  },
+  {
+    "id": "wr-fall-of-hyra",
+    "key": 106,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-fall-of-hyra.md#L75"
+  },
+  {
+    "id": "wr-shattered-gate",
+    "key": 6,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_shortlist/the-shattered-gate.md#L53"
+  },
+  {
+    "id": "wr-battle-of-srinagar",
+    "key": 57,
+    "factions": "named",
+    "type": "narrative",
+    "source": "scenarios/fanzine/warp_rift_b/wr-battle-of-srinagar.md#L43"
+  },
+  {
+    "id": "wr-nest-raid",
+    "key": 35,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/warp_rift_b/wr-nest-raid.md#L48"
+  },
+  {
+    "id": "wr-planetary-disease",
+    "key": 37,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-planetary-disease.md#L54"
+  },
+  {
+    "id": "wr-the-corpse",
+    "key": 49,
+    "factions": "open",
+    "type": "small-game",
+    "source": "scenarios/fanzine/warp_rift_b/wr-the-corpse.md#L45"
+  },
+  {
+    "id": "wr-scavengers-assemble",
+    "key": 45,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/warp_rift_b/wr-scavengers-assemble.md#L37"
+  },
+  {
+    "id": "ws-callavell",
+    "key": 100,
+    "factions": "open",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/ws-callavell.md#L53"
+  },
+  {
+    "id": "ws-hunter-prey",
+    "key": 203,
+    "factions": "open",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/ws-hunter-prey.md#L49"
+  },
+  {
+    "id": "ws-torpedo-run",
+    "key": 112,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/ws-torpedo-run.md#L26"
+  },
+  {
+    "id": "ws-cleanse-race-is-on",
+    "key": 206,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/ws-cleanse-race-is-on.md#L15"
+  },
+  {
+    "id": "pk-corribra-blockade",
+    "key": 179,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/pk-corribra-blockade.md#L20"
+  },
+  {
+    "id": "pk-corribra-baiting-violator",
+    "key": 178,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/pk-corribra-baiting-violator.md#L20"
+  },
+  {
+    "id": "pk-corribra-eldar-enter",
+    "key": 180,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/pk-corribra-eldar-enter.md#L20"
+  },
+  {
+    "id": "pk-corribra-escalation",
+    "key": 160,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/pk-corribra-escalation.md#L17"
+  },
+  {
+    "id": "pk-corribra-liberation",
+    "key": 182,
+    "factions": "named",
+    "type": "battle",
+    "source": "scenarios/fanzine/invasion_storm_tv/pk-corribra-liberation.md#L20"
+  },
+  {
+    "id": "pk-space-hulk-convoy",
+    "key": 94,
+    "factions": "named",
+    "type": "raid",
+    "source": "scenarios/fanzine/invasion_storm_tv/pk-space-hulk-convoy.md#L36"
+  }
+]

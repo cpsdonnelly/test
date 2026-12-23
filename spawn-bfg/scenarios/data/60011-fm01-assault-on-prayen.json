@@ -7,8 +7,9 @@
  "code": "60011",
  "title": "Scenario Four: Assault on Pra'yen",
  "id": "fm01-assault-on-prayen",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "sheet": 88,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_b/fm01-assault-on-prayen.md",
  "source": "Fanatic Magazine 1 (The Damocles Gulf Crusade Part II) · Fanatic Magazine 1, PDF p.3-4",
@@ -59,5 +60,11 @@
  ],
  "objectives": [],
  "family": "600",
- "manual": true
+ "manual": true,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Built 23 Dec: XR Planetary Assault on a medium world in the Outer Reaches, free printed Security Orbital Station, no Nicassar, two Strike Cruisers and the flagship required, Navy-only transports, the attacker never places defenders."
+ }
 }

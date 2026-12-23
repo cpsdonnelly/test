@@ -1,3 +1,4 @@
+import {bore} from "./hullPorts.js"
 // Ork yards. XR 11:132–161. -Z prow. Kit flags follow fittings253.
 import {build} from 'lib/mesh'
 export function forge2534(m,lod,k,fit='',kit=0){build(m,g=>{
@@ -17,7 +18,7 @@ export function forge2534(m,lod,k,fit='',kit=0){build(m,g=>{
  }
  function gun(x,y,z,end,r){pipe(I,x,y,z,end-z,r*1.22,r);pipe(S,x,y,end+.048,-.036,r*1.19);pipe(D,x,y,end+.014,-.014,r*1.24);pipe([.105,.01,41],x,y,end,-.003,r*.79)}
  function coil(x,y,z,end,r){pipe(D,x,y,z,end-z,r);for(let i=1;i<=4;i++)pipe(i===3?C:Y,x,y,z+(end-z)*i/5,.019,r*1.22);pipe(S,x,y,end+.04,-.038,r,r*.68);pipe(C,x,y,end+.003,-.01,r*.54)}
- function rack(x,y,z,n,r){box(I,x,y,z,n*r*2.36+.036,2.76*r,.1,.012);for(let i=0;i<n;i++){const a=x+(i-(n-1)/2)*r*2.36;pipe(Y,a,y,z-.042,-.026,r*1.13);pipe(D,a,y,z-.067,-.006,r);pipe(R,a,y,z-.072,-.011,r*.59,r*.31)}}
+ function ports(y,z,n,r){for(let i=0;i<n;i++)bore(g,(i-(n-1)/2)*r*2.48,y,r,r,()=>z)}
  function bridge(x,y,z,w){
   box(I,x,y-.099,z,w*.72,.218,.124,.02);box(D,x,y,z,w,.105,.116,.018);box(O,x,y+.019,z-.004,w+.008,.033,.12,.008);box(paint,x,y+.061,z,w+.036,.055,.145,.016);checks(x,y+.092,z-.032,w*.85,8)
   for(let j=-1;j<=1;j++)box(D,x+j*w*.24,y+.017,z-.064,.013,.04,.01)
@@ -40,7 +41,7 @@ export function forge2534(m,lod,k,fit='',kit=0){build(m,g=>{
   for(let i=0;i<15;i++)at(0,-.081+.097*Math.sin(i*5),0,i*2.4,()=>{color([.33+.048*(i%4),.027,47]);g.sphere([.04,0,.28],[.149,.18,.108],6)})
   for(let i=0;i<4;i++)at(0,0,0,i*Math.PI/2,()=>{
    if(big&&i===2){at(0,0,0,Math.PI,()=>{for(let j=-1;j<=1;j++)motor(j*.193,0,.101)});return}
-   box(I,0,.02,-.296,.364,.32,.172,.025);rack(0,-.066,-.335,4,.036)
+   box(I,0,.02,-.296,.364,.32,.172,.025);ports(-.066,-.382,4,.032)
    box(R,0,.173,-.28,.359,.073,.18,.014);checks(0,.214,-.326,.288,8)
    for(const s of sides){gun(s*.121,.105,-.31,-.468,.029);if(big&&i)at(s*.211,0,0,Math.PI/2,()=>bay(0,.442,.128))}
    if(!big||!i)gun(0,.108,-.34,-.49,.057)
@@ -72,7 +73,7 @@ export function forge2534(m,lod,k,fit='',kit=0){build(m,g=>{
   const ram=k==='brute',grunt=k==='grunt',zz=k==='zzons',ons=k==='onslaught',sav=k==='savage',rav=k==='ravager'
   box(I,0,-.024,.04,grunt?.708:.426,.38,.693,.046);box(R,0,.117,.022,.484,.087,.527,.017)
   if(grunt){for(const s of sides){box(paint,s*.197,-.034,-.044,.383,.418,.714,.044);box(Y,s*.197,-.03,-.392,.37,.442,.153,.028);box(D,s*.197,-.024,-.466,.272,.337,.031,.01);for(let j=-1;j<=1;j++)box(S,s*.197,-.024+j*.092,-.481,.253,.04,.017);checks(s*.197,.192,-.399,.31,6)}}else jaw(ram?.34:.281,ram?-.46:rav?-.371:-.402,ram||sav)
-  if(rav){rack(0,.188,-.397,4,.062);box(D,0,.168,-.212,.58,.169,.288,.021);checks(0,.261,-.269,.5,8)}
+  if(rav){box(paint,0,.17,-.238,.51,.168,.292,.025);ports(.172,-.384,4,.041);checks(0,.261,-.269,.44,8)}
   if(ons||zz){up(D,0,.135,-.116,.112,.19);up(paint,0,.228,-.116,.117,.167,.126);checks(0,.347,-.104,.19,6);if(zz)coil(0,.26,-.169,-.479,.074);else for(const x of [-.101,0,.101])gun(x,.261,-.197,x?-.415:-.482,.037)
    for(const s of sides)at(s*.121,.191,-.102,-s*.99,()=>gun(0,0,0,-.26,.037))
   }else{const y=rav?.327:.248;box(D,0,y-.065,-.091,sav?.455:.31,.218,.238,.036);for(const s of sides)gun(s*(sav?.115:.072),y,-.18,ram?-.286:sav?-.488:-.415,sav?.083:.043)}
@@ -116,7 +117,7 @@ export function forge2534(m,lod,k,fit='',kit=0){build(m,g=>{
  }
  // Central forward ordnance, or single dual-mode kustom piece.
  box(D,0,.193,-.147,lite?.217:.34,.131,.227,.022)
- if(tubes||gor){const n=gor?5:4;box(paint,0,.167,-.291,.465,.146,.248,.024);rack(0,.191,-.408,n,.044);if(fit==='double')rack(0,.311,-.396,n,.043);else checks(0,.257,-.332,.367,8)}
+ if(tubes||gor){const twin=fit==='double',n=gor?5:4;box(paint,0,twin?.204:.167,-.291,gor?.49:.405,twin?.22:.146,.248,.019);ports(.17,-.415,n,.034);if(twin)ports(.26,-.415,n,.034);else checks(0,.246,-.332,.367,8)}
  else if(zap||fit==='zap'){for(const s of sides)coil(s*.096,.229,-.092,-.486,.072)}
  else if(death||hammer){const r=death?.117:.095;gun(0,.259,-.083,-.495,r);for(let j=0;j<3;j++)pipe(j===1?D:trim,0,.259,-.173-.048*j,-.027,r*1.28);if(hammer)for(const s of sides)box(R,s*.118,.259,-.276,.039,.084,.303,.012)}
  else for(const s of sides)gun(s*(lite?.067:.099),.228,-.146,krool?-.49:lite?-.433:-.465,lite?.049:krool?.077:.065)

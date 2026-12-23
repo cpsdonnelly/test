@@ -1,0 +1,84 @@
+/* Printed force limits, one row per sheet. Data only: the checker below reads it.
+   fac: factions allowed · kinds: hull kinds allowed · most: ceiling per kind
+   share: least part of the points spent on a kind · cmd: false = no commander
+   capitals: most ships that are not escorts
+   lead: the printed commander, as an XR rank and mark
+   captain: a free printed captain, seated in the first unit after muster */
+const cruisers=['lc','cr','hc'] /* the refights field Styx and Hades heavy cruisers under "cruisers only" */
+const janobeg={title:'Janobeg the Vile',ld:8,mark:'slaanesh'}
+const leigh={title:'Captain Leigh',ld:9,rerolls:1}
+const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
+const lineShips=['cr','hc','bc','bb']
+export const fleetLimits={
+ fan90406:{a:1500,d:1500,atk:{fac:['tau'],only:['explorer4','hero4','orca4'],capitals:7,min:{explorer4:1},start:[['explorer4'],['hero4']]},
+  def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2,sword:2},start:[['smstrike'],['smstrike'],['lunar'],['sword','sword','sword']]}},
+ /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
+ fan60011:{a:1500,d:1500,world:{size:'medium',zone:4,station:'watchStation'},atk:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar']],cmd:true},def:{fac:['tau'],ban:['dhow488','rig495']}},
+ fan80511:{a:500,d:500,atk:{},def:{}},
+ fan80521:{a:500,d:1000,atk:{},def:{}},
+ fan40206:{a:1000,d:1000,atk:{},def:{fac:['imperial','marines','mechanicus','rogue']}},
+ fan80526:{a:1000,d:1000,atk:{},def:{}},
+ fan60501:{a:1000,d:1500,atk:{fac:['chaos']},def:{fac:['imperial']}},
+ /* Janobeg's XR price, Ld 8 lord 50 and his mark 15, comes out of the Chaos 2,000. */
+ fan10526:{a:2000,d:1935,atk:{fac:['imperial'],lead:{title:'Admiral Ramirez',ld:9}},def:{fac:['chaos'],lead:drusil,second:{...janobeg,rerolls:1}}},
+ /* The hunters equal the lone ship's points; 240 leaves room for a cruiser and two escorts. */
+ fan30002:{a:400,d:400,matchFloor:240,atk:{fac:['imperial','chaos'],kinds:['cr','esc'],capitals:1,need:['cr','esc'],cmd:false},def:{fac:['imperial','chaos'],kinds:lineShips,ships:1}},
+ fan30003:{a:1200,d:700,atk:{fac:['tau'],flag:['explorer4','custodian']},def:{fac:['eldar']}},
+ fan50116:{a:600,d:300,atk:{share:{esc:.5}},def:{}},
+ fan10266:{a:1000,d:1000,atk:{},def:{}},
+ fan70126:{a:1000,d:1500,atk:{fac:['marines']},def:{fac:['imperial'],kinds:['esc','cr','bc','bb']}},
+ fan70103:{a:250,d:250,atk:{fac:['imperial'],kinds:['esc'],cmd:false,captain:leigh},def:{fac:['orks'],captain:{title:'Warlord Gutztoof',ld:8,rerolls:2}}},
+ fan60031:{a:1000,d:750,atk:{},def:{fac:['imperial']}},
+ fan50106:{a:1200,d:1500,atk:{fac:['orks'],decks:2},def:{fac:['imperial'],decks:2}},
+ fan50101:{a:1500,d:1200,atk:{fac:['orks'],decks:3},def:{fac:['imperial'],decks:2}},
+ fan70206:{a:2000,d:2000,atk:{},def:{}},
+ fan10201:{a:700,d:700,atk:{fac:['eldar']},def:{fac:['chaos'],kinds:cruisers}},
+ fan10206:{a:1000,d:1000,atk:{fac:['imperial'],lead:{title:'Admiral Ramirez',ld:9}},def:{fac:['chaos'],lead:janobeg}},
+ fan30501:{a:400,d:800,atk:{fac:['imperial'],kinds:cruisers,cmd:false},def:{fac:['chaos'],kinds:cruisers,lead:janobeg}},
+ fan20206:{a:500,d:750,atk:{fac:['imperial'],kinds:cruisers,cmd:false},def:{fac:['chaos'],kinds:cruisers,lead:{title:'Gunther Rhea',ld:8,mark:'slaanesh'}}},
+ fan30506:{a:300,d:300,atk:{fac:['orks'],kinds:['esc'],cmd:false},def:{fac:['imperial'],kinds:['esc'],cmd:false,captain:leigh}},
+ fan30202:{a:750,d:1000,atk:{most:{bb:0}},def:{most:{bb:0},share:{esc:.25}}},
+ fan80031:{a:2000,d:3000,atk:{lists:['bakka'],listName:'Battlefleet Bakka',min:{astra354:1},start:[['astra354']],lead:{title:'Lord Admiral Rath',ld:10,named:true}},def:{fac:['tyranids']}},
+ fan70501:{a:660,d:2000,atk:{most:{bb:0}},def:{}},
+ fan80506:{a:500,d:500,atk:{kinds:['esc']},def:{most:{bb:0},capitals:2}},
+ fan90401:{a:400,d:400,atk:{fac:['imperial'],kinds:['esc'],cmd:false,captain:leigh},def:{fac:['orks'],kinds:['esc'],cmd:false}}
+}
+/* These sheets print forces only and name a rulebook battle for the rest. */
+export const parents={fan30501:'blockade',fan20206:'bait',fan10202:'escalation',fan60011:'assault'}
+const home={imperial:'gothic',chaos:'incursion',eldar:'corsair',orks:'greentide',tau:'merchantfleet',marines:'crusade',tyranids:'hivefleet'}
+const plural={lc:'light cruisers',cr:'cruisers',hc:'heavy cruisers',bc:'battlecruisers',gc:'grand cruisers',bb:'battleships',esc:'escorts'}
+export {leigh}
+export const sideLimits=(key,attack)=>fleetLimits[key]?.[attack?'atk':'def']
+export function limitHome(rule,team,list,facOf){
+ if(rule.lists)return rule.lists.includes(list)?list:rule.lists[0]
+ return list&&(!rule.fac||rule.fac.includes(facOf(list)))?list:home[rule.fac?.[0]]??list??(team?'incursion':'gothic')
+}
+export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
+ if(!rule)return ''
+ if(rule.fac&&!rule.fac.includes(facOf(b.list||(b.team?'incursion':'gothic'))))return 'Printed fleet · '+rule.fac.join(' or ')
+ const ships=b.units.flatMap(u=>u.ships.map(c=>({u,c,kind:kindOf(c)})))
+ const wrong=rule.kinds&&ships.find(s=>!rule.kinds.includes(s.kind))
+ if(wrong)return 'Printed limit · '+rule.kinds.map(k=>plural[k]).join(', ')+' only'
+ for(const [kind,n] of Object.entries(rule.most||{}))
+  if(ships.filter(s=>s.kind===kind).length>n)return 'Printed limit · '+(n?'at most '+n+' ':'no ')+plural[kind]
+ if(rule.only&&ships.some(s=>!rule.only.includes(s.c)))return 'Printed fleet · Explorers, Merchants and Orcas only'
+ if(rule.lists&&!rule.lists.includes(b.list))return 'Printed fleet · '+(rule.listName??'Armageddon Sector list (Navy with Strike Cruisers)')
+ for(const [c,n] of Object.entries(rule.min||{}))
+  if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra'}[c]??c)
+ if(rule.capitals!=null&&ships.filter(s=>s.kind!=='esc').length>rule.capitals)return 'Printed limit · at most '+rule.capitals+' capital ships'
+ if(rule.decks!=null&&decks&&ships.filter(s=>decks(s.c)).length>rule.decks)return 'Printed limit · at most '+rule.decks+' ships with launch bays'
+ if(rule.ships!=null&&ships.length>rule.ships)return 'Printed limit · a single warship'
+ if(rule.need?.some(k=>!ships.some(s=>s.kind===k)))return 'Printed force · one cruiser with escorts'
+ if(rule.flag&&!ships.some(s=>rule.flag.includes(s.c)))return 'Printed force · include Fynd’yon, an Explorer or Custodian'
+ for(const [kind,part] of Object.entries(rule.share||{}))
+  if(ships.reduce((n,s)=>n+(s.kind===kind?price(b,s.u,s.c):0),0)<part*total(b))return 'Printed limit · at least '+part*100+'% on '+plural[kind]
+ if(rule.ban&&ships.some(s=>rule.ban.includes(s.c)))return 'Printed fleet · no Nicassar vessels'
+ if(rule.cmd&&!b.cmd)return 'Printed force · include the fleet commander'
+ if(rule.cmd===false&&b.cmd)return 'Printed limit · no fleet commander'
+ if(rule.lead){
+  const seat=b.cmd&&b.units[b.adm?.u],lead=b.cmd&&rank(b)
+  if(!lead||lead.ld!==rule.lead.ld||rule.lead.mark&&!seat?.up?.includes(rule.lead.mark))
+   return rule.lead.title+' · Ld '+rule.lead.ld+' commander'+(rule.lead.mark?' with the Mark of Slaanesh':'')
+ }
+ return ''
+}

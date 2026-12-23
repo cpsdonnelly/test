@@ -1,0 +1,34 @@
+@@ 27
+Learning limit: Alien Intervention is a combined score problem, but not every decision belongs to the optimizer. The 750-point main defense faces 1,000 points while awaiting a possible 250-point wing. The wing’s arrival threshold and the AI’s choice of edge are scripted. Combat and pre-arrival positioning can adapt; weight tuning cannot choose the opposite edge given exactly the same board. Six shared defeats and two Normal recoveries warrant both setup and tactical controls.
+
+H1 / The fleet commits before strength arrives
+A profitable early broadside can leave a capital within reach of several attackers. Losing that ship before reinforcement means the defender never fights at full strength. This predicts a deficit BEFORE arrival even if the wing deploys safely, not a collapse caused by its entry.
+Game test: For identical eligible rosters, keep the reinforcement schedule fixed. In one branch constrain only the first defender move to keep two supporting ships in range of the threatened flank. Compare VP and crippled hull value immediately before entry, then final result. If the deficit only opens later, reject early commitment.
+Audit: Inspect sharpMove’s return-fire sharing divisor and sharpBold’s use of current VP. Compare nearby allies counted within 45 cm with those actually able to bear next activation. In startAlienBattle verify the reinforcement is initially in reserve and that the fleet can take allies at all.
+
+H2 / Arrival is timely but the chosen edge is a trap
+bringAlliedWing picks north or south by the sign of the sum of live attackers’ z positions. Several cheap escorts can outweigh one dangerous capital in that calculation. The incoming group can arrive opposite the defender’s usable guns and give up immediate VP. This is a hard choice rule, not a low value on the reserve.
+Game test: Fork immediately after the successful arrival roll. Compare both legal edges with the same wing and initial facing convention. Measure first hostile volley received, turns to mutual support and wing VP conceded. Disfavor if both edges are equally safe or the result was decided before arrival.
+Audit: Trace arrival426, G.roll135, G.wingUnits255 and safeEntry. Verify that the AI edge test really runs for these lists; compare actual enemy fire arcs with the piece count. Do not change arrival dice in this comparison.
+
+H3 / The scheduled reinforcement is not the force the diagnosis assumes
+An absent, underfilled or restricted wing can mimic poor reinforcement tactics. A combined-VP objective cannot be studied by assuming every defender actually deployed 1,000 points. The original played metadata identifies the list, not the strength of each contingent. This predicts a difference before either AI moves.
+Game test: Build a ledger from actual deployed and reserve hulls, separating ineligible lists. Compare matched eligible forces with full legal allied allocation against their original muster, preserving policies. Test one known wing casualty with no other damage. Reject if muster, casualty credit and support odds agree throughout.
+Audit: Follow ally553, alone456, startAlienBattle and the wing group assignment through vp and benchDone. Check team ownership, whether unused reserves are charged, and whether an allied kill or loss is counted once. Separate a source discrepancy from an unfavorable but legal fleet.
+@@ 28
+Learning limit: Macharia’s End has at least two rigid decisions. In bestMoves the Planet Killer at x > 0 is sent straight toward x − 1 before the weighted grid is considered. charge102 uses a fixed geometric test rather than a learned launch threshold. The Navy even has an explicit interception term. Other ships can learn better cover, but the optimizer cannot rewrite either early return. Eight positive-margin defeats, also defeats for Normal, are not evidence that changing the combat weights will fix this.
+
+H1 / A safe-range test makes the firing window too late
+pkReach102 requires the planet ahead, lateral error at most 0.8 radii and near-edge range within the beam plus three half-speed moves less a buffer. That is stricter than asking whether SOME legal three-move sequence could hit. Starting a turn later can cost an extra Navy volley before charge three.
+Game test: For each uncharged turn, enumerate legal straight continuations through the third shot. Fork only at the first reachable window rejected by the AI, starting a charge if permitted by the actual rules. Record earliest hit, shield state, crippling and survival. If no earlier legal hit exists or both paths die before it, reject.
+Audit: Compare charge102, pkReach102, sight227 and shot102. Check base-to-stem offsets, minimum rather than maximum travel, start-of-turn timing, first reserve entry and the actual 60 cm segment. Never infer a legal shot just from distance to the center.
+
+H2 / The gun has already been spent on ships
+regular129 may take a regular shot when enemies outnumber friends along its line and the planet is not intersected. This can increase margin, but spent129 blocks a new charge until reload. A malfunction can disable the gun. Unlike H1, a good geometric window exists but readiness fails.
+Game test: Pair with a branch declining only optional regular shots before the first planet attempt. Compare ready turns, reload attempts, lead at first charge, and eventual planet destruction. If the gun never fired in ship mode or was ready at every geometric opening, discard this explanation for that loss.
+Audit: Log the regularSight227 target set, regular129 guard returns, spent129, cool102, last129 and broken129 through recharge129 and charge102. Separate a normal shot, a failed reload, a malfunction and a miss on Macharia. A status still set at the end does not establish when it arose.
+
+H3 / The defense reaches the firing lane before the screen
+Even a ready weapon on a valid course can lose to concentrated damage. intercept105 rewards the Navy for preparing a broadside at the entry point before the flagship appears. Ordinary Sharp escorts may instead pursue the highest immediate value, leaving multiple launchers able to fire into the straight run. The relevant outcome is crippling, not necessarily sinking.
+Game test: Keep the Planet Killer’s choices fixed. At the last pre-volley activation divert a single legal escort shot toward the highest expected incoming damage source. Compare hostile firing opportunities and time above half hull through charge three. Reject if the lane is uncontested, the beam fires and misses, or the intervention cannot change incoming fire.
+Audit: Trace intercept105, bestMoves, sharpValue, stakes93 and the G.pk checks in the battle end logic. Record shot resolution, cripple transition, hit102 and machDown in event order. Test simultaneous crippling and planet hit separately; do not assume the signed margin picks the winner.

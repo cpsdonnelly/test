@@ -1,0 +1,324 @@
+{
+ "fc7a9b3e497352c416d88312dcd749df485ad8836849a28b0cbb4dfc0f42f099": {
+  "key": "sharp2m4545-3/97/crusade,crusade/4",
+  "side": 0,
+  "weights": "c53d8531ed",
+  "selected": "fan50021",
+  "played": "assault",
+  "lists": [
+   "wolf509",
+   "gothic"
+  ],
+  "draft": [
+   975,
+   1000
+  ],
+  "muster": [
+   1000,
+   1000
+  ],
+  "caps": [
+   1000,
+   1000
+  ]
+ },
+ "8364ca91a41d297a12c9c3e0e4619014be20c94117a688ab43dc061443a9f36f": {
+  "key": "sharp2m4545-3/97/crusade,crusade/4",
+  "side": 0,
+  "weights": "ad81a93286",
+  "selected": "fan50021",
+  "played": "assault",
+  "lists": [
+   "wolf509",
+   "gothic"
+  ],
+  "draft": [
+   975,
+   1000
+  ],
+  "muster": [
+   1000,
+   1000
+  ],
+  "caps": [
+   1000,
+   1000
+  ]
+ },
+ "9ec007c7ea7eb1fee835964359002416e805ff581ec63f707cd1b1b7e717a4e9": {
+  "key": "sharp2m4545-5/82/hivefleet,gestating/1",
+  "side": 1,
+  "weights": "fcdae1a2cf",
+  "selected": "fan10216",
+  "played": "fan80111",
+  "lists": [
+   "incursion",
+   "gothic"
+  ],
+  "draft": [
+   1975,
+   1970
+  ],
+  "muster": [
+   715,
+   565
+  ],
+  "caps": [
+   800,
+   800
+  ]
+ },
+ "ff1ea579fa52695580499aabfa163e0b753b7f5b290e679cde1d4fffff801c88": {
+  "key": "sharp2m4545-5/82/hivefleet,gestating/1",
+  "side": 1,
+  "weights": "9c3fd43fa3",
+  "selected": "fan10216",
+  "played": "fan80111",
+  "lists": [
+   "incursion",
+   "gothic"
+  ],
+  "draft": [
+   1975,
+   1970
+  ],
+  "muster": [
+   715,
+   565
+  ],
+  "caps": [
+   800,
+   800
+  ]
+ },
+ "84b31735cc266871d9c444d8c2aa206c60a80fffe41cd9686b76e5b09f53925e": {
+  "key": "sharp2m4545-5/18/corsair,kororvesh/0",
+  "side": 1,
+  "weights": "fcdae1a2cf",
+  "selected": "fan10211",
+  "played": "fan70506",
+  "lists": [
+   "gothic",
+   "incursion"
+  ],
+  "draft": [
+   955,
+   975
+  ],
+  "muster": [
+   665,
+   1990
+  ],
+  "caps": [
+   665,
+   1990
+  ]
+ },
+ "7936bb8417ed7abdaeef8f48ca75d30f73acc68b4be2ae532db4d85174a0b3c0": {
+  "key": "sharp2m4545-5/18/corsair,kororvesh/0",
+  "side": 1,
+  "weights": "9c3fd43fa3",
+  "selected": "fan10211",
+  "played": "fan70506",
+  "lists": [
+   "gothic",
+   "incursion"
+  ],
+  "draft": [
+   955,
+   975
+  ],
+  "muster": [
+   665,
+   1990
+  ],
+  "caps": [
+   665,
+   1990
+  ]
+ },
+ "d455348c97f38c858b3fb90a9f99baae7b198fbcc4039ec546b9ab6dbd483e58": {
+  "key": "sharp2m4545-6/67/harvest,banisher/2",
+  "side": 1,
+  "weights": "271f3fee7c",
+  "selected": "fan50501",
+  "played": "blockade",
+  "lists": [
+   "gothic",
+   "incursion"
+  ],
+  "draft": [
+   1950,
+   1485
+  ],
+  "muster": [
+   1000,
+   500
+  ],
+  "caps": [
+   1000,
+   500
+  ]
+ },
+ "d774b1655ee83cfc3d790a150074c932a4731443e492ee7bab9dad5830855d7a": {
+  "key": "sharp2m4545-6/67/harvest,banisher/2",
+  "side": 1,
+  "weights": "616ab5202c",
+  "selected": "fan50501",
+  "played": "blockade",
+  "lists": [
+   "gothic",
+   "incursion"
+  ],
+  "draft": [
+   1950,
+   1485
+  ],
+  "muster": [
+   1000,
+   500
+  ],
+  "caps": [
+   1000,
+   500
+  ]
+ },
+ "6c83e3c9e42c08a8c4b7764d5b58ec500aa323927507e9141adc8c75d42ff7e4": {
+  "key": "sharp2m4545-1/3/craftworld,armageddon/4",
+  "side": 1,
+  "weights": "f78b7fb4ea",
+  "selected": "fan50021",
+  "played": "convoy",
+  "lists": [
+   "wolf509",
+   "gothic"
+  ],
+  "draft": [
+   995,
+   990
+  ],
+  "muster": [
+   1000,
+   1000
+  ],
+  "caps": [
+   1000,
+   1000
+  ]
+ },
+ "b9f3cf311a7229a4ec9bb1c79efff8633af6bc4671eeac82cf3d653394595c63": {
+  "key": "sharp2m4545-1/3/craftworld,armageddon/4",
+  "side": 1,
+  "weights": "e2e281fe5e",
+  "selected": "fan50021",
+  "played": "convoy",
+  "lists": [
+   "wolf509",
+   "gothic"
+  ],
+  "draft": [
+   995,
+   990
+  ],
+  "muster": [
+   1000,
+   1000
+  ],
+  "caps": [
+   1000,
+   1000
+  ]
+ },
+ "367672c07b5f8f53e6a22d954dfb7ce5e37cb7278d23e2f46bcb458e4a976b3f": {
+  "key": "sharp2m4545-10/33/merchantfleet,vanguard4/3",
+  "side": 1,
+  "weights": "092ab9b10d",
+  "selected": "fan50501",
+  "played": "blockade",
+  "lists": [
+   "gothic",
+   "incursion"
+  ],
+  "draft": [
+   1985,
+   1480
+  ],
+  "muster": [
+   1000,
+   500
+  ],
+  "caps": [
+   1000,
+   500
+  ]
+ },
+ "05147ee7c2ad1791b0b786dc82d938a0418600ac11478780156fb0708a2935cd": {
+  "key": "sharp2m4545-10/33/merchantfleet,vanguard4/3",
+  "side": 1,
+  "weights": "8a51952c71",
+  "selected": "fan50501",
+  "played": "blockade",
+  "lists": [
+   "gothic",
+   "incursion"
+  ],
+  "draft": [
+   1985,
+   1480
+  ],
+  "muster": [
+   1000,
+   500
+  ],
+  "caps": [
+   1000,
+   500
+  ]
+ },
+ "a9909911b43dd56cce461ae2caf39c721dd4548624f0480e58b71caa267027e5": {
+  "key": "sharp2m4545-10/56/explorator,greentide/1",
+  "side": 1,
+  "weights": "092ab9b10d",
+  "selected": "fan50021",
+  "played": "blockade",
+  "lists": [
+   "wolf509",
+   "gothic"
+  ],
+  "draft": [
+   995,
+   955
+  ],
+  "muster": [
+   500,
+   1000
+  ],
+  "caps": [
+   500,
+   1000
+  ]
+ },
+ "ce94323935fa127f39bc50d4d43b61b5279f48564f95e7912cd9bf6426020494": {
+  "key": "sharp2m4545-10/56/explorator,greentide/1",
+  "side": 1,
+  "weights": "8a51952c71",
+  "selected": "fan50021",
+  "played": "blockade",
+  "lists": [
+   "wolf509",
+   "gothic"
+  ],
+  "draft": [
+   995,
+   955
+  ],
+  "muster": [
+   500,
+   1000
+  ],
+  "caps": [
+   500,
+   1000
+  ]
+ }
+}

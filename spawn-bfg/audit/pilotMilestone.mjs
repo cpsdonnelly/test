@@ -15,7 +15,7 @@ export async function checkpoint({config,ledger,games,layout,stage,last,tail,inf
  if(games%20000===0){
   const r=JSON.parse(fs.readFileSync(ledger+'.checks','utf8').trim().split('\n').at(-1))
   if(r.games!==games)throw Error('missing Gothic controls')
-  row.controls={normal:r.normal,stock:r.stock,sharp:r.sharp,capped:r.res.filter(x=>x.runaway).length}
+  row.controls={normal:r.normal,...(r.stock?{stock:r.stock}:{}),sharp:r.sharp,capped:r.res.filter(x=>x.runaway).length}
  }
  if(games%100000===0){
   const summary=judge(ledger),csv=judge(ledger,true),file=ledger+'.settle'

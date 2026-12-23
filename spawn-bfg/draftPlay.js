@@ -1,0 +1,89 @@
+// Held scenario actions. Only in draft trials. Values in table metres.
+export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i++){
+ const [x,z]=a[i],[b,c]=a[i+1]||a[i],dx=b-x,dz=c-z,f=Math.max(0,Math.min(1,((t.x-x)*dx+(t.z-z)*dz)/(dx*dx+dz*dz||1)))
+ if(Math.hypot(x+dx*f-t.x,z+dz*f-t.z)<=r+1e-6)return true
+ }return false}
+export function setupDraft(g,map){
+ const k=g.scen
+ if(k==='fan90006')g.perimeter33={x:0,z:0,off:false,destroyed:false,exhausted:false,found:0}
+ if(k==='fan90169')g.contacts38=map.filter(l=>l.startsWith('o ')).map(l=>{const [,x,z]=l.split(' ');return {x:x/10-9,z:z/10-6}})
+ if(k==='fan90402'){g.pods49=[];g.corpse={hp:15}}
+ if(k==='fan50041')g.loot=[]
+}
+export function claim38(g,s,n=1){(g.points38??=[0,0])[s.team]+=n}
+export function task38(g,s,n){if(!s?.jobs38)return;for(const j of s.jobs38)if(!j.done&&j.n===n){claim38(g,s);j.done=true}}
+export function hurtDraft(g,s,t,dmg,atk){if(!dmg||!s||s.team===t.team)return
+ if(g.scen==='fan60026'&&s.team!==atk&&s.low&&s.last37!==g.turn){s.last37=g.turn;s.hits37=(s.hits37||0)+1}
+ if(g.scen==='fan90169'&&(t.hp<=0||!t.escort&&t.hp<=t.maxHp/2))task38(g,s,3)
+}
+export async function draftStep(g,phase,team,api,single,p){
+ const {roll,choose,msg,atk,ld,alive,kill,crew}=api,k=g.scen,h=g.perimeter33
+ /* Scavengers Assemble, Warp Rift 50 p.38: the wreck's blast markers, then five tokens a side on the enemy half */
+ if(g.loot&&phase==='setup'&&team===0)api.debris(roll()+roll()+roll()+roll())
+ if(g.loot&&phase==='deployed'){for(let i=0;i<10;i++){const by=i%2?1-atk:atk,p=await api.token(by,i>>1,g.loot);if(p)g.loot.push({...p,value:10*roll()})}return}
+ const fleet=g.ships.filter(s=>s.team===team&&(phase==='setup'?!s.dead:alive(s))&&!s.fixed&&!s.hulk&&!s.low)
+ if(k==='fan50406'&&phase==='setup'){
+ const candidates=fleet.filter(s=>!s.escort)
+ for(const s of candidates)if(s===candidates.at(-1)||await choose(s,'Egg carrier?','Cannot collect eggs. Stores any number.',true)){s.carrier35=true;msg(s,'Egg carrier');break}
+ }
+ if(h&&phase==='end'&&h.tug?.dead){h.drift=h.tug.team;h.tug.towing33=false;h.tug=null}
+ if(h&&phase==='shoot'&&h.drift===team&&!h.off){h.x-=Math.sin(h.yaw);h.z-=Math.cos(h.yaw);h.off=Math.abs(h.x)>9||Math.abs(h.z)>6}
+ for(const s of single?[single]:fleet){
+ const near=(q,r)=>Math.hypot(q.x-s.x,q.z-s.z)<=r+.00001
+ if(phase==='move'&&g.contacts38){
+ if(s.edge33&&s.parts38){claim38(g,s,s.parts38);s.parts38=0}
+ for(const q of g.contacts38){if(q.used||!trail(p,q,s.base))continue;q.used=true;g.undo=null
+ const n=roll()+roll();let text=''
+ if(n===7||n===12){const v=n===7?1:Math.ceil(roll()/2);claim38(g,s,v);text='+'+v}
+ else if(n===4||n===10||n===2){const pass=n===2?roll()+roll()+roll()<=ld(s):roll()+roll()>ld(s);if(pass)claim38(g,s);text=pass?'+1':'Test failed'}
+ else if(n===5||n===9){s.parts38=(s.parts38||0)+1;text='Carry wreckage off table'}
+ else if(n===6||n===8){const j=Math.ceil(roll()/2);(s.jobs38??=[]).push({n:j});text=['','Board','Ram','Cripple or destroy'][j]}
+ else text='Draft · encounter pending'
+ msg(s,`Contact ${n} · ${text}`)
+ }
+ for(const t of g.ships)if(t.dead&&t.parts38&&trail(p,t,s.base)){s.parts38=(s.parts38||0)+t.parts38;t.parts38=0}
+ if(s.edge33&&s.parts38){claim38(g,s,s.parts38);s.parts38=0}
+ }
+ if(!alive(s)||s.low)continue
+ if(g.loot&&phase==='move'&&s.order!=='aaf')for(const q of g.loot)if(!q.owner&&trail(p,q,s.base)&&await choose(s,'Take the loot?','D6 × 10 VP if this ship survives',true)){q.owner=s;g.undo=null;msg(s,'Loot aboard · '+g.loot.filter(t=>t.owner===s).length)}
+ if(h&&!h.off&&!h.destroyed){
+ if(phase==='move'&&s.towing33){h.x+=s.x-h.tx;h.z+=s.z-h.tz;h.tx=s.x;h.tz=s.z;h.yaw=s.yaw;g.undo=null}
+ if(phase==='move'&&!s.towing33&&!s.search33&&near(h,s.base+.125)){
+ const rival=fleet=>fleet.search33&&alive(fleet)
+ const other=g.ships.find(rival)
+ if(other?.team===team)continue
+ if(!other&&!h.tug&&!s.escort&&team===atk&&await choose(s,'Tow hulk?','10 cm per move · exit for 4 points',h.exhausted)){
+ h.tug=s;h.drift=null;h.tx=s.x;h.tz=s.z;h.yaw=s.yaw;s.towing33=true;g.undo=null;msg(s,'Towing hulk');continue}
+ if((other||h.tug&&team!==atk||team===atk&&!h.exhausted&&!h.tug)&&await choose(s,'Board hulk?',other?'Fight the boarding crew':'Stop and board',true)){
+ g.undo=null;h.drift=null;if(h.tug){h.tug.towing33=false;h.tug=null}
+ if(other){const diff=roll()+crew(s)-roll()-crew(other);h.fight=g.turn;if(!diff){msg(s,'Boarding tied');continue}
+ const loser=diff>0?other:s,winner=diff>0?s:other;winner.tech33=(winner.tech33||0)+(loser.tech33||0);loser.tech33=0;loser.search33=false;kill(loser);msg(winner,'Boarding won');if(loser===s)continue}
+ s.search33=true;msg(s,'Boarded')
+ }}
+ if(phase==='end'&&s.search33){if(team===atk&&!h.exhausted&&h.fight!==g.turn){const n=roll(),need=s.need33||5
+ if(n>=need){s.tech33=(s.tech33||0)+1;s.need33=5;if(++h.found>=2&&roll()<h.found)h.exhausted=true;msg(s,'Tech aboard · '+s.tech33)}else{s.need33=Math.max(2,need-1);msg(s,'Next search '+s.need33+'+') }}
+ if(h.exhausted||!await choose(s,'Stay aboard?',`Tech ${s.tech33||0} · no movement or fire`,!s.tech33)){s.search33=false;s.need33=5}}
+ }
+ if(k==='fan50406'&&!s.carrier35){
+ if(phase==='shoot'&&s.eggs35){for(const t of fleet.filter(t=>t!==s&&(t.carrier35||!t.eggs35)&&near(t,1)).sort((a,b)=>Number(!!b.carrier35)-Number(!!a.carrier35))){if(await choose(s,'Pass egg?',t.name,!!t.carrier35)){s.eggs35--;t.eggs35=(t.eggs35||0)+1;msg(t,'Eggs · '+t.eggs35);break}}}
+ if(phase==='end'&&!s.eggs35&&near({x:0,z:0},.75+s.base)&&await choose(s,'Harvest egg?','Leadership test',true)){const dice=[roll(),roll()];if(s.faction==='orks')dice.push(roll());dice.sort();s.eggs35=+(dice[0]+dice[1]<=ld(s));msg(s,s.eggs35?'Egg collected':'Harvest failed')}
+ }
+ if(g.corpse?.hp>0&&phase==='shoot'&&g.pods49.some(q=>!q.dead&&!q.banked)){
+ const aboard=g.pods49.filter(q=>!q.dead&&!q.banked),foes=aboard.filter(q=>q.team!==team).length
+ const ready=api.corpseDice(s)
+ if(ready&&await choose(s,'Fire on the corpse?',ready+' dice at 4+ · each hit may kill squads',foes>2*(aboard.length-foes)&&ready>2)){
+ const hits=api.corpseFire(s);g.corpse.hp-=hits;let kills=0
+ for(let i=0;i<hits;i++){const v=roll();kills+=v===5?Math.ceil(roll()/2):v===6?roll():0}
+ const order=aboard.sort((a,b)=>Number(a.team===team)-Number(b.team===team)||(a.team===team?a.value-b.value:b.value-a.value))
+ const lost=g.corpse.hp<=0?order:order.slice(0,kills);for(const q of lost)q.dead=true
+ g.undo=null;msg(s,g.corpse.hp<=0?'Corpse destroyed':hits+' hits · '+lost.length+' squads lost');continue}
+ }
+ if(k==='fan90402'&&g.corpse.hp>0&&phase==='shoot'&&Math.hypot(s.x,s.z)<=1){
+ const active=g.pods49.filter(q=>!q.dead&&!q.banked&&q.team===team).sort((a,b)=>b.value-a.value)
+ if(s.order==='retros'&&active.length&&await choose(s,'Extract squads?','Bank oldest first',true)){const saved=active.slice(0,roll()+(s.faction==='orks'?2:0));for(const q of saved)q.banked=true;msg(s,'Extracted '+saved.length)}
+ if(!s.braced&&!s.lockWith&&await choose(s,'Launch harvest pods?','Instead of shooting · D6 squads',true)){const n=roll();for(let i=0;i<n;i++)g.pods49.push({team,value:20,born:g.turn});s.pods49=g.turn;for(const w of s.weapons)w.fired=true;msg(s,'Landed '+n)}
+ }
+ }
+ if(phase==='shoot'&&g.pods49)for(const q of g.pods49)if(q.team===team&&!q.dead&&!q.banked&&q.born<g.turn){q.value+=20;q.born=g.turn}
+}
+export const invasionGame=k=>k==='snake'||k==='conquest'

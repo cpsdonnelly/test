@@ -37,6 +37,7 @@ function problem(f,classes){
   const q=f.frames[i],at='Moment '+(i+1)+' · ';
   if(f.v===2&&sum(q)!==f.checks[i])return at+'checksum failed';
   if(!q||!safe(q.turn)||!text(q.who)||!list(q.log,8)||!q.log.every(l=>l&&text(l.line,4096)&&(l.sub==null||text(l.sub,4096)))||q.pending!=null&&!coord(q.pending))return at+'invalid log';
+  if(q.cues!=null&&(!list(q.cues,96)||!q.cues.every(c=>list(c,3)&&c.length===3&&text(c[0],32)&&Number.isFinite(c[1])&&c[1]>=0&&c[1]<=4&&Number.isFinite(c[2])&&c[2]>0&&c[2]<=5)))return at+'invalid sound';
   if(q.losses!=null&&(!list(q.losses,256)||q.losses.length*5!==q.n||!q.losses.every(safe)))return at+'invalid damage track';
   if(q.turn<turn&&q.who!=='THE END')return at+'turn reversed';turn=q.turn;
   if(!list(q.blasts,1024)||q.blasts.length%2||!q.blasts.every(coord))return at+'invalid blasts';
@@ -73,11 +74,11 @@ function splitDispatches(snaps){
   const entries=sub.slice(0,cut).split(/ · (?=(?:Gold|Violet) [1-5] · Split Ld )/)
   const rows=entries.map(x=>/^(Gold|Violet) ([1-5]) · Split Ld (\d+|–)\/(\d+) (passed|failed → nearest) · (\d+) hits? before saves · shields (\d+) · brace (\d+) · (\d+) through$/.exec(x))
   if(!rows.length||rows.length>10||rows.some(x=>!x)){out.push(frame);continue}
-  for(const [,team,group,roll,ld,verdict,hits,shields,brace,through] of rows){
+  let firstSound=true;for(const [,team,group,roll,ld,verdict,hits,shields,brace,through] of rows){
    const line=`${team} ${group} · Split Ld ${roll}/${ld} ${verdict==='passed'?'✓':'→ nearest'}`
-   out.push({...frame,who:'Split fire',log:[{line,sub:`Shields ${shields} · Brace ${brace} · ${through} through`}]})
+   out.push({...frame,cues:firstSound?frame.cues:undefined,who:'Split fire',log:[{line,sub:`Shields ${shields} · Brace ${brace} · ${through} through`}]});firstSound=false
   }
-  out.push({...frame,log:[{...frame.log[0],sub:sub.slice(cut+7)},...frame.log.slice(1)]})
+  out.push({...frame,cues:undefined,log:[{...frame.log[0],sub:sub.slice(cut+7)},...frame.log.slice(1)]})
  }
  return out
 }
@@ -91,7 +92,7 @@ export function project(film,g,classes){
  if(film.title==='FLEET DUEL'){
   snaps[0].who='DEPLOYMENT';snaps[0].turn=0;
   const final=snaps[snaps.length-1];
-  if(final.who!=='THE END')snaps.push({...final,who:'THE END'});
+  if(final.who!=='THE END')snaps.push({...final,cues:undefined,who:'THE END'});
  }
  return {g,meta:film.meta.map(m=>m?.cls==='victory'?{...m,cls:'victoryHull247'}:m),snaps,film,final:true};
 }
@@ -188,8 +189,9 @@ function phoneFilm(put){
   group.forEach((b,i)=>{
    const selected=b.style.includes('border-color:#ffd23f')||b.style.includes('border-color: #ffd23f');
    const color=b===B.exit?'#ff9a7a':selected||b===B.play?gold:blue;
-   if(!rows&&W>=850&&[B.exit,B.back,B.fwd,B.play,B.tbl].includes(b))put(b,'text',b===B.exit?'✕':b===B.back?'◀◀':b===B.fwd?'▶▶':b===B.tbl?b.text.split(' ')[0]:b.text.startsWith('▶')?'▶':'❚❚');
-   put(b,'style',`position:absolute;top:${end+5+j*52}px;left:${left+i*slot}px;width:${slot-3}px;height:48px;display:flex;align-items:center;justify-content:center;font:bold 15px Georgia;color:${color};background:linear-gradient(${selected?'#533920,#291e19':'#342737,#19131f'});border:1px solid ${selected?gold:'#957345'};border-radius:5px;`);
+   if(b===B.exit)put(b,'text','QUIT');
+   else if(!rows&&[B.back,B.fwd,B.play,B.tbl].includes(b))put(b,'text',b===B.back?'◀◀':b===B.fwd?'▶▶':b===B.tbl?b.text.split(' ')[0]:b.text.startsWith('▶')?'▶':'❚❚');
+   put(b,'style',`position:absolute;top:${end+5+j*52}px;left:${left+i*slot}px;width:${slot-3}px;height:48px;display:flex;align-items:center;justify-content:center;font:bold ${b===B.exit&&slot<56?12:15}px Georgia;color:${color};background:linear-gradient(${selected?'#533920,#291e19':'#342737,#19131f'});border:1px solid ${selected?gold:'#957345'};border-radius:5px;`);
   });
  }
  put(B.bar,'style',B.bar.style+`left:${x+6}px;width:${usable-3}px;bottom:auto;top:${end-3}px;height:3px;`);
@@ -208,7 +210,7 @@ export function archive(g,r,playing,play,put,kp,launch){
  const finish=()=>{for(const id of visible)if(!shown.has(id))put(boxes[id],'style',off);visible=shown;};
  const btn='border:1px solid #907047;background:linear-gradient(#312735,#17111e);display:flex;align-items:center;justify-content:center;letter-spacing:.05em;&:hover{filter:brightness(1.35);}';
  const wasOpen=active;
- if(!playing&&allowed&&!active){const over=g.phase==='over';if((over&&launch?globalThis.deckPress1046(launch):box('open',over?'SAVE / SHARE':'REPLAYS',btn+`color:${blue};left:calc(env(safe-area-inset-left) + 8px);${over?'bottom:calc(env(safe-area-inset-bottom) + 14px);height:46px;width:138px;':canvas.height<540&&canvas.width>=600?'left:auto;top:49px;right:calc(env(safe-area-inset-right) + 12px);height:29px;width:99px;font-size:12px;':`top:${canvas.width<700?43:46}px;left:calc(env(safe-area-inset-left) + ${canvas.width<700?Math.max(211,Math.min(canvas.width-146,270)):515}px);height:${canvas.width<700?29:33}px;width:99px;font-size:12px;`}`,true))||(!over&&kp('rp'))){active=true;tab=(over?r?.film:latestDuel)?0:1;index=0;note='';}}
+ if(!playing&&g.phase==='over'&&!active){const over=true;if((over&&launch?globalThis.deckPress1046(launch):box('open',over?'SAVE / SHARE':'REPLAYS',btn+`color:${blue};left:calc(env(safe-area-inset-left) + 8px);${over?'bottom:calc(env(safe-area-inset-bottom) + 14px);height:46px;width:138px;':canvas.height<540&&canvas.width>=600?'left:auto;top:49px;right:calc(env(safe-area-inset-right) + 12px);height:29px;width:99px;font-size:12px;':`top:${canvas.width<700?43:46}px;left:calc(env(safe-area-inset-left) + ${canvas.width<700?Math.max(211,Math.min(canvas.width-146,270)):515}px);height:${canvas.width<700?29:33}px;width:99px;font-size:12px;`}`,true))||(!over&&kp('rp'))){active=true;tab=(over?r?.film:latestDuel)?0:1;index=0;note='';}}
  if(!active){finish();return;}
  if(!started){started=true;load();}
  let own=null;const room=[];for(const t of having('chronicle','player')){if(t.player===me)own=t;if(tab===2&&t.chronicle.stamp)room.push({t});}
@@ -217,13 +219,13 @@ export function archive(g,r,playing,play,put,kp,launch){
  box('veil','','inset:0;background:#070611ca;',true);
  function part(id,text,x,y,w,height,css='',button=false){return box(id,text,`left:${canvas.safeArea[0]+(canvas.safeArea[2]-rail)/2+(x-.5)*W}px;top:${canvas.safeArea[1]+canvas.safeArea[3]/2+(y-200)*unit}px;width:${w*W}px;height:${height*unit}px;display:flex;align-items:center;justify-content:center;overflow:hidden;${button?btn:''}${css}`,button);}
  part('paper','',0,0,1,400,'background:linear-gradient(150deg,#271c31,#10121c 62%);border:1px solid #aa854c;box-shadow:0 14px 40px black;pointer-events:none;');
- part('head',category188&&tab===1?category188+' REPLAYS':'✦   BATTLE ARCHIVE',.04,6,.78,46,`letter-spacing:.1em;color:${gold};font-size:${W<280?12:rail?14:17}px;`);
+ part('head',category188&&tab===1?(category188==='MULTIPLAYER'?'MULTI PLAYER':'SINGLE PLAYER')+' REPLAYS':'✦   BATTLE ARCHIVE',.04,6,.78,46,`letter-spacing:.1em;color:${gold};font-size:${W<280?12:rail?14:17}px;`);
  if(part('exit','✕',.82,5,.17,49,'',true)||wasOpen&&!returning&&kp('rp'))active=false;
  ['RESULT','DEVICE','ROOM'].forEach((label,i)=>{if(part('tab'+i,label,.035+i*.315,58,.30,48,(W<280?'font-size:12px;':'')+(i===tab?`color:${gold};border-color:${gold};`:''),true)){tab=i;index=0;note='';}});
  const list=tab===2?room:tab===1?shelf.map((f,slot)=>({f,slot})).filter(({f})=>!category188||!f?.title||(f.title==='FLEET DUEL')===(category188==='MULTIPLAYER')):current?[{f:current}]:[];if(index>=list.length)index=0;
  const item=list[index],raw=item?.t?read(item.t):item?.f,err=raw===copying?'Reading broadcast…':raw===oversize?'Too large to share':item?status(raw):'',f=err?null:raw;
  part('by',raw===copying?'ROOM BROADCAST':err?`${index+1} / ${list.length}   ·   UNAVAILABLE`:f?`${index+1} / ${list.length}   ·   ${item.t?item.t.player.name:f.date+' UTC'}`:['No finished battle','No saved battles','No broadcasts yet'][tab],.04,108,.92,30,`color:${blue}`);
- part('record',f?`${f.title}\n${f.match}\n${f.result}\n${f.frames.length} moments` : raw===copying?'Reading broadcast…':err?'RECORDING ERROR\n'+err:['Finish a battle to save or share it.','Save from RESULT or ROOM.','Share from RESULT or DEVICE.'][tab],list.length>1?.17:.035,140,list.length>1?.66:.93,108,`line-height:1.2;overflow-wrap:anywhere;font-size:${unit<.9||W<330?12:14}px;`);
+ part('record',f?`${f.title==='FLEET DUEL'?'MULTI PLAYER':f.title}\n${f.match}\n${f.result}\n${f.frames.length} moments` : raw===copying?'Reading broadcast…':err?'RECORDING ERROR\n'+err:['Finish a battle to save or share it.','Save from RESULT or ROOM.','Share from RESULT or DEVICE.'][tab],list.length>1?.17:.035,140,list.length>1?.66:.93,108,`line-height:1.2;overflow-wrap:anywhere;font-size:${unit<.9||W<330?12:14}px;`);
  if(list.length>1)for(const d of [-1,1])if(part('turn'+d,d===1?'▶':'◀',d===1?.835:.005,168,.16,60,'',true)){index=(index+d+list.length)%list.length;note='';}
  part('tip',(tab===1&&readFault79?'Device unavailable · saves protected':busy?'Saving…':note)||(raw===copying?'':err?'Playback unavailable':f?(f.v===2?'Snapshot checksums OK':'Legacy · structure checked'):['Share replaces your room broadcast.','Five device slots · newest first','Visible while together in this room'][tab]),.025,246,.95,38,`color:${blue};font-size:13px;`);
  if(item){if(f&&part('watch','▶   WATCH',.04,286,.92,48,`color:${gold};`,true)){try{play(f);}catch{note='This recording is incompatible';}}

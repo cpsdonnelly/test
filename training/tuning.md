@@ -7,39 +7,53 @@ Sharp (the Hard AI) scores its options with named weights (`SHARP` in `game.js`)
 
 ## Run it
 
+On Linux, one command does the whole run, from the `spawn-bfg` folder:
+
 ```bash
-SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix SNAP=snaps SNAPRATE=24 WORKERS=8 \
-  node sharpbench.mjs tune 1000 5 ledger.ndjson
+bash tools/tune-sharp.sh ../my-run
 ```
 
-`tune STEPS PAIRS LEDGER`: STEPS updates, PAIRS games per fixture per step (with `MATCHES=random:100` that makes 500 pairs, 2,000 games, per step), results appended to LEDGER. Rerunning the same command resumes from the ledger's last line.
+It copies the game into `../my-run`, plays 200,000 games, and compares the result with the live Hard AI at the end. Run the same command again to resume. `WORKERS=8` in front of it plays 8 games at once (about 400 MB of memory each). Savi's machine took about 30 hours for 200,000 games; yours depends on how many games it plays at once.
+
+The same run by hand:
+
+```bash
+SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix PILOT_STAGE=base START=hard GOALW=2 SNAP=snaps SNAPRATE=24 WORKERS=4 \
+  node sharpbench.mjs tune 100 5 ledger.ndjson
+```
+
+`tune STEPS PAIRS LEDGER`: STEPS updates, PAIRS games per matchup (with `MATCHES=random:100` that makes 2,000 games per update), results added to LEDGER. Rerunning the same command resumes. Don't change the game's code during a run: the trainer refuses to resume on changed code.
 
 | Setting | Meaning |
 |---|---|
-| `SCENS=all` | every scenario (209 eligible fan and XR scenarios); or a space-separated list |
-| `MATCHES=random:100` | 100 random faction and fleet-list matchups per step |
-| `OPP=mix` | opponents: a mix of Normal and a frozen copy of Sharp, so it doesn't learn only Normal's blind spots |
-| `WINW=3` | weight of the result against the VP margin in the score |
+| `PILOT_STAGE=base` | move only the shared weights: the base weights, how they change with the fleet, and the faction offsets. Offsets for single missions come in later stages |
+| `START=hard` | begin from the weights the live Hard AI uses, and use them as a sparring partner. Leave it out to begin from the untuned defaults |
+| `GOALW=2` | draw missions with a goal (escape, orbit, salvage and so on) twice as often as plain battles |
+| `SCENS=all` | every finished battle: 31 from the rulebook and 110 released missions on 23 Dec. Unfinished missions are left out |
+| `MATCHES=random:100` | 100 random faction and fleet-list matchups per update |
+| `OPP=mix` | opponents: half Normal, half the frozen starting weights |
+| `WINW=3` | weight of the result against the victory point margin |
 | `VARIED=1` | random legal fleet builds |
-| `SNAP=dir`, `SNAPRATE=24` | record positions for the learned evaluation from one game in 24 (default one in 4) |
+| `SNAP=dir`, `SNAPRATE=24` | record positions for the learned evaluation from one game in 24 |
 | `MODES="std bag init adj"` | also train under the alternate-activation turn modes |
-| `BUILD=1` | also tune the fleet builder (see fleet-builder.md) |
-| `FROM=old.ndjson` | start from an earlier ledger's last weights |
+| `BUILD=1` | tune the fleet builder instead (see fleet-builder.md) |
 
 ## Check progress
 
 ```bash
 node audit/settleTest.mjs ledger.ndjson                  # settled / wandering / drifting, per weight and seat
-node sharpbench.mjs holdout 20 ledger.ndjson             # final weights vs the game's defaults on fresh seeds
+node sharpbench.mjs holdout 20 ledger.ndjson             # final weights vs the starting weights on fresh seeds (use the run's settings)
 node audit/sharpSettlement.mjs ledger.ndjson.settle      # the tuner's own 100,000-game movement report
 ```
 
 `settleTest.mjs` judges each weight against its own noise: SETTLED (no trend, stays in a band), WANDERING (no trend, but moving like a random walk) or DRIFTING (still trending). Expect about 5% DRIFTING by chance alone.
 
-## Status (19 Dec)
+Every 20,000 games the trainer also adds a line to `ledger.ndjson.checks`: wins, draws and losses for Normal, the tuned AI and the live Hard AI, each against Normal. `goals` is the same comparison in the goal missions. If tuned is no better than hard after 200,000 games, more games are unlikely to help.
 
-The first 2,000,000-game run was stopped at 112,000 games: at 110,000, 86% of 15,348 weights were wandering, because every step moved every weight, including offsets for scenarios not played in that step. The redesigned trainer (task 7 in `SAVI-TASKS.md`; details in `sharp-ai.md`, "19 Dec") moves only offsets that were in play, averages the final fifth of steps, and trains in stages (`PILOT_STAGE=base`, then `family`). It runs on rules epoch 210. Follow `sharp-ai.md` for the staged commands: they change faster than this page.
+## Status (23 Dec)
+
+Two long runs came before this set-up. The first (112,000 games) moved every weight on every step, so 86% of them wandered at random. The second (540,000 games, rules epoch 210) fixed that but still trained 15,348 weights at once: it won about 65% of its checks against Normal in its first third and in its last, so it had stopped improving early. The new set-up tunes the shared weights first, leaves out unfinished missions, plays goal missions more, and checks itself against the live Hard AI. It has passed its tests and a short trial, but no full run has finished yet.
 
 ## Use the result in the game
 
-The tuned weights are the last ledger row's `weights` (or the final-fifth average). Adopting them in `game.js` is a deliberate step, only after the holdout shows more wins than the current weights.
+The tuned weights are in `ledger.ndjson.result`, the average of the last fifth of the run. Adopting them in `game.js` is a deliberate step, only after the holdout shows more wins than the current weights.

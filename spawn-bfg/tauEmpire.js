@@ -2,11 +2,17 @@
 const merchants=['explorer4','hero4','trader62','defender62','messenger4','orca4'];
 const protectors=['custodian','protector','emissary','castellan','warden5'];
 export const merchant62=c=>merchants.includes(c);
+export function wrongDivision(b){
+ const barred=b.list==='merchantfleet'?protectors:b.list==='kororvesh'?merchants:null
+ if(!barred)return ''
+ return b.units.some(u=>u.ships.some(c=>barred.includes(c)))?(b.list==='merchantfleet'?'Protector ships cannot join Merchant Fleet':'Merchant ships cannot join Protector Fleet'):''
+}
 export function combine62(lists,cmd,cap){
  for(const k of ['kororvesh','merchantfleet'])Object.assign(lists[k],{
-  ships:(k==='kororvesh'?protectors.concat(merchants):merchants.concat(protectors)).concat('dhow488','rig495','caravan497','kroot2530','strong499','bast499','cit499'),cmdAt:751,esc:[1,6],
-  note:'Both Tau divisions · Kor’vattra hulls halve troops · no teleport · Messenger 10cm / Custodian 20cm tracking',
+  ships:(k==='kororvesh'?protectors:merchants).concat('dhow488','rig495','caravan497','kroot2530','strong499','bast499','cit499'),cmdAt:751,esc:[1,6],
+  note:k==='kororvesh'?'Protector Fleet · no teleport · Custodian 20cm tracking':'Merchant Fleet · half troops · no teleport · Messenger 10cm tracking',
   rule(n,p,b){
+   const issue=wrongDivision(b);if(issue)return issue;
    const num=k=>n.cls[k]||0;let ward=3*num('custodian'),orca=3*num('explorer4');
    if(num('strong499')>num('bast499'))return 'Each Stronghold requires a Bastion';
    for(const u of b.units){

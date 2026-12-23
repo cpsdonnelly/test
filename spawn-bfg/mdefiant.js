@@ -1,4 +1,1 @@
-import {escort251} from './picket251.js'
-export {attributes,shader,detailRange} from './picket251.js'
-export const schema='bool',local=true
-export function mesh(m,lod){escort251(m,lod,'mdefiant')}
+export const schema='bool',local=true,model='cdn/value.35b4916699fffb7f2eeb0e1a4dd2299e0fe2fd729e3e964dc989746aec2ddd73.glb'

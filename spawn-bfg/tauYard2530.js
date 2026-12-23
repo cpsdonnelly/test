@@ -7,7 +7,8 @@ export function yard(m,lod,id,fit=''){build(m,g=>{
  const revival=fit==='Revival'
  const bor=id==='explorer4'&&fit==='Bor'
  const C=id==='custodian',P=id==='protector',E=id==='emissary',W=id==='warden5',A=id==='castellan',X=id==='explorer4',H=id==='hero4',T=id==='trader62',D=id==='defender62',M=id==='messenger4',O=id==='orca4',mer=X||H||T||D||M||O,small=A||W||M||O||D
- const gold=[.73,.143,70],ivory=[.91,.026,87],rust=[.54,.145,35],night=[.235,.03,250],tin=[.51,.052,226],cyan=[.79,.128,211],jade=[.55,.092,181],shell=mer?gold:ivory,accent=mer?ivory:gold
+ const white=fit==='Courier'||id==='orbitalPort'
+ const gold=white?[.88,.024,245]:[.73,.143,70],ivory=white?[.985,.004,230]:[.91,.026,87],rust=white?[.71,.034,243]:[.54,.145,35],night=[.235,.03,250],tin=[.51,.052,226],cyan=[.79,.128,211],jade=white?[.77,.032,244]:[.55,.092,181],shell=white?ivory:mer?gold:ivory,accent=mer?ivory:gold
  g.roughness(.38);g.metalness(.21);g.smooth(.7)
  function b(c,x,y,z,w,h,d,r=.008){g.color(...c);g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],r)}
  function egg(c,x,y,z,w,h,d){g.color(...c);g.sphere([x,y,z],[w,h,d],lod?10:16)}

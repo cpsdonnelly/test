@@ -12,12 +12,22 @@ export function windowFor(turn,mode,books,draw,act,clear,first){
  const who=draw.prompt?.team??act?.team
  return [base+2+completed,who==null?0:1<<who]
 }
+// Stable order for a complete stamp, never mix balances from two histories.
+// Earlier receipt wins a same-revision transition. If even the second ties,
+// prefer the current order window, then the earlier active deadline. Neither
+// captain's local copy gets to win just because it was passed in first.
+function compareStamp(x,y,mask){
+ const due=o=>Math.min(mask&1?o.goldTime:Infinity,mask&2?o.violetTime:Infinity)
+ return y.dial-x.dial||y.revision-x.revision||x.ticked-y.ticked||
+  Number(y.running===mask)-Number(x.running===mask)||x.running-y.running||
+  Number(!!y.frozen)-Number(!!x.frozen)||due(x)-due(y)||x.goldTime-y.goldTime||x.violetTime-y.violetTime
+}
 export function tickClock(a,b,key,mask,now){
- if(a.untimed||!mask)return null
+ if(a.untimed||b.untimed||!mask||!now)return null
  const both=[a,b],budget=allowance(a.rules391),resume=Math.max(a.resumeAt||0,b.resumeAt||0)
  const votes=both.map(o=>(o.pauseAt||0)>resume),stop=votes.every(Boolean)?Math.max(a.pauseAt,b.pauseAt):0
  // Latest transition, then earliest observed start for simultaneous mirrors.
- const old=both.filter(o=>o.dial===key).sort((x,y)=>y.revision-x.revision||x.ticked-y.ticked)[0]
+ const old=both.filter(o=>o.dial===key).sort((x,y)=>compareStamp(x,y,mask))[0]
  let at=old?.ticked??now,remain=old?[old.goldTime,old.violetTime]:[budget,budget],rev=old?.revision||0
  const frozen=!!stop
  const charge=(m,elapsed)=>{for(let t=0;t<2;t++)if(m&(1<<t))remain[t]-=Math.max(0,elapsed)}
@@ -32,7 +42,9 @@ export function tickClock(a,b,key,mask,now){
  // A redraw or contest can switch the running captain without starting a
  // new activation. Honour expiry at the handoff, not just on the new side.
  const checked=mask|(old?.running||0)
- const out=remain.map((v,t)=>!!(checked&(1<<t))&&v<=0)
+ // Waking after two different deadlines isn't a simultaneous draw.
+ const first=Math.min(0,...remain.filter((v,t)=>checked&(1<<t)))
+ const out=remain.map((v,t)=>!!(checked&(1<<t))&&v===first)
  return {update,remain,votes,frozen,loss:out[0]?(out[1]?3:1):out[1]?2:0}
 }
 // A real departure during a mutual break is not a concession. Compare actual
@@ -58,8 +70,8 @@ export function resumeSignal(o,now){
 // Read-only while both live seats are being reconstructed. Never invent a
 // disconnect timestamp or settle a result from a preview.
 export function restoreDisplay(a,b,side,now){
- if(!a||!b||a.untimed||b.untimed||a.salt!==b.foe||b.salt!==a.foe||a.side===b.side||a.rules391!==b.rules391)return ''
- const latest=[a,b].sort((x,y)=>y.dial-x.dial||y.revision-x.revision||x.ticked-y.ticked)[0]
+ if(!now||!a||!b||a.untimed||b.untimed||a.salt!==b.foe||b.salt!==a.foe||a.side===b.side||a.rules391!==b.rules391)return ''
+ const latest=[a,b].sort((x,y)=>compareStamp(x,y,0))[0]
  if(!latest.dial||!latest.running)return ''
  const state=tickClock(a,b,latest.dial,latest.running,now)
  if(state.loss)return 'Clock at zero · awaiting result'
@@ -69,7 +81,7 @@ export function restoreDisplay(a,b,side,now){
 // Unlike the waiting display, a result requires two matching saved clock
 // snapshots. Never infer a loss from a lone or lagging captain's record.
 export function restoredExpiry(a,b,now){
- if(!a||!b||!a.salt||!b.salt||a.salt!==b.foe||b.salt!==a.foe||a.side!==1-b.side||a.untimed||b.untimed||a.frozen||b.frozen||a.verdictClock||b.verdictClock||!a.dial||!a.running||!a.ticked)return 0
+ if(!now||!a||!b||!a.salt||!b.salt||a.salt!==b.foe||b.salt!==a.foe||a.side!==1-b.side||a.untimed||b.untimed||a.frozen||b.frozen||a.verdictClock||b.verdictClock||!a.dial||!a.running||!a.ticked)return 0
  for(const k of ['rules391','dial','revision','running','ticked','goldTime','violetTime'])if(a[k]!==b[k])return 0
  // Standard automatically locks the non-acting captain one phase ahead.
  // Only accept that precise asymmetry within a normal phase, never a sweep.

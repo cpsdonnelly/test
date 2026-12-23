@@ -50,10 +50,10 @@ console.log('40 blast clearance choices: order, charge and expiry passed')
  const gate=Function('tickClock','windowFor','seat','logbook','turn','Date',`const grace=0,archiveClock=()=>{},clockOutcome=()=>1,snapshot=()=>{};${s.slice(from,to)}return false};return clockUI`)
  let cases=0
  for(const mode of [1,2,3,4,5])for(const round of [1,2,11,30])for(const step of [0,1])for(const delta of [-1,0,1]){
-  const turn=round*(mode===5?4:2),clear208={at:7*(round-1),step,picked:[2]},side=clearingSide(clear208),books=[0,1].map(()=>({online:{rules391:mode,foe:42}})),B={side,books,clear208},r={draft208:[2]},seat=books[side]
+  const turn=round*(mode===5?4:2),clear208={at:7*(round-1),step,picked:[2]},side=clearingSide(clear208),books=[0,1].map(()=>({online:{rules391:mode,foe:42}})),B={side,books,clear208,roomSecond:100+allowance(mode)+delta},r={draft208:[2]},seat=books[side]
   const [key,mask]=windowFor(turn,mode,null,null,null,clear208)
   Object.assign(seat.online,tickClock(seat.online,books[1-side].online,key,mask,100).update)
-  const blocked=gate(tickClock,windowFor,seat,()=>r,turn,{now:()=>1000*(100+allowance(mode)+delta)})({},B)
+  const blocked=gate(tickClock,windowFor,seat,()=>r,turn,{now:()=>{throw Error('device date used to expire a duel')}})({},B)
   assert.equal(blocked,delta>=0);assert.equal(r.draft208.length,Number(delta<0));assert.equal(r.verdictClock,delta<0?undefined:side+1);cases++
  }
  console.log(cases,'clearance clock gates before, at and past expiry passed')
@@ -68,3 +68,27 @@ for(const side of [0,1])for(const running of [1,2,3])for(const mode of [1,5]){
  assert.equal(lostSignal({...o,frozen:true},side,102,200).paused,true)
 }
 console.log('12 first-deadline display cases passed')
+// Both captains independently read the same pair in local-first order.
+// No local date, no combining the best figures from two different books.
+{
+ let n=0
+ for(const rules391 of [0,1,2,3,4,5])for(const mask of [1,2,3])for(const frozen of [false,true]){
+  const a={rules391,dial:3,revision:4,ticked:100,running:mask,goldTime:12,violetTime:25,frozen,pauseAt:frozen?100:0}
+  for(const diff of [{goldTime:22,violetTime:9},{ticked:101},{revision:3,goldTime:1},{running:mask===1?2:1},{frozen:!frozen}]){
+   const b={...a,...diff}
+   for(const now of [105,112,130]){
+    const x=tickClock(a,b,3,mask,now),y=tickClock(b,a,3,mask,now)
+    assert.deepEqual(x.update,y.update);assert.equal(x.loss,y.loss);assert.deepEqual(x.remain,y.remain)
+    const z=tickClock({...a,...x.update},{...b,...y.update},3,mask,now)
+    assert.deepEqual(z.update,x.update);assert.equal(x.loss,z.loss);n++
+   }
+  }
+  assert.equal(tickClock(a,a,3,mask,0),null)
+  if(!frozen){
+   const b={...a,goldTime:22,violetTime:9}
+   assert.deepEqual(tickClock(a,b,3,mask,105).remain,mask===1?[7,25]:mask===2?[22,4]:[17,4])
+   if(mask===3){assert.equal(tickClock(a,b,3,mask,130).loss,2);assert.equal(tickClock(a,a,3,mask,130).loss,1)}
+  }
+ }
+ console.log(n,'paired deadline conflict cases passed')
+}

@@ -7,8 +7,15 @@
  "code": "30016",
  "title": "Evacuation",
  "id": "m04-evacuation",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 1,
+  "reading": "The raiders pick a Chaos or Ork list, then one choice per D6 result. The convoy is 200 points of Magazine 4 and Warp Storm merchants, at least ten ships and no more than three of a type except normal transports, with up to 300 points of Navy escorts from four sets. Light cruisers are not offered for a result of 6. Q-ships and escort carriers score nothing for leaving and do not keep the game going."
+ },
  "sheet": 30,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/bfg_magazine_a/m04-evacuation.md",
  "source": "BFG Magazine 4 · Magazine 4, printed p.8-9 (PDF p.10-11)",

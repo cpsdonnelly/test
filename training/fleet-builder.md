@@ -26,6 +26,6 @@ VARIED=1 node sharpbench.mjs build gothic 32 4 gothic-lists.ndjson
 
 `build LIST CANDIDATES PAIRS OUT`. `MATCHES` chooses the opposing lists. With `SCENS=all`, it plays only scenarios where the list is legal at 1,000 points.
 
-## Status (19 Dec, task 8a in `SAVI-TASKS.md`)
+## Status (23 Dec, task 8a in `SAVI-TASKS.md`)
 
 Not yet built: a per-fleet-list level under each faction, list searches at points limits other than 1,000, input from the learned evaluation, and use in the game (Hard building AI fleets from the learned preferences, and a SUGGEST button for players). It trains on complete scenarios only, and is adopted only if the list search shows learned lists beat the current defaults.

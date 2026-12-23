@@ -1,1 +1,1 @@
-tools: [lib/light, lib/sound, ribbons, game]
+tools: [lib/light, lib/sound, ribbons, duelTime, game]

@@ -1,3 +1,1 @@
-import {light235} from './dauntless.js'
-export {attributes,local,schema,shader} from './dauntless.js'
-export function mesh(m,lod){light235(m,lod,true)}
+export const schema='bool',local=true,model='cdn/value.cccde9e4f57a8a8157da07d933f6623677e2b249caaaad82bc50b6d9c2794507.glb'

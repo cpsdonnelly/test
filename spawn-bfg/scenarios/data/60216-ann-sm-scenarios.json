@@ -12,8 +12,15 @@
  "code": "60216",
  "title": "Scenarios Involving Space Marines (five variant ideas)",
  "id": "ann-sm-scenarios",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 1,
+  "reading": "All five ideas, chosen at muster, with preset forces. The page prints no result for the distress call, the rebellion or the reverse assault: our own endings stand in."
+ },
  "sheet": 209,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/ann-sm-scenarios.md",
  "source": "BFG 2002 Annual; also Warp Storm · Annual printed p.72-73 (PDF p.74-75); Warp Storm part 1 PDF p.51-52",

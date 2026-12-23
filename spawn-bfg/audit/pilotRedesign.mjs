@@ -3,7 +3,10 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
-import {Tail,version,collect,advance,allowed,stagePlan,resultAt} from '../pilotTune.mjs'
+import {Tail,version,collect,advance,allowed,stagePlan,resultAt,drawScenario} from '../pilotTune.mjs'
+import {GOAL_SCENS,liveHard} from '../learned/trainingGoals.mjs'
+import {TRAIN_FAN_SCENS} from '../learned/features.mjs'
+import {releasedKeys} from '../publicSheets.js'
 import {compare} from './matchedPilot.mjs'
 const obs={scenario:'fleet',role:'a',own:'imperial',enemy:'chaos',list:'gothic',other:'incursion',rules:['a:std'],key:'s',match:'a,b',side:0}
 const pair={played:[obs,{...obs,role:'d',side:1,own:'chaos',enemy:'imperial',list:'incursion',other:'gothic'}]}
@@ -19,7 +22,14 @@ for(const stage of ['masked','base','family','seat']){
  assert.deepEqual(moved,stage==='masked'?yes:stage==='base'?yes.slice(0,4):stage==='family'?yes.slice(7,9):[yes[6]])
 }
 const t=new Tail();for(let i=1;i<=200;i++){t.add({x:i});assert.equal(t.mean().x,i-(Math.ceil(i/5)-1)/2)}
-assert.throws(()=>stagePlan('base'))
+assert.equal(stagePlan('base').eligible.size,0);assert.throws(()=>stagePlan('family'))
+{ // a goal mission holds two tickets; the pool is finished missions only; the live weights load
+ let n=0;const list=['fleet','convoy'],seeded=s=>()=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296}
+ for(let i=0;i<6000;i++)if(drawScenario(seeded,'k'+i,list,GOAL_SCENS,2)==='convoy')n++
+ assert(n>3800&&n<4200,'goal draws '+n)
+ assert(TRAIN_FAN_SCENS.every(s=>releasedKeys.includes(s)));assert([...GOAL_SCENS].filter(s=>s.startsWith('fan')).every(s=>TRAIN_FAN_SCENS.includes(s)))
+ assert(Object.keys(liveHard()).length>2000)
+}
 const gate={reference:'r',masked:'m',tail:'t',version,games:110000,reviewed:true,confirmed:{family:'parent'},seats:['fleet:a','fleet:d']}
 const prior={id:'parent',version,stage:'family',steps:50,gamesTotal:100000,weights:{},coverage:{'fleet:a':99,'fleet:d':100}}
 assert.throws(()=>stagePlan('seat',gate,prior));assert.deepEqual([...stagePlan('seat',gate,prior,100).eligible],['fleet:d'])
@@ -51,5 +61,13 @@ try{
   }
  }
  assert(idle>0&&changes>0)
+ { const hard=liveHard(),first=root+'/base'
+  execFileSync(process.execPath,['sharpbench.mjs','tune','2','1',first],{env:{...env,PILOT_STAGE:'base',START:'hard',GOALW:'2'},encoding:'utf8',maxBuffer:8000000})
+  const r=fs.readFileSync(first,'utf8').trim().split('\n').map(JSON.parse),shared=k=>!/[#%]|[@!]L/.test(k)
+  assert.equal(r[0].config.start,'hard');assert.equal(r[0].config.goalWeight,2);assert.equal(r[0].initial.brace,hard.brace)
+  for(const [k,v] of Object.entries(r[1].weights))if(!shared(k))assert.equal(v,r[0].initial[k],k)
+  assert(Object.keys(r[1].weights).some(k=>shared(k)&&r[1].weights[k]!==r[0].initial[k]))
+  console.log('first stage:',Object.keys(r[1].weights).filter(shared).length,'shared weights of',Object.keys(r[1].weights).length)
+ }
  console.log('pilot guards, masks, stages, comparison, resume and snapshots passed; 24 simulated games;',idle,'unplayed offsets unchanged;',changes,'active changes')
 }finally{fs.rmSync(root,{recursive:true,force:true})}

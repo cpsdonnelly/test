@@ -1,5 +1,1 @@
-import {chapter} from './reliquary2532.js'
-export {shader,detailRange} from './reliquary2532.js'
-export {attributes} from 'lib/mesh'
-export const schema='bool', local=true
-export function mesh(m,lod){chapter(m,lod,'wing',false)}
+export const schema='bool',local=true,model='cdn/value.0c1f24880437d11d2614e5e0cacb475e1e0bc4ad05c8edd82560ee50bcf8687c.glb'

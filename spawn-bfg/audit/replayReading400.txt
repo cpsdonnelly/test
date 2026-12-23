@@ -1,0 +1,62 @@
+01 The fleet cleared its recorded intact threshold (440 against 248); the cargo tally was only 3 against 5. Normal got 5. Start with transport timing and loss locations, not a bigger general exit reward.
+02 Relief destruction reached 360 against 188, so the reserve quota was not the missing part in this game. One station and two inner installations still stood. Test assignment to the remaining installations first.
+03 Only one of five platforms was destroyed and the crossing was absent; Normal cleared all five and crossed. Look for the first lost platform attack opportunity before examining late steering.
+04 Only 200 of 750 escaped. Normal also failed at 335. A tiny adjustment around the threshold is not enough evidence here; reconstruct reachability at the first wave.
+05 Both runs delivered four of twelve. Two more successful crossings were needed for half. Eight attackers were dead in the Tuned final roster; this is not simply eight healthy ships waiting near an exit.
+06 Zero transports escaped, none were reported lost and all ten opposing ship records were dead. Test the timing of elimination versus transport credit first. This is not evidence that the enemy shot the cargo down.
+07 Both attacking hulls were dead and the summary says no landing. Normal reached a leadership check. A bad final landing roll alone cannot explain this selected defeat.
+08 The attacker’s total of 11 included eight for holding the field. Without that component the displayed arithmetic gives three. Loss of field control is more informative here than just counting approach passes.
+09 Only 265 reached, below even the intermediate value. All six opposing hull entries were dead at settlement. Killing the enemy did not substitute for delivery.
+10 All three attackers survived; the only opposing hull was off and flagged disengaged, not dead. Inspect the last contact opportunity rather than a theory that Crowe shot the prize to pieces.
+11 The sole Solblade died and the Hive still had ten hull. Normal also failed, by contact loss. Test whether contact was available before interpreting a failed boarding roll.
+12 All three attacking ships died while the opposing Despoiler had thirteen hull. This particular battle was not a mutual flagship kill. Review exposure on approach.
+13 Two of four daemonships were killed and all six attackers died. This is not a narrow fourth-kill miss. Check target availability and cost of the first two kills.
+14 Twenty-five rocks got through, far above the draw band. Normal allowed thirty. A single missed last shot cannot explain either result; inspect coverage and the volume of rocks generated.
+15 The Navy lead was 701 against a required 2,000. Normal reached 645. Verify whether the force and replacement schedule offers enough attainable margin before testing a late withdrawal preference.
+16 Adelphia was destroyed in both runs. The station survival condition failed, regardless of ordinary score. Compare enemy station shot opportunities before assuming all escort positioning was wrong.
+17 The selected loss had zero direct assault points and one for holding the field. Normal got two direct and four for control. Study both entry and preservation; the final adjustment alone is not enough.
+18 The storm summary shows zero return tests. An unlucky return roll cannot have caused this loss. The 460:515 score and fourteen dead attacker records point to the preceding exchange.
+19 The selected defender was eliminated. The roster includes Necron hulls rather than the expected Eldar force. The 850:20 settlement does not demonstrate failure to catch the named Tau transport.
+20 No jump was credited. A 50-point Iconoclast bonus appears in a 50:35 score. Test escort exposure and bonus attribution before changing jump navigation.
+21 Eight defender entries escaped but none of the three cargo ships did. Normal saved two. This separates general route availability from the actual cargo protection problem.
+22 Five of six opposing hull records were dead, yet 17 of 18 intelligence units returned. Normal allowed zero. Prioritize transfer, return timing and the last courier over total kills.
+23 No jump was credited in either game. The Iconoclast premium was 50 versus 25 while opposing points were otherwise displayed as 35 in both. Reconcile this premium before blaming a capture.
+24 The displayed carrier bonus gap was 79 against a total gap of 340. Equalizing just that bonus cannot reverse the displayed result. Check ordinary fleet losses too.
+25 Thirteen of seventeen returned even though five of six opposing records were dead. Normal allowed eleven. The common leak warrants a shared defensive-policy test, not a claim about a printed independent victory condition.
+26 The game settled on turn counter one with all nine attacker records disengaged, none escaped and no mine credit. Test starting direction and off-board classification before late mine tactics.
+27 Fourteen of sixteen defender records died. The control turned a large defeat into a win. Reconstruct whether the losses came before or after allied entry; final VP alone cannot tell.
+28 The Planet Killer reached seven hull from fourteen. No charge increment appeared. Recorded charge-window entries showed neither spent nor broken. Temporarily deprioritize the reload theory in this fixture and inspect geometry and incoming fire first.
+29 All eight Orks died; Thebes survived. Withdrawal-driven draws are a separate question. This selected loss reached the defender-eliminated branch.
+30 All nine attackers died and no defender was marked dead. Start before the kill: this example is not a failure to withdraw an already credited killer.
+31 The score was 271:270, with zero of twelve escaped and four lost. Even one additional legal exit would matter at that margin, but verify whether a crossing was reachable before inferring a route error.
+32 The second escape happened: two through versus one in the winning control. Compare the coverage of the route taken by that extra transport.
+33 The display gives 391:320 ordinary points. Do not equate this with having run the printed Imperial threshold table. Check actual role and the grand cruiser first.
+34 Chaos reached seven to the Marines’ ten. The control reached ten while the Marines got six. Check exactly when entries diverge; the defender is able to score.
+35 Neither side had a code in the displayed final count. The winning control also showed zero codes. All 28 attacking records were dead in the selected loss. Check survival before assuming better hacking alone would solve it.
+36 The banner says Draw at 9:10 BP while the archived seat result is a loss. Neither got a Bismark bonus. Audit the grade-versus-winner mapping before attributing the outcome to flagship loss.
+37 Fifteen of 22 attacker records died against seven of 13. Normal reversed the points outcome. Compare the value and timing of the first losses rather than inferring a compulsory boarding objective.
+38 Zero direct assault points, two from attacker VP, minus one from defender VP and two from control gave three. Positive margin did not purchase enough landings.
+39 The 265 trap award exceeded the 252 final gap. Subtracting it arithmetically reverses the lead, but the winning control paid the same award. Audit the return on that spend rather than assuming it is fatal by itself.
+40 The station held for a defender bonus; Normal destroyed it. A 500-point reversal alone would not close this 604-point gap. The rest of the exchange also mattered.
+41 The opponent took 650 orbital points versus zero. The defender had sixteen dead records out of nineteen. Check whether a viable scoring force survived before assessing late objective selection.
+42 Both ran under the Navy leadership penalty; the paired result reversed. A fixed handicap may contribute to difficulty, but cannot alone explain the difference between the two decision paths.
+43 The attacker had 80 rift-control points while the opponent had none, yet lost the broader BP contest. Check opportunity cost, not just willingness to approach the rift.
+44 Both summaries show 3/3 generators. The fleet score still went against the attacker. Generator count alone cannot separate victory from failure here.
+45 Both summaries say Destiny crippled. The points winner changes. Treat the text as a scenario/status label until verified, not proof that a Destiny objective decided either result.
+46 The replay displays 552:289 VP, not a docking event. Check the flagship, legal orbit declaration and verdict before assigning blame for poor station keeping.
+47 The replay reports 243:205. The defender lost by 38 points and had seven dead records. This is not a record of a lone bait stranded before relief. Verify that the scenario produces that sequence at all.
+48 Four defender records escaped and six died. This was not total failure to find the exit. Compare which values were saved and how much earlier a larger ship could have turned.
+49 All six transports were lost. Normal saved only one. Mixed-capacity rounding cannot explain the complete absence of successful deliveries here.
+50 The selected roster shows Necron and Dark Eldar classes, not a Planet Killer. The plain 510:286 score is not evidence about evacuating Belatis.
+51 No defender was marked escaped; five defender records died. Compare actual freighter identity with the printed corridor before treating that as a failed cargo run.
+52 No fixed central station is apparent among the recorded ship classes. Check whether it exists outside that array and whether its life affects the verdict. A 150:132 score alone cannot certify that objective.
+53 The attacker had one hull, destroyed on turn counter one. No craft were credited ashore. Normal delivered two and passed. Test the pre-launch window, not just the die after delivery.
+54 The summary explicitly names Distress call. The first study should compare its relief and target decisions. A patrol scan or planetary landing experiment would not reproduce this fixture.
+55 The roster shows conventional ships including a Custodian and Rogue Trader hulls. No Chaos Space Hulk appears. Establish the intended game before testing any of its steering hypotheses.
+56 Fifteen of sixteen defender records were dead. A withdrawal-only correction cannot by itself explain that destruction. Verify reveal and contact timing before studying the final orbit award.
+57 No attacker was marked dead but two of three were disengaged. The 319:352 score has no six-field completion count. Check the objective ledger rather than assuming the last field was missed.
+58 Twenty-one of 31 attacker records were not dead. This selected loss is not a single survivor slipping the net. Test the force matchup and the ability to close on several targets.
+59 Capture occurred on turn three; the holder escaped on six hull. In the control capture occurred on turn four and the holder died. There was a post-capture opportunity in at least one trajectory.
+60 Both rosters show conventional ship classes; no paired objective hulks are apparent. A fighter allocation diagnosis depends on establishing those targets first.
+61 The final counter reads ten rather than the printed six. The attacker had twelve dead records and one disengagement. Audit the clock and gate before claiming the attacker mispriced control.
+62 All three attacker records were disengaged and none dead. All six transports were still uncredited as escaped or lost. Inspect voluntary versus forced departures before prioritizing freighter targeting.

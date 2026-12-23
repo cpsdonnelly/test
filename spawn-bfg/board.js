@@ -9,11 +9,12 @@ export const local = true;
 // 8..47: ship bases: x, z, team + base radius (-1 empty), state (0 idle, 1 selected, 2 a target, 3 done)
 // 48: deployment zone: z from, z to, team, shown (1/0)   50..55: where a unit being placed would stand: x, z, radius, valid (1/0, -1 none)
 // 63: the sunward edge: direction x, z, its light counts (1/0), shown
-export const marks = new Float32Array(64 * 4);
+export const marks = new Float32Array((66 + 128 + 12 + 129) * 4) // 64..65 table & cohesion; 66+ moved squadron members;
+// 194..199 direct-fire inserts, Nova min/max. 200..205 same for moving pose.
 // tmarks: celestial phenomena, two rows each: [x, z, a (radius / half length / outer radius), kind] [b (half width), turn, gravity well, inner radius]
 //   kind 1 planet, 2 asteroid field, 5 gas/dust cloud, 6 warp rift, 7 gas ring, 8 asteroid ring, 9 moon; +20 a piece being placed, +40 where it can't go
 // Rows 48–63 reserved for overlays; overflow terrain starts at 64.
-export const tmarks = new Float32Array(88 * 4);
+export const tmarks = new Float32Array(108 * 4);
 export const buffers = { marks, tmarks };
 export function mesh(m) {
   m.vertex(-.5, 0, -.5); m.vertex(.5, 0, -.5); m.vertex(.5, 0, .5);
@@ -42,6 +43,54 @@ fn arcOf(rel: f32) -> i32 {
   if (rel < 0.) { return 1; } return 2;
 }
 fn ring(d: f32, r: f32, w: f32) -> f32 { return smoothstep(w, 0., abs(d - r)); }
+// Rims are one tactical overlay in both the moving and stationary frames.
+fn rangeInk(r:f32,angle:f32,outer:f32,start:i32,ice:vec3f)->vec3f{
+ let face=arcOf(angle);
+ let w=clamp(length(camera.at)*.0028,.024,.076);
+ var col=vec3f(0.);
+ let side=abs(cos(angle*2.))*r;
+ if(outer>0. && r<outer+w){
+  col+=ice*(.068+.98*ring(r,outer,w)+.57*smoothstep(1.6*w,0.,side));
+  for(var j=0;j<4;j++){
+   let inner=marks[start+j][face];if(inner<=0.){break;}
+   col+=mix(ice,vec3f(1.),.34)*(.98*ring(r,inner,w)+.065*smoothstep(inner+w,inner-w,r));
+  }
+ }
+ let high=marks[start+5][face];
+ if(high>0.){
+  let low=marks[start+4][face];
+  if(r>low-w && r<high+w){
+   let stripe=.28+.72*smoothstep(.02,.24,cos(angle*66.));
+   let rim=ring(r,low,w)+ring(r,high,w);
+   col+=vec3f(.86,.21,1.)*(.084+stripe*1.45*rim+.79*smoothstep(1.85*w,0.,side));
+  }
+ }
+ return col;
+}
+fn sectorInk(d:vec2f,bearing:f32,ranges:vec4f,arrow:bool)->vec3f{
+    let r=length(d);let angle=atan2(dot(d,vec2f(cos(bearing),-sin(bearing))),dot(d,vec2f(-sin(bearing),-cos(bearing))));
+    let ice=vec3f(.07,.82,1.);var col=vec3f(0.);
+    let reach=ranges[arcOf(angle)];
+    col+=rangeInk(r,angle,reach,200,ice);
+    // This compass is attached to the planned prow, even for equal range on all bearings.
+    if(arrow){
+      let along=dot(d,vec2f(-sin(bearing),-cos(bearing)));
+      let side=abs(dot(d,vec2f(cos(bearing),-sin(bearing))));
+      let stem=length(vec2f(side,along-clamp(along,0.,.7)));
+      let arrow=abs(along+.98*side-.73);
+      col+=vec3f(.31,.96,1.)*(.78*ring(r,.29,.035)+1.4*smoothstep(.041,.012,stem)+1.5*smoothstep(.054,.015,arrow)*smoothstep(.21,.16,side));
+    }
+    return col;
+}
+fn courseInk(v:vec2f,f:vec2f,R:f32)->vec3f{
+    let ice=vec3f(.07,.82,1.);var col=vec3f(0.);
+    let h=dot(v,f);let x=abs(dot(v,vec2f(-f.y,f.x)));
+    let len=clamp(R*2.25,.29,.56);let u=h/len;
+    let beam=len*max(.05,min(.35,min(.26+(u+.6)*.3,(1.-u)*.91)));
+    let sd=max(x-beam,abs(h)-len);
+    col+=ice*(.26*(1.-smoothstep(.0,.014,sd))+.95*(1.-smoothstep(.004,.027,abs(sd)))+.5*ring(length(v),R,.019));
+    return col;
+}
 fn fragment(c: VertexOutput) -> vec4f {
   let p = c.at.xz; let info = marks[4]; let hw = info.x; let hd = info.y; let R = info.z; let t = info.w;
   let neb = bfbm(p * .11 + vec2f(3., 1.)); let neb2 = bfbm(p * .23 - vec2f(5., 2.));
@@ -151,21 +200,71 @@ fn fragment(c: VertexOutput) -> vec4f {
       let q = s + f * piv; let e = p - q; let L = length(e); let ang = acos(clamp(dot(e / max(L, .0001), f), -1., 1.));
       var fan = 0.; var edgeK = 0.;
       let mt = marks[2]; let turns = mt.x; let tm = mt.y; let B = abs(side);
-      if(mt.z>.5){
-        let k=dot(d/max(dist,.0001),sun.xy); let sp=marks[62];let reach=select(select(sp.z,sp.y,k< -.707108),sp.x,k>.707108);
-        if(dist<=reach && (ang<=tm+.0001 || (turns<.5 && abs(side)<.028 && along>=0.))){fan=1.;edgeK=smoothstep(.04,0.,reach-dist);}
-      } else if (turns > 2.5) {
-        // the Fortress: anywhere within its move, in any direction
-        if (dist <= hi) { fan = 1.; edgeK = smoothstep(.025, 0., hi - dist); }
-      } else if (turns < 1.5) {
-        // one turn, anywhere past the pivot distance: a point is reachable if some heading in the turn limit fits
-        if (turns > .5 && B > .0001) {
-          let tl = max(atan2(B, along - piv), 2. * atan((lo - along) / B));
-          let th = min(tm, 2. * atan((hi - along) / B));
-          if (tl <= th) { fan = 1.; edgeK = smoothstep(.05, 0., th - tl); }
+      let straight=B<.028 && along>=0. && along>=lo && along<=hi;
+      let fixed=abs(hi-lo)<.00001;
+      if(mt.z>4.5){
+        fan=select(0.,1.,abs(L-(hi-piv))<.016);
+      } else if(mt.z>3.5 || turns>2.5){
+        fan=select(0.,1.,dist<=hi);
+        if(fixed){fan=select(0.,1.,abs(dist-hi)<.016);}
+        edgeK=fan*(1.-smoothstep(0.,.025,abs(hi-dist)));
+      } else if(mt.z>.5){
+        let k=dot(d/max(dist,.0001),sun.xy); let sp=marks[62];
+        let reach=select(hi,select(select(sp.z,sp.y,k< -.707108),sp.x,k>.707108),mt.z<1.5 && turns>.5);
+        if(select(dist>=lo && dist<=reach,abs(dist-reach)<.016,fixed) && select(B<.028 && along>=0.,ang<=tm+.0001,turns>.5)){
+          fan=1.;edgeK=1.-smoothstep(0.,.04,abs(reach-dist));
         }
-      } else if (ang <= lim && piv + L >= lo && piv + L <= hi) { fan = 1.; }
-      if (mt.z<.5 && abs(side) < .03 && along >= lo && along <= hi) { fan = 1.; }
+      } else if(turns>1.5 && hi>=piv && tm>0.){
+        // The initial tap sets first turn only. Reserve the next pivot if possible.
+        let start=max(lo,select(piv,2.*piv,hi+.000001>=2.*piv));
+        let run=piv+L;
+        if((ang<=tm+.000001 || L<.00001) && run>=start && run<=hi){
+          fan=1.;edgeK=1.-smoothstep(0.,.036,min(run-start,hi-run));
+        }
+      } else if(turns<.5 || tm==0. || hi<=piv){
+        // Stroke width represents the snapped centreline, not turn tolerance.
+        if(straight || (fixed && B<.028 && abs(along-hi)<.02)){
+          fan=1.;edgeK=.6+.4*(1.-smoothstep(0.,.045,min(abs(along-lo),abs(hi-along))));
+        }
+      } else {
+        if(B>=.004){
+          let tl=max(atan2(B,along-piv),2.*atan((lo-along)/B));
+          let th=min(tm,2.*atan((hi-along)/B));
+          if(tl<=th+.000001){fan=1.;edgeK=1.-smoothstep(0.,.05,th-tl);}
+        } else if(straight){fan=1.;}
+
+      }
+      let slow23=marks[206];
+      if(fan>0. && (slow23.w>0. || slow23.z>0.)){
+        var bend=s; var end23=p; var cap23=hi-slow23.x;
+        if(mt.z<.5 && turns>1.5){bend=q;}
+        else if(mt.z<.5 && B>=.004 && turns>.5 && hi>piv){
+          let angle23=max(atan2(B,along-piv),2.*atan((lo-along)/B));
+          bend=s+f*clamp(along-B*cos(angle23)/max(.000001,sin(angle23)),0.,hi);
+        }else if(mt.z<.5){end23=s+f*clamp(along,lo,hi);}
+        if(mt.z>.5 && mt.z<1.5 && turns>.5){let sun23=dot(d/max(dist,.0001),sun.xy);let speed23=marks[62];cap23=select(select(speed23.z,speed23.y,sun23< -.707108),speed23.x,sun23>.707108)-slow23.x;}
+        let run23=distance(s,bend)+distance(bend,end23);
+        if(run23>=cap23-.035){
+          var hit23=slow23.w>0.;
+          for(var j23=0;j23<i32(slow23.z);j23++){
+            let bm23=marks[207+j23].xy;let a23=bend-s;let b23=end23-bend;
+            let near23=s+a23*clamp(dot(bm23-s,a23)/max(.0000001,dot(a23,a23)),0.,1.);
+            let next23=bend+b23*clamp(dot(bm23-bend,b23)/max(.0000001,dot(b23,b23)),0.,1.);
+            if(min(distance(bm23,near23),distance(bm23,next23))<slow23.y){hit23=true;break;}
+          }
+          if(hit23){if(run23>cap23+.0001){fan=0.;edgeK=0.;}else{edgeK=max(edgeK,1.-smoothstep(0.,.035,cap23-run23));}}
+        }
+      }
+      let boundsMove=marks[64]; let chainMove=marks[65];
+      if(fan>0. && boundsMove.y>boundsMove.x){
+        var goal=p;
+        if(turns<.5 && mt.z<3.5){goal=s+f*clamp(along,lo,hi);}
+        var connected=chainMove.y==0.;
+        for(var m=0;m<i32(chainMove.y);m++){
+          if(distance(goal,marks[66+m].xy)<=chainMove.x){connected=true;break;}
+        }
+        if(!connected || goal.x<=boundsMove.x+boundsMove.w || goal.x>=boundsMove.y-boundsMove.w || abs(goal.y)>=boundsMove.z-boundsMove.w){fan=0.;edgeK=0.;}
+      }
       let yellow = vec3f(1., .78, .12);
       col += yellow * fan * (.07 + .05 * sin(t * 3. - (piv + L) * 6.));
       col += yellow * .5 * edgeK;
@@ -173,16 +272,12 @@ fn fragment(c: VertexOutput) -> vec4f {
         col += yellow * .7 * fan * smoothstep(.025, 0., abs(piv + L - hi));
         col += yellow * .35 * fan * smoothstep(.02, 0., abs(piv + L - lo));
       }
-      col += yellow * .25 * smoothstep(.012, 0., abs(side)) * step(0., along) * step(along, piv) * step(.5, fract(along * 10.));
+      // No dashed lead-in: it looked like legal stops before minimum movement.
     } else {
       let rg = marks[2]; let a = arcOf(atan2(side, along)); var reach = rg.x;
       if (a == 1) { reach = rg.y; } if (a == 2) { reach = rg.z; } if (a == 3) { reach = rg.w; }
-      if (reach > 0. && dist < reach + .025) {
-        let tone = select(vec3f(1., .45, .08), vec3f(1., .78, .12), a == 0);
-        col += tone * (.06 + .5 * smoothstep(.025, 0., abs(dist - reach)));
-      }
-      let rel = atan2(side, along); let ae = min(abs(abs(rel) - .7854), abs(abs(rel) - 2.3562));
-      col += vec3f(.5, .3, .1) * smoothstep(.006, 0., ae * dist) * step(dist, 4.5) * step(R, dist);
+      let tone = select(vec3f(1., .45, .08), vec3f(1., .78, .12), a == 0);
+      col+=rangeInk(dist,atan2(side,along),reach,194,tone);
     }
   }
   let hv = marks[3];
@@ -190,9 +285,10 @@ fn fragment(c: VertexOutput) -> vec4f {
     let d = length(p - hv.xy); let ok = hv.z > .5;
     col += select(vec3f(1., .12, .1), vec3f(1., .85, .25), ok) * ring(d, R, .02);
   }
-  // deployment zones (tmarks rows 48..59): a rect and its team; a division already filled is dimmer
-  for (var i = 48; i < 60; i += 2) {
-    let zr = tmarks[i]; let zi = tmarks[i + 1]; if (zi.y < .5) { continue; }
+  // deployment zones (tmarks rows 48..59 and 88..107): a rect and its team; a division already filled is dimmer
+  for (var j23 = 0; j23 < 16; j23++) {
+    let i=select(48,76,j23>=6)+2*j23;
+    let zr = tmarks[i]; let zi = tmarks[i + 1]; if (zi.y < .5) { break; }
     if (p.x > zr.x && p.x < zr.z && p.y > zr.y && p.y < zr.w) {
       let tz = select(vec3f(1., .55, .1), vec3f(.7, .15, .85), zi.x > .5);
       let arc1354 = zi.w > 5.;
@@ -229,27 +325,14 @@ fn fragment(c: VertexOutput) -> vec4f {
   }
   let ice=vec3f(.07,.82,1.);let ac=marks[5];
   if(ac.w>0.){
-    let d=p-ac.xy;let r=length(d);let angle=atan2(dot(d,vec2f(cos(ac.z),-sin(ac.z))),dot(d,vec2f(-sin(ac.z),-cos(ac.z))));
-    let reach=marks[6][arcOf(angle)];
-    if(reach>0. && r<=reach+.02){col+=ice*(.1+.85*ring(r,reach,.027)+.75*smoothstep(.056,0.,abs(cos(2.*angle))*r));}
-    // This compass is attached to the planned prow, even for equal range on all bearings.
-    if(ac.w>1.5){
-      let along=dot(d,vec2f(-sin(ac.z),-cos(ac.z)));
-      let side=abs(dot(d,vec2f(cos(ac.z),-sin(ac.z))));
-      let stem=length(vec2f(side,along-clamp(along,0.,.7)));
-      let arrow=abs(along+.98*side-.73);
-      col+=vec3f(.31,.96,1.)*(.78*ring(r,.29,.035)+1.4*smoothstep(.041,.012,stem)+1.5*smoothstep(.054,.015,arrow)*smoothstep(.21,.16,side));
-    }
+    let d=p-ac.xy;
+    col+=sectorInk(d,ac.z,marks[6],ac.w>1.5);
   }
   // Cyan hull plan, by its own fore/aft axis. The pointer still hits only live pieces.
   let course585=marks[55];
   if(course585.w == -585.){
     let f=vec2f(-sin(course585.z),-cos(course585.z));let v=p-course585.xy;
-    let h=dot(v,f);let x=abs(dot(v,vec2f(-f.y,f.x)));
-    let len=clamp(R*2.25,.29,.56);let u=h/len;
-    let beam=len*max(.05,min(.35,min(.26+(u+.6)*.3,(1.-u)*.91)));
-    let sd=max(x-beam,abs(h)-len);
-    col+=ice*(.26*(1.-smoothstep(.0,.014,sd))+.95*(1.-smoothstep(.004,.027,abs(sd)))+.5*ring(length(v),R,.019));
+    col+=courseInk(v,f,R);
   }
   let pk227=marks[50];let dv227=pk227.zw-pk227.xy;
   if(marks[51].w == -227. && dot(dv227,dv227)>.00001 && (ac.w>0. || mode==2.)){
@@ -264,7 +347,9 @@ fn fragment(c: VertexOutput) -> vec4f {
     let vec=p-g.xy;let dir=vec2f(-sin(g.z),-cos(g.z));
     let stroke=length(vec-dir*clamp(dot(vec,dir),0.,len));
     col+=select(ice,vec3f(1.,.62,.09),activeLeg)*(.93*smoothstep(.036,.009,stroke)+ring(length(vec-dir*len),.117,.029));
-  }else if(g.w>0.){let v=p-g.xy;let f=vec2f(-sin(g.z),-cos(g.z));let h=dot(v,f);col+=ice*(ring(length(v),g.w,.035)+.72*smoothstep(.09,0.,length(v-f*h)+abs(h-.05)*.28));}}
+  }else if(g.w>0.){let v=p-g.xy;let f=vec2f(-sin(g.z),-cos(g.z));let h=dot(v,f);let across=length(v-f*h);
+    col+=ice*(ring(length(v),g.w,.035)+.72*smoothstep(.09,0.,across+abs(h-.05)*.28));
+    if(ac.w>1.5&&mode==0.){col+=ice*1.3*smoothstep(.046,.013,abs(h+across-.44))*smoothstep(.15,.10,across);}}}
   return vec4f(col, 1.);
 }
 `;

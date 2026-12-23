@@ -336,6 +336,20 @@ const chance={
  }
 }
 
+// Tactica Voidis p82 reverses the ordinary trap roles.
+const flagshipTrap={
+ entry:'trap',soloDeployment:true,flagshipTrap:true,
+ place(g,def,placeUnit){
+  const force=g.units.filter(u=>u.team!==def&&!u.orbit507)
+  const lead=force.find(u=>u.ships.some(s=>s.cmd))||force.find(u=>!u.escort)||force[0]
+  if(!lead)return
+  for(const u of force)if(u!==lead)u.reserve=u.relief=true
+  const ships=lead.ships.slice().sort((a,b)=>Number(!!b.cmd)-Number(!!a.cmd))
+  const gap=2*Math.max(...ships.map(s=>s.base))+.02
+  placeUnit(lead,{yaw:-Math.PI/2,div:0,spots:ships.map((s,i)=>({s,x:0,z:Math.ceil(i/2)*gap*(i%2?1:-1)}))})
+ },
+ trapBonus:g=>g.units.reduce((sum,u)=>sum+(u.relief&&!u.reserve&&u.placed?u.pts/4:0),0)
+}
 const bait={
  entry:'trap',
  soloDeployment:true,
@@ -426,9 +440,9 @@ const mach={planetKillerDuel:true,presetBrief:true,attackLabel:'CHAOS',startLabe
 const engage={formationChoice:true}
 const iyanden={
  tactics:{aim:'planetAssault'},webway:true,defenderList:list=>list==='craftworld'}
-const alien135={
+const alien135={gap:10,clearCentre:true,
  entry:'wing',standardSetup:true,alliedWing:true}
-const surprise136={
+const surprise136={defenderPlacesGuards:true,
  entry:'alert',standardSetup:true,ambushed:true,listDefault:true}
 const reserveLimit=500,minePrice=5
 const parol132={
@@ -468,6 +482,39 @@ const parol132={
  }
 }
 const conquest={tactics:{aim:'conquest'}}
-export const SCEN_HOOKS={conquest,fleet,mach,engage,iyanden,alien135,surprise136,parol132,bait,raid,docks,pelu,assault,hidden,gauntlet,clash,chance,purge,strike,navigate,escalation,blockade,daemon131,convoy,breaker:lineScenario,rescue,ambush,rear,spaceport,storm,domination}
+export const RANGE_SCENARIO='fan80102'
+/* Fan sheets whose rules the engine asks about by name, never by number. */
+const sheetFlags={
+ fan10201:{damageOnly:true,noPlanetSupport:true},
+ fan10206:{damageOnly:true,noPlanetSupport:true},
+ fan10131:{oppositeStrips:true},
+ fan10231:{choosesFleetEdge:true},
+ fan10246:{freeEdgeEntry:true},
+ fan70206:{strictReload:true},
+ fan70126:{rolledThird:true},
+ fan30002:{beaconFromRight:true,hiddenAttack:true},
+ fan30003:{beaconFoeSecond:true},
+ fan50026:{prey:true},
+ fan50036:{ring:true,hubScored:true},
+ fan50116:{ring:true,stationHub:true},
+ fan60106:{attackerFarEdge:true},
+ fan70106:{prey:true,escortsOnly:true},
+ fan70116:{beaconFoeSecond:true,beaconOpenEntry:true},
+ fan90016:{relicHunt:true},
+ fan90066:{beaconFoeSecond:true}
+}
+export const SCEN_HOOKS={...sheetFlags,fan40202:{allowed:faction=>faction!=='tyranids',defenceHint:'Convoy and leaders · rearguard on turn two'},fan30006:{stations,rolledThird:true,
+  // Voidis p80: first edge crossed, not the end of the plotted move.
+  runnerExit(p,w,h){
+   const path=p.pts||[]
+   for(let i=1;i<path.length;i++){
+    const [x,z]=path[i-1],[a,b]=path[i]
+    if(b< -h&&z>=-h)return Math.abs(x+(a-x)*(-h-z)/(b-z))<=w
+    if(Math.abs(a)>w||b>h)return false
+   }
+   return !path.length&&p.z< -h&&Math.abs(p.x)<=w
+  }
+ },fan20201:flagshipTrap,conquest,fleet,mach,engage,iyanden,alien135,surprise136,parol132,bait,raid,docks,pelu,assault,hidden,gauntlet,clash,chance,purge,strike,navigate,escalation,blockade,daemon131,convoy,breaker:lineScenario,rescue,ambush,rear,spaceport,storm,domination}
 const empty={}
 export const scenarioRules=g=>SCEN_HOOKS[g?.scen]??empty
+export const sheetsWith=flag=>Object.keys(SCEN_HOOKS).filter(k=>SCEN_HOOKS[k][flag])

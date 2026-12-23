@@ -1,0 +1,418 @@
+BATTLEFLEET / HARD MOVEMENT SEARCH ADDED TO 400k TUNED
+Same weak seat vs Normal. 1,240 matched pairs: 623 archived and 617 fresh. Includes 20 Docks controls.
+
+1220 comparable pairs outside Docks. W/D/L off 275/42/903, on 391/41/788. 20 Docks controls. 140 attempts excluded before replacement.
+14 sides with a searched move changed and a strict majority. 21 more improved without clearing half.
+Holm 5% paired screens among the 61 eligible sides: none. Exploratory only: the sample was chosen by the off results.
+
+Frozen epoch 210, same fixture and seat replayed both ways; real opponent Normal. Hard search settings: 8 candidates maximum, 4 initial simulations, top 3, one standard error, objective weight 1. Uses Sharp on both sides inside forecasts. Docks excluded as in game. Counts include eligible games with no actual search. W/D/L, outright wins. Search and switch counts are battles with at least one such event, not moves. Gained/lost count changes between wins and non-wins. Two-sided exact paired test on discordant wins. Intervals are descriptive 95% Wilson win-rate intervals, not simultaneous bounds. The same initial seed does not ensure aligned dice after actions differ. The test checks outcomes, not which hypothesis is true. Revalidate on new seeds. No conclusion about the printed mission if it differs from the simulation.
+
+A barely positive result or a null is not proof of a capability gap. Check opportunity, switch, objective availability and matchup first. A majority is a lead for replication, not a confirmed fix.
+
+Over 50%, search switched   /   14
+33    TUNED DEFENDER — The Engagement at Norduun [fan40116]
+   Off 10/0/10 → on 14/0/6   |   50.0% → 70.0%   |   on interval 48–85%
+   +7 wins gained / −3 lost   |   paired p=0.3438   |   searched 19/20, switched 19/20, excluded 0
+35    TUNED ATTACKER — B5 Capture the Research Platform [fan70016]
+   Off 6/7/7 → on 11/3/6   |   30.0% → 55.0%   |   on interval 34–74%
+   +6 wins gained / −1 lost   |   paired p=0.1250   |   searched 16/20, switched 16/20, excluded 0
+36    TUNED ATTACKER — B1 Sink the Bismark [fan90105]
+   Off 8/2/10 → on 12/2/6   |   40.0% → 60.0%   |   on interval 39–78%
+   +6 wins gained / −2 lost   |   paired p=0.2891   |   searched 18/20, switched 18/20, excluded 0
+37    TUNED ATTACKER — Boarding Party (BFG half) [fan90411]
+   Off 5/0/15 → on 11/0/9   |   25.0% → 55.0%   |   on interval 34–74%
+   +6 wins gained / −0 lost   |   paired p=0.0312   |   searched 17/20, switched 17/20, excluded 0
+41    TUNED DEFENDER — C1 Protect the Salvage [fan10021]
+   Off 8/6/6 → on 11/5/4   |   40.0% → 55.0%   |   on interval 34–74%
+   +4 wins gained / −1 lost   |   paired p=0.3750   |   searched 20/20, switched 20/20, excluded 0
+43    TUNED ATTACKER — A2 The Road to Hell [fan10141]
+   Off 8/3/9 → on 15/0/5   |   40.0% → 75.0%   |   on interval 53–89%
+   +7 wins gained / −0 lost   |   paired p=0.0156   |   searched 17/20, switched 17/20, excluded 0
+46    TUNED DEFENDER — Surprise at Lachlon II [fan20101]
+   Off 7/0/13 → on 11/0/9   |   35.0% → 55.0%   |   on interval 34–74%
+   +6 wins gained / −2 lost   |   paired p=0.2891   |   searched 18/20, switched 18/20, excluded 0
+50    TUNED DEFENDER — Execution Hour [fan40126]
+   Off 9/0/11 → on 17/0/3   |   45.0% → 85.0%   |   on interval 64–95%
+   +9 wins gained / −1 lost   |   paired p=0.0215   |   searched 20/20, switched 20/20, excluded 0
+51    TUNED DEFENDER — Commerce Raiders [fan40202]
+   Off 7/0/13 → on 13/0/7   |   35.0% → 65.0%   |   on interval 43–82%
+   +6 wins gained / −0 lost   |   paired p=0.0312   |   searched 17/20, switched 17/20, excluded 0
+53    TUNED ATTACKER — The Master Node (Solblades, scenario one) [fan60003]
+   Off 6/0/14 → on 12/0/8   |   30.0% → 60.0%   |   on interval 39–78%
+   +6 wins gained / −0 lost   |   paired p=0.0312   |   searched 19/20, switched 9/20, excluded 0
+55    TUNED ATTACKER — Line of Gehenna [fan60501]
+   Off 12/0/8 → on 15/0/5   |   60.0% → 75.0%   |   on interval 53–89%
+   +3 wins gained / −0 lost   |   paired p=0.2500   |   searched 19/20, switched 19/20, excluded 0
+57    TUNED ATTACKER — The Asteroids (Eldar Haven, scenario one) [fan70136]
+   Off 8/0/12 → on 16/0/4   |   40.0% → 80.0%   |   on interval 58–92%
+   +8 wins gained / −0 lost   |   paired p=0.0078   |   searched 18/20, switched 18/20, excluded 0
+60    TUNED DEFENDER — Pirate Hulks (Scenario 2, untitled in the text) [fan90157]
+   Off 5/0/15 → on 11/0/9   |   25.0% → 55.0%   |   on interval 34–74%
+   +7 wins gained / −1 lost   |   paired p=0.0703   |   searched 19/20, switched 19/20, excluded 0
+61    TUNED ATTACKER — The Shattered Gate [fan90165]
+   Off 10/0/10 → on 14/0/6   |   50.0% → 70.0%   |   on interval 48–85%
+   +5 wins gained / −1 lost   |   paired p=0.2188   |   searched 19/20, switched 18/20, excluded 0
+
+Improved but not over 50%   /   21
+06    TUNED DEFENDER — The Gauntlet [fan40002]
+   Off 2/0/18 → on 4/0/16   |   10.0% → 20.0%   |   on interval 8–42%
+   +4 wins gained / −2 lost   |   paired p=0.6875   |   searched 20/20, switched 15/20, excluded 0
+07    TUNED ATTACKER — Ahbtospar's Folly (Solblades, scenario five) [fan60002]
+   Off 2/0/18 → on 3/0/17   |   10.0% → 15.0%   |   on interval 5–36%
+   +2 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 15/20, excluded 0
+19    TUNED DEFENDER — The Longest Travel [fan30003]
+   Off 2/0/18 → on 4/0/16   |   10.0% → 20.0%   |   on interval 8–42%
+   +3 wins gained / −1 lost   |   paired p=0.6250   |   searched 19/20, switched 18/20, excluded 0
+21    TUNED DEFENDER — Privateer Scenario I: The Wolf Packs [fan40007]
+   Off 1/0/19 → on 2/0/18   |   5.0% → 10.0%   |   on interval 3–30%
+   +2 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 17/20, excluded 0
+23    TUNED DEFENDER — Down the Slot, pt. 2: Through the Wrecking Yard! [fan90061]
+   Off 2/0/18 → on 7/0/13   |   10.0% → 35.0%   |   on interval 18–57%
+   +6 wins gained / −1 lost   |   paired p=0.1250   |   searched 20/20, switched 17/20, excluded 0
+24    TUNED ATTACKER — Antioc 4: Carrier Clash [fan70211]
+   Off 3/0/17 → on 8/0/12   |   15.0% → 40.0%   |   on interval 22–61%
+   +6 wins gained / −1 lost   |   paired p=0.1250   |   searched 20/20, switched 20/20, excluded 0
+25    TUNED DEFENDER — Battle 1: Reconnaissance Run of Antioc (Elaysion) [fan70506]
+   Off 3/0/17 → on 9/0/11   |   15.0% → 45.0%   |   on interval 26–66%
+   +6 wins gained / −0 lost   |   paired p=0.0312   |   searched 20/20, switched 19/20, excluded 0
+27    TUNED DEFENDER — Alien Intervention [alien135]
+   Off 8/0/12 → on 9/0/11   |   40.0% → 45.0%   |   on interval 26–66%
+   +5 wins gained / −4 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+31    TUNED DEFENDER — Raid First Scenario: Ork raiders vs Imperial convoy [fan40003]
+   Off 4/0/16 → on 5/0/15   |   20.0% → 25.0%   |   on interval 11–47%
+   +4 wins gained / −3 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+32    TUNED ATTACKER — Convoy [fan40006]
+   Off 4/0/16 → on 5/0/15   |   20.0% → 25.0%   |   on interval 11–47%
+   +3 wins gained / −2 lost   |   paired p=1.0000   |   searched 19/20, switched 16/20, excluded 0
+38    TUNED ATTACKER — Planetary Assault [assault]
+   Off 7/0/13 → on 9/0/11   |   35.0% → 45.0%   |   on interval 26–66%
+   +3 wins gained / −1 lost   |   paired p=0.6250   |   searched 15/20, switched 15/20, excluded 0
+39    TUNED DEFENDER — Parol’s Bait [parol132]
+   Off 7/0/13 → on 10/0/10   |   35.0% → 50.0%   |   on interval 30–70%
+   +5 wins gained / −2 lost   |   paired p=0.4531   |   searched 20/20, switched 20/20, excluded 0
+40    TUNED ATTACKER — Space Assault [spaceport]
+   Off 7/0/13 → on 9/0/11   |   35.0% → 45.0%   |   on interval 26–66%
+   +4 wins gained / −2 lost   |   paired p=0.6875   |   searched 17/20, switched 17/20, excluded 0
+42    TUNED DEFENDER — Death and Glory! [fan10069]
+   Off 5/0/15 → on 9/0/11   |   25.0% → 45.0%   |   on interval 26–66%
+   +7 wins gained / −3 lost   |   paired p=0.3438   |   searched 20/20, switched 20/20, excluded 0
+44    TUNED ATTACKER — Deadline (BFG half) [fan10416]
+   Off 7/0/13 → on 8/0/12   |   35.0% → 40.0%   |   on interval 22–61%
+   +2 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+45    TUNED DEFENDER — Starblade II: Veil of Sorrow [fan10511]
+   Off 7/0/13 → on 9/0/11   |   35.0% → 45.0%   |   on interval 26–66%
+   +9 wins gained / −7 lost   |   paired p=0.8036   |   searched 20/20, switched 20/20, excluded 0
+52    TUNED DEFENDER — Defensive Ring [fan50116]
+   Off 5/0/15 → on 9/0/11   |   25.0% → 45.0%   |   on interval 26–66%
+   +4 wins gained / −0 lost   |   paired p=0.1250   |   searched 18/20, switched 17/20, excluded 0
+54    TUNED ATTACKER — Scenarios Involving Space Marines (five variant ideas) [fan60216]
+   Off 5/0/15 → on 9/0/11   |   25.0% → 45.0%   |   on interval 26–66%
+   +5 wins gained / −1 lost   |   paired p=0.2188   |   searched 20/20, switched 20/20, excluded 0
+56    TUNED DEFENDER — Hunter, Prey [fan70106]
+   Off 7/0/13 → on 10/0/10   |   35.0% → 50.0%   |   on interval 30–70%
+   +3 wins gained / −0 lost   |   paired p=0.2500   |   searched 18/20, switched 18/20, excluded 0
+59    TUNED DEFENDER — Starblade VI: Unravelling Visions [fan90104]
+   Off 7/0/13 → on 9/0/11   |   35.0% → 45.0%   |   on interval 26–66%
+   +5 wins gained / −3 lost   |   paired p=0.7266   |   searched 20/20, switched 18/20, excluded 0
+62    TUNED ATTACKER — Corribra: Mission I, First Blood [fan30506]
+   Off 6/0/14 → on 8/0/12   |   30.0% → 40.0%   |   on interval 22–61%
+   +2 wins gained / −0 lost   |   paired p=0.5000   |   searched 18/20, switched 15/20, excluded 0
+
+Flat or worse with switches   /   24
+01    TUNED DEFENDER — Navigate The Storm [navigate]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 19/20, switched 19/20, excluded 0
+03    TUNED ATTACKER — Line Breaker [breaker]
+   Off 2/0/18 → on 1/0/19   |   10.0% → 5.0%   |   on interval 1–24%
+   +1 wins gained / −2 lost   |   paired p=1.0000   |   searched 19/20, switched 19/20, excluded 0
+04    TUNED DEFENDER — Let them burn! (Solblades, scenario two) [fan30201]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 20/20, switched 13/20, excluded 0
+05    TUNED ATTACKER — Cadian Line [fan30202]
+   Off 1/0/19 → on 1/0/19   |   5.0% → 5.0%   |   on interval 1–24%
+   +1 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+08    TUNED DEFENDER — Battle 3: Laurentix [fan60202]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+09    TUNED DEFENDER — Do not falter! (Solblades, scenario six) [fan60203]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+10    TUNED ATTACKER — Diversions [fan90004]
+   Off 0/0/20 → on 0/1/19   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 20/20, switched 18/20, excluded 0
+11    TUNED ATTACKER — Kill the Hive (Solblades, scenario three) [fan90026]
+   Off 1/0/19 → on 1/2/17   |   5.0% → 5.0%   |   on interval 1–24%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 17/20, switched 13/20, excluded 0
+14    TUNED ATTACKER — Asteroids? (Solblades, scenario four) [fan90145]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 20/20, switched 19/20, excluded 0
+15    TUNED DEFENDER — Pelucidar [pelu]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+16    TUNED DEFENDER — Battle 1: The Crown Belt [fan80111]
+   Off 1/0/19 → on 1/0/19   |   5.0% → 5.0%   |   on interval 1–24%
+   +1 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 13/20, excluded 0
+17    TUNED ATTACKER — Craftworld Assault [iyanden]
+   Off 2/0/18 → on 1/0/19   |   10.0% → 5.0%   |   on interval 1–24%
+   +1 wins gained / −2 lost   |   paired p=1.0000   |   searched 19/20, switched 19/20, excluded 0
+18    TUNED ATTACKER — Warp Storm [storm]
+   Off 8/0/12 → on 8/0/12   |   40.0% → 40.0%   |   on interval 22–61%
+   +2 wins gained / −2 lost   |   paired p=1.0000   |   searched 19/20, switched 19/20, excluded 0
+20    TUNED DEFENDER — Down the 'Slot' (First Scenario of the Black Star Express set) [fan40005]
+   Off 1/0/19 → on 0/0/20   |   5.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 19/20, excluded 0
+22    TUNED DEFENDER — Antioc 1: Reconnaissance Run [fan70501]
+   Off 2/0/18 → on 2/0/18   |   10.0% → 10.0%   |   on interval 3–30%
+   +1 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 17/20, excluded 0
+26    TUNED ATTACKER — Daemon Blockade [daemon131]
+   Off 4/0/16 → on 3/0/17   |   20.0% → 15.0%   |   on interval 5–36%
+   +1 wins gained / −2 lost   |   paired p=1.0000   |   searched 18/20, switched 18/20, excluded 0
+28    TUNED ATTACKER — Macharia’s End [mach]
+   Off 6/0/14 → on 6/0/14   |   30.0% → 30.0%   |   on interval 15–52%
+   +5 wins gained / −5 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+29    TUNED DEFENDER — Corribra: Mission III, Saving the Thebes [fan10241]
+   Off 3/6/11 → on 2/11/7   |   15.0% → 10.0%   |   on interval 3–30%
+   +2 wins gained / −3 lost   |   paired p=1.0000   |   searched 20/20, switched 19/20, excluded 0
+30    TUNED ATTACKER — Unknown Weapons [fan30026]
+   Off 4/4/12 → on 4/3/13   |   20.0% → 20.0%   |   on interval 8–42%
+   +3 wins gained / −3 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+34    TUNED DEFENDER — The Race Is On (Space Marine variant of Planetary Assault) [fan60016]
+   Off 5/0/15 → on 1/0/19   |   25.0% → 5.0%   |   on interval 1–24%
+   +0 wins gained / −4 lost   |   paired p=0.1250   |   searched 20/20, switched 15/20, excluded 0
+47    TUNED DEFENDER — The Bait [fan20201]
+   Off 7/0/13 → on 6/0/14   |   35.0% → 30.0%   |   on interval 15–52%
+   +1 wins gained / −2 lost   |   paired p=1.0000   |   searched 18/20, switched 18/20, excluded 0
+48    TUNED DEFENDER — Privateer Scenario II: Tau Space, Tau Trade [fan40008]
+   Off 5/0/15 → on 3/1/16   |   25.0% → 15.0%   |   on interval 5–36%
+   +0 wins gained / −2 lost   |   paired p=0.5000   |   searched 18/20, switched 18/20, excluded 0
+49    TUNED DEFENDER — Convoy Run Variants (with Eldar rules and variant convoy ships) [fan40111]
+   Off 9/0/11 → on 9/0/11   |   45.0% → 45.0%   |   on interval 26–66%
+   +1 wins gained / −1 lost   |   paired p=1.0000   |   searched 18/20, switched 14/20, excluded 0
+58    TUNED DEFENDER — Rath's Last Stand [fan80031]
+   Off 3/13/4 → on 3/12/5   |   15.0% → 15.0%   |   on interval 5–36%
+   +1 wins gained / −1 lost   |   paired p=1.0000   |   searched 20/20, switched 20/20, excluded 0
+
+Search ran but never switched   /   0
+
+No eligible choice searched   /   2
+12    TUNED ATTACKER — Starblade IX: Starblade [fan90121]
+   Off 1/1/18 → on 1/1/18   |   5.0% → 5.0%   |   on interval 1–24%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 0/20, switched 0/20, excluded 0
+13    TUNED ATTACKER — Starblade VIII: Tears in Motion [fan90125]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 0/20, switched 0/20, excluded 0
+
+Docks • search disabled in game   /   1
+02    TUNED ATTACKER — Destroy The Docks [docks]
+   Off 0/0/20 → on 0/0/20   |   0.0% → 0.0%   |   on interval 0–16%
+   +0 wins gained / −0 lost   |   paired p=1.0000   |   searched 0/20, switched 0/20, excluded 0
+
+No comparable results   /   0
+
+Quarantine
+None
+
+Fresh seeds alone • off → on W/D/L. Cases with 20 archived pairs have no fresh observations.
+All except Docks   n=609    170/20/419 → 211/23/375
+01   n=8    0/0/8 → 0/0/8
+02   n=8    0/0/8 → 0/0/8
+03   n=10    2/0/8 → 0/0/10
+04   n=10    0/0/10 → 0/0/10
+05   n=10    1/0/9 → 0/0/10
+06   n=10    2/0/8 → 2/0/8
+07   n=10    2/0/8 → 1/0/9
+08   n=10    0/0/10 → 0/0/10
+09   n=10    0/0/10 → 0/0/10
+10   n=10    0/0/10 → 0/0/10
+11   n=10    1/0/9 → 1/2/7
+12   n=10    1/1/8 → 1/1/8
+13   n=10    0/0/10 → 0/0/10
+14   n=10    0/0/10 → 0/0/10
+15   n=17    0/0/17 → 0/0/17
+17   n=10    1/0/9 → 1/0/9
+18   n=10    7/0/3 → 5/0/5
+19   n=10    1/0/9 → 3/0/7
+20   n=10    0/0/10 → 0/0/10
+21   n=10    0/0/10 → 2/0/8
+22   n=10    1/0/9 → 1/0/9
+23   n=10    1/0/9 → 3/0/7
+24   n=11    2/0/9 → 4/0/7
+26   n=10    2/0/8 → 2/0/8
+27   n=10    6/0/4 → 4/0/6
+28   n=10    4/0/6 → 2/0/8
+29   n=10    1/2/7 → 2/4/4
+30   n=10    2/0/8 → 0/3/7
+31   n=10    2/0/8 → 2/0/8
+32   n=10    2/0/8 → 3/0/7
+33   n=10    8/0/2 → 8/0/2
+34   n=10    3/0/7 → 0/0/10
+35   n=12    4/3/5 → 7/1/4
+36   n=10    6/0/4 → 6/1/3
+37   n=10    3/0/7 → 6/0/4
+38   n=10    4/0/6 → 3/0/7
+39   n=10    4/0/6 → 8/0/2
+40   n=10    4/0/6 → 6/0/4
+41   n=11    6/2/3 → 7/2/2
+42   n=10    2/0/8 → 5/0/5
+43   n=11    6/1/4 → 9/0/2
+44   n=10    4/0/6 → 4/0/6
+45   n=10    4/0/6 → 5/0/5
+46   n=10    4/0/6 → 6/0/4
+47   n=10    4/0/6 → 4/0/6
+48   n=10    2/0/8 → 2/0/8
+49   n=10    6/0/4 → 6/0/4
+50   n=10    6/0/4 → 10/0/0
+51   n=10    4/0/6 → 7/0/3
+52   n=10    2/0/8 → 3/0/7
+53   n=10    3/0/7 → 8/0/2
+54   n=10    2/0/8 → 5/0/5
+55   n=10    9/0/1 → 10/0/0
+56   n=10    4/0/6 → 6/0/4
+57   n=10    5/0/5 → 9/0/1
+58   n=17    3/11/3 → 3/9/5
+59   n=10    4/0/6 → 3/0/7
+60   n=10    2/0/8 → 5/0/5
+61   n=10    7/0/3 → 6/0/4
+62   n=12    4/0/8 → 5/0/7
+
+Excluded attempts before replacement (case, fixture, reason)
+35   independent400k-v1/137/1/explorator,explorator/0   error or cap
+41   independent400k-v1/33/1/greentide,greentide/0   error or cap
+58   independent400k-v1/150/1/renegades,incursion/0   error or cap
+58   independent400k-v1/150/2/greentide,gestating/0   error or cap
+58   independent400k-v1/150/3/wolf509,kororvesh/0   error or cap
+58   independent400k-v1/150/5/renegades,kabal5/0   error or cap
+58   independent400k-v1/150/6/bakka,crusade/0   error or cap
+35   independent400k-v1/137/8/expedition,greentide/0   error or cap
+58   independent400k-v1/150/8/kabal5,greentide/0   error or cap
+62   independent400k-v1/85/9/crusade,gestating/0   error or cap
+43   independent400k-v1/45/9/wolf509,explorator/0   error or cap
+58   independent400k-v1/150/9/wolf509,corsair/0   error or cap
+58   fresh-search400-v1/58/0/crusade13,hivefleet/0   error or cap
+09   fresh-search400-v1/09/1/expedition,kororvesh/0   error or cap
+58   fresh-search400-v1/58/1/corsair,renegades/0   error or cap
+09   fresh-search400-v1/09/2/greentide,greentide/0   error or cap
+58   fresh-search400-v1/58/2/merchantfleet,corsair/0   error or cap
+09   fresh-search400-v1/09/3/explorator,bakka/0   error or cap
+41   fresh-search400-v1/41/3/banisher,crusade/0   error or cap
+58   fresh-search400-v1/58/3/explorator,corsair/0   error or cap
+58   fresh-search400-v1/58/4/dynasty,kororvesh/0   error or cap
+09   fresh-search400-v1/09/5/kabal5,corsair/0   error or cap
+35   fresh-search400-v1/35/5/greentide,kabal5/0   error or cap
+58   fresh-search400-v1/58/5/vanguard4,expedition/0   error or cap
+58   fresh-search400-v1/58/6/expedition,merchantfleet/0   error or cap
+09   fresh-search400-v1/09/7/vanguard4,craftworld/0   error or cap
+41   fresh-search400-v1/41/7/greentide,greentide/0   error or cap
+42   fresh-search400-v1/42/7/incursion,banishergk/0   error or cap
+55   fresh-search400-v1/55/7/banishergk,greentide/0   error or cap
+58   fresh-search400-v1/58/7/hivefleet,banisher/0   error or cap
+09   fresh-search400-v1/09/8/kabal5,kabal5/0   error or cap
+41   fresh-search400-v1/41/8/banishergk,gestating/0   error or cap
+58   fresh-search400-v1/58/8/armageddon,gestating/0   error or cap
+35   fresh-search400-v1/35/9/gestating,greentide/0   error or cap
+42   fresh-search400-v1/42/9/kororvesh,crusade/0   error or cap
+43   fresh-search400-v1/43/9/explorator,wolf509/0   error or cap
+58   fresh-search400-v1/58/9/bakka,crusade/0   error or cap
+62   fresh-search400-v1/62/10/vanguard4,kabal5/0   error or cap
+58   fresh-search400-v1/58/10/kabal5,incursion/0   error or cap
+58   fresh-search400-v1/58/11/gestating,merchantfleet/0   error or cap
+09   fresh-search400-v1/09/12/explorator,armageddon/0   error or cap
+58   fresh-search400-v1/58/12/kabal5,greentide/0   error or cap
+58   fresh-search400-v1/58/13/armageddon,craftworld/0   error or cap
+58   fresh-search400-v1/58/14/kabal5,craftworld/0   error or cap
+09   fresh-search400-v1/09/13/banishergk,kabal5/0   error or cap
+58   fresh-search400-v1/58/15/renegades,kabal5/0   error or cap
+09   fresh-search400-v1/09/14/kororvesh,explorator/0   error or cap
+58   fresh-search400-v1/58/16/bastion,armageddon/0   error or cap
+58   fresh-search400-v1/58/17/explorator,explorator/0   error or cap
+58   fresh-search400-v1/58/19/crusade,hivefleet/0   error or cap
+58   fresh-search400-v1/58/20/greentide,crusade/0   error or cap
+58   fresh-search400-v1/58/22/expedition,craftworld/0   error or cap
+58   fresh-search400-v1/58/23/expedition,kabal5/0   error or cap
+58   fresh-search400-v1/58/24/greentide,banisher/0   error or cap
+58   fresh-search400-v1/58/25/hivefleet,incursion/0   error or cap
+58   fresh-search400-v1/58/26/banisher,greentide/0   error or cap
+58   fresh-search400-v1/58/27/crusade,kororvesh/0   error or cap
+58   fresh-search400-v1/58/28/banisher,banisher/0   error or cap
+58   fresh-search400-v1/58/29/incursion,crusade/0   error or cap
+58   fresh-search400-v1/58/30/gestating,crusade/0   error or cap
+58   fresh-search400-v1/58/31/kororvesh,kororvesh/0   error or cap
+58   fresh-search400-v1/58/32/gothic,expedition/0   error or cap
+58   fresh-search400-v1/58/33/vanguard4,kororvesh/0   error or cap
+58   fresh-search400-v1/58/34/kabal5,greentide/0   error or cap
+58   fresh-search400-v1/58/35/greentide,bastion/0   error or cap
+58   fresh-search400-v1/58/36/expedition,greentide/0   error or cap
+58   fresh-search400-v1/58/37/harvest,armageddon/0   error or cap
+58   fresh-search400-v1/58/38/crusade,bastion/0   error or cap
+58   fresh-search400-v1/58/40/banisher,corsair/0   error or cap
+58   fresh-search400-v1/58/41/armageddon,gothic/0   error or cap
+58   fresh-search400-v1/58/42/kabal5,vanguard4/0   error or cap
+58   fresh-search400-v1/58/43/crusade13,crusade/0   error or cap
+58   fresh-search400-v1/58/44/greentide,gothic/0   error or cap
+58   fresh-search400-v1/58/46/renegades,expedition/0   error or cap
+58   fresh-search400-v1/58/47/corsair,crusade/0   error or cap
+58   fresh-search400-v1/58/48/wolf509,wolf509/0   error or cap
+58   fresh-search400-v1/58/50/greentide,banishergk/0   error or cap
+58   fresh-search400-v1/58/51/expedition,expedition/0   error or cap
+58   fresh-search400-v1/58/52/dynasty,wolf509/0   error or cap
+58   fresh-search400-v1/58/53/banishergk,explorator/0   error or cap
+58   fresh-search400-v1/58/54/vanguard4,corsair/0   error or cap
+58   fresh-search400-v1/58/55/crusade,bakka/0   error or cap
+58   fresh-search400-v1/58/56/merchantfleet,greentide/0   error or cap
+58   fresh-search400-v1/58/58/crusade,kabal5/0   error or cap
+58   fresh-search400-v1/58/59/vanguard4,hivefleet/0   error or cap
+58   fresh-search400-v1/58/61/hivefleet,vanguard4/0   error or cap
+58   fresh-search400-v1/58/63/greentide,expedition/0   error or cap
+58   fresh-search400-v1/58/65/expedition,wolf509/0   error or cap
+58   fresh-search400-v1/58/66/bastion,armageddon/0   error or cap
+58   fresh-search400-v1/58/67/expedition,banisher/0   error or cap
+58   fresh-search400-v1/58/69/corsair,vanguard4/0   error or cap
+58   fresh-search400-v1/58/71/armageddon,greentide/0   error or cap
+58   fresh-search400-v1/58/72/greentide,explorator/0   error or cap
+58   fresh-search400-v1/58/73/incursion,banishergk/0   error or cap
+58   fresh-search400-v1/58/74/wolf509,crusade/0   error or cap
+58   fresh-search400-v1/58/75/banisher,merchantfleet/0   error or cap
+58   fresh-search400-v1/58/76/greentide,banishergk/0   error or cap
+58   fresh-search400-v1/58/77/crusade13,explorator/0   error or cap
+58   fresh-search400-v1/58/78/craftworld,crusade/0   error or cap
+58   fresh-search400-v1/58/79/explorator,banisher/0   error or cap
+58   fresh-search400-v1/58/80/bakka,craftworld/0   error or cap
+58   fresh-search400-v1/58/82/gestating,crusade/0   error or cap
+58   fresh-search400-v1/58/83/craftworld,craftworld/0   error or cap
+58   fresh-search400-v1/58/84/crusade,kororvesh/0   error or cap
+58   fresh-search400-v1/58/85/banishergk,kabal5/0   error or cap
+58   fresh-search400-v1/58/86/kororvesh,corsair/0   error or cap
+58   fresh-search400-v1/58/87/greentide,greentide/0   error or cap
+58   fresh-search400-v1/58/88/dynasty,banisher/0   error or cap
+58   fresh-search400-v1/58/89/kabal5,corsair/0   error or cap
+58   fresh-search400-v1/58/90/explorator,corsair/0   error or cap
+58   fresh-search400-v1/58/91/craftworld,greentide/0   error or cap
+58   fresh-search400-v1/58/92/gothic,greentide/0   error or cap
+58   fresh-search400-v1/58/93/greentide,vanguard4/0   error or cap
+58   fresh-search400-v1/58/94/hivefleet,crusade/0   error or cap
+58   fresh-search400-v1/58/95/banishergk,vanguard4/0   error or cap
+58   fresh-search400-v1/58/96/crusade,crusade/0   error or cap
+58   fresh-search400-v1/58/97/merchantfleet,hivefleet/0   error or cap
+58   fresh-search400-v1/58/99/banishergk,renegades/0   error or cap
+58   fresh-search400-v2/58/0/wolf509,merchantfleet/0   error or cap
+58   fresh-search400-v2/58/1/greentide,bakka/0   error or cap
+58   fresh-search400-v2/58/2/vanguard4,greentide/0   error or cap
+58   fresh-search400-v2/58/3/crusade,craftworld/0   error or cap
+58   fresh-search400-v2/58/4/banishergk,explorator/0   error or cap
+58   fresh-search400-v2/58/5/merchantfleet,merchantfleet/0   error or cap
+58   fresh-search400-v2/58/6/kororvesh,crusade/0   error or cap
+58   fresh-search400-v2/58/7/hivefleet,crusade/0   error or cap
+58   fresh-search400-v2/58/8/vanguard4,kabal5/0   error or cap
+58   fresh-search400-v2/58/9/bakka,wolf509/0   error or cap
+58   fresh-search400-v2/58/10/expedition,expedition/0   error or cap
+58   fresh-search400-v2/58/11/corsair,incursion/0   error or cap
+58   fresh-search400-v2/58/12/bastion,greentide/0   error or cap
+58   fresh-search400-v2/58/13/banisher,kabal5/0   error or cap
+58   fresh-search400-v2/58/14/crusade,hivefleet/0   error or cap
+58   fresh-search400-v2/58/15/bakka,explorator/0   error or cap
+58   fresh-search400-v2/58/16/expedition,greentide/0   error or cap
+58   fresh-search400-v2/58/17/explorator,craftworld/0   error or cap
+58   fresh-search400-v2/58/18/banisher,expedition/0   error or cap
+58   fresh-search400-v2/58/19/vanguard4,expedition/0   error or cap
+58   fresh-search400-v2/58/20/explorator,banisher/0   error or cap
+58   fresh-search400-v2/58/21/gothic,hivefleet/0   error or cap

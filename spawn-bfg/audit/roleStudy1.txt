@@ -1,0 +1,233 @@
+@@ 01
+Learning limit: Tuned can rebalance danger and fire around a fixed exit pull. The pull does not allocate intact points or forecast the last live transport. Positive bench margins cannot identify which count98 branch decided these games.
+
+H1 / One waypoint funnels ships into danger
+Courses pay 95 per unit of distance from one point beyond the edge even though a whole half-edge qualifies. A rift blocking that approach could make the fleet risk a crossing unnecessarily.
+Game test: In matched replays replace only the point distance with distance to the admissible segment. Fewer rift losses and more qualifying exits support funneling; unchanged paths or losses elsewhere weaken it.
+Audit: Compare game.js 10538–10567 candidate scores and risk104 with storm98.js exit98 interpolated crossings.
+
+H2 / Cargo resolves before the screen
+Even with enough cargo safe, an intact capital still approaching contributes nothing when live cargo runs out. If neither side qualifies, lost versus saved decides, with equality hostile.
+Game test: Replay delaying only the last live transport one legal activation when a capital can cross. A newly completed quarter and reversed verdict support timing; no reachable intact value or an already decisive raid refutes it.
+Audit: Timestamp count98 done checks in game.js 12262 against saved, live, out and raid.
+
+H3 / Squadron losses erase evacuated value
+A ship can cross correctly yet cease to count toward fleet value when its squadron reaches half dead or lost. Preserving a vulnerable sibling may matter more than getting another damaged group out.
+Game test: On paired runs prioritize bracing only the squadron one casualty from disqualification. Retained credited points at similar cargo counts support this; no contested threshold or unchanged credit argues against it.
+Audit: Reconstruct count98 per unit, separating transport and escort dead counts from individual capital hurt checks.
+
+@@ 02
+Learning limit: Tuned can strengthen shipyard proximity and adjust damage valuation. The maximum over targets and shared intercept selection are not a joint assignment of attackers to seven installations and a reserve quota. Shared defeats leave setup difficulty open.
+
+H1 / The pincer duplicates work
+Two wings can prefer the same station because proximity takes the best individual reward, without subtracting another wing’s commitment. A remote inner platform could survive despite enough aggregate fire.
+Game test: Replay with only one wing’s movement target restricted to the farthest outstanding inner platform. More complete installation clears without losing reserve credit support duplication; unchanged survivors or reduced clears oppose it.
+Audit: Trace objectiveAI.js aims.shipyards, doomed50 and G.yard56 against pending damage and each wing’s reachable arcs.
+
+H2 / Relief arrives but the wrong ship attracts fire
+The intercept selector rewards one hull covering the outstanding bill, even if several softer targets could jointly pay it. Other reserves can receive a discount while that selection stands.
+Game test: In paired battles remove only the twelve-point single-hull completion bonus. More destroyed dockCost before turn eight with equivalent installation damage supports target fixation; unchanged selection or an even larger deficit weakens it.
+Audit: Inspect game.js 11702–11708 and yard953 against dock.report, excluding disengaged value.
+
+H3 / Too little reserve value becomes reachable
+Speed and prior failures affect reinforcement checks. Late arrivals may deny enough firing opportunities regardless of the attacker’s priorities; the denominator includes reserves before arrival.
+Game test: Pair each setup with only the first failed reserve arrival converted to success as a diagnostic. Earlier legal shots closing the reserve gap while installations still fall support scheduling pressure; ample early targets already present refute scarcity.
+Audit: Log docks.js need, reinforce and report by unit, including arrival, exposure, death and total cost.
+
+@@ 03
+Learning limit: Run weighting can compete with firing opportunities, but lineScenario.runner initially nominates every capital rather than reserving one. There is no printed turn deadline here. The missing event could be clearance, crossing or fleet survival, irrespective of margin.
+
+H1 / Too many capitals commit to escape
+Until somebody escapes, multiple capitals can earn forward progress together. They may pass the platform line with guns badly oriented for finishing the remaining satellites.
+Game test: Replay limiting only the run incentive to the fastest surviving capital. Earlier platform clearance with one successful exit supports premature collective departure; fewer exits without better clearance contradict it.
+Audit: Compare breaker.js runner with sharpObj, runPull and status58, noting headings when the first capital crosses.
+
+H2 / Clearance succeeds but no capital survives to exit
+A valuable broadside can justify keeping the last eligible runner exposed after escorts could handle cleanup. Escort survival cannot satisfy the non-escort check.
+Game test: In paired replays increase only incoming-danger cost for the last unescaped capital while no exit is banked. More surviving crossings after equivalent platform kills support attrition; intact capitals stranded with no route or incomplete clearance point elsewhere.
+Audit: Inspect sharpMove loss, sharpBold and lineScenario.crosses alongside status58 at each casualty.
+
+H3 / The automatic platform layout stretches firing coverage
+The defender’s candidate sites extend laterally along central rows. A concentrated attack may lack effective reach to both ends even if it breaks through the middle.
+Game test: Pair the same terrain and forces with only a legal compact platform arrangement replacing the automatic spread. A drop in time between first and last kills and more completed breaches supports geometry; similar untouched platforms despite proximity weaken it.
+Audit: Map lineSpots actually accepted by lineOK, barrier58 deaths and status58 required count.
+
+@@ 04
+Learning limit: Tuned can amplify solar escape progress, not change shockwave cadence or price each hull by its remaining safe activations. The frozen verdict uses a fixed 750; actual starting value and pulse history need recording.
+
+H1 / Generic escape rewards the wrong edge
+The general direction-three pull uses the nearest boundary, including the left edge where the swarm starts. Solar scoring instead favors right or lateral progress. The terms can fight before an actual exit is legal.
+Game test: Pair runs suppressing only the nearest-left-edge contribution to pull681. Greater early clearance from the front and saved value support conflict; identical rankings or deaths well ahead of the wave weaken it.
+Audit: Compare sharpObj, aim1044 and crossesExit for each candidate.
+
+H2 / The wave may advance twice per numbered turn
+From turn two surge1044 advances by 1.5 per distinct turnKey, which includes actor. If both starts trigger, slow ships may have fewer moves than a turn-based forecast suggests.
+Game test: In an isolated paired sensitivity replay allow one pulse per numbered turn only. Substantial additional saved value from previously swept ships supports cadence pressure; one observed pulse already or unchanged casualties refutes it.
+Audit: Match game.js 4879 calls to pulse1044, actor transitions and burnShip1044; verify intended timing independently.
+
+H3 / Guns remove the expensive survivors
+The opposing solar aim selects the living enemy furthest along x. A fast lead group could draw concentrated fire, losing the points needed even with safe wave clearance.
+Game test: Replay changing only the opponent’s pursuit target from foremost to nearest. More expensive hulls escaping with similar sweep losses supports concentrated interception; identical target choices or predominantly wave deaths oppose it.
+Audit: Join aim1044 target identity to damage causes and sheetOutcome savedValue, checking actual s.pts against escaped1044 totals.
+
+@@ 05
+Learning limit: Infiltration is both a base score and a positional aim. Tuned can shift progress versus concealment indirectly, but cannot choose the bench opening formation through those weights. result1071 counts surviving exits equally, not their price.
+
+H1 / Spread deployment trips a fleet-wide alarm
+The automated opening uses spread rather than a selectable flank. One exposed infiltrator can release patrols and enable standby arrivals against every other runner.
+Game test: Pair identical patrols with only the north-flank opening substituted. Later first detection followed by more hulls across supports formation exposure; same alarm timing or worse congestion despite stealth weakens it.
+Audit: Record begin1071, line1138 and position1071 placements, then reveal1071 initiator and first patrol1071 reserve test.
+
+H2 / A turn looks safer than its actual path
+Infiltrate estimates threat along a straight chord from start to destination. Detection checks individual movement segments. A dogleg past a patrol could reveal an apparently safe escort.
+Game test: Replay replacing only chord threat with the maximum over actual segments. Fewer unexpected reveals and higher escape counts support geometry error; matching clearances or alarms mostly during enemy movement oppose it.
+Audit: Compare objectiveAI.js infiltrate and patrolRisk to sweep1071 with order-dependent range1071 and the same coordinates.
+
+H3 / Orders sacrifice concealment for speed
+An order or brace extends detection radius by half a table unit. A dash may wake the defence before the extra travel pays off, even though unseen units already avoid ordinary shooting.
+Game test: On matched runs withhold only voluntary special orders on unseen infiltrators. Fewer detections in that extra band and more exits support this; slower losses without delayed detection argue against it.
+Audit: Trace dash1119, order assignment at game.js 7919, range1071 and the safe1071 shooting skip.
+
+@@ 06
+Learning limit: The fixed-table bench offers directional freight progress, not the separate screen aim used on other sheets. Tuned can adjust running and combat but no such weight explicitly identifies the decisive third transport. Positive margins are not delivery counts.
+
+H1 / The screen wins the wrong fight
+A fighting ship without freight need not follow the convoy’s direction. A damaging pursuit could uncover the third viable transport while opponents still have a firing lane.
+Game test: Replay adding only a movement preference for one escort to stay just ahead of the third projected finisher. Lower incoming damage there and three saved support screen separation; no change despite sustained cover weakens it.
+Audit: Check sheetTactics absence for 40002, escapeDirection and pull681 against ship-by-ship cargoReport credit.
+
+H2 / Withdrawals are not deliveries
+The ordinary convoy must leave by its assigned short edge. A transport that survives but disengages elsewhere counts lost, not as an aboard survivor under the optional scrolling variant.
+Game test: Pair runs vetoing only voluntary nonqualifying departures by freight when a legal on-table alternative exists. More third crossings support navigation loss; no such departures or subsequent destruction instead refutes it.
+Audit: Compare G.entry685, crossesExit and escaped flags to sheetGoals.js lostShip and cargoReport with G.run698 zero.
+
+H3 / The test convoy may lack staying power
+Automated selection starts with six transports and no heavy substitutions. The provisional one-for-one fit means the same numerical target might be much easier with even one tougher ship, independent of learning.
+Game test: In an isolated paired fixture substitute one heavy transport only. A third survivor completing the route despite lower speed supports durability pressure; delays or losses concentrated elsewhere weaken it.
+Audit: Verify chooseConvoySize and fitConvoyHolds output, actual hull profiles and deliveryGoals 196; do not infer source approval.
+
+@@ 07
+Learning limit: Solar movement can reward touching the planet but cannot tune the silent-running trigger or the once-per-turn Leadership calculation. A failed roll permits a retry; the losing verdict alone cannot distinguish no attempt from exhaustion after failures.
+
+H1 / Silent running spends the approach window
+At intermediate enemy distances the AI can drift straight ten centimetres and mark movement spent. Avoiding detection may cost the chance to steer around the corridor before guards close.
+Game test: Pair openings disabling only the first optional silent drift. Earlier eligible rim arrivals and more rolls support wasted tempo; faster destruction or unchanged contact timing favors concealment instead.
+Audit: Inspect drift1044 distance and rim gates, moved state and landing1044 exclusion of silent ships.
+
+H2 / The two ships arrive separately
+The positional bonus pays each arrival independently. Simultaneous eligible points can instead improve the modifier and use the highest current Leadership. A lone early ship may be destroyed before reinforcement.
+Game test: Replay changing only the trailing ship’s course to minimize arrival separation. More joint rolls in the upper band and successful landings support coordination; no modifier change or fewer attempts argues against it.
+Audit: Log fleet1044 actual fit, rim1044, shipPts and ldNow for every landing1044 participant.
+
+H3 / Conversion dice rather than approach quality
+Even a well-timed arrival fails if two dice exceed adjusted Leadership. Subsequent enemy action can remove the only eligible ship before another attempt, making a small sample sensitive to rolls.
+Game test: Branch matched pre-test states varying only the landing dice across their distribution. Frequent changed outcomes support conversion variance; absent tests or little verdict movement refute it.
+Audit: Check disengageTests timing, tried1044 reset by turn, success1044 and sheetOutcome landing against survivors after failure.
+
+@@ 08
+Learning limit: assaultValue returns zero for defenders. Tuned can learn combat preferences but cannot invert the attacker’s orbit bonus by scaling it. The frozen assaultResult arithmetic, not raw margin, decides; correspondence with the cited rulebook remains to verify.
+
+H1 / Interception happens one phase late
+Eligible low-orbit attackers automatically trade fighting for assault points. An easy kill after scoring may be less useful than blocking the same transport before descent, especially if it scores repeatedly.
+Game test: Pair runs adding only defender movement attraction to the highest-capacity imminent entrant. Fewer first entries and lower raw assault points support late interception; unchanged scoring despite earlier contact weakens it.
+Audit: Follow lowPhase transitions through assaults, capOf and gain1061, separating first from repeat awards.
+
+H2 / Low-orbit weapons underperform their forecast
+Non-ground lances require a separate four-plus solution in low orbit. If target evaluation credits their full effect, defenders could prefer unreliable shots over batteries against a ready scorer.
+Game test: Replay halving only predicted low-orbit non-ground lance contribution. More battery engagements and fewer repeat awards support forecast bias; already discounted forecasts or no relevant lance opportunities refute it.
+Audit: Compare sharpShip and sharpVolley predictions with lowGate rejection rolls and surviving attackers before assaults.
+
+H3 / Losing the last mobile defender changes settlement
+When attackers hold the field, eligible intact survivors add to assault total. Fixed defences alone cannot prevent this. Rounded VP adjustments may not offset the extra award even with a favorable margin.
+Game test: Pair runs increasing only survival priority for the last mobile defender. Similar raw landings but a removed bonus flipping the total below six supports this; zero bonus in baseline losses refutes it.
+Audit: Recompute assaultResult heldF, last and both 500-point roundings at siege1053 termination.
+
+@@ 09
+Learning limit: Tuned can increase the rim-contact reward but not schedule reinforcements or rewrite termination. The frozen landedValue draw begins at 800 and victory at 1500. Outright losses therefore suggest checking even the lower gate before interpreting positive margins.
+
+H1 / Killing the screen stops the landings
+The series stop can fire when no Solblade remains. Eliminating the opposition before enough swarm value touches the world may end a militarily favorable battle as a mission loss.
+Game test: Pair battles withholding only the lethal volley against the final opposing survivor while short of 800. Additional landings reversing the verdict support premature termination; endings by time or swarm destruction weaken it.
+Audit: Trace game.js 12231–12233 sol and swarm predicates against contact1044 timestamps and final landedValue.
+
+H2 / Reserve timing makes enough value unreachable
+Later waves depend on a four-plus arrival, improving after failure. Deploying at the distant edge leaves fewer movement phases within eight turns. Even perfect first-wave routing may not suffice.
+Game test: Replay converting only the first failed wave check to success. More reachable points and earlier threshold crossings support arrival pressure; ample reachable value already deployed or no failed checks refute it.
+Audit: Match callWave1044 and deployWave1044 to each unit’s reserve state, speed and minimum rim distance.
+
+H3 / Near misses do not count as contact
+Solar scoring rewards closing continuously but the large step requires reaching the rim. If sampled endpoints narrowly miss, ships may keep circling without recording landed value despite crossing near the planet.
+Game test: Add only a legal tangent-contact candidate per unlanded unit in paired replays. More credited points from previously near ships support sampling failure; available contact moves already rejected indicate valuation instead.
+Audit: Compare pathFor validity and aim1044 ranking to post-movement contact1044 and rim1044 tolerance.
+
+@@ 10
+Learning limit: Tuned can adjust approach and boarding appetite, but the movement term bundles closure with blast avoidance and sharpBoard compares material returns rather than capture probability. The frozen capture requires winning the action, not merely touching Metis.
+
+H1 / Explosions distort the chase
+Crowe’s aim charges 255 per crossing versus 75 per distance closed. It checks a straight chord while actual hazard resolution follows path segments. A safe bent approach may look prohibitively costly.
+Game test: Pair pursuits changing only predicted crossings to use the sailed segments. More safe legal contacts support excessive detours; matching crossings or unchanged contact frequency refute it.
+Audit: Compare aims.crowe and cross908 to hit908 paths after each shift908 repositioning.
+
+H2 / The boarding evaluator rejects the mission action
+Metis can be selected first by prizeBoard785 yet still face a comparison between expected boarding value and gun opportunity. Against a tougher cruiser that comparison could decline the only winning action.
+Game test: In paired contact states override only a negative sharpBoard decision for an otherwise eligible Crowe attacker. More declarations converting to captures support refusal; no eligible refusals or uniformly failed actions weaken it.
+Audit: Trace game.js 11848–11851, fired flags, sharpBoardOdds and declareBoard.
+
+H3 / A boarding attempt lacks numbers
+The frozen squadron has three one-hit craft against a six-hit cruiser. Even if the lead craft touches, losses or separation can leave insufficient combined strength to win outright. A tie does not set capture.
+Game test: Pair approaches changing only wingmen’s formation to maximize simultaneous eligible contact. Higher attacking totals and captures support numerical weakness; full groups already losing similarly refute separation.
+Audit: Check start908 crew flags, actual boarding group, numbers modifier and A greater than D at game.js 7687.
+
+@@ 11
+Learning limit: The Sharp-only shell1187 path can preempt weighted movement, and the Hive declaration bypasses ordinary sharpBoard valuation. Weights cannot directly choose to postpone that scripted attempt. A failed attempt alone can draw; outright losses require checking Solblade elimination.
+
+H1 / The direct approach exposes the only attacker
+Shell contact search returns the first valid touching path rather than comparing retaliation risk across the ring. A dangerous approach may sacrifice the strike cruiser before resolution.
+Game test: Pair runs changing only the ordering of valid touching paths to lowest forecast incoming damage first. More surviving boarders and attempts support approach exposure; no alternate paths or deaths before contact range contradict it.
+Audit: Inspect shell1187 pathFor samples, immediate return at game.js 10503 and fleet971 actual attackers.
+
+H2 / Boarding comes before shell weakening
+Successful hit-and-run raids add boarding modifiers. Immediate contact may spend the one attempt before an inbound strike can weaken the Hive, despite dedicated raid targeting.
+Game test: Replay delaying only the first declaration by one legal opportunity when a raid is inbound. Larger raid bonuses and more decisive boarding results support sequencing; no arriving raids or attacker death during delay weighs against it.
+Audit: Correlate raid1187, raidCrit48, raids971 modifier and sheetStop attempt971 in resolution order.
+
+H3 / Contact converts poorly even with preparation
+A boarding win short of a kill still needs the decisive critical. A failed exchange can eliminate the attacker; a surviving unsuccessful boarder instead can yield a draw. Contact frequency alone cannot explain outright losses.
+Game test: Branch identical boarding states varying only opposed boarding dice. Frequent switches from attacker elimination to breach support resolution variance; losses before any contest refute it.
+Audit: Inspect game.js 7679–7717, BOARD_CRIT thresholds, kill971 and breach971 against sheetOutcome hive.
+
+@@ 12
+Learning limit: Tuned can trade flagship proximity against exposure but the same aim applies to Akaeris and escorts. It does not encode the asymmetric cost of losing the attacker’s flag. The frozen verdict distinguishes both dead from an attacker merely absent.
+
+H1 / Akaeris closes before support can engage
+The flagship aim pays up to 70 toward Barha’desh, saturating within two units. It does not wait for the Hemlocks to acquire concurrent firing arcs. The essential ship may enter concentrated fire alone.
+Game test: In paired battles suspend only Akaeris’s proximity reward until one escort can fire on the flagship. More supported exchanges and flag survival support premature closure; unchanged exposure weakens it.
+Audit: Trace aims.flagship, sharpMove and bears at each first engagement.
+
+H2 / Fire goes to easier supporting ships
+Movement toward the correct enemy does not guarantee shooting it. Damage and threat valuation may prefer available escorts or cruisers while Barha’desh remains active, wasting a rare favorable angle.
+Game test: Pair runs breaking target choice in favor of the enemy flagship whenever legally available, leaving movement unchanged as policy. More flagship damage and clean wins support distraction; few legal shots or unchanged outcomes oppose it.
+Audit: Compare sharpValue and sharpVolley rankings with actual flag873 targets and pending losses.
+
+H3 / Fixed supporting strength overwhelms the duel
+The printed simulation setup places a Despoiler with two Murders and supporting escorts opposite a Void Dragon and two Hemlocks. Crossfire could dominate even sensible flagship tactics; a Normal win rules out simple impossibility.
+Game test: In a diagnostic pair delay only one Murder’s fire by one activation. Better Akaeris survival through first contact and reversed verdicts support support-fire pressure; unchanged losses to Barha’desh alone refute it.
+Audit: Verify fleet873, start873 and sheetStop flags against damage sources and simultaneous deaths.
+
+@@ 13
+Learning limit: Tuned can reweight attraction to materialised targets. The shared quarry selector, spectral transitions and exact four-death verdict are separate. A surviving off-table daemon need not be dead, and a favorable recorded margin cannot establish clearance.
+
+H1 / The whole fleet chases one wounded cruiser
+The daemon aim favors damaged targets 60 to 25. quarry956 also rewards missing hull and nearby allies, and yard953 multiplies the selected target’s appeal. This can leave no coverage elsewhere.
+Game test: Pair runs removing only the quarry multiplier in yard953. More distinct cruisers engaged before disappearance and more complete clears support excessive concentration; slower kills without better coverage oppose it.
+Audit: Compare hunt956 movement and quarry956 selections against shield state and pending damage.
+
+H2 / The next materialisation finds escorts misplaced
+The daemon aim skips spectral ships, although the capital’s base score can consider spectral threats. Escorts may follow visible targets away from a future firing opportunity while the flagship alone anticipates it.
+Game test: Pair encounters adding only escort positioning toward the nearest spectral threat, without permitting early fire. More legal shots immediately after materialisation support anticipation failure; unchanged exposure or fewer kills weakens it.
+Audit: Contrast game.js 10323 with aims.daemons, spectral66 changes and first legal bears checks.
+
+H3 / Losing the last anchor ends the hunt
+The daemon stop logic includes a stranded condition when off-table survivors lack a qualifying presence. If the last friendly non-escort is lost, surviving escorts may have no path to the remaining kills.
+Game test: Pair battles raising only flagship danger cost while an enemy is off-table. Continued translations and additional deaths after previously stranded endings support anchor loss; no stranded endings refute it.
+Audit: Reconstruct sheetStop daemons, including both teams’ qualifying ships, haunting66 returns and sheetOutcome’s exact dead count.

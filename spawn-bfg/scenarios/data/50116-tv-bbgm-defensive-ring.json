@@ -7,8 +7,9 @@
  "code": "50116",
  "title": "Defensive Ring (BBGM version)",
  "id": "tv-bbgm-defensive-ring",
- "approved": false,"verified":"2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
- "reviewOnly": true,
+ "approved": true,
+ "verified": "2026-12-17: both seats play to an end headless; source reconciled in earlier reviews; open readings kept as rulings (task 3 exceptions)",
+ "reviewOnly": false,
  "source": "Tactica Voidis, printed p.75 (PDF p.76), scenario 44",
  "sheet": 202,
  "text": "https://github.com/cpsdonnelly/BFG/blob/8fe350fb2496b675f8ec43d532c532bf5a071b8f/scenarios/fanzine/invasion_storm_tv/tv-bbgm-defensive-ring.md",
@@ -86,5 +87,11 @@
   "wholeFleetFromContact",
   "escortMinimum",
   "usualDefenceLimits"
- ]
+ ],
+ "publicCheck": {
+  "solo": true,
+  "checked": "2026-12-23",
+  "settled": 0,
+  "reading": "Ring rolls, marker entry and centre objective as printed. System cruisers are open to any fleet that may field Defence Monitors (owner). The Commander hull is a placeholder."
+ }
 }

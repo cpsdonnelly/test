@@ -1,0 +1,136 @@
+@@ 55
+Learning limit: First secure the right game. The printed test is a named Chaos Hulk entering low orbit. Sheet 164 has no assigned setup, tactics, goal or award in the frozen fan catalogue. Low orbit as the winning event appears in its missing-rules text. The recorded attacker factions vary. A faction label is not a hull manifest; this is strong reason to suspend conclusions about actual piloting of the hulk.
+
+H1 / The ship that must win never enters play
+A varied attacking list can fight a perfectly valid generic battle without containing the mandatory hull. In that case the probability of executing the printed win is exactly zero for that muster, regardless of risk or movement weights.
+Game test: Inventory every attacking hull and reserve before deployment. Compare with a source-verified hulk fixture at the same start line. Demand one identified, controllable objective hull with a legal orbit action; finding it in all original starts rebuts absence.
+Audit: Follow sharpbench.pair from requested list to actual muster and fan678 sheet 164. Check whether the roster description is enforced or only displayed. Distinguish a playable Space Hulk class from a wreck with the hulk flag.
+
+H2 / The hull succeeds but the verdict ignores it
+Even with the correct ship, an orbit transition cannot teach the policy anything specific if the game continues and settles on VP. A defeat with a negative margin would then measure combat, not a failed descent.
+Game test: In a source-valid diagnostic state put the hulk one legal step from low orbit while behind on VP. Compare entering to stopping outside. Require an immediate attacker win only on entry. Repeat ahead on points with the hulk destroyed. Opposite VP must not overturn the objective.
+Audit: Inspect sheetStop, sheetResult, finish and the earlier special-case returns for 164. Track whether the low flag is set before the end check. If these tests fail, do not treat the old sample as descent evidence.
+
+H3 / Once the rule works, the reachable approach is absent from the menu
+A minimum move and limited turn can make a good firing pass incompatible with next turn’s orbit entry. Sparse angles or distances may omit a legal aligning move. Raising goal weight cannot promote an option never generated.
+Game test: On the last viable approach compare the existing menu with a finer legal search at identical scores. Record whether ONLY the augmented set contains a path ending in legal descent. If that path already exists and loses the ranking, the problem is preference instead.
+Audit: Follow bestMoves through pathFor, moveRules and the hulk96 adjustment in move733. Compare proposed and executed bearings and the real low-orbit transition. Run only after H1 and H2 pass.
+@@ 56
+Learning limit: The raider’s disengagement bonus is a property of this mission, not a generic escape score. No dedicated tactic, setup, award or goal is attached to sheet 203 in the frozen catalogue. Check whether this is a VP proxy before evaluating the handling of hidden forces. Existing flee logic can value danger, not invent a new points schedule.
+
+H1 / The trainer sees the wrong price for leaving
+If ordinary VP is charged on a withdrawn raider, leaving can appear actively harmful instead of denying points and gaining 10%. A policy maximizing that simulated score could learn the reverse of the printed trade.
+Game test: Compare identical endings with a healthy 200-point raider present versus legally disengaged and no other changes. Demand +20 raider bonus and no hunter withdrawal credit. Independently put a hunter worth 180 into orbit and expect +180. Correct deltas disfavor a reward error.
+Audit: Reconcile vp, relicScore480, sheetPoints.awards[203], sheetTotal and the score passed to benchDone. Log escape, voluntary withdrawal and forced exit as different causes.
+
+H2 / Early exposure removes the raider’s ambush advantage
+Hidden counters and staged activation constrain how many ships the enemy can engage at once. If substitutes are exposed at deployment or every reserve activates immediately, the defender is fighting a different force concentration problem before any firing preference matters.
+Game test: Hold the muster constant, track visible targets and VP lost before first lawful reveal in a source-checked counter layout. Compare with original setup and one legal delayed reveal. Equal eligibility and comparable pre-contact losses weaken this.
+Audit: Check fan678’s missing notes, missionPlan and deployment filters. Verify the 30 cm trigger, voluntary counter limit, order-dependent extra activation and leadership requirement for undocking independently of policy.
+
+H3 / Withdrawal decisions ignore the last profitable chance to deny orbit
+Even correct scoring will not help if a healthy raider cannot choose to cash out or a cripple is withdrawn although it can still deny a much larger orbital award. A danger threshold is not a comparison of these two end states.
+Game test: On turns nine and ten compare legal withdrawal and staying to fire on the leading hunter. Hold earlier reveal history fixed. Measure denied orbital value minus losses and forgone bonus. Reject if the preferred action is already selected in both branches of the trade.
+Audit: Inspect sharpFlee’s escort, cripple and fixed guards, other exit paths in bestMoves, and what stakes93 models as escaped rather than disengaged. Verify final scoring time.
+@@ 57
+Learning limit: Sheet 177’s missing notes include unopposed search and revealing the Haven. The frozen sheet has no assigned goal, setup, tactic or award. No trained scalar can remember which six fields were cleared if no state or decision feature carries that information. A fleet win by itself cannot validate this mission.
+
+H1 / There is no persistent six-field objective in the tested battle
+A decorative terrain field is not a search counter. Without distinct field identity, search ownership and completion state, a ship sitting in the final field cannot produce the event that distinguishes success from another turn of fighting.
+Game test: With opposition still present elsewhere and VP held constant, occupy five fields and revisit one, then occupy the sixth. Only the latter should reveal the Haven. Check the alternative Eldar withdrawal route separately. A correct transition and verdict rebut this gap.
+Audit: Inspect fan678 map construction, sheetStop and finish for 177, looking for a stored set rather than a total of visits. Do not substitute another scenario’s boarding search.
+
+H2 / Search exists but the policy cannot distribute the work
+The nearest unclaimed field can be attractive to multiple units simultaneously. Without reserving destinations, two squadrons can arrive together while a distant field becomes unreachable. This predicts duplication even with no contested fields or hostile interference.
+Game test: After verifying H1, use two squadrons and two remaining fields, only one reachable by the slower squadron. Compare independent choice with one-to-one allocation under the same move rules. Measure distinct completions and latest possible sixth arrival. Reject if paths were already disjoint.
+Audit: Inspect makeObjectiveAI.value and bestMoves for per-unit assignment state and whether later activations see committed destinations, not merely fields occupied last turn.
+
+H3 / The search fails because enemy craft contest it
+Ships may visit all six correctly yet never earn credit if small hostile waves survive inside a field. A targeting policy focused on damaging warships can undervalue fighter interception, especially if the objective is decided after ordnance movement.
+Game test: Place one hostile craft in an otherwise secured last field. Compare clearing it by a legal fighter intercept with sending the same launch after an enemy ship. Record field occupancy at the actual scoring instant. If both earn equal valid credit, inspect the rule rather than blaming launch choice.
+Audit: Verify source timing and which craft count; trace sharpLaunch, wave arrival/removal and the search ownership check with stable field IDs. Do not infer control from ship positions alone.
+@@ 58
+Learning limit: The hold verdict exists on sheet 86. The code checks all attackers dead for the defender, or turn eight with a live attacker for the attacker. The played defender labels span multiple factions, not just Tyranids. Separate a role’s simulated survival test from the advertised historical matchup. Three draws deserve their own explanation.
+
+H1 / The last live hull has little immediate damage value
+A cheap ship running away can be the most important target. sharpWorth can include a scenario stake, but killing one ship before the others are dead need not flip today’s simulated verdict. By the time the last ship is uniquely valuable, it may be outside every arc.
+Game test: On turn six identify the hardest survivor to catch. Compare the chosen volley with early interdiction of that ship, preserving the same legal target set. Count live attackers at turn eight, not VP. Reject if the runner was already targeted or could never be reached.
+Audit: Log stakes93 dead entries as the number of live ships changes, sharpValue ranks, target eligibility and remaining intercept moves.
+
+H2 / Disengagement produces a third outcome
+The printed win and loss tests mention destruction and on-table survival. A disengaged ship can be neither dead nor live. The frozen hold branch can then return a draw even if no opponent is physically present. This may explain low win rate but not a loss with a genuine survivor.
+Game test: Compare the final Imperial ship dead, disengaged, off board, and live on turn eight. Repeat at turn seven. Record winner and exact stop turn. If none of the three drawn records contains a non-dead absentee, set this aside for them.
+Audit: Check sheetOutcome’s local dead and live predicates, limits.turn and ordinary termination. Mark ambiguous printed cases unresolved; do not award the defender an invented win.
+
+H3 / The sampled defender cannot reproduce the intended pursuit
+A non-Tyranid roster may lack the movement, ordnance or numbers needed to pin the last ship. A simulated result across unrelated fleets might reflect speed mismatch rather than a learned preference for capital kills.
+Game test: Separate actual Tyranid defenders from substitutions. On fresh matched seeds compare source-legal Bakka versus Tyranid forces and the diagnostic lists. Measure the earliest reachable interception of the farthest attacker before choosing targets. Reject if reachable opportunities are equally common and passed up.
+Audit: Check bench list resolution, illustrative deployment in fan678, sharpFac versus actual ship classes, and sheet 86’s attacker mapping. Do not generalize from faction metadata alone.
+@@ 59
+Learning limit: This is a real capture-and-escape implementation, not just a narrative tag. aims.captive switches to the current holder and gives that holder an edge-seeking term. It does not calculate the defender’s deadline for blocking each route. The attacker has a hard-coded assault-boat directive. Five same-seat Normal wins among seven Tuned defeats make this a high-value policy comparison, not proof of one cause.
+
+H1 / The decisive choice is fighter cover before capture
+When a launch is available the Eldar can be directed to send assault boats directly at the trader. If Tuned spends bays offensively or covers its most valuable warship instead, one successful raid is enough to put the captain aboard an attacker. The lead can already be gone before any chase decision.
+Game test: Match initial patrol timing. Change only the first eligible defensive launch to legal fighter cover over the trader. Compare boats reaching contact, raid rolls, capture time and winner. If capture is always by direct raid or happens despite effective cover, deprioritize this.
+Audit: Follow the isVisions launch branch, sharpLaunch, wave survival and both capture877 call paths. Distinguish the attacking wave from its parent ship and verify which becomes the holder.
+
+H2 / The defender chases the carrier instead of the escape lane
+The proximity term rewards closing on the current location. Meanwhile the carrier values maximum normalized edge progress. A pursuer can gain on its target each turn and still never get a useful firing arc before the crossing. A larger goal coefficient can magnify that mistake.
+Game test: Branch after capture only, with identical carrier health and bearing. Compare pursuit against covering the nearest reachable exit before the carrier’s next move. Measure legal volleys before departure and whether the holder actually escaped. No reachable interception shifts attention to H1.
+Audit: Check aims.captive, the captive877 exception in runs, sheetStop’s captive branch and sheetOutcome’s escape marker. Compute intercept time after compulsory movement, not radial distance alone.
+
+H3 / Fire priorities lag the transfer of the captain
+The stake cache key records turn and coarse ship statuses but does not explicitly include holder identity. Capturing without changing any hull status could leave a newly critical target with a stale value until invalidation. This differs from H2: the defender already has a shot and chooses the wrong target.
+Game test: At the first same-turn defensive shot after capture, compare cached scores with a fresh computation in a separate copy. Invalidate solely on transfer. Require a changed target rank and better escape denial. If the turn always advances or no cached stakes exist, reject this mechanism.
+Audit: Trace capture877, STAKES93, stakes93, stakeOf93 and sharpValue. Compare cached and fresh entries for the exact holder index. Exclude hypothetical judge93 events from the real capture count.
+@@ 60
+Learning limit: The author names hulk destruction as the main aim but does not settle every tie in the quoted text. Sheet 83 lacks dedicated tactics, setup, verdict and award bindings. Its missing notes cover the hulk profile and elite fighters. Do not confuse an ordinary ship flagged as a drifting hulk with a scenario base. Establish both target and score before prescribing a launch change.
+
+H1 / There is no legal objective target for the AI
+A battle between generic fleets can end without two living objective hulks ever existing. Even if represented visually, a base using the ordinary wreck flag may be excluded by sharpValue. No target coefficient can promote an object rejected before scoring.
+Game test: Inventory the two objective IDs, then stage one clear legal attack by each permitted weapon type. Compare target lists before and after eligibility filtering with the player’s legal list. If both parties have the required bases and identical legal targets, reject.
+Audit: Inspect fan678 roster resolution, hull flags, alive, sharpValue’s hulk guard, and sharpWave. Verify 8 hits, 5+ armor, no turrets or shields and critical immunity separately. Do not globally allow wreck targeting.
+
+H2 / Air superiority is being optimized at the wrong time
+A fighter-heavy preset can win interception fights but leave too few bombers to finish an exposed base. Conversely a strike without cover can be erased. This is an allocation hypothesis only if the base, fighter rules and terminal objective exist.
+Game test: From one launch state compare the chosen legal package with one trading a fighter group for bombers. Measure survivors, effective base hits, next enemy launch and first hulk destroyed. Reject if changing the package cannot alter the strike window or the original package already dominates.
+Audit: Follow PRESETS, sharpLaunch and sharpWave through ordnance arrival. Verify the printed elite-versus-ordinary hit table and separate missing combat rules from allocation errors.
+
+H3 / The engine rewards ordinary casualties rather than the first hulk kill
+If an intact friendly hulk and a dead enemy hulk can still lose on fleet points, a policy maximizing that scoreboard need not learn the printed aim. A fixed fighter tactic will not repair this disagreement.
+Game test: Hold ship losses strongly against the defender. Flip only the opposing objective’s final hit and record stopping time and winner; repeat with sides reversed. Consistent objective wins rule out this explanation. Quarantine simultaneous destruction until the source resolves it.
+Audit: Check sheetStop, sheetResult, finish and awards[83]. Record which path settles, including an undefined sheet verdict leaving the default VP winner in place.
+@@ 61
+Learning limit: All recorded Tuned attacker faction labels here are non-Eldar. The relevant comparison is normally 300 points for control versus 200 for destruction, not an Eldar defense bonus. Sheet 6 has no dedicated award or tactic attached in the inspected catalogue. Without a score that reacts to control and actions that can create it, extra games do not teach gate play.
+
+H1 / The terminal comparison lacks the gate bonuses
+Even correct spatial play would produce no extra signal if the gate is absent or only a terrain marker. This would explain why fighting can be rational in the simulation despite losing a source-based adjudication.
+Game test: With equal fleet points test intact uncontested control, enemy contest, destruction by the attacker, and intact denial by an Eldar protector. Expect the proper 300, zero control, 200, and 300 bonuses respectively. If all four are credited to the right parties, move to tactics.
+Audit: Check gate object creation, team identity, destructor credit, sheetPoints.awards, claimScore and vp. Distinguish the turn-six printed end from a fallback turn count in the catalogue.
+
+H2 / The wrong distance is used to decide who contests
+A capital must be within 10 cm of the gate. The exclusion zone is around that capital, not the gate. Chasing the center can pull it unnecessarily close to an enemy that would be outside a better off-center position.
+Game test: Create two endings with identical capital-to-gate distance, placing an enemy 9 then 11 cm from the capital at a constant gate distance. Verify scoring first, then compare candidate ranks for positions producing those states. Reject if both verdict and preference react correctly.
+Audit: Check ship bases, centimeters versus table units, capital eligibility, distCm, objectiveValue and pathFor. A score change without any movement response indicates missing representation, not a scoring bug.
+
+H3 / Taking the immediate 200 destroys a better option
+Even correctly priced options can be misranked if a guaranteed kill now is compared with no estimate of future control. Explosion risk can also make the real destruction payout less than 200. This predicts premature shots, not simply failure to reach the site.
+Game test: At a legal late gate shot with control still reachable, decline only that shot. Measure control probability, collateral hits and net final score across paired continuations. If no gate attack was available, or loss of control was unavoidable, discard.
+Audit: Compare sharpValue, sharpAfter, the actual explosion and rift handler, and the end-of-game award. Do not model the special 15 cm blast using ordinary ship destruction odds without verifying them.
+@@ 62
+Learning limit: In sheet 154 a survival branch checks whether exactly one side has a live ship. A six-transport test convoy is present; deliveryGoals[154] supplies no numeric exit quota. This is not a cargo race. A final presence check is representable through verdict stakes, but the current evaluation need not predict the last ship several activations in advance. Normal shared all six defeats.
+
+H1 / The learning signal favors preserving points over preserving presence
+A crippled attacker may prefer disengagement to a costly destruction. When it is the last live attacker, exiting can settle the battle for the enemy. The local retreat predicate compares incoming danger with remaining offensive value rather than explicitly testing this presence condition.
+Game test: On the last active attacker’s legal retreat decision, replay with voluntary withdrawal suppressed only for that hull. Compare survival through the next activation and winner. Reject if every last ship was destroyed without a retreat choice.
+Audit: Trace sharpFlee, sharpRank, disengagement order resolution and the final live predicate. Confirm that another fixed, reserve or off-board unit is not mistakenly counted as a replacement.
+
+H2 / The last defender is a low-value transport
+A harmless freighter may be worth little in ordinary targeting but still deny sole table presence. If several freighters remain, removing one may not change the immediate verdict, weakening the stake for beginning the cleanup early. Late pursuit can become impossible.
+Game test: Keep attacker retreats unchanged. At the first safe opportunity compare one legal volley against a freighter with the original target. Measure enemy live counts by class, last reachable contact and result. Reject if no transport actually counted or if escorts alone determined all endings.
+Audit: Follow setup683, freightLoss, stakes93 and sheetOutcome’s survival branch. Check the difference between scoring no cargo VP and counting as a surviving ship.
+
+H3 / A setup or stop condition is deciding a different battle
+The source describes the last fleet on the table. A test convoy, substitute roster or premature cargo-related termination can change how many survivors must be eliminated. If both AI versions inherit the same burden, identical losses need not imply a shared targeting defect.
+Game test: With warships on both sides, remove the final freighter alone. Expect continued play unless another valid stop applies. Then remove the last defending warship and compare the result with an independent on-table inventory. Reject a stop fault if both transitions agree.
+Audit: Inspect deliveryGoals[154], cargoReport.done, sheetStop fall-through, ordinary elimination and the survival verdict. Verify actual class lists and initial positions against the specified encounter before generalizing beyond this fixture.

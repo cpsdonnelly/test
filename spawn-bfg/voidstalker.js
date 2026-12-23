@@ -1,4 +1,1 @@
-import {weave} from './sunweave253.js'
-export {attributes,shader,detailRange} from './sunweave253.js'
-export const schema='bool',local=true
-export function mesh(m,lod){weave(m,lod,'voidstalker','')}
+export const schema='bool',local=true,model='cdn/value.20e4900559132716b4ffc0bb515464e7140305cd3e0af50d5ec67f32654a75f9.glb'

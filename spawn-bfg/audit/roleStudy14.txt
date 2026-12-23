@@ -1,0 +1,233 @@
+@@ 14
+Learning limit: Tuned can price damage to throwers, but multiplying solar by any goal weight still gives Solblade zero. Neither the ship loss estimates nor that term expresses how many moving rocks can cross before time expires. A positive recorded margin cannot identify which interception failed.
+
+H1 / The ships cannot bear
+A good broadside against a ship may point away from the next rock. Even ample firepower then fails the arc check before the interception routine gets a vote.
+Game test: In a paired replay change only the first mobile defender of the line’s legal heading to cover the densest incoming track. More eligible batteries followed by fewer crossings supports geometry; unchanged coverage or leakage argues against it.
+Audit: Compare aim1044 and sharpMove endpoints with ordReach exclusions for arc, mount type, obstruction and range.
+
+H2 / The wrong rock gets the volley
+The interception sort uses progress along the table axis before remaining health. An oblique rock heading out the side can outrank a direct threat a little farther back. Hitting the former may spend the only eligible salvo.
+Game test: Replace only that sort with earliest projected defended-edge crossing in the paired battle. Fewer wasted kills and lower past1048 support misallocation; identical targets or unchanged crossings weaken it.
+Audit: Trace game.js:11864 through fireAtOrd and rocksMove1048, recording direction, stops, exit edge and remaining hits.
+
+H3 / Too many launches to intercept
+Each aligned eligible enemy can trade a mount for a fresh two-hit asteroid. Even efficient interceptions might not match repeated production. Killing the source early could prevent several later crossings at once.
+Game test: In the paired opening, redirect only the first discretionary anti-ship volley to an eligible repeat thrower. Fewer subsequent throws and crossings support suppression; losing that launcher without reducing leakage argues against it.
+Audit: Check sling1048’s facing cutoff, throw1048’s fired and disabled checks, and actual launches per surviving hull against grade1048.
+
+@@ 15
+Learning limit: Tuned can change how much risk it takes near the moon; moonRing prices radius, not the remaining Navy lead required after withdrawal. The exit script does know the threshold but its patience is not learned. The small set cannot establish which withdrawal trigger mattered.
+
+H1 / The Navy cuts off its recovery
+A projected net lead no better than three turns earlier can trigger fleet departure from turn nine, even just before a profitable kill. Positive recorded margins need not satisfy the Navy test.
+Game test: In the paired run postpone only the stagnation trigger by one turn. A recovered post-exit lead reaching 2000 supports premature departure; further erosion or no triggered delay weakens it.
+Audit: Log pelLeave83’s projected exit charges, history and all flag against the signed final lead in scenarioHooks.js pelu.marginResult.
+
+H2 / The orbit incentive costs concentration
+Several positions equally close to the preferred radius can have very different arcs against a new arrival. Keeping the radius may split batteries that need to finish a single expensive target before the next wave arrives.
+Game test: Zero only Tuned’s goal weight in the pair. More guns bearing on the same newcomer and higher net VP per wave support this; unchanged courses or worse exchanges undermine it.
+Audit: Inspect moonRing and ringValue in objectiveAI.js beside sharpMove’s best outgoing gain and shared threat estimate.
+
+H3 / The arrival sequence determines the opportunity
+The reinforcement roll plus turn changes the force from aircraft or escort groups to heavy arrivals. A badly timed heavy wave could overwhelm a damaged line regardless of an otherwise profitable policy.
+Game test: Swap only the order of two adjacent reinforcement die results in a paired replay, preserving edge rolls. A large change in Navy survival and attainable lead supports wave sensitivity; stable losses despite different arrivals weaken it.
+Audit: Reconstruct orkReinforcements thresholds, actual unit costs and kills; confirm pelu.noSalvage excludes field recovery.
+
+@@ 16
+Learning limit: The Adelphia term can pull Tuned close and stakes93 can probe a dock loss. Neither proximity nor a single hypothetical death assigns defenders to the ships most likely to kill the dock next. The recorded margin does not distinguish dock destruction from an ordinary points decision.
+
+H1 / Close enough is not protective
+The defensive proximity reward saturates inside 1.8 table units. Two equally rewarded escort positions can differ in whether they have a shot at an incoming battery. The attacker also has an explicit dock target incentive.
+Game test: Break only equal proximity scores toward firing arcs on dock threats in a paired replay. Earlier suppression and fewer dock hits support this; equal pressure despite better arcs refutes it.
+Audit: Compare aims.adelphia, dockBonus49 and won1051 with the first unanswered attack on Adelphia.
+
+H2 / The benchmark omits a defensive purchase
+The optional defence shopping call excludes automatic and bench games. If the supplied garrison lacks enough fire to contest the approach, a perfectly competent mobile defence could still fail. This would be a setup effect shared with Normal.
+Game test: Add only one legal optional defence lot to the paired setup. A delayed first damaging salvo and surviving station support insufficient coverage; identical dock losses weaken it.
+Audit: Reconcile crownFleet, prepareCrown and the buyCrownDefences guard at game.js:5375 with actual deployed missionRole values.
+
+H3 / A critical disables the anchor
+The dock can lose battery use through a critical. A surviving but silenced station may stop contributing precisely when the defenders need to drive off the remaining attackers. Damage totals alone obscure that change.
+Game test: In an isolated pair suppress only the first dock battery disable while retaining hull damage. Restored shots that drive off the last attackers support this; no relevant critical or unchanged outcome weakens it.
+Audit: Follow critRoll into dock.crit, then disabled’s battery48 check and won1051’s attacker-presence branch.
+
+@@ 17
+Learning limit: Tuned can favor the approach over a gun pass. assaultValue stops in low orbit, however, and the AI assault choice is automatic there. Neither the ring weight nor a favorable recorded margin directly represents points that survive fortress interception, VP rounding and the last scoring pass.
+
+H1 / Ships arrive at the wrong part of orbit
+A radial reward can value different headings equally. Reaching the ring is not the same as getting an eligible hull close enough to the low-table assault boundary before it is lost.
+Game test: Change only one transport’s approach tie-break toward earliest legal assault in the paired run. Earlier attempts and more accepted points support transit delay; unchanged attempts despite faster entry weaken it.
+Audit: Trace assaultPull and assaultValue through lowPhase to the low, capacity and distance filters in assaults.
+
+H2 / The fortress rejects the first foothold
+Early attempts may reach the scoring line but fail stop138. Accumulated assault points also feed damage138, so a poor first pass can leave later waves facing stronger resistance. That feedback is distinct from delayed arrival.
+Game test: Flip only the first rejected assault point to accepted in a paired diagnostic. Earlier fort damage and additional later conversions beyond that point support feedback; a one-point difference alone weakens it.
+Audit: Log ap138 inputs, stop138 rolls, G.ap and fort138 before each damage138 check.
+
+H3 / Losing one healthy scorer costs twice
+A cripple can both raise defensive VP across a rounding boundary and remove an attacker from the final held-field pass. A good general exchange may therefore leave Tuned short even after winning the table.
+Game test: Change only the first eligible brace decision on a near-crippled capital in the pair. Preserving it and crossing six adjusted points supports this; no held field or unchanged total weakens it.
+Audit: Reconcile assaultResult’s heldF, last, floor and ceiling terms with hull status and final stop138 rolls.
+
+@@ 18
+Learning limit: Combat risk and target selection can adapt to divided forces. The storm hook sets deployment and a separate end test, not a movement objective for reunion. finish excludes recall in a fork, so a hypothetical verdict need not price actual return losses. The loss margins alone do not show a reversal.
+
+H1 / Withdrawal becomes destruction
+A single failed return test can destroy every disengaged member of an escort unit. Tuned may have achieved an adequate exchange before a correlated loss that ordinary damage estimates do not anticipate.
+Game test: Replay the same end state with only the first failed attacking return test passed. A flipped final VP lead supports this; a deficit already larger than the recovered value rules it out for that battle.
+Audit: Check stormReturn921 grouping, test111 target, warpDeath63 and the second finish call before comparing vp totals.
+
+H2 / A corner group fights alone
+Split deployment can leave an attacking group taking concentrated fire before distant allies contribute. Maximizing immediate outgoing damage may favor turning into that engagement rather than shortening the gap to support.
+Game test: Give only the isolated lead unit a legal opening course toward its partner in the pair. Earlier mutual fire coverage and reduced pre-withdrawal losses support isolation; no improvement despite reunion weakens it.
+Audit: Map scenarioHooks.js storm.division and actual corner assignments against sharpMove’s nearby-friendly threat divisor and first volleys.
+
+H3 / Exposure is underestimated even with support
+sharpMove divides incoming danger by nearby friends, but the enemy need not distribute fire. Concentration on one exposed capital could make a crowded formation look safer than it is, the opposite of insufficient reunion.
+Game test: Remove only the threat divisor for Tuned in a paired battle. Lower concentrated damage and improved VP before recall support this; unchanged focus losses or lost offensive output without survival gains weaken it.
+Audit: Compare sharpMove’s share and evThreat inputs to actual attackers per target and defensive brace timing.
+
+@@ 19
+Learning limit: The frozen catalogue associates 1200 points with Tau and 700 with Eldar, matching attacker and defender budgets respectively; that suggests the smaller intercepting role, not proof of actual factions. I find no sheet 109 goal, bespoke tactic or named Fynd’yon handler. Generic weights cannot create a missing transport or verdict. Treat the historical interpretation as conditional.
+
+H1 / The benchmark may be deciding another contest
+A text victory clause need not execute. If the generic points fallback decides these games, a defender that cripples the correct ship could still lose on ordinary casualties. This is a scoring question before a tactical one.
+Game test: Where a designated hull exists, change only terminal adjudication in a paired replay to the recorded exit rule. Reversals support mismatch; identical verdicts weaken it. No hull makes this comparison undefined.
+Audit: Follow fan678.js record 109 through sheetGoals.js goals, sheetResult and game.js finish; identify the actual winner branch.
+
+H2 / The smaller fleet pays for a missing ambush
+The catalogue describes staged contact activation as missing material. If both forces instead fight openly, the smaller defender may face the larger fleet together without getting the surprise engagement intended to offset the budget gap.
+Game test: In a diagnostic pair change only one defender unit’s deployment to concealed arrival at first close contact. Improved local numbers and first-exchange VP support exposure; similar trades weaken it.
+Audit: Compare record 109’s map and forces680 with actual muster totals, G.fog685 creation and scanEcho calls before assuming contact play.
+
+H3 / Fire chases immediate damage rather than the mission hull
+Even if an equivalent flagship is present, a generic damage estimate may favor an easier kill. An interceptor needs to cross the designated hull’s cripple threshold, not necessarily finish it or win the surrounding duel.
+Game test: On a verified intercepting roster change only first legal target priority to that hull until crippled. More crippled crossings support target dilution; no shot opportunities or unchanged health weaken it.
+Audit: Check sharpLoss, stakeOf93 and stakes93’s hypothetical cripple value against actual flagship identity and crossing state.
+
+@@ 20
+Learning limit: score returns a fixed jump-distance preference for the Slot defender before normal75. Tuned can still overlay tactical estimates and bonus-sensitive stakes; it cannot tune that distance coefficient or choose its supplied fleet. A single leg is not the proposed reversed-side aggregate.
+
+H1 / The jump pull creates predictable exposure
+Closing on the jump point dominates the base score, but the actual escape checks path segments, not merely endpoints. An exposed approach may beat a safer course that also clips the gate.
+Game test: In a pair rank only gate-crossing paths equally on distance. Safer crossings and fewer hits before escape support this discrepancy; no alternative crossing paths or identical losses weaken it.
+Audit: Compare score’s distance to (7,0) with jump1146’s half-unit segment test and the remaining sharpMove terms.
+
+H2 / The relay keeps replenishing the threat
+The opposing Sword is more than its hull price: replacement flights require the relay alive. Ignoring a fleeting legal shot at it may expose the entire column to successive attacks even with good jump routes.
+Game test: Redirect only the first available anti-ship volley toward the relay in a paired replay. Earlier relay loss followed by fewer replacements and better net VP supports suppression; surviving waves doing the same damage weakens it.
+Audit: Inspect flights1146’s alive and remaining checks and over’s separate requirement that attacking waves be gone.
+
+H3 / Escort losses are amplified by scoring
+The supplied column has five Iconoclasts. Each death pays an extra 25 independently of normal squadron scoring, so scattered escort attrition might decide an otherwise competitive exchange. This need not mean Tuned ignores every bonus.
+Game test: Rescore the identical paired battle without only the Iconoclast premium. Reversed leads support premium sensitivity; a large residual deficit points elsewhere.
+Audit: Reconcile force1146 and vp’s individual dead count with report1148, then inspect how stakeOf93 averages hypothetical losses across the escort unit.
+
+@@ 21
+Learning limit: The run term can reward movement toward the selected edge and cargo losses may affect stakes. There is no dedicated 40007 screen assignment in sheetTactics. The AI’s manifest allocation is separate from course weights. Evaluate escaped versus lost cargo690, not combat value or the number of hulls saved.
+
+H1 / The manifest concentrates the wager
+Automatic loading takes a random legal amount from the remaining budget for each early hold. A single vulnerable transport can therefore carry the deciding share, making outcomes sensitive to assignment rather than navigation.
+Game test: Redistribute only cargo evenly across the same standard transports in the paired setup. Similar hull outcomes but a reversed cargo lead support concentration; losses of nearly every hold weaken it.
+Audit: Compare sealManifest’s sequential caps and final remainder with per-hull cargo690 and cargoReport’s secret ledger, excluding fitting fees.
+
+H2 / Escorts run instead of screening
+For an entryExit sheet, escapeDirection can steer defending warships toward the exit too. A fast escort may clear the danger before its valuable charge, leaving the freighter exposed during the very turns when contact becomes combat.
+Game test: Change only the nearest escort’s course preference to remain beside the richest transport in a paired run. More overlapping firing opportunities and higher delivered value support separation; unchanged exposure weakens it.
+Audit: Trace goals[40], escapeDirection, sharpObj and escort-to-cargo distance through each contact reveal.
+
+H3 / A transport triggers its own ambush
+A direct crossing can bring a merchant within contact range before a warship has explored that lane. Even escorts still nearby may have no time to respond after the reveal. This predicts losses tied to discovery order rather than escort distance.
+Game test: Swap only the lead scout and freighter’s movement order where legal in the pair. Earlier scout reveals followed by fewer lost cargo points support timing; unchanged activation and casualties weaken it.
+Audit: Log scanEcho, revealEcho and G.fog685 positions against first damage and disengaged-but-not-escaped ledger entries.
+
+@@ 22
+Learning limit: aims.scans returns zero for Tuned defending. Generic damage weights may help destroy the flotilla but cannot directly value denying one new identification or interrupting a timed link. A favorable margin can coexist with an attacking intel973 rank that overrides points; it does not establish which mechanism fired.
+
+H1 / The alert force is too late
+Only a small initial group starts awake. wakeDefenders stops after a successful reconnaissance wake-up, and newly active units lose orders that turn. A nominally large force might have very few useful activations before scouts attempt withdrawal.
+Game test: In the paired opening change only which eligible unit occupies the first alert slot to a fast interceptor. Earlier shots and fewer returning scouts support readiness; unchanged contact timing weakens it.
+Audit: Check startSurpriseBattle’s pick order, standby136 flags and wakeDefenders’s break against first scans.
+
+H2 / Fire kills the original scout after copying
+Maintaining a short link into the next turn can copy identifications to another hull. A successful kill on the original then removes no unique information if the recipient escapes. Raw kill value misses the redundancy.
+Game test: Change only target priority on a legal pre-copy volley to break the most valuable pending link. Fewer copied IDs and a lower returned rank support this; identical returned sets despite interruption weaken it.
+Audit: Trace scan973’s link973 timestamps and copies into intel973’s distinct-ID union, retaining sender and recipient identities.
+
+H3 / Defenders expose fresh targets by closing
+Alert ships can be identified immediately at 45 cm; standby ships require closer, sustained contact. A defending gun pass may supply the last missing identification before an AI withdrawal attempt, even without any copying.
+Game test: Alter only the last unscanned alert capital’s legal course to remain outside scan range in the pair. A delayed escape attempt and lower rank support self-exposure; unchanged rank through other scans weakens it.
+Audit: Compare scan973’s distance branch with disengageTests’s half-fleet trigger and the resulting intel973 rank.
+
+@@ 23
+Learning limit: Tuned can adjust combat risk around the fixed Slot pull, and stakes may reflect destroyed escorts. The simulated death of a hull is not a forecast of replacement assault boats, crew rolls and a team change. Whether capture mattered requires actual prize records, not just cripple counts.
+
+H1 / An otherwise salvageable cruiser becomes a prize
+Replacement groups can switch to assault boats when a capital is crippled. Defeating its crew can transfer the ship and award its full value instead of leaving the attacker with only ordinary cripple credit.
+Game test: In a paired diagnostic disable only successful prize transfer, retaining combat damage. A surviving cripple and reversed VP lead support capture as decisive; no transfers or unchanged losses weaken it.
+Audit: Follow canTakePrize, capture923’s crew crossing below zero, prize1159 and vp’s exclusion of prize units from ordinary scoring.
+
+H2 / The carrier spends its bays on the wrong job
+The extended column includes a Styx. Offensive launches may offer little against a lone relay compared with preventing incoming bomber damage. If ordinary strikes destroy ships before boarding, capture avoidance is not the immediate problem.
+Game test: Change only the first eligible Styx launch to fighter cover in a paired run. Fewer bomber hits and more uncrippled jump arrivals support air defence; unused cover or unchanged damage weakens it.
+Audit: Compare force1146, flights1146 replacement types and sharpStrike versus the cap weight in launch valuation.
+
+H3 / The fastest escorts attract replacement strikes
+The AI sorts ordinary targets by descending x. Racing fragile Iconoclasts ahead can concentrate attacks on the very ships paying extra points, even if the cruisers escape intact. The extended roster supplies six such hulls.
+Game test: Change only the escort group’s first legal speed to keep a cruiser ahead in the pair. Redirected strikes and a lower net loss including premiums support lead exposure; compensating cruiser losses weaken it.
+Audit: Record flights1146’s sorted targets separately for boat and non-boat groups, jump1146 timing and report1148’s bonus count.
+
+@@ 24
+Learning limit: Tuned has an explicit revealed-carrier incentive and can value attack craft. Those levers cannot choose the random reserve draw or change the AI’s first-clear-lane rule. A carrier premium on a target is not a plan to identify it, finish it and preserve one’s own carrier.
+
+H1 / Reserve order creates local inferiority
+A random reserve unit is selected for entry. If the attacking carrier arrives late, earlier contacts may be identified and attacked before friendly bays can contest the air. Shared losses could reflect that sequence rather than poor target selection.
+Game test: Swap only the first attacker carrier’s entry order with the opening unit in a pair. Earlier friendly sorties and reduced opening losses support timing; equal losses despite cover weaken it.
+Audit: Reconstruct setup1073, berth1122’s pool draw and lane1122’s first available lane, including blocked entries.
+
+H2 / Identification delays the useful volley
+Masked ships cannot use ordinary guns and the specific target bonus excludes masked carriers. A wave’s route can therefore determine when both targeting information and a useful weapon opportunity exist, independently of the arrival order.
+Game test: Change only the first eligible scouting wave’s path to pass within detection distance of an unresolved contact. Earlier identification and more subsequent legal carrier shots support this; no extra shots despite reveal weakens it.
+Audit: Compare air1073 and detect1073 timestamps with spot1073, disabled and objective1170.
+
+H3 / Crippling is mistaken for finishing
+The bonus rises from ten percent crippled to twenty-five destroyed. objective1170 recognizes the remaining increment, but expected damage against a fresh threat could still outweigh a finishing shot. A crippled carrier left alive forfeits that increment and ordinary destruction credit.
+Game test: Give only the first eligible follow-up volley priority on a revealed crippled carrier in the pair. More confirmed kills and improved final VP support dilution; worse exchanges weaken it.
+Audit: Reconcile dockBonus49 and target alternatives with bonus1154 and report1154, avoiding double-counted premiums.
+
+@@ 25
+Learning limit: This is the inherited scan implementation, not a verified independent Elaysion victory rule. The defender has no scans movement reward. Tuning conventional kills may help, but cannot redefine what constitutes a returning squadron or which identifications count together. Positive margins need reconciliation with the implemented rank.
+
+H1 / Separate escapees pool information too effectively
+intel973 unions IDs across all surviving disengaged attackers. Separate escapees can collectively reach a threshold even if no individual returns that much information. This is a possible scoring sensitivity, not evidence that the historical rule requires a different method.
+Game test: Rescore the paired terminal state changing only the union to the largest individual returned set. Rank reversals support pooling; identical sets or ranks weaken it.
+Audit: Compare each ship’s scan973 history, copied IDs and disengagement status with intel973’s Set and finish override.
+
+H2 / A second escort changes the verdict
+Two returning escorts of the same unit qualify as a full group. At half identification, allowing the second out can turn a VP contest into an outright attacking result. Shooting a more valuable capital instead may be locally sensible yet decisive if it never escapes.
+Game test: Redirect only the last legal shot toward the prospective second escort in a pair. Losing full status and reverting to VP supports this; another qualifying return weakens it.
+Audit: Trace intel973’s unit equality check and fleet973’s historicalWing escort membership.
+
+H3 / The historical roster changes scanning density
+Identification thresholds count hulls rather than points. The historical wing changes roster composition; several nearby cheap targets could yield more distinct IDs per pass than equally valuable scattered capitals. That predicts fast direct scans without relying on pooled intelligence.
+Game test: Change only the legal starting spacing of one defending escort group in a pair. Fewer distinct first-pass scans and delayed threshold attainment support density; unchanged scan timing weakens it.
+Audit: Compare fleet973’s historical branch, startSurpriseBattle placement and scan973 distances to intel973’s total hull denominator.
+
+@@ 26
+Learning limit: Tuned can price forward progress and conditional exit value through run and stakes. Those cannot alter the six-turn deadline, mine layout or opposing force allowance. A linear progress reward need not capture the joint risk of missing the edge and crossing crippled. Check actual credits rather than treating recorded margin as mine yield.
+
+H1 / Progress is too slow for the deadline
+A high-value runner can earn local progress and useful shots every turn yet never satisfy the breakthrough test. No partial exit award compensates for ending just short, especially against the larger defending allowance.
+Game test: Increase only Tuned’s run weight in a paired replay. More timely intact crossings and higher net VP support underpriced urgency; unchanged exits or offsetting destruction weaken it.
+Audit: Compare sharpObj, runPull and remaining legal movement with scenarioHooks.js blockade.breakthrough and actual escaped flags at expiry.
+
+H2 / Small mine rewards mask disproportionate damage
+An undetonated mine removed earns ten points. A route through a dense column may instead leave a capital crippled and reduce its exit award to one quarter. That trade can fail even when the ship arrives on time.
+Game test: Change only the first runner’s legal opening lane toward fewer mines in the pair. Less mine damage and higher intact exit value despite fewer clearances support exposure; equal damage from guns weakens it.
+Audit: Trace daemon131.stations, removeMine’s detonated guard and vp’s hurt check per capital.
+
+H3 / Squadron attrition devalues ships already through
+For escorts the discount depends on deaths across the whole unit. Losing a trailing member can reduce credit on survivors that already escaped. Individual progress may look excellent while the group sits one loss from that cliff.
+Game test: In an escort-bearing pair change only the exposed trailing escort’s first legal brace decision. Keeping deaths below half and restoring full escape credit supports this; no threshold crossing or equivalent losses weaken it.
+Audit: Reconcile blockade.escortVP’s dead count and escaped subtotal with stakeOf93’s averaged escort stakes and final unit membership.

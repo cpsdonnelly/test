@@ -1,3 +1,4 @@
+import {bore} from './hullPorts.js'
 // XR 07. Prow / flank galleries (fore to aft) / dorsal / enamel / stern flare.
 // M macro, L lance, B bay, T torpedo. Port patterns aren't a strength scale.
 import {build,material} from 'lib/mesh'
@@ -111,10 +112,8 @@ export function ruin249(m,lod,key){build(m,g=>{
  }
  if(prow==='T'||pk||fish||kind==='scion484'){
   const y=pk?-.321:fish?-.141:-.091
-  box(iron,0,y,-.362,.4,.167,.153,.022)
-  for(const x of small?[-.088,.088]:[-.12,0,.12]){
-   tube(gold,x,y,-.47,.044,.055);tube(voidC,x,y,-.474,.009,.039)
-  }
+  box(iron,0,y,-.356,.4,.167,.107,.014)
+  for(const x of small?[-.088,.088]:[-.12,0,.12])bore(g,x,y,.044,.044,()=>carrier?-.423:-.4095)
  }
  if(prow==='L'||kind==='est485')for(const x of kind==='est485'?[-.15,0,.15]:small?[0]:[-.098,.098]){
   tube(iron,x,-.047,-.459,.185,.05,.075);tube(gold,x,-.047,-.493,.036,.047);glow(()=>tube(pink,x,-.047,-.499,.008,.028))

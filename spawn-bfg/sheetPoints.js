@@ -1,16 +1,25 @@
 /* Existing sheet rules. Divisors use the table's VP rounding, not floating point. */
 export const awards={
- 5:{breakthrough:true},9:{raid:50},22:{command:true},30:{saved:10,lost:10},
- 40:{cargoOnly:true},41:{defenceOnly:true},48:{escape:2},51:{prize:200},
- 69:{capture:true},73:{boardingPrize:true},85:{warship:2},105:{escape:2,damaged:10,armada:true},
+ 5:{breakthrough:true},81:{garrison:true},82:{garrison:true},96:{captured:true},9:{raid:50},22:{command:true},30:{byValue:true},
+ 40:{cargoOnly:true},45:{loot:true},41:{defenceOnly:true},48:{escape:2},51:{prize:200},
+ 69:{capture:true},89:{fled:4},73:{boardingPrize:true},85:{warship:2},105:{escape:2,damaged:10,armada:true},
  117:{denySalvage:true,cripple:2},121:{carrier:true},126:{guidus:true},
  165:{saved:70,lost:35},185:{runner:2,damaged:4}
 }
 export function freightLoss(rule,ships,hurt){
- if(rule.guidus)return ships.reduce((v,s)=>v+(s.dead?s.pts:!s.escort&&hurt(s)&&!s.escaped?Math.floor(s.pts/4):0),0)
+ if(rule.guidus||rule.byValue)return ships.reduce((v,s)=>v+(s.dead?s.pts:!s.escort&&hurt(s)&&!s.escaped?Math.floor(s.pts/4):0),0)
  return rule.lost?rule.lost*ships.filter(s=>s.dead).length:0
 }
-export function sheetTotal(g,rule,team,atk,def,v,{shipPts,hurt,fractionVP,relicScore,carrier,breakthrough,cargo}){
+export function sheetTotal(g,rule,team,atk,def,v,{shipPts,hurt,fractionVP,relicScore,carrier,breakthrough,cargo,loot}){
+ if(rule.commerce){
+  const driven=!g.ships.some(s=>s.team===atk&&!s.off&&!s.dead&&!s.disengaged)
+  let points=team===atk?0:v
+  for(const s of g.ships)if(s.freight683&&s.team===def){
+   const holds=!s.dead&&(s.escaped||driven&&!s.off&&!s.disengaged)
+   if(team===atk?s.dead:holds)points+=100+(s.fit691||0)
+  }
+  return points
+ }
  if(rule.defenceOnly)return g.ships.reduce((sum,s)=>sum+(s.team===def&&(team===def?s.escaped&&!s.dead:s.dead)?shipPts(s):0),0)
  if(rule.runner&&team===atk)for(const s of g.ships){
   if(s.team===team&&s.escaped&&!s.dead)v+=fractionVP(shipPts(s),hurt(s)?rule.damaged:rule.runner)
@@ -18,7 +27,11 @@ export function sheetTotal(g,rule,team,atk,def,v,{shipPts,hurt,fractionVP,relicS
  if(rule.boardingPrize&&team===def)for(const s of g.ships)if(s.boardingPrize&&s.boardedHulk)v+=relicScore(s,true)
  if(rule.prize&&g.prize965===team)v+=rule.prize
  if(rule.breakthrough)v+=breakthrough(team)
- if(cargo&&team===def)v+=rule.guidus?cargo.delivery1046:cargo.saved*(rule.saved||0)
+ if(rule.loot)v+=loot(team)
+ if(rule.garrison&&team===def)v+=g.ships.reduce((n,s)=>n+(s.garrison&&!s.dead?shipPts(s):0),0)
+ /* The side whose fleet did not destroy the captured cruiser scores double its value. */
+ if(rule.captured)for(const s of g.ships)if(s.captured&&s.dead&&s.killer776!==team)v+=s.prizeValue
+ if(cargo&&team===def)v+=rule.guidus||rule.byValue?cargo.delivery1046:cargo.saved*(rule.saved||0)
  for(const s of g.ships){
   if(s.team===team){
    if(team===def&&s.escaped&&!s.dead){
@@ -36,7 +49,7 @@ export function sheetTotal(g,rule,team,atk,def,v,{shipPts,hurt,fractionVP,relicS
 
 /* One claim ledger, with the original separate criteria for a surviving wreck and a seized installation. */
 export const claims={
- fan90056:{kind:'moon',value:345},fan90041:{kind:'wrecks',value:200},
+ fan90056:{kind:'moon',value:345},fan90041:{kind:'wrecks',value:200},fan90036:{kind:'wrecks',value:75},
  fan10061:{kind:'star',value:450},fan70016:{kind:'codes',value:400},
  fan50051:{kind:'base'},fan90105:{kind:'sunk'},fan70011:{kind:'haul'},fan10141:{kind:'road'}
 }

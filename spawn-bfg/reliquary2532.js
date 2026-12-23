@@ -1,3 +1,4 @@
+import {bore} from './hullPorts.js'
 // -Z bow. Broad armoured shoulders, inset waists and a raised chapel abaft the fighting deck.
 import {build,material} from 'lib/mesh'
 export const shader=material(),detailRange=[.25,1]
@@ -33,7 +34,7 @@ export function chapter(m,lod,kind,grey=false,fish=false,battery=false){build(m,
  const tubes=relic?(['vd480','ve480','vf480'].includes(kind)?9:0):fish?6:barge&&!grey?6:van?4:hunter?2:0
  for(let j=0;j<tubes;j++){
   const x=tubes===9?(j%3-1)*.104:fish?(j%3-1)*.078:(j-(tubes-1)/2)*(hunter?.142:.079),y=tubes===9?-.139+.09*Math.floor(j/3):fish?-.064+.08*Math.floor(j/3):hunter?-.049:-.157,r=hunter?.06:.037
-  pipe(trim,x,y,-.49,.052,r);pipe(ink,x,y,-.494,.008,r*.73)
+  bore(g,x,y,r*.79,r*.79,(u,v)=>-.456+.009*(v+.05)/.185)
  }
  if(grey&&!small)for(const x of barge?[-.085,.085]:[0]){pipe(lead,x,-.158,-.494,.092,.063);pipe(gold,x,-.158,-.499,.015,.068);pipe(ink,x,-.158,-.501,.006,.05)}
  // Separate round cupolas. Single blue-white optical aperture for a lance.

@@ -14,7 +14,7 @@ const sheets={
   attack:['greentide',[['savage',3],['ravager',3],['onslaught',2],['onslaught',2],'killkroozer']],
   defence:['gothic',[['sword',2],['sword',2],['cobra',3],'dauntless']]},
  gauntlet:{attack:['greentide',[['savage',5],['ravager',5]]],defence:['gothic',['lunar',['cobra',4]]]},
- delayed:{attack:['kororvesh',[['castellan',5],['castellan',5],['defender62',3]]],
+ delayed:{attack:['kororvesh',[['castellan',6],['castellan',6]]],
   defence:t=>[navy(t),t?[['infidel',5],['infidel',5]]:navyPatrol]},
  sealed:{attack:t=>[navy(t),t?[['infidel',5],['idolator',4]]:[['sword',6],['firestorm',5]]],
   defence:t=>[navy(t),[t?'slaughter':'lunar',[t?'infidel':'cobra',3]]]},

@@ -1,3 +1,4 @@
+import {bore} from './hullPorts.js'
 // Solar clippers. Rig count, spread, sweep of trailing sabres, prow battery, pulsar, tubes, decks, Impalers.
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -97,9 +98,10 @@ export function weave(m,lod,key,fit='') {build(m,g=>{
  }
  if(fit==='K'){for(const x of [-.055,.055])lance(x,-.392,-.45);torp=0}
  if(ghost)guns(dragon?2:1,-.387,.055,-.36)
- if(torp)for(let i=0;i<torp;i++){
-  const x=((i%4)-Math.min(3,torp-1)/2)*.065,y=(torp===8?-.333:-.379)-Math.floor(i/4)*.068,z=key==='fang5'?-.473:-.405
-  rod(sea,x,y,z,-.127,.035,.042);rod(rim,x,y,z-.012,z,.035);rod(shade,x,y,z-.016,z-.012,.026)
+ if(torp){
+  const z=key==='fang5'?-.473:-.405,y0=torp===8?-.333:-.379,cols=Math.min(4,torp)
+  g.color(...sea);g.box([-cols*.033-.012,y0-.045-.068*Math.floor((torp-1)/4),z],[cols*.033+.012,y0+.045,-.127],.009)
+  for(let i=0;i<torp;i++)bore(g,((i%4)-(cols-1)/2)*.065,y0-Math.floor(i/4)*.068,.026,.026,()=>z)
  }
  if(bay)for(let i=0;i<bay;i++){
   const x=(i-(bay-1)/2)*.113,z=royal?-.395:-.218,y=royal?-.287:-.394

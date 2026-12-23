@@ -1,0 +1,17 @@
+[
+ {"name":"Justicar","nodes":[
+ ["Keynes","M",117,244],["Duvri","C",209,262],["Del","C",162,280],["Corun","H",194,304],["Calenth","C",250,303],["Rogan","M",117,319],["Sacrifice","U",252,353],["Justicar","H",176,356],["Nepulet","A",149,391]],
+ "edges":[[0,2],[0,5],[1,2],[1,3],[1,4],[2,3],[2,5],[3,4],[3,7],[4,6],[4,7],[5,7],[5,8],[7,8]],"notes":["Small raster type: Keynes and Del uncertain."],"features":{}},
+ {"name":"Voss","nodes":[
+ ["Voyn's Reach","H",412,244],["Eyueow","U",349,256],["Desos","P",476,258],["Praevoss","C",398,276],["Pseuvoss","C",453,300],["Voss","F",422,322],["Falchis","C",382,326],["Yarrs","M",473,352],["Molnar","H",348,376],["Ogden's Rock","M",476,398]],
+ "edges":[[0,2],[0,3],[1,3],[1,6],[1,8],[2,4],[3,4],[3,5],[4,5],[4,7],[6,8],[7,9]],"notes":["Eyueow, Desos, Pseuvoss and Yarrs uncertain at source resolution."],"features":{}},
+ {"name":"Desedna & Paleoth","nodes":[
+ ["Horkins","A",626,240],["Remembered","U",561,256],["Paleoth","C",681,267],["Konaeger","C",644,298],["Stricken","U",699,299],["Cloud's Spire","U",658,324],["UW/237/DCS/76","U",589,349],["Desedna","A",587,383],["Leyap","M",554,407],["UX/237/DCS/37","U",613,407]],
+ "edges":[[0,2],[0,3],[1,3],[2,3],[2,4],[3,5],[3,6],[4,5],[6,7],[6,9],[7,8],[7,9],[8,9]],"notes":["Horkins, Konaeger and Leyap uncertain. Heading lacks Sub-Sector suffix."],"features":{}},
+ {"name":"Armageddon","nodes":[
+ ["Umbridge 144","A",200,472],["Pan","A",248,488],["Arphista Penitens","P",134,492],["Semtexia","M",161,518],["Minerva","C",207,519],["Granica","A",254,520],["Basquit","A",248,553],["Armageddon","H",182,556],["Jopall","A",131,574],["Ruis","A",159,596],["Noctan","C",178,627],["Pyran","C",218,636],["Memphis E","A",131,654],["Monglor","M",241,663],["Krourk","M",278,673]],
+ "edges":[[0,1],[0,4],[1,5],[2,3],[3,4],[4,5],[4,7],[5,6],[7,9],[8,9],[9,10],[10,11],[10,12],[11,13],[13,14]],"notes":["Arphista Penitens is one two-line label. Readings Arphista, Semtexia, Basquit, Ruis, Noctan and final E of Memphis E uncertain."],"features":{}},
+ {"name":"Golgotha","nodes":[
+ ["Demios","F",389,485],["Ein","M",335,500],["Golgoth","I",407,520],["Golgarus","I",451,519],["Lost Hope","I",343,545],["Golgan","I",434,562],["Demiral","A",474,561],["IW/237/AS/93","I",396,600],["Ulap","C",485,641],["Meloch","A",449,647]],
+ "edges":[[0,1],[0,2],[1,4],[2,3],[2,4],[2,5],[3,6],[4,7],[5,6],[5,7],[6,8],[6,9],[8,9]],"notes":["Five I marks despite no I entry in the page key. Demios, Golgarus, Demiral and IW/237/AS/93 uncertain. Bright speck overlaps final letter of Ulap; uncertain."],"features":{}}
+]

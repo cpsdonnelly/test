@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import * as mines from '../mineFits.js'
 globalThis.bfgBench={}
-const a=await loadGame(['G','newGame','POINTS','CLASSES','fleetOf','buildPts','LISTS']);a.newGame();a.G.scen='fleet'
-const s=fs.readFileSync('online.js','utf8'),h={points:a.POINTS,classes:a.CLASSES,quota:()=>''}
+const a=await loadGame(['G','newGame','POINTS','CLASSES','fleetOf','commandMenu','buildPts','LISTS']);a.newGame();a.G.scen='fleet'
+const s=fs.readFileSync('online.js','utf8'),h={commandMenu:a.commandMenu,points:a.POINTS,classes:a.CLASSES,quota:()=>''}
 const {roster,encode,inspect,unpack}=Function('allowed46','fee46','limit46',s.slice(s.indexOf('const options=['),s.indexOf('let edit=null,wing'))+';return {roster,encode,inspect,unpack}')(mines.allowed46,mines.fee46,mines.limit46)
 for(const list of [11,12])for(const t of [0,1]){const b=roster(t,list);assert.equal(inspect(h,b).total,1000);assert.equal(a.buildPts(b),1000);assert.equal(a.fleetOf(b).cmd.ld,list===11?10:9);const fit=encode(b);assert.deepEqual(encode(unpack(h,{list,fit},t)),fit);fit[0]=2;assert(!unpack(h,{list,fit},t));}
 console.log('two starter prices, both commands and fit roundtrips, both seats')

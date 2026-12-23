@@ -1,8 +1,18 @@
+import {dataOut} from './cometCover.js'
+import {passed,holding921,tally,draftWin} from './draftTally.js'
+
+import {perimeterScore,perimeterReport} from './perimeter.js'
+
 import {edgeSlack,crossingSlack,deliveryGoals,sheetLimits as limits} from './rules.js'
 
 /* A stop condition is separate from the verdict: a draw is null, ordinary VP is undefined.
    Only data goes on the catalogue record. The sole position state lives on the battle. */
 export const goals={
+ 31:{result:'drill',report:'drill'},
+ 35:{result:'objectives',report:'eggs'},37:{result:'objectives',report:'orbit'},38:{result:'objectives',report:'contacts'},49:{result:'objectives',report:'harvest'},
+ 33:{result:'perimeter',report:'perimeter'},
+ 205:{win:'artefact',report:'artefact'},
+ 44:{win:'artefact',report:'artefact'},
  3:{stop:'infiltrate'},5:{def:2},9:{stop:'raid',win:'vp',report:'raid'},
  11:{stop:'reserve'},40:{entryExit:edgeSlack,stop:'fog'},41:{entryExit:crossingSlack,def:1,stop:'defenders'},
  48:{def:1},56:{stop:'relic',win:'relic',report:'relic'},59:{win:'mouse'},
@@ -24,11 +34,15 @@ export const goals={
  148:{atk:1,stop:'wing',win:'wing',report:'wing'},150:{stop:'mantis',win:'mantis',report:'mantis'},
  151:{stop:'battle',noLoss:true,win:'intact'},152:{atk:3,escorts:true,stop:'castellans',win:'escape',marker:'escort',report:'castellans'},
  153:{stop:'medicine',win:'medicine',report:'medicine'},154:{win:'survival',survival:true},
- 156:{stop:'battle',win:'thebes',report:'thebes'},159:{win:'landedValue'},163:{win:'savedValue'},
+ 155:{stop:'boarded',win:'boarded'},156:{stop:'battle',win:'thebes',report:'thebes'},159:{win:'landedValue'},163:{win:'savedValue'},
  168:{atk:1,stop:'arina',win:'survivors',required:'voidDragon4'},170:{stop:'spy',win:'spy'},
  171:{stop:'flagship',win:'escape',marker:'flag871'},172:{stop:'flags',win:'flags'},
  173:{win:'dragon'},174:{stop:'captive',win:'escape',marker:'captive877'},175:{stop:'survivors',win:'survivors'},
  176:{stop:'daemons',win:'daemons',report:'daemons'},183:{win:'landing'},185:{atk:2},
+ 84:{stop:'battle',win:'fall',report:'fall'},96:{stop:'prize',win:'prize'},157:{stop:'lair',win:'lair',report:'lair'},
+ 109:{stop:'quest',win:'quest',crippled:'lost',report:'quest'},112:{stop:'quest',win:'quest',crippled:'won',report:'quest'},
+ 158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
+ 161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
 }
 // The map gives the centre of the marked square and the half-width of the board.
@@ -65,6 +79,17 @@ export function cargoReport(r,ships,atk,running=0){
  const rule=r.delivery??deliveryGoals[r.n]??{},cargo=ships.filter(s=>s.freight683)
  const saved=cargo.filter(clear).length,lost=cargo.filter(lostShip).length,total=cargo.length,left=total-saved-lost
  const escaped=saved+'/'+total+' escaped · ',remaining=lost+' lost'
+ if(r.setup?.commerce){
+  const destroyed=cargo.filter(s=>s.dead).length,missed=lost-destroyed
+  return {saved,lost,done:!!total&&!left,line:escaped+destroyed+' destroyed'+(missed?' · '+missed+' withdrew':'')}
+ }
+ if(rule.transports){
+  /* Q-ships and escort carriers carry nothing, so they neither score by leaving nor keep the game going. */
+  const holds=cargo.filter(s=>!s.noCredit501),out=holds.filter(clear),gone=holds.filter(lostShip).length
+  const delivery1046=out.reduce((v,s)=>v+s.pts,0)
+  return {saved:out.length,lost:gone,delivery1046,done:!!holds.length&&out.length+gone===holds.length,
+   line:out.length+'/'+holds.length+' transports escaped · +'+delivery1046+' VP · '+gone+' lost'}
+ }
  if(rule.ledger){
   const delivery1046=cargo.reduce((v,s)=>v+(clear(s)?s.pts:0),0)
   return {saved,lost,delivery1046,line:escaped+'+'+delivery1046+' VP · '+remaining,done:!!total&&!left}
@@ -103,6 +128,15 @@ export function sheetStop(r,g,atk,api){
  const attack=s=>s.team===atk,defend=s=>s.team===def
  const present=team=>ships.some(s=>s.team===team&&alive(s))
  switch(rule?.stop){
+  case 'quest':{const q=ships.find(s=>s.quest);return !!q&&(q.dead||q.off||!!q.escaped)||!present(1-(q?.team??atk))&&!reserves(1-(q?.team??atk)).length}
+  case 'prize':return ships.some(s=>s.captured&&clear(s))||[0,1].some(t=>!present(t))
+  case 'data':{const hub=g.relayPost;return dataOut(ships,atk)||!present(atk)||!!hub&&!alive(hub)&&hub.boardedBy!==atk}
+  case 'bastion':return !present(atk)||ships.some(s=>s.bastion&&s.dead)
+  case 'hulk':{const q=ships.find(s=>s.doomHulk);return !!q&&(q.dead||q.low||q.off||!!q.disengaged||!present(def))}
+  case 'lair':return !present(atk)||!!g.lair?.done&&!present(def)
+  case 'governor':return ships.some(s=>s.slewGovernor)||!present(atk)&&!reserves(atk).length
+  case 'holds':return !present(atk)||!ships.some(s=>s.freight683&&alive(s))
+  case 'commerce':return !present(atk)||!ships.some(s=>s.freight683&&alive(s))
   case 'pursuit':return ships.some(s=>s.dead||s.leftHunt||s.escaped)
   case 'mantis':return ships.some(s=>attack(s)&&(s.dead||s.disengaged))||!ships.some(s=>s.cls==='city496'&&alive(s))
   case 'rescue':if(ships.some(s=>s.win1388||protectedLoss(s,rule)))return true;break
@@ -149,6 +183,7 @@ export function sheetStop(r,g,atk,api){
    const wing=ships.filter(s=>!s.team)
    return wing.some(s=>s.dead||s.disengaged&&!s.escaped)||wing.every(s=>s.escaped)
   }
+  case 'boarded':return ships.some(s=>defend(s)&&s.boardedBy===atk)||!present(atk)||!present(def)
   case 'battle':return !!((rule.noLoss||rule.commanders)&&ships.some(s=>attack(s)&&(!rule.commanders||!s.escort)&&s.dead))||
     !present(atk)||!present(def)
   case 'castellans':return ships.some(s=>attack(s)&&clear(s))||!present(atk)
@@ -169,7 +204,11 @@ export function sheetStop(r,g,atk,api){
 }
 
 export function sheetResult(r,g,atk,diff,freight,api){
+ if(r.code==='50116'&&g.ringHub)return g.ringHub.dead?atk:1-atk
  switch(r.goal?.result){
+  case 'drill':return passed(g)?0:1
+  case 'objectives':return draftWin(g,atk)
+  case 'perimeter':return perimeterScore(g,atk,api.crippled??(s=>s.hp<=s.maxHp/2)).winner
   case 'breaches':return g.past1048<limits.breachesDraw?atk:g.past1048>=limits.breachesWin?1-atk:null
   case 'transfer':return api.transfer().win?atk:1-atk
   case 'prizes':return api.prizes().win?atk:1-atk
@@ -178,17 +217,59 @@ export function sheetResult(r,g,atk,diff,freight,api){
  if(freight&&freight.winner!==undefined)return freight.winner
  return sheetOutcome(r,g.ships,atk,g.turn,diff,api.alive)
 }
+/* Capacity left in a convoy. A crippled hull keeps half, rounded down; one that ran while sound is not safe. */
+export function convoyHolds(ships){
+ let kept=0,total=0
+ for(const s of ships)if(s.freight683){
+  total+=s.holds
+  const hurt=!s.escort&&s.hp<=s.maxHp/2
+  if(!s.dead&&!s.hulk)kept+=hurt?Math.floor(s.holds/2):s.off||s.disengaged?0:s.holds
+ }
+ return {kept,total,share:total?kept/total:0}
+}
+/* A lone ship that must cross. It wins by leaving over the marked edge, or by outlasting its hunters. */
+const questGrade=(q,rule)=>{
+ const hurt=q.hp<=q.maxHp/2,safe=clear(q)||!q.dead&&!q.disengaged&&!q.off
+ return safe?hurt?{won:rule.crippled==='won',marginal:true}:{won:true}:{won:false}
+}
+export function questReport(ships,rule){
+ const q=ships.find(s=>s.quest);if(!q)return ''
+ const g=questGrade(q,rule),foes=ships.filter(s=>s.team!==q.team),lost=foes.filter(s=>s.dead).reduce((n,s)=>n+s.pts,0)
+ /* Warp Storm p.59: a hunter who lost over half the force only wins marginally. */
+ const costly=!g.won&&!g.marginal&&rule.crippled==='won'&&lost*2>foes.reduce((n,s)=>n+s.pts,0)
+ const fate=q.dead?'destroyed':q.escaped?g.marginal?'escaped crippled':'escaped':q.disengaged||q.off?'left by the wrong edge':g.marginal?'survives crippled':'holds the table'
+ return q.name+' '+fate+' · '+(g.marginal||costly?'marginal':'decisive')+' victory'
+}
+/* Medusa V: landings and kills against hulls still fit to fight. Orbital defences are not vessels. */
+export function fallTally(ships,atk){
+ const hurt=s=>s.dead||s.hp<=s.maxHp/2,own=ships.filter(s=>s.team===atk),navy=ships.filter(s=>s.team!==atk&&!s.fixed)
+ return [own.reduce((n,s)=>n+(s.fallPts||0),0)+navy.filter(hurt).length,
+  navy.filter(s=>!s.dead&&!s.disengaged&&s.hp>=s.maxHp/2).length+own.filter(hurt).length]
+}
 export function sheetOutcome(r,ships,atk,turn,diff,alive){
  const rule=r.goal??goals[r.n]
  if(!rule?.win)return undefined
  const a=ships.filter(s=>s.team===atk),d=ships.filter(s=>s.team!==atk),def=1-atk
  const live=s=>alive(s)&&!s.off,dead=s=>s.dead,win=ok=>ok?atk:def
  switch(rule.win){
+  case 'artefact':return holding921({ships})?.team??null
   case 'pursuit':return pursuitVerdict(a,d,atk)
   case 'mantis':return win(a.some(s=>s.depart1396&&!s.dead)&&d.some(s=>s.cls==='city496'&&live(s)))
   case 'rescue':return win(a.some(s=>s.win1388)&&!a.some(s=>protectedLoss(s,rule)))
   case 'relic':return d.some(s=>isReliquary(s)&&s.dead)?a.some(s=>!s.escort&&live(s))?atk:null:def
   case 'depots':return win(d.filter(s=>s.depot1384&&s.dead).length>=limits.depots)
+  case 'quest':{
+   const q=ships.find(s=>s.quest);if(!q)return undefined
+   return questGrade(q,rule).won?q.team:1-q.team
+  }
+  case 'fall':{const [x,y]=fallTally(ships,atk);return x===y?null:win(x>y)}
+  case 'prize':return a.some(s=>s.captured&&clear(s))?atk:undefined
+  case 'governor':return win(a.some(s=>s.slewGovernor))
+  case 'holds':return win(convoyHolds(ships).share<.6)
+  case 'data':return win(dataOut(ships,atk))
+  case 'bastion':return win(d.some(s=>s.bastion&&s.dead))
+  case 'hulk':return win(a.some(s=>s.doomHulk&&!s.dead&&(s.low||live(s)&&!d.some(live))))
+  case 'lair':return win(d.every(s=>s.dead||s.disengaged))
   case 'vp':return diff===0?null:diff>0?0:1
   case 'scout':return a.some(s=>s.taska967&&s.escaped&&!s.seen967&&!s.dead)||d.length&&d.every(dead)?atk:
     a.some(s=>s.ecf967)&&a.filter(s=>s.ecf967).every(dead)?def:null
@@ -214,6 +295,7 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
    return win((rule.required?!!lead&&clear(lead):a.some(clear))&&a.every(s=>s.dead||clear(s)))
   }
   case 'spy':return win(a.some(s=>s.spy868&&!s.dead&&(s.escaped||s.disengaged)))
+  case 'boarded':return d.some(s=>s.boardedBy===atk)?atk:!a.some(live)&&d.some(live)?def:null
   case 'thebes':return d.every(dead)?atk:!a.some(live)&&d.some(live)?def:null
   case 'lead':return Math.abs(diff)<=r.a*limits.lead?null:diff>0?0:1
   case 'hold':return a.every(dead)?def:turn>=limits.turn&&a.some(live)?atk:null
@@ -232,9 +314,13 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
 /* Preserve the sheet's own result wording, including its test/draft and award notices. */
 export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
  const {alive}=api,ships=g.ships,def=1-atk,rule=r.goal
+ if(rule?.report==='drill')return 'Drill · '+(g.drillKills||0)+' shattered · '+(g.ships[0]?.hp||0)+' hull · no awards'
+ if(rule?.result==='objectives')return 'Draft · '+rule.report+' '+tally(g,atk).join(' : ')+(rule.report==='contacts'?'':' · total '+mine+' : '+theirs+' VP')+' · no awards'
  const a=ships.filter(s=>s.team===atk),d=ships.filter(s=>s.team===def)
  const destroyed=d.filter(s=>s.dead).length,points=mine+' : '+theirs+' VP · ',none=' · no awards'
  switch(rule?.report){
+  case 'perimeter':return perimeterReport(g,atk,api.crippled)
+  case 'artefact':return (holding921(g)?'Artefact · '+holding921(g).name:'Unclaimed artefact · draw')+none
   case 'pursuit':{
    const m=a[0],n=d[0]
    return [m.dead?'Mantis destroyed':m.escaped?'Mantis escaped':m.leftHunt?'Missed escape zone':'',n.dead?'Daedalus destroyed':n.leftHunt?'Daedalus withdrew':'',m.pursuitRaid?'Daedalus · '+m.pursuitRaid:'',w===null?'Draw':'','Trial'].filter(Boolean).join(' · ')
@@ -246,6 +332,11 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
     ' · Tau capitals left: '+a.filter(s=>!s.escort&&alive(s)).length
   case 'depots':return ships.filter(s=>s.depot1384&&s.dead).length+'/'+limits.depots+' depots destroyed · '+
     (a.some(s=>s.hulk&&!s.off&&!s.gone)?'Tau uncovered':'No surviving Tau hulks')
+  case 'governor':return (a.some(s=>s.slewGovernor)?'The Governor is dead':'The Governor lives')+none
+  case 'holds':{const h=convoyHolds(ships);return h.kept+'/'+h.total+' holds survive · '+Math.floor(h.share*100)+'%'+none}
+  case 'fall':{const [x,y]=fallTally(ships,atk);return 'Invaders '+x+' · Medusa V '+y+' points'+none}
+  case 'lair':return (d.some(s=>s.dead)?'Gork’s Pay destroyed':d.some(s=>s.disengaged)?'Gork’s Pay withdrew':'Leigh’s fleet driven off')+none
+  case 'quest':return questReport(ships,rule)+none
   case 'raid':return api.raid(mine,theirs)
   case 'generators':return points+g.gen1150+'/3 generators'+none
   case 'hive':return api.verdict()+none
@@ -263,6 +354,7 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
  const prefix='Test · '+(w===undefined||rule?.report==='lead'?points:'')
  let text
  switch(rule?.report){
+  case 'artefact':return (holding921(g)?'Artefact · '+holding921(g).name:'Unclaimed artefact · draw')+none
   case 'lead':{
    const gap=Math.abs(mine-theirs),threshold=r.a/10
    text='Lead '+gap+' VP · '+(gap>threshold?'over ':'at or below ')+threshold+' VP (10%)';break

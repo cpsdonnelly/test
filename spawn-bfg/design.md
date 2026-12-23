@@ -1657,3 +1657,443 @@ Title → Learn. B2: 8 short XR drills, victory points before Cruiser Clash (two
 19 Dec · Previously both captains had to tap Resume for expiry after both lost seats. A waiting captain can now settle an expired clock from matching reciprocal, active, unpaused saved windows and balances in the same room. Mismatches wait for reconstruction. No unilateral clock estimate or new disconnect deadline.
 19 Dec · Standard expiry recovery: equal order counts alone excluded normal waiting captains. Accept the passive captain’s automatic one-phase lead only for the exact shared regular clock window, with the acting captain still unsubmitted. Other unequal states still wait. No clock budget change.
 19 Dec · Task 2/17 · Previously recovered results changed Elo without counting the rated victory, and a transient menu message could be lost. Use the same deduplicated rating and win/faction path as a live duel, retain the unread verdict on the captain until Return to Duels, and accept a matching rival receipt while waiting. Unrated sheets stay unrated. No combat feats inferred from an absent board.
+19 Dec · Fleet Duel clock arbitration. Previously each captain used a local wall reading and an exact timestamp tie could favour their own copy. Use the room's wall second for timed play, pause, resume, grace and recovery. For two live stamps on the current window take the newest revision then earlier start; for exact ties use one whole stamp in deterministic order, favouring the current running mask then earlier active expiry when masks and pause state agree. Different deadlines crossed in one update lose in order, not a draw. Conflicting offline saves still cannot award a unilateral victory. This does not move battle orders or scoring onto the server.
+19 Dec · Task 3, solo all modes. Previously an Aspiring Champion could lend a local reroll after command loss. XR core Fleet Commander Re-rolls + Chaos Secondary: destroy the remaining local pool on loss, immediate in Standard or at shared End for queued damage. Never remove another officer’s pool or spend a dead commander's saved reroll on Force. Ship detail shows the remaining local reserve or loss. Epoch 211; frozen 210 pilot comparison stays separate.
+19 Dec · Task 3 · Fleet Duel commander selection. Former two-rank toggle and two fixed officers replaced with standard solo command packages on the seven editable lists, including paid rerolls. Keep existing special-command exclusions, flagship rules, 1,000 total and bag doubling. Old legal packages encode identically. High bit in the first custom byte selects additional packages (Chaos: offsets 0–3 plus five basic Champion flags). Clash, fixed lists, solo play and training rules untouched.
+19 Dec · Crusade exception: the Master with three paid retries leaves 875 for hulls, between the no-barge ceiling of 870 and the with-barge floor of 895 in five-group Fleet Duel. Do not offer an impossible build. Solo menu untouched.
+19 Dec · Task 3. Armageddon Fleet Duel: instead of Navy-only, use the solo secondment check. Master (Ld10, 50, 0–3 retries at 25) stays on a Battle Barge, Admirals transfer only among Navy capitals. Resolve Marine raiding bonuses per incoming wave, not by the enemy’s first ship. No Crusade tactics or mixed escort squadrons. Existing command and ship identifiers retained.
+19 Dec · Task 3. Previously only Chaos offered a purchased local retry in editable duels. Navy ★ now assigns a Strategic Commander to a capital or escort squadron, including its own Force First option; S retries kept apart from fleet ↻, only doubled in the bag modes. First escort bears the cost, Ld and retry; admiral cannot move onto another commander. See provisional readings in audit/savi-guesses.md.
+19 Dec · Owner: SINGLE PLAYER and MULTI PLAYER, same rules. Replace the Fleet Duel display name but retain existing replay tags and saved books. Standard Gothic/Bastion/Armageddon secondary commanders now use shared prices, retry entitlement and Ld cap. Officer fittings on a standard formation translate to and from the compact representation on copies. Not a replacement for the two-seat match protocol. Existing restrictions on special formations and scenarios still apply.
+19 Dec · Owner wants the single player game in multi player too. The host uses the ordinary scenario chart before confirming network options; both captains use the single player builder for normal matches. Preserve actual shared equipment and formation choice through a versioned match roster and backup. Old compact books remain readable, no new simultaneous order option. Host clock and player-dependent controls remain, not campaign effects or the AI. No change to publication or the separate Sharp study.
+19 Dec · Cruiser Clash now uses the common muster view too. Store the captain's selected groupings, validate each hull via the single player Clash roster, match cruiser count against host size, disallow officers and refits, and retain the special Tyranid build allowance. Keep compact Clash books readable.
+19 Dec · Mobile planning: use one preview position and facing for the ghost ship, arrow, blue firing arcs and eligible target rings while dragging and after choosing a heading. Panning and zooming aren't courses. Multi Player draws the same blue sectors on the chosen group's drafted course. No combat changes.
+19 Dec · Previously automatic facing for manual deployment → user request for ship rotation. Tap a legal spot to preview, turn by 5°/45°, centre to reset, tap to reposition or DEPLOY to commit. Scenario-mandated directions remain; shared directions bind later placements. Multi Player takes group facing offsets before pairing and restores them with the captain's book. Zero is the old default.
+19 Dec · Creator: Chaos commanders optional under 750 points, mandatory starting at 750. XR07. Instead of hiding none behind the last rank, show REMOVE for optional command and release automatic command when trimming below threshold. Keep intentional choices, campaign officers and scenario-specific requirements.
+19 Dec · Owner: previously editable enemy strength had no achievement floor. For a 1000-point enemy allowance require at least 900 at muster to prevent farming. Other caps unchanged; no change to battle or campaign rules.
+19 Dec · Multiplayer parity: accept five more single-player weapon fits through the same validator and profile. Append only to preserve existing formation indices.
+19 Dec · Let captains open and correct non-campaign draft fleets before multiplayer validation. Include owner defaults by name from Single Player; edits work on a copy. No change to submission or order limits.
+19 Dec · Owner report: cannot confirm after Lock On. Touch fixed paths now wait for confirmation at the helm, preserving heading, distance and undo regardless of arc visibility.
+19 Dec · Owner requested movement highlight audit. Gold shows on-table reach with base clearance and moved squadron range, not disengagements. Fixed headings are centreline strokes. No movement rule change.
+19 Dec · Two-turn preview: initial gold sector describes the first tap with the second pivot reserved if available. Gold dots show on-board legal finish positions for the selected dial's 5° trims. Use current table bounds for intermediate pivots. Turn 2 still opens first when available.
+19 Dec · Multi Player uses the Single Player Shroud weapon fitter for Khopesh and Cartouche; append IDs without changing earlier captain books. Report all remaining unsupported upgrades together.
+19 Dec · Multiplayer Nightmare Field follows Single Player nightmare(): optional 20 cm projection, leadership and formation order effects, enemy flight sweep. Store target in the high byte of a firing order when not aiming at a wave. Explicit wave aim takes precedence.
+19 Dec · Bloodswarm raids opt in with the non-carrier fire toggle. Use the selected enemy group or nearest exposed target, within 10 cm at resolution. Apply +1 after the multiplayer raid roll. Shared Dynasty fleet can now transmit all five fits.
+19 Dec · Nightmare Field is independent of guns and wave priority. Reset clears both. Old firing books keep their high byte. When waves need that byte use a separate saved projection index by phase and group.
+19 Dec · Both battle screens share helm controls and phase button styling. Multi Player selects ships and targets on the table or from named lists, not two permanent strips. Keep clock, pause and simultaneous state transport independent.
+19 Dec · Multi Player plots movement from the table with Single Player turnSpan and newBearing; course records per group and movement index accompany confirmed orders. Old books without paths retain preset playback. Failed special orders use ordinary movement limits.
+19 Dec · Multiplayer custom groups no longer stop at five. Use the deployed fleet width (minimum five), including sunk groups. Keep 6/7 for wave modes, with extra ship, CAP and initiative choices in a separate saved column. Legacy five-group records keep their layout.
+19 Dec · Optional Text Movement in Gameplay for both helms (off by default). Type cm and L/R degrees per leg, extra distance and angle for Come to New Heading. Validate before confirmation, reuse current plotted path and shared order format. Special free movement and staged drives retain their controls.
+19 Dec · Shared look, controls and fleet editor are the target. Both helms use staged numeric sail inputs with heading before distance, solar limits and final pivot. Solo drive uses its existing 20 cm stages. Shared builder tabs use one faction rendering, with Library instead of editable opponent in multiplayer.
+19 Dec · Use solo thrust dice for new shared battles with both books opted in. Keep prior dice stream for saved games. Necron boosted distance multiplies the die by ten. Shared orders resolve after submission, not before course entry.
+19 Dec · Shared Necron typed boost records conditional turns at 20 cm marks before rolling; preview uses maximum thrust, failed orders go straight. Solo boost prompts after roll.
+19 Dec · Creator wants the solo flow. Replace required rules/faction/list/roster steps with scenario → shared editor → lobby. Optional match options from scenario; guests inherit host settings.
+19 Dec · Public/private roles → scenario (join selects an advertised scenario) → shared fleet, faction and subfaction editor → battle once paired. Reserve a private rival at role selection, never after fleet setup. Keep explicit custom map consent.
+19 Dec · Guest used to join only after editing. Now host acknowledges one guest before fleet selection so the guest can build for that scenario; Back frees the seat, Ready submits the fleet. No battle clock while choosing.
+19 Dec · Creator: remove Multi Player pre-map Rotate. Once the map and formations exist, select a placed group and use solo bearing controls. Deploy locks fleet headings before movement. Preserve fixed headings and old books.
+19 Dec · Owner: remove extra Options page. Host changes clock, mode, cruiser count and available map directly on the scenario screen.
+19 Dec · Replace fixed 1000 on agreed-point battles with shared presets and role allowances. Fleet Engagement keeps compulsory division headings. Fixed forces unchanged.
+19 Dec · Daemon Blockade uses half vs agreed minus 100; 90165 uses 750–1250. [Point and orientation notes](audit/scenarioBearings.md) separate source from implementation.
+19 Dec · Multiplayer Fleet Engagement replaces generic positions with formation choices and the solo A–D division arrows. Automatic spacing remains an adaptation.
+19 Dec · Creator replaces cycling point presets with − / + and a 100 → 500 → 50 → 100 stride in both scenario screens. Retain scenario bounds and two-choice tournament totals.
+19 Dec · Multi Player replaces automatic positions with map taps and per-group Deploy. Keep scenario bearing locks independent of placement. Simultaneous private setup, shared reveal.
+19 Dec · Creator override: separate Merchant and Protector selectable hulls both ways in both editors, including Clash and refits. Shared allies remain. No rewriting authored mission forces or old books.
+19 Dec 2026 · Creator found Normal and Hard too similar. One Hard choice now uses former Very Hard, including Watch per fleet. Preserve former search exclusions (alternate activations, Docks, Hidden Contacts); bench pilot identities unchanged.
+19 Dec · Diversions 90004: when eligible to board Metis, Crowe AI prioritizes the capture objective instead of ordinary damage valuation, as in alternate activation. No change to combat odds or victory rules.
+19 Dec · Supersedes automatic Crowe boarding. Standard evaluates gun/boarding splits at contact; alternate considers acting ship plus committed allies. My AI weights: capture 1, salvage draw ½, deferred capture discounted by half. No change to rules.
+
+19 Dec · 80102 is not a two-sided scenario. Exclude from future Sharp duels and new learning exports; historical scenario indices and existing recordings stay intact. No change to current run.
+
+19 Dec · Future Sharp duels and learning exports also hold the 19 print/generic trials listed in audit/printTrials.md. Reopen by verified sheet, no historical rescheduling.
+
+19 Dec · Retrieval draft: ordinary VP replaced with possession, nobody holds = draw. Searches, handoff and theft in build room only. Training hold remains.
+
+19 Dec · Quit mid-playback; record live cues instead of only inferring damage sounds. No change to battle outcomes.
+
+20 Dec 2026 · Perimeter #90006 held draft: replace ordinary VP with Warp Rift 28 pp18–19 loss points and explicit hulk outcomes. Without a hulk the trial is partial, never assume a +2 defence. No normal VP tiebreak. No release or training change.
+
+20 Dec 2026 · Dev drafts only: salvage actions (90006); egg count, orbital points, contacts and harvested points instead of standard VP winner (50406,60026,90169,90402); alternating blind wrecks and route searches in Retrieval. No changes to launch or eligibility. Open readings in guesses ledger.
+20 Dec · 80102 practice draft: first cruiser, scatter facing, six solo asteroid waves, undamaged survivor plus kill required. No campaign changes. See guesses.
+20 Dec · apply solo defender gaps to duel placement on its 12×8 display board (180×120 cm), including Alien Intervention 10 cm both modes. XR L370,516,651 in deployment index. Keep same-group exemptions. Existing battles not retroactively repositioned.
+20 Dec · Creator: other Imperial battlecruisers use Mercury's step, midsection, bridge and thrusters, retaining their weapons. Dev Ship Models → Index → faction → class → ship for Imperial, Chaos, Eldar, Orks and Rogue Traders. Tau by Protector, Merchant or Allied Auxiliaries only. Necrons, Dark Eldar, Space Marines and Inquisition go directly to ships.
+2026-12-20 · Creator: Dark Eldar now use gallery class sections rather than a flat list, like Imperial.
+2026-12-20 · Creator: Space Marines now use class sections instead of a flat gallery list.
+20 Dec · Imperial cruisers share battlecruiser hulls without dorsal guns. Avenger replaces flat grand cruiser sculpt with a Mercury-derived hull at +25% beam, +20% height, five drives, conventional bridge and two banks of eight twin mounts on each side. Both prow fits. No profile change.
+20 Dec · Creator requested shorter Avenger bridge. My pick: lower tower by a third above deck, retaining hull depth and gun decks.
+20 Dec · Creator: add hull depth around Avenger batteries, no protruding gun boxes above or below. Applies to standard and torpedo fits.
+20 Dec · Avenger: continuous armour to drives, both fits. Creator requested another slight tower reduction; my pick 59% of original above deck instead of 67%.
+20 Dec · Creator: spread Avenger outer drives and match centre diameter to all four, both fits. My pick: offsets ±.805 instead of ±.69, radius .484 throughout.
+20 Dec · Approved Avenger hull used for Exorcist (upper hangars) and Vengeance (upper lances), including torpedo versions. Lower twin guns retained.
+20 Dec · Vengeance both fits: replace oversized upper lances with Lunar-sized barrels per creator; preserve lower row and Avenger hull.
+20 Dec · Navy escorts: exclude bridge when comparing length, beam and depth. My art target near 8:1 length to deck width and 1:1 width to depth, preserving slimmer destroyers.
+20 Dec · No dorsal lance step on Imperial grand cruisers; no dorsal lances. Remove on both fits of each.
+20 Dec · Creator: slide Imperial grand cruiser bridge and antenna aft as a unit. All six fits, antenna near aft edge of engine casing.
+20 Dec · Escort drive and gun rings: cancel uneven transverse scaling so circular parts stay round.
+20 Dec · Imperial grand cruiser bridge: creator requests two illuminated glass rows, double only the support directly under the projecting bridge wings. Keep cap and hull scale.
+20 Dec · Imperial cruisers, battlecruisers and grand cruisers: creator reference image-u1d4u2bjp. Paired swept wings carrying forward-facing cylinders interpreted as retro thrusters. Visual only.
+20 Dec · Per creator, both retro wings moved aft together to the drive housing on all 21 Imperial variants. No change to armament or movement.
+20 Dec · Imperial retro wings: plain hull finish, no contrasting stripe panels or bands per creator. Aft position and nozzle details unchanged.
+20 Dec · Lower retro wings below slanted side panels on regular Imperial cruisers and battlecruisers per creator. Leave grand cruiser mounts unchanged.
+20 Dec · Grand cruisers: lower both aft retro mounts clear of the slanted panels on all six variants per creator. No shift along the hull.
+20 Dec · Grand cruiser underside: creator spotted cone tips embedded in armour. Seat eight cones on short mounting posts below the plating, retain retro wings. Visual treatment only.
+20 Dec · Creator supersedes lowered retro-wing decision. Delete five slanted plates each side; align both retro barrels to the centre of the main drive array, keeping their aft station. All 21 fits.
+20 Dec · Imperial escort exhausts match the capital ships’ orange per creator; windows keep their original colour.
+20 Dec · Imperial escorts: capital-style metal barrels and torpedo mouths, Firestorm lance hung under prow like a nova, no luminous tip. Cosmetic only.
+20 Dec · Escort dorsal cannon silhouette supersedes lance-like sleeves: original battlecruiser macro drum, short plain barrels. Church bridge on seven escort fits, not grand cruisers. Retain Firestorm lower lance.
+20 Dec · Creator flagged matching Sword and Firestorm. Sword gets a wider armoured bow, buttressed shoulders, twin-spire command chapel. Visual only.
+20 Dec · Sword bridge lifted on a taller armoured support to clear both dorsal guns. No cannon changes.
+20 Dec · Sword bridge correction supersedes lift: original height, omit lower middle chapel only. Keep flanking towers and upper span.
+20 Dec · Sword: join the side towers in one central bridge, no separate lower chapel. Keep windows clear of guns.
+20 Dec · Sword: compact bridge with inset octagonal steeple, no full-width pyramid.
+20 Dec · Sword: keep central bridge, shorten spike; stepped aft command deck and side galleries.
+20 Dec · Sword side windows reduced to clear steps; front windows unchanged.
+20 Dec · Sword: square-section spire and lower pointed caps over side and rear galleries. Keep central height and window clearance.
+20 Dec · Creator approved Sword bridge and requested same on Firestorm. Both share the five-spire gallery bridge; hull and weapon differences remain.
+20 Dec · Sword and Firestorm: clean red prows with ivory band, no orange lines.
+20 Dec · Creator: Imperial Havoc shares Firestorm hull and bridge, one dorsal triple gun, replace underslung lance with single cannon. Model only.
+20 Dec · Falchion matches Havoc including triple dorsal mount, one short underslung torpedo tube replaces prow cannon. Visual only.
+20 Dec · Torpedo visuals: replace launcher turrets with dark recessed mouths in prow armour per creator references. Preserve nova cannons and actual weapon rules. GLB rebuild: apply bore.py after retro.py.
+
+20 Dec · Trade Pinnace: include its two prow tubes in the flush-port pass (tradePinnace in rules.js).
+
+20 Dec · Extend flush torpedo ports to Ork armoured brows and orbital torpedo defence; keep ground missile silo distinct.
+
+20 Dec · Creator: Cobra and Viper smaller than 5+ Imperial frigates. Shared destroyer mesh including sensor Cobra now 10% shorter and 8% smaller across and vertically (art choice); existing 4+ armour unchanged.
+
+20 Dec · Creator replaces my 10% length reduction with 20% off original size uniformly for both Cobras and Viper (4/5).
+
+20 Dec · All seven Navy escort variants: plain swept retro wings beside the engine bank, nozzles facing forward level with main drive centres. Preserve destroyer scale.
+
+20 Dec · Creator: both Cobras and Viper share the five-spire frigate bridge at destroyer scale.
+
+20 Dec · Creator: all retrothruster mouths black and unlit, main engines orange. Avoid simultaneous firing appearance.
+
+20 Dec · Imperial battleship art. Creator: 1.5× cruiser length and 12 stations, two decks a side vs Mercury’s eight stations. Use Grand hull bridge and drive, keep cold retro nozzles. Equipment per Navy and Mechanicus XR. No changes to weapons or battle bases.
+
+20 Dec · Creator replaces flat Avenger command decks on Imperial battleships only with Mercury-style cathedral bridges. Both window tiers must sight forward above the highest lance. Hull length, gun rows and rules preserved.
+
+20 Dec · Imperial battleships: second dorsal mount now at the rear of its step, keeping the other two, deck and bridge fixed. Visual only.
+
+20 Dec · Creator: centre the aftermost dorsal mount on its own upper step. Middle remains at the back of the lower step, forward mount unchanged.
+
+20 Dec · Imperial battleships: trim unused forward length of the middle step and brass lip, keeping aft seam and all three turret positions fixed.
+20 Dec · Close the unwanted notch between rear dorsal platform and bridge foot on Imperial battleships. Keep turret and bridge positions.
+20 Dec · Raise Imperial battleship drive casing level with the upper lance step, lifting the top two exhaust assemblies intact.
+20 Dec · Creator wants extra battleship drives. My layout: seven in 2–3–2, smaller outer pair in middle row, unchanged five and unchanged speed.
+20 Dec · Battleships: replace uneven auxiliary pair layout with a regular hexagon of six full drives around one equal central drive.
+20 Dec · Battleships: both retrothruster wings and black mouths align with the new centre drive of the hexagonal cluster.
+20 Dec · Creator: Apocalypse, Oberon and Emperor (including shared hulls) show their 15 cm speed with five drives in an X, omitting the uppermost and lowermost engines. Other battleships retain seven. Art only.
+
+20 Dec · Creator: on Apocalypse, Oberon and Emperor move both outer rows equally away from the middle for a taller X. Centre drive and wings fixed.
+20 Dec · Battleships: navy drive casing replaces brass roof at unchanged deck height. Both side window rows fit between towers.
+20 Dec · Creator prefers battleship bridge silhouette. All seven Imperial escorts replace their five-spire chapel with the Apocalypse vaulted nave, paired tall side towers and smaller aft pair, double windows and escort-sized footing. Destroyer reduction retained.
+20 Dec · Orange crossing upper towers: blend continuous brass and luminous bands into navy structure on 15 Navy cruisers/battlecruisers; retain individual arched lights.
+20 Dec · Art choice from Armageddon feedback: raise forward arches .29 model units for visible clearance, same lift for cruisers. Visual only, creator verdict open.
+20 Dec · Imperial light cruisers: 75% Tyrant length, six station bays instead of eight. Use raised bridge, main and retro drives, fit lances or hangars instead of guns where applicable. Visual choice: slightly slimmer beam and height, retain matching prow armament. No stat changes.
+20 Dec · Supersedes 75% length: six half-width single-barrel gun boxes, compact launch and lance bays. My length pick 63% of Tyrant (16% shorter than previous), keeping beam, height and prow weapons. Visual only.
+2026-12-20 · Creator correction: Imperial light cruisers only, overall beam 75% of Lunar (was .30208, now .27051); keep compact length and height. No change to escorts or battle rules.
+2026-12-20 · Oversized light cruiser bridges (creator feedback). My pick: reduce chapel height above plinth by 40%, width by 28%, length by 37%, retaining paired towers and arched windows. Art only, awaiting creator verdict.
+2026-12-20 · Light cruiser dorsal guns: my art choice, twin boxed housings on brass bearing races at 2.36 instead of 3.27, optional single lance at .918. No armament changes. Awaiting creator verdict.
+2026-12-20 · Creator: no raised second weapon deck on light cruisers. Remove inherited step even on Dauntless; optional Mechanicus lances retain only a narrow rotating pedestal to clear twin guns. Supersedes step placement, no rules changes.
+2026-12-20 · Endurance image: chapel resize pulled cone tips toward centre without moving bases. All 12 light cruiser variants: replace cones with bevelled buttresses centred on pillars. Check partial transforms around neighbouring geometry in future.
+2026-12-20 · Creator: Dauntless lance model has one large prow lance instead of three barrels. Lunar nova silhouette at 70% scale, keeping hull size, gun projects beyond ram. Torpedo fit and game statistics unchanged.
+2026-12-20 · Smaller stern for 20cm Imperial light cruisers per creator: my visual choice 20% smaller in all three dimensions from the engine room aft including the wings. Endeavour, Endurance and Defiant including Mechanicus and lance fits. Keep 25cm hulls unchanged. No battle rule changes.
+2026-12-20 · Creator undo: 20cm light cruisers return to the previous full-sized engine sections and wings. Supersedes the 20% reduction.
+2026-12-20 · Creator undo: reverted the recessed stern on nine 20cm fits. All Imperial light cruisers keep projecting thrusters.
+2026-12-20 · Creator clarified overhang means sideways beyond the flat stern. Keep full rearward length. Only the nine 20cm Endeavour/Endurance/Defiant variants get slimmer main engines moved inboard. My fit: 71.6% diameter, leaving a small margin inside the rectangular stern. No changes to the two 25cm classes, wings, bridge or rules.
+2026-12-20 · Creator: five thrusters for 25cm light cruisers in same slightly overhanging footprint. My fit: 16% thinner, four corners around one centre engine, full length, original outside edges. Siluria and both Dauntless prows only; no 20cm, wing, bridge or battle-rule changes.
+2026-12-20 · Creator distinguishes 25cm Imperial Mercury (both prows) and Cardinal from 20cm cruisers and battlecruisers by stern. My fit follows accepted light cruiser treatment: five full-length engines in an X with slight overhang (.84 original diameter), four slimmer engines inboard on standard 20cm hulls (.716). No change to weights, speeds, retro wings or grand cruisers.
+2026-12-20 · 20cm cruiser stern follow-through: Relentless plus four Mechanicus cruiser classes in both prows, original four drives scaled to 74% diameter (my fit for the shorter rectangular stern), no change to length or exhaust colour.
+2026-12-20 · Creator reference: Emperor and Oberon have sensor equipment in the prow. My interpretation of the supplied image: stepped paired receivers on both cheeks, staggered contact rods, an optical lens and a longer lower aerial. Navy, Dominus Astra and Mechanicus fits share these hulls. Keep the prow batteries, hull scale and existing sensor leadership bonus; gallery bounds include the tips. No battle rule changes.
+2026-12-20 · Creator reports eagle/sensor clash. Raise gold prow eagle along armour slope and separate shoulder feather trim from sensor pods on both Emperor and Oberon families, keeping new arrays and battery mounts intact.
+2026-12-20 · Creator flagged prow cannons clashing after the eagle lift. Replace high forward mounting with a low circular triple battery and shorter side pinnacles on all five Emperor/Oberon fits. Keep the eagle and sensors; first dorsal battery must clear the whole prow when firing ahead.
+
+2026-12-20 · Creator: Emperor broadsides change from a full upper launch row and lower cannon row to two rows of cannons forward, two rows of launch bays in the middle and aft, mirrored port and starboard. Includes Dominus Astra and Mechanicus Emperor. Oberon, prow equipment and battle profiles unchanged.
+
+2026-12-20 · Creator: replace Oberon’s mixed upper lance/launch and lower cannon layout with three double-deck sections on each broadside: forward cannons, middle lances, aft launch bays. Navy and Mechanicus Oberon; no prow, Emperor or rules changes.
+2026-12-20 · Creator likes Imperial ship art and supplied reference views for the Tau Protector, Emissary, Custodian and Hero. Replace stretched generic hulls with a broad curved wing and round bridge, swept hammerhead, forked carrier with illuminated disc, and segmented cruiser with half-disc bow respectively. Photo palette, weapon-class fits and refit distinctions, no battle changes.
+
+2026-12-20 · Tau display spans (my picks): .86 Protector, .74 Emissary, 1.32 Custodian and .49 Hero; existing tabletop bases and role separate.
+2026-12-20 · Creator: Hero and Explorer share a fishbone form, bow, middle ribs, stern. Hero two middle sections, Explorer three with a different armament and longer hull. Explorer reference u5v0mpulk.
+
+2026-12-20 · Creator reference u9wcuw5q1: Merchant cruiser has a rounded bow, four shoulder batteries, two empty gravitic hooks on transverse arms, no attached Orcas. All towed escorts detach before battle. Dal’yth swaps the hooks for ions. Battle rules unchanged.
+
+2026-12-20 · Creator Orca photo u1r2n7i11: replace generic escort with cambered ochre hammerhead, stepped lit command block and slender drive section. Independent gunship, never displayed on a tow arm. No profile changes.
+
+2026-12-20 · Creator Messenger u6xpl9fk4 and Defender u3orjh85j: Defender about 50% bigger than both other Merchant Fleet escorts. Match Orca and Messenger beam at .278, Defender .417, similar length ratios. Crimson tracker and broad silver heavy escort with wing rails and gravitic launcher. No base, combat or roster changes.
+
+2026-12-20 · Creator Castellan u279xuf16 and Warden u9c5c4gog: curved outer blade wings and white/yellow launcher rails on Castellan and Heavy Escort fit; swept angular Warden wings, rounded central nose, gold-collared guns and twin engines. Detached Warden as for Orca. No profile changes.
+
+2026-12-20 · Escort art scale (my picks): .278 Orca and Messenger beam; .417 Defender following creator. Castellan .48 including Heavy fit; Warden .395 including Ly’tan ion fit. Same battle bases and weapon rules.
+
+2026-12-20 · Creator: simplify the over-detailed Tau ships. Replace etched, studded armour and repeated service details with broad smooth shells, keep visible weapon fits and class silhouettes, Hero / Explorer section counts and Defender scale. Art only.
+2026-12-20 · Creator Tau Orbital City and Security Orbital elevation + spec sheet. Three roof levels over an inverted stepped core for City, smaller two-ended spindle for Security. Retain existing table widths and profiles; launch bays and empty hook fittings only on City, ion mount only on Security.
+
+2026-12-20 · Creator support elevations. Art only: Heavy Transport, Fast Clipper, Armed Freighter, Conventional Transport, System Escort, Fire Ship, Escort Carrier; Space Station, Orbital Dock, 3 platforms, dormant and activated Blackstones. Ship Models → Support Assets. Use each profile's existing battle art footprint and actual new height; leave game rules, bases, list legality and replay keys alone. The open cradles and the plan views are my reconstruction, not printed plans.
+2026-12-20 · Creator: a single white scheme on Tau ships for now; overrides ochre, wine, yellow, gold and blue hull paint on individual references. My choices: cool white principal plates, silver-grey joints, graphite apertures and cyan lamps. Includes courier. Detached allied races keep their own colours.
+
+2026-12-20 · Demiurg auxiliaries from creator elevations d0b81b5f. Keep all three commerce ships in Tau → Allied Auxiliaries, independent industrial colours, existing length, base, battle stats and alliance rules. Fit distinct silhouettes (Stronghold needle, twin stacked cargo banks and deep fin; Bastion open double spine; Citadel narrow spar and hammer prow). Centre all three in the turntable and add pinch beside the existing tap zoom buttons.
+2026-12-20 · Creator Kroot Warsphere and Nicassar Dhow miniatures. Kroot: opposed plated shells around an exposed connector with radial guns. Dhow: low rounded delta, stepped dorsal and ventral fins, paired flank batteries; independent ship in battle. Same Allied Auxiliaries shelf, lengths and battle rules as before.
+2026-12-20 · Creator's ten Eldar Corsair drawings (06:53). Visual replacements only: four escorts, two light cruisers, Eclipse, Shadow, Supernova and Void Stalker. Carry the Hellebore silhouette through the keel torpedo swap. Keep class lengths for both loadouts, measure sail height and width off the models, retain original bases, rules and replay IDs. Art choices: preserve the fleet’s pearl, teal and rose palette and infer the hidden faces from the plates.
+2026-12-20 · Creator 07:00 elevations distinguish Imperial hulls while retaining existing weapon and drive decisions. Dauntless' ribbed waist against Siluria's diagonal inserts, both with a swept face; Endeavour/Defiant/Endurance and Mechanicus refits get inserts and a hooked armoured prow. Raked Cobra/Viper, long scooped Sword/Firestorm, stepped Havoc and slab-sided Falchion incl. sensor Cobra. No profile or game-rule change.
+2026-12-20 · Creator Cardinal elevation: unlike the Imperial plough prows, Cardinal has a pointed upper blade above a raked lower jaw. Preserve the five-drive stern and profile. Model only.
+2026-12-20 · Creator Ramilies plate: replace the generic Imperial keep with a four-quadrant cathedral fort (0.92 span, my fit matching previous gun tips), gallery Imperial Fortresses. Marine monastery retains its own previous shape. Existing battles and replay keys unchanged.
+2026-12-20 07:06 UTC · Creator's Avenger vs Mars drawings supersede the common plough for Imperial grand cruisers only. Avenger, Vengeance and Exorcist incl. torpedo refits: low taper, swept side inlays and solid horizontal beak. Retain Mars, broadside fits, bridge, drive, scale and all rules. Apply grandBeaks.py after retro and bore.
+2026-12-20 07:09 UTC · Creator's Mechanicus Heavy Escorts drawing: separate Explorator Nova, Gladius and Hunter art, not replacements for Marine ships sharing the rules profiles. Gallery under Adeptus Mechanicus escorts; select by faction at deployment and record display aliases for new replays. No point, weapon or fleet rule edits.
+2026-12-20 07:16 UTC · Creator Mars side elevation: add missing downward wings to Imperial cruisers and battlecruisers. Paired swept ventral fins aft, distinct from level side retrothrusters. 15 imported fits plus Relentless. Preserve model length by compensating for deeper keel, including replay display. No fleet, combat, grand/light cruiser or Mechanicus change.
+2026-12-20 07:18 UTC · Creator supplied ten Chaos side drawings. New profiles on 14 existing keys incl. four prow swaps. Raked and pierced line ships, deep rudders and stepped armoured prows on the three older grand cruisers, serrated Styx and open arched Planet Killer with axial Armageddon Gun. Preserve per-class lengths, combat rules and fitting IDs; read updated dimensions in replays.
+2026-12-20 07:20 UTC · Creator: skull and cog throughout the Adeptus Mechanicus. Eight standard cruiser fits use the matching Imperial hulls, wings, decks and one dorsal lance. Light cruiser lance remains the optional torpedo replacement. Explorator escort art selected separately by faction; shared Navy and Marine classes unchanged. Preserve fitted variants in gallery, deployment and new replay keys. No profile or roster edits.
+2026-12-20 07:30 UTC · Creator supplied 16 Chaos elevations: four escorts (Havoc raider, NOT Navy nhavoc), three light cruisers, five cruisers plus Murder lance refit, three heavy cruisers and the Chaos Space Hulk. Separate the latter from the Ork leviathan. Keep the class IDs, model lengths, Imperial ships, previous Chaos batch and combat tables intact. Fit high dorsal guns on stepped mounts and flank weapons outboard.
+2026-12-20 07:35 UTC · Art batch from creator plates 7011,13,15,17,19,21. Grey Knights and both Inquisitorial patterns, amidships skull-and-cog on the Mechanicus Lunar and Endeavour incl. refits; six Rogue Trader examples and Universe. Worked configurations use the same fixed appearance whether or not the builder wrote the yard array; custom loadouts still use their component fits. No change to stats, roster or replay codes.
+2026-12-20 07:39 UTC · Creator plates 7023/25/27/29/31. Art only. Space Marines keep their own silhouettes and cobalt livery, distinct from Grey Knights and Mechanicus. Convoy ships and Minor Xenos are grouped under Rogue Traders. Unavailable hulls/fits (three Venerable conversions, two Rapid Strikes, second Carrack, Clipper) are catalogue studies only; actual notable cutter refits follow fittings. Retain the 7021 set.
+07:39 continued · Strike cruiser prow torpedo and bombardment refits, with and without side bays, added as four gallery studies according to p.136. No new builder options. Study suffix distinguishes the display-only entries.
+2026-12-20 07:42 UTC · Creator 7035, Craftworld Eldar. Wyrm, Void Dragon, Dragonship, Wraithship, Shadowhunter including keel, prow and ghostship fits. Reuse the Corsair colours, distinguish Ghostships with icy sails and keel batteries, retain roster and rules.
+2026-12-20 07:46 UTC · Art from the creator's Dark Eldar plate and Shroud photo: Torture, Succubus, Corsair, Subjugation, convoy transport and Tormentor. Dynasty masks retain the paired upright wings and stepped pyramid. No combat or fleet changes.
+2026-12-20 07:56 UTC · Creator 7046. Necron Scythe Harvest Ship model: copper inset vanes, forked silver bow and open rail tail. Same .8 length, no roster or rules changes.
+2026-12-20 07:57 UTC · Creator Cairn image: broad open crescent with radial green tracery, thin bronze outer rim and stepped tomb aft. Preserve 1.1 length and original combat profile.
+2026-12-20 08:00 UTC · Creator Jackal & Dirge elevations. Jackal taller, added midships armour and pyramid cluster; Dirge low with longer visible circuit. Same .42/.38 lengths, profiles unchanged.
+2026-12-20 08:00 UTC · Shroud variants: retain photo-based standard. Seven Dynasty refits use paired upright crescent vanes based on three side elevations. Stepped tomb retained between. No change to rules.
+2026-12-20 08:01 UTC · Creator: Cairn must read as crescent, not pan. Replace circular band and long tail with two intersecting arcs and pyramid embedded on broad back. 1.1 now maximum span instead of length. Art only.
+2026-12-20 08:06 UTC · Creator Ork elevations. Five escort, three cruiser, two battleship and Ork Space Hulk stock models replaced. Same lengths. Refitted component models separate and unchanged.
+
+2026-12-20 · Creator: Gothic checkpoints every 20k now compare tuned vs Normal and Normal vs Normal only (20 each). Drop the extra stock arm, retain past records. Training opponents unchanged.
+2026-12-20 · Imperial Navy: creator corrected paired ventral fins to one central wing, missing on grand cruisers and battleships. All 16 cruiser/battlecruiser fits centered, 6 grand and 8 battleship fits equipped. Escorts unchanged. Retrothruster mounts stay paired.
+2026-12-20 · Creator: oversized split dorsal wing on Iconoclast → one small centered fin. Same hull length and armament.
+
+2026-12-20 · Creator elevations replace Terminus Est, Wage of Sin and Scion of Prospero shared placeholders with dedicated models, existing lengths and rules.
+2026-12-20 · Slaverer elevation replaces fourth shared placeholder. Same length, stats and eligibility.
+2026-12-20 · Shroud art: simplified standard only, smooth crescent vanes, three gold tiers instead of seven. Refits unchanged.
+2026-12-20 · Creator extended Shroud simplification to all seven refits. Removed layered panels, wirework, studs and stern spikes. Three tiers, keep refit fittings.
+2026-12-20 · Omnissiah’s Victory: creator prefers vertical alignment. Moved four broadside lance mounts per flank from split upper banks to the middle battery, two above two. Dorsals and stats unchanged.
+2026-12-20 · Clarification: four lance centres form a square on each broadside of Omnissiah’s Victory, equal pitch both axes.
+2026-12-20 · Creator moved the square lance group on Omnissiah’s Victory from midships to the aftmost battery on both sides. Macrobatteries fill the middle.
+2026-12-20 · Ark: centred each lance in its own housing by narrowing the housings around the square, retaining aft position and spacing.
+2026-12-20 · Supersedes equal pitch and narrow boxes: original broadside housings fixed; lances follow box centres in the aft 2×2 bank.
+
+2026-12-20 · AdMech: one central ventral wing like Navy on 8 cruiser, 6 light and 5 battleship fits. Separate retrothrusters and escorts unchanged.
+2026-12-20 · Imperial light cruisers: small centred ventral wing added on all six fits. Existing drives and lateral wings unchanged.
+
+2026-12-20 · Venerable Strike Cruisers: creator wants Imperial grand cruiser shape. Heavy, Battlecruiser and Grand gallery fits now use the three Navy grand cruiser masters with chapter colours. Rules unchanged.
+2026-12-20 · Space Marine gallery only: added Chaos Repulsive, Executor, Nephilim and Retaliator alongside Imperial venerable studies. Creator holds all venerable strike cruisers out of fleet lists pending Marine conversions (Imperium p.137). No playable profiles or roster changes.
+
+2026-12-20 · Creator: Imperial or Chaos battleships may serve as Marine battle barges; names indicate the hull. Replace generic Marine barge art on Emperor, Apocalypse, Oberon, Desecrator, Retribution and Relictor with their parent silhouettes in chapter livery. XR03 lines 53–64: keep separate Marine profiles, no parent refits. No roster changes.
+
+2026-12-20 · Desecrator battleship and battle barge: creator flagged missile-turret appearance. Replace projecting square rack with recessed torpedo tubes. XR Marine and Chaos tables both S9. Staggered five over four my visual choice; artwork only.
+2026-12-20 · Extend same recessed S9 prow to Relictor Chaos battleship and Marine barge per creator. Both XR profiles confirmed, five over four my layout.
+2026-12-20 · Desecrator recessed S9 treatment extends to Desolator and Despoiler Torps. XR Chaos table: retain two prow bays on refit. Standard carrier untouched. Art only.
+2026-12-20 · Scion of Prospero: same creator correction for the torpedo rack. XR Chaos profile S9 and prow bays S3. Art only, same five over four layout.
+2026-12-20 · Same recessed tubes on Wage of Sin, six per XR Chaos table. Two rows of three my layout. Raised the lip above the top row on both it and Scion for clearance.
+2026-12-20 · Slaverer shares recessed torpedo housing, preserving its S8 profile from XR Chaos; two rows of four my layout. No game rule changes.
+2026-12-20 · Creator requested recessed torpedo prows on six more Chaos fits. GitHub XR Chaos: S6 Repulsive and torpedo refits of Retaliator, Nephilim and Executor; S4 Schismatic and S2 Infidel. Preserve non-torpedo fittings. Art only.
+2026-12-20 · AI responsiveness: split live planning at candidate boundaries, preserve the same move grid and offline policy. Cache common dice distributions, fixed pilot weights and per-position evaluations; no difficulty or speed-control change.
+2026-12-20 · Corrected the earlier wing addition: the six Imperial light cruiser fits use the original wingless bodies again. Q-ship retains the monitor placeholder using its actual yard name. Shared marker width and contact distances for cohesion, approach, hazards and HUD; no rules change.
+
+2026-12-21 · Task 9 · “you need to work on making the campaigns work”. Sector campaigns now have title entry by fleet list and a direct continuation from results, instead of requiring discovery of the enlistment toggle and Fight Again. My UI choice: reuse Fleet Battle, player attacking by default, existing Incoming Orders optional. Same last-system objective. Persist muster and opponent for return to the sector, not a mid-battle snapshot. Keep the register through reductions, offer an eligible detachment within territory limits, and resolve saved appeals before the next battle. Keep practice and careers separate: no Hard AI step in an enlisted engagement. No fan sheet change, release, overwriting prior saves on entry, or training change.
+
+2026-12-21 · Campaign continuation, XR15 and XR16:39. Replace automatic winner/front substitution with a choice after a successful player attack on the fought adjacent site, before repairs. AI takes legal claims. Ork double invasion retains both gains or a neutral consolation. Raids never transfer control. Raider AI aims at player holdings in rotation (my targeting preference, not a printed restriction); regular captains keep their selected front. Reveal a base only by search. Its loss disables that base, not the faction. Keep old selections and lost markers; manually reselect a previously removed faction. See audit/campaignRules.md.
+
+21 Dec 2026 · Sector campaigns. Legacy seven-system registers stay on the old path. New wars are keyed by printed Remastered plate and player list; use XR 15 for orders, repairs, renown and required chapters. Separate roll-off, starting choice, fixed permanent rosters, detachment selection and optional opponents. Retain creator's last-system ending. Unknown Eidolon grades block commissioning. No change to training or the campaign victory criterion. See audit/campaignStatus.md for scope.
+
+- 2026-12-21 · Printed wars: enemy crew records follow register IDs, not class order. XR 15 experience and replacements. AI choice: train skills from Ld 8.
+22 Dec 2026 · Missing entry points reported. Single Player now links saved charts and the existing solo war desk. Host map selection preselects the compatible scenario and map. No change to release eligibility, campaign rules or guest authority.
+22 Dec · Creator wants versus and cooperative campaigns. Sector Command prototype on the 23 eligible charts, separate from solo. Host register and guest dispatch, two home picks, attacks via links, victorious attacker may claim, last primary system ends play. Provisional abstract three-order exchanges instead of tabletop battles. Not chapter parity.
+22 Dec · Creator replaced Legacy Sectors flat fleet selection with Custom Campaign: player faction → main enemy → optional raiders. Preserve existing campaigns and printed war restrictions.
+22 Dec · Torpedo aim line warns of friendly contact on the initial run, without vetoing a launch. Interception and damage still depend on play.
+22 Dec · Extend manual launch warning to friendly ordnance. Estimate earlier salvos on current heading; only fighters eligible for interception count.
+22 Dec · XR14 special openings: manual human setup for the Navy in Gauntlet, defenders in Pelucidar and Surprise Attack, both sides in Alien Intervention and Macharia’s End. Preserve entry and reserve stages.
+
+- 2026-12-22 · Scenario labels: source-based faction filter and briefing, not keyword guesses. Named forces need not be mandatory. No change to muster, training, public access or campaign rolls.
+
+2026-12-22 · Solo incoming orders: creator replaces wildcard mission roll with optional bonus Gunnery Practice on D6=1. Never consumes enemy orders, a chapter or a campaign turn. Dev only.
+2026-12-22 · Creator: after type and before mission, D6 1–2 draws a nonstandard scenario of that type, 3–6 normal table. Solo dev rolled orders only. Never replace a prescribed chapter or hidden base assault.
+22 Dec · Priority: replace blanket fan exclusion in solo dev orders with scoped trial eligibility, not direct enlistment. On extra battle: second die selects bank (4+ fan), original face indexes it. Equal odds. Preserve registered ships and losses. No change to public or training.
+2026-12-22 · Expand dev incoming orders: 36 extra battles via two dice, three extra raids (two major). Fleet Engagement only: D6 1–3 draws one of two equal-cap variants, otherwise original. Other variants await muster support. Provisional trials count losses. Search unchanged.
+22 Dec · New solo campaign orders: toggles per standard and extra scenario, extra master switch retains individual exclusions. Keep one standard per type, empty extras fall back to standard. Fixed chapters and hunts exempt. Practice separate. Existing saves unchanged.
+
+22 Dec · Solo dev raids: add Boarding Party (space half) and BBGM Blockade Run as variant only on its parent. Existing exclusions apply.
+22 Dec · Hunter, Prey (Warp Storm p95) in dev solo extra raids, one slot rather than also weighting Raiders. Escort gate, replacement raid if muster unavailable, no territory. Provisional orbit approximation in audit/savi-guesses.md.
+22 Dec 2026 · Step 3.5, creator change from flat 1–2: raid (including major raid) draws extra only on 1; battle draws extra on 4–6. Chosen types follow the same rule. Variant roll remains separate.
+22 Dec · Dev solo Hunter, Prey and Raiders get D6×10 separate face-down platform allowance; Defensive Ring reserves minimum station and platform budget, BBGM rolls centre and three defence packages with optional grouping. Trial limits in audit/savi-guesses.md.
+22 Dec · Dev solo marker trials for all eleven cases in audit/markerReview22.md; reserve until due or revealed, not defeated while still waiting. Minor Engagement layout choice, wider platform placement. Trial details audit/savi-guesses.md.
+22 Dec · Defensive Ring BBGM defence rolls 4–6 then 1 or 3 now field ASC 2.0 Defender or Enforcer instead of skipping. Scenario only. Commander still unavailable.
+22 Dec 10:57 · Creator replaces missing BBGM Commander with a Dauntless-like house profile: same port/starboard guns, HP, shields, speed and turrets; no lance. Free rolled scenario defence only, not a purchased fleet entry.
+22 Dec · Creator allows reserves for support, explicitly Craftworld → Corsair Solaris. Dev solo BBGM Ring and Docks: printed or separate roster/reserve picks. House caps 125 cruiser (including provisional Commander), 60 monitor and 100 Docks patrol. Patrol = one type, 2–6 (2–4 for multi-hit). No regular roster ratios on these external units.
+2026-12-22 · Creator sets Haven Spire to two shields (previously zero in game, four in transcription), by analogy with 150-point stations. Retain MMS holofields.
+2026-12-22 · Dark Eldar: remove optional tracking marks (XR 08:47–49) entirely at creator request. Active shadowfields retain their 2+ save regardless of prior gunnery hits.
+22 Dec · Deployment repair pass based on archive setup maps. Assault defender roll deferred to end of first turn; Minor Engagement uses a shared deployment and turn roll. Contacts try to fit complete formations. Provisional cases remain dev only.
+2026-12-22 · Creator house rule: previously only Shroud had a Negative Energy Veil. Cairn, Reaper and Scythe may now trade 2 maximum and starting hits for the same veil at no points change. Shroud unchanged including War configuration.
+2026-12-22 · Replace all-fan exclusion with per-sheet checks for solo selection/resume and separate Duel clearance. A verified run is not approval. Keep unresolved, incomplete, unapproved or review-only missions private. Campaign and training rules unchanged.
+22 Dec · Dev C2: move fragments to actual field exits and stop asteroids on first planetary contact. No unrelated Rift BP. C3: wrecks 10cm from giant surface. Neither defines auxiliary fleets; no guessed awards or release.
+22 Dec · C2–6 dev trial only: captain designates auxiliary units at setup. Printed BP values, provisional roster/survival/first kill interpretation; no release or training change.
+
+22 Dec · Creator: skip unresolved auxiliary bonuses C2–6 rather than trial designation. Keep separate C6 command leadership objective (pack p21).
+
+22 Dec · C2/C3 solo review: show rolled entry lanes and fragment count, exclude reserves from impacts; report each numbered wreck token even after destruction. No release approval.
+
+22 Dec · C2 fragments queued at field exit until next round. C3: unclaimed wrecks receiving catastrophic results now follow hulk drift and blazing rerolls instead of being permanently anchored. Claimed tokens retained. Timing and cruiser scale still implementation readings, not printed or approved for release.
+
+22 Dec · Brace for Impact: animate one simultaneous 30 cm sweep, truncate at board edge or planet. Use ordnance footprints, exclude low orbit. Tournament clock choice here and in Wrecks O’ Plenty; only Brace for Impact shows numbered asteroid entry markers.
+
+22 Dec · Wrecks O’ Plenty p18: both sides can target salvage hulks. Restore 11 printed markers; no storm imported.
+
+22 Dec · Standing decision: every future simulated battle records board positions and final result, including independent tests. Quarantine uncleared missions. Do not mix evaluation fixtures with training or change running frozen studies.
+
+22 Dec 13:01 · Supersedes mandatory recording. Keep learned evaluation compatibility, opt-in capture and sampling. Exclude invalid games and unapproved scenarios.
+
+## Standing interface rule · 2026-12-22
+
+“Every piece of on-screen text must fight for its existence.”
+
+The creator values minimalism. Keep text that changes a decision, identifies an action or explains a consequence. Remove repetition and decoration. Reveal detail where needed; preserve readable controls, critical warnings and access to rules.
+
+2026-12-22 · Battle text: standard gun volley totals and calculation belong in the roll log, not across the board (creator screenshot).
+
+2026-12-22 · Current shields below hull as blue squares instead of SHIELDS HOLD popups.
+
+2026-12-22 · Scenario descriptions belong behind Info, not repeated on the picker.
+
+22 Dec · Retrieval (Voidis p81): connect artefact possession, 30 cm derelict clearance and carrier withdrawal restriction. Keep Invasion spacing distinct. Dev only.
+
+22 Dec · Voidis Retrieval, printed p81 via pinned transcription: high roll places first anywhere, alternate, 60cm enemy separation, 30cm squadron span. Edge drops follow crossing point.
+
+22 Dec · Voidis Retrieval p81: block voluntary edge crossings for carrier and escort squadron.
+
+22 Dec · Retrieval (90016): prevent deployment loops and restore artefact at first table crossing on forced movement.
+
+22 Dec · The Bait (Tactica Voidis p82): replace ordinary first-turn choice with attacker D6, 6 defender first, otherwise attacker.
+
+22 Dec · The Bait (Voidis p82): attacker flagship centre, defender behind, individual attacking reserves, +25% on arrival.
+
+22 Dec · The Bait and Commerce Raiders roll 1–3 Outer Reaches, 4–6 Deep Space; Blockade Run restricted to the same zones.
+
+22 Dec · Blockade Run (Tactica Voidis p80) now rolls deployment thirds independently per defending ship or squadron and restricts placement to that third.
+
+22 Dec · Tactica Voidis Blockade Run p80: unlock defending ship headings through the existing 5° controls. Award half (quarter crippled) only on crossing the far edge first; do not use the projected endpoint beyond a corner.
+
+22 Dec · Commerce Raiders (Warp Rift 38 pp29–31): defender deploys first, standard convoy per started 100 points, central 60cm exit. Attacker scores only destroyed mission transports; defender keeps normal VP plus escaped transports and survivors on driving attackers off.
+
+22 Dec · Commerce Raiders, Warp Rift 38 pp29–31. Optional defending rearguard on turn two. Raiders must commit at least one unit on turn one. Short edge only then; long edges open another 30 cm per turn. Uncommitted attackers count as disengaged at settlement.
+
+22 Dec · Commerce Raiders (Warp Rift 38 pp29–31): leaders limited to one third of actual military points including rearguard. Mission transports stay in the convoy box. Long escort lines fold into ranks.
+
+22 Dec · Commerce Raiders (Warp Rift 38 pp29–31): standard convoy now optionally exchanges equal capacity for heavy transports, fast clippers and armed freighters out of unused defender points. Each mission hull scores 100 plus its own fee. No Q-ship substitutions.
+
+22 Dec · Commerce Raiders, Warp Rift 38 pp29–31: Q-ships are separate purchases from unused fleet points after cargo upgrades. No cargo replacement, transport score or extra holds.
+
+22 Dec · Commerce Raiders deployment: pack neighbouring free convoy slots rather than forcing an invalid centre placement. AI prioritises mission cargo.
+
+22 Dec · Commerce Raiders crowded deployment: try compact ranks and legal forward slots before rearguard, manual consent or redeploy. No cargo or Q-ships moved to reserves.
+
+22 Dec · Commerce Raiders: replace six-list guess with XR Support Assets L5 for generic convoy upgrades and Q-ships. All except Necrons, Tyranids, Eldar and Dark Eldar. Faction-specific options separate.
+
+22 Dec · Commerce Raiders previously allowed Tyranid defenders. Apply XR 13 L115 (Convoy or equivalent) to all three Tyranid lists: attack only.
+
+22 Dec · Commerce Raiders, Warp Rift 38: only turn one requires a raider to enter. Removed later forced entry when no attackers remain on board. Other squadrons may wait and count as disengaged if still off table at settlement.
+
+23 Dec 2026 · Owner ruling: Defender, Commander and Enforcer system light cruisers follow the same general fleet support rules as Defence Monitors when the scenario provides them. XR main rulebook p.75, System Ships: all fleets except Necrons and Tyranids, including Eldar, Dark Eldar and Tau. They retain their own cruiser profiles and costs. This settles support eligibility, not scenario bans or replacements. Recorded; gameplay unchanged.
+
+23 Dec · XR Dirge special rule supplied by creator. Both support roles: 25 cm, capacity one, support orders, otherwise Necron. Previously some scenario picks were regular raiders or human ships. Interpretation for Docks and BBGM 50116: spend existing mobile support allowances in 40-point Dirges, not a printed exchange ratio. No change to regular raiders or station eligibility.
+
+23 Dec 2026 · Owner confirmed Infested Space Station for Tyranids. Replace normal station slots in Defensive Ring and Destroy the Docks with the existing 150-point infested profile. Orbital docks unchanged during testing.
+
+23 Dec · Solo chart register. Home choice leads to regular one-side muster, locked to the chosen list and neutral cap. Temporary empty career context avoids inherited perks, losses and assignments. Commission validates again and binds fresh identities, one leadership roll per capital or escort squadron. No new composition restrictions: a legal register can lack a suitable small detachment for a later mission. Existing sectors resume directly; legacy campaigns and AI muster unchanged.
+
+23 Dec 2026 · Creator found Exterminatus patrols automatically placed, with no way to see a ship’s class or weapons before choosing it. Replaced the automatic human placement with tap along assigned edge, not choice of rolled edge; comparable entries in audit/edgeEntries23.md. Print-specific points and markers stay. Human patrol and Exterminator choices show actual fitted details. No change to leadership, scoring or movement costs.
+
+2026-12-23 · Battle readability, creator request. The battle narration previously drawn above SHIP now belongs in ⚙ → Battle Log with rolls, not over the live table. Preserve decisions, targeting feedback and replay commentary. INFO shows the player’s assigned subplots before the mission wording. A normal enemy tap during movement inspects instead of plotting or confirming; deliberate drag and explicit targeting modes keep their rules. Replace longest-gun-only arcs with stacked fitted ranges, independent violet Nova sector (inner/outer weapon limits, not legal template centre distances). No combat or scoring changes.
+
+23 Dec · Editor previously required opening a prepared fleet. At the creator's request, New Fleet now picks faction then list and starts with zero ships. New Blank Fleet in the library uses the selected list, not the previous working draft. First edit autosaves separately. Save Copy duplicates the working roster. No changes to muster legality, commissions, or enemy setup.
+
+23 Dec · Creator reiterates single/multiplayer editor parity. The second button opened a legacy fixed-format starter by list ID; Open fleet now always uses the selected roster in the standard builder. Remove first-edit copy explanation, obsolete 1,000-point gap and mode tags. Keep compatibility checks, match limits, autosave, and old save slots.
+
+23 Dec · The standalone fleet editor previously had no adjustable budget. Use the existing Fleet Battle bounds of 500–2,000 points, initially 1,000. Apply the creator’s ± step rule (100→500→50), keep the budget with the saved fleet, never resize a roster to fit. A game’s own limit still takes priority; legal scenario limits remain a report, not the budget selector.
+
+23 Dec · At the creator’s request Skirmish replaces Single Player on the title and opens scenario selection immediately. Campaigns stays separate. Move Load Custom Map beside Create Map under Editor; Back returns there. A normal Skirmish starts free of any previously chosen custom map.
+
+23 Dec 09:43 UTC · Supersedes the 09:41 placement of Load Custom Map. Skirmish → choose scenario → muster → The Battlefield. There choose a matching saved map, random generation or alternate placement, then Set the Table. Use the current battlezone; never change the scenario, turn limit or selected ships. Host voting unchanged.
+
+23 Dec · Title: replace single Mercury shot with current Emperor leading Lunar and Dauntless, to distinguish it from the old silhouette. Keep box separate. No rule or ship changes.
+
+23 Dec 09:50 UTC · Creator chose Victory-class with Nova Cannon over Emperor for the title. Retain Lunar and Dauntless and the existing box.
+
+23 Dec 10:00 UTC · Editor: Back goes to the Editor hub, Exit still goes to title. New Fleet is available directly in a roster and while changing factions, with a blank option on cards. Cancel Name & Save should return to the originating roster; keep library renames on the card.
+
+23 Dec 10:09 UTC · The creator confirmed the Mars and Dauntless both earn a turn after 10 cm, independently of minimum total movement (10/20 and 12.5/25 cm). Burn Retros permits turning in place. Come to New Heading still needs 10 cm before each turn. A straight stop adjusted to the legal movement range used to lose its turning controls; decide from the actual stop instead. No change to class stats or order allowances.
+
+23 Dec 10:15 UTC · Creator asked for a camera lock when touch aim also moved the table. Local Lock Camera option when choosing torpedo headings. In locked launch aim, hold the world bearing through lift and require Fire. Allow changes before firing, retain the ordinary unlocked tap, and restore normal camera gestures outside aiming. Do not alter weapon arcs, strength, friendly-fire checks or salvo rules.
+
+2026-12-23 · Creator reports accidental releases while adjusting heading. Previously only camera lock required confirmation. Torpedoes now default to a separate Launch press on touch; use Battle Settings or Gameplay to switch between Launch Button and Tap to Fire. Keep desktop direct taps by default, store choices separately for touch and mouse, and always require confirmation with camera locked. No changes to fleet or ordnance rules.
+
+2026-12-23 · Creator: clipped roll text during board generation, no solo speed button. Keep setup narration and dice in Battle Log only, not over the table. Solo gets the Watch speed steps (1, 2, 4, 8×) for setup independently. Never auto-accept a choice, place for the captain, or carry accelerated setup into enemy turns.
+
+23 Dec 2026 · Starter fleets sometimes have no explicit list; upgrades now use the same faction fallback as the roster rather than failing at the header. Desktop: number keys open the matching gear and select refits, brackets cycle tabs, Space closes. K covers the remaining actions by page. Keep the redundant opening muster brief in Battle Log only; fleet totals stay in the roster. No point or eligibility changes.
+
+23 Dec 2026 · Tutorial navigation: Title goes directly home from the lesson list, briefings, drills, battle lessons and results. List stays within practice. Step Back is a drill action, not navigation.
+
+23 Dec · Advanced tutorial header: no empty reroll plaque over instructions. Commander lessons keep counts beside their hint.
+
+23 Dec · The ship stats switch used to fold away the whole record and did nothing on inspected ships. Summary shows class, hull, shields, armour, turrets, leadership and speed; Full also lists weapons. Friendly taps select a ready ship with its stats, otherwise inspect without replacing plotted movement. Drags and shooting targets keep command semantics.
+23 Dec · Academy list tracks completed lessons, not wins: show a check and total for reaching the result without a mandatory retry or surrender. No medals, retroactive guesses or locked lessons.
+
+23 Dec 2026 · Compact replaces the reduced Summary: shorthand rather than missing weapons. Use Arm 6+/5+, Ld without the redundant order test, show the current special order (e.g. Lock On), range per battery and lance. Matching port and starboard share per-side ratings, diverging sides are distinct. Full keeps the detailed record. Preserve contact masking and inspection independent of activation.
+
+23 Dec 2026 · Board clarity: suppress special order names including Brace under ship and squadron labels. Preserve other status warnings, names, damage, hull and blue shields. Read orders on ship cards instead.
+
+23 Dec 2026 · Fleet rows: label the standard torpedo selector Torps instead of T. Keep selected store codes, point costs and cycling unchanged.
+
+23 Dec 2026 · Ship cards previously omitted special rules. Fleet stats now toggle between armament and XR Companion rules; identified battle records carry the same source notes after the live data. Class identity, not borrowed art, governs lookups. Reference only; no battle or price changes. Anointed D3 describes one special salvo, not shot count.
+
+23 Dec · Battle muster gains Save Fleet under the points report. Name a new device-library copy of the displayed non-campaign fleet without commissioning, overwriting or changing the battle. No change to eligibility checks.
+
+23 Dec · Ordinary deployment shows both teams’ zones in solo and duel. Active selection restrictions stay local to that side; scripted placements and reserve entries retain their own markings.
+
+23 Dec · Record > Trophies: click tracked cards for saved milestones or eligible scenario checklists. Retain existing win and Hard credit. Track eligible solo results going forward separately from trophy credit; blank history does not prove never played.
+
+23 Dec · Patrol War reserve choices now stack and wrap at their measured width. Selection and points unchanged.
+
+23 Dec · Patrol War: replace human 17-choice list with continuous deployment preview. Mark surviving wing at turn end; enter on scheduled turn. AI unchanged.
+
+23 Dec · Orange deployment: Escalating Engagement and Ahriman edge markers, Ork Twin Raids Two gap, An Unexpected Encounter tile, BBGM Planetary Assault attacker. No free positioning for prescribed points.
+
+23 Dec · Previously ordinary clicks inspected ships and right drag rotated. To prevent orders being intercepted, use right-click or 0.5s touch hold for both fleets and wheel-button drag to rotate and tilt.
+
+23 Dec · Wheel previously trimmed plotted headings. Creator wants zoom only. Keep Trim left/right (default [ and ]) independent; camera changes alone must not steer.
+
+23 Dec · First Battle required completion only, Navy locked. Now choose Navy or Chaos, victory only; legacy completion byte 11 does not prove victory, use 211.
+
+23 Dec · Brace preview now separates actual battery, bombardment and lance dice instead of a single threat total. No change to rolls.
+
+23 Dec · Blast markers previously left the full fan visible. Clip affected approaches and preview actual travel, keeping combat resolution unchanged.
+
+23 Dec · Deployment: replaced static warp ring and long flights with short ship-aligned arrivals at each assigned spot. Dev only.
+
+23 Dec · Per-hull rifts: stagger the openings, one thunderclap on breakthrough instead of an explosion on close. Duel reveal also uses per-ship rings after both captains deploy. No change to turn clocks. Dev.
+
+23 Dec · Eldar (including Dark Eldar), Necrons and Tyranids: thunder only, no deployment rift. Solo and duel. Unique FTL visuals deferred by request. Dev.
+
+23 Dec · Fleet catalogue: separate Stats before purchase, Previous/Next across available classes, Add ship/pair subject to the same cap and restrictions. Fitted fleet inspection remains separate. Dev.
+
+23 Dec · View beside Stats opens a rotatable, zoomable catalogue model without adding it. Dev.
+
+23 Dec · Clear Fleet and Undo Clear on editable fleet drafts. Saved copies and opponent untouched. Dev.
+
+23 Dec · Catalogue View lacked vertical camera movement. Added ▲/▼ tap or hold, W/S and arrow keys, Reset and wider initial framing. Dev.
+
+23 Dec 2026 · Weapon silhouettes: distinguish ordinary guns (dark bore, plain shaft) from three-ring lances on Imperial hulls and derivatives, including refits. Creator wants weapon types readable on sight.
+
+23 Dec 2026 · Broadside proportions (creator screenshot): long lances, short twin guns. Dev art pass: seat ringed lances deeper, extend twin barrels and dark centres together. No changes to stats or dorsal weapons.
+
+23 Dec 2026 · Supersedes partial broadside adjustment: remove lance sleeves; align tips with twin cannon bores on mixed hulls and family reference on lance-only hulls. Preserve three rings. Dev only.
+
+23 Dec · Lunar raised lance plates hid the shaft even with aligned tips. Recess Lunar-pattern mount faces to cannon level; retain three rings and aligned muzzles. Dev.
+
+2026-12-23 · Creator approved recessed housings; equal muzzle reach superseded. Broadside lances +50% from mount face to tip. Keep cannons, housings and dorsal guns unchanged. Dev only.
+
+2026-12-23 · Creator changed broadside lance art from one to two per housing. Keep mount count, longer barrels and three rings per shaft. Visual only; no additional attack dice. Dev.
+
+2026-12-23 · Keel wing simplified per creator: one swept blade, no shield relief, studs, rods or spikes. Preserve silhouette height and weapon fittings. Dev.
+
+2026-12-23 · Creator correction to plain keel: retain one forward-facing black retrothruster at the tip, no probes or shield relief. Dev art only.
+
+2026-12-23 · Creator chose four openings per hangar instead of extra detailing. Dev: 2×2 dividers on 168 bays across 18 Imperial-pattern variants, including refits. Cosmetic only; launch capacity unchanged.
+
+2026-12-23 · Creator spotted inconsistent hangar tops after subdivision. Matched the gold header on each of four openings, 18 variants in dev.

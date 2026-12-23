@@ -2,7 +2,7 @@
 export function role249(scen,attacking,fac){
  if(fac!=='tyranids')return ''
  if(attacking&&scen==='purge')return 'Tyranids must defend in Exterminatus'
- if(!attacking&&['convoy','hidden','navigate'].includes(scen))return 'Tyranids cannot escort a convoy'
+ if(!attacking&&['convoy','hidden','navigate','fan40202'].includes(scen))return 'Tyranids cannot escort a convoy'
  return ''
 }
 

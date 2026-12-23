@@ -82,3 +82,143 @@ Sources: Voidis page images (owner's upload, `new_upload/voidis`), printed p.197
   - **Correction:** the text uses "four numbered markers … with a written note to show which numbers are actual ordnance". It fixes four markers but not how many are real. Exactly one decoy is a ruling; the printed rule lets the Imperial player make any of the four real (none to four decoys). Keep one decoy for the AI if wanted, but a human should choose.
   - Not checked: the Sword communications ship's forced 10cm drift and replacements stopping when it is lost or forced off.
 - **Tomb Complex lightning (1162/1163, L161/163): agreed with the latest build.** XR: "may fire its lightning arc and/or launch attack craft from any point along its length … the lightning arc may be fired from a different point than from where any ordnance was launched"; and "all measurements for the complex are made to or from the nearest point". The firer chooses the origin; measurements to the complex use the nearest point.
+
+## Review 9 · public release check (22 Dec)
+
+The owner asked for missions to be checked, ticked off and released. A mission passes when its printed forces, zones, facings, turn order, special rules and victory match the build, it needs no substitute ship, and both seats play to an end.
+
+**Released, solo only (22).** Starblade I to IX (30103, 10511, 50506, 90185, 10506, 90104, 30104, 90125, 90121), Cold Passage 10085, Titan Clash 10093, Tearing the Flanks 10053, Breakthrough 30011, Death and Glory 10069, Unknown Weapons 30026, Great Armada 10073, Down the Slot 40005, and Tournament Pack A1 10029, A2 10141, A6 10146, B2 10025, B3 10102. None has been checked in a live two-player game, so none is offered there.
+
+**The gate.** General rulings R-1 to R-6 no longer hold a sheet back. Each released sheet has `publicCheck` with our reading, shown to players in place of the "TEST · Not automated" text, and `settled`, the number of its own rulings the review closed. Add a ruling and the sheet closes again. `audit/public22.mjs --write` needs two runs after a change, because fan678.js reads the file it writes.
+
+**Correction to review 2.** A1's clock was right. Pack page 2 gives every mission two or two and a half hours.
+
+**Checked and held:**
+- **A3 10256:** the page draws diagonal deployment lines, 45 cm from the top-left corner. The default is still the long edges, and the drawn lines should be the default (R2).
+- **A4 90101:** a ship thrown by an eddy can land on another ship, and that isn't resolved.
+- **A5 70011:** one AI game in six never ended. The pack prints no turn limit here, only the clock, and the bench has no clock.
+- **B1 90105:** the Disgraced Ship objective must credit one die in a squadron's pooled salvo.
+- **Diversions 90004:** Crowe's Ordo Hereticus boarding rules have no source yet.
+- **Elaysion Reconnaissance 70506:** the page lists the Agrippa in division with itself.
+- **Down the Slot 2 90061:** the capture rule's crew and critical timing is unchecked.
+
+**Common fault in the rest.** Many sheets print a points total or a restricted fleet that the muster doesn't enforce. The Eldar Enter the War 10201 prints 700 points with Chaos cruisers only, and plays 1000 a side with any ship. Fix this first: it holds back more missions than any other fault. (Done in Review 10.)
+
+**Golden games.** Docks and Defensive Ring changed because support ships may now come from reserves (10117e9a), an owner ruling, so the set is re-recorded at epoch 212.
+
+## Review 10 · points and fleet limits, then the next 45 (22 Dec)
+
+**Limits.** `fleetLimits.js` holds each sheet's printed points, faction, ship types, commander and named captain, one row per sheet. The muster, the default fleets and the AI all read it. Every restricted fleet builds legally from both seats, and the printed fleets reach the table.
+
+**Correction to Review 9.** Corribra III 10241 was wrongly held. Its muster already allows only escorts, at 250 points with no commander.
+
+**Released, solo only (45).** 10001, 10002, 10021, 10061, 10103, 10131, 10171, 10201, 10202, 10206, 10241, 20206, 30006, 30201, 30202, 30501, 30506, 40002, 40003, 40006, 40007, 40008, 50021, 50051, 50202, 60002, 60003, 60016, 60202, 60203, 60502, 60503, 70016, 70211, 70501, 80111, 80506, 90016, 90021, 90026, 90041, 90046, 90056, 90145, 90401. Each played six AI games to an end. None was played in a browser or by two people. Our reading of each is in its `publicCheck`.
+
+**One-sided in AI play, released because the rules match the page.** Won by the same seat in all six games: 30201, 60202, 60203, 90145, and 80111 (Chaos lances reach the 90-point dock early).
+
+**Held, with the missing part:**
+- 40004 Raiders: transports with decoys and target capacity.
+- 90002 Chance Encounter: it is won by sub-plots.
+- 60106 Planetary Assault and 60206 Exterminatus: low orbit on the main table, with the prow-arc and assault rules.
+- 50041: loot tokens and central blasts. 50406 and 60026: unbuilt parts. 90169: beast and raider encounters. 30016: custom raider choices.
+- 10211 and 10216: campaign frames whose episodes include unfinished ones.
+- 80102: a solo drill the bench can't play.
+- Still held from Review 9: 10256, 90101, 70011, 90105, 90004, 70506, 90061.
+- 33 missions with substitute ships.
+- The rest are print-only or generic trials whose special rules aren't built. They need building before they can be checked.
+
+## Review 11 · held missions built (23 Dec)
+
+**Released, solo only (11).** 10256, 50041, 50406, 60026, 70011, 70506, 90004, 90061, 90101, 90105, 90402. Each played six or more AI games to an end. None has been played by a person or in a browser.
+
+**Built for them:**
+- Tournament clock (`hours` in `sheetSetup.js`, `timed()` in `game.js`) for Nest Raid, Planetary Disease and The Corpse.
+- Planetary Disease: the large planet, all six madness results (`madness.js`), and an AI that goes for low orbit.
+- The Corpse: fire at the corpse as a closing capital ship, armour 4 and 15 hits, with squad losses. The AI burns retros to extract.
+- Scavengers Assemble: 4D6 central blast markers, ten loot tokens, and VP for them at the end.
+- Reconnaissance: the printed Antioc fleets (`printedRosters.js`). A3: drawn corner zones. B1: credit for each ship in a pooled salvo. Diversions: Ordo Hereticus boarding rules from XR.
+
+**AI balance to know about.** Planetary Disease was won by the same seat in nine of ten games, with one draw. The Corpse draws 0-0 if it is destroyed before anyone extracts.
+
+**Still held:** 90169 (results 2, 3 and 11, and the marker layout), 30016, 40004, 90002, 60106, 60206, 10211, 10216, 80102, the 33 substitute-ship missions and the remaining generic trials.
+
+## Review 12 · nine more missions (23 Dec)
+
+**Released, solo only (9).** 20201, 40202 and 60211 were already built as printed. 10526, 30002, 30003, 10246, 10236 and 70206 needed parts. Each played six AI games to an end. None has been played by a person or in a browser, and the new Patrol War menus are only exercised by the AI.
+
+**Built for them:**
+- A ship that must cross (`quest` in `sheetSetup.js` and `sheetGoals.js`): Torpedo Run and Longest Travel, with their marginal wins.
+- Patrol War: main division and two reserves, one enemy reserve delayed, corner zones (`wings.js`), arrival on the rolled edge.
+- Numitor: printed fleets, five groups arriving by turn and map point (`arrivals`), and the dock at Namub.
+- Phillipa II: Ramirez, Drusil and Janobeg. Callavell: a double on Reload Ordnance ends ordnance, with no reload re-rolls.
+
+**AI balance to know about.** 60211 was won by the same seat in all six games. In Torpedo Run the lone ship usually wins.
+
+**Correction to Reviews 10 and 11.** Their held lists read as nearly finished. They were not: 100 missions were still held after Review 11 besides the 33 with substitute ships, and about half of those have no special rules in code and play as an ordinary battle. After this review 91 are held.
+
+## Review 13 · 23 December · seven more built and released solo (epoch 216)
+
+- **50116 Defensive Ring (#202).** Owner ruling, 23 Dec: Defender, Enforcer and Commander follow the Defence Monitor's *eligibility*, so any fleet except Necrons and Tyranids may field them. Nothing else carries over: they keep their own profiles, roll Leadership normally and add 4D6 on All Ahead Full. Monitors and platforms here rolled random Leadership; now 7, as XR prints. AI defenders field the printed ships unless they are Necrons or Tyranids; players still get the choice. The Commander's three printed effects that apply here are in: Leadership buff (our reading: +1, orbital defences only), no column shift beyond 30 cm for the defenders, arrival marker re-roll. Its hull is a placeholder: Dauntless without lances, 125 points by parity. The compendium itself is not in the source repos. BFG Magazine 2 prints an older Enforcer (launch bays S1 each side, prow lances S4) and Defender; the game keeps the compendium's numbers. Attackers must spend half on escorts.
+- **10266 An Unexpected Encounter.** Three detachments, one per turn, random own tile. Our reading: they use the tile's long edge. Tournament bonus points are not scored.
+- **70126 Hunter Hunted.** Captured Lunar: Ld 6, half hits, no All Ahead Full, free, double value to the side that did not destroy it. Three minefields stand in front of the Wolves.
+- **70103 Corribra IV.** Gork's Pay sleeps in the field and wakes at 15 cm. Our reading: Gutztoof is Ld 8; Maniac Gunners is XR's More Dakka.
+- **60031 Planet Fall.** A turn sat out in low orbit scores 1, or 2 if loaded launch bays are given up, at most once per starting hit. Orbital defences do not count as vessels.
+- **50106, 50101 Ork Twin Raids.** Printed bases, rolled late entry, launch-bay limits, crew skills dealt at random. Our reading: ten turns, because none is printed. The page leaves open who holds the larger fleet; Orks have 1,200 in One and 1,500 in Two.
+
+Six AI games each. The same seat won all six in Defensive Ring (defender), Hunter Hunted (Wolves) and Twin Raids One (Navy). None has been played in a browser.
+
+## Review 14 · 23 December · three more built and released solo
+
+- **80526 Guns of Naravona.** The Book of Nemesis prints the station (p.24): 250 points, 12 hits, 3 shields, 5+ armour, 4 turrets, S4 lances and FP14 at 60 cm, 4 bays, and an all-round nova cannon at 30-120 cm. The middle of the table stays clear. Our reading: one 4+ roll, not one per ship. Its critical hits use XR's space station table.
+- **60501 Line of Gehenna.** Printed command centre (Leadership 8 to defences within 30 cm, one Lock On a turn) and D6 Phoenix Launchers per line (D6+1 seeker torpedoes, a 1 gives them to the enemy), both p.25. Our reading: one 1,500 point defending fleet split between the lines; launchers are placed for the player; a Hulk with no enemies left wins.
+- **90406 Cruiser Crash at Hydrass.** Printed fleet limits, D3 phenomena without planets, +1 on Tau command checks, -1 to disengage, 25% for any Tau ship that leaves. Our reading: 1,500 points each; any Explorer stands for the Bork'an variant, which XR does not list. The renown for a captured hulk is campaign-only.
+
+Six AI games each. The defender won all six in Guns of Naravona. None has been played in a browser.
+
+**Correction to the release counts.** Review 11 recorded `settled: 1` on seven missions with no rulings of their own (50041, 50406, 60026, 70506, 90004, 90061, 90402), so the release gate kept them private although the review called them released. They now count. 10256 also stayed private, correctly: rulings 764 (drawn corner zones) and 767 (reserves contesting the field) are not settled. True totals after this review: 96 released, 82 held, 33 with substitute ships.
+
+**10256 The Influence of Space Power, released solo (23 Dec).** Owner ruling: a fleet with nothing left on the table still has its reserves; the game goes on and they arrive on turn 3 or 4. The corner zones were already the only deployment, and Tactica Voidis p.48 confirms them. No code change. Totals: 97 released, 81 held, 33 with substitute ships.
+
+## Review 15 · 23 December · three more built and released solo
+
+- **80521 Death of the Governor.** 500 against 1,000 on 120 × 120 cm, D3 defenders alert 20 cm clear of the edges, printed airfield and two batteries, attackers enter turn one, six turns. Our readings: standby ships use XR's Surprise Attack rules (within 15 cm of the planet, 2D6 Leadership test each turn); any ship able to teleport within 10 cm of the planet may try the palace once a turn; assault boats may too, after the palace's two turrets fire. Tau cannot teleport, so a Tau attacker has almost no way to win.
+- **40206 Convoy Battle.** Navis Mercantilis hulls from Warp Rift 19 p.4-8 (Leadership 5-8, All Ahead Full 3D6). Group A holds 25-50% of the raiders' points; order B, convoy, A. Freighters may disengage only when crippled. Our reading: the convoy wins at 60% of its holds, since the page calls 30% an attacker victory and 60% a convoy that gets through. Four preset convoys of fifteen holds; trader upgrades, caravels and galleons are not offered.
+- **60011 Assault on Pra'yen.** Runs on XR's Planetary Assault. Two Strike Cruisers and a flagship required, no Nicassar, transports counted on Navy points only, the attacker never places defenders. Our readings: 1,500 points each; the free installation is the printed Security Orbital Station (12 hits), because the Cluster beside it has no fixed fit. Heavy transport swaps are not offered.
+- **Models.** `naravona` and `cmdCenter` (Review 14) had no model file, so they were released without one. They and the new hulls now borrow the nearest model (`borrowed` in `fittings253.js`).
+- **Golden set.** Only the eight Death of the Governor games changed; re-recorded.
+
+Six AI games each: Governor attacker 2, defender 4; Convoy 3 and 3; Pra'yen attacker 5, defender 1. None has been played in a browser. Totals: 100 released, 78 held, 33 with substitute ships.
+
+## Review 16 · 23 December · Shadow of the Comet built and released solo
+
+- **80511 Shadow of the Comet** (Book of Nemesis p.42, Tactica Voidis p.154). 500 points each; the game had 1,000. Printed orbital defences around the second moon, including the Orbital Flak Platform from the same book (1 hit, fleet defence turret 2). The attackers start within 10 cm of the comet, at a random end of its path, 45 cm from the second moon.
+- **Printed rules built:** comet cover, detection on a 6 (+1 within 10 cm), patrols the attacker steers on a 4+, one 4+ roll to place a defending unit, six turns. Attackers win by boarding the command centre and then getting a ship out.
+- **Our readings:** the comet moves 10 cm at the start of each turn, the printed rule in BFG Magazine 17 (PDF p.22), because this page gives no speed. Its gas tail is left out, since the mission mentions only the comet. Detection ends both the patrols and the cover. Firing, launching or taking an order loses the cover for good. A command centre destroyed before it is boarded is a loss for the attacker. Only a ship still on the table when the data is taken can carry it out.
+- **AI:** Normal and tuned (the search level is untested here) ride beside the comet, hold fire, leave in time to board, spare the command centre, then disengage.
+
+Twenty AI games at each of two levels, five fleet pairings: the attacker won 8 of 20 both times. Not played in a browser. Totals: 101 released, 77 held, 33 with substitute ships.
+
+## Review 17 · 23 December · four BFG Advanced Scenarios built and released solo
+
+The Black Hole (10151), Wrecks O'Plenty (90036), The Road to Hell (90113) and Brace for Impact (90141), from the booklet's PDF p.6, 8, 10 and 11, with its general rules on p.5. All four: 1,250 points each, eight turns, Battle Points from the Victory Point gap (0-50 7:7, 51-200 9:5, 201-450 11:3, 451+ 13:1) plus the page's bonus objectives, and 1,000/800/600/400 VP when the opponent's table is empty at the end of turns 1 to 4. The numbers live in `advancedPack.js`.
+
+- **The Black Hole.** The edge is random and rolled after deployment, not chosen. Ships that fall in count as destroyed for full points; the half-points rule belongs to the tournament version only.
+- **Wrecks O'Plenty.** Contact after moving, one wreck a player turn, 75 VP. On a 1 its core fires three lance shots at every ship within 3D6 cm. Our reading: the wreck stays in play after that.
+- **The Road to Hell.** A ship ending its move fully within 20 cm of a rift may use its boarding action to deploy a Stabilizer. Our reading: only a fleet's first one scores.
+- **Brace for Impact.** D3 asteroids a turn from a random short edge; each field crossed throws out three more, 4D6 cm, which strike once and are then gone.
+- **Admiral.** Without a named one, the costliest ship stands in. A smashed bridge counts as the Admiral killed.
+- **AI goals:** stay clear of the hole, take wrecks, deploy a Stabilizer, dodge asteroids, and end in the enemy zone where that pays.
+
+Six AI games each finished, and a logged run showed every special event and bonus happening. Totals: 105 released, 73 held, 33 with substitute ships.
+
+**Capture the Station (90051), same set, PDF p.9.** The Research Station stands in the middle. At the end of each Game Turn it fires 10 guns at the nearest ship and 4 lances at the second nearest, never at a ship touching it. A ship ending its turn in contact may board it once per game, against a 2-hit, 3-turret defender; every two points of damage in one End phase wins a data-core worth 50 VP. Our readings: it fires after the second player's End phase; a ship destroyed while touching it, other than by the station's own crew, earns the enemy the +4. The set now shows "(Advanced)" after each name, because the tournament versions share some of them. Totals: 106 released, 72 held, 33 with substitute ships.
+
+## Review 18 · 23 December · five of the mostly built missions
+
+- **Evacuation:** each D6 result is now a choice from a Chaos or Ork list, and the attack craft counters appear (they were cancelled whenever the raiders had no carrier). The convoy is built from the Magazine 4 and Warp Storm merchants at printed prices: 200 points, ten ships or more, three of a type at most except normal transports. Clippers move 30cm, Galaxies add 3D6cm on All Ahead Full, any Goliath repairs. Escaping transports score their own points. A Q-ship is revealed by its first hit.
+- **Convoy Run Variants:** released as the Eldar convoy only. The three raider tables and variant freighters are not offered.
+- **Scenarios Involving Space Marines:** all five ideas, with our endings where none is printed.
+- **Deadline:** its set-up is Scenario Seven, Planetary Assault (Remastered p.136). Planet 150cm from the attacker's edge, defender in its gravity well and first to deploy, attacker within 15cm of the far short edge.
+- **Rath's Last Stand:** Battlefleet Bakka with Rath aboard the Dominus Astra. Circe is large, 40cm from the Navy edge, with a merged ring 10cm out and three moons. The Tyranids enter from their edge on turn one.
+
+Readings are in each mission's publicCheck.

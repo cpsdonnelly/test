@@ -1,3 +1,4 @@
+import {strategicList,strategicCommand,strategicPrice} from '../rules.js'
 import {settleDraw} from '../duelChoices.js'
 import {compareInitiative,initiativeEdge,initiativeSpeed} from '../activationOrders.js'
 import fs from 'node:fs';import assert from 'node:assert/strict'
@@ -56,9 +57,9 @@ const local={shipRolls:1,hp:6,ld:8,weapons:[]},leader={flagRolls:2,hp:6,weapons:
 retry({dice:()=>dice.shift()},[[local],[leader]],q=>q===local?80:0)
 assert(local.lock54);assert.equal(local.shipRolls,0);assert.equal(leader.flagRolls,2)
 import {allowed46,fee46,limit46} from '../mineFits.js'
-const kit=Function('roster','starters1284','allowed46','fee46','limit46',s.slice(s.indexOf('const hulls='),s.indexOf('let edit=null,wing='))+';return {encode,unpack,inspect,hulls}')(()=>({list:'incursion',adm:{u:0}}),{},allowed46,fee46,limit46)
+const kit=Function('strategicList','strategicCommand','strategicPrice','roster','starters1284','allowed46','fee46','limit46',s.slice(s.indexOf('const hulls='),s.indexOf('let edit=null,wing='))+';return {encode,unpack,inspect,hulls}')(strategicList,strategicCommand,strategicPrice,()=>({list:'incursion',adm:{u:0}}),{},allowed46,fee46,limit46)
 assert(kit.hulls.length<=64)
-const h={classes:{desolator:{},murder:{},slaughter:{}},points:{desolator:300,murder:175,slaughter:140},quota:()=>''}
+const h={commandMenu:()=>[{pts:50}],classes:{desolator:{},murder:{},slaughter:{}},points:{desolator:300,murder:175,slaughter:140},quota:()=>''}
 const roster={list:'incursion',adm:{u:0},rank:0,units:['desolator','murder','slaughter','slaughter','slaughter'].map((c,i)=>({ships:[c],up:i===2?['champR263']:[]}))}
 h.points.murder=185
 assert.equal(kit.inspect(h,roster).total,1000)

@@ -19,7 +19,7 @@ The order matters: tuning plays the games, and with `SNAP` set it also records t
 | Start file | What it does | How long |
 |---|---|---|
 | `Quick check` | Runs a tiny version of all three trainers to make sure everything works | about 2 minutes |
-| `Tuning` | Tunes Sharp's piloting weights and saves positions for the evaluation trainer | days (1,000 updates of 2,000 games) |
+| `Tuning` | Tunes the Hard AI's shared weights, saves positions for the evaluation trainer, then compares the result with the live Hard AI | a day or more (200,000 games) |
 | `Evaluation trainer` | Trains the learned evaluation on the saved positions (records its own if there are none) | an hour or more |
 | `Fleet builder` | Tunes fleet-building preferences, then searches for the best Gothic fleet list | days |
 
@@ -50,4 +50,4 @@ All commands below run from that folder. They are CPU-bound: `WORKERS` sets how 
 
 ## Rules epoch
 
-Every game records the rules version (`RULES_EPOCH` in `learned/rules-epoch.mjs`, 210 on 19 Dec). The learned evaluation refuses games from another epoch, so after a rules change, data from before it is dropped. Tuning runs started on older code should be restarted, not resumed.
+Every game records the rules version (`RULES_EPOCH` in `learned/rules-epoch.mjs`, 218 on 23 Dec). The learned evaluation refuses games from another epoch, so after a rules change, data from before it is dropped. Tuning runs started on older code should be restarted, not resumed.
