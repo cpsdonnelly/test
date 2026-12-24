@@ -60,6 +60,8 @@ export const setupByCode={
   rule680:'Refuelling station destroyed 300 VP, crippled 150, otherwise defender +150 · escorts and one cruiser per 750 points guard it · attackers enter from any one edge, six craft per 750 points in flight'}},
  '90153':{targets:true,phenomena:'scatter',outerRoll:true,names:['ASSASSINS','TARGETS'],page:{map:['b 0 0 180 15 Targets','a 0 105 180 15 Assassins'],deploy:'d',first:'a',turns:0,
   rule680:'The defender names targets worth up to a third of the fleet · destroy them all or make them disengage · otherwise the assassins lose'}},
+ '50002':{splitFort:true,phenomena:'scatter',outerRoll:true,clearCentre:3,page:{map:['a 0 0 60 30 1','b 0 90 60 30 2','c 90 60 12 Ramilies'],deploy:'d',first:null,turns:6,
+  rule680:'The star fort is shared: the two highest of four dice go to whoever set up first · destroying an enemy quadrant scores 200, crippling one 100 · both fleets start in the corners at one short end'}},
  '80121':{portMaw:true,phenomena:'scatter',outerRoll:true,clearCentre:4.2,names:['RAIDERS','PORT MAW'],page:{map:['a 0 0 180 10 Any','a 0 110 180 10 one','a 0 0 10 120 edge','a 170 0 10 120','o 90 60 Port_Maw'],deploy:'a',first:'a',turns:12,
   rule680:'The defender has four times the points, but every ship starts docked: no shields, half strength, always closing · a 6 frees one each turn · normal victory points'}},
  '80201':{siege:true,phenomena:'scatter',outerRoll:'siege',clearCentre:3,names:['BESIEGERS','GARRISON'],page:{map:['a 0 0 180 15 Any','a 0 105 180 15 one','a 0 0 15 120 edge','a 165 0 15 120','c 90 60 23 Garrison'],deploy:'d',first:null,turns:0,

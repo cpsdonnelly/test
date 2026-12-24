@@ -497,6 +497,7 @@ const sheetFlags={
  fan30002:{beaconFromRight:true,hiddenAttack:true},
  fan30003:{beaconFoeSecond:true},
  fan50026:{prey:true},
+ fan50002:{cornerPair:true,soloDeployment:true},
  fan80121:{anyEdge:1,soloDeployment:true},
  fan80201:{anyEdge:1.5,soloDeployment:true},
  fan50036:{ring:true,hubScored:true,anyEdge:2,launchCap:{stands:6,per:750},cruisersPer:750},

@@ -42,6 +42,7 @@ const MODULES = {
  'lachlon.js':pure(),
  'marked.js':pure(),
  'siege.js':pure(),
+ 'splitFort.js':pure(),
  'portMaw.js':pure(),
  'academyCoach.js':pure(),
  'fireAtWill.js':pure(),

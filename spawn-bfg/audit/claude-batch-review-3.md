@@ -279,3 +279,7 @@ Rules epoch 222; only those last two groups' regression games changed. Totals: 1
 - **Port Maw** (Battlefleet Gothic Invasion p.8-9): 500 against 2,000. Docked ships have no shields, half strength and are always shot at as closing; a 6 frees a unit; freed ships back off 5cm a turn until 10cm clear; Low Power rolls for ships and ordnance within 30cm (`portMaw.js`, `audit/portMaw.mjs`). AI games split three each.
 
 No regression game changed, so the rules epoch stays 222. Totals: 123 released, 55 held, 33 with substitute ships.
+
+## Review 26 · 24 December · Star Fort Assault
+
+Tactica Voidis p.83. One Ramilies, two owners: two half-forts share the same four quadrants (`splitFort.js`, `heldFaces` on the ship, `audit/splitFort.mjs`), so critical damage that spreads reaches all four. A side can hit a quadrant only when it faces it and the enemy owns it. Bays empty, lances 45cm, nearest target only, Basilica to the side with more hits (level: nobody), Lock On for its controller alone. 200 a destroyed enemy quadrant, 100 a crippled one. Our readings: the 60cm mark is the zone's length; no fort boarding or teleport attacks; the fort does not count as part of a fleet. AI games split four to two. Epoch stays 222. Totals: 124 released, 54 held, 33 with substitute ships.
