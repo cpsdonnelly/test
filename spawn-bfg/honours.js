@@ -56,10 +56,10 @@ export function settle(B){
  const w=B.end==='Victory'
  if(friend(t.player)){r.friendBattles=Math.min(5,(r.friendBattles||0)+1);if(r.friendBattles===5)grant(r,'friend')}
  if(!w)return;if(B.score)magician198(r,B.ships,B.side,B.score[B.side],B.score[1-B.side]);qualify(r,B.composition);if(friend(t.player))grant(r,'friendly');if(b.infected)grant(r,'virus')}
-export function profile(ships,points){let total=0,esc=0,capital=0,bay=0,clean=0,count=0;for(const s of ships){const p=points(s);if(!(p>0)||s.fixed)continue;const b=s.weapons.reduce((n,w)=>n+(w.bays||0),0);count++;total+=p;if(s.escort)esc+=p;else if(!s.transport&&!s.convoy)capital+=p;if(b>=2)bay+=p;if(!b)clean++}return total?[4*esc>=3*total,4*bay>=3*total,4*capital>=3*total&&4*clean>=3*count]:[]}
+export function profile(ships,points){let total=0,esc=0,caps=0,capital=0,bay=0,clean=0,count=0;for(const s of ships){const p=points(s);if(!(p>0)||s.fixed)continue;const b=s.weapons.reduce((n,w)=>n+(w.bays||0),0);count++;total+=p;if(s.escort)esc++;else if(!s.transport&&!s.convoy){caps++;capital+=p;}if(b>=2)bay+=p;if(!b)clean++}return total?[caps===0||esc>=2*caps,4*bay>=3*total,4*capital>=3*total&&4*clean>=3*count]:[]}
 function qualify(r,groups){groups?.forEach((ok,i)=>{if(ok){r.buildWins[i]++;if(r.buildWins[i]>=5)grant(r,'build'+i)}})}
 export function killsFor(r,k){return (k===5?r?.rams:r?.kills[k])||0}
-export function killGoal(k){return k===0?15:5}
+export function killGoal(k){return k===5?1:k===0?15:5}
 export function checkKills(r){for(let k=0;k<6;k++)if(killsFor(r,k)>=killGoal(k))grant(r,'kill'+k)}
 export function sink(k){
  if(!Number.isInteger(k)||k<0||k>6)return

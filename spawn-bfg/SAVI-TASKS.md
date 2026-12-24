@@ -59,6 +59,7 @@ Keep these open until evidenced. Other tasks including pilot labels and paused A
 7. Sharp AI tuning (C) · Restart in a NEW folder with the command below (owner, 23 Dec). The run begun at 15:44 UTC in `/tmp/sharp23-1543` used the older update rule: stop it, keep it, don't resume it. Report progress every 10,000 games (owner, 18 Dec); the trainer checks itself every 20,000.
    **Next run (owner approved the changes, 23 Dec):** `bash tools/tune-sharp.sh <new folder outside the game>`. 100 updates, 200,000 games, about 30 hours. It copies the game, so pushes to main can't change it; run it again with the same folder to resume. This replaces every earlier "do not restart" note for task 7. Do not continue past 200,000 without the review.
    - **Better update rule (owner approved, 23 Dec; `perpair-1` in pilotTune.mjs):** every matchup tries its own random nudges, so an update tests about 500 combinations instead of one. Each weight learns only from the matchups it was in. Each weight has its own step size, larger when its signal is steady and smaller when it flips. The trainer refuses ledgers from the older rule, so `/tmp/sharp23-1543` stays as a record and the restart needs a new folder.
+   - 23 Dec · Task 7 restarted /tmp/sharp23-1633 from live Hard, perpair-1 (ab37928), 200k target, review before adoption. 24-game pilot audit passed. Older /tmp/sharp23-1543 stopped mid-step 3 and preserved separately: 4,000 scheduled games in two recorded updates, 990 matched sets and 10 skipped. Never resume old run.
    - **Shared weights first:** `PILOT_STAGE=base` moves only the base weights, their fleet slopes and the faction offsets. It no longer waits for the 110,000-game comparison. Later stages still need a reviewed parent.
    - **Finished missions only:** `SCENS=all` is the 31 rulebook battles plus the released missions (`TRAIN_FAN_SCENS`, from `publicSheets.js`). The unfinished ones join a later run once released. This narrows "all scenarios" (17 Dec), with the owner's approval. If you put a mission back to review, it also leaves the next run.
    - **Goal missions twice as often:** `GOALW=2` and `learned/trainingGoals.mjs`. Add a newly released mission there if its goal is a place, an action or an escape.
@@ -2174,3 +2175,22 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 23 Dec · LIVE ships-in-clear-view: tactical planets and moons, title planet horizon. Approved update. Neither gameplay trailer selected or published.
 
 2026-12-23 · Dev · Selected ship description: Minimize keeps a single name strip across selections; Show Stats restores the previous compact/full choice. Separate dismissible inspections and brace prompts unchanged.
+23 Dec · Task 9 · Single Campaign Menu on sector maps. Tested custom setup, cancel End and quit in isolation. No production save touched; no publish.
+23 Dec · Task 9 supersedes prior Campaign Menu: direct quit on both sector maps; no restart or end. Dev only.
+23 Dec 2026 · Clarification supersedes direct quit: Restart duplicated End. One Campaign Menu on sector maps; Save & Quit keeps progress, End permanently clears only this command after confirmation. No Restart.
+23 Dec 17:38 UTC · Published and confirmed v6451: four solo scenarios, Campaign Menu (Save & Quit / End), Minimize, planet visibility fixes. No tuning adoption.
+23 Dec 2026 · Dark Eldar free Mimic approach: replace repeated binary distance and pivot prompts with movement fan, helm trim, undo, Set Course or Hold. Keep 15 cm, one pivot, obstacles and normal turn.
+23 Dec 18:19 UTC · Dark Eldar Mimic Engine controls published and confirmed live v6454.
+23 Dec · XR Dark Eldar L35: Mimic is a basic move up to 15 cm. Removed blanket terrain and ship crossing veto for players and AI. Apply normal travel hazards, preserve turn-one move. Dev.
+23 Dec · XR Mimic Engine (creator supplied): first enemy marker contact within 30 cm permits the torpedo line. Corrected wide arcs, marker radius and contact order; ram hits and boarding declarations expose attacker. Solo dev.
+2026-12-23 · Creator request: Setting the Table starts at 8× instead of 1×. Manual cycling and battle speed unchanged. Dev.
+2026-12-23 · Mobile: orbit switch moved from overlapping shooting row to Actions during battle, both directions. Dev.
+2026-12-23 · Published v6459: orbit via Actions on mobile, 8× setup, solo Mimic movement and targeting corrections. Confirmed live.
+2026-12-23 · Dev: mobile trophy and medal pages separate Back from paging, clear result controls and space cards for smaller screens.
+2026-12-23 · Published v6463: roomier mobile trophies and medals, unobstructed navigation. Confirmed live.
+2026-12-23 · Creator request: Wolfpack Tactics Expert changes from 75% escort points to no capital ships or at least two escorts per capital ship by count. Five wins, same progress, solo and duels. Dev.
+2026-12-23 · Green Tide campaign drafts: add Looted Cruisers to native catalogue. XR Orks L112–120, three native kroozers per looted cruiser. Dominator nova becomes front FP6 30cm Killkannon. Dev.
+2026-12-23 · Published v6467: Green Tide campaign Looted Cruisers and Wolfpack ship-count rule. Confirmed live.
+2026-12-23 · Dev: Looted Cruisers in regular Green Tide muster as well as campaign drafts, separate from Save/Clear. Fixed rosters excluded.
+2026-12-23 · Published v6469: Green Tide Looted Cruisers in regular muster. Mobile add checked with three Bashas. Confirmed live.
+2026-12-23 · Dev: Hold On to Your Butts lowered from five ramming kills to one at creator request. Same saved counter and trophy.

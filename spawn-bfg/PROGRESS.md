@@ -658,3 +658,39 @@ cover uploaded: cdn/value.cbfbf815b8cff6beb893d41acc3ba8ca244f1f027e21e4ba7c04ae
 back uploaded: cdn/value.6219029b17d32fc50977a08f1855eb16657c3602f4a33094500fed6d3572441e.webp
 inside uploaded: cdn/value.77f13c85c015a5a85b0b073b0b226f27db773f7faf4f0d99247bbf2eefdd825d.webp
 share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f928265084fa.webp
+23 Dec · Dev only: repaired interrupted planetary limb behind title escort. Gameplay trailer cuts from captain footage for approval; keep off live until requested.
+23 Dec · DONE in dev only: draw planets and moons on the shared tactical surface beneath ships and movement marks. Three Cobras visible approaching, crossing centre and leaving at reported camera angle in staged visual test. Movement and fire rules unchanged. Hold for approval.
+23 Dec · LIVE ships-in-clear-view: tactical planets and moons, title planet horizon. Approved update. Neither gameplay trailer selected or published.
+23 Dec · Both original trailer drafts checked against source Moments (5 Salvo shots, 3 Command). Broadside preview opens with Dec 23 model viewer before Dec 22 gameplay. All unpublished.
+23 Dec · Hellfire single-shot preview from my02kre9-90bbf8df80bc7a828c78807f, 4.18–7.88s slowed, no intervening cuts. Not published.
+23 Dec · Pursuit trailer draft: 11:29 through 11:49 fleet battle, Hellfire nova hit, Bloodied Hand destroyed, pursuit, final salvo and victory. Not verified first volley. Unpublished.
+
+2026-12-23 · Dev · Selected ship description: Minimize keeps a single name strip across selections; Show Stats restores the previous compact/full choice. Separate dismissible inspections and brace prompts unchanged.
+23 Dec · Pursuit revision requested: remove explanatory text, prioritize full-screen battle footage. Trailer approval still pending.
+23 Dec 15:44 UTC · Task 7 launch requested and initiated: fresh /tmp/sharp23-1543 via tools/tune-sharp.sh, shared stage only; 200k cap, no adoption. Separate from frozen Sharp.
+23 Dec 15:44 UTC · Verified STEP 1 of 100 started (epoch 218, 141 scenarios). No completed step claimed. Progress = trainingGames in latest completed ledger row.
+23 Dec · Trailer framing revision: wider tactical angles from the same battle, no extra text. Keep unpublished pending creator approval.
+23 Dec · Trailer feedback: keep the full aiming sequence to Hellfire impact and restore Bloodied Hand. Same battle, real clips only, no additional text. Draft only.
+23 Dec · Clip log: 11:29 nova Hellfire 8→5; 11:40 Torch finishes Bloodied Hand (Hellfire 4); 11:44 Hellfire 3; 11:47 Hammer destroys Rattle; 11:48 Hammer finishes Hellfire at 1. Intermediate damage not attributed. Trailer preference: avoid idle mouse/camera movement, show actual firing and result.
+23 Dec · Approved Four Strikes posted as page trailer only. No build release.
+23 Dec · Four Strikes partial damage/action record: audit/Four-Strikes.txt, 13 Moments including overlapping victory clips. No shared full replay found. Unconfirmed hits remain unattributed. Trailer unchanged.
+23 Dec · Task 7 restarted /tmp/sharp23-1633 from live Hard, perpair-1 (ab37928), 200k target, review before adoption. 24-game pilot audit passed. Older /tmp/sharp23-1543 stopped mid-step 3 and preserved separately: 4,000 scheduled games in two recorded updates, 990 matched sets and 10 skipped. Never resume old run.
+23 Dec · Task 9 · Single Campaign Menu on sector maps. Tested custom setup, cancel End and quit in isolation. No production save touched; no publish.
+23 Dec · Task 9 supersedes prior Campaign Menu: direct quit on both sector maps; no restart or end. Dev only.
+23 Dec 2026 · Clarification supersedes direct quit: Restart duplicated End. One Campaign Menu on sector maps; Save & Quit keeps progress, End permanently clears only this command after confirmation. No Restart.
+23 Dec 17:38 UTC · Published and confirmed v6451: four solo scenarios, Campaign Menu (Save & Quit / End), Minimize, planet visibility fixes. No tuning adoption.
+23 Dec 2026 · Dark Eldar free Mimic approach: replace repeated binary distance and pivot prompts with movement fan, helm trim, undo, Set Course or Hold. Keep 15 cm, one pivot, obstacles and normal turn.
+23 Dec 18:19 UTC · Dark Eldar Mimic Engine controls published and confirmed live v6454.
+23 Dec · XR Dark Eldar L35: Mimic is a basic move up to 15 cm. Removed blanket terrain and ship crossing veto for players and AI. Apply normal travel hazards, preserve turn-one move. Dev.
+23 Dec · XR Mimic Engine (creator supplied): first enemy marker contact within 30 cm permits the torpedo line. Corrected wide arcs, marker radius and contact order; ram hits and boarding declarations expose attacker. Solo dev.
+2026-12-23 · Creator request: Setting the Table starts at 8× instead of 1×. Manual cycling and battle speed unchanged. Dev.
+2026-12-23 · Mobile: orbit switch moved from overlapping shooting row to Actions during battle, both directions. Dev.
+2026-12-23 · Published v6459: orbit via Actions on mobile, 8× setup, solo Mimic movement and targeting corrections. Confirmed live.
+2026-12-23 · Dev: mobile trophy and medal pages separate Back from paging, clear result controls and space cards for smaller screens.
+2026-12-23 · Published v6463: roomier mobile trophies and medals, unobstructed navigation. Confirmed live.
+2026-12-23 · Creator request: Wolfpack Tactics Expert changes from 75% escort points to no capital ships or at least two escorts per capital ship by count. Five wins, same progress, solo and duels. Dev.
+2026-12-23 · Green Tide campaign drafts: add Looted Cruisers to native catalogue. XR Orks L112–120, three native kroozers per looted cruiser. Dominator nova becomes front FP6 30cm Killkannon. Dev.
+2026-12-23 · Published v6467: Green Tide campaign Looted Cruisers and Wolfpack ship-count rule. Confirmed live.
+2026-12-23 · Dev: Looted Cruisers in regular Green Tide muster as well as campaign drafts, separate from Save/Clear. Fixed rosters excluded.
+2026-12-23 · Published v6469: Green Tide Looted Cruisers in regular muster. Mobile add checked with three Bashas. Confirmed live.
+2026-12-23 · Dev: Hold On to Your Butts lowered from five ramming kills to one at creator request. Same saved counter and trophy.

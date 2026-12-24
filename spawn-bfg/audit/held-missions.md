@@ -1,12 +1,12 @@
 # Held missions: what each still needs · 23 December
 
-67 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+63 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
 ## Next up
 
-The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Involving Space Marines, Deadline and Rath's Last Stand are finished (23 December). The three left in section 1 are campaign frames. Work down the lists below in order.
+The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Involving Space Marines, Deadline and Rath's Last Stand are finished (23 December). The three left in section 1 are campaign frames. Recon in Force, The Chart, Gunnery Practice and The Trap followed the same day. Work down the lists below in order.
 
 ## 1. Mostly built, needs checking against the page · 3
 
@@ -14,16 +14,9 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 - **The Belis Corona Mini-Campaign** (10216, BFG Magazine 16). Chapters selectable. Left: roster cap, starting refits, Marine refits and the Dark Eldar betrayal.
 - **The Elaysion Crusade (campaign frame)** (10211, BFG Magazine 18). Chapters selectable. Left: carried losses, appeals, refits, reinforcements. Two of its three battles are on the substitute-ship list, so it waits for those.
 
-## 2. Small builds: one or two missing rules · 23
+## 2. Small builds: one or two missing rules · 19
 
-- **Recon in Force** (10261, Book of Nemesis, Tournament Scenario, PDF page 54 (printed page 52)). Triangular corner zones, three groups with two in reserve, speed rolls and entry edges.
-- **The Chart** (80106, Battlefleet Gothic Invasion, printed page 2 (PDF page 4)). 50 cm enemy separation and the attacker's navigation re-roll.
-- **Gunnery Practice** (80102, Book of Nemesis, Special Scenario, PDF page 59 (printed page 57)). North entry and table limits. One cruiser against asteroids.
 - **Ahriman's Arrival** (10231, BFG Magazine 6). Ahriman's character rules (re-roll, Blessing of Tzeentch, Ward of Chaos, may return) and the two subplots.
-- **The Trap** (20106, Warp Rift issue 42). Defender reinforcements creeping up the long edges each turn, and a required 150-250 point station.
-- **Treasure Fleet** (40201, BFG Magazine 4). Inactive transports captured by hit and run or boarding, relief force on a Leadership test, one point per transport.
-- **Reunion at Daemon Run** (90181, Fanatic Online 26). Favoured Concubine must escape or be boarded or destroyed. Five printed results, Inquisitor Coldiron's boarding bonus.
-- **Surprise at Lachlon II** (20101, Fanatic Online 27). The docking win: flagship reaches the station and survives a turn. Also the damaged flagship's limits and the out-of-action station.
 - **The Siege** (80201, BFG Magazine 9). Primary Defence as the only goal, reinforcement groups on random edges 60 cm from the enemy.
 - **Assassination** (90153, Warp Rift 10). Attackers' Leadership test at the start and named targets. The re-enactment's special torpedoes are optional.
 - **Defensive Ring** (50036, Battlefleet Gothic Invasion, printed page 7 (PDF page 9)). Refuelling station worth 300 or 150 points, any one entry edge, launch limits.

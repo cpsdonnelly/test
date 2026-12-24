@@ -22,8 +22,11 @@ export function panel(g, hud, put, plate, turn, commit, hasCard, nOrders, nShips
   function key(text,x,w,bottom,fn,lit=false){
     const b=buttons[i++];put(b,'text',text);put(b,'style',thumb(x,w,bottom,lit));if(globalThis.deckPress1046(b))fn();
   }
-  if((canvas.width<700||canvas.height<540||h&&pointer.touch||h?.fixedTouch||h?.sp?.step43)&&!g.prompt){
-    if(h&&!h.double&&!g.busy&&g.phase==='move'){
+  if((g.done&&g.s||canvas.width<700||canvas.height<540||h&&pointer.touch||h?.fixedTouch||h?.sp?.step43)&&!g.prompt){
+    if(g.done&&g.s&&!h){
+      key('MIMIC · Tap within 15 cm',2,71,14,()=>{},true)
+      key('HOLD',74,24,14,()=>g.done(null))
+    }else if(h&&!h.double&&!g.busy&&g.phase==='move'){
       if(h.alternate)key(h.straight?'USE TAP':'PIVOT AT END',51,47,118,()=>{
         const q=h.alternate; h.alternate=h.path;h.straight=!h.straight;
         h.path=q;h.h=q.h??-(Math.atan2(Math.sin(q.yaw-h.s.yaw),Math.cos(q.yaw-h.s.yaw)));h.exact=!q.span;
@@ -34,8 +37,8 @@ export function panel(g, hud, put, plate, turn, commit, hasCard, nOrders, nShips
         key('↶ '+max+'°',2,23,118,()=>trimHeading(h,-2*max,turn));key(max+'° ↷',26,23,118,()=>trimHeading(h,2*max,turn));
       }
       if(!h.exact&&(!drive||h.sp.hi>0)){key('↶ 5°',2,23,66,()=>trimHeading(h,-5,turn));key('5° ↷',26,23,66,()=>trimHeading(h,5,turn));}
-      key('↶ UNDO COURSE',2,47,14,()=>{g.head=null;g.plan=null});key(drive?(h.path.off?'LEAVE TABLE':h.path.len<.00001?'FINISH TURN':'MOVE '+cm(h.path.len)):h.fixedTouch?(h.path.off?'LEAVE TABLE':'CONFIRM MOVE'):'SET COURSE',51,47,14,commit,true);
-      key(course(h),51,47,66,()=>!h.exact&&trimHeading(h,-h.h*180/Math.PI,turn),true);
+      key('↶ UNDO COURSE',2,47,14,()=>{g.head=null;g.plan=null});key(g.done&&g.s&&h.path.off?'LEAVE TABLE':drive?(h.path.off?'LEAVE TABLE':h.path.len<.00001?'FINISH TURN':'MOVE '+cm(h.path.len)):h.fixedTouch?(h.path.off?'LEAVE TABLE':'CONFIRM MOVE'):'SET COURSE',51,47,14,commit,true);
+      key(g.done&&g.s&&!h.path.valid?'BLOCKED':course(h),51,47,66,()=>!h.exact&&trimHeading(h,-h.h*180/Math.PI,turn),true);
     } else if(hasCard&&!h?.double){
       key(p.show?'CLOSE':'SHIP',2,19,66,()=>{p.show=!p.show;p.orders=false},p.show);
       if(nOrders)key('ORDERS',22,21,66,()=>{p.orders=!p.orders;p.show=false},p.orders);

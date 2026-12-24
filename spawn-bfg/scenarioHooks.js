@@ -492,6 +492,8 @@ const sheetFlags={
  fan10246:{freeEdgeEntry:true},
  fan70206:{strictReload:true},
  fan70126:{rolledThird:true},
+ fan80106:{highFirst:true,foeGap:50,chartedField:true},
+ fan20106:{entry:'trap',soloDeployment:true,stationTrap:true,reserves(g,def){for(const u of g.units)if(u.team===def&&!u.orbit507)u.reserve=true}},
  fan30002:{beaconFromRight:true,hiddenAttack:true},
  fan30003:{beaconFoeSecond:true},
  fan50026:{prey:true},

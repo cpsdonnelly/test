@@ -37,7 +37,7 @@ Both-seat completion does not constitute release approval. Open source review me
 | fan10241 · Corribra: Mission III, Saving the Thebes | solo | 0 | Escorts only for both sides. Captain Leigh is provided free. |
 | fan10246 · Patrol War | solo | 1 | Main division 40 to 60 per cent. Reserves arrive on turn 3 anywhere along the rolled edge. Corner zones are drawn as steps inside the printed diamond. |
 | fan10256 · A3 The Influence of Space Power | solo | 6 | Corner zones as labelled in Tactica Voidis. If a fleet loses every ship on the table, the game goes on until its reserves arrive on turn 3 or 4. A group with no clear edge tries again next turn. |
-| fan10261 · Recon in Force | open source review | 0 | diagonal boundaries, three groups, speed rolls and entry edges. Trial uses rectangles |
+| fan10261 · Recon in Force | solo | 0 | Each fleet divides into three battlegroups before the corner is rolled for. Phenomena are scattered at random, because the page leaves them to the players. A held group tries to arrive from its first turn. |
 | fan10266 · An Unexpected Encounter | solo | 0 | Tiles, detachments, terrain and eight turns as printed. Detachments use the long edge; bonus points are not scored. |
 | fan10276 · Chapter Seven, Mission Seven | incomplete assets | 1 | INCOMPLETE · substitute ships · build room only. XR Protector stand-ins, fixed wing, Necrons at sun edge, ten turns |
 | fan10416 · Deadline (BFG half) | solo | 0 | 1,000 points each, set up as Scenario Seven, Planetary Assault. Every defender takes the page's in-orbit option, so nobody rolls for ships on patrol. All three generators stay online unless you report a ground battle turn by turn. |
@@ -48,12 +48,8 @@ Both-seat completion does not constitute release approval. Open source review me
 | fan10526 · The Liberation of Phillipa II | solo | 0 | Fleet Engagement at 2,000 points a side with the printed leaders. Janobeg is paid for from the Chaos points. The optional Eldar allies are not offered. |
 | fan20006 · Another Day, Another Plan | incomplete assets | 0 | INCOMPLETE · substitute ships · build room only. - Use the rules from the Bait scenario from the rulebook.
 - Ships may not disengage voluntarily. Fixed fleets · trial deployment and VP; special arrivals and rescue not scripted. |
-| fan20101 · Surprise at Lachlon II | open source review | 0 | - Space station: weapons battery range 30cm (60cm figure kept for column shifts); lance battery and ordnance normal; may be crippled and out of action but without Catastrophic Damage roll; cannot be destroyed.
-- Legatus Stygies: flagship; no Shark assault boats; free; 10 hits for crippling and out of action instead of 12; only "Brace for Impact!" special order; no ordnance reloading.
-- Foe-Reaper: free, must be flagship. |
-| fan20106 · The Trap | open source review | 0 | - Defender reinforcements may enter on any turn from turn 1. After turn 1 they may enter up to 30cm along the long table edges for each turn after the first, measured from the defender's short table edge (turn 4: up to 90cm).
-- No mines in this scenario.
-- Homebrew: at least one space station equivalent costing 150-250 points must be taken; Eldar may then take the full 250 points of defences; no mines of any kind. |
+| fan20101 · Surprise at Lachlon II | solo | 0 | The planet, dock and Chaos are across the 120cm width from the Navy's side, because the text says the moons can land in a southern quadrant; the later reprint's map runs the 180cm way instead. Zero hits counts as destroyed. The Stygies is saved when her next turn begins. The vanguard sets up within 15cm of the station. The Navy also wins if no Chaos ship is left. |
+| fan20106 · The Trap | solo | 0 | 250 points of high orbit defences include the station. An Eldar defender brings a 200-point Haven and nothing else, and a Tau defender a Kor Caste Orbital City. |
 | fan20111 · Chapter Five, Rising Shadow | incomplete assets | 0 | INCOMPLETE · substitute ships · build room only. Trial XR organ strengths · review bait positions, drone groups and withdrawal draws |
 | fan20116 · Special Surprise Attack Scenario (Limante) | open source review | 0 | No victory conditions printed; retreat is narrative only. |
 | fan20201 · The Bait | solo | 0 | Matches printed p.82. Pursuers start 60 cm behind the flagship; reinforcements enter up to 30 cm further along each turn. |
@@ -116,11 +112,7 @@ Both-seat completion does not constitute release approval. Open source review me
 - Subplot Two: if in range, the Virulent must fire any weapons in arc at the Macharius, and may fire others at other targets.
 - Subplot Three: the Macharius has a Plaguebearer on board. At the end of turn 4 roll a D6; on a 1 or 2 the ship suffers engines damaged, thrusters damaged and shield collapse criticals, with no extra damage, all of which may be repaired including the shields. |
 | fan40131 · Chapter Seven, Sub-Mission Seven (The Lost Tale) | incomplete assets | 1 | INCOMPLETE · substitute ships · build room only. Test: mobile Dal’yth Merchant, unarmed shuttle, 1 HP, free turns, no orders, base contact wins. No printed turn limit. |
-| fan40201 · Treasure Fleet | open source review | 0 | - Relief Force: from the start of the Imperial side's second turn, roll a leadership test for the relief force. If passed, it enters from a random table edge (D6 and the map).
-- Transports: inactive until captured; cannot be moved.
-- Capturing Transports: captured by a hit and run attack or a boarding action. Only the attacker may activate transports; once activated the attacker may move a transport as normal in his following turn.
-- An inactive transport cannot move or fire its weapons battery; its shields and turrets are still operational.
-- The defender can recapture a stolen transport in the same way; once recaptured the defender controls it as normal. |
+| fan40201 · Treasure Fleet | solo | 0 | Medium planet with its 20 cm gravity well. No turn limit: the battle ends when one side has no ships left in play, not counting transports and planetary defences. A transport that crosses a table edge stays with whoever sailed it. |
 | fan40202 · Commerce Raiders | solo | 1 | Zones are 30 by 15 cm with a 60 cm corridor. Transports are standard. Tyranids are excluded. |
 | fan40206 · Convoy Battle | solo | 0 | Built 23 Dec: fifteen holds of Navis Mercantilis freighters, groups A and B in printed order and zones, freighters disengage only when crippled, result by share of holds left. Convoy wins at 60%. |
 | fan50002 · Star Fort Assault | open source review | 0 | paired corners, split fort command and quadrant scoring. Generic trial |
@@ -213,8 +205,8 @@ Both-seat completion does not constitute release approval. Open source review me
 - Planet Killer and Activated Blackstones may not be used.
 - Chaos 15+ result: roll a D6, on a 6 Warmaster Umbros is on board (once only). Necron 16+ result: Tombship with Sepulchre, once only; later Tombships have no Sepulchre.
 - Campaign play: each player in the campaign takes a turn as defender; the previous scenario's winner may defend last. The best performance as defender wins. |
-| fan80102 · Gunnery Practice | open source review | 0 | Generic trial · north entry, table limits and campaign effects pending |
-| fan80106 · The Chart | open source review | 0 | printed 50 cm enemy separation and attacker navigation reroll. Trial orientation fixed |
+| fan80102 · Gunnery Practice | solo | 0 | Asteroids enter from the top edge and are removed at the bottom one. An asteroid passes your ship when it crosses its base. Outside a campaign there is no Renown or promotion. |
+| fan80106 · The Chart | solo | 0 | The page's re-roll covers the asteroid field only. Escorts already have it and gain nothing more. |
 | fan80111 · Battle 1: The Crown Belt | solo | 1 | Destroying the dock wins the battle outright. The rulebook dock profile is used. |
 | fan80116 · Battle of Srinagar | review: Claude ruling Q7 | 2 | - Cantatum Bellum "Silent Running": cannot be targeted until it attacks or launches ordnance; moves at most half speed and cannot be on special orders. If destroyed, remove it immediately and resolve as a Warp Drive Implosion.
 - Planetary assault: a capital ship in the planet's gravity well can launch one, and then can do nothing else that turn (fire, move, turn, special orders).
@@ -314,7 +306,7 @@ Both-seat completion does not constitute release approval. Open source review me
 - Asteroid fields are impassable.
 - Forts must be placed against the asteroid fields; ships cannot pass behind them.
 - All other BFG rules apply. |
-| fan90181 · Reunion at Daemon Run | open source review | 0 | Grey Knights use the standard Space Marine fleet rules. Inquisitor Coldiron +1 boarding modifier. Grey Knight vessels ignore the Mark of Slaanesh. Daemonhunter rules from BFG Magazine 16 may be used instead. Favoured Concubine may not disengage. |
+| fan90181 · Reunion at Daemon Run | solo | 0 | The Inquisitor’s +1 covers every Grey Knights vessel. Boarded means a boarding action was fought against her; hit and run raids do not count. If no Grey Knights ships are left, she escapes. |
 | fan90185 · Starblade IV: Grace | solo | 0 | Arina leaving by the sunward edge is an Eldar win, otherwise the Navy wins. Corsairs count as part of the Eldar fleet. |
 | fan90201 · Chapter Ten, Mission Ten (For the Greater Good) | incomplete assets | 0 | INCOMPLETE · substitute ships · build room only. - Pre-set damage and orders as listed in the set-up.
 - The heroes' Protectors move on after Ly'tan has moved on turn one. Fixed fleets · trial deployment and VP; special arrivals and rescue not scripted. |

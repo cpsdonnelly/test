@@ -14,7 +14,7 @@ const r=spawnSync(process.execPath,['sharpbench.mjs','factions'],{env:{...proces
 assert.match(r.stderr,/Gunnery Practice is solo/,r.stderr.slice(0,300))
 const {fan678}=await import('../fan678.js')
 const trials=SCENARIOS.filter(k=>{if(k!=='fan90021'&&releasedKeys.includes(k))return false;const f=fan678[k]?.fan;return k==='fan90021'||f&&/generic trial|generic fleet trial|^print/i.test(f.rule680+' '+f.missing)})
-assert.deepEqual(SCENARIOS.filter(heldTrial),trials)
+assert.deepEqual(SCENARIOS.filter(k=>heldTrial(k)&&(k!=='fan80102'||!releasedKeys.includes(k))),trials)
 assert(readFileSync('learned/export.mjs','utf8').includes('if (F.heldTrial(rec.scen))'))
 const q=spawnSync(process.execPath,['sharpbench.mjs','factions'],{env:{...process.env,SCENS:'fleet fan50002'},encoding:'utf8',timeout:30000})
 assert.match(q.stderr,/Print-only scenario excluded from training: fan50002/)

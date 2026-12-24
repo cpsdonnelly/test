@@ -40,8 +40,8 @@ export function allowed(key,stage,eligible){
  throw Error('bad stage '+stage)
 }
 /* One matchup's own random nudges: +1 or -1 for every weight, the same for its plus and its minus game. */
-export function nudges(k,i,n){
- let a=Math.imul(k+1,0x9E3779B1)^Math.imul(i+1,0x85EBCA6B)
+export function nudges(k,i,n,salt=0){
+ let a=Math.imul(k+1,0x9E3779B1)^Math.imul(i+1,0x85EBCA6B)^salt
  const next=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return (t^t>>>14)>>>0} // mulberry32
  next();a^=next();return Int8Array.from({length:n},()=>next()&0x80000000?1:-1)
 }
@@ -100,18 +100,21 @@ export function stagePlan(stage,gate,prior,minGames){
  }
  return {eligible,prior}
 }
+/* RUN_TAG names a run. Runs with different names play different battles and try different nudges, so their results
+   can be averaged; without one, two computers would replay the same run. */
+export const runSalt=tag=>{let n=0;for(const c of tag||'')n=Math.imul(n^c.charCodeAt(0),16777619)+0x9E3779B1|0;return n}
 /* Scenario for one fixture. Missions with a goal beyond sinking ships hold `weight` tickets each. */
 export function drawScenario(seed,key,list,goals,weight){
  const tickets=list.flatMap(s=>Array(goals.has(s)?weight:1).fill(s))
  return tickets[Math.floor(seed('scen/'+key)()*tickets.length)]
 }
 export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,versus,fit,stat,gothic,mega,config,digest}){
- const e=process.env,stage=e.PILOT_STAGE||'masked'
+ const e=process.env,stage=e.PILOT_STAGE||'masked',tag=e.RUN_TAG||'',salt=runSalt(tag)
  if(!Number.isSafeInteger(steps)||steps<1||!Number.isSafeInteger(pairs)||pairs<1||!ledger)throw Error('tune <steps> <pairs> <new ledger>')
  if(e.FROM||e.OPPW&&!start||e.BUILD==='1'||e.SEARCH)throw Error('use a separate pilot ledger, no build/search/legacy warm start')
  if(mega&&(!e.SNAP||e.VARIED!=='1'||fixtures('count',pairs).length!==500||steps>1000))throw Error('production needs SNAP, VARIED, 500 pairs per sign, <=1000 updates')
  const {prior,eligible}=stagePlan(stage,e.PILOT_GATE&&read(e.PILOT_GATE),e.PILOT_PARENT&&read(e.PILOT_PARENT),Number(e.PILOT_MIN_GAMES))
- const layout=digest(JSON.stringify({config,params,pairs,mega,stage,prior:prior?.id,eligible:[...eligible],version}))
+ const layout=digest(JSON.stringify({config,params,pairs,mega,stage,prior:prior?.id,eligible:[...eligible],version,...(tag&&{tag})}))
  if(e.PILOT_REFERENCE){
   const {reference,matchedConfig}=await import('./audit/pilotReference.mjs')
   matchedConfig(config,210);await reference(e.PILOT_REFERENCE)
@@ -151,8 +154,8 @@ export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,v
   // Exactly the reference draw namespace for the matched trial. Both signs
   // receive identical seeds, sides, limits, opponent schedule and fixtures.
   if(mega)console.log('STEP',k+1,'of',steps,stage,'epoch',config.epoch,config.scenarios.length,'scenarios',params.length,'weights',new Date().toISOString())
-  const fx=fixtures((stage==='masked'?'sharp2m4545-':'stage-'+stage+'-')+k,pairs).map(f=>draw?{...f,only:draw(f.key)}:f)
-  const dirs=fx.map((_,i)=>nudges(k,i,params.length))
+  const fx=fixtures((stage==='masked'?'sharp2m4545-':'stage-'+stage+'-')+(tag&&tag+'-')+k,pairs).map(f=>draw?{...f,only:draw(f.key)}:f)
+  const dirs=fx.map((_,i)=>nudges(k,i,params.length,salt))
   // Built one at a time as games are sent out, so a full step doesn't hold 1,000 copies in memory.
   const side=sign=>j=>val(u.map((x,i)=>can[i]?x+sign*c*dirs[j][i]:x))
   const plus=await versus(side(1),fx,frozen),minus=await versus(side(-1),fx,frozen)
@@ -163,7 +166,7 @@ export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,v
   u=moved.u;state={m:moved.m,v:moved.v,t:moved.t}
   if(!u.every(Number.isFinite))throw Error('nonfinite pilot update')
   const n=4*fx.length;games+=n;count(seats)
-  const row={pilot:version,layout,config,stage,...(k===0?{initial:Object.fromEntries(params.map(p=>[p.k,from[p.k]??p.v0]))}:{}),k,k0:0,games:n,gamesTotal:games,trainingGames:games,scenarios:config.scenarios,winWeight:config.win,weights:val(u),u,state,fPlus:100*fp,fMinus:100*fm,diffSE:samples.length>1?100*diff.se:null,scores:[plus,minus].map(xs=>stat(samples.map(i=>xs[i].score)).m),matched:samples.length,skipped,seatGames:seats,observed:[...active].sort(),paired:digest(JSON.stringify(samples.map(i=>plus[i].played)))}
+  const row={pilot:version,layout,config,stage,...(tag&&{tag}),...(k===0?{initial:Object.fromEntries(params.map(p=>[p.k,from[p.k]??p.v0]))}:{}),k,k0:0,games:n,gamesTotal:games,trainingGames:games,scenarios:config.scenarios,winWeight:config.win,weights:val(u),u,state,fPlus:100*fp,fMinus:100*fm,diffSE:samples.length>1?100*diff.se:null,scores:[plus,minus].map(xs=>stat(samples.map(i=>xs[i].score)).m),matched:samples.length,skipped,seatGames:seats,observed:[...active].sort(),paired:digest(JSON.stringify(samples.map(i=>plus[i].played)))}
   fs.appendFileSync(ledger,JSON.stringify(row)+'\n');last=row;caps.push(skipped.length);tail.add(row.weights);await report()
   console.log(JSON.stringify({k,games,matched:row.matched,skipped:skipped.length,observed:active.size,tail:tail.q.length}))
  }

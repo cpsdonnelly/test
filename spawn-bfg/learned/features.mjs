@@ -28,7 +28,7 @@ const recordedFans = FAN_SCENS.filter(s => !SUBST_SCENS.has(s))
 SCENARIOS.push(...recordedFans)
 export const soloDrill = s => s === 'fan80102'
 // 19 Dec: explicit generic/print-only trials. Keep the ids reserved until source and runtime agree.
-const draftTrials = new Set('fan10261 fan50002 fan50011 fan50026 fan50036 fan80121 fan90001 fan90006 fan90011 fan90021 fan90169'.split(' '))
+const draftTrials = new Set('fan50002 fan50011 fan50026 fan50036 fan80121 fan90001 fan90006 fan90011 fan90021 fan90169'.split(' '))
 export const heldTrial = s => soloDrill(s) || draftTrials.has(s)
 // Owner, 23 Dec: only finished missions train. Each joins the next run once it is released.
 const finished = new Set(releasedKeys)

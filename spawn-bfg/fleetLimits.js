@@ -14,6 +14,10 @@ export const fleetLimits={
   def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2,sword:2},start:[['smstrike'],['smstrike'],['lunar'],['sword','sword','sword']]}},
  /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
  fan60011:{a:1500,d:1500,world:{size:'medium',zone:4,station:'watchStation'},atk:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar']],cmd:true},def:{fac:['tau'],ban:['dhow488','rig495']}},
+ /* The station's 130 points come out of the Navy's 1,000. */
+ fan20101:{a:1000,d:870,atk:{fac:['chaos'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true},def:{fac:['imperial'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true}},
+ fan20106:{a:500,d:500,atk:{},def:{fac:['imperial','chaos','eldar','darkeldar','orks','tau','marines','inquisition','mechanicus','rogue']}},
+ fan40201:{a:750,d:750,atk:{share:{esc:.5}},def:{}},
  fan80511:{a:500,d:500,atk:{},def:{}},
  fan80521:{a:500,d:1000,atk:{},def:{}},
  fan40206:{a:1000,d:1000,atk:{},def:{fac:['imperial','marines','mechanicus','rogue']}},

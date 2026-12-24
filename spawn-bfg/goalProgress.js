@@ -2,6 +2,7 @@
    The verdict (judge93) only says who would win if the battle stopped now, so saving three cargo
    ships of five looked the same as saving none. This fills in the steps between.
    1 = a whole win for the attacker, -1 for the defender. These are AI weights, not mission rules. */
+import {lachlonProgress} from './lachlon.js'
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v))
 const gone=s=>s.dead||s.hulk||s.disengaged||s.off
 const hull=s=>s.maxHp?clamp(s.hp/s.maxHp,0,1):0
@@ -63,7 +64,7 @@ function runners(g,atk,runs,value,travel){
 }
 
 export function goalProgress(g,atk,{travel,way,runs,value,delivery,standing,marker,assault,assaultGoal,strikeGoal,beaconGoal,dock}){
- let v=(standing?0:cargo(g,atk,delivery,travel))+couriers(g,atk,marker,travel)+breach(g,atk)+runners(g,atk,runs,value,way)+killer(g)+doomedHulk(g)+bastion(g)
+ let v=(standing?0:cargo(g,atk,delivery,travel))+couriers(g,atk,marker,travel)+breach(g,atk)+runners(g,atk,runs,value,way)+killer(g)+doomedHulk(g)+bastion(g)+lachlonProgress(g.ships,atk)
  if(assault)v+=Math.min(1,(g.ap||0)/assaultGoal)
  if(g.strike75)v+=Math.min(1,(g.bp75||0)/strikeGoal)
  if(g.relay67?.points)v+=(g.relay67.points[atk]-g.relay67.points[1-atk])/beaconGoal

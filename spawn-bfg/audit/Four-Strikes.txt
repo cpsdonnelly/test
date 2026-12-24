@@ -1,0 +1,50 @@
+BATTLEFLEET | FOUR STRIKES — THE BATTLE BEHIND THE TRAILER
+23 December 2026, 11:24–11:49 UTC | Fleet Battle, 1,000 points | Imperial victory
+
+PARTIAL ACTION AND DAMAGE RECORD
+13 recorded Moments, not 25 minutes of continuous play. No shared replay was available in the main room. These are recording times, not turn numbers. +seconds are approximate offsets into each original clip, NOT the trailer. Several films overlap; an explosion repeated in a second film is counted once.
+
+HULL TRACKS — filled hull squares, not blue shield squares
+Hellfire       8 → 5 (nova) → 4 → 3 → 1 → 0 (Hammer of Terra).
+               Four points between 5 and 1 have no confirmed attacker.
+Bloodied Hand  8 → about 6 → 1 → 0 (Torch). Earlier hits not identified.
+Excessive      8 → 4 → 2 → 1 (prow damaged). Final fate not recorded here.
+Styx 1         7 visible → 2. Saved attack also visible. Fate not shown.
+Iconoclasts    4 → 2 → 1 (Rattle) → 0. Three lost in one film, fourth later.
+Defiant        6 → 5 → 4 → 3. Last visible at 3, braced. Causes unclear.
+Emperor’s Wrath 8 → 7. No confirmed source for the missing point.
+Lord Daros and Hammer of Terra appear intact at the end.
+Cobras         4 visible early → 3 → 2 → 1 (Sanctity) → 0. First two losses between clips; final two each show -1.
+Firestorms     Two visible early; Torch later operates alone. No confirmed final fate for either escort from these clips.
+
+ACTION LOG | A–M are indexed below
+A 11:24 | Cobras out front on All Ahead Full. Hammer of Terra selected behind Defiant and the two Firestorms. Emperor’s Wrath and Lord Daros flank them by the planet. Course and firing overlays are previews, not evidence that an order executed.
+B 11:29 | Firestorms locked on. Emperor’s Wrath and Lord Daros show Reload Ordnance. Styx 1 braces; SAVED appears at +8.7. No loss assigned to that save. Three Cobras visible. Hellfire still at 8.
+C 11:29 | Styx now at 2; cannot see what removed the intervening five. Hammer of Terra lines up Hellfire, aim line at +4.9. Nova explodes around +5.6. NOVA -3, port armament damaged. At +7.6 Hellfire shows 5 hull and no blue squares. This is not a kill or a verified first-turn strike.
+D 11:35 | Two Cobras left. Torch and Emperor’s Wrath braced, Lord Daros locked on. Hellfire locked on at 5. Defiant and Hammer show reload. Movement plot through blast markers; SLOWED 5cm appears about +7. Excessive and Bloodied Hand still in the cluster. Labels overlap; do not credit a hit from proximity alone.
+E 11:37 | Chaos cruisers now damaged. Hellfire braced, still at 5. Bloodied Hand braced. S6 and S2 ordnance markers in view. Four Iconoclasts braced. Around +5.9 DISENGAGE FAILS appears near the cluster. Ship identity uncertain. No confirmed successful escape.
+F 11:39 | Hellfire 4, Bloodied Hand 1, Excessive 4. Defiant begins at 6. Defiant’s course is plotted between Bloodied Hand and Hellfire; broadside sectors shown. Camera also follows other course previews. No shot credited for the overlays.
+G 11:40 | Defiant now at 5; Emperor’s Wrath at 7. Torch closes on Bloodied Hand. +5.35 yellow beam from Torch to braced Bloodied Hand. Last point gone; explosion around +6. Hellfire survives on 4. Excessive still shows 4. This is a different kill from the later one by the planet.
+H 11:41 | Hammer of Terra locked on. Excessive already down to 2 and braced. +0.8 beam from Hammer; +1.85 -1 PROW ARMAMENT DAMAGED. Excessive remains at 1. Defiant at 4. Iconoclasts x4 brace. Around +6.9 two -1 hits and two explosions; x2 remain. Around +9.8 a third -1 leaves Rattle alone. Firing positions suggest Imperial guns but the three individual attackers are not established here.
+I 11:44 | Hammer on Come to New Heading. Hellfire 3 beside planet, Defiant 3, two Cobras and Rattle nearby. Cobras braced; Rattle locked on. Target priority warning near end. Do not count that as a hit.
+J 11:47 | Out of arc or range warning early. Hammer and Emperor’s Wrath on Come to New Heading. +5.45 Hammer fires down the screen at Rattle. Explosion around +6 wipes out the last Iconoclast. Hellfire still at 3, two Cobras still beside it.
+K 11:48 | Hellfire already at 1, braced. Both Cobras still alongside. +5.7 Hammer’s beam crosses the screen to Hellfire, then explosion around +6. Only the final point is attributable to that shot. Defiant remains at 3.
+L/M 11:49 | Victory and end-of-battle clips overlap K. In M at +3.6 both Cobras remain after Hellfire’s destruction. Defiant braces. +6.15 first Cobra takes -1; Sanctity left at +6.6. Around +7 another -1 and explosion. Both gone by +9.45. The timing suggests aftermath damage, but the cause is not labelled. The Imperial victory is recorded in the Moment title. No fabricated victory points or inferred casualty awards.
+
+WHAT THE SHORT CUT LEFT OUT
+The Imperial fleet did not get a clean finish. Its last two Cobras disappear after Hellfire. Hammer’s earlier hit on Excessive damages the prow but does not show a kill. A fuller edit could show the Iconoclasts dwindling, Rattle falling and the cost of the final shot. The published cut has not been changed.
+
+SOURCE INDEX | original Moments
+A https://www.spawn.co/moments/my01pk87-685b7378601ba855508c7b07
+B https://www.spawn.co/moments/my01vpm0-8f05eb0b32977f1160bc810c
+C https://www.spawn.co/moments/my01w4m7-97e617bd1c3a0e6386cd01fb
+D https://www.spawn.co/moments/my023oy4-e670cf38f4a39183b675f762
+E https://www.spawn.co/moments/my02682r-e5870a1a4aa6bcdf4fe96505
+F https://www.spawn.co/moments/my0292w5-60353e77ff1ec94dad89442a
+G https://www.spawn.co/moments/my02a3jr-384e505d895e7d2e59e6255f
+H https://www.spawn.co/moments/my02bfbx-bec785b4e129f97c22a47f2c
+I https://www.spawn.co/moments/my02f3jf-e799017c1ed4ab6e7f31745e
+J https://www.spawn.co/moments/my02iks2-a43829b680f78a094234e22c
+K https://www.spawn.co/moments/my02kre9-90bbf8df80bc7a828c78807f
+L https://www.spawn.co/moments/my02kxyl-560101d49df51f0eb5abcae8
+M https://www.spawn.co/moments/my02kyw9-52a4fabda0884774800e646c

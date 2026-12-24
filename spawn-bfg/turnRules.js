@@ -10,7 +10,7 @@ export function entryPlan(g,team,atk,mission,sheet,patrol){
  const defending=team!==atk
  const kind=patrol?'alert':sheet.entry??mission.entry
  const rule=arrivals[kind]
- const orbital=!!(mission.shipyards||mission.station||g.ships.some(orbitInstallation))
+ const orbital=!mission.stationTrap&&!!(mission.shipyards||mission.station||g.ships.some(orbitInstallation))
  const optional=!!rule?.optional
  const early=!!(g.iy||g.contacts71||g.pk||(rule&&!optional&&kind!=='lanes'&&(!rule.defOnly||defending)))
  /* An exclusive channel consumes the whole turn slot, even when its other

@@ -1,3 +1,63 @@
+89df1bf3 2026-12-24 Claude Surprise at Lachlon II, AI battleships that can turn, separately seeded tuning runs
+393d5e6b 2026-12-24 Claude Release Treasure Fleet and Reunion at Daemon Run, with the review notes
+19a5ce09 2026-12-24 Claude Reunion at Daemon Run: printed fleets, the Concubine's run for the edge and five results
+eabb3fe9 2026-12-24 Claude Treasure Fleet: transports taken by raid or boarding, relief force, raiders spare the prizes
+64c2d14a 2026-12-23 platform edited architecture
+4ce2f333 2026-12-23 savi Hold On to Your Butts now takes one ramming kill, including saved kills
+be5c3816 2026-12-23 savi Publish Looted Cruisers in regular Green Tide muster
+c5a1218f 2026-12-23 savi Give regular Ork muster the same Looted Cruisers switch as campaign drafts
+4d983b3c 2026-12-23 savi Publish Ork campaign loot and the Wolfpack trophy rule
+1177b499 2026-12-23 savi edited game
+9443371f 2026-12-23 savi Add Looted Cruisers to Green Tide campaign drafts, with Dominator first and the 3:1 limit
+b40725f7 2026-12-23 savi Wolfpack now counts ships: no capitals or at least two escorts per capital, five wins as before
+62e4f868 2026-12-23 savi Publish the roomier mobile trophy and medal screens
+c4231847 2026-12-23 savi edited cabinet
+2196330f 2026-12-23 savi Give mobile trophies roomier cards, separate page controls and an unobstructed Back button
+29ea694b 2026-12-23 savi Publish mobile orbit controls, 8× setup and Mimic Engine fixes
+66902ec9 2026-12-23 platform edited architecture
+1999d2de 2026-12-23 savi Move the mobile orbit switch into Actions, clear of shooting controls
+ef5d33e3 2026-12-23 savi Start table setup at 8×, keeping the separate battle speed and manual speed cycle
+c1a0af53 2026-12-23 savi Apply first-contact torpedo protection to all launch arcs and reveal ramming and boarding attackers
+fa559418 2026-12-23 savi Use normal travel and hazard checks for 15 cm Mimic moves without spending turn one
+770c4d4b 2026-12-23 savi Record the confirmed Mimic Engine release
+09d1cae4 2026-12-23 savi changed helm
+3ddb3e35 2026-12-23 savi Plot Mimic Engine approaches on the movement fan with helm trim, preview, undo and hold
+08bf31f7 2026-12-23 savi Log the confirmed v6451 release
+4daf73c2 2026-12-23 Claude Stop painting destroyed and replay-hidden planets; record Review 20
+00403ca1 2026-12-23 platform edited architecture
+b2957fd6 2026-12-23 Claude Record Review 19 and update the held list: 115 released, 63 held
+4c727aeb 2026-12-23 savi Restore End Campaign with confirmation alongside Save & Quit, without Restart
+3c646805 2026-12-23 savi changed online
+9bd98f74 2026-12-23 savi Replace the campaign menu with one direct Quit control that keeps saved campaigns
+059b6f53 2026-12-23 Claude Build Recon in Force, The Chart, The Trap and Gunnery Practice from their pages; release solo
+efb6515f 2026-12-23 savi changed game
+3b96cb7a 2026-12-23 savi edited PROGRESS and SAVI TASKS
+b11624c3 2026-12-23 savi edited design
+2d0f7d51 2026-12-23 savi changed online
+8a3e4849 2026-12-23 savi Campaign menu on both sector maps: save and quit, restart or end with confirmation
+149351da 2026-12-23 platform edited architecture
+31e692f6 2026-12-23 savi edited PROGRESS and SAVI TASKS
+ab37928a 2026-12-23 Claude Tuning: each weight learns from its own matchups, with its own nudges and step size
+d808dc12 2026-12-23 savi edited PROGRESS
+8d59556f 2026-12-23 savi Save the battle record with clip offsets, hull changes and gaps
+fd93b203 2026-12-23 savi Post Four Strikes as Battlefleet’s gameplay trailer
+091a40eb 2026-12-23 savi edited PROGRESS
+fd7e04f5 2026-12-23 savi edited PROGRESS
+9e44094a 2026-12-23 savi edited PROGRESS
+7f5a5575 2026-12-23 savi edited PROGRESS and SAVI TASKS
+a1885056 2026-12-23 savi edited PROGRESS
+c2c4f4e8 2026-12-23 savi edited PROGRESS
+4d7e1f36 2026-12-23 savi Minimize the selected ship description and reopen it with Show Stats
+750475ef 2026-12-23 savi edited PROGRESS
+aa151877 2026-12-23 savi edited PROGRESS
+8781fbce 2026-12-23 savi edited PROGRESS
+cb201d04 2026-12-23 savi edited PROGRESS and SAVI TASKS
+7d4ae7be 2026-12-23 savi edited PROGRESS and SAVI TASKS
+55a6c0d8 2026-12-23 savi edited board and planet
+fcd04cf7 2026-12-23 savi edited PROGRESS and SAVI TASKS
+60e5084a 2026-12-23 savi changed online
+51c2311e 2026-12-23 savi edited restorePrint23
+abeb71a2 2026-12-23 savi edited restorePrint23
 ecc44bda 2026-12-23 Claude Tuning: shared weights first, finished missions only, more goal missions, checks against live Hard
 bdda1c1b 2026-12-23 savi edited PROGRESS and SAVI TASKS
 fca828f1 2026-12-23 savi changed world config

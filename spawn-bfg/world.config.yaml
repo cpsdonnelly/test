@@ -28,7 +28,7 @@ achievements:
   rank_marine: {"name": "Chapter Master", "description": "Win 20 battles as Space Marines.", "trophy": "trophies/rank_marine.json"}
   rank_trader: {"name": "Lord Captain", "description": "Win 20 games with Rogue Traders.", "trophy": "trophies/rank_trader.json"}
   rank_inq: {"name": "Lord Inquisitor", "description": "Win 20 games with the Inquisition.", "trophy": "trophies/rank_inq.json"}
-  build0: {"name": "Wolfpack Tactics Expert", "description": "Win five times with at least 75% escort points.", "trophy": "trophies/build0.json"}
+  build0: {"name": "Wolfpack Tactics Expert", "description": "Win five times with no capital ships or at least two escorts per capital ship.", "trophy": "trophies/build0.json"}
   build1: {"name": "Carrier Tactics Expert", "description": "Win five times with at least 75% of points in ships with two or more launch bays.", "trophy": "trophies/build1.json"}
   build2: {"name": "Ship of the Line Expert", "description": "Win five times with 75% or more capital ship points and at least 75% of hulls without bays.", "trophy": "trophies/build2.json"}
   kill0: {"name": "Gunnery Master", "description": "Destroy 15 enemy ships with direct fire.", "trophy": "trophies/kill0.json"}
@@ -36,7 +36,7 @@ achievements:
   kill2: {"name": "Boarding Party", "description": "Destroy 5 enemy ships with assault boats, teleport attacks, boarding torpedoes or boarding actions.", "trophy": "trophies/kill2.json"}
   kill3: {"name": "Death from Above", "description": "Destroy 5 enemy ships with bombers.", "trophy": "trophies/kill3.json"}
   kill4: {"name": "Every ship is a minesweeper... once", "description": "Destroy 5 enemy ships with mines.", "trophy": "trophies/kill4.json"}
-  kill5: {"name": "Hold On to Your Butts", "description": "Destroy 5 enemy ships in ramming attacks.", "trophy": "trophies/kill5.json"}
+  kill5: {"name": "Hold On to Your Butts", "description": "Destroy one enemy ship by ramming it.", "trophy": "trophies/kill5.json"}
   sacrifice: {"name": "No Sacrifice is too great", "description": "Win a scenario despite finishing behind on victory points.", "trophy": "trophies/sacrifice.json"}
   woops: {"name": "Woops!", "description": "Hit a friendly ship with your own torpedoes.", "trophy": "trophies/woops.json"}
   campaign_chaos: {"name": "For the Glory of Chaos!", "description": "Capture the primary enemy’s last campaign system as Chaos.", "trophy": "trophies/war_chaos_chaos.json"}

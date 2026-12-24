@@ -1,4 +1,6 @@
 import {besideComet,stayHidden} from './cometCover.js'
+import {havenPull} from './lachlon.js'
+import {treasureAim} from './treasure.js'
 import {outstanding,uncheckedHold} from './boardingPolicy.js'
 import {boardingGoal,supplyThreshold,searchHull} from './rules.js'
 import {beaconRules} from './rules.js'
@@ -28,6 +30,7 @@ export const sheetTactics={
  '10276':{aim:'protectors'},
  '10506':{aim:'arina'},
  '10511':{aim:'destiny'},
+ '20101':{aim:'haven'},
  '20111':{aim:'evade'},
  '30016':{aim:'convoy'},
  '30026':{aim:'deck'},
@@ -48,6 +51,7 @@ export const sheetTactics={
  '60002':{aim:'solar'},
  '60003':{aim:'solar'},
  '60016':{aim:'planetRing'},
+ '40201':{aim:'treasure'},
  '40206':{aim:'cargoDefence'},
  '90401':{aim:'grapple'},
  '80511':{aim:'comet'},
@@ -297,6 +301,8 @@ export function makeObjectiveAI(board,api){
   const host=!!board.current().host703
   return 24*Math.max(0,...board.current().ships.filter(q=>alive(q)&&!q.low&&q.team===DEF()&&!!q.freight683!==host).map(q=>proximity(s,x,z,q.x+(host?0:1.5),q.z,1.6)))
  }
+ aims.haven=(s,x,z,yaw)=>winValue()*havenPull(board.current().ships,s,x,z,fwd(yaw??s.yaw),speedM(s))
+ aims.treasure=(s,x,z)=>treasureAim(board.current().ships,s,x,z,proximity)
  aims.convoy=(s,x)=>s.freight683?25*x:0
  aims.grapple=(s,x,z)=>s.team!==ATK()||s.escort?0:Math.max(0,
    ...board.current().ships.filter(q=>q.team!==s.team&&alive(q)&&onTable(q)).map(q=>(q.hp<q.maxHp?80:55)*proximity(s,x,z,q.x,q.z,s.base+q.base)))
@@ -317,6 +323,7 @@ export function makeObjectiveAI(board,api){
   flagEscape:q=>q.flag871?.5:0,
   flagship:q=>q.flag873?.5:0,
   flame:q=>q.cls==='flame4'?.5:0,
+  haven:q=>q.homeward?.5:0,
   infiltration:q=>q.infiltrate1071?.3:0,
   intercept:q=>hulls1070().includes(q)?.3:0,
   protectors:q=>attacker(q)?.25:0,

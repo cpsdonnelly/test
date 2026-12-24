@@ -1,12 +1,14 @@
 // One-click runner for the three AI trainers. Use the start files next to it (tuning.sh / tuning.bat etc.),
-// or: node training/run.mjs <tuning|evaluation|fleet-builder> [--quick] [--game <folder>] [--list <fleet list>]
+// or: node training/run.mjs <tuning|evaluation|fleet-builder|pack> [--quick] [--game <folder>] [--list <fleet list>]
 // --quick runs a tiny version (a few minutes) to check everything works before a long run.
 // Results go to training/runs/<job>/. Long runs can be stopped with Ctrl+C and resumed by starting them again.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { cpus, totalmem } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2), job = args[0]
@@ -15,12 +17,37 @@ const quick = args.includes('--quick')
 const say = s => console.log('\n=== ' + s)
 const fail = s => { console.error('\nSTOPPED: ' + s); process.exit(1) }
 
-if (!['tuning', 'evaluation', 'fleet-builder'].includes(job)) fail('say which trainer: tuning, evaluation or fleet-builder')
+if (!['tuning', 'evaluation', 'fleet-builder', 'pack'].includes(job)) fail('say which job: tuning, evaluation, fleet-builder or pack')
 if (+process.versions.node.split('.')[0] < 20) fail('Node.js 20 or newer is needed. Get it from https://nodejs.org (the LTS version), then try again.')
 
 const game = resolve(opt('game') || join(here, '..', 'spawn-bfg'))
 if (!existsSync(join(game, 'sharpbench.mjs'))) fail('no game code found at ' + game + '. Put this folder next to spawn-bfg, or pass --game <folder>.')
+if (job === 'pack') { for (const j of ['tuning', 'fleet-builder']) pack(j); process.exit(0) }
 const out = join(here, 'runs', job + (quick ? '-quick' : '')); mkdirSync(out, { recursive: true })
+
+// Every run gets its own random name, kept in its folder. It seeds the battles, so two computers never play the same run.
+function runName(ledger) {
+  const file = join(out, 'run-name.txt')
+  if (!existsSync(file)) writeFileSync(file, existsSync(ledger) ? '' : randomBytes(4).toString('hex'))
+  return readFileSync(file, 'utf8').trim()
+}
+// Puts a run's results in one .tar file to share. Works on a finished run or one stopped part way.
+function pack(j) {
+  const dir = join(here, 'runs', j + (quick ? '-quick' : ''))
+  if (!existsSync(dir) || !readdirSync(dir).some(f => f.includes('ledger'))) { console.log('No ' + j + ' results to pack yet.'); return }
+  const nameFile = join(dir, 'run-name.txt'), name = existsSync(nameFile) && readFileSync(nameFile, 'utf8').trim() || 'unnamed'
+  const send = join(here, 'send'), tar = join(send, 'battlefleet-' + j + '-' + name + '.tar'); mkdirSync(send, { recursive: true }); rmSync(tar, { force: true })
+  const add = (label, data) => {
+    const h = Buffer.alloc(512); h.write(label, 0, 100); h.write('0000644\0', 100); h.write('0000000\0', 108); h.write('0000000\0', 116)
+    h.write(data.length.toString(8).padStart(11, '0') + '\0', 124); h.write('00000000000\0', 136); h.write('        ', 148); h.write('0', 156); h.write('ustar\x0000', 257)
+    h.write(h.reduce((a, b) => a + b, 0).toString(8).padStart(6, '0') + '\0 ', 148)
+    appendFileSync(tar, Buffer.concat([h, data, Buffer.alloc((512 - data.length % 512) % 512)]))
+  }
+  for (const f of readdirSync(dir, { withFileTypes: true })) if (f.isFile()) add(name + '/' + f.name + '.gz', gzipSync(readFileSync(join(dir, f.name))))
+  if (existsSync(join(dir, 'snaps'))) for (const f of readdirSync(join(dir, 'snaps'))) add(name + '/snaps/' + f, readFileSync(join(dir, 'snaps', f)))
+  appendFileSync(tar, Buffer.alloc(1024))
+  console.log('\nPacked: ' + tar + '\nUpload that one file to Google Drive.')
+}
 // about 400 MB per game worker; leave one core for the computer
 const workers = String(Math.max(1, Math.min(cpus().length - 1, Math.floor(totalmem() / 4e8) - 1)))
 const base = { NO_CHECKS: '1', VARIED: '1', WINW: '3', WORKERS: workers }
@@ -44,13 +71,15 @@ if (job === 'tuning') {
     const old = out + '-old-' + Date.now(); renameSync(out, old); mkdirSync(out)
     console.log('The trainer has changed since your last run. That run is kept in ' + old + ' and a new one starts now.')
   }
-  const stage = { PILOT_STAGE: 'base', START: 'hard', GOALW: '2' }
+  const stage = { PILOT_STAGE: 'base', START: 'hard', GOALW: '2', RUN_TAG: runName(ledger) }
+  console.log('Run name (its random seed): ' + (stage.RUN_TAG || 'none, started before runs had names'))
   const env = quick ? { SCENS: 'raid fleet', MATCHES: 'random:4', SNAP: join(out, 'snaps'), ...stage }
                     : { SHARP922: '1', SCENS: 'all', MATCHES: 'random:100', OPP: 'mix', SNAP: join(out, 'snaps'), SNAPRATE: '24', ...stage }
   run('Tuning Sharp (stop any time with Ctrl+C; start again to resume)', ['sharpbench.mjs', 'tune', quick ? '2' : '100', quick ? '1' : '5', join(out, 'ledger.ndjson')], env)
   run('Checking which weights have settled', [join(game, 'audit', 'settleTest.mjs'), join(out, 'ledger.ndjson')], {}, game, true)
   run('Comparing the result with the live Hard AI on fresh battles', ['sharpbench.mjs', 'holdout', quick ? '1' : '5', join(out, 'ledger.ndjson')], { ...env, SNAP: '' })
   console.log('\nDone. "adopt" above says whether the tuned weights beat the live Hard AI. Weights: ' + join(out, 'ledger.ndjson.result') + '. Saved positions for the evaluation trainer: ' + join(out, 'snaps'))
+  pack('tuning')
 }
 
 if (job === 'evaluation') {
@@ -77,8 +106,10 @@ if (job === 'evaluation') {
 
 if (job === 'fleet-builder') {
   const list = opt('list') || 'gothic'
-  const env = quick ? { SCENS: 'raid fleet', MATCHES: 'random:4' } : { SCENS: 'all', MATCHES: 'random:100', OPP: 'mix' }
+  const RUN_TAG = runName(join(out, 'build-ledger.ndjson'))
+  const env = { RUN_TAG, ...(quick ? { SCENS: 'raid fleet', MATCHES: 'random:4' } : { SCENS: 'all', MATCHES: 'random:100', OPP: 'mix' }) }
   run('Tuning fleet-building preferences (stop any time with Ctrl+C; start again to resume)', ['sharpbench.mjs', 'tune', quick ? '2' : '1000', quick ? '1' : '5', join(out, 'build-ledger.ndjson')], { ...env, BUILD: '1' })
-  run(`Searching for the best ${list} fleet list`, ['sharpbench.mjs', 'build', list, quick ? '4' : '32', quick ? '1' : '4', join(out, list + '-lists.ndjson')], quick ? {} : { SCENS: 'all' })
+  run(`Searching for the best ${list} fleet list`, ['sharpbench.mjs', 'build', list, quick ? '4' : '32', quick ? '1' : '4', join(out, list + '-lists.ndjson')], quick ? { RUN_TAG } : { RUN_TAG, SCENS: 'all' })
   console.log('\nDone. Preferences: ' + join(out, 'build-ledger.ndjson') + ' (b_ weights on the last line). Best lists: ' + join(out, list + '-lists.ndjson'))
+  pack('fleet-builder')
 }

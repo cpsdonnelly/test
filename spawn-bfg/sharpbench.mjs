@@ -110,6 +110,8 @@ if(isMainThread&&process.argv[2]==='tune'&&FACS.length>1){const miss=ALL_FACS.fi
 const PARAMS=Object.keys(SPACE).map(k=>({k,lo:SPACE[k][0],hi:SPACE[k][1],scale:SPACE[k][1]-SPACE[k][0],v0:BASE[k]}))
   .concat(SLOPED.flatMap(n=>FEAT.map(f=>({k:n+'_'+f,lo:-(SPACE[n][1]-SPACE[n][0]),hi:SPACE[n][1]-SPACE[n][0],scale:SPACE[n][1]-SPACE[n][0],v0:0})))).concat(SCENW).concat(FACW).concat(LISTW).concat(RULEW)
   .concat(BUILDW?BKIND.map(k=>({k:'b_'+k+'_lim',lo:-2,hi:2,scale:4,v0:0})):[])
+// RUN_TAG=<name>: this run's own battles and nudges, so runs on two computers differ and can be combined
+const RUN_TAG=process.env.RUN_TAG||''
 const seed=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 
 /* Diagnostic data belongs to the observer, not to ships or search forks. */
@@ -527,8 +529,8 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       console.error('opponents:',OPP==='mix'?'Normal and frozen sharp, alternating pairs':'frozen sharp only')}
     const val=u=>Object.fromEntries(PARAMS.map((p,i)=>[p.k,+Math.min(p.hi,Math.max(p.lo,u[i]*p.scale)).toFixed(4)]))
     for(let k=rows.length;k<+steps;k++){
-      const kk=k+K0,rnd=seed('spsa/'+kk),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(kk+1,.101),aK=.03/Math.pow(kk+11,.602)
-      const fx=fixtures('tune'+kk,+pairs),plus=await versus(val(u.map((x,i)=>x+c*d[i])),fx,frozen),minus=await versus(val(u.map((x,i)=>x-c*d[i])),fx,frozen)
+      const kk=k+K0,rnd=seed('spsa/'+RUN_TAG+kk),d=PARAMS.map(()=>rnd()<.5?-1:1),c=.1/Math.pow(kk+1,.101),aK=.03/Math.pow(kk+11,.602)
+      const fx=fixtures('tune'+RUN_TAG+kk,+pairs),plus=await versus(val(u.map((x,i)=>x+c*d[i])),fx,frozen),minus=await versus(val(u.map((x,i)=>x-c*d[i])),fx,frozen)
       const fp=stat(plus.map(fit)).m,fm=stat(minus.map(fit)).m,diff=stat(plus.map((x,i)=>fit(x)-fit(minus[i])))
       u=u.map((x,i)=>{const p=PARAMS[i],n=x+Math.max(-.1,Math.min(.1,aK*(fp-fm)/(2*c*d[i])));return Math.min(p.hi/p.scale,Math.max(p.lo/p.scale,n))})
       u=centre(u)
@@ -594,7 +596,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
     // then the winner plays the list's default build on fresh seeds. Report only: never a points change.
     const [list,cands,pairs,out,w]=args,weights=w?JSON.parse(w):null,opp=RANDN?POOL:MATCHES.filter(m=>m.split(',')[0]===list).map(m=>m.split(',')[1])
     if(!opp.length)throw Error('no MATCHES start with '+list)
-    let field=(await run(Array.from({length:+cands},(_,i)=>({gen:list,key:list+'/'+i})))).map((r,i)=>({i,build:r.build,fit:0,n:0}))
+    let field=(await run(Array.from({length:+cands},(_,i)=>({gen:list,key:RUN_TAG+list+'/'+i})))).map((r,i)=>({i,build:r.build,fit:0,n:0}))
     for(let round=0,p=+pairs;field.length>1;round++,p*=2){
       for(const c of field){const fx=opp.flatMap(o=>Array.from({length:p},(_,j)=>({match:list+','+o,key:'build'+round+'/'+o+'/'+j})))
         const r=(await run(fx.map(f=>({...f,minds:['sharp','sharp'],weights,varied:true,seat0:true,fixed:c.build})))).filter(x=>!x.skip);c.fit=r.length?stat(r.map(fit)).m:-1e9;c.n=r.length}

@@ -9,6 +9,14 @@ for key,polys,poses in [
  im=Image.open('/tmp/'+key+'.webp').convert('RGB');q=im.width/500;mask=Image.new('L',(500,round(im.height/q)));d=ImageDraw.Draw(mask)
  for p in polys:d.polygon(p,255)
  mask=mask.filter(ImageFilter.MaxFilter(11));a=np.asarray(im.resize(mask.size));f=cv2.inpaint(a,np.asarray(mask),5,cv2.INPAINT_TELEA);t=np.asarray(Image.fromarray(f).resize(im.size)).astype(float);t+=np.random.default_rng(15).normal(0,6,t.shape[:2])[:,:,None];im.paste(Image.fromarray(t.clip(0,255).astype('uint8')),mask=mask.resize(im.size).filter(ImageFilter.GaussianBlur(2)))
+ if key in ['actual','inside']:
+  a=np.asarray(im).copy();x=np.arange(im.width)/q;y=np.arange(im.height)[:,None]/q
+  if key=='actual':arc=348+400-np.sqrt(np.maximum(0,400**2-(x-470)**2));lo,hi=135,535
+  else:arc=221+.0011*(x-505)**2;lo,hi=300,535
+  h=y-arc[None,:];mask=np.clip(np.minimum(x-lo,hi-x)/35,0,1)*np.clip((72-abs(h))/35,0,1)
+  sky=np.exp(-abs(h)/12)*.46+np.exp(-abs(h)/2.3)*.84+np.where(h>0,np.exp(-abs(h)/32)*.56,0)
+  rim=np.array([10,25,48])+sky[:,:,None]*[137,203,235]+np.random.default_rng(50).normal(0,4,h.shape)[:,:,None]
+  im=Image.fromarray((a+(rim.clip(0,255)-a)*mask[:,:,None]).astype('uint8'))
  for k,x,y,w,angle in poses:
   s=Image.open('/tmp/'+k+'.png').convert('RGBA');s=s.rotate(angle,3,expand=True);s=s.crop(s.getbbox());s=s.resize((round(w*q),round(w*q*s.height/s.width)),1);im.paste(s,(round(x*q-s.width/2),round(y*q-s.height/2)),s)
- im.save('/tmp/new'+key+'.webp',quality=97);im.resize(mask.size).save('/tmp/pr'+key+'.png')
+ im.save('/tmp/new'+key+'.webp',quality=97);im.resize((500,round(im.height/q))).save('/tmp/pr'+key+'.png')

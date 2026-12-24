@@ -22,10 +22,26 @@ The order matters: tuning plays the games, and with `SNAP` set it also records t
 | `Tuning` | Tunes the Hard AI's shared weights, saves positions for the evaluation trainer, then compares the result with the live Hard AI | a day or more (200,000 games) |
 | `Evaluation trainer` | Trains the learned evaluation on the saved positions (records its own if there are none) | an hour or more |
 | `Fleet builder` | Tunes fleet-building preferences, then searches for the best Gothic fleet list | days |
+| `Pack results` | Puts your tuning or fleet builder results into one file to share | under a minute |
 
 Use the `.bat` files on Windows and the `.command` files on a Mac. On Linux, run `bash "Tuning.command"` in a terminal. On a Mac, if it says the file can't be opened, right-click it and choose **Open**.
 
 Run `Quick check` first. Then run `Tuning` before `Evaluation trainer`, since the evaluation trainer learns from the positions tuning saves.
+
+## Sharing your results
+
+Every new run gets its own random name, and that name sets its random numbers. So your run plays different battles from Savi's and tries different changes, and the two can be combined. You don't need to choose a seed.
+
+1. When `Tuning` or `Fleet builder` finishes, it writes one file to `training/send/`, named like `battlefleet-tuning-ab12cd34.tar`. To share a run before it finishes, close it and double-click `Pack results`.
+2. Upload that `.tar` file to Google Drive.
+3. In claude.ai, connect Google Drive under Settings, Connectors, then tell Claude the file's name.
+
+Two runs can only be combined if they used the same trainer version and the same starting weights. The combiner checks this and refuses runs that don't match. The combined weights still have to beat the live Hard AI on fresh battles before they go in the game.
+
+## While a run is going
+
+- Keep the laptop plugged in and stop it going to sleep. A sleeping laptop pauses the run.
+- Don't replace or update the `spawn-bfg` folder until the run is finished. The trainer won't resume on changed code. To start again on newer code, download the ZIP into a new folder.
 
 A long run can be stopped at any time by closing its window or pressing Ctrl+C. Starting the same file again resumes where it stopped. Results go to `training/runs/`. The window says where each result is when it finishes.
 
@@ -50,4 +66,4 @@ All commands below run from that folder. They are CPU-bound: `WORKERS` sets how 
 
 ## Rules epoch
 
-Every game records the rules version (`RULES_EPOCH` in `learned/rules-epoch.mjs`, 218 on 23 Dec). The learned evaluation refuses games from another epoch, so after a rules change, data from before it is dropped. Tuning runs started on older code should be restarted, not resumed.
+Every game records the rules version (`RULES_EPOCH` in `learned/rules-epoch.mjs`, 218 on 24 Dec). The learned evaluation refuses games from another epoch, so after a rules change, data from before it is dropped. Tuning runs started on older code should be restarted, not resumed.

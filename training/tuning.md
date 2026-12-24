@@ -31,7 +31,7 @@ How it learns: every matchup gets its own small random changes to the weights an
 | `PILOT_STAGE=base` | move only the shared weights: the base weights, how they change with the fleet, and the faction offsets. Offsets for single missions come in later stages |
 | `START=hard` | begin from the weights the live Hard AI uses, and use them as a sparring partner. Leave it out to begin from the untuned defaults |
 | `GOALW=2` | draw missions with a goal (escape, orbit, salvage and so on) twice as often as plain battles |
-| `SCENS=all` | every finished battle: 31 from the rulebook and 110 released missions on 23 Dec. Unfinished missions are left out |
+| `SCENS=all` | every finished battle: 31 from the rulebook and released missions (117 are released on 24 Dec, though a few are kept out of training). Unfinished missions are left out |
 | `MATCHES=random:100` | 100 random faction and fleet-list matchups per update |
 | `OPP=mix` | opponents: half Normal, half the frozen starting weights |
 | `WINW=3` | weight of the result against the victory point margin |
@@ -39,6 +39,16 @@ How it learns: every matchup gets its own small random changes to the weights an
 | `SNAP=dir`, `SNAPRATE=24` | record positions for the learned evaluation from one game in 24 |
 | `MODES="std bag init adj"` | also train under the alternate-activation turn modes |
 | `BUILD=1` | tune the fleet builder instead (see fleet-builder.md) |
+
+## Separate runs and combining them
+
+`RUN_TAG=name` gives a run its own random battles and its own trial changes. The start files choose a random tag for each new run and keep it in `runs/tuning/run-name.txt`. Without a tag, two computers replay the same run and the second one adds nothing.
+
+```bash
+node tools/combine-runs.mjs combined.json ledger-a.ndjson ledger-b.ndjson
+```
+
+This averages the final weights, counting each run by the games it played. It refuses runs with the same seeds, a different trainer version or different starting weights. It also prints how often the runs moved a weight in the same direction: 50% is what chance gives, so a figure close to 50% means the runs haven't found anything they agree on.
 
 ## Check progress
 

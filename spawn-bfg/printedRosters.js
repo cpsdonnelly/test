@@ -5,6 +5,7 @@ const attalidLord={title:'Chaos Lord of Tzeentch',ld:8,rerolls:1,pts:0}
 /* BFG Magazine 12 p.14-16 (PDF p.16-18). Only the leaders' Leadership is printed; the rest is rolled. No points
    are printed, so the hulls keep their XR cost. Groups arrive as the map on p.17 shows. */
 const lead=(title,ld,rerolls,first)=>({title,ld,rerolls,pts:0,first})
+const knights={boardingBonus:1,scornsSlaanesh:true}
 export const printedRosters={
  numitor:{
   atk:{list:'incursion',rows:[
@@ -31,6 +32,28 @@ export const printedRosters={
    ['Star of Orion',null,null,['dauntless']],
    ['Thoth Squadron',null,null,['firestorm','firestorm','firestorm','firestorm']]]}
  },
+ /* Fanatic Online 26 p.1. The Concubine's profile is printed on its own sheet: batteries 6, torpedoes 8.
+    Coldiron's boarding bonus and the shield against the Mark cover every Grey Knights vessel. */
+ daemonRun:{
+  atk:{list:'incursion',rows:[
+   ['Favoured Concubine',9,535,['despoiler'],['slaanesh'],lead('Warmistress Lady Erzsebet Coldiron',9,1,true),{batteries:6,prowTorps:8,slavetaker:true,staysOn:true}],
+   ['Daemonette',null,null,['repulsive'],['slaanesh','warpGC283']],
+   ['Insatiable',null,null,['devastation']],
+   ['Deviant Lust',null,null,['carnage']],
+   ['Wanton Desire',null,null,['murder']],
+   ['Incubus',null,null,['slaughter']],
+   ['Succubus',null,null,['slaughter']],
+   ['Sirens of Cruelty',null,null,['infidel','infidel','infidel','infidel']]]},
+  def:{list:'banishergk',rows:[
+   ['Divine Blade',10,null,['gkbarge'],[],lead('Brother-Captain Andros, Master of the Fleet',10,1,true),{...knights,term55:true}],
+   ['Nemesis',null,null,['gkstrike'],[],null,knights],
+   ['Valorus',null,null,['gkstrike'],[],null,knights],
+   ['Emperor’s Chosen',null,null,['gkstrike'],[],null,knights],
+   ['Aegis',null,null,['gkstrike'],[],null,knights],
+   ['Hammerhands',null,null,['gkgladius','gkgladius','gkgladius'],[],null,knights],
+   ['Bannishers',null,null,['gknova','gknova','gknova'],[],null,knights],
+   ['Exorcists',null,null,['gkhunter','gkhunter','gkhunter','gkhunter'],[],null,knights]]}
+ },
  antioc:{
   atk:{list:'gothic',rows:[
    ['Emperor’s Hammer',8,245,['overlord'],['moreAA']],
@@ -38,7 +61,7 @@ export const printedRosters={
    ['Sons of Ogala',7,200,['cobra','cobra','cobra','cobra','firestorm','firestorm']]]},
   def:{list:'incursion',rows:[
    ['Treacherous',8,430,['desecrator'],['tzeentch'],attalidLord],
-   ['Bringer of Despair',7,240,['repulsive']],
+   ['Bringer of Despair',7,240,['repulsive'],[],null,{lanceRange:45}],
    ['Reign of Terror',7,245,['hecate']],
    ['Dangerous Wind',8,190,['devastation']],
    ['Deathbane',9,190,['devastation']],
@@ -64,7 +87,9 @@ export function seatPrinted(key,units,attack,seatCommander){
    if(ld!=null)s.ld=each?ld[j]:ld
    if(pts!=null)s.pts=each?pts[j]:pts/ships.length
    if(traits)Object.assign(s,traits)
-   if(s.cls==='repulsive')for(const w of s.weapons)if(w.lance)w.range=45
+   if(traits?.lanceRange)for(const w of s.weapons)if(w.lance)w.range=traits.lanceRange
+   if(traits?.batteries)for(const w of s.weapons)if(w.fp)w.fp=traits.batteries
+   if(traits?.prowTorps)s.weapons.push({name:'Prow torpedoes',arc:'front',mount:'prow',torp:traits.prowTorps,speed:30,loaded:true})
   })
   if(cmd)seatCommander(u.ships[0],{...cmd})
  })

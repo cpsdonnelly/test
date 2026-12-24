@@ -222,3 +222,36 @@ Six AI games each finished, and a logged run showed every special event and bonu
 - **Rath's Last Stand:** Battlefleet Bakka with Rath aboard the Dominus Astra. Circe is large, 40cm from the Navy edge, with a merged ring 10cm out and three moons. The Tyranids enter from their edge on turn one.
 
 Readings are in each mission's publicCheck.
+
+## Review 19 · 23 December · Recon in Force, The Chart, Gunnery Practice and The Trap
+
+- **Recon in Force** (Book of Nemesis p.52): three battlegroups a side, one at random in a 90 by 60 cm triangular corner, the enemy's in the opposite one. The other two roll each turn against their slowest ship's speed, +1 for each turn after the second, then a D6 for the edge.
+- **The Chart** (Battlefleet Gothic Invasion p.2): no ship is placed within 50 cm of an enemy, and attackers may re-roll failed tests in the asteroid belt. The higher roll places first.
+- **Gunnery Practice** (Book of Nemesis p.57): already built for campaigns; the rules were checked against the page. One player and no enemy fleet, so it stays out of training.
+- **The Trap** (Warp Rift 42 p.38): 500 points a side, plus 250 points of high orbit defences with the station in the centre. Defenders arrive from the far short edge, 30 cm further along the long edges each turn. An orbital station on the table used to switch any mission to the docks' arrival rule, which stopped these reinforcements; `stationTrap` now prevents that here.
+
+The three two-sided missions each finished six AI games. The defender won all six of The Trap, and seat 1 won five of six of The Chart. Totals: 115 released, 63 held, 33 with substitute ships.
+
+## Review 20 · 23 December · Savi's work up to `00403ca1`
+
+Read: ship viewer, Clear Fleet with undo, Minimize, Campaign Menu, title art, planets painted on the board, trainer restart. Skimmed: model file swaps.
+
+- **Fixed:** the board painted planets whatever their height, so Macharia after its destruction, and the current battle's planets during a saved replay, stayed visible. `board.js` now skips a planet far below the table.
+- **End Campaign:** asks first, removes only the open campaign, and keeps the save if the write fails.
+- **Open:** Savi's request for a weapon clearance check of non-Imperial models (`audit/sightlines23.md`), Planet Killer first.
+
+## Review 21 · 24 December · Treasure Fleet, Reunion at Daemon Run
+
+- **Treasure Fleet** (BFG Magazine 4 p.6-7): eight inactive transports in the medium planet's gravity well. A hit and run raid or a won boarding action takes one, and it can be taken back. 2D6 x 10 points of defences, at most half on fire ships. Relief force on a 4+ per capital or squadron, arriving on a Leadership test from the defender's second turn. Readings: no turn limit; a side is out when it has no ships in play, not counting transports and defences; a transport that crosses an edge stays with whoever sailed it. The AI raiders used to shoot the transports they came for; `sparesTreasure` stops that for aimed fire. Stray torpedoes and nova shots still hit some.
+- **Reunion at Daemon Run** (Fanatic Online 26 p.1-2): the printed fleets, the Concubine's printed batteries (6) and torpedoes (8), one extra asteroid field for the Grey Knights, five printed results. Readings: the Inquisitor's +1 covers every Grey Knights vessel; "boarded" means a boarding action, not a raid; she escapes if no Grey Knights ship is left. The Daemonship uses XR's rules. Slavetaker's +1 is in; its 10 VP option is left out because victory points do not decide this battle.
+
+Six AI games each. Treasure Fleet: the defender won all six. Daemon Run: four Grey Knights wins, two draws. Totals: 117 released, 61 held, 33 with substitute ships.
+
+## Review 22 · 24 December · Surprise at Lachlon II, and an AI turning bug
+
+- **Surprise at Lachlon II** (Fanatic Online 27 p.1-3; reprinted in Tactica Voidis p.165-166): 1,000 points a side, the Navy's station taking 130 of them. Free Legatus Stygies (10 hits, Brace for Impact only, one launch) and Foe-Reaper, each carrying its admiral. No other battleships, battlecruisers, grand cruisers or heavy cruisers. Moons roll a 15 degree zone and D6 x 10 cm; the station sits exactly between them. It can be put out of action, never destroyed, and she can still dock at it.
+- **Open: table orientation.** Tactica Voidis prints a map with north along the 180 cm side. The original text says the moons can land in a southern quadrant, which only a 120 cm north-south table allows, so the game uses that. On the map's layout she would need about 130 cm at 15 cm a turn.
+- **AI bug fixed:** a ship whose speed equals its turning distance (Emperor and other 15 cm battleships) can only turn as it stops, and the move list dropped that option, so the AI sailed them in straight lines in every battle. Weights tuned before this commit learned from battleships that could not turn.
+- **Tuning runs have names** (`RUN_TAG`): each plays its own battles and nudges. `tools/combine-runs.mjs` averages separate runs and reports how far they agree. A run without a name replays the original seeds, as before.
+
+AI games: 18 finished across three builds of the AI, both sides winning. Totals: 118 released, 60 held, 33 with substitute ships.

@@ -20,7 +20,24 @@ export function mesh(m) {
   m.vertex(-.5, 0, -.5); m.vertex(.5, 0, -.5); m.vertex(.5, 0, .5);
   m.vertex(-.5, 0, -.5); m.vertex(.5, 0, .5); m.vertex(-.5, 0, .5);
 }
+export const globes = having("planet", "at", "size", "color");
 export const shader = `
+fn pn(x: f32) -> f32 { return fract(sin(x * 91.7) * 4375.5); }
+fn orbitalDisc(q: vec2f, tn:vec3f) -> vec3f {
+  let n = vec3f(q.x, sqrt(max(0.,1.-dot(q,q))), q.y);
+  let lat = n.y + .06 * sin(n.x * 9. + n.z * 4.) + .03 * sin(n.z * 23.);
+  let band = .5 + .5 * sin(lat * 19.) * .7 + .3 * sin(lat * 47. + 1.);
+  let grey = max(tn.r, max(tn.g, tn.b)) - min(tn.r, min(tn.g, tn.b)) < .08;
+  var col = mix(vec3f(.16, .02, .12), vec3f(.75, .26, .05), band);
+  if (dot(tn, vec3f(1.)) > .05) { col = mix(tn * .18, tn * 1.1, band); }
+  if (grey) { let cr = pn(floor(n.x * 9.) + floor(n.y * 9.) * 7. + floor(n.z * 9.) * 13.); col = vec3f(.32, .3, .29) * (.75 + .3 * cr) * (1. - .35 * smoothstep(.3, .1, length(fract(n.xz * 4.5) - .5))); }
+  col = mix(col, vec3f(.9, .7, .2), smoothstep(.85, 1., band) * .4);
+  let spot = length(vec2f(n.x - .35, (n.y + .25) * 1.6)); col = mix(col, vec3f(.55, .08, .05), smoothstep(.16, .1, spot));
+  let sun = sunDirection(); let l = max(dot(n, normalize(sun)), 0.);
+  let rim = pow(1. - n.y, 3.);
+  return tonemap(col * (.055 + .65 * l) + vec3f(1., .75, .2) * rim * (.09 + .4 * l)).rgb;
+}
+
 var<storage, read> marks: array<vec4f>;
 var<storage, read> tmarks: array<vec4f>;
 struct VertexOutput { at: vec3f }
@@ -97,6 +114,13 @@ fn fragment(c: VertexOutput) -> vec4f {
   var col = vec3f(.003, .002, .007);
   col += vec3f(.045, .006, .05) * smoothstep(.45, .85, neb) + vec3f(.05, .018, .004) * smoothstep(.55, .9, neb2) * .7;
   col += vec3f(.9, .85, 1.) * (stars(p, 3.) + .6 * stars(p + 11., 7.) + .35 * stars(p - 5., 13.));
+  // Paint light and curvature into the mat before any tactical overlays.
+  for(var gi=0u; gi<globes_count(); gi++){
+    let globe=globes_k(gi);
+    let q=(p-vec2f(at_x(globe),at_z(globe)))/max(.0001,.5*size_x(globe));
+    // A destroyed or replay-hidden planet is dropped far below the table.
+    if(dot(q,q)<1. && at_y(globe)>-20.){col=orbitalDisc(q,tint(globe));}
+  }
   let inside = abs(p.x) < hw && abs(p.y) < hd;
   if (inside) {
     let g = abs(fract(p / 1. + .5) - .5); let g2 = abs(fract(p / .1 + .5) - .5);
@@ -292,7 +316,11 @@ fn fragment(c: VertexOutput) -> vec4f {
     if (p.x > zr.x && p.x < zr.z && p.y > zr.y && p.y < zr.w) {
       let tz = select(vec3f(1., .55, .1), vec3f(.7, .15, .85), zi.x > .5);
       let arc1354 = zi.w > 5.;
-      let diagonal764 = select(zi.w,0.,arc1354) * (p.x * 5. / 9. - p.y) - 3.5;
+      var diagonal764 = select(zi.w,0.,arc1354) * (p.x * 5. / 9. - p.y) - 3.5;
+      if (!arc1354 && zi.w > 1.5) {
+        let corner = i32(zi.w + .5) - 2;
+        diagonal764 = select(-1., 1., corner % 2 == 1) * p.x * 2. / 3. + select(-1., 1., corner > 1) * p.y - 6.;
+      }
       if (!arc1354 && abs(zi.w) > .5 && diagonal764 < 0.) { continue; }
       var e2 = min(min(abs(p.y - zr.y), abs(p.y - zr.w)), min(abs(p.x - zr.x), abs(p.x - zr.z)));
       if(zi.w>10.){

@@ -16,6 +16,8 @@ BUILD=1 SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix WORKERS=
 
 With `BUILD=1` the tuned side builds with its own preferences, a frozen Sharp opponent with the frozen copy's, and Normal at random. The `b_*` weights in the ledger are the result.
 
+The start file gives each run its own `RUN_TAG`, so runs on different computers play different battles and can be combined. See [tuning.md](tuning.md).
+
 ## 2. Fleet-list search (report only)
 
 Races random legal builds of one fleet list with Sharp flying both sides, so only the list differs. The better half plays more games each round; the winner is then tested against random builds and reports `gainVsRandom`.

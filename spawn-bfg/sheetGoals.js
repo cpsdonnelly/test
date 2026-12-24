@@ -1,4 +1,6 @@
 import {dataOut} from './cometCover.js'
+import {lachlonWinner,runnerOf} from './lachlon.js'
+import {inPlay,treasureTally} from './treasure.js'
 import {passed,holding921,tally,draftWin} from './draftTally.js'
 
 import {perimeterScore,perimeterReport} from './perimeter.js'
@@ -13,7 +15,7 @@ export const goals={
  33:{result:'perimeter',report:'perimeter'},
  205:{win:'artefact',report:'artefact'},
  44:{win:'artefact',report:'artefact'},
- 3:{stop:'infiltrate'},5:{def:2},9:{stop:'raid',win:'vp',report:'raid'},
+ 3:{stop:'infiltrate'},7:{stop:'treasure',win:'treasure',report:'treasure'},5:{def:2},9:{stop:'raid',win:'vp',report:'raid'},
  11:{stop:'reserve'},40:{entryExit:edgeSlack,stop:'fog'},41:{entryExit:crossingSlack,def:1,stop:'defenders'},
  48:{def:1},56:{stop:'relic',win:'relic',report:'relic'},59:{win:'mouse'},
  63:{stop:'scout',win:'scout',report:'scout'},64:{report:'generators'},67:{stop:'metis',win:'metis'},
@@ -40,7 +42,7 @@ export const goals={
  173:{win:'dragon'},174:{stop:'captive',win:'escape',marker:'captive877'},175:{stop:'survivors',win:'survivors'},
  176:{stop:'daemons',win:'daemons',report:'daemons'},183:{win:'landing'},185:{atk:2},
  84:{stop:'battle',win:'fall',report:'fall'},96:{stop:'prize',win:'prize'},157:{stop:'lair',win:'lair',report:'lair'},
- 109:{stop:'quest',win:'quest',crippled:'lost',report:'quest'},112:{stop:'quest',win:'quest',crippled:'won',report:'quest'},
+ 87:{stop:'quest',win:'concubine',report:'concubine'},98:{stop:'haven',win:'haven',report:'haven'},109:{stop:'quest',win:'quest',crippled:'lost',report:'quest'},112:{stop:'quest',win:'quest',crippled:'won',report:'quest'},
  158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
@@ -129,9 +131,11 @@ export function sheetStop(r,g,atk,api){
  const present=team=>ships.some(s=>s.team===team&&alive(s))
  switch(rule?.stop){
   case 'quest':{const q=ships.find(s=>s.quest);return !!q&&(q.dead||q.off||!!q.escaped)||!present(1-(q?.team??atk))&&!reserves(1-(q?.team??atk)).length}
+  case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'prize':return ships.some(s=>s.captured&&clear(s))||[0,1].some(t=>!present(t))
   case 'data':{const hub=g.relayPost;return dataOut(ships,atk)||!present(atk)||!!hub&&!alive(hub)&&hub.boardedBy!==atk}
   case 'bastion':return !present(atk)||ships.some(s=>s.bastion&&s.dead)
+  case 'treasure':return [0,1].some(t=>!inPlay(ships,t))
   case 'hulk':{const q=ships.find(s=>s.doomHulk);return !!q&&(q.dead||q.low||q.off||!!q.disengaged||!present(def))}
   case 'lair':return !present(atk)||!!g.lair?.done&&!present(def)
   case 'governor':return ships.some(s=>s.slewGovernor)||!present(atk)&&!reserves(atk).length
@@ -228,6 +232,8 @@ export function convoyHolds(ships){
  return {kept,total,share:total?kept/total:0}
 }
 /* A lone ship that must cross. It wins by leaving over the marked edge, or by outlasting its hunters. */
+/* With every hunter gone nothing is left to stop her reaching the edge. */
+const concubineFree=(q,hunted)=>clear(q)||!hunted&&!q.dead&&!q.disengaged&&!q.off
 const questGrade=(q,rule)=>{
  const hurt=q.hp<=q.maxHp/2,safe=clear(q)||!q.dead&&!q.disengaged&&!q.off
  return safe?hurt?{won:rule.crippled==='won',marginal:true}:{won:true}:{won:false}
@@ -258,15 +264,18 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
   case 'rescue':return win(a.some(s=>s.win1388)&&!a.some(s=>protectedLoss(s,rule)))
   case 'relic':return d.some(s=>isReliquary(s)&&s.dead)?a.some(s=>!s.escort&&live(s))?atk:null:def
   case 'depots':return win(d.filter(s=>s.depot1384&&s.dead).length>=limits.depots)
+  case 'concubine':{const q=ships.find(s=>s.quest);return q?.dead?def:q&&concubineFree(q,d.some(live))?atk:null}
   case 'quest':{
    const q=ships.find(s=>s.quest);if(!q)return undefined
    return questGrade(q,rule).won?q.team:1-q.team
   }
+  case 'haven':return lachlonWinner(ships,atk,a.some(live))
   case 'fall':{const [x,y]=fallTally(ships,atk);return x===y?null:win(x>y)}
   case 'prize':return a.some(s=>s.captured&&clear(s))?atk:undefined
   case 'governor':return win(a.some(s=>s.slewGovernor))
   case 'holds':return win(convoyHolds(ships).share<.6)
   case 'data':return win(dataOut(ships,atk))
+  case 'treasure':{const [x,y]=treasureTally(ships,atk);return x===y?null:win(x>y)}
   case 'bastion':return win(d.some(s=>s.bastion&&s.dead))
   case 'hulk':return win(a.some(s=>s.doomHulk&&!s.dead&&(s.low||live(s)&&!d.some(live))))
   case 'lair':return win(d.every(s=>s.dead||s.disengaged))
@@ -335,7 +344,10 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
   case 'governor':return (a.some(s=>s.slewGovernor)?'The Governor is dead':'The Governor lives')+none
   case 'holds':{const h=convoyHolds(ships);return h.kept+'/'+h.total+' holds survive · '+Math.floor(h.share*100)+'%'+none}
   case 'fall':{const [x,y]=fallTally(ships,atk);return 'Invaders '+x+' · Medusa V '+y+' points'+none}
+  case 'treasure':return 'Transports · raiders '+treasureTally(ships,atk).join(' : ')+' defenders'+none
   case 'lair':return (d.some(s=>s.dead)?'Gork’s Pay destroyed':d.some(s=>s.disengaged)?'Gork’s Pay withdrew':'Leigh’s fleet driven off')+none
+  case 'concubine':{const q=ships.find(s=>s.quest),out=concubineFree(q,d.some(alive));return q.name+(q.dead?' destroyed':out?' escaped':' neither escaped nor destroyed')+(q.dead||out?' · '+(!!q.stormed===!!q.dead?'major':'minor')+' victory':'')+none}
+  case 'haven':{const q=runnerOf(ships);return points+q.name+(q.dead?' destroyed':q.savedAt!=null?' safe in dock':q.off?' left the table':' still at large')+none}
   case 'quest':return questReport(ships,rule)+none
   case 'raid':return api.raid(mine,theirs)
   case 'generators':return points+g.gen1150+'/3 generators'+none
