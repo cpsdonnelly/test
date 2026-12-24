@@ -52,3 +52,9 @@ Owner agreed the plan. The full scenario list stays on the battle screen.
 - Left: Back sits at the bottom on trophies, campaign and lesson cards.
 - Test menus with `spawn play`; it plays the last push, not local edits. `spawn preview` crashes on this container's software GPU.
 - Held missions after that: The Black Hole, Wrecks O'Plenty, The Road to Hell, Brace for Impact.
+
+## 24 December · held missions
+
+- Treasure Fleet and Reunion at Daemon Run are built and released solo on Spawn main (`393d5e6b`): 117 released, 61 held, 33 with substitute ships. Not live until Savi publishes. Readings and results: Spawn `audit/claude-batch-review-3.md`, Review 21.
+- Next: Surprise at Lachlon II (its own table, a station that can be knocked out but not destroyed, a 10-hit flagship that wins by docking). Then the rest of `audit/held-missions.md` section 2.
+- Missing deployment zones, sun edge and gravity wells in `spawn play` pictures: the game sends the right data every frame and the zones draw once anything on the table changes, so this looks like the picture tool. Not confirmed on a real screen.
