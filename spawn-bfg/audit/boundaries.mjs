@@ -45,6 +45,7 @@ const MODULES = {
  'splitFort.js':pure(),
  'wolfHunt.js':pure(),
  'wayStation.js':pure(),
+ 'evacuation.js':pure(),
  'portMaw.js':pure(),
  'academyCoach.js':pure(),
  'fireAtWill.js':pure(),

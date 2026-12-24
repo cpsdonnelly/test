@@ -1,3 +1,7 @@
+e60515b5 2026-12-24 Claude Blade Of Woe is named on the fleet card
+cd2f2458 2026-12-24 Claude Assault points sit below the placement hint
+c049554c 2026-12-24 Claude Re-record the eight Evacuation of Sy'Lklell games; rules epoch 223
+eb7aee5a 2026-12-24 Claude Evacuation of Sy'Lklell, released solo: Merchants load on the planet during a Planetary Assault
 6e901f9c 2026-12-24 Claude Raid: draw the Imperial zone before the planet is laid
 97d735c3 2026-12-24 Claude Raid Second Scenario, released solo: a way station, and Imperial groups that jump away
 efd9441d 2026-12-24 Claude Wolf Hunt: the Space Wolves place their whole fleet first

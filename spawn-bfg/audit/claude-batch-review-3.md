@@ -291,3 +291,7 @@ Built from Warp Rift 13 p.36-37 in `wolfHunt.js`. Readings, all where the page i
 ## Review 28 · Raid Second Scenario released (24 Dec)
 
 Warp Rift 28 p.24, `wayStation.js`, `audit/wayStation.mjs`. Fixed fleets from the page. The printed page is silent on Ork entry, first turn, length, the station's hull and what a jumped ship pays; each is a reading in the release text. A free burn is allowed after another group's failed check, because the page asks for no check. The Orks won all six AI games; the page calls the series "purposefully unbalanced" and asks players to swap sides. Totals: 126 released, 52 held, 33 with substitute ships.
+
+## Review 29 · Evacuation of Sy'Lklell released (24 Dec)
+
+BFG Magazine 19 p.12-13, `evacuation.js`, `audit/evacuation.mjs`. It runs on Planetary Assault, like Assault on Pra'yen. The page says "The defending fleet cannot freely disengage until transport Merchants have been activated, but once all are activated, all Tau vessels can disengage normally", so a ready Merchant waits as well. "Special orders normally" comes to bracing: a Merchant that can't move or shoot has no use for another order, and it has no ordnance. The page prints no points total. Destroyed Merchants pay their normal 105. Marginal totals are common, and the attacker won seven of the last eight AI games. Totals: 127 released, 51 held, 33 with substitute ships.

@@ -15,6 +15,10 @@ export const fleetLimits={
  fan90406:{a:1500,d:1500,atk:{fac:['tau'],only:['explorer4','hero4','orca4'],capitals:7,min:{explorer4:1},start:[['explorer4'],['hero4']]},
   def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2,sword:2},start:[['smstrike'],['smstrike'],['lunar'],['sword','sword','sword']]}},
  /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
+ fan60005:{a:1500,d:1500,world:{size:'medium',zone:3,evacuation:true},
+  atk:{fac:['imperial'],lists:['armageddon'],adds:['retribution'],min:{retribution:1,smstrike:2},start:[['retribution'],['smstrike'],['smstrike'],['lunar'],['lunar'],['lunar']],
+   cmd:true,lead:{title:'Admiral Jallaque',ld:10,named:true,aboard:'retribution',card:{title:'Admiral Jallaque',ld:10,pts:200,rerolls:2}}},
+  def:{fac:['tau']}},
  fan60011:{a:1500,d:1500,world:{size:'medium',zone:4,station:'watchStation'},atk:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar']],cmd:true},def:{fac:['tau'],ban:['dhow488','rig495']}},
  /* The station's 130 points come out of the Navy's 1,000. */
  fan20101:{a:1000,d:870,atk:{fac:['chaos'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true},def:{fac:['imperial'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true}},
@@ -52,7 +56,7 @@ export const fleetLimits={
  fan90401:{a:400,d:400,atk:{fac:['imperial'],kinds:['esc'],cmd:false,captain:leigh},def:{fac:['orks'],kinds:['esc'],cmd:false}}
 }
 /* These sheets print forces only and name a rulebook battle for the rest. */
-export const parents={fan30501:'blockade',fan20206:'bait',fan10202:'escalation',fan60011:'assault'}
+export const parents={fan30501:'blockade',fan20206:'bait',fan10202:'escalation',fan60011:'assault',fan60005:'assault'}
 const home={imperial:'gothic',chaos:'incursion',eldar:'corsair',orks:'greentide',tau:'merchantfleet',marines:'crusade',tyranids:'hivefleet'}
 const plural={lc:'light cruisers',cr:'cruisers',hc:'heavy cruisers',bc:'battlecruisers',gc:'grand cruisers',bb:'battleships',esc:'escorts'}
 export {leigh}
@@ -81,7 +85,7 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
  if(rule.only&&ships.some(s=>!rule.only.includes(s.c)))return 'Printed fleet · Explorers, Merchants and Orcas only'
  if(rule.lists&&!rule.lists.includes(b.list))return 'Printed fleet · '+(rule.listName??'Armageddon Sector list (Navy with Strike Cruisers)')
  for(const [c,n] of Object.entries(rule.min||{}))
-  if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra'}[c]??c)
+  if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra',retribution:'Retribution'}[c]??c)
  if(rule.capitals!=null&&ships.filter(s=>s.kind!=='esc').length>rule.capitals)return 'Printed limit · at most '+rule.capitals+' capital ships'
  if(rule.decks!=null&&decks&&ships.filter(s=>decks(s.c)).length>rule.decks)return 'Printed limit · at most '+rule.decks+' ships with launch bays'
  if(rule.ships!=null&&ships.length>rule.ships)return 'Printed limit · a single warship'
@@ -99,7 +103,8 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
  }
  if(rule.lead){
   const seat=b.cmd&&b.units[b.adm?.u],lead=b.cmd&&rank(b)
-  if(!lead||lead.ld!==rule.lead.ld||rule.lead.mark&&!seat?.up?.includes(rule.lead.mark))
+  if(rule.lead.aboard&&seat?.ships[b.adm.s]!==rule.lead.aboard)return 'Printed force · '+rule.lead.title+' aboard the Retribution'
+  if(!lead||rule.lead.card&&lead!==rule.lead.card||lead.ld!==rule.lead.ld||rule.lead.mark&&!seat?.up?.includes(rule.lead.mark))
    return rule.lead.title+' · Ld '+rule.lead.ld+' commander'+(rule.lead.mark?' with the Mark of Slaanesh':'')
  }
  return ''

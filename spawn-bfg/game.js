@@ -63,6 +63,7 @@ import {markable,markRoom,routPaid,routFree,strainedCritical} from './marked.js'
 import {shareQuadrants,holdsBasilica,quadrantScore,cornerPair} from './splitFort.js'
 import {berths,portGap,portRadius,portReach,castOff,thrusterStep} from './portMaw.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
+import {merchantsFor,wakeNeed,loading,pinned,evacuationScore,edgeRun,loadRules} from './evacuation.js'
 import {catchable,convoySquadrons,sisterShips,sparesSuspect,wolfConvoys,wolfRules} from './wolfHunt.js'
 import {siegeForts,isStarFort,siegeGroups,firstRelief,siegePoints,siegeClear,openSlots} from './siege.js'
 import {lachlonField,lachlonFlags,lachlonStation,runnerOf,stationOf} from './lachlon.js'
@@ -963,7 +964,7 @@ function inqOptions(rows,B) {
 }
 hulls62(CLASSES,rail4);Object.assign(POINTS,{trader62:105,defender62:50});
 combine62(LISTS,b=>cmdOf(b),team=>LIMIT_(team));
-const listOf = (B) => LISTS[B.list] ?? LISTS[B.team ? "incursion" : "gothic"];
+const listOf = (B) => {const L=LISTS[B.list] ?? LISTS[B.team ? "incursion" : "gothic"],adds=G&&printedSide(B.team)?.adds;return adds?{...L,ships:[...adds,...L.ships]}:L};
 function commandMenu(B){
  const L=listOf(B),c=L.cmd;if(L.fac==='tau')return B.service?caste62(c):[...caste62(c),...[0,1,2].map(n=>({title:"Kor’O’Mesme",ld:9,pts:110+25*n,rerolls:2+n,mesme356:true}))];
  if(B.list==='wolf509')return [0,1,2].map(i=>({...c,pts:50+i*25,rerolls:i+1}));
@@ -982,7 +983,8 @@ function commandMenu(B){
  if(B.list==='crusade')return extra(3);
  if(['explorator','craftworld','banisher','banishergk'].includes(B.list))return extra(2);
  if(B.list==='expedition')return [...extra(2),...extra(2,{title:'Venerable Lord Captain',ld:9,pts:75,rerolls:1})];
- const standard=commands(L,c??CMDS[L.side]);
+ const standard=commands(L,c??CMDS[L.side]),card=G&&printedSide(B.team)?.lead?.card;
+ if(card)return [...standard,card];
  if(B.list==='armageddon'&&!B.service)return [...standard,...extra(3,{...LISTS.crusade.cmd,master397:true})];
  return B.list==='bakka'&&!B.service&&LIMIT_(B.team)>=1500?[...standard,...extra(3,{title:'Lord Admiral Rath',ld:10,pts:150,rerolls:2,rath354:true})]:standard;
 }
@@ -4671,6 +4673,7 @@ function patrolStarter(team,list){
  function seatLead(){
   if(!b.cmd||!lead)return
   b.rank=Math.max(0,commandMenu(b).findIndex(q=>q.ld===lead.ld&&(!lead.named||q.title===lead.title)))
+  if(lead.aboard){const u=b.units.findIndex(q=>q.ships[0]===lead.aboard);if(u>=0)b.adm={u,s:0}}
   if(lead.mark&&b.adm)b.units=b.units.map((u,i)=>({...u,up:[...(u.up||[]).filter(k=>k!==lead.mark),...(i===b.adm.u?[lead.mark]:[])]}))
  }
  function consider(){for(const cmd of [false,true]){b.cmd=cmd;b.adm=null;if(cmd)fixAdm(b);if(cmd&&printedSide(team)?.pair)b.adm=pairSeat(b.units,kindOf)??b.adm;seatLead();const n=buildPts(b);if(n<=cap&&n>pts&&!buildWhy(b)){best=JSON.parse(JSON.stringify(b));pts=n}}}
@@ -5709,6 +5712,7 @@ function relayLock(){
 async function facTurn(team) {
  if(G.beacons&&!FORK)await beaconTurn(team)
  const plan=missionPlan()
+ if(evacuation()&&team===DEF()&&!FORK)await wakeMerchant()
  if(plan.drive)await moveMantis(team)
  if(plan.planetFall)await planetFall(team)
  if(plan.lachlon){runnerSaved(team);if(over())return}
@@ -6339,6 +6343,7 @@ async function buildPhase() {
   }
   else muster((G.iy||scenarioRules(G).planetAssault) ? assaultFleets([fleetOf(mine), fleetOf(theirs)]) : [fleetOf(mine), fleetOf(theirs)]);
   seatPrintedFleets()
+  if(evacuation())hoistFlag()
   for(const t of [0,1]){if(printedSide(t)?.captain)seatCaptain(t,printedSide(t).captain);if(printedSide(t)?.second)seatSecond(t,printedSide(t).second)}
   if(!G.raid1060&&!G.auto&&scenarioRules(G).markTarget)await scenarioRules(G).markTarget(G,DEF(),say,sleep)
   if(plan.navyCommand)assignStrikeCommand()
@@ -7441,11 +7446,11 @@ async function markWing23(c,edge,limit=null){
 }
 async function land23(u,Z,reason='',ships=u.ships,wing=null){
  const game=G,phase=G.phase,dep=G.dep,busy=G.busy,sel=G.sel,table=tbl,view23=[cam.x,cam.z,cam.d]
- const occupied=G.ships.filter(s=>s.unit!==u&&onTable(s)&&!!s.low===!!Z.lowTable),rocks=(Z.lowTable?[]:terr()).filter(t=>isPlanet(t)||isRocks(t)||t.kind==='rift')
+ const occupied=G.ships.filter(s=>s.unit!==u&&onTable(s)&&!!s.low===!!Z.lowTable),rocks=(Z.lowTable||Z.overPlanet?[]:terr()).filter(t=>isPlanet(t)||isRocks(t)||t.kind==='rift')
  const blocked=(s,x,z)=>Z.exclude23?.(x,z)||occupied.some(q=>Math.hypot(q.x-x,q.z-z)<q.base+s.base+.01)||rocks.some(t=>isPlanet(t)?Math.hypot(t.x-x,t.z-z)<t.r+s.base:inT(t,x,z,s.base))
  if(!ships.length||!roomOnEdge(ships,Z,blocked)){say(u.name+' · edge blocked','No clear entry');return false}
  const hint=wing?reason:(reason?reason+' · ':'')+'Tap orange to place '+u.name
- const D=G.dep={step:'place',turn:0,pick:u,opening:[u],zones:Z.sections23||[Z],fullZone23:Z,angleStep:Z.lowTable?15:0,hint,wing,landing:p=>landingLayout(ships,Z,p,blocked)}
+ const D=G.dep={step:'place',turn:0,pick:u,opening:[u],zones:Z.sections23||[Z],fullZone23:Z,angleStep:Z.lowTable||Z.overPlanet?15:0,hint,wing,landing:p=>landingLayout(ships,Z,p,blocked)}
  G.phase='deploy';G.busy=false;G.sel=-1;setTbl(Z.lowTable?'low':'main');cam.x=cam.z=0;cam.d=1
  const arrows=[]
  if(!globalThis.bfgBench)for(const Z of D.zones){
@@ -8361,7 +8366,7 @@ async function deployPhase() {
     const v=d6();G.first=v===6?DEF():ATK();G.dice=[{v,hit:v!==6}];play('dice',.7)
     say(SC().name+' · '+v,winName(G.first)+' first');await sleep(1.4)
   }else{
-  const [c, d] = SC().atkFirst ? (ATK() === 0 ? [2, 1] : [1, 2]) : SC().defMoves ? (DEF() === 0 ? [2, 1] : [1, 2]) : plan.plans?roll728():await rollOff("First-turn roll");
+  const [c, d] = SC().atkFirst ? (ATK() === 0 ? [2, 1] : [1, 2]) : SC().defMoves ? (DEF() === 0 ? [2, 1] : [1, 2]) : plan.plans?roll728():evacuation()?await flagRoll():await rollOff("First-turn roll");
   if (c > d && !G.auto && !SC().atkFirst && !SC().defMoves) {
     say(`You roll ${c}, ${winName(1)} ${d}: your choice`, "");
     G.first = (await ask({ title: `You won the roll for the first turn, ${c} to ${d}`, body: `move and fire first, or let ${winName(1)} commit first`, yes: "TAKE THE FIRST TURN", no: "GO SECOND" })) ? 0 : 1;
@@ -9685,7 +9690,8 @@ function pelLeave83(s){
  return G.pelK83.all||!s.escort&&crippled(s)&&s.hp<=Math.ceil(s.maxHp/3);
 }
 function relicBound22(s){return scenarioRules(G).relicHunt&&s&&(carriesRelic(s)||s.escort&&s.unit?.ships?.some(q=>q.relic921&&!q.dead))}
-function mayDisengage(s){if(G.perimeter33||relicBound22(s))return false;
+function mayDisengage(s){if(evacuation()&&pinned(G.ships,s.team,DEF()))return false
+ if(G.perimeter33||relicBound22(s))return false;
  return mayWithdraw(missionPlan(),s,ATK(),G.turn,{isAI,cargo:cargo774,grips:grips5,ambushed})
 }
 const canLeave50=mayDisengage /* archived bench binding */
@@ -9897,7 +9903,7 @@ function boardMods(a,d,group,ta,td,trace=null){
   let total=0
   function add(n,label){if(n){total+=n;if(notes)notes.push(label+' +'+n)}}
   if(me===a?group.some(sheva1386):sheva1386(me))add(1,'Sheva’s');
-  if(me.sol971&&foe.hive971)add(foe.raids971||0,'raids');add(Number(!!me.crowe908),'experienced');add(Number(!!foe.ghost53),'ghost');add(Number(hasUp(me,'aspect53')),'aspect');add(Number(me.cls==='biel4'),'Biel');add(ratio(tm,tf),'numbers')
+  if(me.sol971&&foe.hive971)add(foe.raids971||0,'raids');add(Number(!!me.crowe908),'experienced');add(Number(!!me.honourBond),'Iron Hands');add(Number(!!foe.ghost53),'ghost');add(Number(hasUp(me,'aspect53')),'aspect');add(Number(me.cls==='biel4'),'Biel');add(ratio(tm,tf),'numbers')
   add(me.boardingBonus||0,'Inquisitor')
   add(foe.faction!=='tyranids'&&inBlast(foe)?1:0,'blast');add(foe.order||foe.braced?1:0,'orders')
   add(crippled(foe)||hasUp(me,'witch5')&&!foe.escort?2:0,notes&&crippled(foe)?'crippled':'witch')
@@ -10385,7 +10391,7 @@ function mkPath(pts, yaws, s) {
   const formed = !s || coherent(s, x, z);
   // a ship that flies off any table edge disengages (core s.37)
   const off = Math.abs(x) > HW || Math.abs(z) > HD;
-  return { pts, yaws, x, z, yaw, len, pivot: pts.length > 2, valid: (inside || off && !relicBound22(s) && (!s?.runner882||pts.slice(1).some(([a,b],i)=>segDist(...pts[i],a,b,-HW+NOVA_R,0)<=NOVA_R+s.base)) && !(heldDefender(missionPlan(),s?.team,ATK(),G.turn)) && !s?.bismark776 && !cargo774(s) && !missionPlan().huntWing && !(missionPlan().delayedContacts&&s?.team===DEF()&&!farEdge694(s,x,z))) && formed, formed, off };
+  return { pts, yaws, x, z, yaw, len, pivot: pts.length > 2, valid: (inside || off && !relicBound22(s) && (!s?.runner882||pts.slice(1).some(([a,b],i)=>segDist(...pts[i],a,b,-HW+NOVA_R,0)<=NOVA_R+s.base)) && !(heldDefender(missionPlan(),s?.team,ATK(),G.turn)) && !(s&&evacuation()&&pinned(G.ships,s.team,DEF())) && !s?.bismark776 && !cargo774(s) && !missionPlan().huntWing && !(missionPlan().delayedContacts&&s?.team===DEF()&&!farEdge694(s,x,z))) && formed, formed, off };
 }
 // a single turn may come anywhere once the ship has gone its class's distance straight (core s.10): for the point
 // clicked, the headings it may end on form a span; turning at the pivot point is the least turn, later the most
@@ -12829,7 +12835,8 @@ function band42(g,t,d){
  const side=arcOf(bearing(t,g.x,g.z)),reply=reach42(t,side,d),closing=reach42(t,side,Math.max(0,d-10));
  return clamp((fire-reply)*.12+(reply===0&&closing>0?.9:0),-1,2);
 }
-function score(s,x,z,yaw){if(G.prey&&s.team===ATK()){const h=G.prey;return normal75(s,x,z,yaw)-26*Math.hypot(x-(h.known?h.x:s.x<0?-4:4),z-h.z)}
+function score(s,x,z,yaw){if(s.evacuee&&!s.low)return edgeRun(x,z,HW,HD,loading(G.ships).length)
+if(G.prey&&s.team===ATK()){const h=G.prey;return normal75(s,x,z,yaw)-26*Math.hypot(x-(h.known?h.x:s.x<0?-4:4),z-h.z)}
 if(trialPlay()&&!s.low&&G.loot){const left=G.loot.filter(t=>!t.owner);return normal75(s,x,z,yaw)-(left.length?6*Math.min(...left.map(t=>Math.hypot(x-t.x,z-t.z))):0)}
 if(G.lair&&!G.lair.done&&s.team===ATK())return normal75(s,x,z,yaw)-22*Math.hypot(x,z)
 if(orbitRacer(s)&&!s.low&&G.lop)return normal75(s,x,z,yaw)-22*Math.max(0,Math.hypot(x-G.lop.x,z-G.lop.z)-G.lop.r-G.lop.well)
@@ -12973,7 +12980,7 @@ function escapeDirection(s){
 const escape681=escapeDirection
 const runner = (s) => !!escapeDirection(s)||s.team === ATK() && ((scenarioRules(G).runner?.(G,s)));
 const cargoShip=s=>s.runDir||scenarioRules(G).carries?.(s);
-const runs = (s, p) => SC().fan?!!escapeDirection(s)&&crossesExit(s,p):G.convoy98?s.team===DEF()&&exit98(s,p):s.rescue||cargoShip(s)?missionExit(s,p):runner(s) && (ATK() === 0 ? p.z < 0 : p.z > 0);
+const runs = (s, p) => s.evacuee?mayDisengage(s):SC().fan?!!escapeDirection(s)&&crossesExit(s,p):G.convoy98?s.team===DEF()&&exit98(s,p):s.rescue||cargoShip(s)?missionExit(s,p):runner(s) && (ATK() === 0 ? p.z < 0 : p.z > 0);
 const runPull = (s, z,x=s.x) => SC().fan?pull681(s,x,z):runner(s) ? (ATK() === 0 ? -z : z) * (scenarioRules(G).pull??1) : 0;
 // My AI weights, not contact rules. Check every actual leg, not the chord across a pivot.
 function risk104(s,p){
@@ -15051,6 +15058,7 @@ function vp(team,baseOnly=false) {if(patrol1062()&&team===ATK())return intel1062
   if(scenarioRules(G).trapBonus&&team===ATK())v+=scenarioRules(G).trapBonus(G);
   if(!baseOnly&&rule.armada&&team===ATK())v+=G.ships.reduce((n,s)=>n+(s.bonus821||0),0)
   if(scenarioRules(G).points)v+=scenarioRules(G).points(G,team);
+  if(evacuation()&&team===DEF())v+=evacuationScore(G.ships,crippled)
   if(rule.raid&&team===ATK())v+=rule.raid*(G.raids1349||0);
   v+=G.captiveVP?.[team]||0;
   if(G.quest4===11&&!team)v+=G.surveys.size*50;
@@ -18422,7 +18430,7 @@ const AP_NEED = 10, ASSAULT_R = 30;   // XR 14_scenarios.md: assault from within
 const lowHeld = (s) => (!!s.low && isAI(s.team)) || (!!s.upT && s.upT === `${G.turn}:${s.team}`);
 const apText = () => reverse1062()?(G.ap?'TROOPS LANDED':'DENY ALL LANDINGS'):isRace()?line1061():`ASSAULT POINTS ${G.ap ?? 0} / ${AP_NEED}`;
 function apBox() {
-  if (!G.apBox) { G.apBox = spawnFx({ label: true, text: "", style: "position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translateX(-50%); padding: 4px 12px; border-radius: 8px; background: rgba(20,12,6,.85); border: 1px solid #c8913a; color: #ffd23f; font: 700 13px Georgia, serif; letter-spacing: 1px; white-space: nowrap; pointer-events: none;" }); }
+  if (!G.apBox) { G.apBox = spawnFx({ label: true, text: "", style: "position: absolute; left: 50%; top: calc(env(safe-area-inset-top) + 78px); transform: translateX(-50%); padding: 4px 12px; border-radius: 8px; background: rgba(20,12,6,.85); border: 1px solid #c8913a; color: #ffd23f; font: 700 13px Georgia, serif; letter-spacing: 1px; white-space: nowrap; pointer-events: none;" }); }
   G.apBox.text = canvas.width<700 ? "" : apText();
   if(canvas.width<700)G.apBox.style="display:none;";
 }
@@ -18435,7 +18443,7 @@ function assaultFleets(fleets) {
     else if(G.hunt1067)guns1067(G.hunt1067,F.total294);else { // the defender: D6x10 extra points per 500 (or part), for planetary defences only; spent once the planet is down
       G.defPts = 0; G.defRolls = []; for (let i = 0; i < Math.ceil(LIMIT_(DEF()) / 500); i++) { const v = d6(); G.defRolls.push(v); G.defPts += v * 10; }if(team===1&&!G.auto&&fleets[0].service)G.defPts=Math.max(0,G.defPts-(records[fleets[0].list]?.cut12||0));
     }
-    if(!G.hunt1067&&team===DEF()&&!G.iy&&Number.isFinite(F.total294)){
+    if(!G.hunt1067&&team===DEF()&&!G.iy&&!evacuation()&&Number.isFinite(F.total294)){
       G.fleetDef296=Math.min(Math.floor(LIMIT_(DEF())/3),Math.max(0,LIMIT_(DEF())-F.total294));G.defPts+=G.fleetDef296
       if(worldProfile(activeBook(),G.location375,team)?.port)G.defPts*=2
     }
@@ -18543,7 +18551,7 @@ async function defenceShop(choose=ask,D=DEF(),prior={},label507="") {
    if(!isAI(D))await ask({title:target351.kind+' discovered',body:'Defeat costs the base instead of a system. '+(left>=cost?'Garrison reserved · '+cost+' defence pts.':'Not enough points to field the station.'),yes:'DEFEND',no:'CONTINUE'});
    if(left>=cost){buy[id]=1;left-=cost}
   }
-  const allowed=defenceOptions(G.fleets[D].list).filter(o=>!missionPlan().siege||o.cls!=='dormant490').filter(o=>!missionPlan().trapStation&&!missionPlan().siege||o.where.startsWith('HIGH ORBIT')&&!/mine/.test(o.cls)).filter(o=>!G.hunt1067||POINTS[o.cls]<=150).filter(o=>!G.support504||!o.where.includes('LOW ORBIT')).filter(o=>!G.pirate326||o.where.includes("LOW ORBIT")).map(o=>owned295&&CLASSES[o.cls]?.spire290?{...o,max:Math.min(o.max,available295(owned295).length)}:o).filter(o=>!G.strike75||!o.where.includes('LOW ORBIT'));
+  const allowed=defenceOptions(G.fleets[D].list).filter(o=>!missionPlan().siege||o.cls!=='dormant490').filter(o=>!missionPlan().trapStation&&!missionPlan().siege||o.where.startsWith('HIGH ORBIT')&&!/mine/.test(o.cls)).filter(o=>!G.hunt1067||POINTS[o.cls]<=150).filter(o=>!G.support504||!o.where.includes('LOW ORBIT')).filter(o=>!evacuation()||o.where.includes('LOW ORBIT')).filter(o=>!G.pirate326||o.where.includes("LOW ORBIT")).map(o=>owned295&&CLASSES[o.cls]?.spire290?{...o,max:Math.min(o.max,available295(owned295).length)}:o).filter(o=>!G.strike75||!o.where.includes('LOW ORBIT'));
   const n = (c) => buy[c] ?? 0, ttl = (q) => q.title ?? CLASSES[q.cls].title, can = (o) => allowed.includes(o) && (o.cls!=='tomb1160'||!G.ships.some(s=>s.team===D&&s.tombComplex)) && !(siege302&&CLASSES[o.cls]?.spire290) && n(o.cls) < o.max && (o.cls!=="dormant490"||n(o.cls)+(prior[o.cls]||0)<3) && (!owned295||!CLASSES[o.cls]?.spire290||n(o.cls)+(prior[o.cls]||0)<posts351.length) && (!["mines","seeds","spores","fire503"].includes(o.cls)||n(o.cls)+(prior[o.cls]||0)<o.max) && POINTS[o.cls] <= left;
   say(missionPlan().biosphere?'Orbital defences · 25% maximum':G.support504?'Defences · '+(left-(G.fleetDef296||0))+' bonus + '+(G.fleetDef296||0)+' unspent':G.strike75?'Defences · 200 + '+Math.max(0,left-200)+' unspent':`The defender rolls for planetary defences: ${(G.defRolls ?? []).join(" + ")}`, `${left} defence points${G.fleetDef296?" · includes "+G.fleetDef296+" fleet pts":""}`); await sleep(1);
   if(!allowed.length){
@@ -18633,6 +18641,42 @@ async function fort138(team){if(!G.iy||team!==DEF())return;
 }
 
 const printedWorld=()=>fleetLimits[printedKey()]?.world
+const evacuation=()=>!!(G?.printed&&printedWorld()?.evacuation)
+/* The printed admiral's ship: her name, Disciplined Crew, and the Iron Hands aboard. */
+function hoistFlag(){
+ const s=G.cmd?.[ATK()]?.ship;if(!s)return
+ s.name=s.unit.name='Blade Of Woe';s.honourBond=true;if(!hasUp(s,'disc'))s.ups.push('disc')
+}
+/* The free dock and the loading Merchants, set where the defender wants them. */
+async function loadMerchants(){
+ const D=DEF(),P=G.apl,F=G.fleets[D],reach=P.r+P.well,box=r=>({x0:P.x-r,x1:Math.min(HW,P.x+r),z0:P.z-r,z1:P.z+r,yaw:Y_LEFT,div:0,overPlanet:true})
+ const off=(x,z)=>Math.hypot(x-P.x,z-P.z)
+ const port=musterUnit({},D,{name:'Orbital Dock',ships:[['wplat','Orbital Dock']]}),q=port.ships[0]
+ q.dockRole='dock';dock.station(q,true);port.pts=q.pts;port.escort=false
+ async function set(u,zone,spot){
+  if(!isAI(D)&&await land23(u,zone,'Loading'))return
+  placeUnit(u,{spots:[{s:u.ships[0],...spot}],yaw:spot.yaw,div:0})
+ }
+ await set(port,{...box(reach),exclude23:(x,z)=>off(x,z)>reach||off(x,z)<P.r+q.base},{x:P.x-P.r-q.base-.05,z:P.z,yaw:Y_LEFT})
+ const n=merchantsFor(LIMIT_(ATK()))
+ for(let i=0;i<n;i++){
+  const name="Ke'lshan "+(i+1),u=musterUnit(F,D,{name,ships:[['trader62',name]]}),s=u.ships[0]
+  s.ld=Math.max(1,s.ld-loadRules.ld);s.crew80=s.ld;s.evacuee=s.standby136=true
+  const z=(i-(n-1)/2)*Math.min(1.05,P.r*.9);await set(u,{...box(P.r),exclude23:(x,z)=>off(x,z)>P.r},{x:P.x,z:P.z+z,yaw:Y_LEFT})
+ }
+ say(n+' Merchants loading','None can leave before turn '+loadRules.firstWake)
+}
+/* One roll before the defender's movement from turn two. */
+async function wakeMerchant(){
+ const need=wakeNeed(G.turn),row=loading(G.ships);if(need==null||!row.length)return
+ const v=d6();G.dice=[{v,hit:v>=need}];play('dice',.7)
+ if(v<need){say('Loading · '+v,'Needed '+need+'+');await sleep(.8);return}
+ const k=isAI(DEF())||row.length<2?0:(await menu385('Which Merchant is ready?',row.map(s=>s.name)))??0
+ row[k].standby136=false;float(row[k],'LOADED','#82efcd');say(row[k].name+' is ready · '+v,row.length>1?'No Tau ship can disengage until all are ready':'The Tau fleet can disengage');await sleep(.8)
+}
+async function flagRoll(){
+ for(;;){const a=d6()+Number(ATK()===0),b=d6()+Number(ATK()===1);G.dice=[{v:a,hit:a>b},{v:b,hit:b>a}];play('dice',.7);if(a!==b){say('First turn · '+a+' to '+b,'Admiral Jallaque adds 1');return [a,b]}}
+}
 /* Marine hulls bring no Navy transports in a printed assault. */
 function troopships(F){
  const own=printedWorld()?F.units.flatMap(u=>u.ships).reduce((n,[c])=>n+(c==='smstrike'||c==='smbarge'?POINTS[c]:0),0):0
@@ -18658,7 +18702,7 @@ async function assaultPlanet() {const world=printedWorld();if(world){G.apZone=ZO
   say(`The world under siege: a ${size} planet (D6 ${v})`, `low orbit: the strip past its edge · fall ${size === "small" ? 5 : size === "large" ? 10 : 8}cm a turn`);
   await sleep(1.2);
   if(world)for(const t of G.terrain.filter(t=>t!==T&&t.a&&Math.hypot(t.x-T.x+T.r+1.4,t.z)<Math.max(t.a,t.b||0)+.6)){for(const f of t.things??[])destroyFx(f);G.terrain.splice(G.terrain.indexOf(t),1)}
-  if(world){const u=musterUnit(G.fleets[DEF()],DEF(),{name:CLASSES[world.station].title,ships:[[world.station,'Pra’yen Station']]});placeUnit(u,{spots:[{s:u.ships[0],x:T.x-T.r-1.4,z:0}],yaw:Y_LEFT,div:0})}
+  if(world?.station){const u=musterUnit(G.fleets[DEF()],DEF(),{name:CLASSES[world.station].title,ships:[[world.station,'Pra’yen Station']]});placeUnit(u,{spots:[{s:u.ships[0],x:T.x-T.r-1.4,z:0}],yaw:Y_LEFT,div:0})}
   if(!G.iy)await defenceShop();else {say('Iyanden','Two fortresses · Spear of Light');spawnFx({label:true,at:[1,T.x,T.r+.2,T.z],text:'IYANDEN',style:TAG_STYLE(0,false)})}
 }
 async function assaultSetup() {
@@ -18666,6 +18710,7 @@ async function assaultSetup() {
 
   const D = DEF(), A = ATK();
   if(!G.strike75&&!G.exe76)apBox();
+  if(evacuation())await loadMerchants()
   // ground facilities (silos, missile silos, air bases): spread together along the planet edge of the low orbit table
   const gus = G.units.filter((q) => q.team === D && q.ships[0].ground), all = gus.flatMap((u) => u.ships);
   if (all.length) {
@@ -18818,7 +18863,7 @@ async function lowPhase(team) {
   // entering low orbit: a ship or squadron all in a gravity well at the start of its turn
   for (const u of G.units.filter((q) => q.team === team)) {
     const ms = u.ships.filter((s) => alive(s) && !s.low && !s.fixed&&s.gate138!==G.turn); if (!ms.length || ms.some((s) => wellOf(s) !== P||isCorona()&&s===G.hulk1053)) continue;
-    if (ms.some((s) => s.mask1073||s.upT === key)) continue;
+    if (ms.some((s) => s.mask1073||s.upT === key||s.evacuee&&(s.standby136||isAI(team)))) continue;
     const fresh388 = G.apl || u.wellT388 !== G.turn - 1; u.wellT388 = G.turn;
     let go;
     if(isAI(team)&&(ms.some(orbitalObjective)||ms.some(orbitRacer)))go=true
