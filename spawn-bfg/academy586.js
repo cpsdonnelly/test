@@ -10,7 +10,7 @@ export const lessons586=[null,
  ['Orders', 'One special order per ship. Try Lock On before moving. Roll 2D6 no higher than leadership. On success, hold course and reroll misses.', 'Lock On check resolved.'],
  ['Brace', 'The Murder closes and fires. Use Brace for Impact. Success gives a 4+ save past shields and halves your guns. Hull damage may cause criticals. At half hull you’re crippled.', 'Brace drill complete.'],
  ['Winning on points', 'Sink the lone Iconoclast for its full 25 VP. You have two turns. Move straight 10 cm, then fire port batteries and lances. It has one shield and one hull point.', 'Battle complete.'],
- ['Cruiser Clash', 'Two Lunars face a Murder and a Slaughter. Normal AI, 10 turns. Here each hull hit earns 1 point, crippling adds 1 and destruction adds 3.', 'Cruiser Clash complete.'],
+ ['Cruiser Clash', 'Two Lunars face a Murder and a Slaughter. Normal AI, eight turns. Here each hull hit earns 1 point, crippling adds 1 and destruction adds 3.', 'Cruiser Clash complete.'],
  ['First Battle', 'Win in four turns for ✓. Navy: two Lunars and a Dauntless. Chaos: two Murders and a Slaughter. Crippling a ship scores a quarter of its value, even if nobody sinks.', 'First Battle complete.'],
  ['Second Battle', 'Commanders give Ld 8 and one fleet reroll. Five Firestorms and three Cobras join you. Move each squadron together. Chaos adds three Idolators and three Infidels.', 'Second Battle complete.'],
  ['Third Battle', 'Mars faces Styx. Select your carrier in shooting and choose Launch Attack Craft. Fighters intercept, bombers attack ships. Reload Ordnance before launching again.', 'Third Battle complete.'],
@@ -24,7 +24,7 @@ export function group586(n){
  if(n===9)return [[['lunar']],[['iconoclast']]]
  if(n===10)return [[['lunar'],['lunar']],[['murder'],['slaughter']]];return [[['lunar']],[['murder']]]}
 export function fleets586(n,cmd,names,split=false){return (split?[[["lunar"]],[["murder"],["murder"]]]:group586(n)).map((rows,t)=>{
- const used={};const units=rows.map((row,i)=>{const ships=row.map(c=>{const j=used[c]||0;used[c]=j+1;return [c,names[c]?.[j]||c+' '+(j+1)]});return {name:ships.length>1?ships[0][0].toUpperCase()+' wing':ships[0][1],ships,up:[],slot80:i}})
+ const used={};const units=rows.map((row,i)=>{const ships=row.map(c=>{const j=used[c]||0;used[c]=j+1;return [c,names[c]?.[j]||c[0].toUpperCase()+c.slice(1)+' '+(j+1)]});return {name:ships.length>1?ships[0][0].toUpperCase()+' wing':ships[0][1],ships,up:[],slot80:i}})
  return {side:t?'CHAOS':'IMPERIAL NAVY',list:t?'incursion':'gothic',units,cmd:n>=12?{...cmd[t],aboard:units[n===13?units.length-1:0].ships[0][1]}:null}
 })}
 export function position586(n,u,i,N){if(n>=3&&n<=5)return u.team?[0,1.25,0]:[0,-1.25,Math.PI/2];if(n===8)return u.team?[-1.5,1.3,-Math.PI/2]:[0,-1,Math.PI/2];if(n>=12)return [(u.team?-1:1)*(i>=3&&i<=4?2.15:3.75),[-.72,.72,-2.16,-1.15,1.15,2.16][i],Math.PI*(u.team?-.5:.5)];if(n===9)return u.team?[0,1.2,0]:[1,0,Math.PI/2];if(n>=10)return [(u.team?-1:1)*3.7,(i-(N-1)/2)*(N>4?1.21:1.5),Math.PI*(u.team?-.5:.5)];if(n===6)return u.team?[-1,0,Math.PI]:[1.55,0,Math.PI/2];if(n===2)return u.team?[-1.4,1.75,-Math.PI/2]:[2,0,Math.PI/2];return [u.team?-2.5:3,u.team?-2.4:0,Math.PI*(u.team?-.5:.5)]}

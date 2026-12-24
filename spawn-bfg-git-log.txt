@@ -1,3 +1,7 @@
+d1c2b478 2026-12-24 Claude Record Review 23
+f588d823 2026-12-24 Claude Lesson pages: recognise the battle's boxes by the game's own register
+21edc28c 2026-12-24 Claude Lessons: Cruiser Clash is eight turns, battle buttons no longer stay over the lesson list
+d3ccb817 2026-12-24 Claude Task 7: restart tuning on the fixed AI (owner, 24 Dec)
 89df1bf3 2026-12-24 Claude Surprise at Lachlon II, AI battleships that can turn, separately seeded tuning runs
 393d5e6b 2026-12-24 Claude Release Treasure Fleet and Reunion at Daemon Run, with the review notes
 19a5ce09 2026-12-24 Claude Reunion at Daemon Run: printed fleets, the Concubine's run for the edge and five results

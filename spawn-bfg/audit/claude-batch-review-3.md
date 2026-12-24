@@ -255,3 +255,9 @@ Six AI games each. Treasure Fleet: the defender won all six. Daemon Run: four Gr
 - **Tuning runs have names** (`RUN_TAG`): each plays its own battles and nudges. `tools/combine-runs.mjs` averages separate runs and reports how far they agree. A run without a name replays the original seeds, as before.
 
 AI games: 18 finished across three builds of the AI, both sides winning. Totals: 118 released, 60 held, 33 with substitute ships.
+
+## Review 23 · 24 December · Savi's work up to `4ce2f333`, and the Naval Academy lessons
+
+- **Savi's changes read:** Mimic Engine approach moves, first-turn torpedo protection, 8x table setup, the orbit switch in Actions, mobile trophy screens, Looted Cruisers in the Green Tide muster, the Wolfpack and ramming trophies. Checked the Mimic Engine and looted ships against XR's text. No rule faults found.
+- **Lessons:** text and numbers checked against XR for all 13. Lessons 1 to 4 and 6 to 8 were completed in a browser; 5 and 9 to 13 were opened but not finished.
+- **Fixed:** Cruiser Clash (lesson 10) said and played 10 turns; XR prints eight. The battle's buttons and dial stayed over the lesson list and early lessons after a full battle lesson. The Styx in lesson 13 was called "styx 1".

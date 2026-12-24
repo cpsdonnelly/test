@@ -5777,7 +5777,7 @@ const rerollOK = (team, s) => {if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return 
 function start586(n=1,page='intro',split1311=false,chaos=false){
  deckOpen1046=false;helm.show=false;helm.orders=false
  newGame();const a=G.academy586={n,page,split1311,tab:Math.floor((n-1)/5),early:n<=8,gate:0,history:[],keys:[],hits:0}
- Object.assign(G,{phase:'setup',scen:n===10?'clash':'fleet',atk:0,auto:false,mode:0,limit112:n===9?2:n===11?4:10,practice385:true,riftShut:clock,arcs:true})
+ Object.assign(G,{phase:'setup',scen:n===10?'clash':'fleet',atk:0,auto:false,mode:0,limit112:n===9?2:n===10?8:n===11?4:10,practice385:true,riftShut:clock,arcs:true})
  if(page)return
  const sides586=fleets586(n,CMDS,NAMES,split1311);if(n===11&&chaos)sides586.reverse();muster(sides586);G.practice385=true;G.bless384=true
  for(const team of [0,1]){const units=G.units.filter(u=>u.team===team)
@@ -5862,6 +5862,15 @@ async function act586(key){const a=G.academy586,n=a.n;if(key==='block'||G.busy)r
    const g=gates586[a.gate];if(p.pts.slice(1).some((q,j)=>segDist(...p.pts[j],...q,...g)<.32)){
    a.gate++;if(a.gate===3)return done586();play('clank',.8,1.3);a.detail='Gate '+a.gate+' clear · choose the next ring'}else a.detail='Missed the gate. Step back and aim for its centre.'
  }
+}
+// The lesson pages draw their own card and skip drawHud, so the battle's buttons have to be put away once.
+function stowHud(){
+ const stow=v=>{
+  if(Array.isArray(v))v.forEach(stow)
+  else if(THING385.has(v))put(v,'style','display:none;')
+  else if(THING385.has(v?.b))put(v.b,'style','display:none;')
+ }
+ for(const [key,slot] of Object.entries(Object.getOwnPropertyDescriptors(hud)))if('value' in slot&&key!=='school586')stow(slot.value)
 }
 function school586(){const a=G.academy586,boxes=hud.school586??=[];let action=''
  if(a&&!a.page&&a.early){const s=G.ships[0],t=G.ships[1],n=a.n;a.keys=[]
@@ -17973,9 +17982,10 @@ const frame = (now, dt) => {
   recTick();
   if(G.academy586)showReference(null)
   if(G.academy586&&(G.academy586.page||G.academy586.early)&&!G.prompt){
+    if(hud.battleShown){hud.battleShown=false;stowHud()}
     for(const b of hud.chart||[])put(b,'style','display:none;');for(const b of globalThis.bfgBoxes)if(!hud.school586?.includes(b))put(b,'style','display:none;');school586();if(G.academy586?.n===5&&!G.academy586.page&&!G.busy)battleMenu387();writeMarks();return
   }
-  if(!opened()&&!RP?.film){drawHud();navUI();battleMenu387();school586();}else {
+  if(!opened()&&!RP?.film){hud.battleShown=true;drawHud();navUI();battleMenu387();school586();}else {
     cover(hud,put,RP);
     if(RP?.film){put(hud.banner,'text',RP.banner);put(hud.banner,'style','position:absolute;top:38px;left:50%;transform:translateX(-50%);font:bold 15px Georgia;color:#ffd071;white-space:nowrap;');const l=RP.log[0];put(hud.log[0],'text',l?[l.line,l.sub].filter(Boolean).join('\n'):'');put(hud.log[0],'style',`position:absolute;bottom:calc(env(safe-area-inset-bottom) + ${canvas.width<475?151:110}px);`+'left:5%;width:85%;font:bold 14px Georgia;text-align:center;color:#ffeecb;white-space:pre-line;text-shadow:0 2px 4px black;pointer-events:none;');}
   }
