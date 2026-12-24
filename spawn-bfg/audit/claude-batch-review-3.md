@@ -287,3 +287,7 @@ Tactica Voidis p.83. One Ramilies, two owners: two half-forts share the same fou
 ## Review 27 · Wolf Hunt released (24 Dec)
 
 Built from Warp Rift 13 p.36-37 in `wolfHunt.js`. Readings, all where the page is silent: capture is a won boarding action from turn three; losing the traitor to gunfire hands the battle to the Navy; no result after eight turns is a draw; the 185 point limit is Imperial only; the convoy starts in its entry strip. "The Space Wolves must avoid destroying the Imperial ships" has no printed penalty, so only the traitor's loss has one here.
+
+## Review 28 · Raid Second Scenario released (24 Dec)
+
+Warp Rift 28 p.24, `wayStation.js`, `audit/wayStation.mjs`. Fixed fleets from the page. The printed page is silent on Ork entry, first turn, length, the station's hull and what a jumped ship pays; each is a reading in the release text. A free burn is allowed after another group's failed check, because the page asks for no check. The Orks won all six AI games; the page calls the series "purposefully unbalanced" and asks players to swap sides. Totals: 126 released, 52 held, 33 with substitute ships.

@@ -29,6 +29,7 @@ Older dated sections are in `handoff-archive.md`. Read them only when you need h
 - 24 Dec, `c12de0bd`: The Siege and Port Maw released solo (Review 25). 123 released, 55 held, 33 with substitute ships. Epoch still 222. Next: Star Fort Assault, then the rest of section 2 in `audit/held-missions.md`. Live was `277c32c1` (118 missions), waiting on Savi.
 - 24 Dec, `3f8be801`: Star Fort Assault released solo (Review 26). 124 released, 54 held. Next: Wolf Hunt, then the Ork raid (both Warp Rift), Pirate Hulks, Sy'Lklell, Ahriman.
 - 24 Dec, main efd9441d: Star Fort Assault and Wolf Hunt released solo (125 released, 53 held, 33 substitute ships). Players now choose the spot and heading when entering low orbit (Remastered p.116; heading is our reading). Orange zone missing in `spawn play` pictures is picture lag, not a game bug. Next held: Raid Second Scenario (50111), then Pirate Hulks (90157, 90161). Live still 277c32c1, Savi asked to put main live.
+- 24 Dec, main 6e901f9c: Raid Second Scenario released solo (126 released, 52 held, 33 substitute ships). Pirate Hulks (90157, 90161) moved to section 4: they need Warp Rift 27's whole fighter system, owner to decide. Next held: Evacuation of Sy'Lklell (60005), Ahriman's Arrival (10231). Live still waiting on Savi.
 - Token: `~/.spawn/token`. Never print it, commit it or ask for it. A new container has none: ask the owner to press reconnect and run the `spawn login --reconnect ...` they give you.
 - Fan game: pushing its code to the public cpsdonnelly/test repo is fine.
 

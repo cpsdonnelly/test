@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-53 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+52 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -14,12 +14,9 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 - **The Belis Corona Mini-Campaign** (10216, BFG Magazine 16). Chapters selectable. Left: roster cap, starting refits, Marine refits and the Dark Eldar betrayal.
 - **The Elaysion Crusade (campaign frame)** (10211, BFG Magazine 18). Chapters selectable. Left: carried losses, appeals, refits, reinforcements. Two of its three battles are on the substitute-ship list, so it waits for those.
 
-## 2. Small builds: one or two missing rules · 5
+## 2. Small builds: one or two missing rules · 2
 
 - **Ahriman's Arrival** (10231, BFG Magazine 6). Ahriman's character rules (re-roll, Blessing of Tzeentch, Ward of Chaos, may return) and the two subplots.
-- **Pirate Hulks (Scenario 2, untitled in the text)** (90157, Warp Rift 28). Two hulks (8 hits, 5+ armour) as the goal, and elite fighter squadrons.
-- **Pirate Hulks (Tactica Voidis version, untitled in Tactica)** (90161, Tactica Voidis, printed page 259 (PDF page 260), Scenario One Hundred and Sixty-Four). Same hulks and elite fighters, eight turns, plus optional boarding of the hulk.
-- **Raid Second Scenario: Ork raiders vs Imperial orbital installation** (50111, Warp Rift 28). Station behind the planet as the target, and three Imperial groups that jump away after two All Ahead Full moves.
 - **Scenario Two: Evacuation of Sy'Lklell** (60005, BFG Magazine 19). Planetary Assault with merchants waking on a D6 roll, 150 points each when they get away, Admiral Jallaque.
 
 ## 3. Larger builds: a new system each · 37
@@ -62,8 +59,10 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 - **Capture the Hulk** (90011, Book of Nemesis, Tournament Scenario, PDF page 57 (printed page 55)). Board the hulk, take the booty and get away.
 - **Battle Over Kotol (five-battle campaign)** (80501, Fanatic Online 53). Five linked battles with carried damage, defence points and an airbase.
 
-## 4. Stuck on the source: needs an owner decision · 8
+## 4. Stuck on the source: needs an owner decision · 10
 
+- **Pirate Hulks (Scenario 2, untitled in the text)** (90157, Warp Rift 28). Two hulks (8 hits, 5+ armour) as the goal, and elite fighter squadrons. Checked 24 Dec: both pages lean on the author's replacement fighter rules (Warp Rift 27 p.6-9: six craft a squadron, attack, defence and initiative ratings, craft moving as ships). Build that system, play it with normal XR craft, or leave it out?
+- **Pirate Hulks (Tactica Voidis version, untitled in Tactica)** (90161, Tactica Voidis, printed page 259 (PDF page 260), Scenario One Hundred and Sixty-Four). Same hulks and elite fighters, eight turns, plus optional boarding of the hulk. Checked 24 Dec: both pages lean on the author's replacement fighter rules (Warp Rift 27 p.6-9: six craft a squadron, attack, defence and initiative ratings, craft moving as ships). Build that system, play it with normal XR craft, or leave it out?
 - **Special Surprise Attack Scenario (Limante)** (20116, Warp Rift 23). No victory conditions printed. Our draft: higher points total wins.
 - **Contact!** (90149, Warp Rift 32). No victory conditions printed on its own. Same draft.
 - **Ambush (Book of Nemesis version)** (20301, Book of Nemesis, Special Scenario, PDF page 58 (printed page 56)). Zone sizes and end condition not printed; three separate commands.

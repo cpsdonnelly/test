@@ -377,7 +377,7 @@ export function field678(r,make,add){
   return
  }
  for(const row of r.map){const [op,a,b,c,d,label]=row.split(' '),x=(+a-r.table[0]/2)/10,z=(+b-r.table[1]/2)/10
- if(op==='p'&&/planet|world|circe|moon|earth|terra/i.test(c))add({...make(/moon/i.test(c)?'moon':'planet',r.setup?.smallWorld?'small':r.n===86?'large':'medium'),...(r.setup?.treasure?{r:r.setup.orbitZone.planet,well:r.setup.orbitZone.band}:{})},x,z,true)
+ if(op==='p'&&/planet|world|circe|moon|earth|terra/i.test(c))add({...make(/moon/i.test(c)?'moon':'planet',r.setup?.smallWorld?'small':r.n===86||r.setup?.eitherWorld&&Math.random()<.5?'large':'medium'),...(r.setup?.treasure?{r:r.setup.orbitZone.planet,well:r.setup.orbitZone.band}:{})},x,z,true)
  if(op==='r'&&/rock|asteroid|cloud|gas|rift|dust/i.test(label)&&+c>0&&+d>0){const p=make(/cloud|gas|dust/i.test(label)?'cloud':/rift/i.test(label)?'rift':'rocks');add({...p,...(r.setup?.edgeBelt&&p.kind==='rocks'?{rectBelt:true}:{}),a:+c/20,b:+d/20,rot:0,dims:c+' × '+d+'cm'},x+c/20,z+d/20,true)}
  }
 }

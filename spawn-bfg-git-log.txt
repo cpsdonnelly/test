@@ -1,3 +1,5 @@
+6e901f9c 2026-12-24 Claude Raid: draw the Imperial zone before the planet is laid
+97d735c3 2026-12-24 Claude Raid Second Scenario, released solo: a way station, and Imperial groups that jump away
 efd9441d 2026-12-24 Claude Wolf Hunt: the Space Wolves place their whole fleet first
 645e0e0c 2026-12-24 Claude Wolf Hunt, released solo; choose where and which way a ship enters low orbit
 e10459b1 2026-12-24 platform edited architecture

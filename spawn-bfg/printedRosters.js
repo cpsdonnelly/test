@@ -54,6 +54,23 @@ export const printedRosters={
    ['Bannishers',null,null,['gknova','gknova','gknova'],[],null,knights],
    ['Exorcists',null,null,['gkhunter','gkhunter','gkhunter','gkhunter'],[],null,knights]]}
  },
+ /* Warp Rift 28 p.24: ships by class only. No names, Leadership, commanders or points are printed. */
+ wayStation:{
+  atk:{list:'greentide',rows:[
+   ['Terror Kroozer 1',null,null,['terrorship']],
+   ['Terror Kroozer 2',null,null,['terrorship']],
+   ['Kill Kroozer',null,null,['killkroozer']],
+   ['Savages',null,null,['savage','savage','savage','savage']],
+   ['Ravagers',null,null,['ravager','ravager','ravager','ravager']],
+   ['Onslaughts',null,null,['onslaught','onslaught','onslaught','onslaught']],
+   ['Ramships',null,null,['brute','brute','brute','brute','brute','brute']]]},
+  def:{list:'gothic',rows:[
+   ['Dominator A',null,null,['dominator']],
+   ['Escorts A',null,null,['sword','sword','firestorm']],
+   ['Dominator B',null,null,['dominator']],
+   ['Escorts B',null,null,['sword','sword','firestorm']],
+   ['Cargo',null,null,['transport','transport','transport','transport','transport','transport']]]}
+ },
  antioc:{
   atk:{list:'gothic',rows:[
    ['Emperor’s Hammer',8,245,['overlord'],['moreAA']],

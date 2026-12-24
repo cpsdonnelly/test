@@ -1,4 +1,5 @@
 import {suspects} from './wolfHunt.js'
+import {postOf} from './wayStation.js'
 import {besideComet,stayHidden} from './cometCover.js'
 import {havenPull} from './lachlon.js'
 import {treasureAim} from './treasure.js'
@@ -87,6 +88,7 @@ export const sheetTactics={
  '90125':{aim:'daemons'},
  '90145':{aim:'solar'},
  '70121':{aim:'traitor'},
+ '50111':{aim:'wayPost'},
  '80201':{aim:'targets'},
  '90153':{aim:'targets'},
  '90185':{aim:'flagEscape'},
@@ -186,6 +188,8 @@ export function makeObjectiveAI(board,api){
    rift:(s,x,z)=>!board.current().side775?0:-shipPts(s)*Math.max(0,1-(board.width()-board.current().side775*x)/(.6*(board.current().turn+1)))**2,centralRoad:(s,x,z)=>alive(s)&&!s.fixed&&!s.low&&!crippled(s)?shipPts(s)*proximity(s,x,z,0,0,2)*(board.current().turn>=maxTurns()?1:.35):0,orbit:orbitValue,transfer:packetValue,
    boarding:boardingValue,
  /* Wolves close on whichever sister may be the traitor; the prize is hers alive. */
+   /* Raiders want the station inside gun range, not under their bows. */
+   wayPost:(s,x,z)=>{const t=postOf(board.current().ships);return s.team!==ATK()||!t||t.dead?0:winValue()*.5*proximity(s,x,z,t.x,t.z,2.5)},
    traitor:(s,x,z)=>s.team!==ATK()||s.fixed||s.low?0:winValue()*Math.max(0,...suspects(board.current().ships,board.current().turn).filter(alive).map(t=>proximity(s,x,z,t.x,t.z,s.base+t.base))),
  /* Planet Strike: a stationary attacker touching the planet adds its hits + capacity in bombardment points each turn; */
  /* 31 points wins */
