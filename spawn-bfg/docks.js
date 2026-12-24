@@ -38,8 +38,8 @@ function report(G){
   if(s.dockRole==='dock')dock++;
   if(s.dockRole==='inner')inner++;
  }
- const need=Math.ceil(total/4),won=stations===2&&dock===1&&inner===4&&lost>=need;
- return {total,escaped,lost,need,stations,dock,inner,won,line:`Destroyed: stations ${stations}/2, dock ${dock}/1, inner ${inner}/4\nReserves: ${lost}/${need} pts destroyed · ${escaped} escaped`};
+ const need=Math.ceil(total/4),goal=G.dockGoals||{station:2,dock:1,inner:4},won=stations===goal.station&&dock===goal.dock&&inner===goal.inner&&lost>=need;
+ return {total,escaped,lost,need,stations,dock,inner,won,line:`Destroyed: stations ${stations}/${goal.station}, dock ${dock}/${goal.dock}, inner ${inner}/${goal.inner}\nReserves: ${lost}/${need} pts destroyed · ${escaped} escaped`};
 }
 function finish(G,winName){
  const r=report(G),winner=r.won?G.atk:1-G.atk;
@@ -118,7 +118,7 @@ function station(s,isDock){
 const repairs={lance48:'station lances',battery48:'main batteries',bay48:'ordnance bays',reactor48:'reactors',orbit48:'orbit'};
 function crit(s,v,roll){
  const hit=(k,name,extra=0)=>{s.crit[k]=(s.crit[k]||0)+1;return {name,extra}};
- if(v<=3&&s.dockRole==='station')return hit('lance48','LANCES DAMAGED');
+ if(v<=3&&(s.dockRole==='station'||s.weapons.some(w=>w.mount==='lance48')))return hit('lance48','LANCES DAMAGED');
  if(v<=4)return hit('battery48','BATTERIES DAMAGED');
  if(v===5)return hit('bay48','BAYS DAMAGED');
  if(v===6)return hit('reactor48','REACTORS DAMAGED',1);
@@ -130,25 +130,28 @@ function crit(s,v,roll){
 }
 async function assets(G,a,D){
  const add=(role,cls,name,second)=>{
-  if(role==='station'&&a.infested){cls='nest494';name='Infested '+name}
+  const built=!['wplat','lplat','otorp','dmon','sysesc'].includes(cls);if(cls==='nest494')name='Infested '+name;
   const ships=[[cls,name]];if(second)ships.push([cls,second]);
-  const u=a.musterUnit({},D,{ships,name});u.reserve=true;u.dockRole=role;
+  const u=a.musterUnit(built?{list:a.list}:{},D,{ships,name});u.reserve=true;u.dockRole=role;
   for(const s of u.ships){
-   s.dockRole=role;s.dockTarget=objectives.includes(role);s.faction='support';
-   if((role==='station'&&cls!=='nest494')||role==='dock')station(s,role==='dock');
+   s.dockRole=role;s.dockTarget=objectives.includes(role);if(s.faction!=='tau')s.faction='support';
+   if(!built&&(role==='station'||role==='dock'))station(s,role==='dock');
   }
   u.pts=u.ships.reduce((n,s)=>n+s.pts,0);
  };
- add('dock','wplat','Orbital Dock');add('station','wplat','Station Vigil');add('station','wplat','Station Hope');
- const auto=a.isAI(D)||await a.ask({title:'Choose your eight platforms',body:'Four inner targets, four outer guards.\nTake two batteries, a laser and a torpedo platform in each ring, or select each individually.',yes:'BALANCED',no:'CUSTOM'});
- for(const group of ['outer','inner'])for(let i=0;i<4;i++){
+ const own=a.own,hull=c=>/^(station|dock)504$/.test(c)?'wplat':c,guns=own.platforms,mine=guns[0]==='wplat';
+ if(own.dock)add('dock',hull(own.dock),'Orbital Dock');
+ if(own.station)for(const name of ['Station Vigil','Station Hope'])add('station',hull(own.station),name);
+ G.dockGoals={station:own.station?2:0,dock:own.dock?1:0,inner:guns.length?4:0};
+ const auto=!guns.length||a.isAI(D)||await a.ask({title:'Choose your eight platforms',body:'Four inner targets, four outer guards.\n'+(mine?'Take two batteries, a laser and a torpedo platform':'Take two railguns, an ion cannon and a launch bay')+' in each ring, or select each individually.',yes:'BALANCED',no:'CUSTOM'});
+ if(guns.length)for(const group of ['outer','inner'])for(let i=0;i<4;i++){
   const label=(group==='inner'?'Inner ':'Outer ')+(i+1);
-  const choice=auto?[true,true,false,'alt'][i]:await a.ask({title:label+' · choose one',body:'All round: FP6 batteries or 1 lance at 60 cm,\nor strength 6 torpedoes.',yes:'BATTERY',no:'LASER',alt:'TORPEDO'});
-  add(group,choice===true?'wplat':choice===false?'lplat':'otorp',label+(choice===true?' Battery':choice===false?' Laser':' Torps'));
+  const choice=auto?[true,true,false,'alt'][i]:await a.ask({title:label+' · choose one',body:mine?'All round: FP6 batteries or 1 lance at 60 cm,\nor strength 6 torpedoes.':'Waystation, all round: FP3 railguns at 45 cm, 1 ion cannon at 30 cm,\nor 1 launch bay.',yes:mine?'BATTERY':'RAILGUNS',no:mine?'LASER':'ION',alt:mine?'TORPEDO':'BAY'});
+  const k=choice===true?0:choice===false?1:2;add(group,guns[k],label+(mine?[' Battery',' Laser',' Torps']:[' Railguns',' Ion',' Bay'])[k]);
  }
- const patrol=await a.aid22?.(D,100,'monitor + two system escorts');
+ const picket=a.systemShips?.(D,100),patrol=picket?.unit;
  if(patrol){patrol.reserve=true;patrol.dockRole='escort';for(const s of patrol.ships)s.dockRole='escort'}
- else{add('monitor','dmon','Monitor Ash');add('escort','sysesc','Picket Dawn','Picket Dusk')}
+ else if(!picket?.none){add('monitor','dmon','Monitor Ash');add('escort','sysesc','Picket Dawn','Picket Dusk')}
 }
 // Few deterministic candidates instead of searching the full table per platform.
 function position(G,a,u,i){
@@ -175,6 +178,7 @@ function position(G,a,u,i){
  return best;
 }
 async function deploy(G,a,units,label,hint){
+ if(!units.length)return;
  const D=G.dep;D.step='place';D.turn=units[0].team;
  for(const u of units)u.reserve=false;
  const next=()=>units.find(u=>!u.placed);
@@ -227,13 +231,13 @@ async function setup(G,a){
   const hint=()=>a.say(`Place ${n} orbital mine${n===1?'':'s'}`,'Tap inside the gravity well, clear of the planet, ships and mines.');hint();
   await new Promise(resolve=>{G.dockTap=([x,z])=>{
    if(!clear(x,z)){hint();return;}
-   a.orbitalMine(D,x,z,'orbmine',true);
+   a.orbitalMine(D,x,z,a.own.mine,true);
    if(--n)hint();else{G.dockTap=null;resolve();}
   }});
  }else for(let i=0;i<8;i++)for(let k=0;k<32;k++){
   const angle=(i+.5+k%8/8)*Math.PI/4,r=2+.4*Math.floor(k/8),x=r*Math.cos(angle),z=r*Math.sin(angle);
   if(!clear(x,z))continue;
-  a.orbitalMine(D,x,z,'orbmine',true);break;
+  a.orbitalMine(D,x,z,a.own.mine,true);break;
  }
  const [x,y]=firstRoll(a.d6,A);G.first=+(y>x);
  a.say('Attackers roll 2D6, defenders 1D6',`${a.winName(0)} ${x} · ${a.winName(1)} ${y}`);await a.sleep(1.3);

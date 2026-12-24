@@ -981,7 +981,7 @@ function duelDispatch(B,now){
 function snapshot(B,who){
  const r=B.rec??={meta:B.ships.map(s=>({cls:s.skin79||s.cls,name:s.name,team:s.team,base:radius(s),maxHp:s.max,escort:!!s.escort,size:[s.t.size.x,s.t.size.y,s.t.size.z]})),snaps:[]};
  r.snaps.push({cues:B.audioFilm?.splice(0)??[],turn:1+round1397(B),who,...duelDamageTrack(B.ships),ships:new Float32Array(B.ships.flatMap(s=>[s.x,s.z,s.yaw,s.hp,s.hp?9:s.hulk===2?19:s.hulk?3:0])),blasts:(B.blasts||[]).flatMap(q=>[q.x,q.z]),ord:B.waves.map(m=>({x:m.x,z:m.z,id:m.id,team:m.team,title:title(m)})).concat((B.mines||[]).map(({x,z,id,team})=>({x,z,id,team,title:'✦ MINE'}))),log:[{line:who,sub:B.log}]});
- if(B.end&&!B.rec.awarded){B.rec.awarded=true;if(!B.sheet)settle(B);if(B.rating)for(const t of B.ships)if(!t.hp&&!t.fled&&t.team!==B.side)sink(t.finish);try{page.moment("Multi Player · "+B.end+" · "+B.score.join(":"),7,3)}catch{}}
+ if(B.end&&!B.rec.awarded){B.rec.awarded=true;if(!B.sheet)settle(B);if(B.rating)for(const t of B.ships)if(!t.hp&&!t.fled&&t.team!==B.side)sink(t.finish);try{page.moment("Multi Player · "+B.end+" · "+B.score.join(":"),10,8)}catch{}try{page.breather()}catch{}}
  if(B.end){capture(r,{terrain:B.terrain,result:B.end+' · You '+B.score[B.side]+' : '+B.score[1-B.side]+' rival'},'FLEET DUEL',B.names.join(' vs '));duelResult(r.film)}
 }
 const radius=s=>footprint(s)

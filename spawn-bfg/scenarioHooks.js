@@ -121,7 +121,7 @@ const spaceport={
  status(g){
   const s=g.port65
   if(!s)return ''
-  return (s.dead?'Station destroyed · attacker':'Station · '+s.hp+'/8 hull · defender')+' +'+stationRules.bonus+' VP'
+  return (s.dead?'Station destroyed · attacker':'Station · '+s.hp+'/'+s.maxHp+' hull · defender')+' +'+stationRules.bonus+' VP'
  },
  finish(g,surrender,winName,moment){
   if(!g.port65)return

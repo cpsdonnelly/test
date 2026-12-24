@@ -1,8 +1,17 @@
-import {loadGame} from './loadgame.mjs';import assert from 'node:assert/strict';import fs from 'node:fs'
-globalThis.bfgBench={};const a=await loadGame(['G','newGame','LISTS','aidTable22','ringSetup','aid22']);a.newGame();let g=a.G
-let out=['# Support picks · dev solo','BBGM Defensive Ring: replace each system cruiser roll with one cruiser up to 125 (Commander value provisional), or a Monitor with one patrol ≤60. Destroy the Docks: swap the Monitor and two System Escorts together for one patrol ≤100. Keep printed support if preferred. No eligible pick means printed support only. No normal reserve ratios on these separate reinforcements. External squadron trial minimum two. No changing cargo, stations, mines or scoring targets. List prices include base fittings only. These are picker options, not full muster legality or proof of mission access. Expedition shown with Gothic partner; other partners vary.']
+// Defensive Ring and Destroy the Docks field the printed system ships for every list; only Necrons (Dirge) and Tyranids (none) differ.
+import {loadGame} from './loadgame.mjs'
+import assert from 'node:assert/strict'
+globalThis.bfgBench={}
+const a=await loadGame(['G','newGame','LISTS','ringSetup','systemShips'])
+const printed=['Defender','Commander','Enforcer','dmon']
 for(const [list,l] of Object.entries(a.LISTS)){
- out.push('\n## '+l.name)
- for(const cap of [125,60,100]){const rows=a.aidTable22({list},cap);assert(rows.every(r=>r.cost<=cap));out.push('\n**'+cap+' pts**');for(const reserve of [false,true]){const m=new Map;for(const r of rows.filter(r=>r.reserve===reserve))m.set(r.cls,r);out.push('- '+(reserve?'Reserve':'Native')+': '+([...m.values()].map(r=>r.label.replace('Reserve · ','').replace(/^\d+× /,'').split(' · ').slice(0,-1).join(' · ')+(cap===125?' '+r.cost:' '+r.cost/r.n+' each × '+(r.n>2?'2–':'')+r.n)).join(', ')||'none'))}}
+ a.newGame();const g=a.G
+ Object.assign(g,{scen:'fan50116',atk:1,auto:true,turn:1,phase:'deploy',terrain:[],ships:[],units:[],fleets:[{list},{list:'gothic'}],cmd:[null,null]})
+ // station, then one roll each for the Defender cruiser, the Monitor and the Enforcer cruiser
+ const rolls=[5,4,1,1,5,4,3];await a.ringSetup(()=>rolls.shift())
+ const got=g.ships.filter(s=>s.system||s.cls==='dirge'||printed.includes(s.cls)).map(s=>s.cls),own=g.ships.filter(s=>s.team===0).map(s=>s.cls)
+ if(l.fac==='tyranids')assert.deepEqual(own,['nest494'])
+ else if(l.fac==='necrons')assert(got.length&&got.every(c=>c==='dirge'))
+ else assert.deepEqual(got,['Defender','dmon','Enforcer'],list)
 }
-fs.writeFileSync('audit/support22.md',out.join('\n')+'\n');Object.assign(g,{scen:'fan50116',atk:1,auto:false,turn:1,phase:'deploy',terrain:[],ships:[],units:[],fleets:[{list:'craftworld'},{list:'gothic'}],cmd:[null,null]});const rolls=[5,4,1,4,2,4,3];let n=0;const run=a.ringSetup(()=>rolls.shift());for(let i=0;i<15;i++){await Promise.resolve();const m=g.menu385;if(m){console.log(m.items);m.res(1);n++}}await run;console.log(n,g.ships.map(s=>s.cls));assert.equal(g.ships.filter(s=>s.cls==='solaris'&&!s.off&&s.pts===125).length,3)
+console.log('support22 pass',Object.keys(a.LISTS).length,'lists')

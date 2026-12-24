@@ -24,6 +24,8 @@ The order matters: tuning plays the games, and with `SNAP` set it also records t
 | `Fleet builder` | Tunes fleet-building preferences, then searches for the best Gothic fleet list | days |
 | `Pack results` | Puts your tuning or fleet builder results into one file to share | under a minute |
 
+**On Windows:** right-click the downloaded ZIP and choose **Extract All** first; the start files don't work from inside the ZIP. Then double-click the `.bat` files. If Windows says it protected your PC, press **More info**, then **Run anyway**. You don't need `spawn-bfg/tools/tune-sharp.sh`, which is for Linux; `Tuning.bat` does the same run.
+
 Use the `.bat` files on Windows and the `.command` files on a Mac. On Linux, run `bash "Tuning.command"` in a terminal. On a Mac, if it says the file can't be opened, right-click it and choose **Open**.
 
 Run `Quick check` first. Then run `Tuning` before `Evaluation trainer`, since the evaluation trainer learns from the positions tuning saves.

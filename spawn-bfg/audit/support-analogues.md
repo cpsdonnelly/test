@@ -85,3 +85,35 @@ Neutral objects (the research platform in B5, derelict satellites in B4, wrecks)
 23 Dec · XR Dirge special rule supplied by creator. Both support roles: 25 cm, capacity one, support orders, otherwise Necron. Previously some scenario picks were regular raiders or human ships. Interpretation for Docks and BBGM 50116: spend existing mobile support allowances in 40-point Dirges, not a printed exchange ratio. No change to regular raiders or station eligibility.
 
 23 Dec 2026 · Owner confirmed Infested Space Station for Tyranids. Replace normal station slots in Defensive Ring and Destroy the Docks with the existing 150-point infested profile. Orbital docks unchanged during testing.
+
+24 Dec 2026 · OWNER RULING, replaces the proposals above for system ships: scenarios with defences stick to rules as written. The faction-escort swap (`aid22`) "was meant to be an idea, not an instruction" and is removed. Defenders field the printed Monitor, System Escorts and system cruisers. Exceptions are the faction lists' own words: Necrons use Dirges as system ships; Tyranids "cannot field generic support units" and have none. The Infested Station ruling of 23 Dec stands. The stations are settled below.
+
+24 Dec 2026 · OWNER RULING: apply XR to stations. Built in `stations.js`, used by Docks, Line Breaker, Space Assault and Defensive Ring:
+- **Tau:** Orbital City for a station, Waystations for platforms (XR: "in any scenario where the Tau are defenders"), and a civilian orbital for the dock. The yard's fit (two launch bays, two manufacturing modules, 60 points) is our choice; XR leaves modules to the player. A Waystation with a launch bay costs a platform's 30 points; railguns or an ion cannon cost 35, paid from spare points in Line Breaker and Space Assault.
+- **Tyranids:** Infested Space Station for a station, no platforms or dock. In Defensive Ring it also stands in when the dock is rolled, because the mission needs a centre.
+- **Necrons:** no orbital defences. Docks and Line Breaker then have no such targets to destroy.
+- Mines and minefields use the faction's own kind.
+- OPEN: Space Assault and Defensive Ring need a station in the centre and Necrons have none. They keep the human one until the owner rules.
+
+24 Dec 2026 · Owner on the Necron centre station: "Placeholder is fine for now. Look into it on a case by case basis. Look at General Fleet Support list then look at faction exclusions." The human station stays there for Necrons in Space Assault and Defensive Ring.
+
+## Case by case, from the General Fleet Support list and each faction's exclusions (24 Dec)
+
+Method: every playable battle was set up with Necrons, Tyranids, Craftworld Eldar and Tau on each side, and the units handed to them were logged.
+
+| Faction | Barred by XR | Uses instead |
+|---|---|---|
+| Necrons | everything on the list | Dirge as system or convoy ship; ground Pylon and Tomb Complex; deathseed mines |
+| Tyranids | everything on the list | Infested Space Station, phage mines; own ships carry the landing capacity |
+| Eldar, Dark Eldar | convoy ships only | own transport. Human platforms, stations and system ships are legal |
+| Tau | other people's orbital stations | own orbitals; Courier or human transports are both legal |
+
+Fixed: human transports went to Eldar and Necrons in Breakthrough, Privateer (Wolf Packs), Protect the Salvage and Retrieve the Salvage. All missions now use the faction's own transport, and factions barred from convoy ships are no longer sold freighter upgrades. Tyranids get no optional transports in Breakthrough ("Tyranids must always be the attacker in a Convoy (or equivalent) scenario").
+
+Placeholders left, because the page prints that exact unit or the mission can't work without it:
+- **Protect the Salvage, Retrieve the Salvage:** Tyranids keep six human transports. They have no transport of their own.
+- **Treasure Fleet:** the eight inert transports stay human for everyone. They are the prize, and the page names an Imperial defender.
+- **Shadow of the Comet:** command centre, platforms and torpedo launchers stay as printed for every defender.
+- **Death of the Governor:** palace, airfield, laser and missile batteries stay as printed.
+- **Guns of Naravona:** the battlestation stays as printed.
+- **Space Assault, Defensive Ring:** Necrons keep the human centre station.

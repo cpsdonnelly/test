@@ -7,7 +7,7 @@ Sharp (the Hard AI) scores its options with named weights (`SHARP` in `game.js`)
 
 ## Run it
 
-On Linux, one command does the whole run, from the `spawn-bfg` folder:
+On Windows or a Mac, use the start file above. On Linux, one command does the whole run, from the `spawn-bfg` folder:
 
 ```bash
 bash tools/tune-sharp.sh ../my-run

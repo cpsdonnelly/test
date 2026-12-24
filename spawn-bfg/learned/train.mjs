@@ -7,6 +7,7 @@
 // games leans on its parent: the axes' main effects, the family, the faction).
 // Writes <outDir>/net.json (the best epoch on validation, for model.mjs) and <outDir>/report.json.
 import { writeFileSync, mkdirSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { loadAll } from './data.mjs'
 import { pairs as pairRelations, PAIR_N, SCENARIOS, COMBOS, ruleIndex, CTX_SIZES } from './features.mjs'
 import { groups, PAIR_HIDDEN } from './model.mjs'
@@ -107,7 +108,7 @@ function measure(net, S, size) {
   return { rmse: +Math.sqrt(se / S.n).toFixed(4), logloss: +(ll / S.n).toFixed(4), acc: +(ok / S.n).toFixed(3) }
 }
 
-if (import.meta.url === 'file://' + process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [root, out] = process.argv.slice(2)
   if (!root || !out) { console.error('usage: node learned/train.mjs <exportDir> <outDir>'); process.exit(1) }
   mkdirSync(out, { recursive: true })

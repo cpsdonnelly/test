@@ -694,3 +694,9 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 2026-12-23 · Dev: Looted Cruisers in regular Green Tide muster as well as campaign drafts, separate from Save/Clear. Fixed rosters excluded.
 2026-12-23 · Published v6469: Green Tide Looted Cruisers in regular muster. Mobile add checked with three Bashas. Confirmed live.
 2026-12-23 · Dev: Hold On to Your Butts lowered from five ramming kills to one at creator request. Same saved counter and trophy.
+
+24 Dec 2026 · 10:34 UTC · Read Claude Reviews 21–23. Task 7 restart: 15 cm battleship turn option repaired. Old run /tmp/sharp23-1633 stopped during update 47, 46 recorded updates (92,000 scheduled slots, not clean completions). Kept separate. Fresh /tmp/sharp24-1033, run-name 88477287, 200k target, independent of laptop. No adoption. First step started, 147 eligible scenarios. Pilot labels/search unchanged.
+24 Dec · Release checks: 118 sourced solo fan missions, including Treasure Fleet, Reunion at Daemon Run and Surprise at Lachlon II. 60 held, 33 incomplete assets. Lachlon uses the original text for the 120cm orientation rather than the later diagram; interpretation shown in game. Claude reports Academy 1–4, 6–8 finished, remaining six opened. One-ram trophy pending publication with lessons, 15 cm AI pivot and missions.
+24 Dec · v6480 confirmed live. Three reviewed solo missions (118 total), battleship pivot, Academy fixes, ramming trophy and result highlights. Quick checks, solo catalogue and opening Academy list passed. Sharp training separate, not adopted.
+
+24 Dec · v6490 confirmed live at 13:14 UTC. Claude’s nine changes: five guided Naval Academy lessons, phone coaching, drill corrections, Auto Fire at Will and free gravity turn before All Ahead Full. Automated Academy coach, orders, practice, shields and auto-fire checks passed (6/6 guns fired, torpedoes held, orbit prompt checked); not a manual playthrough of all lessons. Sharp remains separate.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Tune the Hard AI's shared weights, 200,000 games, then compare the result with the live Hard AI on fresh battles.
 #   bash tools/tune-sharp.sh <new folder>      run again with the same folder to resume
+# Linux only. On Windows, double-click training/Tuning.bat in https://github.com/cpsdonnelly/test (same run).
 # WORKERS games at once (default 4, about 400 MB each). The folder keeps its own copy of the game, so later pushes
 # to main can't change a run half way.
 set -euo pipefail

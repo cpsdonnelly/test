@@ -132,19 +132,19 @@ export function return63(G,ld,d6,report){
 // XR p121. The mandatory station is part of the budget. Only unspent
 // defence points can buy more platforms. Pick the long edge before terrain.
 export async function port65(g,a){
- const team=1-g.atk,ai=a.isAI(team),budget=(a.cap??850)-g.units.reduce((p,u)=>p+(u.team===team?u.pts:0),0);
+ const team=1-g.atk,ai=a.isAI(team),own=a.own,guns=own.platforms,budget=(a.cap??850)-g.units.reduce((p,u)=>p+(u.team===team?u.pts:0),0);
  g.north65=ai?!!team:await a.ask({title:'Station · choose the defending edge',body:'Place the station 30 cm in from a long edge.\nOn the upright chart, north is left.',yes:'NORTH',no:'SOUTH'});
  const assets=[];
- for(let n=budget;n>=30;n-=30){
+ for(let n=budget;guns.some(c=>a.points[c]<=n);n-=a.points[assets.at(-1)]){
   let k=0;
-  if(!ai){for(;;){const pick=await a.ask({title:'Orbital guard · '+n+' pts left',body:['FP6 weapons platform','Defence laser · 1 lance','Torpedo launcher · S6'][k]+'\n30 points · all round · '+assets.length+' purchased',yes:'BUY',no:'DONE',alt:'CHANGE'});if(pick==='alt'){k=(k+1)%3;continue}if(!pick)k=-1;break}}
-  else k=assets.length%3;
-  if(k<0)break;assets.push(['wplat','lplat','otorp'][k]);
+  if(!ai){for(;;){const pick=await a.ask({title:'Orbital guard · '+n+' pts left',body:a.titles[guns[k]].title+'\n'+a.points[guns[k]]+' points · all round · '+assets.length+' purchased',yes:'BUY',no:'DONE',alt:'CHANGE'});if(pick==='alt'){k=(k+1)%3;continue}if(pick&&a.points[guns[k]]>n){k=(k+1)%3;continue}if(!pick)k=-1;break}}
+  else {k=assets.length%3;while(a.points[guns[k]]>n)k=(k+1)%3}
+  if(k<0)break;assets.push(guns[k]);
  }
- const name='Station Vesper',unit=a.musterUnit({},team,{name,ships:[['wplat',name]]});
- const s=g.port65=unit.ships[0];s.dockRole='station';s.faction='support';a.station(s,false);unit.escort=false;unit.pts=s.pts;
+ const name='Station Vesper',built=['city496','nest494'].includes(own.station),unit=a.musterUnit(built?{list:a.list}:{},team,{name,ships:[[built?own.station:'wplat',name]]});
+ const s=g.port65=unit.ships[0];if(!built){s.dockRole='station';s.faction='support';a.station(s,false)}unit.escort=false;unit.pts=s.pts;
  for(const [i,cls] of assets.entries()){
-  const n='Sentinel '+(i+1);a.musterUnit({},team,{name:n,ships:[[cls,n]]});
+  const n='Sentinel '+(i+1);a.musterUnit(own.station==='city496'?{list:a.list}:{},team,{name:n,ships:[[cls,n]]});
  }
 }
 export function portPoints65(g,team){return g.port65&&team===(g.port65.dead?g.atk:1-g.atk)?stationRules.bonus:0}

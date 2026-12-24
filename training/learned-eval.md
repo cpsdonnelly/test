@@ -3,7 +3,7 @@
 A small attention network that reads a battle position (every ship, ordnance marker, blast marker and terrain piece as one row) plus the scenario, and predicts the final VP margin and the chance of a win, draw or loss for the side to act. Design and findings: `learned/DESIGN.md`. Training uses TensorFlow.js in Node; the game runs the trained network with plain JavaScript (`learned/model.mjs`).
 
 
-**Easy way:** double-click `Evaluation trainer` in this folder (`.bat` on Windows, `.command` on a Mac). See [README.md](README.md). The commands below are what it runs.
+**Easy way:** double-click `Evaluation trainer` in this folder (`.bat` on Windows, `.command` on a Mac). See [README.md](README.md). The commands below are what it runs. If the fast TensorFlow (`tfjs-node`) won't load on your computer, the start file uses the slower built-in one by setting `BACKEND=cpu`.
 
 ## Run it
 

@@ -85,11 +85,14 @@ if (job === 'tuning') {
 if (job === 'evaluation') {
   const snaps = opt('snaps') || (quick ? [join(out, 'snaps')] : [join(here, 'runs', 'tuning', 'snaps'), join(out, 'snaps')]).find(d => existsSync(d) && readdirSync(d).length)
   const learned = join(game, 'learned')
-  if (!existsSync(join(learned, 'node_modules', '@tensorflow'))) {
+  if (!existsSync(join(learned, 'node_modules', '@tensorflow', 'tfjs'))) {
     say('Installing TensorFlow.js (once)')
     const r = spawnSync(npm, ['install', '--no-audit', '--no-fund'], { cwd: learned, stdio: 'inherit', shell: process.platform === 'win32' })
     if (r.status !== 0) fail('could not install TensorFlow.js. Check your internet connection and try again.')
   }
+  // The fast version of TensorFlow needs a file built for this computer. Where that won't load, use the slower built-in one.
+  const native = spawnSync(process.execPath, ['--input-type=module', '-e', "const t=await import('@tensorflow/tfjs-node');t.tensor([1]).square().dataSync()"], { cwd: learned, stdio: 'ignore' }).status === 0
+  if (!native) { base.BACKEND = 'cpu'; console.log('The fast TensorFlow does not run on this computer, so training uses the slower one. It gives the same kind of result.') }
   let dir = snaps
   if (!dir) {
     dir = join(out, 'snaps')

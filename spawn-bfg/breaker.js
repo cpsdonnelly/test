@@ -18,11 +18,20 @@ export function lineOK(G,u,spots,touch){
  return true
 }
 export async function barrier(G,a){
- const team=1-G.atk,count=G.barrierCount553=a.count??line.mix.length;
- const auto=a.isAI(team)||await a.ask({title:`Line Breaker · ${line.price*count} pts`,body:'Independent platforms, 30 points each. Use a mixed formation?',yes:'BALANCED',no:'CUSTOM'});
+ const team=1-G.atk,guns=a.own.platforms,human=guns[0]==='wplat',count=G.barrierCount553=guns.length?a.count??line.mix.length:0;
+ if(!count)return;
+ let spare=a.spare;const auto=a.isAI(team)||!human||await a.ask({title:`Line Breaker · ${line.price*count} pts`,body:'Independent platforms, 30 points each. Use a mixed formation?',yes:'BALANCED',no:'CUSTOM'});
  for(let i=0;i<count;i++){
   const pick=auto?null:await a.ask({title:'Platform '+(i+1)+' / '+count,body:'All round · battery FP6, laser S1 or torpedoes S6',yes:'BATTERY',no:'LASER',alt:'TORPS'});
-  const name='Bulwark '+(i+1),key=auto?line.mix[i%line.mix.length]:pick===true?'wplat':pick===false?'lplat':'otorp';
+  const name='Bulwark '+(i+1);
+  if(!human){
+   // a waystation with a launch bay costs a platform's 30 points; the other modules need 5 spare points each
+   const rich=guns.filter(c=>a.points[c]-line.price<=spare);let k=a.isAI(team)?i%rich.length:0;
+   if(!a.isAI(team))while(rich.length>1&&!await a.ask({title:name+' · '+(i+1)+' / '+count,body:a.titles[rich[k]].title+' · '+a.points[rich[k]]+' pts',yes:'TAKE',no:'NEXT'}))k=(k+1)%rich.length;
+   spare-=a.points[rich[k]]-line.price;
+   const u=a.musterUnit({list:a.list},team,{name,ships:[[rich[k],name]]});u.barrier58=true;u.ships[0].dockTarget=true;continue
+  }
+  const key=auto?line.mix[i%line.mix.length]:pick===true?'wplat':pick===false?'lplat':'otorp';
   const u=a.musterUnit({},team,{name,ships:[[key,name]]});u.barrier58=true;u.ships[0].dockTarget=true;
  }
 }

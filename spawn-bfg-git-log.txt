@@ -1,3 +1,28 @@
+1cfdf284 2026-12-24 Claude Trainers run on Windows; every faction brings its own transports
+668604e1 2026-12-24 Claude Tau, Tyranids and Necrons field only their own orbital defences; nova cannon removes craft and mines
+d633d7aa 2026-12-24 Claude Lesson 21: name the real buttons and say to press KEEP
+7159133c 2026-12-24 Claude Defence scenarios field the printed system ships again; lesson 21 clears mines with fighters
+35b8313c 2026-12-24 Claude Academy lesson 21: nova cannon, shooting at ordnance and mines
+44249e15 2026-12-24 Claude Squadrons: the hint says when a ship can't reach its squadron
+3ce0bcee 2026-12-24 Claude Squadrons: a ship that can't stay within 15cm may break away, and the player names the main body
+9c4f3f99 2026-12-24 Claude Carriers lesson: Devastation clear of the coach on phones
+55144e97 2026-12-24 Claude Lessons 19 and 20: ships clear of the buttons on small screens
+445905f9 2026-12-24 Claude Carriers lesson names the buttons a Dictator really shows
+f4786f82 2026-12-24 Claude Academy lessons 19 and 20: target priority and squadrons, carriers
+caf5230c 2026-12-24 savi Logged v6490 and the Academy and firing checks
+277c32c1 2026-12-24 platform edited architecture
+49513d5c 2026-12-24 Claude Auto Fire at Will; free gravity turn before an All Ahead Full burn
+1833fb63 2026-12-24 Claude Guided lessons: directions match a phone's turned table
+04aef19a 2026-12-24 Claude Guided lessons: coach clear of the buttons on phones
+9057e68d 2026-12-24 Claude Guided lessons finish on your own turn, never mid-attack
+938eb414 2026-12-24 Claude Close Quarters: a failed ram test still counts as practice
+a70717d1 2026-12-24 Claude Close Quarters: the boarding step needs contact
+ebd531e1 2026-12-24 Claude Guided lessons name the exact buttons
+8c7bc3d0 2026-12-24 Claude Guided lessons: keep every ship clear of the buttons
+12b3ad44 2026-12-24 Claude Naval Academy: five guided lessons, and drills that match real battles
+7862ee1f 2026-12-24 savi edited PROGRESS and SAVI TASKS
+37c68a53 2026-12-24 savi edited PROGRESS and SAVI TASKS
+6e7c4001 2026-12-24 savi changed game and 1 more
 d1c2b478 2026-12-24 Claude Record Review 23
 f588d823 2026-12-24 Claude Lesson pages: recognise the battle's boxes by the game's own register
 21edc28c 2026-12-24 Claude Lessons: Cruiser Clash is eight turns, battle buttons no longer stay over the lesson list
