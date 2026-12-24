@@ -46,6 +46,7 @@ const MODULES = {
  'wolfHunt.js':pure(),
  'wayStation.js':pure(),
  'evacuation.js':pure(),
+ 'ahriman.js':action(),
  'portMaw.js':pure(),
  'academyCoach.js':pure(),
  'fireAtWill.js':pure(),
@@ -58,7 +59,7 @@ const MODULES = {
  'freight500.js':action(),
  'docks.js':action('./rules.js'),
  'turnRules.js':pure('./rules.js'),
- 'contacts.js':action('./rules.js'),
+ 'contacts.js':action('./rules.js','./ahriman.js'),
  'reserveEntry.js':action('./rules.js'),
  'scenarioHooks.js':action('./rules.js','./docks.js','./breaker.js','./missions.js','./freight500.js')
 }

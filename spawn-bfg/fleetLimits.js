@@ -8,6 +8,7 @@ const cruisers=['lc','cr','hc'] /* the refights field Styx and Hades heavy cruis
 const janobeg={title:'Janobeg the Vile',ld:8,mark:'slaanesh'}
 const leigh={title:'Captain Leigh',ld:9,rerolls:1}
 const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
+const chaosMarks=['khorne','nurgle','slaanesh','undiv','tzeentch']
 const lineShips=['cr','hc','bc','bb']
 export const fleetLimits={
  /* 500 more points of transports are free of this limit; each Imperial ship costs 185 at most. */
@@ -19,6 +20,9 @@ export const fleetLimits={
   atk:{fac:['imperial'],lists:['armageddon'],adds:['retribution'],min:{retribution:1,smstrike:2},start:[['retribution'],['smstrike'],['smstrike'],['lunar'],['lunar'],['lunar']],
    cmd:true,lead:{title:'Admiral Jallaque',ld:10,named:true,aboard:'retribution',card:{title:'Admiral Jallaque',ld:10,pts:200,rerolls:2}}},
   def:{fac:['tau']}},
+ fan10231:{a:2000,d:2000,atk:{fac:['chaos'],most:{bb:1},ban:['blackstone','pk102'],banned:'no Planet Killer or Blackstone Fortress',marks:['tzeentch'],vanguard:300,atLeast:2,cmd:true,
+   lead:{title:'Ahriman',ld:10,named:true,card:{title:'Ahriman',ld:10,pts:200,rerolls:1,sorcery:true}}},
+  def:{fac:['imperial'],most:{bb:0,bc:1},decks:1,bays:4,novas:1}},
  fan60011:{a:1500,d:1500,world:{size:'medium',zone:4,station:'watchStation'},atk:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar']],cmd:true},def:{fac:['tau'],ban:['dhow488','rig495']}},
  /* The station's 130 points come out of the Navy's 1,000. */
  fan20101:{a:1000,d:870,atk:{fac:['chaos'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true},def:{fac:['imperial'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true}},
@@ -56,7 +60,7 @@ export const fleetLimits={
  fan90401:{a:400,d:400,atk:{fac:['imperial'],kinds:['esc'],cmd:false,captain:leigh},def:{fac:['orks'],kinds:['esc'],cmd:false}}
 }
 /* These sheets print forces only and name a rulebook battle for the rest. */
-export const parents={fan30501:'blockade',fan20206:'bait',fan10202:'escalation',fan60011:'assault',fan60005:'assault'}
+export const parents={fan10231:'escalation',fan30501:'blockade',fan20206:'bait',fan10202:'escalation',fan60011:'assault',fan60005:'assault'}
 const home={imperial:'gothic',chaos:'incursion',eldar:'corsair',orks:'greentide',tau:'merchantfleet',marines:'crusade',tyranids:'hivefleet'}
 const plural={lc:'light cruisers',cr:'cruisers',hc:'heavy cruisers',bc:'battlecruisers',gc:'grand cruisers',bb:'battleships',esc:'escorts'}
 export {leigh}
@@ -70,7 +74,7 @@ export function pairSeat(units,kindOf){
  const all=units.flatMap((q,u)=>q.ships.map((c,s)=>({c,u,s}))),lead=all.find(q=>kindOf(q.c)==='cr'&&all.some(o=>o!==q&&o.c===q.c))
  return lead?{u:lead.u,s:lead.s}:null
 }
-export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
+export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,novas}){
  if(!rule)return ''
  if(rule.fac&&!rule.fac.includes(facOf(b.list||(b.team?'incursion':'gothic'))))return 'Printed fleet · '+rule.fac.join(' or ')
  const ships=b.units.flatMap(u=>u.ships.map(c=>({u,c,kind:kindOf(c)})))
@@ -88,12 +92,16 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
   if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra',retribution:'Retribution'}[c]??c)
  if(rule.capitals!=null&&ships.filter(s=>s.kind!=='esc').length>rule.capitals)return 'Printed limit · at most '+rule.capitals+' capital ships'
  if(rule.decks!=null&&decks&&ships.filter(s=>decks(s.c)).length>rule.decks)return 'Printed limit · at most '+rule.decks+' ships with launch bays'
+ if(rule.bays!=null&&bays&&ships.some(s=>bays(s.c)>rule.bays))return 'Printed limit · a carrier with '+rule.bays+' launch bays at most'
+ if(rule.novas!=null&&novas&&ships.filter(s=>novas(s.u,s.c)).length>rule.novas)return 'Printed limit · one ship with a Nova Cannon'
+ if(rule.marks&&b.units.some(u=>u.up?.some(k=>chaosMarks.includes(k)&&!rule.marks.includes(k))))return 'Printed limit · Marks of Tzeentch only'
+ if(rule.vanguard&&!b.units.some(u=>u.ships.reduce((n,c)=>n+price(b,u,c),0)<=rule.vanguard))return 'Printed force · one ship or squadron of '+rule.vanguard+' points or less to open'
  if(rule.ships!=null&&ships.length>rule.ships)return 'Printed limit · a single warship'
  if(rule.need?.some(k=>!ships.some(s=>s.kind===k)))return 'Printed force · one cruiser with escorts'
  if(rule.flag&&!ships.some(s=>rule.flag.includes(s.c)))return 'Printed force · include Fynd’yon, an Explorer or Custodian'
  for(const [kind,part] of Object.entries(rule.share||{}))
   if(ships.reduce((n,s)=>n+(s.kind===kind?price(b,s.u,s.c):0),0)<part*total(b))return 'Printed limit · at least '+part*100+'% on '+plural[kind]
- if(rule.ban&&ships.some(s=>rule.ban.includes(s.c)))return 'Printed fleet · no Nicassar vessels'
+ if(rule.ban&&ships.some(s=>rule.ban.includes(s.c)))return 'Printed fleet · '+(rule.banned??'no Nicassar vessels')
  if(rule.cmd&&!b.cmd)return 'Printed force · include the fleet commander'
  if(rule.cmd===false&&b.cmd)return 'Printed limit · no fleet commander'
  if(rule.dearest&&ships.some(s=>price(b,s.u,s.c)>rule.dearest))return 'Printed limit · no ship over '+rule.dearest+' points'

@@ -295,3 +295,7 @@ Warp Rift 28 p.24, `wayStation.js`, `audit/wayStation.mjs`. Fixed fleets from th
 ## Review 29 · Evacuation of Sy'Lklell released (24 Dec)
 
 BFG Magazine 19 p.12-13, `evacuation.js`, `audit/evacuation.mjs`. It runs on Planetary Assault, like Assault on Pra'yen. The page says "The defending fleet cannot freely disengage until transport Merchants have been activated, but once all are activated, all Tau vessels can disengage normally", so a ready Merchant waits as well. "Special orders normally" comes to bracing: a Merchant that can't move or shoot has no use for another order, and it has no ordnance. The page prints no points total. Destroyed Merchants pay their normal 105. Marginal totals are common, and the attacker won seven of the last eight AI games. Totals: 127 released, 51 held, 33 with substitute ships.
+
+## Review 30 · Ahriman's Arrival released (24 Dec)
+
+BFG Magazine 6 p.19-21, `ahriman.js`, `audit/ahriman.mjs`. It borrows XR's Escalating Engagement through `parents`. The powers hang on the commander's card (`sorcery`): Abaddon's re-roll and "You Have Failed Me" follow XR 07, the Ward reuses the 15cm blast-marker aura, and the Blessing is one column shift. Blood Bond and Desperate Mission are XR's own subplots. Readings, where the page is silent: the Daemonic Horde has no printed range or phase; "I'll be back" prints no mechanic. A capital counts for Blood Bond once, on the Navy turn after it is crippled or lost. Section 2 of the held list is now empty.

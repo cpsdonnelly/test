@@ -488,7 +488,6 @@ const sheetFlags={
  fan10201:{damageOnly:true,noPlanetSupport:true},
  fan10206:{damageOnly:true,noPlanetSupport:true},
  fan10131:{oppositeStrips:true},
- fan10231:{choosesFleetEdge:true},
  fan10246:{freeEdgeEntry:true},
  fan70206:{strictReload:true},
  fan70126:{rolledThird:true},

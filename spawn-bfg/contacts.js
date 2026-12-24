@@ -1,8 +1,10 @@
+import {vanguardOf} from './ahriman.js'
 import {divisionCount,arrivalTarget,reserveSpeed,signalRules as signal} from './rules.js'
 // XR 107 · tabletop-scale distances. Manual choices for human captains.
 export async function divide71(g,{ask,isAI,random}){
  g.contacts71=[[],[]];g.roll71=[0,0];
  for(let team of [0,1]){
+  if(g.vanguard71===team){await splitVanguard(g,team,{ask,isAI});continue}
   const units=g.units.filter(u=>u.team===team&&!u.orbit507),groups=Array.from({length:divisionCount},()=>[]);
   units.forEach((u,i)=>groups[i%divisionCount].push(u));
   if(units.length>divisionCount&&!isAI(team)&&await ask({title:'Five divisions',body:'Each contact needs a unit. Assign your units one by one or use roster order.',yes:'ASSIGN',no:'AUTO'})){
@@ -18,6 +20,18 @@ export async function divide71(g,{ask,isAI,random}){
   for(const u of start)u.start73=true;
   for(const group of groups){for(const u of group)u.reserve=true;g.contacts71[team].push({group})}
  }
+}
+/* One small division opens; the rest of the fleet is a single contact, due on a set turn. */
+async function splitVanguard(g,team,{ask,isAI}){
+ const units=g.units.filter(u=>u.team===team&&!u.orbit507),auto=vanguardOf(units);let start=auto
+ if(!isAI(team)&&!await ask({title:'Opening division · 300 points at most',body:auto.map(u=>u.name+' '+u.pts).join('\n')+'\nThe rest arrives on turn 2.',yes:'KEEP',no:'CHOOSE'})){
+  start=[];let left=300
+  for(const u of units)if(u.pts<=left&&start.length<units.length-1&&await ask({title:'Opening division · '+left+' left',body:u.name+' · '+u.pts+' points',yes:'ADD',no:'LEAVE'})){start.push(u);left-=u.pts}
+  if(!start.length)start=auto
+ }
+ for(const u of start)u.start73=true
+ const group=units.filter(u=>!start.includes(u));for(const u of group)u.reserve=true
+ g.contacts71[team].push({group,due:2})
 }
 export async function open73(g,first,{ask,isAI,layout,random}){
  let last;
@@ -36,12 +50,14 @@ export async function open73(g,first,{ask,isAI,layout,random}){
  }
 }
 async function choose73(options,title,ask){let i=0;while(options.length>1){const p=options[i],r=await ask({title:title+' · '+(i+1)+'/'+options.length,body:'From centre: '+Math.round(Math.abs(p.x)*10)+'cm '+(p.x<0?'west':'east')+' · '+Math.round(Math.abs(p.z)*10)+'cm '+(p.z<0?'north':'south'),yes:'PLACE',no:'NEXT',alt:'PREVIOUS'});if(r===true)break;i=(i+(r==='alt'?-1:1)+options.length)%options.length}return options[i]}
+async function chooseEdge(ask){const names=['West','East','North','South'];let i=0
+ while(true){const r=await ask({title:'The fleet arrives · '+names[i]+' edge',body:'Your main fleet enters here at the start of turn 2.',yes:'THIS EDGE',no:'NEXT',alt:'PREVIOUS'});if(r===true)return i;i=(i+(r==='alt'?3:1))%4}}
 function zone(edge,v,g){const w=g?.contactWidth1063||6,h=g?.contactDepth1063||4,x=[-w,w,v,v][edge],z=[v,v,-h,h][edge];return {x,z,x0:Math.max(-w,x-1),x1:Math.min(w,x+1),z0:Math.max(-h,z-1),z1:Math.min(h,z+1),yaw:[-Math.PI/2,Math.PI/2,Math.PI,0][edge]}}
 const dist=(s,p)=>Math.hypot(s.x-p.x,s.z-p.z);
 function near(g,t,p){return g.ships.some(s=>!s.off&&!s.dead&&!s.disengaged&&s.team===t&&dist(s,p)<=signal.support)}
 export async function call71(g,t,say,{ask,isAI,random,showContact}){
  const pool=g.contacts71[t].filter(c=>!c.p&&c.group.length);if(!pool.length)return;
- const c=pool[Math.floor(random()*pool.length)],start=Math.floor(random()*4);
+ const c=pool[Math.floor(random()*pool.length)],start=c.due&&!isAI(t)?await chooseEdge(ask):Math.floor(random()*4);
  for(let j=0;j<4;j++){
  const edge=(start+j)%4,w=edge<2?(g.contactDepth1063||4):(g.contactWidth1063||6),all=[];
  for(let v=-w;v<=w;v+=.5)all.push(zone(edge,v,g));
@@ -55,11 +71,11 @@ export async function enter71(g,t,a){
  if(g.roll71[t]===g.turn)return;g.roll71[t]=g.turn;
  for(const c of g.contacts71[t])if(c.p&&c.group.length){
  const swarm479=c.group.some(u=>u.ships.some(s=>s.faction==='tyranids'));
- if(!a.isAI(t)&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?signal.bonus:0)+' friendly support.'+(swarm479?` +${signal.shoal} Tyranid shoal.`:''),yes:'ROLL',no:'DEFER'}))continue;
- const v=reserveSpeed(c.group.flatMap(u=>u.ships)),need=arrivalTarget(v)
+ if(!a.isAI(t)&&!c.due&&!c.blocked71&&!await a.ask({title:'Signal division?',body:c.group.map(u=>u.name).join(', ')+' · '+['west','east','north','south'][c.edge]+' edge. +'+(near(g,t,c.p)?signal.bonus:0)+' friendly support.'+(swarm479?` +${signal.shoal} Tyranid shoal.`:''),yes:'ROLL',no:'DEFER'}))continue;
+ const v=reserveSpeed(c.group.flatMap(u=>u.ships)),need=c.due?0:arrivalTarget(v)
  const plus=(near(g,t,c.p)?signal.bonus:0)+(swarm479?signal.shoal:0)
- const r=a.arrival426?await a.arrival426(c.group,need-plus,t):a.d6();
- a.say('Contact · '+r+(plus?' +'+plus:'')+' vs '+need+'+',r+plus>=need?'Moving in':'Standing by');if(r+plus<need||c.blocked71){
+ const r=c.due?6:a.arrival426?await a.arrival426(c.group,need-plus,t):a.d6();
+ if(!c.due)a.say('Contact · '+r+(plus?' +'+plus:'')+' vs '+need+'+',r+plus>=need?'Moving in':'Standing by');if(r+plus<need||c.blocked71){
   const blocked=!!c.blocked71;c.blocked71=false;const edge=c.edge,axis=edge<2?'z':'x',limit=edge<2?(g.contactDepth1063||4):(g.contactWidth1063||6),at=c.p[axis];
   const candidates=[at,Math.max(-limit,at-v/10),Math.min(limit,at+v/10)].map(n=>zone(edge,n,g));
   let p=c.p;

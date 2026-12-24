@@ -1,3 +1,5 @@
+f2393632 2026-12-24 Claude Six missions with unlike sides now let the player choose one
+7973b2e4 2026-12-24 Claude Ahriman's Arrival, released solo: a 300-point vanguard, the main fleet on turn two, Ahriman's powers and both subplots
 e60515b5 2026-12-24 Claude Blade Of Woe is named on the fleet card
 cd2f2458 2026-12-24 Claude Assault points sit below the placement hint
 c049554c 2026-12-24 Claude Re-record the eight Evacuation of Sy'Lklell games; rules epoch 223

@@ -63,6 +63,7 @@ import {markable,markRoom,routPaid,routFree,strainedCritical} from './marked.js'
 import {shareQuadrants,holdsBasilica,quadrantScore,cornerPair} from './splitFort.js'
 import {berths,portGap,portRadius,portReach,castOff,thrusterStep} from './portMaw.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
+import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
 import {merchantsFor,wakeNeed,loading,pinned,evacuationScore,edgeRun,loadRules} from './evacuation.js'
 import {catchable,convoySquadrons,sisterShips,sparesSuspect,wolfConvoys,wolfRules} from './wolfHunt.js'
 import {siegeForts,isStarFort,siegeGroups,firstRelief,siegePoints,siegeClear,openSlots} from './siege.js'
@@ -4391,7 +4392,7 @@ function deploymentIssue22(B){
  return ''
 }
 function buildWhy(B,checkingRank255=false) {
- {const issue=deploymentIssue22(B)||limitIssue(printedSide(B.team),B,{kindOf,facOf,price:gatePrice,total:buildPts,rank:cmdOf,decks:c=>CLASSES[c].weapons.some(w=>w.bays)});if(issue)return issue}
+ {const issue=deploymentIssue22(B)||limitIssue(printedSide(B.team),B,{kindOf,facOf,price:gatePrice,total:buildPts,rank:cmdOf,decks:c=>CLASSES[c].weapons.some(w=>w.bays),bays:c=>CLASSES[c].weapons.reduce((n,w)=>n+(w.bays||0),0),novas:(u,c)=>CLASSES[c].weapons.some(w=>w.nova)||!!u.up?.some(k=>/nova/i.test(k)&&UPS[k])});if(issue)return issue}
  const divisionIssue=wrongDivision(B);if(divisionIssue)return divisionIssue;
  if(kabal1352(B.team)&&B.list!=='kabal5')return 'Dark Eldar raiders only';
  if(missionPlan().landingCraft){
@@ -4451,7 +4452,7 @@ function buildWhy(B,checkingRank255=false) {
   if(why)return why
  }
  if(scenarioRules(G).allowed&&B.team===DEF()&&!scenarioRules(G).allowed(LISTS[B.list]?.fac))return 'Tyranids must attack in Convoy';
- if(scenarioRules(G).tooSmall?.(B))return 'Five divisions: field at least five units';
+ {const few=printedSide(B.team)?.atLeast;if(few?B.units.length<few:scenarioRules(G).tooSmall?.(B))return few?'Two divisions: field at least two units':'Five divisions: field at least five units'}
  if(B.team===1&&G.build&&!G.auto){const h=G.build.lists[0],cut=h.service&&records[h.list]?.cut11;if(cut&&buildPts(B)>LIMIT_(1)-cut)return 'Navy appeal · reduce enemy to '+(LIMIT_(1)-cut)+' pts'}
  if(B.service&&!B.team&&!G.auto){const R=records[B.list];if(R?.pending33)return 'Sector · finish appeals';const err31=registry31(B,R);if(err31)return err31;const ids=B.units.filter(u=>u.extra25).map(u=>u.extra25);if(new Set(ids).size!==ids.length)return 'Reinforcement already deployed';for(const [j,u] of B.units.entries())for(const [i,c] of u.ships.entries()){const id=registerShip(B,j,i),r=R?.hulls?.[id];if(i&&isEsc(c))continue;if(!i&&isEsc(c)&&r?.damage&&!r.back24&&(r.types26?!diff27(r,u):u.ships.length>r.size24-(r.loss27?.length??Math.ceil(r.damage/(r.hit24||1)))))return id+' · '+(r.loss27?.length??Math.ceil(r.damage/(r.hit24||1)))+' missing · reduce escort count or withdraw';if(r?.back24)return id+' withdrawn · remove for one battle';}}
   if(B.pack&&B.wings)return 'Choose one Chapter Tactic';
@@ -5713,6 +5714,7 @@ async function facTurn(team) {
  if(G.beacons&&!FORK)await beaconTurn(team)
  const plan=missionPlan()
  if(evacuation()&&team===DEF()&&!FORK)await wakeMerchant()
+ if(sorcerer())sorcererTurn(team)
  if(plan.drive)await moveMantis(team)
  if(plan.planetFall)await planetFall(team)
  if(plan.lachlon){runnerSaved(team);if(over())return}
@@ -5752,7 +5754,7 @@ function scream62(s){if(!G?.scream62)return 0;let n=0;for(const q of G.ships)if(
 function surviving463(s){const sq=mates(s);return s.escort?clamp(sq.reduce((n,m)=>n+(m.cls==='kraken'?2:1),0),6,10):clamp(6+sq.length,7,10)}
 /* An orbital command centre steadies every small defence within 30 cm. */
 const relayed=s=>!!G?.relayPost&&s.fixed&&!s.low&&s.team===G.relayPost.team&&alive(G.relayPost)&&distCm(s,G.relayPost)<=30
-const ldNow = (s) => s.fortress ? 18 : relayed(s) ? 8 : (Number(!!G?.ringHub&&!!(s.fixed||s.system||s.ringGuard)&&ringCommand(s)) + (s.demi499?Math.max(5,s.ldFix-s.maxHp+s.hp):s.vanguard4&&!s.cmd?.career?surviving463(s):s.commandLost79&&(s.cmd||s.elite333?.visitor1137||s.elite333?.strategic)&&Number.isFinite(s.crew80)?s.crew80:s.ld) + Number(s.cls==="memperor472"||s.cls==="moberon472"||s.cls==="astra354"||s.cls==="emperor"||s.cls==="oberon") - Number(!!s.unit?.mixed80&&!s.unit.ships.some(q=>!q.dead&&q.cls.startsWith("gk"))) - Number(!!s.freight683&&!s.printed1046&&!!missionPlan().evacuation) - aura66(s) - scream62(s) - earlyPenalty(missionPlan(),G.turn,s.team===DEF()) - (G.turn<=G.surprise1384&&s.team===DEF()?2:0) - (shaken715(s)?2:0) - (s.loss843||0) - (s.nightLoss||0) - (s.crit?.ldLoss||0) - (s.crit?.circuit||0) - Number(!!s.slow1353&&G.turn===1) - s.bridge * 3 - (s.rh||s.spd||s.demi499?0:G?.rad ?? 0) - (G?.alertT && G.turn <= G.alertT && s.team === DEF() ? 1 : 0));
+const ldNow = (s) => s.fortress ? 18 : relayed(s) ? 8 : (Number(!!s.bonded) + Number(!!s.unit?.chastened) + Number(!!G?.ringHub&&!!(s.fixed||s.system||s.ringGuard)&&ringCommand(s)) + (s.demi499?Math.max(5,s.ldFix-s.maxHp+s.hp):s.vanguard4&&!s.cmd?.career?surviving463(s):s.commandLost79&&(s.cmd||s.elite333?.visitor1137||s.elite333?.strategic)&&Number.isFinite(s.crew80)?s.crew80:s.ld) + Number(s.cls==="memperor472"||s.cls==="moberon472"||s.cls==="astra354"||s.cls==="emperor"||s.cls==="oberon") - Number(!!s.unit?.mixed80&&!s.unit.ships.some(q=>!q.dead&&q.cls.startsWith("gk"))) - Number(!!s.freight683&&!s.printed1046&&!!missionPlan().evacuation) - aura66(s) - scream62(s) - earlyPenalty(missionPlan(),G.turn,s.team===DEF()) - (G.turn<=G.surprise1384&&s.team===DEF()?2:0) - (shaken715(s)?2:0) - (s.loss843||0) - (s.nightLoss||0) - (s.crit?.ldLoss||0) - (s.crit?.circuit||0) - Number(!!s.slow1353&&G.turn===1) - s.bridge * 3 - (s.rh||s.spd||s.demi499?0:G?.rad ?? 0) - (G?.alertT && G.turn <= G.alertT && s.team === DEF() ? 1 : 0));
 // a squadron uses the best leadership among its ships (core s.8); escorts share one roll anyway
 // Tyranid synapse: a ship within a synapse creature's range uses that creature's Ld (APPROX of synaptic control)
 const synLd = (s) => s.faction !== "tyranids" || s.crit.link ? 0 : Math.max(0, ...G.ships.filter((o) => o.syn && !o.crit.link && !!o.low===!!s.low && o.team === s.team && alive(o) && (o === s || distCm(o, s) <= o.syn)).map(ldNow));
@@ -5800,7 +5802,7 @@ function share411(s){if(!s||s.wing255||s.ally66)return null;
  for(const q of G.ships)if(q.team===s.team&&q.elite333?.fleet411&&live333(q)&&!q.crit?.monument&&!(G.subQuest===7&&!s.team&&distCm(s,q)>30)&&(!G.rad||s===q||mates(s).includes(q)))return q.elite333;
  return null}
 function spend511(c){c.rerolls--;if(c.pirate516||c.ship?.pirate509)c.lastPirate511=turnKey()}
-const rerollOK = (team, s) => {if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return false;if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
+const rerollOK = (team, s) => {if(s?.unit?.forsaken)return false;if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return false;if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
 
 function start586(n=1,page='intro',split1311=false,chaos=false){
  deckOpen1046=false;helm.show=false;helm.orders=false
@@ -6344,6 +6346,7 @@ async function buildPhase() {
   else muster((G.iy||scenarioRules(G).planetAssault) ? assaultFleets([fleetOf(mine), fleetOf(theirs)]) : [fleetOf(mine), fleetOf(theirs)]);
   seatPrintedFleets()
   if(evacuation())hoistFlag()
+  if(sorcerer())seatSorcerer()
   for(const t of [0,1]){if(printedSide(t)?.captain)seatCaptain(t,printedSide(t).captain);if(printedSide(t)?.second)seatSecond(t,printedSide(t).second)}
   if(!G.raid1060&&!G.auto&&scenarioRules(G).markTarget)await scenarioRules(G).markTarget(G,DEF(),say,sleep)
   if(plan.navyCommand)assignStrikeCommand()
@@ -10480,7 +10483,7 @@ async function pivotGift(s,jets){
 function vortex484(){for(const s of G.ships)if(s.cls==='scion484'&&alive(s)&&!s.phase137&&!s.unit.reserve){
  for(const t of G.ships)if(t!==s&&alive(t)&&!t.phase137&&!t.unit.reserve&&!!s.low===!!t.low&&Math.hypot(t.x-s.x,t.z-s.z)<=1.500001){addBlast(t,s);float(t,'VORTEX','#bd9eff')}
 }}
-async function fate484(c,roller){const s=c.fate484?roller:c.ship;if(s?.cls!=='scion484'||!alive(s))return;const was=crippled(s);hullLoss(s,1);float(s,'VAGARIES · −1 HP','#db96ff');await afterDamage(s,s,{dmg:1},was)}
+async function fate484(c,roller){if(c.sorcery)await failedMe(c,roller);const s=c.fate484?roller:c.ship;if(s?.cls!=='scion484'||!alive(s))return;const was=crippled(s);hullLoss(s,1);float(s,'VAGARIES · −1 HP','#db96ff');await afterDamage(s,s,{dmg:1},was)}
 async function setup1150(){
  G.limit112=0
  const orbit=missionPlan().orbitZone;G.world1150=addPiece({...makePiece('planet','medium'),r:orbit.planet,deadline1150:true},orbit.x,orbit.z,true)
@@ -10505,7 +10508,7 @@ async function deadline1150(team){
  const t=isAI(team)?choices[0]:choices[await menu385('Deadline · '+n+'/3 · cancel to hold',choices.map(q=>q.name))??-1];if(!t){log1177('Held');return}
  s.yaw=Math.atan2(x-t.x,z-t.z);G.last1150=G.turn;log1177(t.name);await novaFire(s,[t.x,t.z],true)
 }
-async function shootGifts(team){if(!FORK&&G.beacons)beaconReveal(team);if(G.prey&&!FORK&&team===ATK()){
+async function shootGifts(team){if(sorcerer()&&team===ATK())await wrath(team);if(!FORK&&G.beacons)beaconReveal(team);if(G.prey&&!FORK&&team===ATK()){
  const hunters=G.ships.filter(s=>s.team===team&&alive(s));G.prey.contacts=G.prey.contacts.filter(c=>!(c.lit||hunters.some(s=>Math.hypot(s.x-c.x,s.z-c.z)<=3))||!preyReveal(c))
  if(hunters.some(preyOrbit)){G.prey.known=true;say('Secret base located','Hunters in orbit · '+preyBonus(team)+' VP')}
  }
@@ -11579,7 +11582,7 @@ async function fire(s, t, allocated=null) {if(s.warpHidden||t.warpHidden||s.slee
     if(hasUp(t,'screen')&&shieldsNow(t)){col++;why.add('advanced shields')}
     if (hasUp(m, "matrix")||hasUp(m,"aimKit")) { col--; why.add("targeting matrix"); }
     if(!cls&&shadowNeed(t)){col++;why.add('shadowfields')}
-    if(t.forge138){col++;why.add("forge netherfield")}
+    if(t.forge138){col++;why.add("forge netherfield")}if(t.blessed){col++;why.add('Blessing of Tzeentch')}
     if (!cls && t.holo && !t.blind733 && !t.shieldsGone && !t.dead && d >= 15 && !t.crit.holo) { col++; why.add("holofields"); }
     if (clouds47(m)&&!hasUp(m,"pierce")){col++;why.add("spore cloud")}
     else if (through921(m,t)) { col++; why.add("through blast"); }
@@ -13610,7 +13613,7 @@ function evShot(m, t, g = m) {if(hostageCargo(missionPlan(),G,t))return 0;
   if (blocked(g, t)) return 0;
   let col = column50(t,asp) + range45(m,t,d,g)-Number(link62(m,g));
   if(m.faction==='eldar'||m.shadow5)col--;
-  if(t.forge138)col++;const holo=t.holo&&!t.blind733&&!t.shieldsGone&&d>=15;if(holo&&!t.crit.holo)col++;
+  if(t.forge138||t.blessed)col++;const holo=t.holo&&!t.blind733&&!t.shieldsGone&&d>=15;if(holo&&!t.crit.holo)col++;
   col=finalCol757(t,col);
   let bomb41=0,pulse=0,fp = 0, ln = 0; for (const w of m.weapons) if ((w.fp || w.lance) && !w.fired && !(m.crit[mountOf(w)] > 0) && arcsOf(w).includes(side) && d <= w.range) { if(w.bomb)bomb41+=w.fp;else fp += w.fp || 0; ln += w.lance || 0;if(w.pulsar)pulse+=w.lance; }
   const hv = halves(m); fp = output(m,power1165(m,fp), hv); ln = output(m,ln, hv);
@@ -13739,7 +13742,7 @@ function sharpGuns(q,gs,d,col,p,hv){let fps=[[0,1]];for(const w of gs){const f=s
 // within reach cm more than their range (a threat next turn)
 function sharpShip(q,t,g,{now=true,reach=0,lock=q.order==='lock'}={}){
   const asp=arcOf(bearing(t,g.x,g.z)),d=distCm(g,t),side=arcOf(bearing(g,t.x,t.z));if(blocked(g,t))return [1];
-  let col=column50(t,asp)+(reach?0:range45(q,t,d,g))-Number(link62(q,g));if(q.faction==='eldar'||q.shadow5)col--;if(t.forge138)col++;const holo=t.holo&&!t.blind733&&!t.shieldsGone&&d>=15;if(holo&&!t.crit.holo)col++;col=finalCol757(t,col);
+  let col=column50(t,asp)+(reach?0:range45(q,t,d,g))-Number(link62(q,g));if(q.faction==='eldar'||q.shadow5)col--;if(t.forge138||t.blessed)col++;const holo=t.holo&&!t.blind733&&!t.shieldsGone&&d>=15;if(holo&&!t.crit.holo)col++;col=finalCol757(t,col);
   const gs=[],bomb=[];let ln=0,field=0;
   for(const w of q.weapons){if(!(w.direct||w.fp||w.fpD||w.lance))continue;
     const ok=now?bears(q,w,t):!(q.crit[mountOf(w)]>0)&&(reach?true:arcsOf(w).includes(side))&&d<=w.range+reach;if(!ok)continue;
@@ -15059,6 +15062,8 @@ function vp(team,baseOnly=false) {if(patrol1062()&&team===ATK())return intel1062
   if(!baseOnly&&rule.armada&&team===ATK())v+=G.ships.reduce((n,s)=>n+(s.bonus821||0),0)
   if(scenarioRules(G).points)v+=scenarioRules(G).points(G,team);
   if(evacuation()&&team===DEF())v+=evacuationScore(G.ships,crippled)
+  /* The page pays the Navy 75% for a crippled Chaos capital: the usual quarter and half as much again. */
+  if(sorcerer()&&team===DEF())for(const s of G.ships)if(s.team!==team&&!s.dead&&!s.escort&&hurt(s))v+=fractionVP(shipPts(s),2)
   if(rule.raid&&team===ATK())v+=rule.raid*(G.raids1349||0);
   v+=G.captiveVP?.[team]||0;
   if(G.quest4===11&&!team)v+=G.surveys.size*50;
@@ -15074,7 +15079,7 @@ function vp(team,baseOnly=false) {if(patrol1062()&&team===ATK())return intel1062
   const mine = G.ships.some((s) => s.team === team && alive(s)), theirs = G.ships.some((s) => s.team!==2 && s.team !== team && alive(s));
 
   if(scenarioRules(G).score)v+=scenarioRules(G).score(G,team===DEF(),shipPts,hurt,scoreHull79);
-  if (!scenarioRules(G).noSalvage && !(rule.denySalvage&&team===ATK()) && mine && !theirs && !reserves767(1-team)) for (const s of G.ships) if (s.hulk && !s.gone && !s.off&&!s.prize1159) v += fractionVP(shipPts(s)-fallen79(s),2);
+  if (!scenarioRules(G).noSalvage && !((rule.denySalvage||sorcerer())&&team===ATK()) && mine && !theirs && !reserves767(1-team)) for (const s of G.ships) if (s.hulk && !s.gone && !s.off&&!s.prize1159) v += fractionVP(shipPts(s)-fallen79(s),2);
   if(recon973()&&team===ATK())v+=intel973().bonus;
   if(sheet){
    const cargo=sheet.cargo?shipment(sheet,G.ships,ATK(),G.run698):null
@@ -15209,6 +15214,7 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
 
 
 
+  if(sorcerer())G.resultSub+='\n'+subplotLine();
   scenarioRules(G).finish?.(G,surrender,winName,moment93);
   if(G.echo)(scenarioRules(G).runResult??defaultRunResult)(G,surrender);
   play(G.result === "VICTORY" ? "win" : "lose", .9); G.busy = false; benchDone(mine, theirs,!surrender&&!G.echo&&!scenarioRules(G).objective&&!scenarioRules(G).shipyards);
@@ -15509,7 +15515,16 @@ function fireWillUI(){
  if(!globalThis.deckPress1046(box))return
  play('click',.6);if(running)G.fireRun.stop=true;else fireAtWill()
 }
-function navUI(){map1067();menuUI385();typeUI385();fireWillUI();
+function hordeUI(){
+ const box=hud.horde??=(()=>{const b=spawnFx({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(b);return b})()
+ const show=sorcerer()&&!isAI(ATK())&&G.phase==='shoot'&&!RP&&!G.auto&&!G.busy&&!G.prompt&&!G.menu385&&!G.aim&&!G.nav&&hordeReady()
+ if(!show){put(box,'style','display:none;');return}
+ const w=Math.min(230,canvas.width-24),top=(canvas.width<700?126:80)+114
+ put(box,'text','DAEMONIC HORDE')
+ put(box,'style',PLATE+`position:absolute;z-index:7;left:${(canvas.width-w)/2}px;top:${top}px;width:${w}px;height:38px;font:bold 14px/34px Georgia;text-align:center;color:#dfa8ff;white-space:nowrap;`)
+ if(globalThis.deckPress1046(box)){play('click',.6);summonHorde()}
+}
+function navUI(){map1067();menuUI385();typeUI385();fireWillUI();hordeUI();
  const boxes=hud.nav??=Array.from({length:6},()=>{const b=spawnFx({style:'display:none;',text:'',press:{}});globalThis.bfgBoxes.push(b);return b});
  const s=G.ships[G.sel],a=G.nav,m=G.phase==='move',live=!G.auto&&!G.step385&&!RP&&!G.prompt&&!G.menu385&&!G.type385&&(a||G.tbAim||(!G.busy&&(m||G.phase==='shoot')));
  let b=G.plan;if(!live||b&&(b.s!==s||b.kind!==G.aim||b.phase!==G.phase||b.mix!==G.craftPick||b.combine!==G.combine)){G.plan=b=null;G.plot=null;}
@@ -18641,6 +18656,65 @@ async function fort138(team){if(!G.iy||team!==DEF())return;
 }
 
 const printedWorld=()=>fleetLimits[printedKey()]?.world
+/* Ahriman's Arrival: everything hangs on the commander's card. */
+const sorcerer=()=>{const c=G?.cmd?.[ATK()];return c?.sorcery?c:null}
+const isLost=s=>s.dead||crippled(s)
+const capitalsOf=team=>G.ships.filter(s=>s.team===team&&!s.escort)
+function seatSorcerer(){
+ const c=sorcerer(),s=c.ship;G.vanguard71=ATK();c.horde=true;c.turn=1
+ s.blessed=true;G.wake55=s   /* the 15 cm ward counts as a blast marker on every enemy base */
+}
+function sorcererTurn(team){
+ const c=sorcerer()
+ if(team===ATK()){c.rerolls=1;c.turn=G.turn;return}
+ if(bloodBond(capitalsOf(team),isLost)&&!FORK)say('Blood Bond','The Navy\u2019s other capital ships have +1 Leadership this turn')
+}
+async function failedMe(c,s){
+ if(!s||!alive(c.ship))return
+ if(s===c.ship||mates(s).includes(c.ship)){
+  const was=crippled(c.ship);hullLoss(c.ship,1);float(c.ship,'YOU HAVE FAILED ME · \u22121 HP','#db96ff');await afterDamage(c.ship,c.ship,{dmg:1},was);return
+ }
+ c.offender=s.unit;float(s,'YOU HAVE FAILED ME','#db96ff')
+}
+async function wrath(team){
+ const c=sorcerer(),u=c.offender,A=c.ship
+ if(isAI(team))await loosen()
+ c.offender=null
+ if(!u||!alive(A))return
+ const guns=A.weapons.filter(w=>w.fp||w.lance),marks=u.ships.filter(alive).sort((a,b)=>distCm(A,a)-distCm(A,b))
+ for(const t of marks){
+  const shown={...t,team:1-t.team},picked=wrathGuns(guns,guns.filter(w=>!w.fired&&reach(A,w,shown)))
+  if(!picked.length)continue
+  say('You have failed me for the last time',A.name+' fires on '+t.name);await sleep(.8)
+  await fire(A,t,picked.map(w=>({m:A,w})))
+  if(u.ships.some(alive)&&!u.chastened){u.chastened=true;say(u.name+' survives','+1 Leadership for the battle')}
+  return
+ }
+ if(marks.length){u.forsaken=true;say(u.name+' is left to its fate','No more of Ahriman\u2019s re-rolls')}
+}
+/* Once a battle, in his own shooting phase, at any enemy ship on his table: the page prints no range. */
+const hordeTargets=()=>{const A=sorcerer().ship;return G.ships.filter(t=>enemy230(A,t)&&onTable(t)).sort((a,b)=>distCm(A,a)-distCm(A,b))}
+const hordeReady=()=>{const c=sorcerer();return !!c?.horde&&alive(c.ship)&&onTable(c.ship)&&hordeTargets().length>0}
+async function loosen(target){
+ if(!hordeReady())return
+ const c=sorcerer(),A=c.ship
+ const t=target??hordeTargets().filter(q=>!q.escort&&(!shieldsNow(q)||G.turn>=4)).sort((a,b)=>shieldsNow(a)-shieldsNow(b)||b.pts-a.pts)[0]
+ if(!t)return
+ c.horde=false
+ const {dice,hits}=hordeHits(facingArmour(t,arcOf(bearing(t,A.x,A.z))),d6)
+ G.dice=dice.map(v=>({v,hit:v>=facingArmour(t,arcOf(bearing(t,A.x,A.z)))}));play('dice',.8)
+ say('Daemonic Horde · '+t.name,dice.length+' dice · '+hits+(hits===1?' hit':' hits'));await sleep(.8)
+ const was=crippled(t),res=applyHits(t,hits,{shields:true,from:A});await afterDamage(t,A,res,was)
+}
+async function summonHorde(){
+ const all=hordeTargets(),i=await menu385('Daemonic Horde · once per battle',[...all.map(t=>t.name+' · '+Math.round(distCm(sorcerer().ship,t))+' cm'),'Not now'])
+ if(i==null||!all[i])return
+ G.busy=true;await loosen(all[i]);G.busy=false;over()
+}
+function subplotLine(){
+ const navy=bondKept(capitalsOf(DEF()),isLost),mission=!isLost(sorcerer().ship)
+ return 'Blood Bond (Navy) · '+(navy?'completed':'failed')+'\nDesperate Mission (Chaos) · '+(mission?'completed':'failed')
+}
 const evacuation=()=>!!(G?.printed&&printedWorld()?.evacuation)
 /* The printed admiral's ship: her name, Disciplined Crew, and the Iron Hands aboard. */
 function hoistFlag(){

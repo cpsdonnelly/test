@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-51 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+50 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -14,9 +14,8 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 - **The Belis Corona Mini-Campaign** (10216, BFG Magazine 16). Chapters selectable. Left: roster cap, starting refits, Marine refits and the Dark Eldar betrayal.
 - **The Elaysion Crusade (campaign frame)** (10211, BFG Magazine 18). Chapters selectable. Left: carried losses, appeals, refits, reinforcements. Two of its three battles are on the substitute-ship list, so it waits for those.
 
-## 2. Small builds: one or two missing rules · 1
+## 2. Small builds: one or two missing rules · 0
 
-- **Ahriman's Arrival** (10231, BFG Magazine 6). Ahriman's character rules (re-roll, Blessing of Tzeentch, Ward of Chaos, may return) and the two subplots.
 
 ## 3. Larger builds: a new system each · 37
 
