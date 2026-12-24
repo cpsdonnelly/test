@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6516,
-  "updatedAt": "2026-12-24T17:45:14.713Z",
+  "basedOnSpecVersion": 6526,
+  "updatedAt": "2026-12-24T21:50:34.974Z",
   "summary": "Battlefleet is a tabletop space-combat game with solo battles, Fleet Duels, campaigns, replays and custom maps. `game.js` owns battle state and HUD; `online.js` owns multiplayer/editor routes, with scenario, fleet, academy and AI modules supplying rules and data.",
   "scriptPaths": [],
   "places": [
@@ -15,7 +15,7 @@
     "pictures/portraits - `board.js` tactical marks are glyphs/buffers; `online.js` title art: `cdn/value.1490d79c6cabf1e9e9586cb10ab780b1f0cf95e29534233cc94bfe62a21b6434.webp`; no ship portrait catalog",
     "sounds - `game.js` sound map and `lib/sound`; replay records cues; `cdn/sfx-single-sharp-lightning-thunderclap-immediate-crack-short-deep-rumble.mp3` warp-break clap",
     "effects/materials - `game.js` battle effects; `warpBreak.js` per-hull warp visuals/rift gating; `board.js` shaded planet discs, tactical marks, fire/Nova bands, deployment zones and blast-aware move preview",
-    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `fireAtWill.js` groups volleys; `academyCoach.js` checks lessons"
+    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `wayStation.js`, `wolfHunt.js`, `evacuation.js`, `ahriman.js` add mission rules; `fireAtWill.js` groups volleys"
   ],
   "roots": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, duelTime, game]`; room clock, lighting, sound and award progression precede battle setup",
@@ -23,8 +23,7 @@
     "`academy586.js`, `academyCoach.js`, `academyProgress23.js`, `scenarioHooks.js`, `missionMuster.js` - lesson fleets/placement, guided checks, saved drill completion, mission callbacks and presets used by `game.js`",
     "`online.js` - title routes to Skirmish, multiplayer, Shipyard, Learn and Record; owns fleet/map editors and honours; imports `warpBreak.js` for duel arrivals",
     "`jointDesk.js` - shared chart-sector versus/co-op title and play; imported by multiplayer `online.js` route 6",
-    "`warConsole.js` - in-battle chart orders, register/roster and docks panels; `game.js` hands off battle and `warRecord.js` persists campaign state",
-    "`sharpbench.mjs` - offline AI matchup/training harness; `pilotTune.mjs`, `learned/trainingGoals.mjs` and `tools/combine-runs.mjs` support tuning and aggregation"
+    "`warConsole.mjs`, `learned/trainingGoals.mjs` and `tools/combine-runs.mjs` support tuning and aggregation"
   ],
   "shared": [
     "`board.js` - local board mesh/shader, `marks`/`tmarks` GPU buffers and `globes=having(planet,at,size,color)`; `game.js` uploads tactical rows while shader projects planets",
@@ -39,7 +38,7 @@
   "ownership": [
     "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; creates fleets, terrain and effects; maintains `CLASSES`, `REC`, `G.range`, `G.beacons` and `G.ringHub`",
     "`game.js` - reserve deployment owns `G.dep`/phase selection during `land23`; reserve controls hand a human-arriving fleet to captain placement along the rolled edge",
-    "`game.js` - owns scenario-specific ship/fort state: marked targets, station defenses, Port Maw berths and split-fort quadrants; draws battle HUD and tactical state",
+    "`game.js` - owns scenario-specific ship/fort state, mission setup and battle outcomes; draws battle HUD and tactical state; mission modules supply calculations and rules",
     "`editorPoints23.js` - writes fleet `editorCap23` and holder `editorStep23`; `game.js` and `online.js` draw point controls and use `target23`",
     "`objectiveAI.js` - `makeObjectiveAI` returns mission `value`, `mark`, `aims`, `proximity`, `cardValue`, `patrolRisk`, `infiltrate`; marked targets and siege objectives affect mission scoring",
     "`goalFire.js`, `goalProgress.js`, `escapeTiming.js` - evaluate mission-target fire, team goal progress and threatened VIP escape/sprint; `game.js` supplies battle callbacks",
@@ -58,7 +57,7 @@
     "`game.js` blast-marker data → `board.js` `marks` rows 206+ → movement preview clips paths and shows reduced/blocked travel",
     "`editorPoints23.js` `target23`/`pointRow23` → `game.js` and `online.js` fleet cards/builders → point cap and step edits on fleet/holder fields",
     "Reserve rules/rolls in `game.js` → `landing23.js` edge strips and legal formation spots → highlighted edge and captain tap placement; `reserveCard.js` supplies candidate ship details",
-    "`academyCoach.js` lesson steps/marks ↔ `game.js` battle events/state → completion report and `academy586.js` lesson UI; `squadrons.js` links ships for formation and `fireAtWill.js` selects closest volleys"
+    "`game.js` calls `ahriman.js`, `evacuation.js`, `wayStation.js`, `wolfHunt.js` for scenario setup, phase/boarding/movement and scoring; `objectiveAI.js` targets way station/traitor; `publicSheets.js` exposes four new solo missions"
   ],
   "behaviorFamilies": [
     "`bast499.js`, `strong499.js`, `cit499.js` - Demiurg commerce hulls: open spine, paired holds and cutting prow; shared fittings, distinct geometry",
@@ -68,7 +67,7 @@
     "`navyLegacy.js` `navy244` supplies Imperial/Mechanicus meshes; refits retain twin black-bore cannons and exposed three-ring broadside lances; `forge`/kind fit sterns, Relentless has swept fins",
     "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` reuse hull families; Tau variants share `tauYard2530.js`; Shroud refits use smooth vanes and gold tiers",
     "`ruin249.js` builds older Chaos profiles; bool/local GLBs cover classes/refits (`arm396.js` → `cdn/value.50da46381ae485d6933aa4d958782907110702fc4a854d2c583611b336f6ca81.glb`); simplified keels restore forward-facing black retrothrusters",
-    "`Green Tide` uses `reservePool`/`loot` for captured cruisers; `stations.js`, `portMaw.js`, `splitFort.js`, `siege.js` vary orbitals, berths, fort quadrants and relief; `squadrons.js` groups linked ships"
+    "`Green Tide` uses `reservePool`/`loot` for captured cruisers; `stations.js`, `portMaw.js`, `splitFort.js`, `siege.js` vary orbitals, berths, fort quadrants and relief; new mission rule helpers vary setup, objectives and outcomes"
   ],
   "probableOrphans": [
     "`game.js.held` - kept copy of `game.js` at version 6137; not the active battle tool",
@@ -86,5 +85,5 @@
     "Academy lessons 19–21 cover squadrons, carriers, nova and mines; coach completion is separate from scenario credit. `honours.js` maps rams to saved `rams`; compact cabinet uses safeArea and category/page/Back controls.",
     "`marked.js` is shared by battle target marking, objective AI and `sheetGoals.js`; preserve marked-ship progress/out conditions and scenario-specific reporting when changing mission goal settlement."
   ],
-  "basedOnManifest": "5e302b706d80bfcf6d24fe2e9f006d1a8b73a8f45cd100d917331389645665da"
+  "basedOnManifest": "c8db8a21449c6af8436b2d92efc5f77856d89fc0074dcca19853571ee997f470"
 }

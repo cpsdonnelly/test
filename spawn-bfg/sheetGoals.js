@@ -3,6 +3,7 @@ import {lachlonWinner,runnerOf} from './lachlon.js'
 import {marksFallen,markedOut} from './marked.js'
 import {inPlay,treasureTally} from './treasure.js'
 import {huntWinner} from './wolfHunt.js'
+import {evacuationTally,executionResult} from './executionHour.js'
 import {postFallen} from './wayStation.js'
 import {passed,holding921,tally,draftWin} from './draftTally.js'
 
@@ -50,6 +51,7 @@ export const goals={
  158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  95:{stop:'wolves',win:'wolves'},
+ 71:{stop:'evacuated',win:'evacuated',report:'evacuated'},
  166:{stop:'wayPost'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
 }
@@ -139,6 +141,7 @@ export function sheetStop(r,g,atk,api){
   case 'quest':{const q=ships.find(s=>s.quest);return !!q&&(q.dead||q.off||!!q.escaped)||!present(1-(q?.team??atk))&&!reserves(1-(q?.team??atk)).length}
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'wolves':return huntWinner(ships,atk,present(atk))!==undefined
+  case 'evacuated':return !evacuationTally(ships).left
   case 'wayPost':return postFallen(ships,present(atk))
   case 'targets':return marksFallen(ships)||!present(atk)
   case 'prize':return ships.some(s=>s.captured&&clear(s))||[0,1].some(t=>!present(t))
@@ -267,6 +270,7 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
  const a=ships.filter(s=>s.team===atk),d=ships.filter(s=>s.team!==atk),def=1-atk
  const live=s=>alive(s)&&!s.off,dead=s=>s.dead,win=ok=>ok?atk:def
  switch(rule.win){
+  case 'evacuated':{const v=executionResult(evacuationTally(ships).out,ships.some(s=>s.worldKiller&&s.spent129),ships.some(s=>s.worldKiller&&s.dead));return v.side?v.side>0?def:atk:null}
   case 'artefact':return holding921({ships})?.team??null
   case 'pursuit':return pursuitVerdict(a,d,atk)
   case 'mantis':return win(a.some(s=>s.depart1396&&!s.dead)&&d.some(s=>s.cls==='city496'&&live(s)))
@@ -340,6 +344,8 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
  const a=ships.filter(s=>s.team===atk),d=ships.filter(s=>s.team===def)
  const destroyed=d.filter(s=>s.dead).length,points=mine+' : '+theirs+' VP · ',none=' · no awards'
  switch(rule?.report){
+  case 'evacuated':{const out=evacuationTally(ships).out,k=a.find(s=>s.worldKiller),v=executionResult(out,!!k?.spent129,!!k?.dead)
+   return v.text+' · '+out+'/15 transports escaped · Belatis '+(k?.spent129?'destroyed':'stands')+(k?.dead?' · Planet Killer destroyed':'')+none}
   case 'perimeter':return perimeterReport(g,atk,api.crippled)
   case 'artefact':return (holding921(g)?'Artefact · '+holding921(g).name:'Unclaimed artefact · draw')+none
   case 'pursuit':{

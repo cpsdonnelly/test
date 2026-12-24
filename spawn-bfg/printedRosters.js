@@ -71,6 +71,29 @@ export const printedRosters={
    ['Escorts B',null,null,['sword','sword','firestorm']],
    ['Cargo',null,null,['transport','transport','transport','transport','transport','transport']]]}
  },
+ /* BFG Magazine 8 p.22. No points are printed, so hulls keep their XR cost. The 150 and 300 points of escorts are chosen
+    at set-up. The Harbinger is a Chaos Marine battle barge; the Arbites cruiser flies assault boats, not Thunderhawks. */
+ executionHour:{
+  atk:{list:'incursion',rows:[
+   ['Charybdis',8,null,['murder']],
+   ['Infidel Squadron One',8,null,['infidel','infidel','infidel','infidel','infidel']],
+   ['Infidel Squadron Two',8,null,['infidel','infidel','infidel','infidel','infidel']],
+   ['Virulent',8,null,['slaughter'],['nurgle'],lead('Bulus Sirl',8,1),{hatesMacharius:true}],
+   ['Scylla',9,null,['styx']],
+   ['Kali',7,null,['slaughter']],
+   ['Planet Killer',10,null,['pk102'],[],lead('Abaddon the Despoiler',10,2,true),{worldKiller:true}],
+   ['Harbinger of Doom',10,null,['smbarge']],
+   ['Deathlord',10,null,['desolator']],
+   ['Despoiler',10,null,['desolator']]]},
+  def:{list:'gothic',rows:[
+   ['Lord Solar Macharius',7,null,['dictator'],[],null,{macharius:true}],
+   ['Drachenfels',9,null,['gothic']],
+   ['Graf Orlock',8,null,['lunar']],
+   ['Borodino',8,null,['lunar']],
+   ['Inviolable Retribution',9,null,['smstrike'],[],null,{retribution:true,assault927:true}],
+   [['Pegasus','Achilles'],[7,7],null,['sword','sword']],
+   ...[1,2,3].map(i=>['Evacuation Convoy '+i,null,null,Array(5).fill('transport'),[],null,{evacuee40126:true,quest:-1}])]}
+ },
  antioc:{
   atk:{list:'gothic',rows:[
    ['Emperor’s Hammer',8,245,['overlord'],['moreAA']],

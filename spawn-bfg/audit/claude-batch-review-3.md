@@ -299,3 +299,9 @@ BFG Magazine 19 p.12-13, `evacuation.js`, `audit/evacuation.mjs`. It runs on Pla
 ## Review 30 · Ahriman's Arrival released (24 Dec)
 
 BFG Magazine 6 p.19-21, `ahriman.js`, `audit/ahriman.mjs`. It borrows XR's Escalating Engagement through `parents`. The powers hang on the commander's card (`sorcery`): Abaddon's re-roll and "You Have Failed Me" follow XR 07, the Ward reuses the 15cm blast-marker aura, and the Blessing is one column shift. Blood Bond and Desperate Mission are XR's own subplots. Readings, where the page is silent: the Daemonic Horde has no printed range or phase; "I'll be back" prints no mechanic. A capital counts for Blood Bond once, on the Navy turn after it is crippled or lost. Section 2 of the held list is now empty.
+
+## Review 31 · Execution Hour (40126), BFG Magazine 8 p.21-23
+
+Built from the printed page. `executionHour.js` holds the result table, the orbit hold, silo waves and escort picks; the fleets are in `printedRosters.js`.
+Chaos arrives on turns one, three and five. Fifteen transports are held in low orbit until turn three and must leave by the left edge. The Planet Killer may not pass Belatis while it stands; D6 turns after it falls an asteroid field replaces it.
+All three subplots run. Not scripted: the Macharius and the Inviolable Retribution do not form one squadron during the rescue.

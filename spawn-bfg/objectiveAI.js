@@ -89,6 +89,7 @@ export const sheetTactics={
  '90145':{aim:'solar'},
  '70121':{aim:'traitor'},
  '50111':{aim:'wayPost'},
+ '40126':{aim:'belatis'},
  '80201':{aim:'targets'},
  '90153':{aim:'targets'},
  '90185':{aim:'flagEscape'},
@@ -189,6 +190,13 @@ export function makeObjectiveAI(board,api){
    boarding:boardingValue,
  /* Wolves close on whichever sister may be the traitor; the prize is hers alive. */
    /* Raiders want the station inside gun range, not under their bows. */
+   belatis:(s,x,z)=>{
+    if(s.low||s.fixed)return 0
+    if(s.worldKiller){const p=!s.spent129&&terr().find(isPlanet);return p?winValue()*proximity(s,x,z,p.x,p.z,p.r+p.well+s.base-.1):0}
+    if(s.team!==ATK())return 0
+    /* Hunters steer to where the nearest loaded evacuee will be, toward the left edge. */
+    const prey=board.current().ships.filter(q=>q.evacuee40126&&alive(q)&&!q.low);if(!prey.length)return 0
+    return winValue()*.35*Math.max(...prey.map(q=>proximity(s,x,z,q.x-speedM(q),q.z,2.5)))},
    wayPost:(s,x,z)=>{const t=postOf(board.current().ships);return s.team!==ATK()||!t||t.dead?0:winValue()*.5*proximity(s,x,z,t.x,t.z,2.5)},
    traitor:(s,x,z)=>s.team!==ATK()||s.fixed||s.low?0:winValue()*Math.max(0,...suspects(board.current().ships,board.current().turn).filter(alive).map(t=>proximity(s,x,z,t.x,t.z,s.base+t.base))),
  /* Planet Strike: a stationary attacker touching the planet adds its hits + capacity in bombardment points each turn; */

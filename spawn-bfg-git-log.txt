@@ -1,3 +1,5 @@
+015291d0 2026-12-24 Claude Execution Hour, released solo: fifteen transports flee Belatis before the Planet Killer destroys it
+480084b2 2026-12-24 platform edited architecture
 f2393632 2026-12-24 Claude Six missions with unlike sides now let the player choose one
 7973b2e4 2026-12-24 Claude Ahriman's Arrival, released solo: a 300-point vanguard, the main fleet on turn two, Ahriman's powers and both subplots
 e60515b5 2026-12-24 Claude Blade Of Woe is named on the fleet card
