@@ -1,3 +1,5 @@
+cedd757f 2026-12-24 Claude Take out the board buffer tick: it changed nothing; the test pictures lag, the zones are sent correctly
+ee9418ce 2026-12-24 Claude Keep the sun, clouds and deployment zones drawn on a still table
 3f8be801 2026-12-24 Claude Star fort halves show 24 hits each
 b4355c5b 2026-12-24 Claude Star Fort Assault, released solo: one fort, two owners
 c12de0bd 2026-12-24 Claude Keep Port Maw sunk below table height
