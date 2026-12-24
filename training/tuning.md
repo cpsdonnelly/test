@@ -69,3 +69,9 @@ Two long runs came before this set-up. The first (112,000 games) moved every wei
 ## Use the result in the game
 
 The tuned weights are in `ledger.ndjson.result`, the average of the last fifth of the run. Adopting them in `game.js` is a deliberate step, only after the holdout shows more wins than the current weights.
+
+## If the computer crashes
+
+Start `Tuning.bat` (or `Tuning.command`) again. The results are saved after every update of 2,000 games, so at most the update in progress is lost. If the crash cut the last save short, the start file sets the damaged copy aside and carries on from the last whole one. Keep the `training/runs/tuning` folder: that is the run.
+
+The start files use half the computer's cores. If it still gets hot or slow, open a terminal in this folder and run `node run.mjs tuning --workers 2`. The number of games at once can change between restarts.

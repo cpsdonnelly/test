@@ -48,8 +48,27 @@ function pack(j) {
   appendFileSync(tar, Buffer.alloc(1024))
   console.log('\nPacked: ' + tar + '\nUpload that one file to Google Drive.')
 }
-// about 400 MB per game worker; leave one core for the computer
-const workers = String(Math.max(1, Math.min(cpus().length - 1, Math.floor(totalmem() / 4e8) - 1)))
+// A crash or power cut can leave a half-written last line, which would stop the trainer from starting again.
+// The damaged end goes to a side file; every finished step before it is kept.
+function mend(file) {
+  if (!existsSync(file)) return
+  const text = readFileSync(file, 'utf8'), lines = text.split('\n'), good = []
+  for (const line of lines) {
+    if (!line.trim()) continue
+    try { JSON.parse(line) } catch { break }
+    good.push(line)
+  }
+  const kept = good.length ? good.join('\n') + '\n' : ''
+  if (kept === text) return
+  if (kept.trimEnd() !== text.trimEnd()) {
+    writeFileSync(file + '.damaged-' + Date.now(), text)
+    console.log('The last save was cut short, probably by a crash. ' + good.length + ' finished steps are safe, and the run carries on from there.')
+  }
+  writeFileSync(file, kept)
+}
+// Half the computer's cores, and 600 MB for each game after 4 GB for everything else. --workers N changes it.
+const asked = Math.floor(+(opt('workers') || 0))
+const workers = String(asked > 0 ? asked : Math.max(1, Math.min(Math.floor(cpus().length / 2), Math.floor((totalmem() - 4e9) / 6e8))))
 const base = { NO_CHECKS: '1', VARIED: '1', WINW: '3', WORKERS: workers }
 
 function run(what, cmd, env = {}, cwd = game, optional = false) {
@@ -66,6 +85,7 @@ if (job === 'tuning') {
   // shared weights first, from the live Hard AI, on finished missions: 100 updates of 2,000 games, positions saved for
   // the evaluation trainer, then a comparison with live Hard on fresh battles (the same run as spawn-bfg/tools/tune-sharp.sh)
   // A run made by an older version of the trainer can't be continued: keep it under another name and start afresh
+  mend(join(out, 'ledger.ndjson')); mend(join(out, 'ledger.ndjson.checks'))
   const ledger = join(out, 'ledger.ndjson'), version = /version='([^']+)'/.exec(readFileSync(join(game, 'pilotTune.mjs'), 'utf8'))?.[1]
   if (existsSync(ledger) && version && !readFileSync(ledger, 'utf8').slice(0, 200).includes('"pilot":"' + version + '"')) {
     const old = out + '-old-' + Date.now(); renameSync(out, old); mkdirSync(out)
@@ -109,6 +129,7 @@ if (job === 'evaluation') {
 
 if (job === 'fleet-builder') {
   const list = opt('list') || 'gothic'
+  mend(join(out, 'build-ledger.ndjson')); mend(join(out, 'build-ledger.ndjson.checks'))
   const RUN_TAG = runName(join(out, 'build-ledger.ndjson'))
   const env = { RUN_TAG, ...(quick ? { SCENS: 'raid fleet', MATCHES: 'random:4' } : { SCENS: 'all', MATCHES: 'random:100', OPP: 'mix' }) }
   run('Tuning fleet-building preferences (stop any time with Ctrl+C; start again to resume)', ['sharpbench.mjs', 'tune', quick ? '2' : '1000', quick ? '1' : '5', join(out, 'build-ledger.ndjson')], { ...env, BUILD: '1' })
