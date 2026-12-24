@@ -25,6 +25,7 @@ Older dated sections are in `handoff-archive.md`. Read them only when you need h
 **24 Dec, later (main `d1c2b478`).** Savi's work reviewed and the 13 Academy lessons checked (Review 23): Cruiser Clash is eight turns, leftover battle buttons cleared.
 
 **Later on 24 Dec (main `1cfdf284`, epoch 221).** Owner rulings: stations by XR (`stations.js`), nova template removes attack craft and mines, mine launchers replace all launch bays, Necron centre station is a placeholder. Every faction brings its own transports. Case-by-case support table in `spawn-bfg/audit/support-analogues.md`. Trainers fixed for Windows (no `/tmp`, file URLs, optional native TensorFlow) but not run on a real Windows computer; the owner will run `training/Quick check.bat`. Lessons 19 to 21, the squadron break and these changes are not live yet.
+- **24 Dec, `0276fbaa` (epoch 222):** Defensive Ring (Refuelling Station), Assassination and Rear Guard Action built and released solo on main, not live (Review 24, `audit/marked.mjs`). 121 released, 57 held, 33 substitute. Next: The Siege, Port Maw, Star Fort Assault (`audit/held-missions.md` section 2). The Siege needs a primary fort per faction: Chaos Blackstone, Navy/Crusade Ramilies; no rule yet for others.
 - Token: `~/.spawn/token`. Never print it, commit it or ask for it. A new container has none: ask the owner to press reconnect and run the `spawn login --reconnect ...` they give you.
 - Fan game: pushing its code to the public cpsdonnelly/test repo is fine.
 

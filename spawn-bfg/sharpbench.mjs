@@ -54,14 +54,8 @@ const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','
 const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
 const SCEN_LIST=process.env.SCENS==='all'?[...ALL_SCENS,...TRAIN_FAN_SCENS]:(process.env.SCENS||'fleet').split(' ')
 if(SCEN_LIST.some(soloDrill)) throw Error('Gunnery Practice is solo, not a training duel')
-// The archived Defensive Ring replay is evidence, not a training fixture.
-// Workers have no CLI args. Carry only the parent’s validated replay mode.
-const archive50036=process.env.SCENS==='fan50036' && process.env.GOLDEN==='1' &&
-  process.env.MATCHES==='gothic,incursion' && process.env.WORKERS==='1' && process.env.MODES==='std' &&
-  Object.keys(process.env).every(k=>['PATH','HOME','TZ','LANG','GOLDEN','SCENS','MATCHES','WORKERS','MODES'].includes(k)) &&
-  (isMainThread ? JSON.stringify(process.argv.slice(2))===JSON.stringify(['compare','sharp','heur','4','golden']) : workerData?.archive50036===true)
-const workerOptions=archive50036?{workerData:{archive50036:true}}:{}
-const blockedTrial=s=>heldTrial(s)&&!(archive50036&&s==='fan50036')
+const workerOptions={}
+const blockedTrial=heldTrial
 if(SCEN_LIST.some(blockedTrial)) throw Error('Print-only scenario excluded from training: '+SCEN_LIST.filter(heldTrial).join(' '))
 // one multiplier per weight per scenario (Fleet Battle included: no scenario is the default), weight#scen = x scales the
 // weight by e^x. Only products are ever observed (double a weight, halve its multipliers: the same games), so after

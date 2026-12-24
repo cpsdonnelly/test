@@ -1,5 +1,6 @@
 import {dataOut} from './cometCover.js'
 import {lachlonWinner,runnerOf} from './lachlon.js'
+import {marksFallen,markedOut} from './marked.js'
 import {inPlay,treasureTally} from './treasure.js'
 import {passed,holding921,tally,draftWin} from './draftTally.js'
 
@@ -43,6 +44,7 @@ export const goals={
  176:{stop:'daemons',win:'daemons',report:'daemons'},183:{win:'landing'},185:{atk:2},
  84:{stop:'battle',win:'fall',report:'fall'},96:{stop:'prize',win:'prize'},157:{stop:'lair',win:'lair',report:'lair'},
  87:{stop:'quest',win:'concubine',report:'concubine'},98:{stop:'haven',win:'haven',report:'haven'},109:{stop:'quest',win:'quest',crippled:'lost',report:'quest'},112:{stop:'quest',win:'quest',crippled:'won',report:'quest'},
+ 55:{stop:'targets',win:'targets',report:'targets'},65:{stop:'battle',win:'rout'},
  158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
@@ -132,6 +134,7 @@ export function sheetStop(r,g,atk,api){
  switch(rule?.stop){
   case 'quest':{const q=ships.find(s=>s.quest);return !!q&&(q.dead||q.off||!!q.escaped)||!present(1-(q?.team??atk))&&!reserves(1-(q?.team??atk)).length}
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
+  case 'targets':return marksFallen(ships)||!present(atk)
   case 'prize':return ships.some(s=>s.captured&&clear(s))||[0,1].some(t=>!present(t))
   case 'data':{const hub=g.relayPost;return dataOut(ships,atk)||!present(atk)||!!hub&&!alive(hub)&&hub.boardedBy!==atk}
   case 'bastion':return !present(atk)||ships.some(s=>s.bastion&&s.dead)
@@ -270,6 +273,8 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
    return questGrade(q,rule).won?q.team:1-q.team
   }
   case 'haven':return lachlonWinner(ships,atk,a.some(live))
+  case 'targets':return win(marksFallen(ships))
+  case 'rout':return a.some(live)!==d.some(live)?win(a.some(live)):diff===0?null:diff>0?0:1
   case 'fall':{const [x,y]=fallTally(ships,atk);return x===y?null:win(x>y)}
   case 'prize':return a.some(s=>s.captured&&clear(s))?atk:undefined
   case 'governor':return win(a.some(s=>s.slewGovernor))
@@ -348,6 +353,7 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
   case 'lair':return (d.some(s=>s.dead)?'Gork’s Pay destroyed':d.some(s=>s.disengaged)?'Gork’s Pay withdrew':'Leigh’s fleet driven off')+none
   case 'concubine':{const q=ships.find(s=>s.quest),out=concubineFree(q,d.some(alive));return q.name+(q.dead?' destroyed':out?' escaped':' neither escaped nor destroyed')+(q.dead||out?' · '+(!!q.stormed===!!q.dead?'major':'minor')+' victory':'')+none}
   case 'haven':{const q=runnerOf(ships);return points+q.name+(q.dead?' destroyed':q.savedAt!=null?' safe in dock':q.off?' left the table':' still at large')+none}
+  case 'targets':{const m=ships.filter(s=>s.marked);return 'Targets out of the battle '+m.filter(markedOut).length+'/'+m.length+none}
   case 'quest':return questReport(ships,rule)+none
   case 'raid':return api.raid(mine,theirs)
   case 'generators':return points+g.gen1150+'/3 generators'+none

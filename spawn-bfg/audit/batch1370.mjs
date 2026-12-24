@@ -6,7 +6,7 @@ const a=await loadGame(['newGame','G','raiders980','event976'])
 async function run(n,f){try{await f();console.log(n,'passed')}catch(e){console.error(n,e.stack.slice(0,310));process.exitCode=1}}
 const card=code=>fan678['fan'+code]
 await run(24,()=>{const c=card(90056);assert(c.sub.includes(c.fan.rule680));assert.equal(c.limits.atk,1250);assert.equal(c.limits.def,1250)})
-for(const k of [90011,90051,50011,50036])await run(k,()=>{const c=card(k);assert(c.sub.includes('Print only')&&c.sub.includes('generic trial'));assert.equal(c.limits.atk,c.limits.def)})
+for(const k of [90011,90051,50011])await run(k,()=>{const c=card(k);assert(c.sub.includes('Print only')&&c.sub.includes('generic trial'));assert.equal(c.limits.atk,c.limits.def)})
 const c=card(30016),r=c.fan
 await run('30 zones',()=>{assert(c.defMoves&&c.sub.includes('D10 table'));assert.deepEqual(zones678(r,true).map(z=>[z.x0,z.x1,z.z0,z.z1]),[[3,9,-6,-1.5],[3,9,1.5,6]])})
 for(const t of [0,1]){

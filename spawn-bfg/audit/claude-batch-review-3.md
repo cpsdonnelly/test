@@ -261,3 +261,14 @@ AI games: 18 finished across three builds of the AI, both sides winning. Totals:
 - **Savi's changes read:** Mimic Engine approach moves, first-turn torpedo protection, 8x table setup, the orbit switch in Actions, mobile trophy screens, Looted Cruisers in the Green Tide muster, the Wolfpack and ramming trophies. Checked the Mimic Engine and looted ships against XR's text. No rule faults found.
 - **Lessons:** text and numbers checked against XR for all 13. Lessons 1 to 4 and 6 to 8 were completed in a browser; 5 and 9 to 13 were opened but not finished.
 - **Fixed:** Cruiser Clash (lesson 10) said and played 10 turns; XR prints eight. The battle's buttons and dial stayed over the lesson list and early lessons after a full battle lesson. The Styx in lesson 13 was called "styx 1".
+
+## Review 24 · 24 December · Lessons, stations, Windows trainer, and three more missions
+
+- **Lessons 19 to 21** (squadrons, carriers against mines) and squadron break. Lesson 21 sends fighters at mines.
+- **Defence scenarios** stick to the rules as written (owner): the General Fleet Support list and each faction list's own exclusions (`audit/support-analogues.md`, `stations.js`). Nova cannon sweep attack craft and mines under the template. Transports use the faction's own hull where its list prints one.
+- **Trainers run on Windows** paths; no Windows machine was available, so that is tested only on Linux with spaces in the path.
+- **Defensive Ring (Refuelling Station)** (Battlefleet Gothic Invasion p.7): any one entry edge, garrison within 30cm, escorts and one cruiser per full 750 points, six attacking craft per 750 points. Reading: the craft limit is how many may be in flight at once.
+- **Assassination** (Warp Rift 10 p.35-39): named targets up to a third of the fleet, the attacker's Leadership test (re-deploy or start on Reload Ordnance), leftover points on orbital defences, no turn limit. Reading: the two printed tests are one.
+- **Rear Guard Action** (Warp Rift 28 p.27): the printed ship counts, one second torpedo salvo per Navy ship in the enemy's ordnance phase, full VP for ships that leave with under half their hits lost. The page prints no set-up or length; ours are standard. The printed counts override the Chaos list's one battleship per three cruisers.
+
+Rules epoch 222; only those last two groups' regression games changed. Totals: 121 released, 57 held, 33 with substitute ships.

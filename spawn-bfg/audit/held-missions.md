@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-63 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+60 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -14,18 +14,15 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 - **The Belis Corona Mini-Campaign** (10216, BFG Magazine 16). Chapters selectable. Left: roster cap, starting refits, Marine refits and the Dark Eldar betrayal.
 - **The Elaysion Crusade (campaign frame)** (10211, BFG Magazine 18). Chapters selectable. Left: carried losses, appeals, refits, reinforcements. Two of its three battles are on the substitute-ship list, so it waits for those.
 
-## 2. Small builds: one or two missing rules · 19
+## 2. Small builds: one or two missing rules · 16
 
 - **Ahriman's Arrival** (10231, BFG Magazine 6). Ahriman's character rules (re-roll, Blessing of Tzeentch, Ward of Chaos, may return) and the two subplots.
 - **The Siege** (80201, BFG Magazine 9). Primary Defence as the only goal, reinforcement groups on random edges 60 cm from the enemy.
-- **Assassination** (90153, Warp Rift 10). Attackers' Leadership test at the start and named targets. The re-enactment's special torpedoes are optional.
-- **Defensive Ring** (50036, Battlefleet Gothic Invasion, printed page 7 (PDF page 9)). Refuelling station worth 300 or 150 points, any one entry edge, launch limits.
 - **Port Maw** (80121, Battlefleet Gothic Invasion, printed pages 8-9 (PDF pages 10-11)). Defenders start docked at four times the attacker's points, leave dock, and the port fires.
 - **Star Fort Assault** (50002, Tactica Voidis, printed page 83 (PDF page 84), Scenario Fifty). Two star forts in paired corners, scored by quadrant (200 destroyed, 100 crippled).
 - **Pirate Hulks (Scenario 2, untitled in the text)** (90157, Warp Rift 28). Two hulks (8 hits, 5+ armour) as the goal, and elite fighter squadrons.
 - **Pirate Hulks (Tactica Voidis version, untitled in Tactica)** (90161, Tactica Voidis, printed page 259 (PDF page 260), Scenario One Hundred and Sixty-Four). Same hulks and elite fighters, eight turns, plus optional boarding of the hulk.
 - **Raid Second Scenario: Ork raiders vs Imperial orbital installation** (50111, Warp Rift 28). Station behind the planet as the target, and three Imperial groups that jump away after two All Ahead Full moves.
-- **Death and Glory 2: Rear Guard Action** (80026, Warp Rift 28). One extra torpedo attack per Imperial ship. Win by driving every enemy ship off the table.
 - **Space Wolf Scenario I: Wolf Hunt** (70121, Warp Rift 13). Hidden traitor between two sister ships, signal on turn 3, capture to win.
 - **Scenario Two: Evacuation of Sy'Lklell** (60005, BFG Magazine 19). Planetary Assault with merchants waking on a D6 roll, 150 points each when they get away, Admiral Jallaque.
 

@@ -20,6 +20,8 @@ export const fleetLimits={
  fan40201:{a:750,d:750,atk:{share:{esc:.5}},def:{}},
  fan80511:{a:500,d:500,atk:{},def:{}},
  fan80521:{a:500,d:1000,atk:{},def:{}},
+ fan80026:{a:1300,d:1300,atk:{fac:['chaos'],exact:{cr:2,bb:1,esc:5},decks:1,start:[['despoiler'],['murder'],['murder'],['iconoclast','iconoclast','iconoclast','iconoclast','iconoclast']]},
+  def:{fac:['imperial'],exact:{lc:3,cr:2,esc:6},decks:1,start:[['dauntless'],['dauntless'],['dauntless'],['lunar'],['dictator'],['sword','sword','sword'],['cobra','cobra','cobra']]}},
  fan40206:{a:1000,d:1000,atk:{},def:{fac:['imperial','marines','mechanicus','rogue']}},
  fan80526:{a:1000,d:1000,atk:{},def:{}},
  fan60501:{a:1000,d:1500,atk:{fac:['chaos']},def:{fac:['imperial']}},
@@ -63,6 +65,10 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
  const ships=b.units.flatMap(u=>u.ships.map(c=>({u,c,kind:kindOf(c)})))
  const wrong=rule.kinds&&ships.find(s=>!rule.kinds.includes(s.kind))
  if(wrong)return 'Printed limit · '+rule.kinds.map(k=>plural[k]).join(', ')+' only'
+ if(rule.exact){
+  const odd=ships.find(s=>!rule.exact[s.kind]),off=Object.entries(rule.exact).find(([k,n])=>ships.filter(s=>s.kind===k).length!==n)
+  if(odd||off)return 'Printed force · '+Object.entries(rule.exact).map(([k,n])=>n+' '+(n===1?plural[k].replace(/s$/,''):plural[k])).join(', ')
+ }
  for(const [kind,n] of Object.entries(rule.most||{}))
   if(ships.filter(s=>s.kind===kind).length>n)return 'Printed limit · '+(n?'at most '+n+' ':'no ')+plural[kind]
  if(rule.only&&ships.some(s=>!rule.only.includes(s.c)))return 'Printed fleet · Explorers, Merchants and Orcas only'

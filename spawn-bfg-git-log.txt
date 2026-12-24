@@ -1,3 +1,5 @@
+0276fbaa 2026-12-24 Claude Test the Assassination re-deploy prompt
+41810b3a 2026-12-24 Claude Defensive Ring (Refuelling Station), Assassination and Rear Guard Action, released solo; rules epoch 222
 1cfdf284 2026-12-24 Claude Trainers run on Windows; every faction brings its own transports
 668604e1 2026-12-24 Claude Tau, Tyranids and Necrons field only their own orbital defences; nova cannon removes craft and mines
 d633d7aa 2026-12-24 Claude Lesson 21: name the real buttons and say to press KEEP
