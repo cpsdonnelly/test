@@ -66,9 +66,10 @@ function mend(file) {
   }
   writeFileSync(file, kept)
 }
-// Half the computer's cores, and 600 MB for each game after 4 GB for everything else. --workers N changes it.
+// Three games at once, always leaving one core free, and 600 MB for each game after 4 GB for everything else.
+// --workers N changes it.
 const asked = Math.floor(+(opt('workers') || 0))
-const workers = String(asked > 0 ? asked : Math.max(1, Math.min(Math.floor(cpus().length / 2), Math.floor((totalmem() - 4e9) / 6e8))))
+const workers = String(asked > 0 ? asked : Math.max(1, Math.min(3, cpus().length - 1, Math.floor((totalmem() - 4e9) / 6e8))))
 const base = { NO_CHECKS: '1', VARIED: '1', WINW: '3', WORKERS: workers }
 
 function run(what, cmd, env = {}, cwd = game, optional = false) {
