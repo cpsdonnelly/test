@@ -283,3 +283,7 @@ No regression game changed, so the rules epoch stays 222. Totals: 123 released, 
 ## Review 26 · 24 December · Star Fort Assault
 
 Tactica Voidis p.83. One Ramilies, two owners: two half-forts share the same four quadrants (`splitFort.js`, `heldFaces` on the ship, `audit/splitFort.mjs`), so critical damage that spreads reaches all four. A side can hit a quadrant only when it faces it and the enemy owns it. Bays empty, lances 45cm, nearest target only, Basilica to the side with more hits (level: nobody), Lock On for its controller alone. 200 a destroyed enemy quadrant, 100 a crippled one. Our readings: the 60cm mark is the zone's length; no fort boarding or teleport attacks; the fort does not count as part of a fleet. AI games split four to two. Epoch stays 222. Totals: 124 released, 54 held, 33 with substitute ships.
+
+## Review 27 · Wolf Hunt released (24 Dec)
+
+Built from Warp Rift 13 p.36-37 in `wolfHunt.js`. Readings, all where the page is silent: capture is a won boarding action from turn three; losing the traitor to gunfire hands the battle to the Navy; no result after eight turns is a draw; the 185 point limit is Imperial only; the convoy starts in its entry strip. "The Space Wolves must avoid destroying the Imperial ships" has no printed penalty, so only the traitor's loss has one here.

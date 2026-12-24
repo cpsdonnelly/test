@@ -8,7 +8,7 @@ import {edgeStrip,landingLayout,roomOnEdge} from './landing23.js'
 import {reserveCard} from './reserveCard.js'
 import {missionAux,track22,commandPoint22,reportAux} from './auxiliary22.js'
 import {deploymentBudget22} from "./agreedPoints.js"
-import {fleetLimits,parents,sideLimits,limitHome,limitIssue,leigh} from "./fleetLimits.js"
+import {fleetLimits,parents,sideLimits,limitHome,limitIssue,pairSeat,leigh} from "./fleetLimits.js"
 import {fleetLabel} from './fleetLabels.js'
 import {plates,plateFor,plateGrade} from './atlasWar.js'
 import {slot,registerRows,commission,linked,infested,settleBook,worldProfile,defenceRoll} from './warRecord.js'
@@ -62,6 +62,7 @@ import {goalProgress} from './goalProgress.js'
 import {markable,markRoom,routPaid,routFree,strainedCritical} from './marked.js'
 import {shareQuadrants,holdsBasilica,quadrantScore,cornerPair} from './splitFort.js'
 import {berths,portGap,portRadius,portReach,castOff,thrusterStep} from './portMaw.js'
+import {catchable,convoySquadrons,sisterShips,sparesSuspect,wolfConvoys,wolfRules} from './wolfHunt.js'
 import {siegeForts,isStarFort,siegeGroups,firstRelief,siegePoints,siegeClear,openSlots} from './siege.js'
 import {lachlonField,lachlonFlags,lachlonStation,runnerOf,stationOf} from './lachlon.js'
 import {makeGoalFire} from './goalFire.js'
@@ -1345,6 +1346,7 @@ function zonesOf(team, u, std) {
  }
  if(scenarioRules(G).rolledThird&&team===DEF()&&G.blockCol?.has(u))return [zones678(SC().fan,false)[G.blockCol.get(u)]]
  if(missionPlan().pincer)return pincerZones(team,u)
+ if(missionPlan().wolfHunt&&team===ATK()&&G.blockCol?.has(u))return [zones678(SC().fan,true)[G.blockCol.get(u)]]
  if(missionPlan().alertGuard&&team===DEF()&&u?.ships.some(s=>s.standby136))return orbitBerth()
  if(G.comet&&team===ATK())return cometZone()
  if(!(G.reinf&&(scenarioRules(G).flagshipTrap||scenarioRules(G).stationTrap))&&fan678[G.scen]&&!missionPlan().formation)return zones678(SC().fan,zone754()&&G.top745!=null?team===G.top745:team===ATK(),G.entry685);
@@ -3046,7 +3048,7 @@ function keepHub(team,t,room=0){
  return !!hub&&alive(hub)&&hub.boardedBy!==team&&(t===hub||Math.hypot(t.x-hub.x,t.z-hub.z)<room)
 }
 function spareCargo(m,t){
- return sparesTreasure(t,m.team===ATK())||keepHub(m.team,t)||preservePrize(m,t)||protectCargo(missionPlan(),m,t,ATK())
+ return sparesTreasure(t,m.team===ATK())||m.team===ATK()&&sparesSuspect(t,G.turn,crippled(t))||keepHub(m.team,t)||preservePrize(m,t)||protectCargo(missionPlan(),m,t,ATK())
 }
 function preservePrize(m,t){
  return missionPlan().board==='prizes'&&reservePrize(G.ships,ATK(),m,t,{alive,mindOf,distCm})
@@ -4669,7 +4671,7 @@ function patrolStarter(team,list){
   b.rank=Math.max(0,commandMenu(b).findIndex(q=>q.ld===lead.ld&&(!lead.named||q.title===lead.title)))
   if(lead.mark&&b.adm)b.units=b.units.map((u,i)=>({...u,up:[...(u.up||[]).filter(k=>k!==lead.mark),...(i===b.adm.u?[lead.mark]:[])]}))
  }
- function consider(){for(const cmd of [false,true]){b.cmd=cmd;b.adm=null;if(cmd)fixAdm(b);seatLead();const n=buildPts(b);if(n<=cap&&n>pts&&!buildWhy(b)){best=JSON.parse(JSON.stringify(b));pts=n}}}
+ function consider(){for(const cmd of [false,true]){b.cmd=cmd;b.adm=null;if(cmd)fixAdm(b);if(cmd&&printedSide(team)?.pair)b.adm=pairSeat(b.units,kindOf)??b.adm;seatLead();const n=buildPts(b);if(n<=cap&&n>pts&&!buildWhy(b)){best=JSON.parse(JSON.stringify(b));pts=n}}}
  if(scenarioRules(G).fleeing?.(team,DEF())&&list==='harvest'){b.units=[{ships:['shroud']},{ships:['scythe']}];consider()}
  if(team===DEF()){
   const units=scenarioRules(G).defencePatrol?.(list)
@@ -5711,6 +5713,7 @@ async function facTurn(team) {
  if(plan.targets)for(const s of G.ships)if(s.team===team&&s.openReload){s.openReload=false;s.order='reload'}
  if(scenarioRules(G).secondSalvo)for(const s of G.ships)if(s.team===team)s.torpHot=false
  if(plan.portMaw)await castOffs(team)
+ if(plan.wolfHunt)traitorSignal()
  if(plan.treasure)for(const s of G.ships)if(s.inert&&s.team===team)s.moved=s.stationary50=true
  if(G.comet&&team===DEF()&&!FORK)await cometPatrol()
  if(G.relayPost?.team===team)relayLock()
@@ -6586,6 +6589,22 @@ async function holdWings(){
  const top=a>b?0:1,corner=isAI(top)?Math.floor(Math.random()*4):(await menu385('Deployment '+a+' : '+b+' · choose a corner',['A · top left','B · top right','C · bottom left','D · bottom right']))??0
  G.wingCorner=top?opposite(corner):corner;G.wingFirst=top
 }
+/* Sister cruisers, their convoy, the belt before the jump point, and a D6 for each pack's strip. */
+async function layWolfHunt(){
+ const d=DEF(),fleet=G.ships.filter(s=>s.team===d),pair=sisterShips(fleet,G.cmd[d]?.ship)
+ const mix=wolfConvoys[isAI(d)?Math.floor(Math.random()*wolfConvoys.length):(await menu385('Convoy · 500 pts',wolfConvoys.map(c=>c[0])))??0][1]
+ convoySquadrons(mix).forEach((ships,i)=>musterUnit(G.fleets[d],d,{name:'Convoy '+(i+1),ships:ships.map((cls,j)=>[cls,CLASSES[cls].title+' '+(i+1)+(j?'·'+(j+1):'')])}))
+ if(pair){for(const s of pair){s.sister=true;s.quest=-1}pair[Math.floor(Math.random()*2)].turncoat=true;say('Sister ships · '+pair.map(s=>s.name).join(' and '),'One of them is the traitor · signal on turn three')}
+ const half=d6()*.25;addPiece({...makePiece('rocks'),a:half,b:1.5,rot:0},4.5-HW+half,0,true)
+ G.blockCol=new Map(G.units.filter(u=>u.team===ATK()).map(u=>[u,d6()<=3?0:1]))
+}
+function traitorSignal(){
+ if(G.turn!==wolfRules.signal||G.signalled||FORK)return
+ G.signalled=true;const t=G.ships.find(s=>s.turncoat);if(!t)return
+ for(const s of G.ships)if(s.sister&&s!==t)s.quest=null
+ if(alive(t))float(t,'SIGNAL','#ff7a5a')
+ say(t.name+' is the traitor','Space Wolves · win a boarding action against it to capture it')
+}
 /* The ship that must cross, and the edge it must reach. */
 function markQuest(quest){
  if(!quest)return
@@ -7099,6 +7118,7 @@ async function beaconSetup(){
  if(plan.siege)return laySiege()
  if(plan.portMaw)return layPort()
  if(plan.splitFort)return laySplitFort()
+ if(plan.wolfHunt)return layWolfHunt()
  if(plan.treasure)return layTreasure(plan)
  if(plan.battlegroups)return holdBattlegroups()
  if(plan.late||plan.tiles||plan.hideout){G.beacons=[];return plan.late?holdLate(plan):plan.tiles?holdTiles():hideRaider()}
@@ -7399,12 +7419,12 @@ async function markWing23(c,edge,limit=null){
 }
 async function land23(u,Z,reason='',ships=u.ships,wing=null){
  const game=G,phase=G.phase,dep=G.dep,busy=G.busy,sel=G.sel,table=tbl,view23=[cam.x,cam.z,cam.d]
- const occupied=G.ships.filter(s=>s.unit!==u&&onTable(s)&&!s.low),rocks=terr().filter(t=>isPlanet(t)||isRocks(t)||t.kind==='rift')
+ const occupied=G.ships.filter(s=>s.unit!==u&&onTable(s)&&!!s.low===!!Z.lowTable),rocks=(Z.lowTable?[]:terr()).filter(t=>isPlanet(t)||isRocks(t)||t.kind==='rift')
  const blocked=(s,x,z)=>Z.exclude23?.(x,z)||occupied.some(q=>Math.hypot(q.x-x,q.z-z)<q.base+s.base+.01)||rocks.some(t=>isPlanet(t)?Math.hypot(t.x-x,t.z-z)<t.r+s.base:inT(t,x,z,s.base))
  if(!ships.length||!roomOnEdge(ships,Z,blocked)){say(u.name+' · edge blocked','No clear entry');return false}
  const hint=wing?reason:(reason?reason+' · ':'')+'Tap orange to place '+u.name
- const D=G.dep={step:'place',turn:0,pick:u,opening:[u],zones:Z.sections23||[Z],fullZone23:Z,angleStep:0,hint,wing,landing:p=>landingLayout(ships,Z,p,blocked)}
- G.phase='deploy';G.busy=false;G.sel=-1;setTbl('main');cam.x=cam.z=0;cam.d=1
+ const D=G.dep={step:'place',turn:0,pick:u,opening:[u],zones:Z.sections23||[Z],fullZone23:Z,angleStep:Z.lowTable?15:0,hint,wing,landing:p=>landingLayout(ships,Z,p,blocked)}
+ G.phase='deploy';G.busy=false;G.sel=-1;setTbl(Z.lowTable?'low':'main');cam.x=cam.z=0;cam.d=1
  const arrows=[]
  if(!globalThis.bfgBench)for(const Z of D.zones){
   const [dx,dz]=fwd(Z.yaw),[rx,rz]=right(Z.yaw),side=Math.abs(dx)>.5
@@ -7428,6 +7448,8 @@ async function land23(u,Z,reason='',ships=u.ships,wing=null){
  if(!u.placed){u.placed=old;return false}
  u.reserve=false;play('warp',.5);return true
 }
+/* Remastered p.116: "place the ship on the low orbit table, touching the edge furthest from the planet". Where along it, and the heading, are the player's. */
+const lowEntry=()=>({x0:LO.x0,x1:LO.x0+1,z0:-HD,z1:HD,yaw:Y_RIGHT,div:0,touch23:true,lowTable:true})
 async function edgeReserve23(u){return land23(u,zonesOf(u.team,u)[0])}
 function deployBearingStep(u){
  if(G.dep?.opening)return G.dep.sharedYaw!=null?0:G.dep.angleStep
@@ -8284,7 +8306,7 @@ async function deployPhase() {
     }
     else if(G.hidden733?.some(c=>c.team===G.dep.turn&&!c.tag)){G.dep.pick=null;await place733(G.dep.turn)}
 
-    G.dep.turn = plan.targets?(waiting().some(u=>u.team===DEF()&&!u.marked)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.lateField?(waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.pincer?(waiting().some(u=>u.jaw==='B')?ATK():waiting().some(u=>u.team===DEF())?DEF():ATK()):(plan.initiative==='rating')?(waiting().some(q=>q.team===first)?first:1-first):G.strike75?(waiting().some(q=>q.team===ATK())?ATK():DEF()):SC().defFirst ? (G.units.some((u) => u.team === DEF() && !u.placed && !u.reserve) ? DEF() : ATK()) : 1 - G.dep.turn;
+    G.dep.turn = plan.targets?(waiting().some(u=>u.team===DEF()&&!u.marked)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.lateField||plan.wolfHunt?(waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.pincer?(waiting().some(u=>u.jaw==='B')?ATK():waiting().some(u=>u.team===DEF())?DEF():ATK()):(plan.initiative==='rating')?(waiting().some(q=>q.team===first)?first:1-first):G.strike75?(waiting().some(q=>q.team===ATK())?ATK():DEF()):SC().defFirst ? (G.units.some((u) => u.team === DEF() && !u.placed && !u.reserve) ? DEF() : ATK()) : 1 - G.dep.turn;
   }
   if(plan.targets)await steadyNerves()
   if(plan.manifest==='gauntlet')await bringInConvoy()
@@ -9914,6 +9936,7 @@ async function boardFight(a, d, group=[a]) {if(d.sat778||a.sat778)return;
   if(A>D&&d.prize1075){retake1098(d,group);say('Prototype retaken','Exit opposite the belt');return}
   if(A>D){d.boardedBy=a.team;if(G.comet&&d===G.relayPost){shareData();say('Command centre taken','The data is sent to every ship · get one out')}}
   if(d.treasure&&A>D){takeTreasure(a,d);return}
+  if(A>D&&a.team===ATK()&&catchable(d,G.turn)){d.seized=true;say(d.name+' captured','The Space Wolves have their proof');return}
   if(A>D&&a.crowe908&&d.metis908){d.captured908=true;say('Metis captured','Crowe wins the boarding action');return}
   if(isCorona())board1053(A>D?a:d,A>D?d:a);if(A>D)prize965(a,d);if(A>D&&hunt774())pass774(d,a);
   if(A>D&&isPrizeTarget(a,d)){d.won714=true;float(d,'BOARDING WON','#8fffc4');say('Empire boarding won',boardingReport().text);await sleep(.8)}
@@ -13805,7 +13828,8 @@ function theft785(s,t){let win=0;for(const [margin,p] of sharpBoardOdds(s,t))if(
  return 2*loot785(t)*win}
 /* The Navy wins the sheet by winning one boarding action, so even odds are worth taking. */
 const boardToWin=s=>['boarded','data'].includes(SC()?.fan?.goal?.win)&&s.team===ATK()&&canBoard(s).filter(t=>(!G.comet||t===G.relayPost&&boardStrength([s],t)>=2*boardStrength([t],s))&&boardStrength([s],t)>=boardStrength([t],s)).sort((x,y)=>boardStrength([x],s)-boardStrength([y],s))[0]
-function prizeBoard785(s){{const t=boardToWin(s);if(t)return t}if(isPrototype()&&mindOf(s.team)==='sharp'&&G.prize1075?.team!==s.team)return canBoard(s).find(t=>t.prize1075)||null;if(s.sol971)return canBoard(s).find(t=>t.hive971)||null;if(s.crowe908)return canBoard(s).find(t=>t.metis908)||null;if(!hunt774()||mindOf(s.team)!=='sharp')return null
+const boardTraitor=s=>s.team===ATK()&&canBoard(s).find(t=>catchable(t,G.turn)&&boardStrength([s],t)>=boardStrength([t],s))
+function prizeBoard785(s){{const t=boardToWin(s)||boardTraitor(s);if(t)return t}if(isPrototype()&&mindOf(s.team)==='sharp'&&G.prize1075?.team!==s.team)return canBoard(s).find(t=>t.prize1075)||null;if(s.sol971)return canBoard(s).find(t=>t.hive971)||null;if(s.crowe908)return canBoard(s).find(t=>t.metis908)||null;if(!hunt774()||mindOf(s.team)!=='sharp')return null
  return canBoard(s).filter(t=>!t.hulk&&cargo774(t)).sort((a,b)=>theft785(s,b)-theft785(s,a)).find(t=>sharpBoard(s,t))}
 /* The position evaluator must follow G through search forks, new battles and restores. */
 let currentEvaluation
@@ -14505,7 +14529,7 @@ async function aiTurn(team,pass,resume,one=false) {
   for (const m of G.ships.filter((q) => q.team === team && eligible(q.unit)&&alive(q) && readyBoard1120(q))) {
     if(pass&&(!one||G.mode))continue;
     const t = prizeBoard785(m)??(missionPlan().board==='prizes'?canBoard(m).filter(q=>isPrizeTarget(m,q)).sort((a,b)=>Number(a.escort)-Number(b.escort))[0]:null)??searches?.get(m)??canBoard(m).find(q=>q.treasure&&!G.ships.some(k=>k.board===q))??canBoard(m).find(q=>isSearchTarget(m,q)&&!G.ships.some(k=>k.board===q))??canBoard(m).find(q=>isSearchTarget(m,q))??(mindOf(team)==='sharp'?canBoard(m).filter(q=>!q.hulk).sort((a,b)=>sharpPortV(b)-sharpPortV(a))[0]:canBoard(m).sort((a, b) => a.hp - b.hp)[0]);
-    if (t && !(isVisions()&&!G.holder877&&t===G.trader877) && (m.sol971?t.hive971:m.crowe908?croweBoard908(m,t):isPrizeTarget(m,t)||isSearchTarget(m,t)||boardToWin(m)===t||t.treasure|| (mindOf(team)==='sharp'?sharpBoard(m,t):boardStrength([m],t) >= t.hp + t.turrets)) && !m.weapons.some((w) => w.fired)) { if(one&&!await confirm820(m,'Board',t))return true;G.sel = G.ships.indexOf(m); declareBoard(m, t); await sleep(.6);if(one)return true; }
+    if (t && !(isVisions()&&!G.holder877&&t===G.trader877) && (m.sol971?t.hive971:m.crowe908?croweBoard908(m,t):isPrizeTarget(m,t)||isSearchTarget(m,t)||boardToWin(m)===t||catchable(t,G.turn)||t.treasure|| (mindOf(team)==='sharp'?sharpBoard(m,t):boardStrength([m],t) >= t.hp + t.turrets)) && !m.weapons.some((w) => w.fired)) { if(one&&!await confirm820(m,'Board',t))return true;G.sel = G.ships.indexOf(m); declareBoard(m, t); await sleep(.6);if(one)return true; }
   }
   for (const u of (mindOf(team)==='sharp'?[...G.units].sort((a,b)=>sharpLanceShare(a)-sharpLanceShare(b)):G.units)) if (u.team === team&&eligible(u)) {if(u.ships.some(s=>alive(s)&&safe1071(s)))continue;forkSeed('s'+team+'/'+G.units.indexOf(u));if(u.ships[0].drone721){const m=u.ships[0],t=nearest721(m);if(alive(m)&&t&&m.weapons.some(w=>bears(m,w,t)))await fire(m,t);if(over())return;continue}
     if(!globalThis.bfgBench&&Date.now()-sliceStart>=7){await planningFrame();sliceStart=Date.now()}
@@ -15591,7 +15615,8 @@ function click(p,confirmBomber23=false) {
   if (!p || G.prompt) return;
   if(G.dep?.landing&&G.phase==='deploy'){
    const D=G.dep,L=D.landing(p)
-   if(L.ok)deployAt(D,L)
+   if(L.ok&&D.angleStep&&D.wait){D.bearing={unit:D.pick,base:L,degrees:D.bearing?.degrees??0,step:D.angleStep};play('click',.55)}
+   else if(L.ok)deployAt(D,L)
    else {D.hint= D.fullZone23?.exclude23?'Keep 45 cm clear of enemies':'Tap a clear spot on the orange edge';play('click',.4)}
    return
   }
@@ -16321,13 +16346,16 @@ function rotateHull23(d,dt){
  if(gap&&d.gap)d.zoom*=gap/d.gap
  if(!gap&&pointer.down&&d.last){d.model.rotation.y+=(pointer.x-d.last.x)*.012;d.model.rotation.z-=(pointer.y-d.last.y)*.012}
  d.last=pointer.down&&!gap?{x:pointer.x,y:pointer.y}:null;d.gap=gap
- d.zoom=clamp(d.zoom*Math.exp(-pointer.wheel*.001),.45,4)
+ const held23=k=>!deckBlock1046&&K?.[k]?.held?Math.min(.06,dt):0
+ d.model.rotation.y+=2*(held23('pr')-held23('pl'))
+ d.model.rotation.z+=2*(held23('tiltU')-held23('tiltD'))
+ d.zoom=clamp(d.zoom*Math.exp(-pointer.wheel*.001+1.5*(held23('zin')-held23('zout'))),.45,4)
  const [up,reset,down]=d.panKeys,span=Math.max(...d.size)
  const distance=span*2.1/Math.min(1,canvas.width/canvas.height,Math.max(.34,1-140/canvas.height))
  const rise=(b,k)=>b.press.pressed?0.068:b.press.held||K?.[k]?.held?Math.min(.06,dt)*.48:0
  if(d.panKeys.some(b=>b.press.pressed))play('click',.45)
  d.lift=clamp(d.lift+(rise(up,'pf')-rise(down,'pb'))*distance/d.zoom,-span,span)
- if(reset.press.pressed){d.lift=0;d.zoom=1;d.model.rotation.y=-1.92;d.model.rotation.z=.62}
+ if(globalThis.deckPress1046(reset)||KP('undo')){d.lift=0;d.zoom=1;d.model.rotation.y=-1.92;d.model.rotation.z=.62}
  view.camera=.62;view.rotation.x=view.rotation.y=0;view.at.x=0;view.at.y=40+d.lift;view.at.z=distance/d.zoom
 }
 function offerHull23(B,cls,total=buildPts(B)){
@@ -18774,6 +18802,7 @@ async function lowPhase(team) {
       const z = clamp((isCorona()?s.x-P.x:s.z - P.z) / (P.r + P.well) * HD * .9, -HD + .3, HD - .3), from = [s.x, 2, s.z];
       s.low = true;if(SC()?.fan?.goal?.report==='orbit')s.enter37=true; s.loT = key; s.z = z; s.x = lowSpot(s, z); const objective=isAI(team)&&orbitalObjective(s);s.yaw = objective?faceTo(s,objective):Y_RIGHT; s.arrive = { t0: clock, dur: 1.2, from };
     }
+    if(!isAI(team)&&!FORK&&!globalThis.bfgBench)await land23(u,lowEntry(),'Low orbit · anywhere along the far edge',ms)
     setTbl("low"); play("engine", .6, .6); say(`${u.name} drops into low orbit`, "the planet's pull takes hold"); await sleep(1.4);
   }
   if (tbl === "low") { await sleep(.6); setTbl("main"); }

@@ -1,3 +1,8 @@
+efd9441d 2026-12-24 Claude Wolf Hunt: the Space Wolves place their whole fleet first
+645e0e0c 2026-12-24 Claude Wolf Hunt, released solo; choose where and which way a ship enters low orbit
+e10459b1 2026-12-24 platform edited architecture
+2d831eab 2026-12-24 savi Ship inspection now also takes desktop keys for rotate, zoom and reset
+fdf98658 2026-12-24 savi Kept the Fighting in Low Orbit link in Battlefleet’s progress log
 cedd757f 2026-12-24 Claude Take out the board buffer tick: it changed nothing; the test pictures lag, the zones are sent correctly
 ee9418ce 2026-12-24 Claude Keep the sun, clouds and deployment zones drawn on a still table
 3f8be801 2026-12-24 Claude Star fort halves show 24 hits each

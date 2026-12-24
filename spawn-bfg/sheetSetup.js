@@ -166,6 +166,7 @@ export const setupByCode={
  '90402':{hours:2.5,phenomena:'scatter',clearCentre:.3},
  '70506':{...scan,printed:'antioc'},
  '70511':{chapterPilot:true,preferEscape:true,standard:true,fleet:'comet',terrain:'comet'},
+ '70121':{wolfHunt:true,phenomena:'scatter',page:{first:'d',deploy:'a',map:['a 0 0 180 45 A','a 0 75 180 45 B','b 165 45 15 30 Convoy'],rule680:'Navy first · a hidden traitor signals on turn three · capture it by boarding · eight turns'}},
  '80002':{holdUntil:withdrawalLimit,custom:true,choice:'colony',override:'diasporex'},
  '80111':{standard:true,custom:true,fleet:'crown',roster:'crown',heat:'belt',phenomena:'scatter'},
  '80506':{holdAutoDefence:true,standard:true,custom:true,fleet:'intercept',opening:'intercept',zone:5,phenomena:'scatter',names:['NAVY','CHAOS']},

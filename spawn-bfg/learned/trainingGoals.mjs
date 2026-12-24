@@ -10,7 +10,7 @@ fan30026 fan30501 fan30103 fan30104 fan30201 fan30202 fan40002 fan40003 fan40005
 fan40201 fan40202 fan40206 fan50051 fan50116 fan50506 fan60002 fan60003 fan60011 fan60016 fan60202 fan60203 fan60211 fan60216
 fan60501 fan60502 fan60503 fan70011 fan70016 fan70103 fan70126 fan70501 fan70506 fan80106 fan80111 fan80506 fan80511
 fan80521 fan80526 fan90004 fan90026 fan90036 fan90041 fan90046 fan90051 fan90056 fan90061 fan90101 fan90104
-fan90105 fan90113 fan90121 fan90125 fan90141 fan90145 fan80201 fan90153 fan90181 fan90185 fan90401`.split(/\s+/))
+fan90105 fan90113 fan90121 fan90125 fan90141 fan90145 fan70121 fan80201 fan90153 fan90181 fan90185 fan90401`.split(/\s+/))
 /* The weights the live Hard AI flies: the tuned set saved in game.js. Anything it lacks keeps the default. */
 export function liveHard(){
  const text=readFileSync(new URL('../game.js',import.meta.url),'utf8').match(/const checkpoint193=JSON\.parse\((".*?[^\\]")\)/)?.[1]

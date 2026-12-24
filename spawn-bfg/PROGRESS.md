@@ -700,3 +700,7 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 24 Dec · v6480 confirmed live. Three reviewed solo missions (118 total), battleship pivot, Academy fixes, ramming trophy and result highlights. Quick checks, solo catalogue and opening Academy list passed. Sharp training separate, not adopted.
 
 24 Dec · v6490 confirmed live at 13:14 UTC. Claude’s nine changes: five guided Naval Academy lessons, phone coaching, drill corrections, Auto Fire at Will and free gravity turn before All Ahead Full. Automated Academy coach, orders, practice, shields and auto-fire checks passed (6/6 guns fired, torpedoes held, orbit prompt checked); not a manual playthrough of all lessons. Sharp remains separate.
+
+24 Dec · Saved creator’s reference: [Fighting in Low Orbit](https://battlefleet-game.org/the-battlefield/#fighting-in-low-orbit). Reference only, no rules change.
+
+24 Dec · Desktop inspection: A/D rotate, tilt keys tilt, Q/E zoom, Z resets via Undo. Mouse retained.

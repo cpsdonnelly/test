@@ -10,6 +10,8 @@ const leigh={title:'Captain Leigh',ld:9,rerolls:1}
 const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
 const lineShips=['cr','hc','bc','bb']
 export const fleetLimits={
+ /* 500 more points of transports are free of this limit; each Imperial ship costs 185 at most. */
+ fan70121:{a:1250,d:750,atk:{fac:['marines']},def:{fac:['imperial'],dearest:185,pair:true,cmd:true,start:[['lunar'],['lunar']]}},
  fan90406:{a:1500,d:1500,atk:{fac:['tau'],only:['explorer4','hero4','orca4'],capitals:7,min:{explorer4:1},start:[['explorer4'],['hero4']]},
   def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2,sword:2},start:[['smstrike'],['smstrike'],['lunar'],['sword','sword','sword']]}},
  /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
@@ -59,6 +61,11 @@ export function limitHome(rule,team,list,facOf){
  if(rule.lists)return rule.lists.includes(list)?list:rule.lists[0]
  return list&&(!rule.fac||rule.fac.includes(facOf(list)))?list:home[rule.fac?.[0]]??list??(team?'incursion':'gothic')
 }
+/* A berth for the commander in one of two sister cruisers. */
+export function pairSeat(units,kindOf){
+ const all=units.flatMap((q,u)=>q.ships.map((c,s)=>({c,u,s}))),lead=all.find(q=>kindOf(q.c)==='cr'&&all.some(o=>o!==q&&o.c===q.c))
+ return lead?{u:lead.u,s:lead.s}:null
+}
 export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
  if(!rule)return ''
  if(rule.fac&&!rule.fac.includes(facOf(b.list||(b.team?'incursion':'gothic'))))return 'Printed fleet · '+rule.fac.join(' or ')
@@ -85,6 +92,11 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks}){
  if(rule.ban&&ships.some(s=>rule.ban.includes(s.c)))return 'Printed fleet · no Nicassar vessels'
  if(rule.cmd&&!b.cmd)return 'Printed force · include the fleet commander'
  if(rule.cmd===false&&b.cmd)return 'Printed limit · no fleet commander'
+ if(rule.dearest&&ships.some(s=>price(b,s.u,s.c)>rule.dearest))return 'Printed limit · no ship over '+rule.dearest+' points'
+ if(rule.pair){
+  const flag=b.adm&&b.units[b.adm.u]?.ships[b.adm.s]
+  if(!flag||kindOf(flag)!=='cr'||ships.filter(s=>s.c===flag).length<2)return 'Printed force · two cruisers of one class, the commander in one of them'
+ }
  if(rule.lead){
   const seat=b.cmd&&b.units[b.adm?.u],lead=b.cmd&&rank(b)
   if(!lead||lead.ld!==rule.lead.ld||rule.lead.mark&&!seat?.up?.includes(rule.lead.mark))
