@@ -18,7 +18,8 @@ function presets(k){
   if(code==='90165')return [1000,1250,750]
   if(code==='10131')return [1000,1250,1500,500,750]
   if(code==='70141')return [1000,1250,1500,1750,2000,750]
-  if(code==='80121')return [250,375,500]
+  if(code==='80201')return [1500,1000,1250,1750,2000]
+  if(code==='80121')return [500,250,375]
   if(fanEqual.includes(code)||ratios[code])return [1000,1250,1500,1750,2000,500,750]
  }
  if(k==='chance')return [1000,750,800,850,900,950]
@@ -53,4 +54,5 @@ export function shiftPoints(caps,n,delta){
  return delta>0?Math.min(...caps.filter(x=>x>goal)):Math.max(...caps.filter(x=>x<goal))
 }
 
-export function deploymentBudget22(key){return ["fan50036","fan50026","fan70106"].includes(key)}
+/* The base size a sheet starts from when its limits are worked out rather than printed. */
+export function deploymentBudget22(key){return {fan50036:1000,fan50026:1000,fan70106:1000,fan80201:1500,fan80121:500}[key]}

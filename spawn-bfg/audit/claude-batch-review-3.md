@@ -272,3 +272,10 @@ AI games: 18 finished across three builds of the AI, both sides winning. Totals:
 - **Rear Guard Action** (Warp Rift 28 p.27): the printed ship counts, one second torpedo salvo per Navy ship in the enemy's ordnance phase, full VP for ships that leave with under half their hits lost. The page prints no set-up or length; ours are standard. The printed counts override the Chaos list's one battleship per three cruisers.
 
 Rules epoch 222; only those last two groups' regression games changed. Totals: 121 released, 57 held, 33 with substitute ships.
+
+## Review 25 · 24 December · The Siege and Port Maw
+
+- **The Siege** (BFG Magazine 9 p.22-23): the defender's fort stands in the centre and losing it loses the battle. XR p.68 lets "any race's fleet" include the dormant Blackstone Fortress, so every fleet has one (400); Chaos may take the activated one (750), Navy and Marines a star fort (875), chosen under SECTOR. The cost comes out of the defender's points. Relief groups arrive in the defender's End phases on random edges, 60cm clear of the enemy (`siege.js`, `audit/siege.mjs`). A Blackstone cannot brace here, as the page says. In AI games the defender won every time (over 30), with the attackers aiming most shots at the fort when it was in reach: it may be too hard for the attacker.
+- **Port Maw** (Battlefleet Gothic Invasion p.8-9): 500 against 2,000. Docked ships have no shields, half strength and are always shot at as closing; a 6 frees a unit; freed ships back off 5cm a turn until 10cm clear; Low Power rolls for ships and ordnance within 30cm (`portMaw.js`, `audit/portMaw.mjs`). AI games split three each.
+
+No regression game changed, so the rules epoch stays 222. Totals: 123 released, 55 held, 33 with substitute ships.

@@ -85,6 +85,7 @@ export const sheetTactics={
  '90121':{aim:'flagship'},
  '90125':{aim:'daemons'},
  '90145':{aim:'solar'},
+ '80201':{aim:'targets'},
  '90153':{aim:'targets'},
  '90185':{aim:'flagEscape'},
  '90501':{aim:'rescue'},

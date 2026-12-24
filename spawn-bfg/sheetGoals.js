@@ -44,7 +44,7 @@ export const goals={
  176:{stop:'daemons',win:'daemons',report:'daemons'},183:{win:'landing'},185:{atk:2},
  84:{stop:'battle',win:'fall',report:'fall'},96:{stop:'prize',win:'prize'},157:{stop:'lair',win:'lair',report:'lair'},
  87:{stop:'quest',win:'concubine',report:'concubine'},98:{stop:'haven',win:'haven',report:'haven'},109:{stop:'quest',win:'quest',crippled:'lost',report:'quest'},112:{stop:'quest',win:'quest',crippled:'won',report:'quest'},
- 55:{stop:'targets',win:'targets',report:'targets'},65:{stop:'battle',win:'rout'},
+ 2:{stop:'targets',win:'targets',report:'targets'},55:{stop:'targets',win:'targets',report:'targets'},65:{stop:'battle',win:'rout'},
  158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}

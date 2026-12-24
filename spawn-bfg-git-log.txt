@@ -1,3 +1,8 @@
+c12de0bd 2026-12-24 Claude Keep Port Maw sunk below table height
+d70ce9e3 2026-12-24 Claude Sink Port Maw so ships behind it stay in view
+e811ade0 2026-12-24 Claude Port Maw's station fills its 60cm
+3d059d9d 2026-12-24 Claude Port Maw drawn to size with berths all around it; held list counts
+bf1867ed 2026-12-24 Claude The Siege and Port Maw, released solo
 0276fbaa 2026-12-24 Claude Test the Assassination re-deploy prompt
 41810b3a 2026-12-24 Claude Defensive Ring (Refuelling Station), Assassination and Rear Guard Action, released solo; rules epoch 222
 1cfdf284 2026-12-24 Claude Trainers run on Windows; every faction brings its own transports
