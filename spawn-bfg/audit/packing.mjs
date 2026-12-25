@@ -4,6 +4,9 @@ import fs from 'node:fs'
 import os from 'node:os'
 import {execFileSync} from 'node:child_process'
 import {BLOCK,forTraining,gamesIn,packGame,readGame,recorder,savedFiles,unpackGame} from '../learned/packing.mjs'
+import {ONLY,RULES_EPOCH,currentRules} from '../learned/rules-epoch.mjs'
+assert(currentRules({rules:222,scen:'raid'},230));assert(!currentRules({rules:221,scen:'raid'},230),'222 changed the rules for everyone');assert(!currentRules({rules:228,scen:'fan80101'},230));assert(currentRules({rules:229,scen:'fan80101'},230));assert(!currentRules({rules:231,scen:'raid'},230));assert(!currentRules({rules:RULES_EPOCH-1,scen:'raid'},RULES_EPOCH+1),'an unlisted version refuses everything')
+assert(Object.keys(ONLY).every(n=>+n<=RULES_EPOCH))
 const dir=fs.mkdtempSync(os.tmpdir()+'/packing-')
 const all=async(d,cut)=>{const out=[];for(const f of savedFiles(d))for await(const r of gamesIn(d+'/'+f,cut))out.push(r);return out}
 try{
@@ -13,6 +16,7 @@ try{
  assert.deepEqual(unpackGame(rec),rec,'older recordings pass through');assert.throws(()=>unpackGame({packed:9}))
  const save=recorder(dir+'/a');for(let i=0;i<BLOCK+3;i++)save({...rec,key:'k'+i})
  assert.deepEqual(savedFiles(dir),['a-0.ndjson.br','a.ndjson.gz']);const games=await all(dir);assert.equal(new Set(games.map(r=>r.key)).size,BLOCK+3);assert.deepEqual(games[7],{...rec,key:games[7].key})
+ const out=execFileSync(process.execPath,['tools/pack-saves.mjs',dir+'/joined',dir,dir],{encoding:'utf8'});assert.deepEqual([JSON.parse(out).games,JSON.parse(out).repeats],[BLOCK+3,BLOCK+3])
  const gz=fs.readFileSync(dir+'/a.ndjson.gz');fs.writeFileSync(dir+'/a.ndjson.gz',gz.subarray(0,gz.length-20));let cut=0;assert.equal((await all(dir,()=>cut++)).length,BLOCK+2);assert.equal(cut,1)
  const env={PATH:process.env.PATH,NO_CHECKS:'1',WORKERS:'2',SCENS:'raid fan90129',MATCHES:'gothic,incursion',WINW:'3',VARIED:'1'},play=(d,more)=>execFileSync(process.execPath,['sharpbench.mjs','compare','sharp','heur','2','packing'],{env:{...env,...more},encoding:'utf8',stdio:['ignore','pipe','ignore']})
  const plain=play(),saved=play(0,{SNAP:dir+'/b'});assert.equal(saved,plain,'saving does not change play')

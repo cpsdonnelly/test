@@ -2,7 +2,7 @@ import {inventory} from '../learned/recordings.mjs'
 // Saved games (sharpbench SNAP) to training arrays, through learned/features.mjs (learned/DESIGN.md).
 //   node learned/export.mjs <snapsDir> <outDir>
 // Env: PER_GAME (positions sampled per game, default 4; 0 keeps all), CODES (comma-separated game.js fingerprints to
-// keep; default all). Games from another rules epoch (learned/rules-epoch.mjs) are always refused. Splits are by game, never by position (positions of one game share its result): 90% train, 5%
+// keep; default all). Games played before their battle's rules last changed (learned/rules-epoch.mjs) are always refused. Splits are by game, never by position (positions of one game share its result): 90% train, 5%
 // validation, 5% test by a hash of the fixture key alone (both seats and all perturbations stay together). HOLD (comma-separated scenarios) moves those scenarios' games
 // to a separate 'holdout' split, to test play on scenarios the network never trained on.
 // Output per split: ents.f16 (ENT_N half floats per entity row), off.u32 (first row of each position, plus the end),
@@ -13,7 +13,7 @@ import { forTraining, gamesIn, savedFiles } from './packing.mjs'
 import * as F from './features.mjs'
 import {pairedBudget,staleDraft,correctedBudget} from './pairedBudget.mjs'
 import {pilotIdentity} from './pilotIdentity.mjs'
-import { RULES_EPOCH, epochOf } from './rules-epoch.mjs'
+import { RULES_EPOCH, currentRules } from './rules-epoch.mjs'
 
 const [src, out] = process.argv.slice(2)
 if (!src || !out) { console.error('usage: node learned/export.mjs <snapsDir> <outDir>'); process.exit(1) }
@@ -67,7 +67,7 @@ for (const file of savedFiles(src)) {
     let rec = saved
     if(!forTraining(rec)){stats.skipped++;continue}
     if (/^control(?:922|2m4545)\//.test(rec.key)) { stats.controls=(stats.controls||0)+1; continue }
-    if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
+    if (!currentRules(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
     // recordings from before ordnance carried its launchers, saves and flags (feature version 9) would show every salvo,
     // wave and mine as factionless with no saves: leave them out rather than teach that

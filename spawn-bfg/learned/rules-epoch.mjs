@@ -22,3 +22,12 @@ export const RULES_EPOCH = 230 // 24 Dec: Ahriman's Arrival built on Escalating 
 // the rename recorded it as 'xr' and count as 'cur'.
 export const EPOCHS = { cur: RULES_EPOCH }
 export const epochOf = rec => EPOCHS[(rec.ruleset || []).find(k => k.startsWith('b:'))?.slice(2).replace(/^xr$/, 'cur') ?? 'cur']
+// Rule versions that changed only the missions named here (every other regression game played out the same): saved games
+// of all other battles stay good across them. A version that is not listed changed the rules for every battle. When you
+// release a mission and golden.txt changes for no other battle, add its version here.
+export const ONLY = { 223: ['fan60005'], 224: ['fan10231'], 225: ['fan40126'], 226: ['fan80211', 'fan60005'], 227: ['fan60101'], 228: ['fan80126'], 229: ['fan80101'], 230: ['fan90129'] }
+export function currentRules(rec, now = epochOf(rec)) {
+  if (!(rec.rules <= now)) return false
+  for (let n = rec.rules + 1; n <= now; n++) if (!ONLY[n] || ONLY[n].includes(rec.scen)) return false
+  return true
+}

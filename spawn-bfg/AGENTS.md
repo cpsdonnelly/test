@@ -17,7 +17,7 @@ Notes about this game go below.
 - Never run `spawn publish` unless the owner asks: it ships to players. Pushing to main only shares in the build room.
 - The Spawn token stays in `~/.spawn/token`. Never print it, commit it or ask the owner for it. If it stops working, ask the owner to press reconnect.
 - After a push, post one line of 200 characters or fewer to the build room with `bash tools/post-room.sh "..."`, saying what changed and the commit. Push with `bash tools/push.sh`: it rebases, pushes, confirms the commit is on main and prints the engine's verdict.
-- When a change alters game rules, raise `RULES_EPOCH` in `learned/rules-epoch.mjs` by one from its current value, so games saved under the old rules drop out of training.
+- When a change alters game rules, raise `RULES_EPOCH` in `learned/rules-epoch.mjs` by one from its current value, so games saved under the old rules drop out of training. If only one mission's battles changed (`audit/golden.txt` moves for no other), name it for that version in `ONLY` there, and every other battle's saved games stay good.
 - In `game.js`, write comments as `/* */`. A `//` comment inside a packed line swallows the code after it, and `node --check` does not catch it; the parse check does.
 - New scenario rules go in `scenarioHooks.js`, shared rule numbers in `rules.js`. See `audit/architecture-plan.md`.
 - Owner rulings and open guesses: `audit/savi-guesses.md`. Rules sources: the XR export in cpsdonnelly/BFG (`bfgxr/`), and the scenario and rulebook PDFs in cpsdonnelly/BFG-Scenarios (`sources/`). The Python simulator in cpsdonnelly/BFG is frozen: change its docs only, never its code.
