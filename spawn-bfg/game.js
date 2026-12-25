@@ -6817,7 +6817,8 @@ function fortSiege(){return !!(G&&missionPlan().fularis)}
 const fularisWorld=()=>terr().find(isPlanet)
 function fularisZone(){const P=fularisWorld(),R=P.r+fularis.ring;return {x0:Math.max(-HW,P.x-R),x1:P.x+R,z0:-HD,z1:HD,yaw:Y_RIGHT,div:0,ring:{x:P.x,z:P.z,planet:P.r,band:fularis.ring}}}
 async function layFularis(){
- const a=ATK(),d=DEF(),P=fularisWorld(),dice=Array.from({length:fularis.dice},d6),pts=10*dice.reduce((n,v)=>n+v,0)
+ const world=fularisWorld();(world.things??=[]).push(spawnFx({label:true,text:'FULARIS II',at:[1,world.x,world.r+.2,world.z],style:TAG_STYLE(DEF(),false)}))
+ const a=ATK(),d=DEF(),P=world,dice=Array.from({length:fularis.dice},d6),pts=10*dice.reduce((n,v)=>n+v,0)
  G.beacons=[]
  for(let i=0;i<fularis.blackstones;i++){const name=['Blackstone I','Blackstone II'][i],u=musterUnit(G.fleets[a],a,{name,ships:[['blackstone',name]]});u.ships[0].fularis=true}
  say('High orbit defences · '+pts+' pts','3D6 × 10 · '+dice.join(' + '))
