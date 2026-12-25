@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-39 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+38 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -17,9 +17,8 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 26
+## 3. Larger builds: a new system each · 25
 
-- **Imperial Counter-Strike** (40021, Warp Rift 28). Capturing cargo ships with assault boats over several turns; cargo scored by who owns it.
 - **The Solar Collectors** (50046, Warp Rift 15). Solar collectors that charge over six turns, then get carried or towed away. Diasporex fleet needed.
 - **The Asteroids (Eldar Haven, scenario one)** (70136, Warp Rift 16). Searching six asteroid fields to find the Haven; survivors go on to The Haven.
 - **The Haven (Eldar Haven, scenario two)** (50103, Warp Rift 16). Haven Spire's own rules, inside an asteroid field. Best built with The Asteroids.

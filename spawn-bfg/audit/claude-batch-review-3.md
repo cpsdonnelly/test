@@ -372,3 +372,11 @@ Fixed with it: Siege of Fularis also crashed when leftover defence points bought
 `hulkTow.js` holds the zones, the reactivation table and the 15-damage limit. The hulk's weapons sit in `stored` until a D10 wakes them, so no firing code needed a new check.
 
 Fixed with it: Norduun's goal was filed under sheet 114 (Who Goes There?) instead of 104, from `de7cd169` on. Norduun was decided by plain victory points and Who Goes There? by Norduun's table. `audit/hulkTow.mjs` now fails if two goals share a sheet number.
+
+## Review 42 · Imperial Counter-Strike (40021), Warp Rift 28 p.24
+
+`counterStrike.js` holds the zones, the fight for a cargo ship and the ownership score. A boat past the turrets boards (`raiders`); `fightForHolds` settles D6 + boats against D6 in every End Phase, with XR's boarding criticals destroying the ship. A captured hauler changes side and stays on the table.
+
+Readings: Imperials take the first turn, because they enter "as the first part of Turn One". Both edges are drawn, not rolled. Destroyed cargo pays nobody. Renegades that leave by the far short edge pay nothing, even crippled; any other way off pays in full. The running tally over all the raid scenarios is not kept.
+
+Balance: the Imperials won every AI game. The page calls these scenarios purposefully unbalanced.

@@ -1,4 +1,5 @@
 import {tradersIssue} from './resvar.js'
+import {threeOf} from './counterStrike.js'
 /* Printed force limits, one row per sheet. Data only: the checker below reads it.
    fac: factions allowed · kinds: hull kinds allowed · most: ceiling per kind
    share: least part of the points spent on a kind · cmd: false = no commander
@@ -31,6 +32,8 @@ export const fleetLimits={
  fan70121:{a:1250,d:750,atk:{fac:['marines']},def:{fac:['imperial'],dearest:185,pair:true,cmd:true,start:[['lunar'],['lunar']]}},
  fan90406:{a:1500,d:1500,atk:{fac:['tau'],only:['explorer4','hero4','orca4'],capitals:7,min:{explorer4:1},start:[['explorer4'],['hero4']]},
   def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2,sword:2},start:[['smstrike'],['smstrike'],['lunar'],['sword','sword','sword']]}},
+ fan40021:{a:1500,d:900,atk:{fac:['imperial'],cruisers:4,escorts:10,most:{bc:1},carrier:true,start:[['lunar'],['lunar'],['gothic'],['dictator'],['sword','sword','sword'],['sword','sword','sword'],['cobra','cobra','cobra','cobra']]},
+  def:{fac:['chaos','imperial'],cruisers:2,escorts:6,most:{bc:1},decks:1,threes:true,start:[['murder'],['carnage'],['iconoclast','iconoclast','iconoclast'],['iconoclast','iconoclast','iconoclast']]}},
  fan40121:{a:2000,d:1500,atk:{ban:['levi96'],banned:'no second Ork Space Hulk'},def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar'],['lunar'],['sword','sword','sword']]}},
  /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
  fan60005:{a:1500,d:1500,world:{size:'medium',zone:3,evacuation:true},
@@ -105,6 +108,12 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,nova
   const odd=ships.find(s=>!rule.exact[s.kind]),off=Object.entries(rule.exact).find(([k,n])=>ships.filter(s=>s.kind===k).length!==n)
   if(odd||off)return 'Printed force · '+Object.entries(rule.exact).map(([k,n])=>n+' '+(n===1?plural[k].replace(/s$/,''):plural[k])).join(', ')
  }
+ if(rule.cruisers){
+  const cap=ships.filter(s=>s.kind!=='esc')
+  if(cap.length!==rule.cruisers||cap.some(s=>!['cr','bc'].includes(s.kind))||ships.length-cap.length!==rule.escorts)return 'Printed force · '+rule.cruisers+' cruisers, one may be a battlecruiser, and '+rule.escorts+' escorts'
+ }
+ if(rule.carrier&&decks&&!ships.some(s=>decks(s.c)))return 'Printed force · one cruiser must have launch bays'
+ if(rule.threes&&!threeOf(b.units.filter(u=>kindOf(u.ships[0])==='esc').map(u=>u.ships.length)))return 'Printed force · squadrons that split into three escorts and three'
  for(const [kind,n] of Object.entries(rule.most||{}))
   if(ships.filter(s=>s.kind===kind).length>n)return 'Printed limit · '+(n?'at most '+n+' ':'no ')+plural[kind]
  if(rule.only&&ships.some(s=>!rule.only.includes(s.c)))return 'Printed fleet · Explorers, Merchants and Orcas only'
