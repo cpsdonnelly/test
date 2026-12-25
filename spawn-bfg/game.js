@@ -67,6 +67,7 @@ import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,
 import {crowds,dutyRoll,nebula} from './nebula.js'
 import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpSpace.js'
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
+import {ambushBands,convoyBox,hulkTow,inBand,storedArms,towDirection,towLine,towedHulk,wakes} from './hulkTow.js'
 import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
@@ -1355,6 +1356,7 @@ function zonesOf(team, u, std) {
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
  if(siegeSide(team))return [siegeZone()]
  if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
+ if(missionPlan().hulkTow)return team===DEF()?[convoyBox(towedHulk(G.ships)?.quest||1)]:G.blockCol?.has(u)?[ambushBands[G.blockCol.get(u)]]:ambushBands
  if(nebulaStorm()&&u?.ships[0].force)return [norduunZones[u.ships[0].force]]
  if(mawRun()&&team===DEF()&&fularisWorld())return [mawZone()]
  if(scenarioRules(G).cornerPair){const c=G.dep?.corner??{by:0,top:false,right:false};return [cornerPair(c.top===(team===c.by),c.right,HW,HD)]}
@@ -5753,6 +5755,7 @@ async function facTurn(team) {
  if(G.beacons&&!FORK)await beaconTurn(team)
  const plan=missionPlan()
  if(evacuation()&&team===DEF()&&!FORK)await wakeMerchant()
+ if(missionPlan().hulkTow&&team===DEF()&&!FORK)await wakeHulk()
  if(holding()&&team===DEF()&&bloodBond(capitalsOf(team),isLost)&&!FORK)say('Blood Bond','The other capital ships have +1 Leadership this turn')
  if(sorcerer())sorcererTurn(team)
  if(plan.drive)await moveMantis(team)
@@ -7358,6 +7361,7 @@ async function beaconSetup(){
  if(plan.splitFort)return laySplitFort()
  if(plan.alurmen)return manAlurmen()
  if(plan.wolfHunt)return layWolfHunt()
+ if(plan.hulkTow)return layHulkTow()
  if(plan.wayStation)return raiseWayStation()
  if(plan.treasure)return layTreasure(plan)
  if(plan.battlegroups)return holdBattlegroups()
@@ -8570,7 +8574,8 @@ async function deployPhase() {
     }
     else if(G.hidden733?.some(c=>c.team===G.dep.turn&&!c.tag)){G.dep.pick=null;await place733(G.dep.turn)}
 
-    G.dep.turn = plan.resvar?(waiting().some(traderUnit)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.targets?(waiting().some(u=>u.team===DEF()&&!u.marked)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.lateField||plan.wolfHunt?(waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.pincer?(waiting().some(u=>u.jaw==='B')?ATK():waiting().some(u=>u.team===DEF())?DEF():ATK()):(plan.initiative==='rating')?(waiting().some(q=>q.team===first)?first:1-first):G.strike75?(waiting().some(q=>q.team===ATK())?ATK():DEF()):SC().defFirst ? (G.units.some((u) => u.team === DEF() && !u.placed && !u.reserve) ? DEF() : ATK()) : 1 - G.dep.turn;
+    G.dep.turn = plan.resvar?(waiting().some(traderUnit)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.targets?(waiting().some(u=>u.team===DEF()&&!u.marked)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.lateField||plan.wolfHunt||plan.hulkTow?(waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.pincer?(waiting().some(u=>u.jaw==='B')?ATK():waiting().some(u=>u.team===DEF())?DEF():ATK()):(plan.initiative==='rating')?(waiting().some(q=>q.team===first)?first:1-first):G.strike75?(waiting().some(q=>q.team===ATK())?ATK():DEF()):SC().defFirst ? (G.units.some((u) => u.team === DEF() && !u.placed && !u.reserve) ? DEF() : ATK()) : 1 - G.dep.turn;
+    if(plan.hulkTow&&G.dep.turn===DEF()&&!towedHulk(G.ships).towRolled)await rollTowEnd()
   }
   if(plan.targets)await steadyNerves()
   if(plan.manifest==='gauntlet')await bringInConvoy()
@@ -10087,7 +10092,7 @@ function pelLeave83(s){
  return G.pelK83.all||!holding()&&!s.escort&&crippled(s)&&s.hp<=Math.ceil(s.maxHp/3);
 }
 function relicBound22(s){return scenarioRules(G).relicHunt&&s&&(carriesRelic(s)||s.escort&&s.unit?.ships?.some(q=>q.relic921&&!q.dead))}
-function mayDisengage(s){if(nebulaStorm()&&s.norduunCargo)return false
+function mayDisengage(s){if(s.towedHulk||nebulaStorm()&&s.norduunCargo)return false
  if(missionPlan().arcianr&&(s.team===DEF()||tauHeld(G.ships,s,ATK(),crippled)))return false
  if(evacuation()&&pinned(G.ships,s.team,DEF()))return false
  if(G.perimeter33||relicBound22(s))return false;
@@ -19392,6 +19397,46 @@ function hoistFlag(){
  s.name=s.unit.name='Blade Of Woe';s.honourBond=true;if(!hasUp(s,'disc'))s.ups.push('disc')
 }
 /* The free dock and the loading Merchants, set where the defender wants them. */
+/* Space Hulk Convoy: worn Navy hulls, prize crews at Leadership 6, and the captured hulk with its guns cold. */
+async function layHulkTow(){
+ const a=ATK(),d=DEF()
+ for(const s of G.ships)if(s.team===d&&!s.escort){
+  const lost=Math.min(d3(),s.maxHp-1);s.maxHp-=lost;s.hp=s.maxHp
+  if(s.cls==='smstrike')s.ld=hulkTow.crewLd
+ }
+ const u=musterUnit({},d,{name:'Space Hulk',ships:[[hulkTow.hull,'Captured Space Hulk']]}),s=u.ships[0]
+ s.towedHulk=true;s.quest=1;s.hp=s.maxHp=hulkTow.hits;u.pts=s.pts=0;s.stored=storedArms(s.weapons);s.weapons=[]
+ if(isAI(a))G.blockCol=new Map(G.units.filter(q=>q.team===a).map(q=>[q,d6()<=3?0:1]))
+ await hideAmbush(a)
+}
+/* "The attacker can place as much terrain as he likes in his deployment zones." Graveyards use the asteroid rules. */
+async function hideAmbush(team){
+ const fits=(P,x,z)=>inBand(z,extent(P))&&pieceOK(P,x,z)
+ const scatter=()=>{const P=makePiece('rocks');for(let k=0;k<200;k++){const x=(Math.random()*2-1)*(HW-1),z=(Math.random()<.5?-1:1)*(1.5+Math.random()*4.5);if(fits(P,x,z)){addPiece(P,x,z);return}}}
+ if(isAI(team)){for(let i=0;i<hulkTow.fields;i++)scatter();return}
+ for(let n=0;;){
+  const go=await ask({title:'Hide your fleet · '+n+' placed',body:'Asteroid fields and ship graveyards, as many as you like, inside your two deployment zones.',yes:'PLACE A FIELD',no:'DONE',alt:'RANDOM SPOT'})
+  if(!go)return
+  if(go==='alt'){scatter();n++;continue}
+  const P=makePiece('rocks');G.echoHint357='Tap inside either deployment zone'
+  const p=await new Promise(res=>G.dockTap=v=>{if(!v)return;if(!fits(P,...v)){say('No room there','The whole field must sit in your zone, clear of other fields');return}G.dockTap=null;res(v)})
+  G.echoHint357='';addPiece(P,...p);n++
+ }
+}
+/* The drawing numbers the convoy's ends 1-3 and 4-6. */
+async function rollTowEnd(){
+ const s=towedHulk(G.ships),v=d6();s.quest=towDirection(v);s.towRolled=true;G.dice=[{v,hit:true}];play('dice',.65)
+ say('Convoy end · '+v,'Starts on the '+(s.quest>0?'left':'right')+' · the hulk must leave by the '+(s.quest>0?'right':'left')+' edge');await sleep(1.4)
+}
+async function wakeHulk(){
+ const s=towedHulk(G.ships);if(G.turn<2||!s||!alive(s))return
+ const v=d6();G.dice=[{v,hit:v>=hulkTow.wake}];play('dice',.7)
+ if(v<hulkTow.wake){say('Space Hulk · '+v,'No weapon wakes · 4+ needed');await sleep(.8);return}
+ let r=null;while(!r)r=wakes(s.stored,1+Math.floor(Math.random()*10))
+ if(r.orks){s.hp--;float(s,'ORKS! −1','#9fe86a');say('Orks! still aboard',towLine(s));if(s.hp<=0)await afterDamage(s,null,{dmg:1},false,0)}
+ else{r.awake=true;s.weapons.push(r.weapon);float(s,r.name.toUpperCase(),'#82efcd');say(r.name+' reactivated','The Space Hulk can fire it from now on')}
+ await sleep(.9)
+}
 async function loadMerchants(){
  const D=DEF(),P=G.apl,F=G.fleets[D],reach=P.r+P.well,box=r=>({x0:P.x-r,x1:Math.min(HW,P.x+r),z0:P.z-r,z1:P.z+r,yaw:Y_LEFT,div:0,overPlanet:true})
  const off=(x,z)=>Math.hypot(x-P.x,z-P.z)

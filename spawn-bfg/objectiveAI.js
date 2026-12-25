@@ -97,6 +97,7 @@ export const sheetTactics={
  '80206':{aim:'fularis'},
  '30116':{aim:'maw'},
  '40116':{aim:'norduun'},
+ '40121':{aim:'tow'},
  '80211':{aim:'traders'},
  '80126':{aim:'nebula'},
  '80201':{aim:'targets'},
@@ -221,6 +222,8 @@ export function makeObjectiveAI(board,api){
    planetRing:(s,x,z)=>s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,0,0,1.55),
    /* The Tau land troops. A crippled hive ship or cruiser of the first two forces is worth more off the far edge. */
    /* A Blackstone wants the planet closer; the defenders want a Blackstone inside their guns. */
+   /* The hulk holds its bow on the exit and stays off the long edges; ambushers close on it. */
+   tow:(s,x,z,yaw)=>s.towedHulk?winValue()*(.15*x*s.quest+.6*fwd(yaw??s.yaw)[0]*s.quest-.5*Math.max(0,Math.abs(z)-4)):s.team!==ATK()||s.fixed?0:winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.towedHulk&&alive(q)).map(q=>proximity(s,x,z,q.x+q.quest,q.z,2.5))),
    norduun:(s,x,z)=>s.team!==ATK()||s.fixed?0:winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.norduunCargo&&alive(q)).map(q=>proximity(s,x,z,q.x+speedM(q),q.z,2))),
    /* A loaded minelayer wants the strip; the defenders want a minelayer inside their guns. */
    maw:(s,x,z)=>{
@@ -367,6 +370,7 @@ export function makeObjectiveAI(board,api){
   evade:q=>attacker(q)?.25:0,
   flagEscape:q=>q.flag871?.5:0,
   nebula:q=>q.breaksFree?.5:0,
+  tow:q=>q.towedHulk?.5:0,
   norduun:q=>q.norduunCargo?.2:q.grandCruiser?.3:0,
   flagship:q=>q.flag873?.5:0,
   flame:q=>q.cls==='flame4'?.5:0,

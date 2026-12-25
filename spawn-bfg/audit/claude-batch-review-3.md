@@ -366,3 +366,9 @@ Readings: exactly 230 counts as reached; a tracking test stands for the turn; br
 Not built: the alternative Vanquisher fleet with its 300-point threshold.
 
 Fixed with it: Siege of Fularis also crashed when leftover defence points bought orbital mines, which have no planet to orbit there.
+
+## Review 41 · Space Hulk Convoy (40121), Planet Killer 1 p.48
+
+`hulkTow.js` holds the zones, the reactivation table and the 15-damage limit. The hulk's weapons sit in `stored` until a D10 wakes them, so no firing code needed a new check.
+
+Fixed with it: Norduun's goal was filed under sheet 114 (Who Goes There?) instead of 104, from `de7cd169` on. Norduun was decided by plain victory points and Who Goes There? by Norduun's table. `audit/hulkTow.mjs` now fails if two goals share a sheet number.

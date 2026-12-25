@@ -31,6 +31,7 @@ export const fleetLimits={
  fan70121:{a:1250,d:750,atk:{fac:['marines']},def:{fac:['imperial'],dearest:185,pair:true,cmd:true,start:[['lunar'],['lunar']]}},
  fan90406:{a:1500,d:1500,atk:{fac:['tau'],only:['explorer4','hero4','orca4'],capitals:7,min:{explorer4:1},start:[['explorer4'],['hero4']]},
   def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2,sword:2},start:[['smstrike'],['smstrike'],['lunar'],['sword','sword','sword']]}},
+ fan40121:{a:2000,d:1500,atk:{ban:['levi96'],banned:'no second Ork Space Hulk'},def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar'],['lunar'],['sword','sword','sword']]}},
  /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
  fan60005:{a:1500,d:1500,world:{size:'medium',zone:3,evacuation:true},
   atk:{fac:['imperial'],lists:['armageddon'],adds:['retribution'],min:{retribution:1,smstrike:2},start:[['retribution'],['smstrike'],['smstrike'],['lunar'],['lunar'],['lunar']],
