@@ -48,6 +48,7 @@ export const fleetLimits={
  fan20101:{a:1000,d:870,atk:{fac:['chaos'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true},def:{fac:['imperial'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true}},
  fan20106:{a:500,d:500,atk:{},def:{fac:['imperial','chaos','eldar','darkeldar','orks','tau','marines','inquisition','mechanicus','rogue']}},
  fan40201:{a:750,d:750,atk:{share:{esc:.5}},def:{}},
+ fan90403:{a:1500,d:1500,atk:{},def:{}},
  fan80511:{a:500,d:500,atk:{},def:{}},
  fan80521:{a:500,d:1000,atk:{},def:{}},
  fan80026:{a:1300,d:1300,atk:{fac:['chaos'],exact:{cr:2,bb:1,esc:5},decks:1,start:[['despoiler'],['murder'],['murder'],['iconoclast','iconoclast','iconoclast','iconoclast','iconoclast']]},

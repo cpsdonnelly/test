@@ -1,3 +1,5 @@
+73296018 2026-12-25 platform edited architecture
+ef587099 2026-12-25 Claude The Fate of the Abhorrence: tow a falling battleship out of low orbit, with relief on turn five
 fa6eedac 2026-12-25 Claude Shadow of the Comet: big squadrons form rows beside the comet
 315e9f1a 2026-12-25 platform edited architecture
 26a007d2 2026-12-25 savi Logged Sharp’s 26th update, counted battles and recording compatibility separately
@@ -396,5 +398,3 @@ dda3a78a 2026-12-23 Claude Tunable teamwork weights, and no more endless deploym
 f4476912 2026-12-23 savi edited creator feedback1272
 48ab900e 2026-12-23 savi edited PROGRESS and SAVI TASKS
 6e1ff2fd 2026-12-23 savi edited PROGRESS
-70c47fee 2026-12-23 savi Offer a blank start while choosing a fleet list and keep Exit clear of the chooser
-adedbcf3 2026-12-23 savi edited design

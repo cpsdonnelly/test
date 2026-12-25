@@ -10,6 +10,7 @@ import {siegeWinner} from './fularis.js'
 import {cargoTally} from './counterStrike.js'
 import {lootReport} from './hulkLoot.js'
 import {bootyReport} from './booty.js'
+import {abhorReport} from './abhorrence.js'
 import {towLine,towWinner,towedHulk} from './hulkTow.js'
 import {convoyLeft,norduunResult} from './norduun.js'
 import {mawLine,mawSide,mawTally} from './mawBlockade.js'
@@ -27,6 +28,7 @@ export const goals={
  31:{result:'drill',report:'drill'},
  35:{result:'objectives',report:'eggs'},37:{result:'objectives',report:'orbit'},38:{result:'objectives',report:'contacts'},49:{result:'objectives',report:'harvest'},
  26:{stop:'counter',win:'vp',report:'booty'},
+ 107:{stop:'abhor',win:'vp',report:'abhor'},
  32:{stop:'counter',win:'vp',report:'salvage'},
  33:{stop:'counter',result:'perimeter',report:'perimeter'},
  205:{win:'artefact',report:'artefact'},
@@ -154,6 +156,7 @@ export function sheetStop(r,g,atk,api){
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'wolves':return huntWinner(ships,atk,present(atk))!==undefined
   case 'counter':return !present(atk)||!present(1-atk)
+  case 'abhor':return ['towed','lost','fallen'].includes(g.abhor?.end)||[0,1].some(t=>!present(t)&&!reserves(t).length)
   case 'tow':return !!towWinner(ships,t=>present(t==='a'?atk:1-atk))
   case 'norduun':return !convoyLeft(ships,alive)||!present(atk)||!present(1-atk)
   case 'fularis':return siegeWinner(g,atk,{crippled:api.crippled,present:t=>present(t)||t!==atk&&!!reserves(t).length})!==undefined
@@ -375,6 +378,7 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
    return points+safeTraders(ships).length+'/'+all.length+' Demiurg safe'+(v?' · '+v.text+' · +'+v.renown+' renown':'')+none}
   case 'counter':return cargoTally(ships,atk)+none
   case 'booty':return bootyReport(ships,atk)+none
+  case 'abhor':return points+abhorReport(g.abhor)+none
   case 'salvage':return lootReport(ships,g.perimeter33,atk)+none
   case 'tow':return towLine(towedHulk(ships))+none
   case 'norduun':{const p=atk?theirs:mine;return norduunResult(ships,p).text+' · Imperial '+p+' of 230 VP'+none}

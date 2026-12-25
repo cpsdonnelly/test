@@ -7,6 +7,26 @@ const attalidLord={title:'Chaos Lord of Tzeentch',ld:8,rerolls:1,pts:0}
 const lead=(title,ld,rerolls,first)=>({title,ld,rerolls,pts:0,first})
 const knights={boardingBonus:1,scornsSlaanesh:true}
 export const printedRosters={
+ /* Fanatic Online 34 p.2: only Undeniable, Crown of Steel and Shrouded have a printed Leadership. */
+ abhorrence:{
+  atk:{list:'corsair',rows:[
+   ['Shrouded',9,null,['shadow'],[],lead('Farseer Ithrail',9,1,true)],
+   ['Eclipse',null,null,['eclipse']],
+   ['Hellebores One',null,null,['hellebore','hellebore','hellebore']],
+   ['Hellebores Two',null,null,['hellebore','hellebore','hellebore']],
+   ['Aconites',null,null,['aconite','aconite','aconite']],
+   ['Nightshades',null,null,['nightshade','nightshade','nightshade','nightshade','nightshade','nightshade']],
+   ['Hemlocks',null,null,['hemlock','hemlock','hemlock']]]},
+  def:{list:'gothic',rows:[
+   ['Crown of Steel',8,null,['tyrant']],
+   ['Gothic',null,null,['gothic']],
+   ['Lunar',null,null,['lunar']],
+   ['Swords',null,null,['sword','sword','sword']],
+   ['Undeniable',9,null,['vengeance396'],[],lead('Admiral Ivan Durke',9,1,true)],
+   ['Dictator',null,null,['dictator']],
+   ['Dauntless',null,null,['dauntless']],
+   ['Cobras',null,null,['cobra','cobra','cobra','cobra']],
+   ['Firestorms',null,null,['firestorm','firestorm','firestorm']]]}},
  numitor:{
   atk:{list:'incursion',rows:[
    ['Treacherous',9,null,['desecrator'],['khorne','nurgle'],lead('Warmaster Heinrich Bale',9,1,true)],

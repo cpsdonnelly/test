@@ -1,5 +1,6 @@
 import {hulkLoot,hulkSpot} from './hulkLoot.js'
 import {booty} from './booty.js'
+import {abhor,adrift,towRate,towers} from './abhorrence.js'
 // Held scenario actions. Only in draft trials. Values in table metres.
 export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i++){
  const [x,z]=a[i],[b,c]=a[i+1]||a[i],dx=b-x,dz=c-z,f=Math.max(0,Math.min(1,((t.x-x)*dx+(t.z-z)*dz)/(dx*dx+dz*dz||1)))
@@ -7,6 +8,7 @@ export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i
  }return false}
 export function setupDraft(g,map){
  const k=g.scen
+ if(k==='fan90403')g.abhor={x:0,z:abhor.z,yaw:0,hp:abhor.hits,end:null,by:null,joins:0}
  if(k==='fan90011')g.booty={x:0,z:0,hp:booty.hits,yaw:0,found:false}
  if(k==='fan90006'||k==='fan90001')g.perimeter33={...hulkSpot(k==='fan90001'),race:k==='fan90001',hp:hulkLoot.hits,yaw:0,off:false,destroyed:false,exhausted:false,found:0}
  if(k==='fan90169')g.contacts38=map.filter(l=>l.startsWith('o ')).map(l=>{const [,x,z]=l.split(' ');return {x:x/10-9,z:z/10-6}})
@@ -19,8 +21,42 @@ export function hurtDraft(g,s,t,dmg,atk){if(!dmg||!s||s.team===t.team)return
  if(g.scen==='fan60026'&&s.team!==atk&&s.low&&s.last37!==g.turn){s.last37=g.turn;s.hits37=(s.hits37||0)+1}
  if(g.scen==='fan90169'&&(t.hp<=0||!t.escort&&t.hp<=t.maxHp/2))task38(g,s,3)
 }
+/* Ships in contact take the wreck in tow; the first of them steers and the rest move with her. */
+async function towStep(g,phase,team,api,single){
+ const w=g.abhor,{choose,msg,alive}=api,near=s=>Math.hypot(s.x-w.x,s.z-w.z)<=s.base+abhor.base+.03
+ if(!adrift(w))return
+ if(phase==='move'&&single&&!single.off&&!single.dead){
+  const crew=towers(g.ships),lead=crew[0]
+  if(lead===single&&towRate(crew)){
+   const dx=single.x-w.tx,dz=single.z-w.tz
+   w.x+=dx;w.z+=dz;w.yaw=single.yaw;w.tx=single.x;w.tz=single.z
+   for(const q of crew)if(q!==single){q.x+=dx;q.z+=dz;q.yaw=single.yaw;q.moved=true}
+   if(dx||dz)g.undo=null
+  }
+  for(const q of g.ships)if(q.tow40&&(!alive(q)||!near(q)))q.tow40=0
+  const now=towers(g.ships)
+  if(!single.tow40&&!single.fixed&&!single.hulk&&near(single)&&!now.some(q=>q.team!==team)){
+   const rate=towRate([...now,single])
+   if(await choose(single,'Tow the Abhorrence?',rate?'She moves at '+rate*100+'% of your speed from your next move':'One escort is not enough: she needs two of a type, or four',rate>0||g.ships.filter(q=>q.unit===single.unit&&alive(q)).length>1)){
+    single.tow40=++w.joins;g.undo=null;msg(single,rate?'In tow · '+rate*100+'% speed':'Alongside')
+   }
+  }
+ }
+ for(const q of g.ships)if(q.tow40&&!alive(q))q.tow40=0
+ const lead=towers(g.ships)[0];if(lead){w.tx=lead.x;w.tz=lead.z}
+ if(phase==='shoot'){
+  const held=lead&&lead.team!==team,close=held&&Math.abs(w.x)>6
+  const ready=g.ships.filter(s=>s.team===team&&alive(s)&&!s.fixed&&!s.hulk&&api.hulkGuns(s)>0)
+  if(ready.length&&await choose(ready[0],'Fire on the Abhorrence?',w.hp+' hits left, armour 5+ · destroying her loses the 500 VP for both sides',close))for(const s of ready){
+   if(w.end||!await choose(s,'Fire at the Abhorrence?',api.hulkGuns(s)+' dice',true))continue
+   const hits=api.hulkFire(s);w.hp=Math.max(0,w.hp-hits);g.undo=null;msg(s,w.hp?hits+' hits · Abhorrence '+w.hp+' left':'Abhorrence destroyed')
+   if(!w.hp){w.end='destroyed';for(const q of g.ships)q.tow40=0;await api.abhorBlast(s)}
+  }
+ }
+}
 export async function draftStep(g,phase,team,api,single,p){
  const {roll,choose,msg,atk,ld,alive,kill,crew}=api,k=g.scen,h=g.perimeter33
+ if(g.abhor)return towStep(g,phase,team,api,single)
  /* Scavengers Assemble, Warp Rift 50 p.38: the wreck's blast markers, then five tokens a side on the enemy half */
  if(g.loot&&phase==='setup'&&team===0)api.debris(roll()+roll()+roll()+roll())
  if(g.loot&&phase==='deployed'){for(let i=0;i<10;i++){const by=i%2?1-atk:atk,p=await api.token(by,i>>1,g.loot);if(p)g.loot.push({...p,value:10*roll()})}return}

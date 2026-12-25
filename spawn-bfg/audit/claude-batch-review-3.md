@@ -404,3 +404,11 @@ The AI now values pointing at the hulk: before, two survivors circled it for goo
 ## Review 45 · Shadow of the Comet, big squadrons
 
 A large squadron in a line is wider than the space beside the comet, or than what other ships there leave, so it had no legal spot and the bench scored a draw. A person would have been stuck too. `layout` now tries the line first and then shorter rows, for the comet's attackers only, and the AI places its largest squadron first. The same 72 games: 12 failed before, none after. Rules epoch 241, this mission only. `audit/cometRoom.mjs` fails on the old code.
+
+## Review 46 · The Fate of the Abhorrence (90403), Fanatic Online 34 p.1-2
+
+`abhorrence.js` holds the towing table, zones, relief split and score. The wreck is `G.abhor`; tugs carry `tow40` and the first of them steers. `towStep` in `draftPlay.js` joins, carries and shoots; `abhorTurn` in `game.js` runs relief, her guns and the fall at each player's turn. `lowSky(s)` is true for every ship here, because the whole battle is in low orbit: guns one column right, lances and nova cannon on a 4+, no torpedoes or mines, no minimum move. The low orbit lance roll (`lowGate`, XR p.54) has never been called since the first commit, so ordinary low orbit battles don't roll it. It is switched on here only: turning it on everywhere changes 17 of the 344 golden games and makes saved training games from those missions out of date. Waiting for the owner.
+
+Owner's ruling: four damage points left. Readings: 180 x 120cm; Eldar strip on the right, Imperials anywhere else short of the pull; own edges left and right; medium planet, 8cm; the wreck falls from anywhere unless towed; the six Hellebores are two squadrons of three; a points match keeps the dearest ships, up to 45% of the fleet, on the table and brings the rest on turn five.
+
+12 AI games: the Eldar won 11, usually by turn five. About 1,570 points face about 640 until the relief arrives, as printed.
