@@ -43,6 +43,6 @@ export function pairedBudget(rec){
 export function withinLimits(rec){
  return rec.rules<27||[0,1].every(i=>{
   const points=rec.muster?.[i],limit=rec.caps?.[i]
-  return Number.isFinite(points)&&Number.isFinite(limit)&&points<=limit&&(points>0||points===0&&rec.scen==='pelu'&&i===0)
+  return Number.isFinite(points)&&Number.isFinite(limit)&&points<=limit&&(points>0||points===0&&(limit===0||rec.scen==='pelu'&&i===0)) // a cap of 0: that side has no fleet to buy
  })
 }

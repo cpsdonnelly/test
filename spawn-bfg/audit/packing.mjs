@@ -25,3 +25,6 @@ try{
  assert(real.every(forTraining));assert(forTraining({purpose:'independent',key:'stage-base-ab-3/0'}));assert(!forTraining({purpose:'independent',key:'golden/1'}))
  console.log('saved games keep every value;',real.length,'recorded with actions and dice')
 }finally{fs.rmSync(dir,{recursive:true})}
+/* A side whose cap is 0 has no fleet to buy (Hold the Line's attacker); an unpaid fleet anywhere else is still refused. */
+{const {withinLimits}=await import('../learned/pairedBudget.mjs'),r=(muster,caps,scen='fan80101')=>withinLimits({rules:230,scen,muster,caps})
+assert(r([0,1500],[0,1500])&&!r([0,1500],[1500,1500])&&!r([10,1500],[0,1500]));console.log('a side without a fleet to buy is accepted')}

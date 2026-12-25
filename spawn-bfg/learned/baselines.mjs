@@ -6,7 +6,7 @@
 //           the scenario and role as indicators, so the network is not credited with knowing the scenario
 //   node learned/baselines.mjs <exportDir>
 import { loadAll } from './data.mjs'
-import { COMBOS, ruleIndex } from './features.mjs'
+import { COMBOS, SCENARIOS, ruleIndex } from './features.mjs'
 
 const root = process.argv[2]
 if (!root) { console.error('usage: node learned/baselines.mjs <exportDir>'); process.exit(1) }
@@ -27,7 +27,7 @@ function hand(S, i) {
   return f
 }
 const vpOnly = (S, i) => { const g = S.globRow(i); return [g[2] - g[3]] }
-const NSC = 31, scenRole = (S, i) => { const o = Array(NSC * 2).fill(0); o[S.scen[i] * 2 + (S.globRow(i)[6] ? 1 : 0)] = 1; return o }
+const NSC = SCENARIOS.length + 1, scenRole = (S, i) => { const o = Array(NSC * 2).fill(0); o[S.scen[i] * 2 + (S.globRow(i)[6] ? 1 : 0)] = 1; return o }
 const handScen = (S, i) => [...hand(S, i), ...scenRole(S, i)]
 
 function solve(A, b) {                                   // Gaussian elimination with partial pivoting

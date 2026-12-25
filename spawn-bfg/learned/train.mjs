@@ -117,16 +117,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const EPOCHS = +(env('EPOCHS') || 10), BATCH = +(env('BATCH') || 64), seed = +(env('SEED') || 1)
   const net = makeNet(cfg, seed), opt = tf.train.adam(+(env('LR') || 1e-3)), report = { cfg, backend: tf.getBackend(), epochs: [] }
   let s = seed; const rnd = () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) ^ Math.imul(s ^ (s >>> 13), 3266489917)) >>> 0) / 4294967296
+  // PART (0 to 1) trains on that share of the training games, whole games at a time; val and test never change
+  const PART = +(env('PART') || 1), inPart = i => ((Math.imul(Dd.train.game[i] + 1, 2654435761) >>> 0) / 4294967296) < PART
+  const pool = Array.from({ length: Dd.train.n }, (_, i) => i).filter(inPart); report.part = PART; report.positions = pool.length
   let best = Infinity
   for (let ep = 0; ep < EPOCHS; ep++) {
-    const order = Array.from({ length: Dd.train.n }, (_, i) => i).sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
+    const order = pool.slice().sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
     for (let k = 0; k < order.length; k += BATCH) {
       const t = batch(Dd.train, order.slice(k, k + BATCH), cfg)
       const l = opt.minimize(() => lossOf(forward(net, t), t, net), true); sum += l.dataSync()[0]; l.dispose(); t.dispose(); nb++
     }
     const val = measure(net, Dd.val, 128), row = { epoch: ep, trainLoss: +(sum / nb).toFixed(4), val, secs: +((Date.now() - t0) / 1000).toFixed(1) }
     const v = val.rmse ** 2 + val.logloss
-    if (v < best) { best = v; writeFileSync(out + '/net.json', JSON.stringify(save(net))); row.saved = true }
+    if (v < best) { best = v; writeFileSync(out + '/net.json', JSON.stringify(save(net))); row.saved = true; if (Dd.test?.n) report.test = row.test = measure(net, Dd.test, 128) }
     report.epochs.push(row); console.log(JSON.stringify(row))
   }
   writeFileSync(out + '/report.json', JSON.stringify(report, null, 1))
