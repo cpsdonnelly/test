@@ -380,3 +380,13 @@ Fixed with it: Norduun's goal was filed under sheet 114 (Who Goes There?) instea
 Readings: Imperials take the first turn, because they enter "as the first part of Turn One". Both edges are drawn, not rolled. Destroyed cargo pays nobody. Renegades that leave by the far short edge pay nothing, even crippled; any other way off pays in full. The running tally over all the raid scenarios is not kept.
 
 Balance: the Imperials won every AI game. The page calls these scenarios purposefully unbalanced.
+
+## Review 43 · Looting the Hulk, options A and B (90001, 90006), Warp Rift 28 p.18-19
+
+`hulkLoot.js` holds the zones and scores; the steps stay in `draftPlay.js` on `G.perimeter33`. Corrected from the draft: crews fight in the End Phase and a draw goes on, a ship leaving the hulk may take it in tow, guns can hit the hulk (8 hits, 5+, the shields of the ship boarding or towing it), option A allows disengaging with tech and has no speed loss, option B posts the guard and shares the rest over areas 1 to 3.
+
+Readings: the printed map of areas 1 to 5 is missing from the magazine, so their places are ours. Table size, first turn and length aren't printed. The guard is the dearest unit within a quarter of the points; if none fits, the cheapest one. Losses on the hulk's shields use the blast markers touching it.
+
+Not built: ordnance against the hulk, and the variation where the guard may loot. `audit/draftVerdicts.mjs` and `audit/objectiveBatch.mjs` already failed before this change and aren't in the standard check.
+
+Balance: in 12 AI games of B the defender won all; A went 8 to 4.

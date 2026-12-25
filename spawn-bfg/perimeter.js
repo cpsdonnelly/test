@@ -20,5 +20,5 @@ export function perimeterScore(g,atk,crippled){
 }
 export function perimeterReport(g,atk,crippled){
  const {points,tech,tow,held}=perimeterScore(g,atk,crippled)
- return `Draft · ${points.join(' : ')} · ${g.perimeter33?`tech +${tech} · tow +${tow} · guard +${held}`:'losses only · hulk unresolved'} · no awards`
+ return `${points.join(' : ')} · ${g.perimeter33?`tech +${tech} · tow +${tow} · guard +${held}`:'losses only · hulk unresolved'}`
 }

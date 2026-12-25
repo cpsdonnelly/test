@@ -1,3 +1,5 @@
+a9022226 2026-12-25 Claude Looting the Hulk: guard menu can be cancelled, clearer hulk
+f9b324c9 2026-12-25 Claude Add both Looting the Hulk missions: search, tow, fight over and shoot the drifting hulk
 47a85ca8 2026-12-25 Claude Tuner: a stopped update resumes from its finished games
 d8288ee5 2026-12-25 Claude Tuner: a run stopped before its first update can start again
 a61b9c9c 2026-12-25 Claude Add Imperial Counter-Strike: capture the cargo ships with assault boats
@@ -396,5 +398,3 @@ f8952603 2026-12-23 platform edited architecture
 e69d314b 2026-12-23 savi edited PROGRESS, SAVI TASKS and design
 68b9d424 2026-12-23 savi changed online
 77a82528 2026-12-23 savi edited crosscheck23
-e80e1af7 2026-12-23 savi edited SAVI TASKS
-c172b8e4 2026-12-23 savi edited creator feedback1272

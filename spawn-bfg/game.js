@@ -67,6 +67,7 @@ import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,
 import {crowds,dutyRoll,nebula} from './nebula.js'
 import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpSpace.js'
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
+import {hulkLoot,lootScore,raceZones,raidZone,shareAreas,watchAreas} from './hulkLoot.js'
 import {cargoScore,counterStrike,holdFight,renegadeLine,orbitZones,threeOf} from './counterStrike.js'
 import {ambushBands,convoyBox,fieldFits,hulkTow,storedArms,towDirection,towLine,towedHulk,wakes} from './hulkTow.js'
 import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
@@ -1357,6 +1358,8 @@ function zonesOf(team, u, std) {
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
  if(siegeSide(team))return [siegeZone()]
  if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
+ if(missionPlan().hulkLoot==='race')return raceZones(team)
+ if(missionPlan().hulkLoot)return team===ATK()?[raidZone]:watchAreas[u?.watch33||3]
  if(missionPlan().counterStrike)return team===ATK()?[{...edgeStrip(2,HW,HD,.8),div:0}]:u?.orbiting?orbitZones(gasWorld().r,Math.sign(G.units.find(q=>q.orbiting&&q.placed)?.ships[0].z||0)):[renegadeLine]
  if(missionPlan().hulkTow)return team===DEF()?[convoyBox(towedHulk(G.ships)?.quest||1)]:G.blockCol?.has(u)?[ambushBands[G.blockCol.get(u)]]:ambushBands
  if(nebulaStorm()&&u?.ships[0].force)return [norduunZones[u.ships[0].force]]
@@ -5791,7 +5794,7 @@ async function facTurn(team) {
 // XR07:126 explicitly identifies the older name in :210.
 function raging486(s){return !!s.rage486?.some(q=>!q.dead)}
 function anger486(t,by,roll=d6){if(!by||by.team===t.team||t.cls!=='slav486')return false;const v=roll()+roll()+roll();if(v<=checkLd111(t))return false;t.rage486=by.unit?.ships??[by];return raging486(t)}
-function speedM(s) {if(s.towing33)return 1;if(s.tech33)return Math.max(0,unladen33(s)-1);return unladen33(s)}
+function speedM(s) {if(s.towing33)return 1;if(s.tech33&&!G.perimeter33?.race)return Math.max(0,unladen33(s)-1);return unladen33(s)}
 function unladen33(s){if(raging486(s))return Math.max(0,s.speed+5-(s.crit.slow||0)*5-(s.crit.thrusters?10:0))*CM;if((s.cls==='rok87'||s.cls==='kroot2530'||s.cls==='stry509')||s.cls==='caravan497')return 1; return Math.max(hasUp(s,"energy")?Math.min(15,s.speed):0, s.speed - (s.crit.slow||0)*5 - (crippled(s) ? 5 : 0) - (s.crit.thrusters ? 10 : 0)) * CM; }
 // a gas/dust cloud is a blast marker to every ship in contact with it (core s.39)
 function clouds47(s){let n=G.wake55&&alive(G.wake55)&&G.wake55.team!==s.team&&distCm(G.wake55,s)<=15?1:0;if(!G.bio47)return n;
@@ -7366,6 +7369,7 @@ async function beaconSetup(){
  if(plan.wolfHunt)return layWolfHunt()
  if(plan.hulkTow)return layHulkTow()
  if(plan.counterStrike)return layCounterStrike()
+ if(plan.hulkLoot==='watch')return postHulkGuard()
  if(plan.wayStation)return raiseWayStation()
  if(plan.treasure)return layTreasure(plan)
  if(plan.battlegroups)return holdBattlegroups()
@@ -8365,24 +8369,55 @@ async function recoverRelic(s,p){const battle=G,key=turnKey(),note=search921(G,s
  }
  markWrecks()
 }
-function trialPlay(){return !!missionPlan().loot||['objectives','perimeter'].includes(SC()?.fan?.goal?.result)}
+function trialPlay(){return !!missionPlan().loot||!!missionPlan().hulkLoot||['objectives','perimeter'].includes(SC()?.fan?.goal?.result)}
 const timed=()=>pack754()||!!missionPlan().hours
 /* Squads worth bringing home: two or more that have grown, and no ship already on its way for them. */
 const podsAtRisk=team=>!!G.pods49&&G.corpse.hp>0&&G.pods49.filter(q=>q.team===team&&!q.dead&&!q.banked&&q.born<G.turn).length>=2&&!G.ships.some(s=>s.team===team&&alive(s)&&s.order==='retros')
 /* The harvested corpse: armour 4, fifteen hits, shot at as a closing capital ship. */
 const corpseTarget=()=>({x:0,z:0,base:.3,team:2,crit:{},ups:[],weapons:[],hp:15,maxHp:15,unit:{ships:[]}})
-function corpseGuns(s){
+function corpseGuns(s,t=corpseTarget(),side='front'){
  if(!alive(s)||s.low||grounded(s))return {dice:0,guns:[]}
- const t=corpseTarget(),d=distCm(s,t),arc=arcOf(bearing(s,0,0))
+ const d=distCm(s,t),arc=arcOf(bearing(s,t.x,t.z))
  const guns=s.weapons.filter(w=>(w.fp||w.lance)&&!w.fired&&!w.direct&&arcsOf(w).includes(arc)&&d<=w.range&&!disabled(s,w,t)&&!blocked(s,t))
  const sum=k=>guns.reduce((n,w)=>n+output(s,w[k]||0,halves(s)),0)
- return {guns,dice:gunDice(sum('fp'),finalCol757(t,colOf('front')+range45(s,t,d)))+sum('lance')}
+ const guns5=gunDice(sum('fp'),finalCol757(t,colOf(side)+range45(s,t,d)));return {guns,shots:guns5,dice:guns5+sum('lance')}
 }
 function corpseFire(s){
  const {guns,dice}=corpseGuns(s);for(const w of guns)w.fired=true
  play('boom',.6);const lock=s.order==='lock';let hits=0
  for(let i=0;i<dice;i++)if(d6()>=4||lock&&d6()>=4)hits++
  return hits
+}
+/* The drifting hulk: eight hits, armour 5+, and the shields of whichever ship is boarding or towing it. */
+const hulkAim=s=>{const h=G.perimeter33,t={...corpseTarget(),x:h.x,z:h.z,yaw:h.yaw,base:hulkLoot.base,hp:h.hp,maxHp:hulkLoot.hits};return corpseGuns(s,t,arcOf(bearing(t,s.x,s.z)))}
+function hulkFire(s){
+ const h=G.perimeter33,{guns,shots,dice}=hulkAim(s),host=h.tug||G.ships.find(q=>q.search33&&alive(q));for(const w of guns)w.fired=true
+ play('boom',.6);let hits=0
+ for(let i=0;i<dice;i++){const need=i<shots?hulkLoot.armour:4;if(d6()>=need||s.order==='lock'&&d6()>=need)hits++}
+ const shields=host?Math.max(0,host.shields-G.blasts.filter(b=>Math.hypot(b.x-h.x,b.z-h.z)<hulkLoot.base+BM).length):0,held=Math.min(shields,hits)
+ for(let i=0;i<held;i++){const a=i*2.4;G.blasts.push(blastAt(h.x+hulkLoot.base*Math.cos(a),h.z+hulkLoot.base*Math.sin(a)))}
+ return hits-held
+}
+/* "Up to a quarter of it is stationed within 20 cms" with one ship boarding; the rest are shared over areas 1 to 3. */
+async function postHulkGuard(){
+ setupDraft(G,SC().fan.map)
+ const d=DEF(),own=G.units.filter(u=>u.team===d),cost=u=>u.ships.reduce((n,s)=>n+shipPts(s),0),cap=LIMIT_(d)/4,guard=[]
+ let left=cap;const fits=()=>own.filter(u=>!guard.includes(u)&&cost(u)<=left).sort((a,b)=>cost(b)-cost(a))
+ while(left>0){const list=fits();if(!list.length)break
+  const pick=isAI(d)||G.auto||globalThis.bfgBench?(guard.length?null:list[0]):list[await menu385('HULK GUARD · up to '+left+' points',[...list.map(u=>u.name+' · '+cost(u)),...(guard.length?['DONE']:[])],true)]
+  if(!pick)break;guard.push(pick);left-=cost(pick)}
+ if(!guard.length)guard.push(fits()[0]||own.reduce((a,b)=>cost(b)<cost(a)?b:a))
+ const h=G.perimeter33,crew=guard.flatMap(u=>u.ships);let i=0
+ for(const u of guard)placeUnit(u,{yaw:Math.PI/2,div:0,spots:u.ships.map(s=>{const k=i++;s.guard33=true;if(!k)return {s,x:h.x+s.base+hulkLoot.base,z:h.z};const a=k*2*Math.PI/Math.max(4,crew.length);return {s,x:h.x+1.2*Math.cos(a),z:h.z+1.2*Math.sin(a)}})})
+ crew[0].search33=true
+ const rest=own.filter(u=>!guard.includes(u));shareAreas(rest.map(cost)).forEach((k,j)=>rest[j].watch33=k)
+ say(crew[0].name+' is aboard the hulk','The rest of the fleet is shared over areas 1, 2 and 3')
+}
+function drawHulk(){
+ const h=G.perimeter33;if(!h)return
+ if(h.off||h.destroyed){if(h.body){destroyFx(h.body);h.body=null;if(h.destroyed)burst(h.x,h.z,[1,.6,.3],.6,24)}return}
+ h.body??=spawnFx({...draw253('lunar'),label:true,at:[1,h.x,SHIP_Y,h.z],size:SIZES.lunar,color:[.72,.1,45],rotation:[.12,h.yaw,.55]})
+ h.body.at.x=h.x;h.body.at.z=h.z;h.body.rotation.y=h.yaw
 }
 function wreckDebris(count){
  for(let i=0;i<count;i++){const r=.16*Math.sqrt(i+.5)*1.3,a=i*2.399963;G.blasts.push(blastAt(r*Math.cos(a),r*Math.sin(a)))}
@@ -8401,7 +8436,7 @@ async function doTrial(phase,team,s,p){
  const game=G
  await draftStep(G,phase,team,{atk:ATK(),alive,roll:d6,ld:q=>q.ld??q.unit?.ld??cmdLd(q),
  crew:q=>Math.max(q.faction==='chaos'?q.veteran55?2:1:0,q.marine1117||q.faction==='marines'||q.company34||hasUp(q,'csm265')||q.sisters?2:0,q.faction==='orks'?q.veteran55||hasUp(q,'kboss')?2:1:0),
- debris:wreckDebris,token:lootSpot,corpseDice:q=>corpseGuns(q).dice,corpseFire,
+ debris:wreckDebris,token:lootSpot,corpseDice:q=>corpseGuns(q).dice,corpseFire,hulkGuns:q=>hulkAim(q).dice,hulkFire,
  kill:q=>{q.dead=true;q.hp=0;q.hulk='drifting';lose79(q)},
  choose:(q,title,body,auto)=>FORK||G.auto||isAI(q.team)?auto:ask({title,body:q.name+' · '+body,yes:'YES',no:'NO'}),
  msg:(q,n)=>{say(q.name,n);float(q,n,'#ffe194');play('click',.6)}},s,p)
@@ -8410,9 +8445,10 @@ async function doTrial(phase,team,s,p){
  if(!q.tag)q.tag=spawnFx({label:true,at:[1,q.x,.25,q.z],text:'◇ LOOT',style:'pointer-events:none;font:bold 13px Georgia;color:#ffda84;text-shadow:0 1px 3px black'})
  if(q.owner)q.tag.text=''
  }
+ drawHulk()
  for(const q of G.contacts38||[G.perimeter33].filter(Boolean)){
  if(!q.tag)q.tag=spawnFx({label:true,at:[1,q.x,.48,q.z],text:'',style:'pointer-events:none;font:bold 14px Georgia;color:#ffda84;text-shadow:0 1px 3px black'})
- q.tag.at=[1,q.x,.48,q.z];q.tag.text=q.off||q.used?'':q===G.perimeter33?'◆ HULK '+(q.exhausted?'EMPTY':q.tug?'TOW':''):'◇ CONTACT'
+ q.tag.at=[1,q.x,.48,q.z-(q===G.perimeter33?.75:0)];q.tag.text=q.off||q.used||q.destroyed?'':q===G.perimeter33?'◆ HULK '+q.hp+'/'+hulkLoot.hits+(q.tug?' · TOWED':'')+(q.exhausted?' · NO TECH LEFT':''):'◇ CONTACT'
  }
 }
 async function recoverConvoy(){
@@ -10100,7 +10136,7 @@ function relicBound22(s){return scenarioRules(G).relicHunt&&s&&(carriesRelic(s)|
 function mayDisengage(s){if(s.towedHulk||s.gasHold&&s.team===DEF()||nebulaStorm()&&s.norduunCargo)return false
  if(missionPlan().arcianr&&(s.team===DEF()||tauHeld(G.ships,s,ATK(),crippled)))return false
  if(evacuation()&&pinned(G.ships,s.team,DEF()))return false
- if(G.perimeter33||relicBound22(s))return false;
+ if(s.search33||s.towing33||G.perimeter33&&!G.perimeter33.race||relicBound22(s))return false;
  return mayWithdraw(missionPlan(),s,ATK(),G.turn,{isAI,cargo:cargo774,grips:grips5,ambushed})
 }
 const canLeave50=mayDisengage /* archived bench binding */
@@ -13274,7 +13310,7 @@ if(G.prey&&s.team===ATK()){const h=G.prey;return normal75(s,x,z,yaw)-26*Math.hyp
 if(trialPlay()&&!s.low&&G.loot){const left=G.loot.filter(t=>!t.owner);return normal75(s,x,z,yaw)-(left.length?6*Math.min(...left.map(t=>Math.hypot(x-t.x,z-t.z))):0)}
 if(G.lair&&!G.lair.done&&s.team===ATK())return normal75(s,x,z,yaw)-22*Math.hypot(x,z)
 if(orbitRacer(s)&&!s.low&&G.lop)return normal75(s,x,z,yaw)-22*Math.max(0,Math.hypot(x-G.lop.x,z-G.lop.z)-G.lop.r-G.lop.well)
-if(trialPlay()&&!s.low){const h=G.perimeter33,q=G.contacts38?.filter(t=>!t.used),escape=s.tech33||s.towing33||s.parts38;const d=escape?Math.min(9-Math.abs(x),6-Math.abs(z)):q?.length?Math.min(...q.map(t=>Math.hypot(x-t.x,z-t.z))):h&&!h.off||G.pods49||SC()?.fan?.goal?.report==='eggs'?Math.hypot(x-(h?.x||0),z-(h?.z||0)):0;return normal75(s,x,z,yaw)-22*d}if(SC()?.fan?.goal?.report==='artefact')return normal75(s,x,z,yaw)+seek921(G,s,x,z);if(missionPlan().override==='barrage'&&s.team===ATK()&&!s.low&&!s.escort)return -48*Math.abs(Math.hypot(x+6,z+3)-1.3);if(slot1146()&&s.team===DEF())return -65*Math.hypot(x-7,z);if(s.infiltrate1071)return objectiveAI().infiltrate(s,x,z,yaw);if(isPrototype())return goal1075(s,x,z,yaw);if(patrol1062()&&s.team===ATK())return scout1062(s,x,z);if(series1044())return normal75(s,x,z,yaw)+aim1044(s,x,z);if(isDiversion())return objectiveAI().aims.crowe(s,x,z)+normal75(s,x,z,yaw)*.2;if(isDarkness()&&s.team===ATK()&&clear895())return objectiveAI().aims.colony(s,x,z);if(isVisions()&&s.team===ATK()&&G.trader877&&mindOf(s.team)!=='sharp'){const t=G.holder877||G.trader877;return normal75(s,x,z,yaw)+(s.captive877?-45*Math.min(HW-Math.abs(x),HD-Math.abs(z)):-(s.escort?3:18)*Math.hypot(x-t.x,z-t.z))}
+if(trialPlay()&&!s.low){const h=G.perimeter33,q=G.contacts38?.filter(t=>!t.used),escape=s.tech33||s.towing33||s.parts38;const d=escape?Math.min(9-Math.abs(x),6-Math.abs(z)):q?.length?Math.min(...q.map(t=>Math.hypot(x-t.x,z-t.z))):h&&!h.off||G.pods49||SC()?.fan?.goal?.report==='eggs'?Math.hypot(x-(h?.x||0),z-(h?.z||0)):0;return normal75(s,x,z,yaw)-(h?.race&&!escape&&G.ships.some(q=>q!==s&&q.team===s.team&&alive(q)&&(q.search33||q.towing33))?4:22)*d}if(SC()?.fan?.goal?.report==='artefact')return normal75(s,x,z,yaw)+seek921(G,s,x,z);if(missionPlan().override==='barrage'&&s.team===ATK()&&!s.low&&!s.escort)return -48*Math.abs(Math.hypot(x+6,z+3)-1.3);if(slot1146()&&s.team===DEF())return -65*Math.hypot(x-7,z);if(s.infiltrate1071)return objectiveAI().infiltrate(s,x,z,yaw);if(isPrototype())return goal1075(s,x,z,yaw);if(patrol1062()&&s.team===ATK())return scout1062(s,x,z);if(series1044())return normal75(s,x,z,yaw)+aim1044(s,x,z);if(isDiversion())return objectiveAI().aims.crowe(s,x,z)+normal75(s,x,z,yaw)*.2;if(isDarkness()&&s.team===ATK()&&clear895())return objectiveAI().aims.colony(s,x,z);if(isVisions()&&s.team===ATK()&&G.trader877&&mindOf(s.team)!=='sharp'){const t=G.holder877||G.trader877;return normal75(s,x,z,yaw)+(s.captive877?-45*Math.min(HW-Math.abs(x),HD-Math.abs(z)):-(s.escort?3:18)*Math.hypot(x-t.x,z-t.z))}
  if(isColdRun()&&s.runner882&&mindOf(s.team)!=='sharp')return -65*Math.hypot(x+8.75,z)
  if(isTears()&&s.team===ATK()&&!s.escort){const threats=G.ships.filter(t=>t.team!==s.team&&!t.dead&&(alive(t)||t.spectral66));if(threats.length)return normal75(s,x,z,yaw)-10*Math.abs(3-Math.min(...threats.map(t=>Math.hypot(t.x-x,t.z-z))))-8*Math.max(0,Math.abs(x)-6,Math.abs(z)-4)}
  if(missionPlan().fleet==='comet'&&!G.link731&&s.team===ATK()){const q=s===G.mara731?G.contact731:G.mara731;return -50*Math.hypot(x-q.x,z-q.z)}const v=normal75(s,x,z,yaw)+close780(s,x,z);if(s===G.pk&&G.mach&&!G.machDown){const f=fwd(yaw),px=G.mach.x-x,pz=G.mach.z-z;return v-30*Math.hypot(px,pz)-40*Math.max(0,Math.abs(px*f[1]-pz*f[0])-G.mach.r*.5)-(px*f[0]+pz*f[1]<0?200:0)}if(G.scen==='conquest'&&!crippled(s))return v-(G.turn>=maxTurns()-1?80:14)*Math.abs(Math.hypot(x,z)-2.1);if(G.iy&&G.apl&&s.team===ATK()&&!s.low&&(!s.escort||capacity75(s)))return v-20*Math.abs(Math.hypot(x-G.apl.x,z)-G.apl.r-.55);if(G.scen==='pelu'&&s.team===DEF())return v-15*Math.abs(Math.hypot(x,z)-2.25)-24*Math.abs(Math.hypot(x-2*Math.sin(yaw),z-2*Math.cos(yaw))-2.25);if(!G.strike75||s.team!==ATK()||G.bp75>=31)return v;const d=Math.hypot(x-G.strike75.x,z);return v-8*d+(d<=G.strike75.r+s.base?30:0)}
@@ -15505,6 +15541,7 @@ function vp(team,baseOnly=false) {if(holding()&&team===ATK())return 0;if(patrol1
   if(!baseOnly&&rule.armada&&team===ATK())v+=G.ships.reduce((n,s)=>n+(s.bonus821||0),0)
   if(scenarioRules(G).points)v+=scenarioRules(G).points(G,team);
   if(missionPlan().counterStrike)v+=cargoScore(G.ships,team,ATK())
+  if(G.perimeter33?.race)v+=lootScore(G.ships,G.perimeter33,team)
   if(inWarp()&&G.turn>maxTurns())v+=tideScore(G.ships,team,shipPts,s=>alive(s)&&!s.disengaged&&!s.lost&&!hurt(s))
   if(evacuation()&&team===DEF())v+=evacuationScore(G.ships,crippled)
   /* The page pays the Navy 75% for a crippled Chaos capital: the usual quarter and half as much again. */

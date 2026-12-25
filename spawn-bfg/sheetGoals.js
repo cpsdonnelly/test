@@ -8,6 +8,7 @@ import {nebulaLine,nebulaVerdict,subplots} from './nebula.js'
 import {evacuationTally,executionResult} from './executionHour.js'
 import {siegeWinner} from './fularis.js'
 import {cargoTally} from './counterStrike.js'
+import {lootReport} from './hulkLoot.js'
 import {towLine,towWinner,towedHulk} from './hulkTow.js'
 import {convoyLeft,norduunResult} from './norduun.js'
 import {mawLine,mawSide,mawTally} from './mawBlockade.js'
@@ -24,7 +25,8 @@ import {edgeSlack,crossingSlack,deliveryGoals,sheetLimits as limits} from './rul
 export const goals={
  31:{result:'drill',report:'drill'},
  35:{result:'objectives',report:'eggs'},37:{result:'objectives',report:'orbit'},38:{result:'objectives',report:'contacts'},49:{result:'objectives',report:'harvest'},
- 33:{result:'perimeter',report:'perimeter'},
+ 32:{stop:'counter',win:'vp',report:'salvage'},
+ 33:{stop:'counter',result:'perimeter',report:'perimeter'},
  205:{win:'artefact',report:'artefact'},
  44:{win:'artefact',report:'artefact'},
  3:{stop:'infiltrate'},7:{stop:'treasure',win:'treasure',report:'treasure'},5:{def:2},9:{stop:'raid',win:'vp',report:'raid'},
@@ -370,6 +372,7 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
   case 'resvar':{const all=traders(ships),v=resvarBonus(ships,atk,api.crippled)
    return points+safeTraders(ships).length+'/'+all.length+' Demiurg safe'+(v?' · '+v.text+' · +'+v.renown+' renown':'')+none}
   case 'counter':return cargoTally(ships,atk)+none
+  case 'salvage':return lootReport(ships,g.perimeter33,atk)+none
   case 'tow':return towLine(towedHulk(ships))+none
   case 'norduun':{const p=atk?theirs:mine;return norduunResult(ships,p).text+' · Imperial '+p+' of 230 VP'+none}
   case 'maw':return mawLine(mawTally(ships,g.mawMines))+none

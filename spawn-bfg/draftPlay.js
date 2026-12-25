@@ -1,3 +1,4 @@
+import {hulkLoot,hulkSpot} from './hulkLoot.js'
 // Held scenario actions. Only in draft trials. Values in table metres.
 export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i++){
  const [x,z]=a[i],[b,c]=a[i+1]||a[i],dx=b-x,dz=c-z,f=Math.max(0,Math.min(1,((t.x-x)*dx+(t.z-z)*dz)/(dx*dx+dz*dz||1)))
@@ -5,7 +6,7 @@ export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i
  }return false}
 export function setupDraft(g,map){
  const k=g.scen
- if(k==='fan90006')g.perimeter33={x:0,z:0,off:false,destroyed:false,exhausted:false,found:0}
+ if(k==='fan90006'||k==='fan90001')g.perimeter33={...hulkSpot(k==='fan90001'),race:k==='fan90001',hp:hulkLoot.hits,yaw:0,off:false,destroyed:false,exhausted:false,found:0}
  if(k==='fan90169')g.contacts38=map.filter(l=>l.startsWith('o ')).map(l=>{const [,x,z]=l.split(' ');return {x:x/10-9,z:z/10-6}})
  if(k==='fan90402'){g.pods49=[];g.corpse={hp:15}}
  if(k==='fan50041')g.loot=[]
@@ -26,8 +27,30 @@ export async function draftStep(g,phase,team,api,single,p){
  const candidates=fleet.filter(s=>!s.escort)
  for(const s of candidates)if(s===candidates.at(-1)||await choose(s,'Egg carrier?','Cannot collect eggs. Stores any number.',true)){s.carrier35=true;msg(s,'Egg carrier');break}
  }
+ const aboard=()=>g.ships.filter(q=>q.search33&&alive(q)),seeks=h&&(h.race||team===atk),live=h&&!h.off&&!h.destroyed
+ const tow=async(s,auto)=>{
+  if(!seeks||s.escort||h.tug||aboard().length||!await choose(s,'Tow the hulk?','10 cm per move · '+(h.race?'D6 × 75 VP':'4 points')+' if it leaves the table with you',auto))return false
+  h.tug=s;h.towTeam=team;h.drift=null;h.tx=s.x;h.tz=s.z;h.yaw=s.yaw;s.towing33=true;g.undo=null;msg(s,'Towing the hulk');return true}
+ if(h?.towedOff&&h.race&&h.prize==null){h.prize=roll();msg(g.ships.find(q=>q.edge33&&q.team===h.towTeam),'Hulk recovered · '+h.prize+' × 75 VP')}
  if(h&&phase==='end'&&h.tug?.dead){h.drift=h.tug.team;h.tug.towing33=false;h.tug=null}
- if(h&&phase==='shoot'&&h.drift===team&&!h.off){h.x-=Math.sin(h.yaw);h.z-=Math.cos(h.yaw);h.off=Math.abs(h.x)>9||Math.abs(h.z)>6}
+ if(live&&phase==='shoot'&&h.tug?.dead){h.drift=h.tug.team;h.tug.towing33=false;h.tug=null}
+ if(live&&phase==='shoot'&&h.drift===team){h.x-=Math.sin(h.yaw);h.z-=Math.cos(h.yaw);h.off=Math.abs(h.x)>9||Math.abs(h.z)>6}
+ /* The defenders of option B hold their fire until the guard is gone. */
+ if(live&&!h.off&&phase==='shoot'&&api.hulkGuns&&(seeks||!g.ships.some(q=>q.guard33&&alive(q)))){
+  const ready=fleet.filter(q=>api.hulkGuns(q)>0)
+  if(ready.length&&await choose(ready[0],'Fire on the hulk?',h.hp+' hits left, armour 5+ · you choose which ships fire',!!h.tug&&h.tug.team!==team))for(const q of ready){
+   if(h.destroyed||!await choose(q,'Fire at the hulk?',api.hulkGuns(q)+' dice',true))continue
+   const hits=api.hulkFire(q);h.hp=Math.max(0,h.hp-hits);g.undo=null;msg(q,h.hp?hits+' hits · hulk '+h.hp+' left':'Hulk destroyed')
+   if(!h.hp){h.destroyed=true;for(const t of g.ships)t.search33=t.towing33=false;h.tug=null}
+  }
+ }
+ /* Two crews aboard fight in every End Phase, on race modifiers alone, and neither searches that turn. */
+ if(live&&phase==='end'){
+  const a=aboard().find(q=>q.team===team),b=aboard().find(q=>q.team!==team)
+  if(a&&b){const diff=roll()+crew(a)-roll()-crew(b),win=diff>0?a:b,lose=diff>0?b:a;h.fight=g.turn;g.undo=null
+   if(!diff)msg(a,'Fight aboard the hulk drawn')
+   else{win.tech33=(win.tech33||0)+(lose.tech33||0);lose.tech33=0;lose.search33=false;kill(lose);msg(win,'Won the fight aboard the hulk')}}
+ }
  for(const s of single?[single]:fleet){
  const near=(q,r)=>Math.hypot(q.x-s.x,q.z-s.z)<=r+.00001
  if(phase==='move'&&g.contacts38){
@@ -48,21 +71,17 @@ export async function draftStep(g,phase,team,api,single,p){
  if(g.loot&&phase==='move'&&s.order!=='aaf')for(const q of g.loot)if(!q.owner&&trail(p,q,s.base)&&await choose(s,'Take the loot?','D6 × 10 VP if this ship survives',true)){q.owner=s;g.undo=null;msg(s,'Loot aboard · '+g.loot.filter(t=>t.owner===s).length)}
  if(h&&!h.off&&!h.destroyed){
  if(phase==='move'&&s.towing33){h.x+=s.x-h.tx;h.z+=s.z-h.tz;h.tx=s.x;h.tz=s.z;h.yaw=s.yaw;g.undo=null}
- if(phase==='move'&&!s.towing33&&!s.search33&&near(h,s.base+.125)){
- const rival=fleet=>fleet.search33&&alive(fleet)
- const other=g.ships.find(rival)
- if(other?.team===team)continue
- if(!other&&!h.tug&&!s.escort&&team===atk&&await choose(s,'Tow hulk?','10 cm per move · exit for 4 points',h.exhausted)){
- h.tug=s;h.drift=null;h.tx=s.x;h.tz=s.z;h.yaw=s.yaw;s.towing33=true;g.undo=null;msg(s,'Towing hulk');continue}
- if((other||h.tug&&team!==atk||team===atk&&!h.exhausted&&!h.tug)&&await choose(s,'Board hulk?',other?'Fight the boarding crew':'Stop and board',true)){
+ if(phase==='move'&&!s.towing33&&!s.search33&&near(h,s.base+hulkLoot.base)){
+ const crews=aboard(),rival=crews.find(q=>q.team!==team),theirs=h.tug&&h.tug.team!==team
+ if(crews.some(q=>q.team===team))continue
+ if(await tow(s,h.exhausted||h.race&&h.found>0))continue
+ if((rival||theirs||h.drift!=null||seeks&&!h.exhausted&&!h.tug)&&await choose(s,'Board the hulk?',rival?'Fight the crew already aboard':theirs?'Stops the tow':'No moving or firing while aboard',!rival||crew(s)>=crew(rival))){
  g.undo=null;h.drift=null;if(h.tug){h.tug.towing33=false;h.tug=null}
- if(other){const diff=roll()+crew(s)-roll()-crew(other);h.fight=g.turn;if(!diff){msg(s,'Boarding tied');continue}
- const loser=diff>0?other:s,winner=diff>0?s:other;winner.tech33=(winner.tech33||0)+(loser.tech33||0);loser.tech33=0;loser.search33=false;kill(loser);msg(winner,'Boarding won');if(loser===s)continue}
- s.search33=true;msg(s,'Boarded')
+ s.search33=true;msg(s,'Boarded the hulk')
  }}
- if(phase==='end'&&s.search33){if(team===atk&&!h.exhausted&&h.fight!==g.turn){const n=roll(),need=s.need33||5
- if(n>=need){s.tech33=(s.tech33||0)+1;s.need33=5;if(++h.found>=2&&roll()<h.found)h.exhausted=true;msg(s,'Tech aboard · '+s.tech33)}else{s.need33=Math.max(2,need-1);msg(s,'Next search '+s.need33+'+') }}
- if(h.exhausted||!await choose(s,'Stay aboard?',`Tech ${s.tech33||0} · no movement or fire`,!s.tech33)){s.search33=false;s.need33=5}}
+ if(phase==='end'&&s.search33){if(seeks&&!h.exhausted&&h.fight!==g.turn){const n=roll(),need=s.need33||5
+ if(n>=need){s.tech33=(s.tech33||0)+1;s.need33=5;if(++h.found>=2&&roll()<h.found)h.exhausted=true;msg(s,'Tech aboard · '+s.tech33+(h.exhausted?' · no more to find':''))}else{s.need33=Math.max(2,need-1);msg(s,'Nothing found · next search '+s.need33+'+') }}
+ if(h.exhausted&&seeks||!await choose(s,'Stay aboard?',`Tech ${s.tech33||0} · no movement or fire`,!s.tech33)){s.search33=false;s.need33=5;await tow(s,h.exhausted||!!h.race)}}
  }
  if(k==='fan50406'&&!s.carrier35){
  if(phase==='shoot'&&s.eggs35){for(const t of fleet.filter(t=>t!==s&&(t.carrier35||!t.eggs35)&&near(t,1)).sort((a,b)=>Number(!!b.carrier35)-Number(!!a.carrier35))){if(await choose(s,'Pass egg?',t.name,!!t.carrier35)){s.eggs35--;t.eggs35=(t.eggs35||0)+1;msg(t,'Eggs · '+t.eggs35);break}}}
