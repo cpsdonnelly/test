@@ -1,3 +1,4 @@
+28b49f0a 2026-12-25 Claude Tuning games count as training data again: they had been labelled test-only since 22 December
 ae57904f 2026-12-25 Claude Save every training game, packed small: positions, actions and dice
 360ff1d7 2026-12-25 Claude Warp Space: any facing, and the right hint while markers go down
 5fd3cee9 2026-12-25 Claude Finish Cerberus Scenario 2: Warp Space, solo only

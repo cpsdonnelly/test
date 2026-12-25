@@ -397,7 +397,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         if(played!==scen&&!chapterBudget)throw Error('missing chapter muster '+key)
         if(chapterBudget&&!chapterBudget.chapterLists.every((list,i)=>list===a.G.fleets?.[i]?.list))throw Error('chapter fleets changed '+key)
         const budget=chapterBudget??{muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i))}
-        const rec={purpose:pilot||process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
+        const rec={purpose:process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
         ...(minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),lastTape,snaps}
         save(rec)}
     }

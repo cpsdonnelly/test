@@ -9,7 +9,7 @@ import {inventory} from '../learned/recordings.mjs'
 // glob.f32 (GLOB_N per position), scen.u8, margin.f32, result.u8 (0 win, 1 draw, 2 loss for the side to act),
 // game.u32 (game index, to group positions); meta.json describes them.
 import { mkdirSync, openSync, writeSync, closeSync, writeFileSync } from 'node:fs'
-import { gamesIn, savedFiles } from './packing.mjs'
+import { forTraining, gamesIn, savedFiles } from './packing.mjs'
 import * as F from './features.mjs'
 import {pairedBudget,staleDraft,correctedBudget} from './pairedBudget.mjs'
 import {pilotIdentity} from './pilotIdentity.mjs'
@@ -65,7 +65,7 @@ let gi = 0
 for (const file of savedFiles(src)) {
   for await (const saved of gamesIn(src + '/' + file, () => { stats.cutShort = (stats.cutShort || 0) + 1 })) {
     let rec = saved
-    if(rec.purpose && rec.purpose!=='candidate'){stats.skipped++;continue}
+    if(!forTraining(rec)){stats.skipped++;continue}
     if (/^control(?:922|2m4545)\//.test(rec.key)) { stats.controls=(stats.controls||0)+1; continue }
     if (rec.rules !== epochOf(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
@@ -108,5 +108,6 @@ for (const s of Object.values(splits)) s.close()
 if(pilots!==null){closeSync(pilots);stats.pilotSource=process.env.PILOT_RUN;stats.pilotFile='pilots.ndjson'}
 const meta = { ...(freshSearch?{pilotSlots:['sharp','heur','search']}:{}), rules: RULES_EPOCH, splitBy:'fixture', version: F.VERSION, ENT_N: F.ENT_N, GLOB_N: F.GLOB_N, CTX_N: F.CTX_N, PAIR_N: F.PAIR_N, MAX_ENT: F.MAX_ENT, GEO: F.GEO, GEO_N: F.GEO_N, SCENARIOS: F.SCENARIOS, PER_GAME, HOLD, HOLDRULES,
   splits: Object.fromEntries(Object.entries(splits).map(([k, s]) => [k, { positions: s.n, rows: s.rows }])), ...stats }
+if (!stats.positions) { console.error('No usable games: ' + (stats.oldRules || 0) + ' were played under older rules and ' + stats.skipped + ' were not training games.'); process.exit(1) }
 writeFileSync(out + '/meta.json', JSON.stringify(meta, null, 1))
 console.log(JSON.stringify({ games: stats.games, usable:stats.usable, positions: stats.positions, skipped: stats.skipped, campaignHolds: stats.campaignHolds||0, campaignRepairs: stats.campaignRepairs||0, oldRules: stats.oldRules || 0, ...(stats.cutShort ? { cutShort: stats.cutShort } : {}), overflow: stats.overflow, splits: meta.splits }))

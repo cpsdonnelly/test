@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import {execFileSync} from 'node:child_process'
-import {BLOCK,gamesIn,packGame,readGame,recorder,savedFiles,unpackGame} from '../learned/packing.mjs'
+import {BLOCK,forTraining,gamesIn,packGame,readGame,recorder,savedFiles,unpackGame} from '../learned/packing.mjs'
 const dir=fs.mkdtempSync(os.tmpdir()+'/packing-')
 const all=async(d,cut)=>{const out=[];for(const f of savedFiles(d))for await(const r of gamesIn(d+'/'+f,cut))out.push(r);return out}
 try{
@@ -18,5 +18,6 @@ try{
  const plain=play(),saved=play(0,{SNAP:dir+'/b'});assert.equal(saved,plain,'saving does not change play')
  const real=await all(dir+'/b');assert.equal(real.length,4,'every game, both seats')
  for(const r of real){const tape=r.snaps.map(s=>s.tape).join(' ')+r.lastTape;assert.match(tape,/\bM\d+ /);assert.match(tape,/\bF\d+ [\d.,]+:[1-6]/);assert(r.terrain&&Object.keys(r.fleet).length>=r.snaps[0].ships.length)}
+ assert(real.every(forTraining));assert(forTraining({purpose:'independent',key:'stage-base-ab-3/0'}));assert(!forTraining({purpose:'independent',key:'golden/1'}))
  console.log('saved games keep every value;',real.length,'recorded with actions and dice')
 }finally{fs.rmSync(dir,{recursive:true})}

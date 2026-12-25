@@ -63,6 +63,8 @@ export function recorder(stem){
   renameSync(file+'.part',file);unlinkSync(live);waiting=0
  }
 }
+/* Games to learn from. From 22 to 25 December the tuner's own games were labelled 'independent' by mistake; their keys name the tuning stage. */
+export const forTraining=rec=>!rec.purpose||rec.purpose==='candidate'||/^(?:stage-|sharp2m4545-)/.test(rec.key)
 export const savedFiles=dir=>readdirSync(dir).filter(f=>/\.ndjson\.(gz|br)$/.test(f)).sort()
 /* Every whole game in one file. A crash can cut the last game short: the ones before it still count, and onCut hears of it. */
 export async function* gamesIn(file,onCut=()=>{}){

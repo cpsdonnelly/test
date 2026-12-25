@@ -1,3 +1,4 @@
+import {gamesIn,savedFiles} from '../learned/packing.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -68,6 +69,7 @@ try{
  const rows=text.trim().split('\n').map(JSON.parse),res=JSON.parse(fs.readFileSync(trial+'.result'))
  assert.equal(rows.length,6);assert.equal(res.gamesTotal,24);assert.equal(res.tailSteps,2);assert.deepEqual(res.weights,resultAt(rows))
  assert(fs.readdirSync(root+'/snaps').length>0)
+ for(const f of savedFiles(root+'/snaps'))for await(const g of gamesIn(root+'/snaps/'+f))assert.equal(g.purpose,'candidate','tuning games feed the learned evaluation')
  let idle=0,changes=0
  for(const [i,row] of rows.entries()){
   assert.equal(row.matched,1);assert.equal(row.skipped.length,0);assert.equal(Object.values(row.seatGames).reduce((s,n)=>s+n),4)
