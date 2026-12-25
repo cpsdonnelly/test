@@ -108,6 +108,21 @@ export function drawScenario(seed,key,list,goals,weight){
  const tickets=list.flatMap(s=>Array(goals.has(s)?weight:1).fill(s))
  return tickets[Math.floor(seed('scen/'+key)()*tickets.length)]
 }
+/* An update is thousands of games. Each finished pair goes in <ledger>.step, so a run stopped halfway plays only the
+   rest. Update k's weights and battles follow from the ledger, so the kept games are the ones it would play again. */
+export function stepJournal(file,id){
+ const have={1:{},'-1':{}}
+ let lines=[]
+ try{lines=fs.readFileSync(file,'utf8').split('\n')}catch{}
+ const rows=[]
+ for(const line of lines){try{rows.push(JSON.parse(line))}catch{break}}
+ const same=rows[0]?.step===id
+ if(same)for(const r of rows.slice(1))have[r.sign][r.i]=r.res
+ fs.writeFileSync(file,[{step:id},...(same?rows.slice(1):[])].map(r=>JSON.stringify(r)+'\n').join(''))
+ return {kept:same?rows.length-1:0,
+  side:sign=>({have:have[sign],each:(i,res)=>{if(res?.played)fs.appendFileSync(file,JSON.stringify({sign,i,res})+'\n')}}),
+  done:()=>fs.rmSync(file,{force:true})}
+}
 export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,versus,fit,stat,gothic,mega,config,digest}){
  const e=process.env,stage=e.PILOT_STAGE||'masked',tag=e.RUN_TAG||'',salt=runSalt(tag)
  if(!Number.isSafeInteger(steps)||steps<1||!Number.isSafeInteger(pairs)||pairs<1||!ledger)throw Error('tune <steps> <pairs> <new ledger>')
@@ -160,7 +175,9 @@ export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,v
   const dirs=fx.map((_,i)=>nudges(k,i,params.length,salt))
   // Built one at a time as games are sent out, so a full step doesn't hold 1,000 copies in memory.
   const side=sign=>j=>val(u.map((x,i)=>can[i]?x+sign*c*dirs[j][i]:x))
-  const plus=await versus(side(1),fx,frozen),minus=await versus(side(-1),fx,frozen)
+  const journal=stepJournal(ledger+'.step',layout+'/'+k)
+  if(journal.kept)console.log('Picking up update',k+1,'with',journal.kept,'of',2*fx.length,'pairs already played')
+  const plus=await versus(side(1),fx,frozen,journal.side(1)),minus=await versus(side(-1),fx,frozen,journal.side(-1))
   const {active,seats,samples,skipped,tags}=collect(plus,minus,fx)
   const diffs=samples.map(i=>fit(plus[i])-fit(minus[i]))
   const fp=stat(samples.map(i=>fit(plus[i]))).m,fm=stat(samples.map(i=>fit(minus[i]))).m,diff=stat(diffs)
@@ -169,7 +186,7 @@ export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,v
   if(!u.every(Number.isFinite))throw Error('nonfinite pilot update')
   const n=4*fx.length;games+=n;count(seats)
   const row={pilot:version,layout,config,stage,...(tag&&{tag}),...(k===0?{initial:Object.fromEntries(params.map(p=>[p.k,from[p.k]??p.v0]))}:{}),k,k0:0,games:n,gamesTotal:games,trainingGames:games,scenarios:config.scenarios,winWeight:config.win,weights:val(u),u,state,fPlus:100*fp,fMinus:100*fm,diffSE:samples.length>1?100*diff.se:null,scores:[plus,minus].map(xs=>stat(samples.map(i=>xs[i].score)).m),matched:samples.length,skipped,seatGames:seats,observed:[...active].sort(),paired:digest(JSON.stringify(samples.map(i=>plus[i].played)))}
-  fs.appendFileSync(ledger,JSON.stringify(row)+'\n');last=row;caps.push(skipped.length);tail.add(row.weights);await report()
+  fs.appendFileSync(ledger,JSON.stringify(row)+'\n');journal.done();last=row;caps.push(skipped.length);tail.add(row.weights);await report()
   console.log(JSON.stringify({k,games,matched:row.matched,skipped:skipped.length,observed:active.size,tail:tail.q.length}))
  }
  console.log('pilot result',ledger+'.result',tail.q.length,'of',tail.n,'steps')

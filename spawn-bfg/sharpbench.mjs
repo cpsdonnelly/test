@@ -409,8 +409,9 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
   const RECYCLE=+(process.env.RECYCLE||300),used=pool.map(()=>0)
   // play every job (one seeded pair each) across the workers; returns results in job order
   // a tuning battle that crashes is logged and left out like a runaway; more than 1 in 50 stops the run
-  async function run(jobs){const res=Array(jobs.length);let next=0,crashed=0
-    await Promise.all(pool.map(async (w,k)=>{while(next<jobs.length){const i=next++;if(++used[k]>RECYCLE){await w.terminate();w=pool[k]=new Worker(here,workerOptions);used[k]=1}res[i]=await new Promise(ok=>{const guard=jobs[i].pilot?setTimeout(()=>{console.error('Stalled pair',jobs[i].key);process.exit(2)},1200000):null;const done=m=>{clearTimeout(guard);w.off('message',done);w.off('error',fail);ok(m)},fail=e=>done({error:String(e?.stack||e)});w.on('message',done);w.on('error',fail);if(jobs[i].pilot&&mega&&i%50===0)console.log('pair',jobs[i].key,new Date().toISOString());w.postMessage(jobs[i])});if(/RUNAWAY/.test(res[i].error||'')){console.error(res[i].error.split('\n')[0]+': scored as a draw');res[i]={score:.5,margin:0,runaway:1};await w.terminate();w=pool[k]=new Worker(here,workerOptions);used[k]=0}if(res[i].error&&(jobs[i].pilot||process.env.SKIP_CRASHED)&&++crashed<=Math.max(3,jobs.length/50)){console.error('CRASHED '+jobs[i].key+' '+(res[i].error.split('\n').slice(0,2).join(' '))+': skipped');res[i]={score:.5,margin:0,runaway:1};await w.terminate();w=pool[k]=new Worker(here,workerOptions);used[k]=0}if(res[i].error)throw Error(res[i].error);if(jobs[i].review1326)console.log(JSON.stringify({only:jobs[i].only,mind:jobs[i].minds[0],...res[i]}))}}))
+  // have: results already in hand by job number, not played again; each(i,result) hears every finished pair
+  async function run(jobs,{have={},each}={}){const res=Array.from(jobs,(_,i)=>have[i]);let next=0,crashed=0
+    await Promise.all(pool.map(async (w,k)=>{while(next<jobs.length){const i=next++;if(have[i])continue;if(++used[k]>RECYCLE){await w.terminate();w=pool[k]=new Worker(here,workerOptions);used[k]=1}res[i]=await new Promise(ok=>{const guard=jobs[i].pilot?setTimeout(()=>{console.error('Stalled pair',jobs[i].key);process.exit(2)},1200000):null;const done=m=>{clearTimeout(guard);w.off('message',done);w.off('error',fail);ok(m)},fail=e=>done({error:String(e?.stack||e)});w.on('message',done);w.on('error',fail);if(jobs[i].pilot&&mega&&i%50===0)console.log('pair',jobs[i].key,new Date().toISOString());w.postMessage(jobs[i])});if(/RUNAWAY/.test(res[i].error||'')){console.error(res[i].error.split('\n')[0]+': scored as a draw');res[i]={score:.5,margin:0,runaway:1};await w.terminate();w=pool[k]=new Worker(here,workerOptions);used[k]=0}if(res[i].error&&(jobs[i].pilot||process.env.SKIP_CRASHED)&&++crashed<=Math.max(3,jobs.length/50)){console.error('CRASHED '+jobs[i].key+' '+(res[i].error.split('\n').slice(0,2).join(' '))+': skipped');res[i]={score:.5,margin:0,runaway:1};await w.terminate();w=pool[k]=new Worker(here,workerOptions);used[k]=0}if(res[i].error)throw Error(res[i].error);each?.(i,res[i]);if(jobs[i].review1326)console.log(JSON.stringify({only:jobs[i].only,mind:jobs[i].minds[0],...res[i]}))}}))
     return res}
   const stat=v=>{const m=v.reduce((a,b)=>a+b,0)/v.length,se=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/(v.length*(v.length-1)));return {m,se}}
   const fixtures=(tag,pairs)=>RANDN?drawMatches(tag).flatMap((match,j)=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+j+'/'+match+'/'+i}))):MATCHES.flatMap(match=>Array.from({length:pairs},(_,i)=>({match,key:tag+'/'+match+'/'+i})))
@@ -428,7 +429,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
   if(!Number.isInteger(GOALW)||GOALW<1||!['defaults','hard'].includes(START))throw Error('GOALW is a whole number from 1, START is defaults or hard')
   const loadW=s=>{if(s.trim().startsWith('{'))return JSON.parse(s);const last=JSON.parse(readFileSync(s,'utf8').trim().split('\n').at(-1));return last.pilot?JSON.parse(readFileSync(s+'.result','utf8')).weights:last.weights}
   // weights: one set for every fixture, or a function giving each fixture its own
-  const versus=(weights,fx,opp)=>run(fx.map((f,i)=>({...f,minds:['sharp',OPP==='heur'?'heur':OPP==='sharp'||i%2?'sharp':'heur'],get weights(){return typeof weights==='function'?weights(i):weights},...(OPP==='heur'?{}:{opp}),varied:process.env.VARIED==='1'})))
+  const versus=(weights,fx,opp,keep)=>run(fx.map((f,i)=>({...f,minds:['sharp',OPP==='heur'?'heur':OPP==='sharp'||i%2?'sharp':'heur'],get weights(){return typeof weights==='function'?weights(i):weights},...(OPP==='heur'?{}:{opp}),varied:process.env.VARIED==='1'})),keep)
   const [mode,...args]=process.argv.slice(2)
   if(mode==='factions'){console.log('trained:',FACS.join(' ')||'(one faction: no faction factor)');console.log('never in MATCHES:',ALL_FACS.filter(f=>!FACS.includes(f)).join(' ')||'none');for(const w of pool)w.terminate();process.exit(0)}
   try{
@@ -511,7 +512,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
     const [steps,pairs,ledger]=args
     if(SCEN_LIST.some(s=>!TRAIN_FAN_SCENS.includes(s)&&!ALL_SCENS.includes(s)))throw Error('excluded scenario')
     await pilotTune({draw:GOALW>1?key=>drawScenario(seed,key,SCEN_LIST,GOAL_SCENS,GOALW):null,start:START==='hard'?liveHard():null,steps:+steps,pairs:+pairs,ledger,params:PARAMS,seed,fixtures,fit,stat,gothic,mega,digest,
-      versus:(weights,fx,frozen)=>versus(weights,fx.map(f=>({...f,pilot:true})),frozen),
+      versus:(weights,fx,frozen,keep)=>versus(weights,fx.map(f=>({...f,pilot:true})),frozen,keep),
       config:pilotConfig()})
   }
   if(mode==='tune'&&BUILDW){
