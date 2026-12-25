@@ -123,6 +123,20 @@ export const printedRosters={
    [['Pegasus','Achilles'],[7,7],null,['sword','sword']],
    ...[1,2,3].map(i=>['Evacuation Convoy '+i,null,null,Array(5).fill('transport'),[],null,{evacuee40126:true,quest:-1}])]}
  },
+ /* Warp Rift 44 p.15. No points are printed, so hulls keep their XR cost; a transport counts as 50. */
+ norduun:{
+  atk:{list:'gothic',rows:[
+   ['Vengeance',null,null,['vengeance396'],['gunn'],lead('Admiral',9,1),{grandCruiser:true,force:'imperial'}],
+   ['Cobra Squadron',null,null,['cobra','cobra','cobra','cobra'],[],null,{force:'imperial'}]]},
+  def:{list:'incursion',rows:[
+   ['Desolator',null,null,['desolator'],['sensor'],lead('Chaos Warmaster',9,1),{force:'A'}],
+   ['Endurance',null,null,['endurance'],[],null,{force:'A'}],
+   ['Infidel Squadron',null,null,['infidel','infidel','infidel'],[],null,{force:'A'}],
+   ['Inferno',null,null,['inferno'],[],null,{force:'B'}],
+   ['Dauntless Squadron',null,null,['dauntless','dauntless'],['dauntFish'],null,{force:'B'}],
+   ['Iconoclast Squadron',null,null,['iconoclast','iconoclast','iconoclast'],[],null,{force:'B'}],
+   ['Convoy',null,600,Array(12).fill('transport'),[],null,{force:'convoy',norduunCargo:true,quest:1}]]}
+ },
  antioc:{
   atk:{list:'gothic',rows:[
    ['Emperor’s Hammer',8,245,['overlord'],['moreAA']],

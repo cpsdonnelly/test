@@ -96,6 +96,7 @@ export const sheetTactics={
  '60201':{aim:'arcianr'},
  '80206':{aim:'fularis'},
  '30116':{aim:'maw'},
+ '40116':{aim:'norduun'},
  '80211':{aim:'traders'},
  '80126':{aim:'nebula'},
  '80201':{aim:'targets'},
@@ -220,6 +221,7 @@ export function makeObjectiveAI(board,api){
    planetRing:(s,x,z)=>s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,0,0,1.55),
    /* The Tau land troops. A crippled hive ship or cruiser of the first two forces is worth more off the far edge. */
    /* A Blackstone wants the planet closer; the defenders want a Blackstone inside their guns. */
+   norduun:(s,x,z)=>s.team!==ATK()||s.fixed?0:winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.norduunCargo&&alive(q)).map(q=>proximity(s,x,z,q.x+speedM(q),q.z,2))),
    /* A loaded minelayer wants the strip; the defenders want a minelayer inside their guns. */
    maw:(s,x,z)=>{
     if(s.fixed||s.low)return 0
@@ -365,6 +367,7 @@ export function makeObjectiveAI(board,api){
   evade:q=>attacker(q)?.25:0,
   flagEscape:q=>q.flag871?.5:0,
   nebula:q=>q.breaksFree?.5:0,
+  norduun:q=>q.norduunCargo?.2:q.grandCruiser?.3:0,
   flagship:q=>q.flag873?.5:0,
   flame:q=>q.cls==='flame4'?.5:0,
   haven:q=>q.homeward?.5:0,

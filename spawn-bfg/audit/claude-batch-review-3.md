@@ -358,3 +358,11 @@ Patrols use the `late` arrivals with `patrol:true`, one marker for each unit. Th
 The AI's minelayers hold their mines until at least one would land in the strip.
 
 Fixed with it: Siege of Fularis crashed when the defender's faction has no orbital weapon platform. A single crashed battle also stopped a whole tuning run; the tuner now logs `CRASHED`, leaves the pair out as it does a runaway, and stops only past 1 in 50.
+
+## Review 40 · The Engagement at Norduun (40116), Warp Rift 44 p.15-17
+
+`norduun.js` holds the four zones, the tracking penalties and the 230-point result table. `keepTrack` runs inside `priorityOK`; the storm's column shift, lances, thrust and torpedo rules each hook the function they change.
+Readings: exactly 230 counts as reached; a tracking test stands for the turn; bracing counts as a special order; beyond 60cm keeps the -3.
+Not built: the alternative Vanquisher fleet with its 300-point threshold.
+
+Fixed with it: Siege of Fularis also crashed when leftover defence points bought orbital mines, which have no planet to orbit there.
