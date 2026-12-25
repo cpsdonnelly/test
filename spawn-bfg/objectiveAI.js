@@ -1,3 +1,4 @@
+import {mawStrip} from './mawBlockade.js'
 import {suspects} from './wolfHunt.js'
 import {running} from './resvar.js'
 import {postOf} from './wayStation.js'
@@ -94,6 +95,7 @@ export const sheetTactics={
  '40126':{aim:'belatis'},
  '60201':{aim:'arcianr'},
  '80206':{aim:'fularis'},
+ '30116':{aim:'maw'},
  '80211':{aim:'traders'},
  '80126':{aim:'nebula'},
  '80201':{aim:'targets'},
@@ -218,6 +220,12 @@ export function makeObjectiveAI(board,api){
    planetRing:(s,x,z)=>s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,0,0,1.55),
    /* The Tau land troops. A crippled hive ship or cruiser of the first two forces is worth more off the far edge. */
    /* A Blackstone wants the planet closer; the defenders want a Blackstone inside their guns. */
+   /* A loaded minelayer wants the strip; the defenders want a minelayer inside their guns. */
+   maw:(s,x,z)=>{
+    if(s.fixed||s.low)return 0
+    if(s.team!==ATK())return winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.minelayer&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,2.5)))
+    if(!s.minelayer)return 0
+    const {x0,x1}=mawStrip(board.width());return winValue()*.6*proximity(s,x,z,(x0+x1)/2,z,.5)},
    fularis:(s,x,z)=>{
     if(s.fixed)return 0
     if(s.fularis){const p=terr().find(isPlanet);return p?winValue()*Math.max(0,1-Math.max(0,Math.hypot(x-p.x,z-p.z)-p.r-s.base-4)/8):0}

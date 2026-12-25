@@ -1,3 +1,7 @@
+e1482622 2026-12-25 Claude The Port Maw Blockade; a crashed battle no longer stops tuning; Fularis without platforms
+7d8c499a 2026-12-25 Claude Evaluation trainer: accept a side with no fleet to buy, baselines for every scenario, PART and a test score
+921d3e1d 2026-12-25 savi edited PROGRESS and SAVI TASKS
+3c4ba2aa 2026-12-25 platform edited architecture
 e48132be 2026-12-25 Claude Siege of Fularis: one planet, and it carries its name
 60e3de2d 2026-12-25 Claude Siege of Fularis: the defender's zone waits for the planet
 47f23c02 2026-12-25 Claude Siege of Fularis: paired Blackstones, the shot at the planet, patrols

@@ -67,6 +67,7 @@ import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,
 import {crowds,dutyRoll,nebula} from './nebula.js'
 import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpSpace.js'
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
+import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
 import {arcianr,airfields,fallen,orbitLink,tauHeld} from './arcianr.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
@@ -1353,6 +1354,7 @@ function zonesOf(team, u, std) {
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
  if(siegeSide(team))return [siegeZone()]
  if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
+ if(mawRun()&&team===DEF()&&fularisWorld())return [mawZone()]
  if(scenarioRules(G).cornerPair){const c=G.dep?.corner??{by:0,top:false,right:false};return [cornerPair(c.top===(team===c.by),c.right,HW,HD)]}
  if(scenarioRules(G).attackerFarEdge&&team===ATK())return [{x0:-HW,x1:HW,z0:HD-1.5,z1:HD,yaw:0,div:0}]
  if(scenarioRules(G).oppositeStrips){const a=team===(G.minorTop??ATK());if(!G.shortStrip)return [{x0:a?HW-3:-HW,x1:a?HW:3-HW,z0:a?-HD:HD-3,z1:a?3-HD:HD,yaw:a?Math.PI:0,div:0}];return [{x0:-2.25,x1:2.25,z0:a?-HD:HD-1.5,z1:a?-HD+1.5:HD,yaw:a?Math.PI:0,div:0}]}
@@ -6812,6 +6814,42 @@ async function holdBattlegroups(){
 /* Whole groups first, so dealing three hands gives each one. */
 const fullGroup=p=>p.some(u=>!u.escort)||p.reduce((n,u)=>n+u.ships.length,0)>=3
 const seedGroups=us=>us.slice().sort((a,b)=>Number(fullGroup([b]))-Number(fullGroup([a])))
+/* The Port Maw Blockade: a medium planet with two moons, a strip to mine, and cruisers that carry mines. */
+function mawRun(){return !!(G&&missionPlan().maw)}
+function mawZone(){const P=fularisWorld(),R=P.r+maw.ring;return {x0:Math.max(-HW,P.x-R),x1:P.x+R,z0:-R,z1:R,yaw:Y_RIGHT,div:0,ring:{x:P.x,z:P.z,planet:P.r,band:maw.ring}}}
+function worldMaw(){
+ const p=makePiece('planet','medium'),P=addPiece(p,-HW+maw.edge+p.r,0,true),strip=mawStrip(HW)
+ const line=x=>spawnFx({label:true,glowbar:0,at:[1,x,.05,0],size:[.03,.02,HD*2],color:[.9,.2,30]})
+ ;(P.things??=[]).push(line(strip.x0),line(strip.x1),
+  spawnFx({label:true,text:'AREA TO BE MINED',at:[1,(strip.x0+strip.x1)/2,.3,-HD+.5],style:TAG_STYLE(ATK(),false)}),
+  spawnFx({label:true,text:'PORT MAW',at:[1,P.x,P.r+.2,P.z],style:TAG_STYLE(DEF(),false)}))
+ for(let i=0;i<maw.moons;i++){
+  const M=makePiece('moon'),d=(d6()+d6())*10*CM,a=Math.random()*6.283,x=P.x+Math.cos(a)*(P.r+d),z=P.z+Math.sin(a)*(P.r+d)
+  const fits=Math.abs(x)<HW-M.r&&Math.abs(z)<HD-M.r&&!terr().some(t=>Math.hypot(t.x-x,t.z-z)<extent(t)+M.r)
+  if(fits)addPiece(M,x,z,true)
+  say('Moon '+(i+1)+' · '+Math.round(d/CM)+'cm out',fits?'In orbit round Port Maw':'Off the table · takes no part')
+ }
+}
+async function layMaw(){
+ const a=ATK(),d=DEF(),P=fularisWorld(),us=G.ships.filter(s=>s.team===a),pool=mineCruisers(us)
+ G.mawMines=0
+ for(let i=0;i<maw.layers&&pool.length;i++){
+  const k=isAI(a)||pool.length<=maw.layers-i?0:(await menu385('Minelayer '+(i+1)+' of '+maw.layers,pool.map(s=>s.name+' · '+s.title)))??0
+  const s=pool.splice(k,1)[0];s.minelayer=true;if(!hasUp(s,'mineSwap'))s.ups.push('mineSwap');fitMines46(s)
+ }
+ const dice=Array.from({length:maw.rolls},()=>d6()+d6()),free=10*dice.reduce((n,v)=>n+v,0),spent=G.units.reduce((n,u)=>n+(u.team===d?u.pts:0),0)
+ const extra=Math.max(0,Math.min(LIMIT_(d)*maw.share,LIMIT_(d)-spent))
+ say('Planetary defences · '+(free+extra)+' pts','2D6 × 10 per 500 · '+dice.join(' + ')+(extra?' · '+extra+' from the fleet':''))
+ const first=G.units.length;await buyDefences(P,free+extra)
+ await mawOrbits(P,G.units.slice(first),d)
+}
+/* "Either in the planet's gravity well or that of its moons." */
+async function mawOrbits(P,units,d){
+ const moons=terr().filter(t=>t.kind==='moon');if(isAI(d)||!moons.length||!units.length)return
+ const at=units.map(()=>0),names=['Port Maw',...moons.map((m,i)=>'Moon '+(i+1))]
+ for(let k;(k=await menu385('Where each defence orbits',['DONE',...units.map((u,i)=>u.name+' · '+names[at[i]])]));)at[k-1]=(at[k-1]+1)%names.length
+ moons.forEach((m,i)=>orbitSpots(m,units.filter((u,j)=>at[j]===i+1),d))
+}
 /* Siege of Fularis: two free Blackstones, 3D6 x 10 points of high orbit defences, and part of the fleet away on patrol. */
 function fortSiege(){return !!(G&&missionPlan().fularis)}
 const fularisWorld=()=>terr().find(isPlanet)
@@ -6822,9 +6860,10 @@ async function layFularis(){
  G.beacons=[]
  for(let i=0;i<fularis.blackstones;i++){const name=['Blackstone I','Blackstone II'][i],u=musterUnit(G.fleets[a],a,{name,ships:[['blackstone',name]]});u.ships[0].fularis=true}
  say('High orbit defences · '+pts+' pts','3D6 × 10 · '+dice.join(' + '))
- const first=G.units.length,guns=orbitalsOf(d).platforms,k=isAI(d)?Math.floor(Math.random()*guns.length):(await menu385('One platform is required',guns.map(c=>CLASSES[c].title+' · '+POINTS[c]+' pts')))??0
- ringUnit(guns[k],CLASSES[guns[k]].title+' I')
- G.defPts=pts-POINTS[guns[k]];if(G.defPts>0)await defenceShop(ask,d)
+ const first=G.units.length,guns=orbitalsOf(d).platforms,k=isAI(d)||!guns.length?Math.floor(Math.random()*guns.length):(await menu385('One platform is required',guns.map(c=>CLASSES[c].title+' · '+POINTS[c]+' pts')))??0
+ /* A faction with no platform of its own cannot meet the page's "at least one". */
+ if(guns.length)ringUnit(guns[k],CLASSES[guns[k]].title+' I')
+ G.defPts=pts-(guns.length?POINTS[guns[k]]:0);if(G.defPts>0)await defenceShop(ask,d)
  orbitSpots(P,G.units.slice(first),d)
  await sendPatrol(d)
 }
@@ -7289,6 +7328,7 @@ async function beaconSetup(){
  if(plan.trapStation)await raiseTrap()
  if(plan.siege)return laySiege()
  if(plan.fularis)return layFularis()
+ if(plan.maw)return layMaw()
  if(plan.portMaw)return layPort()
  if(plan.splitFort)return laySplitFort()
  if(plan.alurmen)return manAlurmen()
@@ -7487,6 +7527,7 @@ async function beginSheetTable(plan,defence){
  if(isApotheosis())layAlurmen()
  if(missionPlan().nebula)layNebula()
  if(missionPlan().arcianr)worldArcianr()
+ if(missionPlan().maw)worldMaw()
  if(plan.phenomena==='scatter'){
   G.ter.mode='random';G.effects=clearedEffects();await randomTerrain();G.dice=[]
  }
@@ -11676,13 +11717,16 @@ async function nightmare(s,roll=d6){
 }
 function needsLoad46(s){if(s.spent129&&!s.broken129)return true;if(s.cool102)return true;return s.mineEmpty46||s.weapons.some(w=>(w.torp||w.bays)&&!w.loaded)}
 function reload46(s){s.spent129=false;if(s.cool102){s.cool102=s.reload102===G.turn-1?0:1;s.reload102=G.turn;}s.mineEmpty46=false;for(const w of s.weapons)if(w.bays||w.torp||w.dual74)w.loaded=true}
+const mineSpots=(s,n)=>Array.from({length:n},(_,i)=>{const a=s.yaw+(i-(n-1)/2)*.55;return [s.x-Math.sin(a)*s.base,s.z-Math.cos(a)*s.base]})
 async function lay5(s){
  if(inWarp()&&!s.demi499||!s.mine5||s.mineEmpty46||s.laid5===G.turn||!alive(s)||s.low||s.aaLock||s.lockWith||s.board||grounded(s))return;
  const ph=s.faction==='tyranids',bay=ph?baysReady(s):null;if(ph&&!bay)return;
  let n=ph?bayN(s):mineN46(s);if(!n)return;
- if(!isAI(s.team)&&!await ask({title:s.name+' · '+(ph?'Phage mines':'Mine launchers'),body:(s.cls==='hammer74'?'D3+1':n)+' mines · 10cm toward nearest enemy per phase'+(ph?' · spends gland load':' · reload to rearm'),yes:'LAUNCH',no:'HOLD'}))return;
+ const spots=mineSpots(s,n),area=s.minelayer?spots.filter(p=>inMawStrip(p[0],HW)).length:0;if(s.minelayer&&isAI(s.team)&&!area)return;
+ if(!isAI(s.team)&&!await ask({title:s.name+' · '+(ph?'Phage mines':'Mine launchers'),body:(s.cls==='hammer74'?'D3+1':n)+' mines'+(s.minelayer?' · '+area+' in the area':'')+' · 10cm toward nearest enemy per phase'+(ph?' · spends gland load':' · reload to rearm'),yes:'LAUNCH',no:'HOLD'}))return;
  if(s.cls==='hammer74')n=halve(impaired(s,1+d3()),s.braced?1:0);
- if(s.cls==='bast499')spend74(s,{dual74:true});if(bay)bay.loaded=false;s.reveal8=true;s.mineEmpty46=true;s.laid5=G.turn;teach(s,'minelay');for(let i=0;i<n;i++){const a=s.yaw+(i-(n-1)/2)*.55;orbitalMine(s.team,s.x-Math.sin(a)*s.base,s.z-Math.cos(a)*s.base,ph?'phage':'orbmine')}
+ if(s.cls==='bast499')spend74(s,{dual74:true});if(bay)bay.loaded=false;s.reveal8=true;s.mineEmpty46=true;s.laid5=G.turn;teach(s,'minelay');for(const [x,z] of mineSpots(s,n))orbitalMine(s.team,x,z,ph?'phage':'orbmine')
+ if(s.minelayer){G.mawMines=(G.mawMines||0)+area;say('Mines in the area · '+G.mawMines+' of '+maw.many,s.name+' · '+area+' of '+n)}
  float(s,'+'+n+' MINES','#baf8ff');say(s.name,n+' mines launched');play('click',.6)
 }
 async function starPulse(team,unit=null){

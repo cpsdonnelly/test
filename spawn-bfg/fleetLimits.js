@@ -15,6 +15,8 @@ export const fleetLimits={
  /* Magazine 13 p.29: 1,600 a side; the attacker must take the Venturer and Lysander at 255 together. */
  fan80101:{a:0,d:1500,atk:{rolled:true},def:{guests:['blackShip9','deathwatch14'],ban:['blackstone','pk102'],banned:'no Planet Killer or Activated Blackstone Fortress'}},
  fan90129:{a:1000,d:1000},
+ /* One Devastation or Styx for every 500 points becomes a minelayer, free. */
+ fan30116:{a:1000,d:1000,atk:{fac:['chaos'],layers:2,start:[['devastation'],['devastation']]}},
  /* The two Activated Blackstones are free and come on top. */
  fan80206:{a:1500,d:1500,atk:{fac:['chaos'],ban:['blackstone','pk102'],banned:'the two Blackstones are free; no Planet Killer'},def:{notFac:'chaos'}},
  fan80126:{a:1600,d:1600,atk:{adds:['hawking'],min:{hawking:1},one:'hawking',cmd:true},def:{cmd:true}},
@@ -108,6 +110,7 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,nova
  if(rule.lists&&!rule.lists.includes(b.list))return 'Printed fleet · '+(rule.listName??'Armageddon Sector list (Navy with Strike Cruisers)')
  for(const [c,n] of Object.entries(rule.min||{}))
   if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra',retribution:'Retribution',hawking:'Venturer'}[c]??c)
+ if(rule.layers&&ships.filter(s=>['styx','devastation'].includes(s.c)).length<rule.layers)return 'Printed force · '+rule.layers+' Devastation or Styx cruisers as minelayers'
  if(rule.one&&ships.filter(s=>s.c===rule.one).length>1)return 'Printed force · there is only one Venturer'
  if(rule.capitals!=null&&ships.filter(s=>s.kind!=='esc').length>rule.capitals)return 'Printed limit · at most '+rule.capitals+' capital ships'
  if(rule.decks!=null&&decks&&ships.filter(s=>decks(s.c)).length>rule.decks)return 'Printed limit · at most '+rule.decks+' ships with launch bays'

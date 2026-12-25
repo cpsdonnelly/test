@@ -17,9 +17,8 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 30
+## 3. Larger builds: a new system each · 29
 
-- **The Port Maw Blockade** (30116, Fanatic Online 28). Minelayers launching orbital mines, result table by mines laid.
 - **Space Hulk Convoy** (40121, Planet Killer 1 (Fanatic Press), PDF page 50 (printed page 48)). Space Hulk towed across the table, its weapons waking at random, 15 damage limit.
 - **Imperial Counter-Strike** (40021, Warp Rift 28). Capturing cargo ships with assault boats over several turns; cargo scored by who owns it.
 - **The Engagement at Norduun** (40116, Warp Rift 44). Nebula rules for speed, gunnery and torpedoes, and a results table around the Grand Cruiser.

@@ -351,3 +351,10 @@ A Tyranid ship in low orbit with no synapse creature may hold station. Hive ship
 
 `fularis.js` holds the range table, the patrol rolls and the verdict. `chargePair` and `planetShot` take over from XR's own charge and shot in this mission only.
 Patrols use the `late` arrivals with `patrol:true`, one marker for each unit. The draft had the attacker's band marked as the defender's.
+
+## Review 39 · The Port Maw Blockade (30116), Fanatic Online 28 p.1-2
+
+`mawBlockade.js` holds the strip, the printed result table and the AI's progress sum. The minelayers use the ordinary `mineSwap` refit; the D3 extra damage when bays are hit was already in `mineCrit46`.
+The AI's minelayers hold their mines until at least one would land in the strip.
+
+Fixed with it: Siege of Fularis crashed when the defender's faction has no orbital weapon platform. A single crashed battle also stopped a whole tuning run; the tuner now logs `CRASHED`, leaves the pair out as it does a runaway, and stops only past 1 in 50.
