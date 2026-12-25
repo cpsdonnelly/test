@@ -333,3 +333,9 @@ Lysander is a second commander (`wing255`), so only the Venturer uses his two re
 A side marked `rolled` in `fleetLimits.js` has no fleet to buy. `guests` replaces the single `one`: ships outside the list rules.
 The attacker's `vp` is 0. The defender's has the worth of its dead and disengaged ships taken off, so the AI sees the same score.
 The draft map had the defenders against the edge. The picture reads 30cm between them and it.
+
+## Review 36 · Cerberus Scenario 2: Warp Space (90129), BFG Magazine 14 p.20-22
+
+`warpSpace.js` holds the numbers; `inWarp()` in `game.js` is the one switch. Long shots are settled in `fire` and `fireAtOrd` before a gun's dice, and the AI halves what it expects past 30cm.
+The draft placed markers at fixed points. `warpMarkers()` now lets each side place its own in turn, and only where the whole division fits.
+Shields Collapse is caught in `afterDamage`, so every source of criticals counts. The page names only Eldar and Necrons as losing their protection in the optional storm, so Demiurg keep theirs.

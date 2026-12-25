@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6541,
-  "updatedAt": "2026-12-25T09:25:30.146Z",
-  "summary": "Battlefleet is a tabletop space-combat game with solo battles, Fleet Duels, campaigns, replays and custom maps. `game.js` owns battle state and HUD; online, scenario, fleet, academy and AI modules provide routes, rules and data. Public solo scenarios include Into the Nebula, Resvar Six and Apotheosis.",
+  "basedOnSpecVersion": 6546,
+  "updatedAt": "2026-12-25T10:06:57.431Z",
+  "summary": "Battlefleet is a tabletop space-combat game with solo battles, Fleet Duels, campaigns, replays and custom maps. `game.js` owns battle state and HUD; online, scenario, fleet, academy and AI modules provide routes, rules and data. Public solo scenarios include Hold the Line, Into the Nebula, Resvar Six and Apotheosis.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -11,53 +11,52 @@
     "interface - `bridge.js` `PLATE`/`amber`/`finish`, `thumb`/`bridgeStyle`: Georgia, dark plum/bronze, gold/ice; `helm.js` `panel`/`doubleDial`; `cabinet.js` compact trophy cards/page controls",
     "screens - `online.js` PLAY, MULTI PLAYER, SHIPYARD, LEARN and RECORD; `game.js` battle/HUD, scenarios, muster, campaign editor/tutorial and fleet Stats/View; `academy586.js` academy cards and guided lessons",
     "mods - no `mods/` folder or mod catalog is present",
-    "ships/models - `game.js` `CLASSES`/`SIZES`; `fittings253.js` selects Victory hulls; `apotheosis.js` adds Eldar defence stations and Hawking/Venturer; `draw253` borrows hulls; `portMaw.js` sizes berths",
+    "ships/models - `game.js` `CLASSES`/`SIZES`; `fittings253.js` selects Victory hulls and borrows `blackShip9`→`inqcruiser`, `deathwatch14`→`smstrike`; `apotheosis.js` adds Eldar stations and Hawking/Venturer",
     "pictures/portraits - `board.js` tactical marks are glyphs/buffers; `online.js` title art: `cdn/value.1490d79c6cabf1e9e9586cb10ab780b1f0cf95e29534233cc94bfe62a21b6434.webp`; no ship portrait catalog",
     "sounds - `game.js` sound map and `lib/sound`; replay records cues; `cdn/sfx-single-sharp-lightning-thunderclap-immediate-crack-short-deep-rumble.mp3` warp-break clap",
     "effects/materials - `game.js` battle effects; `warpBreak.js` per-hull warp visuals/rift gating; `board.js` shaded planet discs, tactical marks, fire/Nova bands, deployment zones and blast-aware move preview",
-    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `nebula.js` supplies Into the Nebula subplots/verdict, alongside `resvar.js` and `apotheosis.js` mission rules"
+    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `holdLine.js` supplies Hold the Line arrivals, hull tables and defender-zone math; mission modules resolve results"
   ],
   "roots": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, duelTime, game]`; room clock, lighting, sound and award progression precede battle setup",
-    "`game.js` - solo battle, ships, scenarios, turns, AI, campaigns, editor and HUD; imports profiles, scenario rules including `nebula.js`, `resvar.js`/`apotheosis.js`, academy and helpers; exposes battle validation to `online.js`",
+    "`game.js` - solo battle, ships, scenarios, turns, AI, campaigns, editor and HUD; imports profiles, scenario rules including `holdLine.js`, `nebula.js`, `resvar.js`/`apotheosis.js`, academy and helpers; exposes battle validation to `online.js`",
     "`academy586.js`, `academyCoach.js`, `academyProgress23.js`, `scenarioHooks.js`, `missionMuster.js` - lesson fleets/placement, guided checks, saved drill completion, mission callbacks and presets used by `game.js`",
     "`online.js` - title routes to Skirmish, multiplayer, Shipyard, Learn and Record; owns fleet/map editors and honours; imports `warpBreak.js` for duel arrivals",
-    "`jointDesk.js` - shared chart-sector versus/co-op title and play; imported by multiplayer `online.js` route 6",
-    "`warConsole.mjs`, `learned/trainingGoals.mjs` and `tools/combine-runs.mjs` support tuning and aggregation"
-  ],
-  "shared": [
     "`board.js` - local board mesh/shader, `marks`/`tmarks` GPU buffers and `globes=having(planet,at,size,color)`; `game.js` uploads tactical rows while shader projects planets",
     "`lib/sound` - ordered world tool imported by `game.js`; plays music, battle/event effects and recorded replay cues",
     "`signal.js` - local `route` and persistent per-captain duel backup; `online.js` mirrors/restores books, landings, bearings, orders, clocks and notices",
-    "`fittings253.js` - base/yard/genes/draw/fit helpers; imported by `game.js`, `online.js`, `chronicle.js`, `shipGallery.js`; aliases borrowed station/merchant hulls and selects Victory art",
-    "`tauEmpire.js` - Tau Merchant/Protector rosters, division rules, hull profiles and refits; imported by `game.js` and `online.js`; `stations.js` defines faction orbital catalogs",
-    "`activationOrders.js`, `fleetThrust.js`, `fleetLimits.js`, `printedRosters.js`, `wings.js`, `madness.js`, `rocks.js` - initiative, thrust, force, wing and terrain rules",
-    "`scenarioHooks.js`, `freight500.js`, `landing23.js`, `lachlon.js`, `treasure.js` - mission rules, special objectives/AI targets and reserve edge placement consumed by `game.js`",
-    "`nebula.js` - Into the Nebula constants, deployment gap, Extended Duty rolls, subplot tests and verdict; imported by `game.js` and `sheetGoals.js`; `executionHour.js` supplies another mission's rules"
+    "`fittings253.js` - base/yard/genes/draw/fit helpers and borrowed hull aliases; imported by `game.js`, `online.js`, `chronicle.js`, `shipGallery.js`"
+  ],
+  "shared": [
+    "`rules.js` - shared fleet, ship, weapon and combat rules; `game.js` and supporting battle modules consume its catalogs and calculations",
+    "`lib/mesh` and hull profile modules - shared model builders/fittings used by battle rendering, ship gallery and fleet editors",
+    "`fleetLimits.js` / `printedRosters.js` - scenario force caps, additions, bans and printed-roster constraints consumed by setup and `game.js`",
+    "`holdLine.js` - Hold the Line constants, printed arrival table, defender/attacker entry zones, eligible hull grouping and lost-value calculation; imported by `game.js`",
+    "`scenarioHooks.js`, `sheetSetup.js`, `sheetGoals.js`, `turnRules.js` - shared mission setup, special-rule hooks, entry timing and result/report helpers used by `game.js`"
   ],
   "ownership": [
     "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; creates fleets, terrain and effects; maintains `CLASSES`, `REC`, `G.range`, `G.beacons` and `G.ringHub`",
     "`game.js` - reserve deployment owns `G.dep`/phase selection during `land23`; reserve controls hand a human-arriving fleet to captain placement along the rolled edge",
-    "`game.js` - scenario setup/outcomes: Nebula seats Venturer/Lysander, rolls blockade terrain and enforces deployment/reroll/escape rules; Execution Hour, Resvar and Apotheosis add mission state",
+    "`game.js` - Hold the Line owns `G.holdLeft`, attacker arrival turns/units, defender setup, Inquisition command/refits, and Umbros/Sepulchre arrival command state",
+    "`game.js` - scenario setup/outcomes: Hold the Line rolls arriving attacker fleets and seats defender zone; Nebula seats Venturer/Lysander; Execution Hour, Resvar and Apotheosis add mission state",
+    "`holdLine.js` - pure `holdLine` constants and `tableFor`, `arrivalsFor`, `hullsFor`, `reachOf`, `defendZone`, `entryZones`, `spent`, `inquisitionHulls`, `deathwatch` calculations",
+    "`sheetGoals.js` - `goals[133]` selects Hold the Line `result`/`report`; `sheetOutcome` awards defender victory at 2,000 net points",
     "`nebula.js` - owns `nebula` setup constants and `crowds`, `dutyRoll`, `subplots`, `nebulaVerdict`, `nebulaLine`; pure mission calculations used by battle and result code",
-    "`editorPoints23.js` - writes fleet `editorCap23` and holder `editorStep23`; `game.js` and `online.js` draw point controls and use `target23`",
-    "`objectiveAI.js` - `makeObjectiveAI` returns mission `value`, `mark`, `aims`, `proximity`, `cardValue`, `patrolRisk`, `infiltrate`; marked targets and siege objectives affect mission scoring",
-    "`goalFire.js`, `goalProgress.js`, `escapeTiming.js` - evaluate mission-target fire, team goal progress and threatened VIP escape/sprint; `game.js` supplies battle callbacks",
     "`board.js` - bool board mesh/shader consumes `marks`/`tmarks` and local `globes`; `game.js` owns tactical buffer contents/upload layout, with `fireBands.js` packing range rows"
   ],
   "flows": [
     "`world.yml` `[lib/light, lib/sound, ribbons, duelTime, game]` → lighting/audio/records/clock; `honours.js` writes captain awards → `ribbons.js` records → `cabinet.js` draws via `medallist.js` labels",
     "`game.js` builds battle state and uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
     "Fleet records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js`; `fleetLimits.js`/`printedRosters.js` enforce force caps and mission rosters",
-    "Scenario `code`/mission JSON → `sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `publicSheets.js` → `game.js` setup, special rules and released mission listing; `fan80126` is public solo",
+    "Scenario `code`/mission JSON → `sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `publicSheets.js` → `game.js` setup, special rules and released mission listing; `fan80101` (sheet 133) is public solo Hold the Line",
+    "`scenarios/data/80101-m14-cerberus-3-hold-the-line.json` → `publicSheets.js` published ruling / `sheetSetup.js` fan80101 setup / `fleetLimits.js` 0-point attacker and 1,500-point defender → `game.js` scenario",
     "`game.js` imports hull/profile modules → `CLASSES`; `rules.js` `goodsShips` adds trade hulls; `POINTS` derives costs and `SIZES` controls battle/gallery/replay scales",
     "`scenarioHooks.js`/`fan678.js` plans → `game.js`; `objectiveAI.js` scores movement, `goalProgress.js` prices goals and `sheetGoals.js` settles outcomes; `nebula.js` supplies subplot/verdict calculations",
     "`game.js` objective/quest/side-task state → `duty23.js` `assignments` → battle INFO; it formats current assignments only",
     "`game.js` direct-fire arcs and `fireBands.js` → `board.js` `marks` rows 194–205 → shader draws nested range rims and separate Nova band",
     "`game.js` blast-marker data → `board.js` `marks` rows 206+ → movement preview clips paths and shows reduced/blocked travel",
     "`editorPoints23.js` `target23`/`pointRow23` → `game.js` and `online.js` fleet cards/builders → point cap and step edits on fleet/holder fields",
-    "Reserve rules/rolls in `game.js` → `landing23.js` edge strips and legal formation spots → highlighted edge and captain tap placement; `reserveCard.js` supplies candidate ship details",
-    "Nebula `80126` JSON → `sheetSetup.js`/`fleetLimits.js` (1,600 per side, Venturer/Lysander required) → `game.js` setup and `crowds`/`dutyRoll`; `sheetGoals.js` uses `subplots`/`nebulaVerdict` for report and result"
+    "Hold the Line `game.js` arrival roll/turn → `holdLine.js` arrival table and hull eligibility → attackers spawn at `entryZones`; `spent`/`sheetGoals.js` value destroyed or withdrawn defender ships toward 2,000 VP"
   ],
   "behaviorFamilies": [
     "`bast499.js`, `strong499.js`, `cit499.js` - Demiurg commerce hulls: open spine, paired holds and cutting prow; shared fittings, distinct geometry",
@@ -72,18 +71,18 @@
   "probableOrphans": [
     "`game.js.held` - kept copy of `game.js` at version 6137; not the active battle tool",
     "`admiral.js` - dice-distribution scoring and nova-template helpers; no runtime import/tool/data/spawn use found; `admiral-B.json` is an offline experiment snapshot",
-    "`audit/nebula.mjs`, `audit/landing23.mjs`, `audit/registerDraft.mjs`, `audit/goal-ai.md`, `audit/edgeEntries23.md` - standalone tests and development notes, not runtime modules",
+    "`audit/nebula.mjs`, `audit/landing23.mjs`, `audit/holdLine.mjs`, `audit/registerDraft.mjs`, `audit/goal-ai.md`, `audit/edgeEntries23.md` - standalone tests and development notes, not runtime modules",
     "`audit/run23/`, `audit/Tuned400-search20-results.txt`, `audit/fullSearch23.md`, `audit/searchOutOf20.md` - offline movement-search data and results",
     "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs` - standalone duel assertions and seeded AI/frame-yield harnesses",
-    "`audit/run25/f7ff7833/ledger.0001.gz.b64`–`ledger.0008.gz.b64` - archived compressed Sharp training/update records, not runtime modules; `PROGRESS.md` tracks the run"
+    "`audit/run25/f7ff7833/ledger.0001.gz.b64`–`ledger.0010.gz.b64` - archived compressed Sharp training/update records, not runtime modules; `PROGRESS.md` tracks the run"
   ],
   "migrationNotes": [
     "Solo battle is `game.js`; duel is `online.js`. Chart saves key `sector:<chartId>:<listId>` and validate chart/list/war IDs, node indices and register structure; `scenarioPrefs` persists; `menuSteps.js` keeps choices on Back.",
     "Keep tool order `[lib/light, lib/sound, ribbons, duelTime, game]`; `duelTime.js` is room server-time source before `game.js`; duel clocks wait for nonzero `duelTime.second`.",
     "`game.js`/`board.js` share `marks`/`tmarks`; retain fireBands rows 194–205, deployment zones in tmarks, and blast-preview rows 206+ with capacity for 129 marker rows.",
     "Planet terrain things stay in battle rules; `board.js` projects `globes` before tactical overlays and skips `at_y <= -20` so destroyed/replay-hidden planets do not paint the board.",
-    "Academy lessons 19–21 cover squadrons, carriers, nova and mines; coach completion is separate from scenario credit. `honours.js` maps rams to saved `rams`; compact cabinet uses safeArea and category/page/Back controls.",
-    "Nebula `80126` is solo, 1,600 points a side; Venturer/Lysander is a required 255-point attacker addition. Keep its runner `breaksFree` exit at the far long edge and resolve printed subplots through `nebula.js`/`sheetGoals.js`."
+    "Hold the Line (`fan80101`, sheet 133) is solo: defender buys up to 1,500, attacker starts empty and arrives by roll + turn; defender wins at 2,000 VP after deducting destroyed/disengaged own ships. No campaign-turn rule is built.",
+    "Academy lessons 19–21 cover squadrons, carriers, nova and mines; coach completion is separate from scenario credit. `honours.js` maps rams to saved `rams`; compact cabinet uses safeArea and category/page/Back controls."
   ],
-  "basedOnManifest": "cf57a4d24808ea0c9f6567d7b21a7f0d0fadc01093af1114d39d89c14960c439"
+  "basedOnManifest": "525f4087a2195ae43857d3226fa8023886ec0a6b7dab95ad7611076ceff5c10d"
 }

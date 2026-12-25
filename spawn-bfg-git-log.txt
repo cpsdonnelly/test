@@ -1,3 +1,8 @@
+360ff1d7 2026-12-25 Claude Warp Space: any facing, and the right hint while markers go down
+5fd3cee9 2026-12-25 Claude Finish Cerberus Scenario 2: Warp Space, solo only
+47ec4ae1 2026-12-25 savi Log the first Sharp comparison and Claude’s Hold the Line changes
+a8271e7d 2026-12-25 savi Verify Sharp’s latest completed updates and save new recovery copies
+5ec4c8c9 2026-12-25 platform edited architecture
 aa3e99e5 2026-12-25 Claude Let the diced side of Hold the Line muster with no fleet
 abc88e38 2026-12-25 Claude Finish Cerberus Scenario 3: Hold the Line, solo only
 293df34d 2026-12-25 savi Record Sharp’s first ten backed-up updates and Claude’s solo Nebula review

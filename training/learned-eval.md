@@ -17,6 +17,8 @@ cd learned && npm i && cd ..                                 # once; never commi
    SNAP=snaps SNAPRATE=1 VARIED=1 SCENS=all MATCHES=random:60 WORKERS=4 node sharpbench.mjs compare sharp heur 4 data1
    ```
 
+   **How many games:** a tuning run saves only 1 game in 24 (`SNAPRATE=24`), so 200,000 tuning games leave about 8,300 to learn from, which is probably too few. `SNAPRATE=1` saves every game, at about 24 KB each. There is no known right number: train on a quarter, half and all of what you have, and record more only if the last doubling still improves the validation score.
+
 2. Turn the saved games into training arrays (90% train, 5% validation, 5% test, split by game so one game's positions never land in two splits):
 
    ```bash
