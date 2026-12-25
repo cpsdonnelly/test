@@ -400,3 +400,7 @@ Balance, 12 AI games each: B went 6 to the raiders, 4 to the defender, 2 drawn; 
 Readings: the picture's two 15cm bands are the zones. A drawn boarding keeps the ship aboard for the next End Phase. The hulk can't be shot, because no armour is printed. Points decide the winner. Leaving by any edge or disengaging counts as escaping.
 
 The AI now values pointing at the hulk: before, two survivors circled it for good. 16 AI games: 10 to 6, all finished.
+
+## Review 45 · Shadow of the Comet, big squadrons
+
+A large squadron in a line is wider than the space beside the comet, or than what other ships there leave, so it had no legal spot and the bench scored a draw. A person would have been stuck too. `layout` now tries the line first and then shorter rows, for the comet's attackers only, and the AI places its largest squadron first. The same 72 games: 12 failed before, none after. Rules epoch 241, this mission only. `audit/cometRoom.mjs` fails on the old code.

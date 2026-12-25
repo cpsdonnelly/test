@@ -1,3 +1,8 @@
+fa6eedac 2026-12-25 Claude Shadow of the Comet: big squadrons form rows beside the comet
+315e9f1a 2026-12-25 platform edited architecture
+26a007d2 2026-12-25 savi Logged Sharp’s 26th update, counted battles and recording compatibility separately
+f102a140 2026-12-25 savi Back up Sharp’s completed updates and compare them against the original results
+2fd74b84 2026-12-25 platform edited architecture
 e16d0301 2026-12-25 Claude Add Capture the Hulk: board the hulk, steal the booty and get it off the table
 4c54661b 2026-12-25 Claude Looting the Hulk, The Perimeter: raiders get half the defender's points by default
 cc77c1a0 2026-12-25 platform edited architecture
@@ -393,8 +398,3 @@ f4476912 2026-12-23 savi edited creator feedback1272
 6e1ff2fd 2026-12-23 savi edited PROGRESS
 70c47fee 2026-12-23 savi Offer a blank start while choosing a fleet list and keep Exit clear of the chooser
 adedbcf3 2026-12-23 savi edited design
-6c5b654f 2026-12-23 savi Back returns to Editor, New Fleet starts empty, and cancelling a name restores the current fleet
-b87aaebc 2026-12-23 savi edited SAVI TASKS
-ab28539e 2026-12-23 savi edited creator feedback1272
-bc387c89 2026-12-23 savi edited PROGRESS and SAVI TASKS
-5b9c18e8 2026-12-23 savi Victory-class battleship with prow Nova Cannon leads Lunar and Dauntless on the title

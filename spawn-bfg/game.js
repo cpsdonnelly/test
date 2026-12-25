@@ -7757,15 +7757,22 @@ function deployAt(D,L){
  if(sharedFacing(G.scen,D.pick.team===DEF())||D.opening&&D.gap)D.sharedYaw=L.yaw;
  const done=D.wait;D.wait=D.bearing=null;placeUnit(D.pick,L);done();
 }
-function layout(u, p, probe735=false) {
+/* A big squadron in a line is wider than the space beside the comet, so there it may form up in rows. */
+function layout(u, p, probe735=false, cols=0) {
   if(G.dep?.landing&&G.dep.pick===u)return G.dep.landing(p)
-  const n = u.ships.length, b = Math.max(...u.ships.map((s) => s.base)), gap = 2 * b + .012, half = (n - 1) * gap / 2;
+  const n = u.ships.length, b = Math.max(...u.ships.map((s) => s.base)), gap = 2 * b + .012, half = ((cols||n) - 1) * gap / 2;
+  if(G.comet&&u.team===ATK()&&!cols){
+    const line=layout(u,p,probe735,n)
+    for(let c=n-1;!line.ok&&c>1;c--){const block=layout(u,p,probe735,c);if(block.ok)return block}
+    return line
+  }
   // the zone under the hand (or the nearest of yours); a line abreast across its facing
   const Zs = zonesOf(u.team, u), dz = (q) => Math.hypot(Math.max(q.x0 - p[0], 0, p[0] - q.x1), Math.max(q.z0 - p[1], 0, p[1] - q.z1));
   const Z = Zs.slice().sort((a, c) => dz(a) - dz(c))[0], rt = right(Z.yaw);
   const hx = Math.abs(rt[0]) * half + b, hz = Math.abs(rt[1]) * half + b;
   const x = clamp(p[0], Math.min(Z.x0 + hx, (Z.x0 + Z.x1) / 2), Math.max(Z.x1 - hx, (Z.x0 + Z.x1) / 2)), z = clamp(p[1], Math.min(Z.z0 + hz, (Z.z0 + Z.z1) / 2), Math.max(Z.z1 - hz, (Z.z0 + Z.z1) / 2));
   let spots = u.ships.map((s, i) => ({ s, x: x + rt[0] * (i * gap - half), z: z + rt[1] * (i * gap - half) }));
+  if(cols&&cols<n){const rows=Math.ceil(n/cols);spots.forEach((v,i)=>{v.x=x-half+i%cols*gap;v.z=z+(Math.floor(i/cols)-(rows-1)/2)*gap})}
   if(scenarioRules(G).relicHunt&&n>3){
     const cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),dx=(cols-1)*gap/2,dz=(rows-1)*gap/2
     const cx=clamp(p[0],-HW+b+dx+.001,HW-b-dx-.001),cz=clamp(p[1],-HD+b+dz+.001,HD-b-dz-.001)
@@ -7893,7 +7900,7 @@ function* retrievalRoom(left){
  return false
 }
 function* placeGrid(left,team,live) {
-  const u = left.slice().sort((a, b) => missionPlan().commerce ? Number(!!b.ships[0].freight683)-Number(!!a.ships[0].freight683)||b.pts-a.pts : b.pts - a.pts)[0];
+  const u = left.slice().sort((a, b) => G.comet&&team===ATK() ? b.ships.length-a.ships.length||b.pts-a.pts : missionPlan().commerce ? Number(!!b.ships[0].freight683)-Number(!!a.ships[0].freight683)||b.pts-a.pts : b.pts - a.pts)[0];
   let best = null, bv = -1e9;
   for (const Z of zonesOf(team, u)) for (let x = Z.x0 + .2; x <= Z.x1 - .2; x += .3) for (let z = Z.z0 + .2; z <= Z.z1 - .2; z += .3) {
     if(live)yield 1;
