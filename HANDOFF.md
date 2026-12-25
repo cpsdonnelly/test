@@ -35,6 +35,7 @@ Older dated sections are in `handoff-archive.md`. Read them only when you need h
 - 24 Dec: Execution Hour released solo (`015291d0`): 129 missions, 49 held (36 larger builds, 3 campaigns, 10 needing owner decisions), 33 substitute. Next: Pursuit at Resvar Six, then Cerberus Scenario 4. Live still waits on Savi.
 - 25 Dec: Pursuit at Resvar Six released solo (`42982fb6`): 130 missions, 48 held (35 larger builds, 3 campaigns, 10 needing owner decisions), 33 substitute. Next: Cerberus Scenario 4: Apotheosis (60101). Live still waits on Savi.
 - 25 Dec: Apotheosis (Cerberus scenario 4, 60101) released solo at `a5935b59` (a3f9025c crashes, no station models): 131 missions, 47 held, 33 substitute; epoch 227; readings in Review 33. Live still waits on Savi. Next in held section 3: Cerberus 3 (80101), 1 (80126, reuses the Venturer), 2 (90129).
+- 25 Dec: Into the Nebula (Cerberus scenario 1, 80126) released solo at `b95fe6c4`: 132 missions, 46 held, 33 substitute; epoch 228; Review 34. Look at every new mission in a browser before telling Savi it is ready: the bench never loads models. Next: Cerberus 3 (80101), then 2 (90129).
 - Token: `~/.spawn/token`. Never print it, commit it or ask for it. A new container has none: ask the owner to press reconnect and run the `spawn login --reconnect ...` they give you.
 - Fan game: pushing its code to the public cpsdonnelly/test repo is fine.
 

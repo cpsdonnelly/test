@@ -64,6 +64,7 @@ import {shareQuadrants,holdsBasilica,quadrantScore,cornerPair} from './splitFort
 import {berths,portGap,portRadius,portReach,castOff,thrusterStep} from './portMaw.js'
 import {lateNeed,mended,resvar,running,survivorRows,witnesses} from './resvar.js'
 import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,stationCount,venturer} from './apotheosis.js'
+import {crowds,dutyRoll,nebula} from './nebula.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -5504,7 +5505,7 @@ async function boatsPalace(w){
  trimWave(w);if(G.wsel===w&&!w.sq.length)G.wsel=null
  return !w.sq.length
 }
-function first776(u){if(missionPlan().resvar&&u.team===DEF()&&!traderUnit(u)&&G.units.some(v=>traderUnit(v)&&!v.placed))return false;if(u.marked&&G.units.some(v=>!v.marked&&!v.placed&&!v.reserve))return false;if(u.jaw==='A'&&G.units.some(v=>!v.placed&&!v.reserve&&v.jaw!=='A'))return false;return !sink776()||u.ships.some(s=>s.bismark776)||!G.units.some(v=>v.team===u.team&&!v.placed&&v.ships.some(s=>s.bismark776))}
+function first776(u){if(missionPlan().nebula&&u.team===ATK()&&!u.ships.some(s=>s.venturer)&&G.units.some(v=>!v.placed&&v.ships.some(s=>s.venturer)))return false;if(missionPlan().resvar&&u.team===DEF()&&!traderUnit(u)&&G.units.some(v=>traderUnit(v)&&!v.placed))return false;if(u.marked&&G.units.some(v=>!v.marked&&!v.placed&&!v.reserve))return false;if(u.jaw==='A'&&G.units.some(v=>!v.placed&&!v.reserve&&v.jaw!=='A'))return false;return !sink776()||u.ships.some(s=>s.bismark776)||!G.units.some(v=>v.team===u.team&&!v.placed&&v.ships.some(s=>s.bismark776))}
 async function targets776(){
  for(const team of [0,1]){
  const caps=G.ships.filter(s=>s.team===team&&capital776(s)),top=Math.max(...caps.map(shipPts)),tied=caps.filter(q=>shipPts(q)===top);if(!tied.length)continue
@@ -5823,7 +5824,7 @@ function share411(s){if(!s||s.wing255||s.ally66)return null;
  for(const q of G.ships)if(q.team===s.team&&q.elite333?.fleet411&&live333(q)&&!q.crit?.monument&&!(G.subQuest===7&&!s.team&&distCm(s,q)>30)&&(!G.rad||s===q||mates(s).includes(q)))return q.elite333;
  return null}
 function spend511(c){c.rerolls--;if(c.pirate516||c.ship?.pirate509)c.lastPirate511=turnKey()}
-const rerollOK = (team, s) => {if(s?.unit?.forsaken)return false;if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return false;if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
+const rerollOK = (team, s) => {if(s?.unit?.forsaken)return false;if(missionPlan().nebula&&s?.team===team&&team===ATK()&&!s.breaksFree&&!signalled(s))return false;if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return false;if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
 
 function start586(n=1,page='intro',split1311=false,chaos=false){
  deckOpen1046=false;helm.show=false;helm.orders=false
@@ -6369,6 +6370,7 @@ async function buildPhase() {
   if(evacuation())hoistFlag()
   if(sorcerer())seatSorcerer()
   if(isApotheosis())await seatApotheosis([mine,theirs])
+  if(missionPlan().nebula)seatNebula()
   for(const t of [0,1]){if(printedSide(t)?.captain)seatCaptain(t,printedSide(t).captain);if(printedSide(t)?.second)seatSecond(t,printedSide(t).second)}
   if(!G.raid1060&&!G.auto&&scenarioRules(G).markTarget)await scenarioRules(G).markTarget(G,DEF(),say,sleep)
   if(plan.navyCommand)assignStrikeCommand()
@@ -7394,6 +7396,7 @@ async function beginSheetTable(plan,defence){
  if(plan.phenomena==='random'||plan.phenomena==='optional'&&(G.auto||globalThis.bfgBench||
   await ask({title:'Veil of Sorrow',body:'Generate standard celestial phenomena?',yes:'STANDARD',no:'NONE'})))await randomTerrain()
  if(isApotheosis())layAlurmen()
+ if(missionPlan().nebula)layNebula()
  if(plan.phenomena==='scatter'){
   G.ter.mode='random';G.effects=clearedEffects();await randomTerrain();G.dice=[]
  }
@@ -7636,6 +7639,7 @@ function layout(u, p, probe735=false) {
   for (const sp of spots) if (Math.abs(sp.x) > HW - sp.s.base || Math.abs(sp.z) > HD - sp.s.base) ok = false;
   for (const sp of spots) for (const q of G.ships) if (!q.off && Math.hypot(q.x - sp.x, q.z - sp.z) < q.base + sp.s.base + .01) ok = false;
   // the Raiders: each defending ship or squadron at least 20cm from the next
+  if(missionPlan().nebula&&G.phase==='deploy'&&u.team===ATK()&&spots.some(v=>G.ships.some(q=>q.venturer&&!q.off&&q!==v.s&&crowds(v.s,Math.hypot(q.x-v.x,q.z-v.z)/CM))))ok=false
   if(scenarioRules(G).foeGap&&spots.some(v=>G.ships.some(q=>!q.off&&q.team!==u.team&&Math.hypot(q.x-v.x,q.z-v.z)<scenarioRules(G).foeGap*CM)))ok=false
   if (scenarioRules(G).gap && u.team === DEF()) for (const sp of spots) for (const q of G.ships) if (!q.off && q.team === u.team && q.unit !== u && Math.hypot(q.x - sp.x, q.z - sp.z) - q.base - sp.s.base < scenarioRules(G).gap * CM) ok = false;
   for (const sp of spots) for (const T of terr()) if ((isRocks(T) || T.kind === "rift") && inT(T, sp.x, sp.z, sp.s.base)) ok = false;
@@ -9873,7 +9877,7 @@ async function disengageTests(team) {if(missionPlan().resvar)noteWitnesses();awa
   const done = new Set();
   for (const s of G.ships.filter((q) => q.team === team && alive(q))) {
     if (done.has(s) || !alive(s)||!mayDisengage(s)) continue;
-    if((missionPlan().preferEscape&&team===ATK()||s.flag873)&&isAI(team)&&!s.disengage&&!followExit50(s)&&disengageLd(s).ld>1)continue;
+    if((missionPlan().preferEscape&&team===ATK()||s.flag873||s.breaksFree)&&isAI(team)&&!s.disengage&&!followExit50(s)&&disengageLd(s).ld>1)continue;
     const must1350=forced1350(s)
     if(raider1349(s)&&s.tried1350===G.turn)continue
     const forced = must1350||sacred1055(s)||s.cls==='fra509'&&crippled(s)||flee499(s)||followExit50(s)||disengageLd(s).ld <= 1, want = s.disengage || (s.cometData&&isAI(team)) || (patrol1062()&&team===ATK()&&isAI(team)&&!G.ships.some(t=>t.team!==team&&alive(t)&&!t.fixed&&!t.unit.known1062)) || (isAI(team)&&s.scan973?.length&&s.scan973.length*2>=G.ships.filter(t=>t.team===DEF()).length) || (s.prize959&&isAI(team)) || (s.med724&&isAI(team)) || forced || pelLeave83(s) || (isAI(team) && !(scenarioRules(G).besiege?.(team,ATK())) && mindOf(team)==='sharp' ? sharpFlee(s) : isAI(team) && !(scenarioRules(G).besiege?.(team,ATK())) && !s.escort && s.hp <= 2 && crippled(s) && G.ships.some((q) => q.team !== team && alive(q) && distCm(q, s) < 45));
@@ -10941,6 +10945,7 @@ async function travel50(s,p,prev){collect499(s);
     if(scenarioRules(G).carries?.(s)){await scenarioRules(G).departure(G,s,say,sleep);return;}
     if(s.jumpGroup&&s.escaped){say(s.name+' jumped','Clear of the table under All Ahead Full');await sleep(.6);return}
     if(s.rescue){say(s.escaped?'Flagship rescued':'Flagship lost · wrong exit',s.name);await sleep(.6);return;}
+    if(s.breaksFree){say(s.name+(s.escaped?' breaks through':' leaves by the wrong edge'),s.escaped?'Into the nebula':'She cannot come back');await sleep(.6);return}
     if(missionPlan().resvar&&s.demi499){say(s.name+(s.escaped?' escapes':' leaves by the wrong edge'),running(G.ships).length+' Demiurg still running');await sleep(.6);return}
     say(`${s.name} disengages off the table`, crippled(s)||SC()?.fan?.awards?.fled&&s.team===ATK() ? "a quarter of its points to the enemy" : "unhurt: a tenth of its points to the enemy (scattered)"); await sleep(.6); return;
   }
@@ -13118,6 +13123,7 @@ function crossesExit(s,p){
   (G.front1044==null||p.x>G.front1044)
  if(s.taska967)return !s.seen967&&p.x>=HW-edgeSlack
  if(isChase())return s.team===ATK()&&p.x>=HW-edgeSlack
+ if(s.breaksFree)return p.z<=-HD+edgeSlack
  if(s.flag871)return p.x<=-HW+edgeSlack
  if(s.quest)return p.x*s.quest>=HW-edgeSlack
  if(s.captive877||s.spy868)return !!p.off
@@ -13143,6 +13149,7 @@ function escapeDirection(s){
  if(isBurn()&&s.team===DEF())return 3
  if(s.taska967)return 1
  if(isChase()&&s.team===ATK())return 1
+ if(s.breaksFree)return 2
  if(s.flag871)return -1
  if(s.quest)return s.quest
  if(s.captive877||s.spy868)return 3
@@ -18836,6 +18843,29 @@ async function fort138(team){if(!G.iy||team!==DEF())return;
  const s={name:'Spear of Light',team,faction:'eldar',x:G.apl.x-G.apl.r-.01,z:0,base:.1,yaw:Y_LEFT,hp:12,maxHp:12,crit:{},weapons:[{nova:true,arc:'front'}],ups:[]};const p=novaPick50(s);if(p&&(isAI(team)||await ask({title:'Spear of Light',body:'Fire on the leading threat?',yes:'FIRE',no:'HOLD'}))){G.spent138=true;await novaFire(s,p,true)}
 }
 
+/* Into the Nebula: Lysander commands only the Venturer, and the subplots are dealt before anyone deploys. */
+function seatNebula(){
+ const a=ATK(),d=DEF(),run=G.ships.find(s=>s.venturer&&s.team===a),flag=G.cmd[a]?.ship,said=[]
+ run.breaksFree=true;run.name=run.unit.name='Venturer';if(!hasUp(run,'nav'))run.ups.push('nav')
+ run.cmd={...nebula.captain,aboard:run.name,ship:run};run.ld=run.crew80=nebula.captain.ld;run.wing255=true;run.wingCmd255=run.cmd
+ if(flag)flag.vendetta=true
+ if(G.cmd[d])G.cmd[d].rerolls++
+ for(const s of G.ships)if(s.team===a&&s!==run&&!s.escort){
+  const r=dutyRoll(d6,d3);s.hp=Math.max(1,s.hp-r.hits);if(r.duty)s.duty=true
+  if(r.hits||r.duty)said.push(s.name+(r.hits?' −'+r.hits+' hits':' −1 Lock On and Reload'))
+ }
+ say('Extended Duty',said.join(' · ')||'Every ship is fit')
+}
+/* Signalling Problems: the admiral re-rolls only for units with a ship within 30cm of the flagship. */
+const signalled=s=>{const f=G.cmd[s.team]?.ship;return !!f&&s.unit.ships.some(q=>q===f||alive(q)&&distCm(q,f)<=nebula.signal)}
+/* 2D3 clouds along the blockade's own edge, where the nebula begins. */
+function layNebula(){
+ const n=d3()+d3()
+ for(let i=0;i<n;i++){
+  const P=makePiece('cloud');P.rot=0
+  for(let k=0;k<80;k++){const x=(Math.random()*2-1)*(HW-P.a),z=P.b-HD+.02;if(terr().every(t=>Math.hypot(t.x-x,t.z-z)>=extent(t)+extent(P))){addPiece(P,x,z,true);break}}
+ }
+}
 /* Apotheosis: the two commanders the page adds, and the Marines' one troop squadron. */
 async function seatApotheosis(lists){
  const d=DEF(),a=ATK(),ship=G.ships.find(s=>s.venturer&&s.team===d)

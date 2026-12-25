@@ -704,3 +704,9 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 24 Dec · Saved creator’s reference: [Fighting in Low Orbit](https://battlefleet-game.org/the-battlefield/#fighting-in-low-orbit). Reference only, no rules change.
 
 24 Dec · Desktop inspection: A/D rotate, tilt keys tilt, Q/E zoom, Z resets via Undo. Mouse retained.
+
+25 Dec 2026 · Task 7 recovery. Training 88477287 interrupted, original temporary ledgers unavailable after workspace restart. Last confirmed 44/100 steps (88k scheduled, not clean completions); not carried forward. At 80k, Gothic vs Normal: Tuned 8-0-12, Normal 7-0-13, live Hard 8-0-12. Fresh run f7ff7833, /workspace/sharp25-0615, v6534 a5935b5, epoch 227, from Hard, independent seeds. Archive audit/run25/f7ff7833: one compressed text record per completed update and per comparison, plus frozen opponent. Target 100 steps; no adoption or release.
+
+25 Dec · 06:16 UTC · f7ff7833 confirmed in step 1/100, 160 eligible missions. 24 simulated pilot tests passed; recovery test restored an example row and skipped a partial one; frozen opponent archive verified.
+
+25 Dec · 08:54 UTC · Sharp f7ff7833 step 9 underway. Archived and verified completed steps 1–8 against the running ledger. 3,988 matched sets of 4,000; 12 skipped. No 20k comparison yet.

@@ -93,6 +93,7 @@ export const sheetTactics={
  '50111':{aim:'wayPost'},
  '40126':{aim:'belatis'},
  '80211':{aim:'traders'},
+ '80126':{aim:'nebula'},
  '80201':{aim:'targets'},
  '90153':{aim:'targets'},
  '90185':{aim:'flagEscape'},
@@ -194,6 +195,7 @@ export function makeObjectiveAI(board,api){
  /* Wolves close on whichever sister may be the traitor; the prize is hers alive. */
    /* Raiders want the station inside gun range, not under their bows. */
    /* The pursuers steer for where the Demiurg will be next. */
+   nebula:(s,x,z)=>s.team!==DEF()||s.fixed?0:winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.breaksFree&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z-speedM(q),1.5))),
    traders:(s,x,z)=>s.team!==ATK()||s.fixed||s.low?0:winValue()*.3*Math.max(0,...running(board.current().ships).map(q=>proximity(s,x,z,q.x+speedM(q),q.z,2.5))),
    belatis:(s,x,z)=>{
     if(s.low||s.fixed)return 0
@@ -344,6 +346,7 @@ export function makeObjectiveAI(board,api){
   dragon:q=>q.cls==='voidDragon4'?.4:attacker(q)?.15:0,
   evade:q=>attacker(q)?.25:0,
   flagEscape:q=>q.flag871?.5:0,
+  nebula:q=>q.breaksFree?.5:0,
   flagship:q=>q.flag873?.5:0,
   flame:q=>q.cls==='flame4'?.5:0,
   haven:q=>q.homeward?.5:0,

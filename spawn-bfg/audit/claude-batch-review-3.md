@@ -319,3 +319,10 @@ The stations are neutral ships (team 2). They fire after all ordnance in both pl
 The map only fits 180 x 120: Alurmen 90cm from the far edge and the 100cm lines give equal 46cm legs.
 Ahriman here has no Blood Bond, Desperate Mission or late arrival; his Horde rolls against the lowest armour, as Magazine 14 prints.
 A printed guest (`one` in fleetLimits) is left out of the owner's list rules.
+
+## Review 34 · Cerberus Scenario 1: Into the Nebula (80126), BFG Magazine 13 p.28-30
+
+`nebula.js` holds the subplots, the printed verdicts and the set-up gap. The draft map had the two sides swapped; the blockade is now `b`.
+Lysander is a second commander (`wing255`), so only the Venturer uses his two re-rolls. The admiral's work only within 30cm of the flagship.
+`raided4` records a boarding or hit-and-run on the Venturer (Secret Intelligence). `vendetta` marks the flagship at muster.
+"Both the attacker's sub-plots" is read as the two the rest of the fleet carries, not Desperate Mission.

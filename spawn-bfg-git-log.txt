@@ -1,3 +1,10 @@
+b95fe6c4 2026-12-25 Claude Finish Cerberus Scenario 1: Into the Nebula, solo only
+63d41056 2026-12-25 platform edited architecture
+57e6bfce 2026-12-25 savi Save and verify all eight completed Sharp updates
+8ded2a1f 2026-12-25 platform edited architecture
+5b860f06 2026-12-25 savi Verified Sharp’s starting opponent and tested restoring an interrupted record
+53a24ce1 2026-12-25 savi Keep completed Sharp training steps separate from the interrupted run
+19dd58c3 2026-12-25 savi Sharp training restarts from Hard with per-update recovery copies
 a5935b59 2026-12-25 Claude Test the Eldar stations' save against a solar flare
 8c57b912 2026-12-25 Claude Apotheosis: the rival is any fleet but Chaos, as printed
 883f2311 2026-12-25 Claude Give the Venturer and the Eldar stations models, and test that every class has one

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6528,
-  "updatedAt": "2026-12-24T23:04:14.174Z",
-  "summary": "Battlefleet is a tabletop space-combat game with solo battles, Fleet Duels, campaigns, replays and custom maps. `game.js` owns battle state and HUD; `online.js` owns multiplayer/editor routes, with scenario, fleet, academy and AI modules supplying rules and data.",
+  "basedOnSpecVersion": 6539,
+  "updatedAt": "2026-12-25T08:54:37.270Z",
+  "summary": "Battlefleet is a tabletop space-combat game with solo battles, Fleet Duels, campaigns, replays and custom maps. `game.js` owns battle state and HUD; `online.js` owns multiplayer/editor routes, while scenario, fleet, academy and AI modules supply rules and data. Public solo scenarios now include Pursuit at Resvar Six and Cerberus Scenario 4: Apotheosis.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -11,15 +11,15 @@
     "interface - `bridge.js` `PLATE`/`amber`/`finish`, `thumb`/`bridgeStyle`: Georgia, dark plum/bronze, gold/ice; `helm.js` `panel`/`doubleDial`; `cabinet.js` compact trophy cards/page controls",
     "screens - `online.js` PLAY, MULTI PLAYER, SHIPYARD, LEARN and RECORD; `game.js` battle/HUD, scenarios, muster, campaign editor/tutorial and fleet Stats/View; `academy586.js` academy cards and guided lessons",
     "mods - no `mods/` folder or mod catalog is present",
-    "ships/models - `game.js` `CLASSES`/`SIZES`; `fittings253.js` `yard253` selects Victory hull/torpedo bool/local GLBs; `draw253` borrows hulls; `portMaw.js` sizes and berths Port Maw",
+    "ships/models - `game.js` `CLASSES`/`SIZES`; `fittings253.js` selects Victory hulls; `apotheosis.js` adds Eldar defence stations and Hawking/Venturer; `draw253` borrows hulls; `portMaw.js` sizes berths",
     "pictures/portraits - `board.js` tactical marks are glyphs/buffers; `online.js` title art: `cdn/value.1490d79c6cabf1e9e9586cb10ab780b1f0cf95e29534233cc94bfe62a21b6434.webp`; no ship portrait catalog",
     "sounds - `game.js` sound map and `lib/sound`; replay records cues; `cdn/sfx-single-sharp-lightning-thunderclap-immediate-crack-short-deep-rumble.mp3` warp-break clap",
     "effects/materials - `game.js` battle effects; `warpBreak.js` per-hull warp visuals/rift gating; `board.js` shaded planet discs, tactical marks, fire/Nova bands, deployment zones and blast-aware move preview",
-    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `executionHour.js` defines Belatis evacuation, silo waves, orbital setup and result table"
+    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `resvar.js` and `apotheosis.js` supply mission-specific rules"
   ],
   "roots": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, duelTime, game]`; room clock, lighting, sound and award progression precede battle setup",
-    "`game.js` - solo battle, ships, scenarios, turns, AI, campaigns, editor and HUD; imports profiles, scenario rules including `executionHour.js`, academy and helper modules; exposes battle validation to `online.js`",
+    "`game.js` - solo battle, ships, scenarios, turns, AI, campaigns, editor and HUD; imports profiles, scenario rules including `resvar.js`/`apotheosis.js`, academy and helpers; exposes battle validation to `online.js`",
     "`academy586.js`, `academyCoach.js`, `academyProgress23.js`, `scenarioHooks.js`, `missionMuster.js` - lesson fleets/placement, guided checks, saved drill completion, mission callbacks and presets used by `game.js`",
     "`online.js` - title routes to Skirmish, multiplayer, Shipyard, Learn and Record; owns fleet/map editors and honours; imports `warpBreak.js` for duel arrivals",
     "`jointDesk.js` - shared chart-sector versus/co-op title and play; imported by multiplayer `online.js` route 6",
@@ -38,7 +38,7 @@
   "ownership": [
     "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; creates fleets, terrain and effects; maintains `CLASSES`, `REC`, `G.range`, `G.beacons` and `G.ringHub`",
     "`game.js` - reserve deployment owns `G.dep`/phase selection during `land23`; reserve controls hand a human-arriving fleet to captain placement along the rolled edge",
-    "`game.js` - owns scenario-specific ship/fort state and mission setup/outcomes; Execution Hour runs `layExecution`, Belatis strikes, silo attacks, Semper's wave and escape/low-orbit handling",
+    "`game.js` - owns scenario-specific ship/fort state and mission setup/outcomes; Execution Hour handles Belatis, silo attacks, Semper's wave and low-orbit escape; Resvar and Apotheosis add their mission state and outcomes",
     "`editorPoints23.js` - writes fleet `editorCap23` and holder `editorStep23`; `game.js` and `online.js` draw point controls and use `target23`",
     "`objectiveAI.js` - `makeObjectiveAI` returns mission `value`, `mark`, `aims`, `proximity`, `cardValue`, `patrolRisk`, `infiltrate`; marked targets and siege objectives affect mission scoring",
     "`goalFire.js`, `goalProgress.js`, `escapeTiming.js` - evaluate mission-target fire, team goal progress and threatened VIP escape/sprint; `game.js` supplies battle callbacks",
@@ -49,7 +49,7 @@
     "`world.yml` `[lib/light, lib/sound, ribbons, duelTime, game]` → lighting/audio/records/clock; `honours.js` writes captain awards → `ribbons.js` records → `cabinet.js` draws via `medallist.js` labels",
     "`game.js` builds battle state and uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
     "Fleet records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js`; `fleetLimits.js`/`printedRosters.js` enforce force caps and mission rosters",
-    "Scenario `code`/mission JSON → `sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `publicSheets.js` → `game.js` setup, special rules and released mission listing",
+    "Scenario `code`/mission JSON → `sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `publicSheets.js` → `game.js` setup, special rules and released mission listing; `fan60101`/`fan80211` are solo",
     "`game.js` imports hull/profile modules → `CLASSES`; `rules.js` `goodsShips` adds trade hulls; `POINTS` derives costs and `SIZES` controls battle/gallery/replay scales",
     "`scenarioHooks.js`/`fan678.js` plans → `game.js`; `objectiveAI.js` scores movement, `goalProgress.js` prices goals and `sheetGoals.js` settles outcomes; `lachlon.js`, `treasure.js` and `marked.js` provide mission scoring/results",
     "`game.js` objective/quest/side-task state → `duty23.js` `assignments` → battle INFO; it formats current assignments only",
@@ -57,7 +57,7 @@
     "`game.js` blast-marker data → `board.js` `marks` rows 206+ → movement preview clips paths and shows reduced/blocked travel",
     "`editorPoints23.js` `target23`/`pointRow23` → `game.js` and `online.js` fleet cards/builders → point cap and step edits on fleet/holder fields",
     "Reserve rules/rolls in `game.js` → `landing23.js` edge strips and legal formation spots → highlighted edge and captain tap placement; `reserveCard.js` supplies candidate ship details",
-    "Execution Hour JSON (`40126`) → `publicSheets.js` release entry → `game.js` `missionPlan().executionHour` → `executionHour.js` rules and `game.js` handles Belatis, transport escape count and mission result"
+    "Apotheosis JSON/setup → `game.js` and `apotheosis.js` → Alurmen corner zones, Eldar stations, low-orbit landing assault points and eight-point victory; Resvar JSON/setup → `resvar.js`/`game.js` → trader escape and result/renown"
   ],
   "behaviorFamilies": [
     "`bast499.js`, `strong499.js`, `cit499.js` - Demiurg commerce hulls: open spine, paired holds and cutting prow; shared fittings, distinct geometry",
@@ -67,7 +67,7 @@
     "`navyLegacy.js` `navy244` supplies Imperial/Mechanicus meshes; refits retain twin black-bore cannons and exposed three-ring broadside lances; `forge`/kind fit sterns, Relentless has swept fins",
     "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` reuse hull families; Tau variants share `tauYard2530.js`; Shroud refits use smooth vanes and gold tiers",
     "`ruin249.js` builds older Chaos profiles; bool/local GLBs cover classes/refits (`arm396.js` → `cdn/value.50da46381ae485d6933aa4d958782907110702fc4a854d2c583611b336f6ca81.glb`); simplified keels restore forward-facing black retrothrusters",
-    "`Green Tide` uses `reservePool`/`loot` for captured cruisers; `stations.js`, `portMaw.js`, `splitFort.js`, `siege.js` vary orbitals, berths, fort quadrants and relief; `executionHour.js` varies mission setup, escort selection and outcome"
+    "`Green Tide` uses `reservePool`/`loot`; `stations.js`, `portMaw.js`, `splitFort.js`, `siege.js` vary orbitals and forts; `apotheosis.js` adds fixed Eldar stations and Hawking/Venturer, while `resvar.js` handles Demiurg traders and survivin…"
   ],
   "probableOrphans": [
     "`game.js.held` - kept copy of `game.js` at version 6137; not the active battle tool",
@@ -75,7 +75,8 @@
     "`audit/landing23.mjs`, `audit/registerDraft.mjs`, `audit/goal-ai.md`, `audit/edgeEntries23.md` - development tests/notes, not runtime modules",
     "`audit/run23/`, `audit/Tuned400-search20-results.txt`, `audit/fullSearch23.md`, `audit/searchOutOf20.md` - offline movement-search data and results",
     "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs` - standalone duel assertions and seeded AI/frame-yield harnesses",
-    "`audit/printHull23.py`, `audit/restorePrint23.py`, `audit/sightlines23.md` - offline hull-print utilities and sightline audit notes; not runtime modules"
+    "`audit/printHull23.py`, `audit/restorePrint23.py`, `audit/sightlines23.md` - offline hull-print utilities and sightline audit notes; not runtime modules",
+    "`audit/run25/f7ff7833/ledger.0001.gz.b64`–`ledger.0008.gz.b64` - archived compressed Sharp training/update records, not runtime modules; `PROGRESS.md` tracks the run"
   ],
   "migrationNotes": [
     "Solo battle is `game.js`; duel is `online.js`. Chart saves key `sector:<chartId>:<listId>` and validate chart/list/war IDs, node indices and register structure; `scenarioPrefs` persists; `menuSteps.js` keeps choices on Back.",
@@ -83,7 +84,7 @@
     "`game.js`/`board.js` share `marks`/`tmarks`; retain fireBands rows 194–205, deployment zones in tmarks, and blast-preview rows 206+ with capacity for 129 marker rows.",
     "Planet terrain things stay in battle rules; `board.js` projects `globes` before tactical overlays and skips `at_y <= -20` so destroyed/replay-hidden planets do not paint the board.",
     "Academy lessons 19–21 cover squadrons, carriers, nova and mines; coach completion is separate from scenario credit. `honours.js` maps rams to saved `rams`; compact cabinet uses safeArea and category/page/Back controls.",
-    "Execution Hour `40126`: transport escape counts only departures from Imperial left edge; other exits are lost; victory table uses Belatis destroyed and Planet Killer destroyed, with the latter overriding the table."
+    "Apotheosis uses 180×120cm table coordinates and 46cm corner triangles; station suppression and bracing/no-orders affect troop landing. Resvar follow-on arrivals preserve surviving Tau hull/damage and restrict Orcas to Explorer berths."
   ],
-  "basedOnManifest": "aba71205cf7082ff0594527bc733bc79243eba9d61ff969541ee68005c10cbe2"
+  "basedOnManifest": "cbeab90394c710c2821347c997b88f04d094073c66be0dec230d94b5293cd138"
 }

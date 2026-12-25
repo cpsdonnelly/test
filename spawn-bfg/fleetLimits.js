@@ -12,6 +12,8 @@ const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
 const chaosMarks=['khorne','nurgle','slaanesh','undiv','tzeentch']
 const lineShips=['cr','hc','bc','bb']
 export const fleetLimits={
+ /* Magazine 13 p.29: 1,600 a side; the attacker must take the Venturer and Lysander at 255 together. */
+ fan80126:{a:1600,d:1600,atk:{adds:['hawking'],min:{hawking:1},one:'hawking',cmd:true},def:{cmd:true}},
  /* Magazine 14 p.29: 3,000 a side, no transports; the Venturer and Lysander cost 255 together. */
  fan60101:{a:3000,d:3000,atk:{fac:['chaos'],ban:['blackstone','pk102','transport'],banned:'no Planet Killer, Blackstone Fortress or transports',cmd:true,
    lead:{title:'Ahriman',ld:10,named:true,card:{title:'Ahriman',ld:10,pts:200,rerolls:1,sorcery:true}}},

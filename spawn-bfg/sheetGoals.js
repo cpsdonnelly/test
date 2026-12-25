@@ -4,6 +4,7 @@ import {marksFallen,markedOut} from './marked.js'
 import {inPlay,treasureTally} from './treasure.js'
 import {huntWinner} from './wolfHunt.js'
 import {resvarBonus,running,safeTraders,traders} from './resvar.js'
+import {nebulaLine,nebulaVerdict,subplots} from './nebula.js'
 import {evacuationTally,executionResult} from './executionHour.js'
 import {postFallen} from './wayStation.js'
 import {passed,holding921,tally,draftWin} from './draftTally.js'
@@ -53,7 +54,7 @@ export const goals={
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  95:{stop:'wolves',win:'wolves'},
  71:{stop:'evacuated',win:'evacuated',report:'evacuated'},90:{stop:'resvar',report:'resvar'},
- 166:{stop:'wayPost'},
+ 166:{stop:'wayPost'},131:{result:'nebula',report:'nebula'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
 }
 // The map gives the centre of the marked square and the half-width of the board.
@@ -226,6 +227,7 @@ export function sheetResult(r,g,atk,diff,freight,api){
  switch(r.goal?.result){
   case 'drill':return passed(g)?0:1
   case 'objectives':return draftWin(g,atk)
+  case 'nebula':return nebulaVerdict(subplots(g.ships,atk,api.crippled??(s=>s.hp<=s.maxHp/2)),atk).side
   case 'perimeter':return perimeterScore(g,atk,api.crippled??(s=>s.hp<=s.maxHp/2)).winner
   case 'breaches':return g.past1048<limits.breachesDraw?atk:g.past1048>=limits.breachesWin?1-atk:null
   case 'transfer':return api.transfer().win?atk:1-atk
@@ -346,6 +348,7 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
  const a=ships.filter(s=>s.team===atk),d=ships.filter(s=>s.team===def)
  const destroyed=d.filter(s=>s.dead).length,points=mine+' : '+theirs+' VP · ',none=' · no awards'
  switch(rule?.report){
+  case 'nebula':{const p=subplots(ships,atk,api.crippled);return nebulaVerdict(p,atk).text+' · '+nebulaLine(p)+none}
   case 'resvar':{const all=traders(ships),v=resvarBonus(ships,atk,api.crippled)
    return points+safeTraders(ships).length+'/'+all.length+' Demiurg safe'+(v?' · '+v.text+' · +'+v.renown+' renown':'')+none}
   case 'evacuated':{const out=evacuationTally(ships).out,k=a.find(s=>s.worldKiller),v=executionResult(out,!!k?.spent129,!!k?.dead)

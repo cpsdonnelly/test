@@ -34,6 +34,7 @@ export const setupByCode={
   page:{map:['p 90 60 Planet'],deploy:'d',turns:0,rule680:'Raiders first, from any edge · take transports by raid or boarding · one point for each transport you control at the end'}},
  '40206':{phenomena:'scatter',manifest:'merchant',pincer:{least:.25,most:.5}},
  '60501':{phenomena:'scatter',planetPlaced:true,garrison:{orbit:['wplat','wplat','otorp','otorp','cmdCenter'],launchers:true},hulk:'chulk96',orbitRace:'hulk'},
+ '80126':{nebula:true,phenomena:'scatter',zone:5,skipField:true,page:{map:['b 0 0 60 60 1–2','b 60 0 60 60 3–4','b 120 0 60 60 5–6','a 0 105 180 15 Runners'],deploy:'d',first:null,turns:6,rule680:'Take the Venturer off the far long edge before anyone boards or raids her · six turns'}},
  '60101':{alurmen:true,phenomena:'scatter',planetPlaced:true,zone:1,skipField:true,names:['CHAOS','RIVALS'],page:{map:['a 0 0 46 46 Corner','b 134 0 46 46 Corner','p 90 20 Planet','o 90 90 Alurmen'],first:null,turns:0,rule680:'Silence the Eldar stations in low orbit, then land troops · eight assault points ahead at the end of an End Phase wins'}},
  '80211':{phenomena:'scatter',innerFlip:true,resvar:true,page:{map:['a 0 0 15 120 Attacker','b 165 0 15 120 Tau'],first:'a',turns:0,rule680:'Attacker first · the Demiurg run for the Tau edge · ends when they are gone'}},
  '90406':{phenomena:'scatter',beforeResvar:true,zone:4,sparse:true,auguries:true},
