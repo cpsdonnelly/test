@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6565,
-  "updatedAt": "2026-12-25T11:59:14.825Z",
-  "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state/HUD; online, scenario, fleet, academy and AI modules provide routes, rules and data. `arcianr.js` and `fularis.js` supply shared mission calculations.",
+  "basedOnSpecVersion": 6581,
+  "updatedAt": "2026-12-25T17:29:53.025Z",
+  "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state and HUD; scenario modules supply deployment and mission calculations, while `sheetGoals.js` settles mission stops, winners and reports.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -11,15 +11,15 @@
     "interface - `bridge.js` `PLATE`/`amber`/`finish`, `thumb`/`bridgeStyle`: Georgia, dark plum/bronze, gold/ice; `helm.js` `panel`/`doubleDial`; `cabinet.js` compact trophy cards/page controls",
     "screens - `online.js` PLAY, MULTI PLAYER, SHIPYARD, LEARN and RECORD; `game.js` battle/HUD, scenarios, muster, campaign editor/tutorial and fleet Stats/View; `academy586.js` lesson cards",
     "mods - no `mods/` folder or mod catalog is present",
-    "ships/models - `game.js` `CLASSES`/`SIZES`; `fittings253.js` selects Victory hulls and borrows blackShip9→inqcruiser, deathwatch14→smstrike; `apotheosis.js` adds stations and Hawking/Venturer",
+    "ships/models - `game.js` `CLASSES`/`SIZES`; `fittings253.js` selects Victory hulls and borrowed hull aliases; `apotheosis.js` adds stations and Hawking/Venturer",
     "pictures/portraits - `board.js` tactical marks are glyphs/buffers; `online.js` title art `cdn/value.1490d79c6cabf1e9e9586cb10ab780b1f0cf95e29534233cc94bfe62a21b6434.webp`; no ship portrait catalog",
     "sounds - `game.js` sound map and `lib/sound`; replay records cues; `cdn/sfx-single-sharp-lightning-thunderclap-immediate-crack-short-deep-rumble.mp3` warp-break clap",
     "effects/materials - `game.js` battle effects; `warpBreak.js` per-hull warp visuals/rift gating; `board.js` shaded planets, tactical marks, fire/Nova bands and movement previews",
-    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat, ordnance, boarding and objectives; `holdLine.js` arrivals/zones; `warpSpace.js` Warp Space setup, shots, Geller checks and tide scoring"
+    "repeated play - `game.js`, `rules.js`, `flights.js`, `scenarioHooks.js`, `fan678.js` run combat/objectives; `holdLine.js`, `warpSpace.js` and `counterStrike.js`, `hulkLoot.js`, `hulkTow.js`, `norduun.js`, `mawBlockade.js` vary mission arrivals, cargo, hulks, storms and blockade"
   ],
   "roots": [
     "`world.yml` order `[lib/light, lib/sound, ribbons, duelTime, game]`; room clock, lighting, sound and award progression precede battle setup",
-    "`game.js` - solo battle, ships, scenarios, turns, AI, campaigns, editor and HUD; imports hull profiles, mission rules including `warpSpace.js`, `arcianr.js` and `fularis.js`, academy and helpers",
+    "`game.js` - solo battle, ships, scenarios, turns, AI, campaigns, editor and HUD; imports hull profiles, mission rules and new `counterStrike.js`, `hulkLoot.js`, `hulkTow.js`, `norduun.js`, `mawBlockade.js` calculations",
     "`academy586.js`, `academyCoach.js`, `academyProgress23.js`, `scenarioHooks.js`, `missionMuster.js` - lesson fleets/placement, guided checks, saved drill completion, mission callbacks and presets",
     "`online.js` - title routes to Skirmish, multiplayer, Shipyard, Learn and Record; owns fleet/map editors and honours; imports `warpBreak.js` for duel arrivals",
     "`board.js` - local board mesh/shader and `marks`/`tmarks` GPU buffers; `game.js` uploads tactical rows while shader projects planets",
@@ -30,35 +30,35 @@
   "shared": [
     "`rules.js` - shared fleet, ship, weapon and combat rules; `game.js` and supporting battle modules consume its catalogs and calculations",
     "`lib/mesh` and hull profile modules - shared model builders/fittings used by battle rendering, ship gallery and fleet editors",
-    "`fleetLimits.js` / `printedRosters.js` - scenario force caps, additions, bans and printed-roster constraints consumed by setup and `game.js`; now includes Ar'Cianr roster and Fularis constraints",
+    "`fleetLimits.js` / `printedRosters.js` - scenario force caps, additions, bans and printed-roster constraints; includes minelayer, Counter-Strike, Hulk Convoy and Norduun forces",
     "`holdLine.js` - Hold the Line constants, printed arrival table, entry zones, eligible hull grouping and lost-value calculations; imported by `game.js`",
     "`warpSpace.js` - `warpSpace` thresholds, `warpShots`, `warpStrip`, `inStrip`, `collapses`, `tideScore`; imported by `game.js` for mission rules",
-    "`arcianr.js` - mission constants and pure objective, overrun, withdrawal and orbit-link calculations; consumed by `game.js` and `sheetGoals.js`",
-    "`fularis.js` - Blackstone/patrol/range constants and `exterminatus`, `patrolPick`, `siegeWinner`; consumed by `game.js` and `sheetGoals.js`",
+    "`counterStrike.js`, `hulkLoot.js`, `hulkTow.js`, `norduun.js`, `mawBlockade.js` - pure mission constants, scoring, zones, endings and reports; used by `game.js` and `sheetGoals.js`",
+    "`arcianr.js` / `fularis.js` - pure objective, overrun, withdrawal, patrol, range and siege calculations; consumed by `game.js` and `sheetGoals.js`",
     "`scenarioHooks.js`, `sheetSetup.js`, `sheetGoals.js`, `turnRules.js` - shared mission setup, special-rule hooks, entry timing and result/report helpers"
   ],
   "ownership": [
     "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; creates fleets, terrain and effects; maintains `CLASSES`, `REC`, `G.range`, `G.beacons` and `G.ringHub`",
     "`game.js` - reserve deployment owns `G.dep`/phase selection during `land23`; reserve controls hand a human-arriving fleet to captain placement along the rolled edge",
     "`game.js` - Hold the Line owns `G.holdLeft`, attacker arrival turns/units, defender setup, Inquisition command/refits, and Umbros/Sepulchre arrival command state",
-    "`game.js` - scenario setup/outcomes including Fularis (`G.fularisDead`) and Ar'Cianr (`G.apl`, `G.ap`, objectives, Force 3); Warp Space owns `G.warpStorm`, beacons and `warpMark`",
+    "`game.js` - mission play state includes Counter-Strike `gasHold`/raiders, Hulk Tow `towedHulk`/stored arms, Norduun cargo/storm, Port Maw mines, and `G.perimeter33` salvage",
+    "`game.js` - scenario setup/outcomes include Fularis (`G.fularisDead`), Ar'Cianr (`G.apl`, `G.ap`), Warp Space (`G.warpStorm`, beacons and `warpMark`) and mission-specific fleets/deployment",
+    "`sheetGoals.js` - mission stop/result/report dispatch; `goals[162]` Counter-Strike, `[94]` Hulk Tow, `[104]` Norduun, `[110]` Port Maw, `[32]`/`[33]` salvage; also Fularis and Ar'Cianr",
     "`holdLine.js` - pure `holdLine` constants and `tableFor`, `arrivalsFor`, `hullsFor`, `reachOf`, `defendZone`, `entryZones`, `spent`, `inquisitionHulls`, `deathwatch` calculations",
-    "`sheetGoals.js` - mission stop/result/report dispatch; `goals[92]` settles Fularis, `goals[72]` settles Ar'Cianr; `sheetOutcome` selects their winner and report",
-    "`nebula.js` - owns `nebula` setup constants and `crowds`, `dutyRoll`, `subplots`, `nebulaVerdict`, `nebulaLine`; pure mission calculations used by battle and result code",
     "`board.js` - bool board mesh/shader consumes `marks`/`tmarks` and local `globes`; `game.js` owns tactical buffer contents/upload layout, with `fireBands.js` packing range rows"
   ],
   "flows": [
     "`world.yml` `[lib/light, lib/sound, ribbons, duelTime, game]` → lighting/audio/records/clock; `honours.js` writes captain awards → `ribbons.js` records → `cabinet.js` draws via `medallist.js` labels",
     "`game.js` builds battle state and uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
     "Fleet records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js`; `fleetLimits.js`/`printedRosters.js` enforce force caps and mission rosters",
-    "Scenario `code`/mission JSON → `sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `publicSheets.js` → `game.js` setup and released listing; `fan90129` is public solo Warp Space",
-    "`scenarios/data/90129-m14-cerberus-2-warp-space.json` → `publicSheets.js` published ruling / `sheetSetup.js` Warp Space setup / `fleetLimits.js` 1,000 points each → `game.js` mission",
-    "`sheetSetup.js` `60201`/`80206` → `game.js` Ar'Cianr/Fularis deployment; `printedRosters.js` supplies the Ar'Cianr printed fleets; `publicSheets.js` publishes both rulings as solo missions",
+    "Scenario `code`/mission JSON → `sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `publicSheets.js` → `game.js` setup and released listing; new sheets include `fan30116`, `fan40021`, `fan40121`",
+    "`sheetSetup.js` mission flags and `printedRosters.js` named fleets → `game.js` setup/deployment; `publicSheets.js` publishes solo sheets and ruling text",
     "`game.js` imports hull/profile modules → `CLASSES`; `rules.js` `goodsShips` adds trade hulls; `POINTS` derives costs and `SIZES` controls battle/gallery/replay scales",
     "`scenarioHooks.js`/`fan678.js` plans → `game.js`; `objectiveAI.js` scores movement, `goalProgress.js` prices goals and `sheetGoals.js` settles outcomes; `nebula.js` supplies subplot/verdict calculations",
     "`game.js` objective/quest/side-task state → `duty23.js` `assignments` → battle INFO; it formats current assignments only",
     "`game.js` direct-fire arcs and `fireBands.js` → `board.js` `marks` rows 194–205 → shader draws range rims and separate Nova band",
     "`game.js` blast-marker data → `board.js` `marks` rows 206+ → movement preview clips paths and shows reduced/blocked travel",
+    "`game.js` mission fields and events → `counterStrike.js`, `hulkLoot.js`, `hulkTow.js`, `norduun.js`, `mawBlockade.js` calculations → `sheetGoals.js` stop/winner/report",
     "`game.js` ↔ `arcianr.js` (objectives, orbital synapse, landings and relief); `fularis.js` (patrol selection, paired Blackstone shot and siege victory) → `sheetGoals.js` winner/report"
   ],
   "behaviorFamilies": [
@@ -69,14 +69,14 @@
     "`navyLegacy.js` `navy244` supplies Imperial/Mechanicus meshes; refits retain twin black-bore cannons and exposed three-ring broadside lances; `forge`/kind fit sterns, Relentless has swept fins",
     "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` reuse hull families; Tau variants share `tauYard2530.js`; Shroud refits use smooth vanes and gold tiers",
     "`ruin249.js` builds older Chaos profiles; bool/local GLBs cover classes/refits (`arm396.js` → `cdn/value.50da46381ae485d6933aa4d958782907110702fc4a854d2c583611b336f6ca81.glb`); simplified keels restore forward-facing black retrothrusters",
-    "`Green Tide` uses `reservePool`/`loot`; `stations.js`, `portMaw.js`, `splitFort.js`, `siege.js` vary orbitals and forts; `apotheosis.js` adds Eldar stations and Hawking/Venturer, while `resvar.js` handles Demiurg traders and survivors"
+    "Mission families in `game.js` vary deployments and objectives through pure modules: cargo capture/boarding, hulk recovery/tow and waking weapons, storm convoy and mine blockade; `sheetGoals.js` resolves each"
   ],
   "probableOrphans": [
     "`game.js.held` - kept copy of `game.js` at version 6137; not the active battle tool",
     "`admiral.js` - dice-distribution scoring and nova-template helpers; no runtime import/tool/data/spawn use found; `admiral-B.json` is an offline experiment snapshot",
     "`audit/nebula.mjs`, `audit/landing23.mjs`, `audit/holdLine.mjs`, `audit/warpSpace.mjs`, `audit/packing.mjs`, `audit/registerDraft.mjs`, `audit/arcianr.mjs`, `audit/fularis.mjs` - standalone tests/development scripts, not runtime modules",
     "`audit/goal-ai.md`, `audit/edgeEntries23.md`, `audit/Tuned400-search20-results.txt`, `audit/fullSearch23.md`, `audit/searchOutOf20.md` - development notes and offline movement-search results",
-    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs` - standalone duel assertions and seeded AI/frame-yield harnesses",
+    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs` - standalone test/assertion harnesses, not runtime modules",
     "`audit/run24/`, `audit/run25/` compressed `.b64` ledgers and game saves are archived training records; `PROGRESS.md` tracks the runs"
   ],
   "migrationNotes": [
@@ -84,8 +84,8 @@
     "Keep tool order `[lib/light, lib/sound, ribbons, duelTime, game]`; `duelTime.js` is room server-time source before `game.js`; duel clocks wait for nonzero `duelTime.second`.",
     "`game.js`/`board.js` share `marks`/`tmarks`; retain fireBands rows 194–205, deployment zones in tmarks, and blast-preview rows 206+ with capacity for 129 marker rows.",
     "Warp Space (`fan90129`, sheet 129) uses 1,000 points per side, five division markers per fleet, 30cm fire threshold and eight turns; `warpSpace.js` owns shared thresholds/calculations and `game.js` mission state.",
-    "`learned/rules-epoch.mjs` is now epoch 232 with `ONLY` mission exceptions; `learned/export.mjs` keeps recordings whose scenario rules stayed current across intervening mission-only releases.",
-    "Ar'Cianr `fan60201` and Fularis `fan80206` have separate mission logic/outcomes; `game.js` handles their play state while `arcianr.js`/`fularis.js` provide shared calculations and `sheetGoals.js` decides reports/winners."
+    "Mission IDs are coupled across `sheetSetup.js`, `fleetLimits.js`, `printedRosters.js`, `publicSheets.js`, `game.js` and `sheetGoals.js`; keep setup flags, roster constraints, runtime behavior and stop/result/report dispatch aligned.",
+    "`game.js` handles mission play state; pure mission calculations live in `counterStrike.js`, `hulkLoot.js`, `hulkTow.js`, `norduun.js`, `mawBlockade.js`, `arcianr.js` and `fularis.js`, with `sheetGoals.js` deciding reports/winners."
   ],
-  "basedOnManifest": "d19dc6e46520d5847e2be66951d00a48611ee08ba76e1d118d50e9573f645b5a"
+  "basedOnManifest": "eb8ddb3209c26d745cc5e84659e36e270cab1baca6341907ecdd5a41fbc77425"
 }

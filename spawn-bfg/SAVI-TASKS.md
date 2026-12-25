@@ -2213,3 +2213,5 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 25 Dec · 11:46 UTC · Claude handoff · Task 7 fresh run /workspace/sharp25-1127 · 7c8e14e7 · epoch 230 · first update complete, 497/500 matched sets, 3 skipped (indices 24, 35, 108). Recovery copy verified. Scheduled slots are not save counts. Retired f7ff7833 handoff in audit/run24/README.md. Do not resume the old run.
 
 25 Dec · 11:46 UTC · Claude handoff · Task 7 fresh run /workspace/sharp25-1127 · 7c8e14e7 · epoch 230 · first update complete, 497/500 matched sets, 3 skipped (indices 24, 35, 108). Recovery copy verified. Scheduled slots are not save counts. Retired f7ff7833 handoff in audit/run24/README.md. Do not resume the old run.
+
+Task 7 · 25 Dec · 17:29 UTC · Sharp 7c8e14e7 (rules 230) · 21/100 updates verified. 41,736 battles counted in 10,434 complete sets, 66 sets excluded. Still training; final review and adoption pending. See PROGRESS.md for the 20k and 40k checks. Do not start another run.

@@ -55,4 +55,4 @@ export function shiftPoints(caps,n,delta){
 }
 
 /* The base size a sheet starts from when its limits are worked out rather than printed. */
-export function deploymentBudget22(key){return {fan50036:1000,fan50026:1000,fan70106:1000,fan80201:1500,fan80121:500}[key]}
+export function deploymentBudget22(key){return {fan90006:1000,fan50036:1000,fan50026:1000,fan70106:1000,fan80201:1500,fan80121:500}[key]}

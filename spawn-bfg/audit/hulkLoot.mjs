@@ -2,6 +2,7 @@
 import assert from 'assert/strict'
 import {draftStep,setupDraft} from '../draftPlay.js'
 import {hulkSpot,lootScore,raceZones,raidZone,shareAreas,watchAreas} from '../hulkLoot.js'
+import {allowanceFor,deploymentBudget22} from '../agreedPoints.js'
 import {sheets678} from '../fan678.js'
 const gap=(z,p)=>Math.hypot(Math.max(z.x0-p.x,0,p.x-z.x1),Math.max(z.z0-p.z,0,p.z-z.z1))
 for(const t of [0,1])assert.equal(gap(raceZones(t)[0],hulkSpot(true)),4)
@@ -33,4 +34,6 @@ const board=t=>!/Tow/.test(t)
 { /* Option B: the defender can't fire on the hulk while the guard lives, nor search or tow; eight hits destroy it. */
  const {h,a,b,step}=await game('fan90006');b.guard33=true;await step('shoot',1,null,undefined,5);assert.equal(h.hp,8);b.guard33=false
  await step('move',1,b);assert(!b.towing33&&!b.search33);await step('shoot',1,null,undefined,5);assert.equal(h.hp,3);await step('shoot',1,null,undefined,5);assert(h.destroyed)}
+/* "Up to half the defending fleet's points", also when nobody has touched the points. */
+assert.deepEqual([true,false].map(a=>allowanceFor('fan90006',deploymentBudget22('fan90006'),a)),[500,1000])
 console.log('hulk loot holds')

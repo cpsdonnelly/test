@@ -389,4 +389,6 @@ Readings: the printed map of areas 1 to 5 is missing from the magazine, so their
 
 Not built: ordnance against the hulk, and the variation where the guard may loot. `audit/draftVerdicts.mjs` and `audit/objectiveBatch.mjs` already failed before this change and aren't in the standard check.
 
-Balance: in 12 AI games of B the defender won all; A went 8 to 4.
+The raiders' half points applied only when a player changed the points; it's now the default (500 against 1,000), epoch 239.
+
+Balance, 12 AI games each: B went 6 to the raiders, 4 to the defender, 2 drawn; A went 8 to 4.
