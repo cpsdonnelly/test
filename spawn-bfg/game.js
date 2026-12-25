@@ -6819,9 +6819,9 @@ function mawRun(){return !!(G&&missionPlan().maw)}
 function mawZone(){const P=fularisWorld(),R=P.r+maw.ring;return {x0:Math.max(-HW,P.x-R),x1:P.x+R,z0:-R,z1:R,yaw:Y_RIGHT,div:0,ring:{x:P.x,z:P.z,planet:P.r,band:maw.ring}}}
 function worldMaw(){
  const p=makePiece('planet','medium'),P=addPiece(p,-HW+maw.edge+p.r,0,true),strip=mawStrip(HW)
- const line=x=>spawnFx({label:true,glowbar:0,at:[1,x,.05,0],size:[.03,.02,HD*2],color:[.9,.2,30]})
+ const line=x=>spawnFx({label:true,glowbar:2.4,at:[1,x,.085,0],rotation:[0,0,0],size:[.05,.015,HD*2],color:[.84,.16,63]})
  ;(P.things??=[]).push(line(strip.x0),line(strip.x1),
-  spawnFx({label:true,text:'AREA TO BE MINED',at:[1,(strip.x0+strip.x1)/2,.3,-HD+.5],style:TAG_STYLE(ATK(),false)}),
+  spawnFx({label:true,text:'AREA TO BE MINED',at:[1,(strip.x0+strip.x1)/2,.3,HD-.6],style:TAG_STYLE(ATK(),false)}),
   spawnFx({label:true,text:'PORT MAW',at:[1,P.x,P.r+.2,P.z],style:TAG_STYLE(DEF(),false)}))
  for(let i=0;i<maw.moons;i++){
   const M=makePiece('moon'),d=(d6()+d6())*10*CM,a=Math.random()*6.283,x=P.x+Math.cos(a)*(P.r+d),z=P.z+Math.sin(a)*(P.r+d)
