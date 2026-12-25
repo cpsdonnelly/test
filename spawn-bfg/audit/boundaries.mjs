@@ -44,6 +44,7 @@ const MODULES = {
  'resvar.js':pure(),
  'apotheosis.js':pure(),
  'nebula.js':pure(),
+ 'holdLine.js':pure(),
  'marked.js':pure(),
  'siege.js':pure(),
  'splitFort.js':pure(),

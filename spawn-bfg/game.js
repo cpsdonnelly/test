@@ -65,6 +65,7 @@ import {berths,portGap,portRadius,portReach,castOff,thrusterStep} from './portMa
 import {lateNeed,mended,resvar,running,survivorRows,witnesses} from './resvar.js'
 import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,stationCount,venturer} from './apotheosis.js'
 import {crowds,dutyRoll,nebula} from './nebula.js'
+import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -473,7 +474,7 @@ const CLASSES = {
   // Planetary Assault (06_support-assets.md): the attacker's convoy, free, and the defender's ground silos on the low-orbit table
   transport: { title: "Conventional Transport", escort: true, transport: 1, hp: 1, speed: 15, pivot: 0, turn: 45, shields: 1, armorFront: 5, armor: 5, turrets: 1,
     weapons: [{ name: "Macrobattery", arcs: ["left", "front", "right"], mount: "prow", range: 15, fp: 2 }] },
-  ...apotheosisHulls,
+  ...apotheosisHulls,...inquisitionHulls,
   silo: { title: "Defence Laser Silo", escort: true, ground: true, fixed: true, hp: 1, speed: 0, pivot: 0, turn: 0, shields: 0, armorFront: 6, armor: 6, turrets: 0,
     weapons: [{ name: "Defence lasers", arcs: ["front"], mount: "dorsal", range: 60, lance: 3 }] },
   // the defender's other planetary defences (06_support-assets.md): high orbit platforms in the gravity well, system ships
@@ -686,7 +687,7 @@ CLASSES.Commander={...CLASSES.dauntless,title:'Commander-class System Defence Cr
  weapons:CLASSES.dauntless.weapons.filter(w=>w.arc==='left'||w.arc==='right').map(w=>({...w}))}
 const POINTS = {Commander:125,
 ...Object.fromEntries(Object.entries(goodsShips).map(([k,v])=>[k,v.cost])),hellfire:hellfire.cost,relentless:relentless.cost,forgeTender:30,tarask:20,naravona:250,watchStation:120,...Object.fromEntries(Object.keys(merchants).map(k=>[k,0])),cmdCenter:30,flakPlat:30,...tauOrbitalPoints,etherPrize:0,fra509:250,stry509:80,proteus506:600,station504:150,dock504:90,fire503:10,decoy502:60,escort501:60,clip500:20,armed500:10,bulk500:40,strong499:350,bast499:255,cit499:185,nest494:150,dormant490:400,city496:150,security489:50,slav486:400,est485:420,scion484:450,wage482:420,va480:475,vb480:475,vc480:470,vd480:465,ve480:460,vf480:430,ultima476:450,ark473:405,memperor472:390,moberon472:380,arm396:235,exorcist396:260,vengeance396:230,avenger396:200,haven292:200,tormentor290:275,"desecrator": 365, "relictor": 300, "retaliator": 275, "nephilim": 250, "executor": 210, "hecate": 230,
-hawking:255,craftBattery:0,craftPulsar:0,Defender:125,Enforcer:125,cardinal:200,dominion:260,endurance:110,defiant:110,siluria:100,mercury:255,falchion:35,nhavoc:35,viper:35,emperor:365,oberon:355,retribution:355,apocalypse:365,despoiler:390,pk102:505,levi96:610,chulk96:650,rok87:80,grunt:35,fiend5:250,bleak5:230,burn5:170,scale349:150,gaze5:150,moon5:300,dying5:300,iron5:320,rose5:300,blade5:60,thorn5:60,shade5:60,lotus5:150,veil5:100,mirror5:140,claw5:230,flayed5:230,hook5:60,fang5:40,spike5:40,warden5:30,duct5:40,astra354:365,victis353:330,victory:355,styx:260,inferno:180,hammer74:225,gorbag:315,slamblasta:295,dethdeala:285,basha:110,zzons:30, ...planetaryCosts, charybdis: 235, scylla: 130, prowler: 110, carnivore: 130, guardian: 100, kraken: 45, vdrone: 30, edrone: 20, voidstalker: 470, supernova: 270, eclipse: 260, shadow: 230, aurora: 140, solaris: 125, hellebore: 75, aconite: 60, nightshade: 50, hemlock: 50, inqcruiser: 250, blackship: 300, gkbarge: 430, gkstrike: 165, gknova: 45, gkgladius: 40, gkhunter: 40, rtbrig: 115, rtgalleon: 250, rtgcarrier: 260, rtgrandbay:225, rtgrand: 295, rtline: 350, rtconveyor: 200, rtcarrack: 40, rtcarrier: 60, rtmonitor: 60, rtsloop: 20, rtcaravel: 10, rtcutter: 35, custodian: 330, protector: 180, emissary: 110, castellan: 45, mretribution: 380, mdictator: 245, mgothic: 215, mlunar: 215, mtyrant: 215, mendeavour: 130, mendurance: 130, mdefiant: 130, cairn: 500, reaper:355,scythe: 275, shroud: 155, jackal: 60, dirge: 40, repulsive: 230, inferno: 180, fanatic: 125, schismatic: 125, heretic: 120, havoc: 35, killkroozer: 155, terrorship: 175, kroolboy: 265, savage: 25, onslaught: 30, ravager: 35, brute: 20, smbarge: 425, smstrike: 145, vanguard: 130, gladius: 40, hunter: 40, nova: 45, transport: 0, silo: 15, msilo: 5, abase: 20, mines: 40, otorp: 30, wplat: 30, lplat: 30, sysesc: 20, dmon: 60, endeavour: 110, gothic: 180, tyrant: 175, overlord: 220, dauntless: 110, sword: 35, firestorm: 35, hades: 200, acheron: 190, iconoclast: 25, blackstone: 750, dictator: 210, devastation: 190, lunar: 180, murder: 170, mars: 260, dominator: 190, desolator: 300, carnage: 180, slaughter: 165, cobra: 30, idolator: 45, infidel: 40 };
+hawking:255,blackShip9:270,deathwatch14:175,craftBattery:0,craftPulsar:0,Defender:125,Enforcer:125,cardinal:200,dominion:260,endurance:110,defiant:110,siluria:100,mercury:255,falchion:35,nhavoc:35,viper:35,emperor:365,oberon:355,retribution:355,apocalypse:365,despoiler:390,pk102:505,levi96:610,chulk96:650,rok87:80,grunt:35,fiend5:250,bleak5:230,burn5:170,scale349:150,gaze5:150,moon5:300,dying5:300,iron5:320,rose5:300,blade5:60,thorn5:60,shade5:60,lotus5:150,veil5:100,mirror5:140,claw5:230,flayed5:230,hook5:60,fang5:40,spike5:40,warden5:30,duct5:40,astra354:365,victis353:330,victory:355,styx:260,inferno:180,hammer74:225,gorbag:315,slamblasta:295,dethdeala:285,basha:110,zzons:30, ...planetaryCosts, charybdis: 235, scylla: 130, prowler: 110, carnivore: 130, guardian: 100, kraken: 45, vdrone: 30, edrone: 20, voidstalker: 470, supernova: 270, eclipse: 260, shadow: 230, aurora: 140, solaris: 125, hellebore: 75, aconite: 60, nightshade: 50, hemlock: 50, inqcruiser: 250, blackship: 300, gkbarge: 430, gkstrike: 165, gknova: 45, gkgladius: 40, gkhunter: 40, rtbrig: 115, rtgalleon: 250, rtgcarrier: 260, rtgrandbay:225, rtgrand: 295, rtline: 350, rtconveyor: 200, rtcarrack: 40, rtcarrier: 60, rtmonitor: 60, rtsloop: 20, rtcaravel: 10, rtcutter: 35, custodian: 330, protector: 180, emissary: 110, castellan: 45, mretribution: 380, mdictator: 245, mgothic: 215, mlunar: 215, mtyrant: 215, mendeavour: 130, mendurance: 130, mdefiant: 130, cairn: 500, reaper:355,scythe: 275, shroud: 155, jackal: 60, dirge: 40, repulsive: 230, inferno: 180, fanatic: 125, schismatic: 125, heretic: 120, havoc: 35, killkroozer: 155, terrorship: 175, kroolboy: 265, savage: 25, onslaught: 30, ravager: 35, brute: 20, smbarge: 425, smstrike: 145, vanguard: 130, gladius: 40, hunter: 40, nova: 45, transport: 0, silo: 15, msilo: 5, abase: 20, mines: 40, otorp: 30, wplat: 30, lplat: 30, sysesc: 20, dmon: 60, endeavour: 110, gothic: 180, tyrant: 175, overlord: 220, dauntless: 110, sword: 35, firestorm: 35, hades: 200, acheron: 190, iconoclast: 25, blackstone: 750, dictator: 210, devastation: 190, lunar: 180, murder: 170, mars: 260, dominator: 190, desolator: 300, carnage: 180, slaughter: 165, cobra: 30, idolator: 45, infidel: 40 };
 // the default 1000-point fleets, even on points (the creator's rule). A fleet over 750 points must have a fleet
 // commander (core s.5): an Admiral or Chaos Lord, Ld 8 with one fleet re-roll, 50 pts.
 // Imperial 980: Vice Admiral 50 (aboard the Mars), Mars 260, Dominator 190, Lunar squadron 360, Cobra squadron 120
@@ -970,7 +971,7 @@ function inqOptions(rows,B) {
 }
 hulls62(CLASSES,rail4);Object.assign(POINTS,{trader62:105,defender62:50});
 combine62(LISTS,b=>cmdOf(b),team=>LIMIT_(team),b=>!!printedSide(b.team)?.traders);
-const listOf = (B) => {const L=LISTS[B.list] ?? LISTS[B.team ? "incursion" : "gothic"],adds=G&&printedSide(B.team)?.adds;return adds?{...L,ships:[...adds,...L.ships]}:L};
+const listOf = (B) => {const L=LISTS[B.list] ?? LISTS[B.team ? "incursion" : "gothic"],side=G&&printedSide(B.team),adds=side?.guests?facOf(B.list||(B.team?'incursion':'gothic'))==='imperial'&&side.guests:side?.adds;return adds?{...L,ships:[...adds,...L.ships]}:L};
 function commandMenu(B){
  const L=listOf(B),c=L.cmd;if(L.fac==='tau')return B.service?caste62(c):[...caste62(c),...[0,1,2].map(n=>({title:"Kor’O’Mesme",ld:9,pts:110+25*n,rerolls:2+n,mesme356:true}))];
  if(B.list==='wolf509')return [0,1,2].map(i=>({...c,pts:50+i*25,rerolls:i+1}));
@@ -1213,6 +1214,7 @@ const ally553=()=>Math.floor(LIMIT_(ATK())/4);
 /* The sheet whose forces apply: a sheet played on its parent's rules keeps its own. */
 const printedKey=()=>G?.printed??G?.scen
 const printedSide=team=>sideLimits(printedKey(),team===ATK())
+CLASSES.deathwatch14=deathwatch(CLASSES.smstrike)
 const facOf=list=>LISTS[list]?.fac||(LISTS[list]?.side?'chaos':'imperial')
 /* The Siege: the Primary Defence comes out of the defender's points. */
 const siegeSide=team=>!!missionPlan().siege&&team===DEF()
@@ -1340,6 +1342,7 @@ function zonesOf(team, u, std) {
  if(!std&&G.dep?.landing&&team===0)return G.dep.zones
  if(!std&&G.wingCorner!=null)return cornerSteps(team?opposite(G.wingCorner):G.wingCorner,HW,HD)
  if(!std&&G.wedges)return [wedgeZone(G.wedges[team])]
+ if(holding())return team===DEF()?[defendZone(!!G.holdLeft,HW,HD)]:entryZones(!!G.holdLeft,G.turn,HW,HD)
  if(isApotheosis()){const right=(G.alurmenLeft??0)!==team;return [{x0:right?HW-4.65:-HW,x1:right?HW:4.65-HW,z0:-HD,z1:4.65-HD,yaw:right?Math.PI*.75:-Math.PI*.75,div:0,corner764:right?-3:-2}]}
  if(scenarioRules(G).flagshipTrap&&team===DEF())return [{x0:-HW,x1:-6,z0:-HD,z1:HD,yaw:Y_RIGHT,div:0}]
  if(scenarioRules(G).relicHunt)return [{x0:-HW,x1:HW,z0:-HD,z1:HD,yaw:team?Math.PI:0,div:0}]
@@ -4401,16 +4404,19 @@ function deploymentIssue22(B){
  return ''
 }
 /* A printed guest answers to no fleet list: the rest of the fleet is checked without her. */
-function guestIssue(B,guest){
- const at=B.units.findIndex(u=>u.ships.includes(guest)),full=buildPts(B),cap=LIMIT_(B.team)
- if(B.units[at].ships.length>1)return 'The Venturer sails alone'
- if(B.cmd&&B.adm?.u===at)return 'The Venturer has her own captain'
+function guestsOf(team){const r=printedSide(team);return r?.guests??(r?.one?[r.one]:[])}
+function guestIssue(B,guests){
+ const at=B.units.flatMap((u,i)=>u.ships.some(c=>guests.includes(c))?[i]:[]),full=buildPts(B),cap=LIMIT_(B.team),name=guests.includes('hawking')?'The Venturer':'An Inquisition ship'
+ if(at.some(i=>B.units[i].ships.length>1))return name+' sails alone'
+ if(B.cmd&&at.includes(B.adm?.u))return name+' cannot carry the fleet commander'
+ if(B.units.flatMap(u=>u.ships).filter(c=>c==='blackShip9').length>1)return 'Printed force · 0-1 Inquisition Black Ship'
  if(full>cap)return `${full-cap} points over ${cap}`
- return buildWhy({...B,units:B.units.filter((u,i)=>i!==at),adm:B.adm&&{...B.adm,u:B.adm.u-Number(B.adm.u>at)}},false,true)
+ return buildWhy({...B,units:B.units.filter((u,i)=>!at.includes(i)),adm:B.adm&&{...B.adm,u:B.adm.u-at.filter(i=>i<B.adm.u).length}},false,true)
 }
 function buildWhy(B,checkingRank255=false,withoutGuest=false) {
+ if(printedSide(B.team)?.rolled)return facOf(B.list||'harvest')==='tyranids'?'Any fleet but Tyranids, who have no standard ships':null
  if(!withoutGuest) {const issue=deploymentIssue22(B)||limitIssue(printedSide(B.team),B,{kindOf,facOf,price:gatePrice,total:buildPts,rank:cmdOf,decks:c=>CLASSES[c].weapons.some(w=>w.bays),bays:c=>CLASSES[c].weapons.reduce((n,w)=>n+(w.bays||0),0),novas:(u,c)=>CLASSES[c].weapons.some(w=>w.nova)||!!u.up?.some(k=>/nova/i.test(k)&&UPS[k])});if(issue)return issue}
- {const guest=printedSide(B.team)?.one;if(guest&&!withoutGuest&&B.units.some(u=>u.ships.includes(guest)))return guestIssue(B,guest)}
+ if(!withoutGuest){const guests=guestsOf(B.team).filter(c=>B.units.some(u=>u.ships.includes(c)));if(guests.length)return guestIssue(B,guests)}
  const divisionIssue=wrongDivision(B);if(divisionIssue)return divisionIssue;
  if(kabal1352(B.team)&&B.list!=='kabal5')return 'Dark Eldar raiders only';
  if(missionPlan().landingCraft){
@@ -4648,7 +4654,7 @@ function fixAdm(B) {
   if(B.list==='armageddon'&&B.cmd&&cmdOf(B)?.master397){const u=B.units.findIndex(u=>u.ships.includes('smbarge'));B.adm=u<0?null:{u,s:B.units[u].ships.indexOf('smbarge')};return}
   const ok = B.adm && B.units[B.adm.u] && !B.units[B.adm.u].up?.some(strategicKey) && !daemon283(B.units[B.adm.u]) && !(B.list==='armageddon'&&marine127(B.units[B.adm.u].ships[B.adm.s])) && (escortFlag80(B)||!isEsc(B.units[B.adm.u].ships[0])) && B.adm.s < B.units[B.adm.u].ships.length;
   if (ok) return;
-  let best = null; B.units.forEach((u, i) => { if(daemon283(u)||u.up?.some(strategicKey))return; if (isEsc(u.ships[0])&&!escortFlag80(B)) return; u.ships.forEach((c, j) => { if(commerce499[c]||c===printedSide(B.team)?.one||B.list==='armageddon'&&marine127(c))return; if (!best || POINTS[c] > POINTS[B.units[best.u].ships[best.s]]) best = { u: i, s: j }; }); });
+  let best = null; B.units.forEach((u, i) => { if(daemon283(u)||u.up?.some(strategicKey))return; if (isEsc(u.ships[0])&&!escortFlag80(B)) return; u.ships.forEach((c, j) => { if(commerce499[c]||guestsOf(B.team).includes(c)||B.list==='armageddon'&&marine127(c))return; if (!best || POINTS[c] > POINTS[B.units[best.u].ships[best.s]]) best = { u: i, s: j }; }); });
   B.adm = best;
 }
 // the default 980-point lists, one per faction: they load first, and any of it can be changed
@@ -4720,7 +4726,7 @@ function patrolStarter(team,list){
 function kabal1352(team){return missionPlan().biosphere&&team===ATK()}
 function restore1352(lists){if(missionPlan().biosphere&&lists[ATK()]?.list!=='kabal5')lists[ATK()]=defaultBuild(ATK());return lists}
 function defaultBuild(team, list, full=false) {
- {const rule=printedSide(team);if(rule)return patrolStarter(team,limitHome(rule,team,list,facOf))}
+ {const rule=printedSide(team);if(rule?.rolled)return {team,list:list??(team?'incursion':'harvest'),cmd:false,adm:null,units:[]};if(rule)return patrolStarter(team,limitHome(rule,team,list,facOf))}
  if(scenarioRules(G).cruisersPer&&team===DEF())return patrolStarter(team,list??(team?'incursion':'gothic'))
  if(!list&&!SC().fan&&!G.build?.match&&G.pointsKey===G.scen&&G.agreed!==1000&&G.agreed&&budgets(G.scen).length&&!scenarioRules(G).customMuster&&!scenarioRules(G).webway&&!scenarioRules(G).alliedWing){const b=aiBuild(LIMIT_(team),team);b.list??=team?'incursion':'gothic';return b}
  if(kabal1352(team))return {team,list:'kabal5',cmd:true,adm:{u:0,s:0},units:[['fiend5',1],['burn5',1],['fang5',3],['spike5',4]].map(([c,n])=>({ships:Array(n).fill(c),up:[]}))}
@@ -5734,6 +5740,7 @@ async function facTurn(team) {
  if(G.beacons&&!FORK)await beaconTurn(team)
  const plan=missionPlan()
  if(evacuation()&&team===DEF()&&!FORK)await wakeMerchant()
+ if(holding()&&team===DEF()&&bloodBond(capitalsOf(team),isLost)&&!FORK)say('Blood Bond','The other capital ships have +1 Leadership this turn')
  if(sorcerer())sorcererTurn(team)
  if(plan.drive)await moveMantis(team)
  if(plan.planetFall)await planetFall(team)
@@ -6343,6 +6350,7 @@ async function buildPhase() {
   if(crownBelt()&&!G.auto&&!globalThis.bfgBench&&!isAI(DEF()))await buyCrownDefences();
   if(G.build.accept465?.key===G.scen&&G.build.lists[0].service)G.scriptedOrder=G.build.accept465
   if(campaignTrial()){plan=missionPlan();campaignSetup()}
+  G.build.lists.forEach((b,t)=>{if(printedSide(t)?.rolled)G.build.lists[t]=defaultBuild(t,b.list)})
   applySheetOverride(plan)
   if(fleetLimits[printedKey()]?.matchFloor&&isAI(ATK()))G.build.lists[ATK()]=defaultBuild(ATK(),G.build.lists[ATK()].list,true)
   G.serviceSettled=false;G.claimOffer=null;G.claimSite=null;G.second66=null;G.appeals=null;G.campaignReport181=null;G.service=null;const [mine, theirs] = G.build.lists;if(SC().fan&&!campaignTrial())mine.service=false;if(mine.service&&!G.auto){const rank=career111(mine),record=records[mine.list];if(rank&&listOf(mine).fac==='orks'&&rank.tier>=2&&record&&!record.chief111){const pick=await ask({title:'Ork promotion',body:'Permanent command path',yes:'BIG MEK',no:'WARBOSS',alt:'FREEBOOTER'});record.chief111=pick==='alt'?'Freebooter':pick?'Big Mek':'Warboss';await saveService()}if(!G.raider91)await initiative66(mine,theirs);await perks111(mine);bind27(mine);G.roster27=JSON.parse(JSON.stringify(mine))} if(!G.sectorSlot&&!cadia&&!G.hunt1067&&!mine.service)(globalThis.bfgLists ??= {})[LISTKEY()] = JSON.stringify([mine,G.build.primary91||theirs]); G.build = null;
@@ -6371,6 +6379,7 @@ async function buildPhase() {
   if(sorcerer())seatSorcerer()
   if(isApotheosis())await seatApotheosis([mine,theirs])
   if(missionPlan().nebula)seatNebula()
+  if(holding())await seatInquisition([mine,theirs])
   for(const t of [0,1]){if(printedSide(t)?.captain)seatCaptain(t,printedSide(t).captain);if(printedSide(t)?.second)seatSecond(t,printedSide(t).second)}
   if(!G.raid1060&&!G.auto&&scenarioRules(G).markTarget)await scenarioRules(G).markTarget(G,DEF(),say,sleep)
   if(plan.navyCommand)assignStrikeCommand()
@@ -8293,16 +8302,19 @@ async function placeAnother(left){
 }
 /* The second fleet to set up may add one asteroid field in its own half. */
 async function lateField(){
- const team=DEF(),P=makePiece('rocks'),R=extent(P)
  G.lateField=true
- const fits=(x,z)=>x>R&&x<HW-R&&Math.abs(z)<HD-R&&!terr().some(t=>t.kind!=='ring'&&Math.hypot(t.x-x,t.z-z)<extent(t)+R+.5)
+ return placeRocks(DEF(),{optional:true,title:'One more asteroid field?',where:'in your half of the table',tap:'Tap your half of the table',no:'Your half, clear of other terrain',inside:(x,R)=>x>R,spot:()=>Math.random()*HW})
+}
+/* A player sets down an asteroid field of random size. */
+async function placeRocks(team,o){
+ const P=makePiece('rocks'),R=extent(P)
+ const fits=(x,z)=>o.inside(x,R)&&Math.abs(x)<HW-R&&Math.abs(z)<HD-R&&!terr().some(t=>t.kind!=='ring'&&Math.hypot(t.x-x,t.z-z)<extent(t)+R+.5)
  let spot=null
  if(!isAI(team)){
-  const own=await ask({title:'One more asteroid field?',body:P.dims+' · anywhere in your half of the table',yes:'PLACE IT',no:'NO FIELD'})
-  if(!own)return
-  say('Tap your half of the table',P.dims)
-  spot=await new Promise(res=>{G.dockTap=([x,z])=>{if(fits(x,z)){G.dockTap=null;res([x,z])}else say('Not there','Your half, clear of other terrain')}})
- }else for(let i=0;!spot&&i<200;i++){const x=Math.random()*HW,z=(Math.random()*2-1)*HD;if(fits(x,z))spot=[x,z]}
+  if(o.optional&&!await ask({title:o.title,body:P.dims+' · anywhere '+o.where,yes:'PLACE IT',no:'NO FIELD'}))return
+  say(o.tap,P.dims)
+  spot=await new Promise(res=>{G.dockTap=([x,z])=>{if(fits(x,z)){G.dockTap=null;res([x,z])}else say('Not there',o.no)}})
+ }else for(let i=0;!spot&&i<200;i++){const x=o.spot(),z=(Math.random()*2-1)*HD;if(fits(x,z))spot=[x,z]}
  if(spot){addPiece(P,...spot);say(winName(team)+' · asteroid field placed',P.dims)}
 }
 async function deployPhase() {
@@ -8372,6 +8384,7 @@ async function deployPhase() {
     if(G.minorFirst!=null)G.dep.turn=waiting().some(u=>u.team===first)?first:1-first;
     if(scenarioRules(G).anyEdge&&G.dep.turn===ATK()&&G.dep.edge==null)G.dep.edge=isAI(ATK())?Math.floor(Math.random()*4):(await menu385('Your table edge',['Top','Bottom','Left','Right']))??0
     if(plan.siege&&G.dep.edge!=null)G.siegeEdge=G.dep.edge
+    if(holding()&&G.holdLeft==null)await readyLine()
     if(isApotheosis()&&G.alurmenLeft==null){
      const [a,b]=await rollOff('Choice of corner'),top=a>b?0:1,left=isAI(top)?Math.random()<.5:await ask({title:'Choice of corner · '+a+' to '+b,body:'Which corner is yours?',yes:'LEFT',no:'RIGHT'})
      G.alurmenLeft=left?top:1-top
@@ -8918,11 +8931,11 @@ async function pel83(registered){
  say('Pelucidar · hold the line','Imperial target: 2000 VP ahead');await sleep(2);await turnStart();if(G.first)enemyTurn();else startTurn();
 }
 // XR14 p.111: the Ork player picks the escorts, the kroozer type, and Hammer or Rok. The AI keeps the first option.
-async function pelPick83(title,opts){let j=0;if(isAI(ATK())||G.auto||globalThis.bfgBench)return opts[0]
- for(;;){const r=await ask({title:'Pelucidar · '+title,body:CLASSES[opts[j]].title+' · '+(j+1)+'/'+opts.length,yes:'SELECT',no:'NEXT'});if(r===true)return opts[j];j=(j+1)%opts.length}}
+async function pelPick83(title,opts,label='Pelucidar'){let j=0;if(isAI(ATK())||G.auto||globalThis.bfgBench)return opts[0]
+ for(;;){const r=await ask({title:label+' · '+title,body:CLASSES[opts[j]].title+' · '+(j+1)+'/'+opts.length,yes:'SELECT',no:'NEXT'});if(r===true)return opts[j];j=(j+1)%opts.length}}
 // Escorts "in any combination desired": a class per ship. ALL REST gives the remaining ships the shown class.
-async function pelMix83(title,n){const opts=['ravager','savage','onslaught','brute'],out=[];if(isAI(ATK())||G.auto||globalThis.bfgBench)return Array(n).fill(opts[0])
- let j=0;while(out.length<n){const r=await ask({title:'Pelucidar · '+title+' · ship '+(out.length+1)+'/'+n,body:CLASSES[opts[j]].title+(out.length?'\nSo far: '+out.map(c=>CLASSES[c].title).join(', '):''),yes:'SELECT',no:'NEXT',alt:'ALL REST'});if(r===true)out.push(opts[j]);else if(r==='alt')while(out.length<n)out.push(opts[j]);else j=(j+1)%opts.length}
+async function pelMix83(title,n,opts=['ravager','savage','onslaught','brute'],label='Pelucidar'){const out=[];if(isAI(ATK())||G.auto||globalThis.bfgBench)return Array(n).fill(opts[0])
+ let j=0;while(out.length<n){const r=await ask({title:label+' · '+title+' · ship '+(out.length+1)+'/'+n,body:CLASSES[opts[j]].title+(out.length?'\nSo far: '+out.map(c=>CLASSES[c].title).join(', '):''),yes:'SELECT',no:'NEXT',alt:'ALL REST'});if(r===true)out.push(opts[j]);else if(r==='alt')while(out.length<n)out.push(opts[j]);else j=(j+1)%opts.length}
  return out}
 async function orkReinforcements(){
  if(G.pelTurn===G.turn)return;G.pelTurn=G.turn;const total=d6()+G.turn,edge=d6(),x=edge===1?-HW+.3:edge===6?HW-.3:0,z=x?0:edge<4?-HD+.3:HD-.3,yaw=Math.atan2(x,z),team=ATK(),cls=total>=15?'levi96':total>=13?'hammer74':total>=11?'killkroozer':'ravager',count=total===12?2:total>=11?1:total>=10?3:total>=7?2:1;
@@ -9859,12 +9872,12 @@ function carry5(s){
 // 2000, or when that margin has not grown for three turns from turn 9 (Space Hulks are arriving), or at turn 30. A
 // badly hurt ship leaves early to save its points.
 function pelLeave83(s){
- if(G.scen!=='pelu'||s.team!==DEF()||!isAI(s.team)||s.escort&&!s.unit)return false;
+ if(G.scen!=='pelu'&&!holding()||s.team!==DEF()||!isAI(s.team)||s.escort&&!s.unit)return false;
  if(G.pelK83?.t!==G.turn){
-  const lead=(vp(0)-vp(1))*(DEF()?-1:1),exit=G.ships.filter(q=>q.team===DEF()&&alive(q)&&!q.off).reduce((a,q)=>a+shipPts(q)*(crippled(q)?.25:.1),0),proj=lead-exit,h=(G.pelH83??=[]);
+  const lead=(vp(0)-vp(1))*(DEF()?-1:1),exit=G.ships.filter(q=>q.team===DEF()&&alive(q)&&!q.off).reduce((a,q)=>a+shipPts(q)*(holding()?1:crippled(q)?.25:.1),0),proj=lead-exit,h=(G.pelH83??=[]);
   h.push(proj);G.pelK83={t:G.turn,all:proj>=2000||G.turn>=30||G.turn>=9&&h.length>=4&&proj<=h[h.length-4]};
  }
- return G.pelK83.all||!s.escort&&crippled(s)&&s.hp<=Math.ceil(s.maxHp/3);
+ return G.pelK83.all||!holding()&&!s.escort&&crippled(s)&&s.hp<=Math.ceil(s.maxHp/3);
 }
 function relicBound22(s){return scenarioRules(G).relicHunt&&s&&(carriesRelic(s)||s.escort&&s.unit?.ships?.some(q=>q.relic921&&!q.dead))}
 function mayDisengage(s){if(evacuation()&&pinned(G.ships,s.team,DEF()))return false
@@ -10327,6 +10340,7 @@ async function command(s, what, instinctDice=upDice) {if(s.demi499&&!s.moved&&/a
   const mob=mob44(s)&&what!=='BRACE FOR IMPACT'&&(G.failed[s.team]||cmdLd(s,true)>cmdLd(s));
   const uo = upOrder(s, what), ld = s.mask1073&&/reload/i.test(what)?7:(s.faction==="tyranids"||s.unit?.ships?.some(sheva1386))&&what==="BRACE FOR IMPACT"?braceLd43(s):s.shadow5&&/new heading|ctnh/i.test(what)?20:Math.min(10,cmdLd(s,mob,false,uo.ld)), who = unitName(s);
   { const m = mates(s).find((q) => hasUp(q, "elite") && !q.upUsed.elite); if (m && ld > 1 && await skill111(s,"Elite Command Crew",what,what === "BRACE FOR IMPACT" || ld <= 7)) { m.upUsed.elite = true; say(`${who}: ${what}! Elite Command Crew`, `passed outright, once a battle (Ld ${ld})`); for (const q of mates(s)) float(q, what, "#ffb35a"); play("clank", .9, 1.2); await sleep(.45); return true; } }
+  if(what==="ALL AHEAD FULL"&&s.surge){say(who+' · ALL AHEAD FULL','Black Ships pass automatically');for(const m of mates(s))float(m,what,'#ffb35a');play('clank',.9,1.1);await sleep(.45);return true}
   if (what === "ALL AHEAD FULL" && s.faction === "orks") { say(`${who}: 'ERE WE GO! All Ahead Full`, "Orks always pass to go on All Ahead Full"); for (const m of mates(s)) float(m, "'ERE WE GO!", "#9fe86a"); play("clank", .9, 1.1); await sleep(.45); return true; }
   let [a, b] = instinctDice(uo.three), ok = a + b <= ld && ld > 1;
   recharge129(s,what,a,b);G.dice = [{ v: a, hit: ok }, { v: b, hit: ok }]; play("dice", .7);
@@ -15088,7 +15102,7 @@ function incoming(team){
 const entryActions={
  return:()=>return1353(),wave:callWave1044,flank:flank755,gate:()=>gates138(),
  alert:()=>wakeDefenders(),wing:()=>bringAlliedWing(),killer:()=>charge102(),
- orkWave:()=>orkReinforcements(),
+ orkWave:()=>orkReinforcements(),timelost:()=>rollArrivals(),
  contact:team=>enter71(G,team,{arrival426,d6,say,layout,placeUnit,isAI,ask,
   moveContact,clearContact:tag=>destroy(tag)}),
  orbital:team=>dock.reinforce(G,team,{isAI,edgeReserve23,arrival426,d6,layout,placeUnit,say,sleep,hullLoss,
@@ -15211,7 +15225,7 @@ function relicScore480(s,dead){
  if(!s.venerable480)return officer79(p,f,dead,hurt(s),withdrawn)
  return dead?Math.floor(p*1.25):hurt(s)?f+Math.floor((p-f)/2):officer79(p,f,false,false,withdrawn)
 }
-function vp(team,baseOnly=false) {if(patrol1062()&&team===ATK())return intel1062();
+function vp(team,baseOnly=false) {if(holding()&&team===ATK())return 0;if(patrol1062()&&team===ATK())return intel1062();
  if(FORK?.flat)return 0;   // judge93's objectives-only verdict: VP set level so only the scenario's objectives decide
  const sheet=SC()?.fan,rule=sheet?.awards??{}
  if(sheet?.goal?.result==='perimeter')return perimeterScore(G,ATK(),crippled).points[team]
@@ -15276,6 +15290,7 @@ function vp(team,baseOnly=false) {if(patrol1062()&&team===ATK())return intel1062
    if(rule.defenceOnly)return v
   }
   if(isSpacePower())v+=kill765(team);
+  if(holding())v-=spent(G.ships,team,shipPts)
   return v;
 }
 async function stormReturn921(game){
@@ -16705,14 +16720,14 @@ function drawBuilder(phone) {
   const alert=why||(!G.edit109&&why2?sideOf(other)+': '+why2:'')
   const lowEnemy=!BB.match&&!BB.wing255&&!G.edit109&&!G.auto&&!SC().fan&&BB.lists[1]&&weakOpponent(LIMIT_(1),buildPts(BB.lists[1]))
   const hint=lowEnemy?'No achievements · enemy needs 900 pts':scenarioRules(G).alliedWing&&!BB.wing255&&B.team===DEF()&&alone456(B.list)?alone456(B.list)+' fight alone · no allied wing':nav&&reserve.length?'Outside list: '+[...new Set(reserve.map(short))].join(', '):''
-  const status=alert?'⚠ '+alert:BB.draft?BB.error||'Commission to lock fleet & roll leadership':BB.match?(BB.match.summary||'Multi Player')+' · '+(BB.savedName1294||'Fleet ready'):BB.wing255?'One arrival roll · all units enter together':G.edit109?(BB.savedName1294||'Fleet ready'):B.service&&BB.career===B.list?'Campaign · '+(records[B.list]?.renown||1)+' renown · '+(systems[briefing375(records[B.list],B,BB.accept465?.id,double66(B)?0:ATK()).dest]||'Sector')+(assist385?' · AI assist off':''):report1002.split('\n')[1]
+  const status=alert?'⚠ '+alert:printedSide(B.team)?.rolled?'Choose a faction · its ships arrive by dice each turn':BB.draft?BB.error||'Commission to lock fleet & roll leadership':BB.match?(BB.match.summary||'Multi Player')+' · '+(BB.savedName1294||'Fleet ready'):BB.wing255?'One arrival roll · all units enter together':G.edit109?(BB.savedName1294||'Fleet ready'):B.service&&BB.career===B.list?'Campaign · '+(records[B.list]?.renown||1)+' renown · '+(systems[briefing375(records[B.list],B,BB.accept465?.id,double66(B)?0:ATK()).dest]||'Sector')+(assist385?' · AI assist off':''):report1002.split('\n')[1]
   const tall=phone?Math.ceil((status?.length||1)/Math.max(25,Math.floor((W-22)/6.3))):Math.ceil((status?.length||1)/73)
   const summary=phone?48+(tall-1)*16+(hint?30:0):57+(tall-1)*20+(hint?22:0)
   const canClear23=!BB.draft&&!BB.pick&&!B.service
   const undoClear23=canClear23&&BB.cleared23?.fleet===B&&!B.units.length
   const orkDraft23=B.list==='greentide'&&!BB.wing255&&!SC().roster&&!scenarioRules(G).noRefits&&!scenarioRules(G).patrol&&!scenarioRules(G).customMuster,lootPage23=orkDraft23&&BB.loot23===B
   const saveRow23=canClear23&&(B.units.length||undoClear23)?42:0
-  const roster=lootPage23?['dominator',...reservePool(B).filter(c=>c!=='dominator')]:ROSTER[B.team],cols=phone?(W<273?1:2):3,buyStep=phone?99:88,arows=Math.ceil(roster.length/cols),aw=(W-24-(cols-1)*6)/cols,ay=line+summary+saveRow23+(orkDraft23?46:0)
+  const diced=!!printedSide(B.team)?.rolled,roster=diced?[]:lootPage23?['dominator',...reservePool(B).filter(c=>c!=='dominator')]:ROSTER[B.team],cols=phone?(W<273?1:2):3,buyStep=phone?99:88,arows=Math.ceil(roster.length/cols),aw=(W-24-(cols-1)*6)/cols,ay=line+summary+saveRow23+(orkDraft23?46:0)
   put(hud.bHead,'text',[report1002.split('\n')[0],status,hint].filter(Boolean).join('\n'))
   put(hud.bHead,'style',PLATE+`position:absolute;left:${L};top:${line}px;width:${W}px;height:${summary+saveRow23+(orkDraft23?46:0)+arows*buyStep+55+B.units.length*rowH}px;padding:7px 10px;font-size:${fs}px;line-height:${phone?16:20}px;white-space:pre-wrap;pointer-events:none;color:${alert?'#ffac8c':'#9fe8b1'};&::first-line{color:#ffd579;font-weight:bold;}`)
   if(nav){
@@ -16810,7 +16825,7 @@ function drawBuilder(phone) {
    if(globalThis.deckPress1046(hud.bRoll99)){B.rage373=!B.rage373;play('click',.6)}
   }
   if(registered576&&!actual576){put(hud.bCmd,'text','FLAGSHIP ABSENT\nCommander ashore');if(B.list!=='hivefleet')put(hud.bRoll99,'text','NO COMMANDER\nREROLLS')}
-  if(BB.match?.clash){hide(hud.bCmd);hide(hud.bRoll99);B.cmd=false;B.adm=null}
+  if(diced||BB.match?.clash){hide(hud.bCmd);hide(hud.bRoll99);B.cmd=false;B.adm=null}
   const ry0 = cy + 49, bw = phone ? 30 : 46, tw = phone?W-24:W - 24 - 7 * (bw + 4);
   hud.bRows.forEach((r, j) => {
     const u = B.units[j];
@@ -18996,6 +19011,92 @@ async function summonHorde(){
 function subplotLine(){
  const navy=bondKept(capitalsOf(DEF()),isLost),mission=!isLost(sorcerer().ship)
  return 'Blood Bond (Navy) · '+(navy?'completed':'failed')+'\nDesperate Mission (Chaos) · '+(mission?'completed':'failed')
+}
+/* Hold the Line: the defender's fields and end of the table, the Inquisition, and the attackers' dice. */
+const holding=()=>!!(G&&missionPlan().holdLine)
+async function readyLine(){
+ const d=DEF(),n=d3()
+ for(let i=0;i<n;i++)await placeRocks(d,{tap:'Asteroid field '+(i+1)+' of '+n+' · tap anywhere',no:'Keep clear of other terrain',inside:()=>true,spot:()=>(Math.random()*2-1)*HW})
+ G.holdLeft=isAI(d)?Math.random()<.5:!!await ask({title:'Your end of the table',body:'You set up between 30 cm from this edge and the middle. The attackers come from the other end.',yes:'LEFT',no:'RIGHT'})
+}
+async function seatInquisition(lists){
+ const d=DEF(),human=!isAI(d)&&!globalThis.bfgBench,mine=G.ships.filter(s=>s.team===d&&CLASSES[s.cls].inquisition)
+ const table=Object.keys(UPS).filter(k=>['engine','ship','weapon'].includes(UPS[k].cat)&&['imp','all'].includes(UPS[k].t)&&!UPS[k].types&&UPS[k].pts>0)
+ for(const s of mine.filter(q=>q.cls==='deathwatch14')){
+  const pts=s.pts,taken=[]
+  while(taken.length<holdLine.refits){
+   const open=table.filter(k=>!taken.includes(k)),k=human?(await menu385(s.name+' · refit '+(taken.length+1)+' of 2',open.map(k=>UPS[k].name+' · '+UPS[k].tip)))??0:open.indexOf(['shield','turbo'][taken.length])
+   taken.push(open[Math.max(0,k)])
+  }
+  applyUps(s,[...s.ups,...taken]);s.pts=pts
+ }
+ const ship=mine.find(s=>s.cls==='deathwatch14'),M=holdLine.marek,left=LIMIT_(d)-buildPts(lists[d]);if(!ship||left<M.pts)return
+ const packs=[];for(let n=0;n<=M.most&&M.pts+n*M.fee<=left;n++)packs.push(n)
+ const pick=human?(await menu385('Inquisitor Marek · '+left+' points left',['Leave him',...packs.map(n=>'Ld 10 · '+(n?n+' re-roll'+(n>1?'s':'')+' for Inquisition ships':'no re-rolls')+' · '+(M.pts+n*M.fee))]))??0:packs.length
+ if(!pick)return
+ const n=packs[pick-1],cost=M.pts+n*M.fee,cmd={title:M.title,ld:M.ld,pts:cost,rerolls:n,aboard:ship.name,ship}
+ ship.cmd=cmd;ship.ld=ship.crew80=M.ld;ship.pts+=cost;ship.unit.pts+=cost
+ for(const s of mine){s.wing255=true;s.wingCmd255=cmd}
+}
+/* Umbros, or the first Tombship's Sepulchre, takes command of a fleet that had nobody. */
+function seatArrival(s,who){
+ const was=s.pts
+ s.ld=s.crew80=who.ld;s.cmd={...who,aboard:s.name};G.fleets[s.team].cmd=s.cmd;G.cmd[s.team]={...s.cmd,ship:s}
+ for(const k of who.marks??[])if(!hasUp(s,k))s.ups.push(k)
+ s.pts=was+who.pts;s.unit.pts+=who.pts
+}
+async function arrivalWing(team,list){
+ const orks=LISTS[list].fac==='orks',boats=['chaos','imperial','marines'].includes(facOf(list)),mark=G.ships.find(q=>q.team!==team&&alive(q)&&onTable(q));if(!mark)return
+ const waves=orks?[Array(holdLine.wing).fill('O')]:await contactWings266(holdLine.wing,isAI(team)||!!globalThis.bfgBench||!boats,ask)
+ for(const [i,sq] of waves.entries()){
+  const Z=entryZones(!!G.holdLeft,G.turn,HW,HD)[0],x=(Z.x0+Z.x1)/2,z=(Math.random()*2-1)*(HD-1)
+  const w=launchCraft({team,x,z,yaw:Z.yaw,name:'Attack craft wing',base:0,crit:{},weapons:[{name:'Wing',bays:sq.length,loaded:true}],faction:'support'},sq,{ship:mark})
+  if(w){w.x=x;w.z=z+i*.3}
+ }
+}
+/* The computer enters where it finds room, any open edge being as good as another. */
+function arriveAnywhere(u,zones){
+ const blocked=(s,x,z)=>G.ships.some(q=>q.unit!==u&&onTable(q)&&Math.hypot(q.x-x,q.z-z)<q.base+s.base+.01)||terr().some(t=>isPlanet(t)?Math.hypot(t.x-x,t.z-z)<t.r+s.base:(isRocks(t)||t.kind==='rift')&&inT(t,x,z,s.base))
+ for(let i=0;i<120;i++){
+  const Z=zones[Math.floor(Math.random()*zones.length)],L=landingLayout(u.ships,Z,[Z.x0+Math.random()*(Z.x1-Z.x0),Z.z0+Math.random()*(Z.z1-Z.z0)],blocked)
+  if(L.ok){u.reserve=false;placeUnit(u,L);return true}
+ }
+ return false
+}
+async function rollArrivals(){
+ if(G.arrived14===G.turn)return;G.arrived14=G.turn
+ const team=ATK(),list=G.fleets[team].list,human=!isAI(team)&&!globalThis.bfgBench,fac=facOf(list),necron=fac==='necrons',roll=d6(),total=roll+G.turn,label='Arrivals'
+ const pool=what=>hullsFor(what,LISTS[list].ships.filter(c=>CLASSES[c]&&!isFort(c)&&!CLASSES[c].defence),{kindOf,necron,chaos:fac==='chaos',craft:!necron})
+ const open=arrivalsFor(necron,total,k=>pool(k).length>0),word={esc:'escort squadron',dirge:'Dirge squadron',craft:'attack craft wing',lc:'light cruiser',cr:'cruiser',hc:'heavy cruiser',gc:'grand cruiser',bb:'battleship'}
+ if(!open.length)return
+ const lines=open.map(([k,n])=>n+' '+word[k]+(n>1?'s':'')),at=open.length<2?0:human?(await menu385('Rolled '+roll+' + turn '+G.turn,lines))??0:Math.floor(Math.random()*open.length),[what,count]=open[at]
+ G.dice=[{v:roll,hit:true}];play('dice',.7);say('Arrivals · '+roll+' + '+G.turn+' = '+total,lines[at]);await sleep(1)
+ if(what==='craft')return arrivalWing(team,list)
+ const units=[]
+ for(let j=0;j<count;j++){
+  const hulls=[...pool(what)],small=what==='esc'||what==='dirge',n=small?d6():1;if(!human)hulls.unshift(...hulls.splice(Math.floor(Math.random()*hulls.length),1))
+  const picks=small?await pelMix83('Squadron '+(j+1)+' of '+count,n,hulls,label):[await pelPick83(word[what]+' '+(j+1)+' of '+count,hulls,label)]
+  const name=short(picks[0])+(small?' squadron ':' ')+G.turn+(count>1?'abc'[j]:'')
+  const u=musterUnit(G.fleets[team],team,{name,ships:picks.map((c,i)=>[c,small?name+' '+(i+1):name])});u.reserve=true;for(const s of u.ships)s.off=true
+  units.push(u)
+ }
+ if(what==='bb'&&total>=(necron?16:15)&&!G.herald14){
+  const s=units[0].ships[0],die=necron?6:fac==='chaos'?d6():0
+  if(die===6){
+   G.herald14=true;seatArrival(s,necron?{title:'Sepulchre',ld:10,pts:75,rerolls:0,marks:['nightField']}:holdLine.umbros)
+   if(!necron)s.name=s.unit.name='Legacy of Prospero'
+   say(necron?'A Tombship with a Sepulchre':'Warmaster Umbros has come',s.name);await sleep(1)
+  }else if(die)say('Warmaster Umbros · rolled '+die,'He comes on a 6')
+ }
+ if(units.length===2&&!units[0].escort&&human&&await ask({title:'Join them in a squadron?',body:units.map(u=>u.name+' · Ld '+u.ships[0].ld).join('\n'),yes:'SQUADRON',no:'SEPARATE'})){
+  const [a,b]=units;for(const s of b.ships){s.unit=a;a.ships.push(s)}a.pts+=b.pts;G.units.splice(G.units.indexOf(b),1);units.length=1
+ }
+ for(const u of units){
+  const zones=entryZones(!!G.holdLeft,G.turn,HW,HD)
+  if(!human){if(!arriveAnywhere(u,zones))u.waitEdge23={zone:zones[0],turn:G.turn};continue}
+  const Z=zones[zones.length<2?0:(await menu385(u.name+' · where?',zones.map(z=>z.name)))??0]
+  if(!await land23(u,Z,'Arrivals'))u.waitEdge23={zone:Z,turn:G.turn}
+ }
 }
 const evacuation=()=>!!(G?.printed&&printedWorld()?.evacuation)
 /* The printed admiral's ship: her name, Disciplined Crew, and the Iron Hands aboard. */

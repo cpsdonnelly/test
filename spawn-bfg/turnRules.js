@@ -4,7 +4,7 @@ import {orbitInstallation} from './rules.js'
    mission. Resolve these facts afresh, not when the first fleet is selected. */
 const arrivals={
  return:{def:'return',defOnly:true},lanes:{},wave:{both:'wave'},flank:{both:'flank'},
- alert:{def:'alert'},wing:{def:'wing'},orkWave:{atk:'orkWave'},trap:{optional:true}
+ alert:{def:'alert'},wing:{def:'wing'},orkWave:{atk:'orkWave'},timelost:{atk:'timelost'},trap:{optional:true}
 }
 export function entryPlan(g,team,atk,mission,sheet,patrol){
  const defending=team!==atk

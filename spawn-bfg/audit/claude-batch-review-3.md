@@ -326,3 +326,10 @@ A printed guest (`one` in fleetLimits) is left out of the owner's list rules.
 Lysander is a second commander (`wing255`), so only the Venturer uses his two re-rolls. The admiral's work only within 30cm of the flagship.
 `raided4` records a boarding or hit-and-run on the Venturer (Secret Intelligence). `vendetta` marks the flagship at muster.
 "Both the attacker's sub-plots" is read as the two the rest of the fleet carries, not Desperate Mission.
+
+## Review 35 · Cerberus Scenario 3: Hold the Line (80101), BFG Magazine 14 p.23-26
+
+`holdLine.js` holds the two printed arrival tables, the growing edges and the Inquisition's hulls. The arrivals run through a `timelost` entry channel.
+A side marked `rolled` in `fleetLimits.js` has no fleet to buy. `guests` replaces the single `one`: ships outside the list rules.
+The attacker's `vp` is 0. The defender's has the worth of its dead and disengaged ships taken off, so the AI sees the same score.
+The draft map had the defenders against the edge. The picture reads 30cm between them and it.
