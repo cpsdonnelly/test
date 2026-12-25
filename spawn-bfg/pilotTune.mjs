@@ -128,8 +128,10 @@ export async function tune({draw,start,steps,pairs,ledger,params,seed,fixtures,v
   if(r.pilot!==version||r.layout!==layout||r.k!==tail.n||r.gamesTotal!==games+r.games||r.u.length!==params.length)throw Error('incompatible tune history; leave original intact')
   caps.push(r.skipped.length);last=r;games=r.gamesTotal;tail.add(r.weights);count(r.seatGames)
  })
- if(!last&&['.opp','.checks','.result'].some(x=>fs.existsSync(ledger+x)))throw Error('orphan run sidecars')
  const can=params.map(p=>allowed(p.k,stage,eligible)),frozen={...start}
+ /* A run killed before its first update leaves only its starting weights: the same ones may start again. */
+ const begun=()=>fs.existsSync(ledger+'.opp')&&digest(JSON.stringify(read(ledger+'.opp')))!==digest(JSON.stringify(frozen))
+ if(!last&&(['.checks','.result'].some(x=>fs.existsSync(ledger+x))||begun()))throw Error('orphan run sidecars')
  if(!can.some(Boolean))throw Error('stage has no active parameters')
  if(prior&&params.some(p=>!Number.isFinite(prior.weights[p.k])))throw Error('parent weight schema differs')
  const from=prior?.weights??start??{}
