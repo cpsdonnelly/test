@@ -321,6 +321,8 @@ fn fragment(c: VertexOutput) -> vec4f {
         let corner = i32(zi.w + .5) - 2;
         diagonal764 = select(-1., 1., corner % 2 == 1) * p.x * 2. / 3. + select(-1., 1., corner > 1) * p.y - 6.;
       }
+      // Apotheosis: a 46cm corner triangle on the far long edge, left (-2) or right (-3)
+      if (zi.w < -1.5) { diagonal764 = (4.641 - (9. - select(-1., 1., zi.w < -2.5) * p.x) - (p.y + 6.)) * .809; }
       if (!arc1354 && abs(zi.w) > .5 && diagonal764 < 0.) { continue; }
       var e2 = min(min(abs(p.y - zr.y), abs(p.y - zr.w)), min(abs(p.x - zr.x), abs(p.x - zr.z)));
       if(zi.w>10.){

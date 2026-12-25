@@ -42,6 +42,7 @@ const MODULES = {
  'lachlon.js':pure(),
  'executionHour.js':pure(),
  'resvar.js':pure(),
+ 'apotheosis.js':pure(),
  'marked.js':pure(),
  'siege.js':pure(),
  'splitFort.js':pure(),

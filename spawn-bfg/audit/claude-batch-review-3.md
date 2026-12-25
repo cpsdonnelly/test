@@ -311,3 +311,11 @@ All three subplots run. Not scripted: the Macharius and the Inviolable Retributi
 `resvar.js` holds the force check, late rolls, witnesses, renown lines and survivors. Hydrass survivors are kept for the visit only, not saved.
 The attacker's Major Victory needs a capital ship that came within 30cm to have left before the last Demiurg dies, because the page ends the game there.
 Also fixed: the automatic fleet commander no longer takes a seat on a Demiurg ship, which the Tau list forbids. Automatic Tau fleets can now include Bastions, so the Sy'Lklell golden games were re-recorded.
+
+## Review 33 · Cerberus Scenario 4: Apotheosis (60101), BFG Magazine 14 p.29-31
+
+`apotheosis.js` holds the map, the stations, the landing score and the Venturer (Hawking class, Magazine 13 p.29).
+The stations are neutral ships (team 2). They fire after all ordnance in both players' turns and cannot be hit until they have fired.
+The map only fits 180 x 120: Alurmen 90cm from the far edge and the 100cm lines give equal 46cm legs.
+Ahriman here has no Blood Bond, Desperate Mission or late arrival; his Horde rolls against the lowest armour, as Magazine 14 prints.
+A printed guest (`one` in fleetLimits) is left out of the owner's list rules.

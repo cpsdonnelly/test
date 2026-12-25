@@ -12,6 +12,10 @@ const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
 const chaosMarks=['khorne','nurgle','slaanesh','undiv','tzeentch']
 const lineShips=['cr','hc','bc','bb']
 export const fleetLimits={
+ /* Magazine 14 p.29: 3,000 a side, no transports; the Venturer and Lysander cost 255 together. */
+ fan60101:{a:3000,d:3000,atk:{fac:['chaos'],ban:['blackstone','pk102','transport'],banned:'no Planet Killer, Blackstone Fortress or transports',cmd:true,
+   lead:{title:'Ahriman',ld:10,named:true,card:{title:'Ahriman',ld:10,pts:200,rerolls:1,sorcery:true}}},
+  def:{adds:['hawking'],min:{hawking:1},one:'hawking',ban:['transport'],banned:'no transports',cmd:true}},
  /* 2,000 is the whole defending fleet, Demiurg included; the survivors of Hydrass come on top. */
  fan80211:{a:1000,d:2000,atk:{fac:['imperial','marines'],cmd:false},
   def:{fac:['tau'],ban:['hero4','cit499','rig495','caravan497'],banned:'no Hero class cruisers, Citadels, Rigs or Caravans',traders:true,start:[['strong499'],['explorer4'],['explorer4'],['orca4','orca4','orca4'],['orca4','orca4','orca4'],['messenger4']]}},
@@ -94,7 +98,8 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,nova
  if(rule.only&&ships.some(s=>!rule.only.includes(s.c)))return 'Printed fleet · Explorers, Merchants and Orcas only'
  if(rule.lists&&!rule.lists.includes(b.list))return 'Printed fleet · '+(rule.listName??'Armageddon Sector list (Navy with Strike Cruisers)')
  for(const [c,n] of Object.entries(rule.min||{}))
-  if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra',retribution:'Retribution'}[c]??c)
+  if(ships.filter(s=>s.c===c).length<n)return 'Printed force · at least '+n+' '+({explorer4:'Explorer',smstrike:'Strike Cruisers',sword:'Swords in a squadron',astra354:'Dominus Astra',retribution:'Retribution',hawking:'Venturer'}[c]??c)
+ if(rule.one&&ships.filter(s=>s.c===rule.one).length>1)return 'Printed force · there is only one Venturer'
  if(rule.capitals!=null&&ships.filter(s=>s.kind!=='esc').length>rule.capitals)return 'Printed limit · at most '+rule.capitals+' capital ships'
  if(rule.decks!=null&&decks&&ships.filter(s=>decks(s.c)).length>rule.decks)return 'Printed limit · at most '+rule.decks+' ships with launch bays'
  if(rule.bays!=null&&bays&&ships.some(s=>bays(s.c)>rule.bays))return 'Printed limit · a carrier with '+rule.bays+' launch bays at most'

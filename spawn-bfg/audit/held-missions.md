@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-48 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+47 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -17,9 +17,8 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 35
+## 3. Larger builds: a new system each · 34
 
-- **Cerberus Scenario 4: Apotheosis** (60101, BFG Magazine 14). Assault on a Craftworld with capital ships scoring as transports and landing escorts.
 - **Cerberus Scenario 3: Hold the Line** (80101, BFG Magazine 14). Attackers arrive each turn from a random table; defender holds. Needs Inquisition ships and Inquisitor Marek.
 - **Cerberus Scenario 1: Into the Nebula** (80126, BFG Magazine 13). The Venturer's abilities and separate command, four subplots, results carried to the later Cerberus battles.
 - **Cerberus Scenario 2: Warp Space** (90129, BFG Magazine 14). Warp space: weapon failures past 30 cm, gunnery shift close in, no attack craft or boarding, forced end after eight turns.

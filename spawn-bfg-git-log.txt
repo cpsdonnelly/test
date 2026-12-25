@@ -1,3 +1,4 @@
+a3f9025c 2026-12-25 Claude Finish Cerberus Scenario 4: Apotheosis, solo only
 42982fb6 2026-12-25 Claude Pursuit at Resvar Six, released solo: Demiurg traders run for the Tau edge
 10a4fa99 2026-12-24 platform edited architecture
 015291d0 2026-12-24 Claude Execution Hour, released solo: fifteen transports flee Belatis before the Planet Killer destroys it

@@ -54,6 +54,7 @@ export const sheetTactics={
  '60002':{aim:'solar'},
  '60003':{aim:'solar'},
  '60016':{aim:'planetRing'},
+ '60101':{aim:'planetRing'},
  '40201':{aim:'treasure'},
  '40206':{aim:'cargoDefence'},
  '90401':{aim:'grapple'},
