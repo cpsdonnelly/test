@@ -1,4 +1,5 @@
 import {hulkLoot,hulkSpot} from './hulkLoot.js'
+import {booty} from './booty.js'
 // Held scenario actions. Only in draft trials. Values in table metres.
 export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i++){
  const [x,z]=a[i],[b,c]=a[i+1]||a[i],dx=b-x,dz=c-z,f=Math.max(0,Math.min(1,((t.x-x)*dx+(t.z-z)*dz)/(dx*dx+dz*dz||1)))
@@ -6,6 +7,7 @@ export function trail(p,t,r){const a=p.pts||[[p.x,p.z]];for(let i=0;i<a.length;i
  }return false}
 export function setupDraft(g,map){
  const k=g.scen
+ if(k==='fan90011')g.booty={x:0,z:0,hp:booty.hits,yaw:0,found:false}
  if(k==='fan90006'||k==='fan90001')g.perimeter33={...hulkSpot(k==='fan90001'),race:k==='fan90001',hp:hulkLoot.hits,yaw:0,off:false,destroyed:false,exhausted:false,found:0}
  if(k==='fan90169')g.contacts38=map.filter(l=>l.startsWith('o ')).map(l=>{const [,x,z]=l.split(' ');return {x:x/10-9,z:z/10-6}})
  if(k==='fan90402'){g.pods49=[];g.corpse={hp:15}}
@@ -69,6 +71,13 @@ export async function draftStep(g,phase,team,api,single,p){
  }
  if(!alive(s)||s.low)continue
  if(g.loot&&phase==='move'&&s.order!=='aaf')for(const q of g.loot)if(!q.owner&&trail(p,q,s.base)&&await choose(s,'Take the loot?','D6 × 10 VP if this ship survives',true)){q.owner=s;g.undo=null;msg(s,'Loot aboard · '+g.loot.filter(t=>t.owner===s).length)}
+ /* Capture the Hulk: one capital ship at a time, settled in its own End Phase. A failure changes nothing; a draw keeps it aboard. */
+ if(g.booty&&!g.booty.found&&!s.escort){
+ if(phase==='move'&&!s.search33&&near(g.booty,s.base+booty.base)&&!g.ships.some(q=>q.search33&&alive(q))&&await choose(s,'Board the hulk?','No firing this turn · settled in the End Phase',true)){s.search33=true;g.undo=null;msg(s,'Boarding the hulk')}
+ else if(phase==='end'&&s.search33){const diff=api.boardHulk(s);g.undo=null;s.search33=!diff
+ if(diff>0){g.booty.found=true;s.booty=true}
+ msg(s,diff>0?'Booty aboard · get it off the table':diff?'Booty not found this time':'Drawn · the crews search on')}
+ }
  if(h&&!h.off&&!h.destroyed){
  if(phase==='move'&&s.towing33){h.x+=s.x-h.tx;h.z+=s.z-h.tz;h.tx=s.x;h.tz=s.z;h.yaw=s.yaw;g.undo=null}
  if(phase==='move'&&!s.towing33&&!s.search33&&near(h,s.base+hulkLoot.base)){

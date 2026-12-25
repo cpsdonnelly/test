@@ -392,3 +392,11 @@ Not built: ordnance against the hulk, and the variation where the guard may loot
 The raiders' half points applied only when a player changed the points; it's now the default (500 against 1,000), epoch 239.
 
 Balance, 12 AI games each: B went 6 to the raiders, 4 to the defender, 2 drawn; A went 8 to 4.
+
+## Review 44 · Capture the Hulk (90011), Book of Nemesis p.55
+
+`booty.js` holds the bands and the score; the hulk is `G.booty` and the ship carrying the prize has `booty`. `boardHulk` uses `boardMods` against a three-hit stand-in. `lose79` records who destroyed the carrier (`bootyKiller`); a death nobody caused costs nobody.
+
+Readings: the picture's two 15cm bands are the zones. A drawn boarding keeps the ship aboard for the next End Phase. The hulk can't be shot, because no armour is printed. Points decide the winner. Leaving by any edge or disengaging counts as escaping.
+
+The AI now values pointing at the hulk: before, two survivors circled it for good. 16 AI games: 10 to 6, all finished.

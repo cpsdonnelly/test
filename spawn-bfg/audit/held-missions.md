@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-36 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+35 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -17,7 +17,7 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 23
+## 3. Larger builds: a new system each · 22
 
 - **The Solar Collectors** (50046, Warp Rift 15). Solar collectors that charge over six turns, then get carried or towed away. Diasporex fleet needed.
 - **The Asteroids (Eldar Haven, scenario one)** (70136, Warp Rift 16). Searching six asteroid fields to find the Haven; survivors go on to The Haven.
@@ -40,7 +40,6 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 - **The Eisner Incident (Event Horizon)** (90173, Warp Rift issue 43). Boarding the Event Horizon on 3D6, points for each success, mirrors.
 - **Forcing the Mobeel Narrows** (90177, Warp Rift 5). Reinforcements on a D20, forts, impassable asteroids, and an unbroken line of three cruisers.
 - **The Fate of the Abhorrence** (90403, Fanatic Online 34). Towing a wrecked battleship that drifts towards a planet.
-- **Capture the Hulk** (90011, Book of Nemesis, Tournament Scenario, PDF page 57 (printed page 55)). Board the hulk, take the booty and get away.
 - **Battle Over Kotol (five-battle campaign)** (80501, Fanatic Online 53). Five linked battles with carried damage, defence points and an airbase.
 
 ## 4. Stuck on the source: needs an owner decision · 10

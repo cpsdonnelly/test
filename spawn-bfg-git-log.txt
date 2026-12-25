@@ -1,3 +1,4 @@
+e16d0301 2026-12-25 Claude Add Capture the Hulk: board the hulk, steal the booty and get it off the table
 4c54661b 2026-12-25 Claude Looting the Hulk, The Perimeter: raiders get half the defender's points by default
 cc77c1a0 2026-12-25 platform edited architecture
 de2afd20 2026-12-25 savi Log the 10k–40k milestones and separate recorded battles from those counted toward tuning
@@ -397,4 +398,3 @@ b87aaebc 2026-12-23 savi edited SAVI TASKS
 ab28539e 2026-12-23 savi edited creator feedback1272
 bc387c89 2026-12-23 savi edited PROGRESS and SAVI TASKS
 5b9c18e8 2026-12-23 savi Victory-class battleship with prow Nova Cannon leads Lunar and Dauntless on the title
-431f7569 2026-12-23 savi changed online

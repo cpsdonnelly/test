@@ -67,6 +67,7 @@ import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,
 import {crowds,dutyRoll,nebula} from './nebula.js'
 import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpSpace.js'
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
+import {booty,bootyScore,bootyShip,bootyZone} from './booty.js'
 import {hulkLoot,lootScore,raceZones,raidZone,shareAreas,watchAreas} from './hulkLoot.js'
 import {cargoScore,counterStrike,holdFight,renegadeLine,orbitZones,threeOf} from './counterStrike.js'
 import {ambushBands,convoyBox,fieldFits,hulkTow,storedArms,towDirection,towLine,towedHulk,wakes} from './hulkTow.js'
@@ -1358,6 +1359,7 @@ function zonesOf(team, u, std) {
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
  if(siegeSide(team))return [siegeZone()]
  if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
+ if(missionPlan().booty)return bootyZone(team,G.bandFlip)
  if(missionPlan().hulkLoot==='race')return raceZones(team)
  if(missionPlan().hulkLoot)return team===ATK()?[raidZone]:watchAreas[u?.watch33||3]
  if(missionPlan().counterStrike)return team===ATK()?[{...edgeStrip(2,HW,HD,.8),div:0}]:u?.orbiting?orbitZones(gasWorld().r,Math.sign(G.units.find(q=>q.orbiting&&q.placed)?.ships[0].z||0)):[renegadeLine]
@@ -5834,6 +5836,7 @@ function lose79(s,by){if(s.dead&&G.pack&&G.lab779&&s.team<2&&!G.pack.raiding&&to
  s.commandLost79=true;
  // A pending shadow must not touch shared references until the End phase.
  if(!G.ships.includes(s))return;
+ if(s.booty&&s.dead)s.bootyKiller??=(by?.from||by)?.team??-1;
  if(s.champ263)s.champ263.rerolls=0;
  if(s.mind457)s.mind457.rerolls=0;if(s.legend443)s.legend443.rerolls=0;if(s.seer364)s.seer364.rerolls=0;if(s.elite333){s.elite333.rerolls=0;if(s.elite333.strategic)s.ld=s.crew80}
  if(s.unit?.cryptek&&s===s.unit.ships[0])s.unit.cryptek.rerolls=0;
@@ -7370,6 +7373,7 @@ async function beaconSetup(){
  if(plan.hulkTow)return layHulkTow()
  if(plan.counterStrike)return layCounterStrike()
  if(plan.hulkLoot==='watch')return postHulkGuard()
+ if(plan.booty)return pickBand()
  if(plan.wayStation)return raiseWayStation()
  if(plan.treasure)return layTreasure(plan)
  if(plan.battlegroups)return holdBattlegroups()
@@ -8369,7 +8373,7 @@ async function recoverRelic(s,p){const battle=G,key=turnKey(),note=search921(G,s
  }
  markWrecks()
 }
-function trialPlay(){return !!missionPlan().loot||!!missionPlan().hulkLoot||['objectives','perimeter'].includes(SC()?.fan?.goal?.result)}
+function trialPlay(){return !!missionPlan().loot||!!missionPlan().hulkLoot||!!missionPlan().booty||['objectives','perimeter'].includes(SC()?.fan?.goal?.result)}
 const timed=()=>pack754()||!!missionPlan().hours
 /* Squads worth bringing home: two or more that have grown, and no ship already on its way for them. */
 const podsAtRisk=team=>!!G.pods49&&G.corpse.hp>0&&G.pods49.filter(q=>q.team===team&&!q.dead&&!q.banked&&q.born<G.turn).length>=2&&!G.ships.some(s=>s.team===team&&alive(s)&&s.order==='retros')
@@ -8413,8 +8417,21 @@ async function postHulkGuard(){
  const rest=own.filter(u=>!guard.includes(u));shareAreas(rest.map(cost)).forEach((k,j)=>rest[j].watch33=k)
  say(crew[0].name+' is aboard the hulk','The rest of the fleet is shared over areas 1, 2 and 3')
 }
+/* "Both players roll a D6. The winner may select his deployment zone." */
+async function pickBand(){
+ let a,b;do{a=d6();b=d6()}while(a===b)
+ const top=a>b?0:1;G.dice=[{v:a,hit:!top},{v:b,hit:!!top}];play('dice',.7)
+ say('Deployment zone · '+a+' v '+b,winName(top)+' chooses')
+ G.bandFlip=!isAI(top)&&!G.auto&&!globalThis.bfgBench&&!await ask({title:'You won '+Math.max(a,b)+' to '+Math.min(a,b),body:'Which 15cm band is yours?',yes:'NEAR EDGE',no:'FAR EDGE'})
+}
+/* D6 and XR's modifiers against the empty hulk's D6: above 0 finds the booty. */
+function boardHulk(s){
+ const d={...corpseTarget(),x:G.booty.x,z:G.booty.z,name:'Hulk',cls:'hulk',hp:G.booty.hp,maxHp:booty.hits,shields:0,turrets:0}
+ const {ma,md}=boardMods(s,d,[s],boardStrength([s],d),d.hp),a=d6(),b=d6(),diff=a+ma-b-md
+ G.dice=[{v:a,hit:diff>0},{v:b,hit:diff<0}];play('dice',.7);say('Boarding the hulk · '+(a+ma)+' v '+(b+md),s.name);return diff
+}
 function drawHulk(){
- const h=G.perimeter33;if(!h)return
+ const h=G.perimeter33||G.booty;if(!h)return
  if(h.off||h.destroyed){if(h.body){destroyFx(h.body);h.body=null;if(h.destroyed)burst(h.x,h.z,[1,.6,.3],.6,24)}return}
  h.body??=spawnFx({...draw253('lunar'),label:true,at:[1,h.x,SHIP_Y,h.z],size:SIZES.lunar,color:[.72,.1,45],rotation:[.12,h.yaw,.55]})
  h.body.at.x=h.x;h.body.at.z=h.z;h.body.rotation.y=h.yaw
@@ -8436,7 +8453,7 @@ async function doTrial(phase,team,s,p){
  const game=G
  await draftStep(G,phase,team,{atk:ATK(),alive,roll:d6,ld:q=>q.ld??q.unit?.ld??cmdLd(q),
  crew:q=>Math.max(q.faction==='chaos'?q.veteran55?2:1:0,q.marine1117||q.faction==='marines'||q.company34||hasUp(q,'csm265')||q.sisters?2:0,q.faction==='orks'?q.veteran55||hasUp(q,'kboss')?2:1:0),
- debris:wreckDebris,token:lootSpot,corpseDice:q=>corpseGuns(q).dice,corpseFire,hulkGuns:q=>hulkAim(q).dice,hulkFire,
+ debris:wreckDebris,token:lootSpot,corpseDice:q=>corpseGuns(q).dice,corpseFire,hulkGuns:q=>hulkAim(q).dice,hulkFire,boardHulk,
  kill:q=>{q.dead=true;q.hp=0;q.hulk='drifting';lose79(q)},
  choose:(q,title,body,auto)=>FORK||G.auto||isAI(q.team)?auto:ask({title,body:q.name+' · '+body,yes:'YES',no:'NO'}),
  msg:(q,n)=>{say(q.name,n);float(q,n,'#ffe194');play('click',.6)}},s,p)
@@ -8446,9 +8463,9 @@ async function doTrial(phase,team,s,p){
  if(q.owner)q.tag.text=''
  }
  drawHulk()
- for(const q of G.contacts38||[G.perimeter33].filter(Boolean)){
+ for(const q of G.contacts38||[G.perimeter33||G.booty].filter(Boolean)){
  if(!q.tag)q.tag=spawnFx({label:true,at:[1,q.x,.48,q.z],text:'',style:'pointer-events:none;font:bold 14px Georgia;color:#ffda84;text-shadow:0 1px 3px black'})
- q.tag.at=[1,q.x,.48,q.z-(q===G.perimeter33?.75:0)];q.tag.text=q.off||q.used||q.destroyed?'':q===G.perimeter33?'◆ HULK '+q.hp+'/'+hulkLoot.hits+(q.tug?' · TOWED':'')+(q.exhausted?' · NO TECH LEFT':''):'◇ CONTACT'
+ q.tag.at=[1,q.x,.48,q.z-(q===G.perimeter33||q===G.booty?.75:0)];q.tag.text=q.off||q.used||q.destroyed?'':q===G.booty?(q.found?'':'◆ HULK'):q===G.perimeter33?'◆ HULK '+q.hp+'/'+hulkLoot.hits+(q.tug?' · TOWED':'')+(q.exhausted?' · NO TECH LEFT':''):'◇ CONTACT'
  }
 }
 async function recoverConvoy(){
@@ -10404,6 +10421,7 @@ async function boardFight(a, d, group=[a]) {taped('board',a,d);if(d.sat778||a.sa
     log787('Draw','Grappled · fight again next end phase')
     for(const q of group)q.lockWith=d;d.lockWith=a;d.grappleGroup=group; say(`Boarding: ${a.name} vs ${d.name}, ${A} to ${D}: a DRAW`, "the ships grapple: neither moves, fires or launches until one side wins in a later end phase"); float(a, "GRAPPLED", "#ffb35a"); await sleep(1); return;
   }
+  if(A>D&&d.booty){d.booty=false;a.booty=true;float(a,'BOOTY TAKEN','#ffda84');say(a.name+' takes the booty',d.name+' was boarded')}
   if(G.contacts38||G.perimeter33){const win=A>D?a:d,lose=A>D?d:a;for(const k of ['parts38','tech33'])if(lose[k]){win[k]=(win[k]||0)+lose[k];lose[k]=0}}
   if(A>D&&SC()?.fan?.goal?.report==='artefact'&&pass921(d,a)){for(const q of group)q.lockWith=null;d.lockWith=null;d.grappleGroup=null;markWrecks();say(a.name,'Artefact stolen · no damage');return}
   if(A>D)recordPursuit(a,d,'Boarding won')
@@ -13310,6 +13328,9 @@ if(G.prey&&s.team===ATK()){const h=G.prey;return normal75(s,x,z,yaw)-26*Math.hyp
 if(trialPlay()&&!s.low&&G.loot){const left=G.loot.filter(t=>!t.owner);return normal75(s,x,z,yaw)-(left.length?6*Math.min(...left.map(t=>Math.hypot(x-t.x,z-t.z))):0)}
 if(G.lair&&!G.lair.done&&s.team===ATK())return normal75(s,x,z,yaw)-22*Math.hypot(x,z)
 if(orbitRacer(s)&&!s.low&&G.lop)return normal75(s,x,z,yaw)-22*Math.max(0,Math.hypot(x-G.lop.x,z-G.lop.z)-G.lop.r-G.lop.well)
+if(G.booty&&!s.low){const c=bootyShip(G.ships);if(c&&(c.off||c.dead))return normal75(s,x,z,yaw)
+ const d=!c?Math.hypot(x,z)+(Math.hypot(x,z)>.5?.9*Math.abs(bearing({...s,x,z,yaw},0,0)):0):c===s?Math.min(9-Math.abs(x),6-Math.abs(z)):Math.hypot(x-c.x,z-c.z),w=c===s?22:s.escort?0:c?(c.team===s.team?3:10):G.ships.some(q=>q!==s&&q.team===s.team&&q.search33&&alive(q))?3:22
+ return normal75(s,x,z,yaw)-w*d}
 if(trialPlay()&&!s.low){const h=G.perimeter33,q=G.contacts38?.filter(t=>!t.used),escape=s.tech33||s.towing33||s.parts38;const d=escape?Math.min(9-Math.abs(x),6-Math.abs(z)):q?.length?Math.min(...q.map(t=>Math.hypot(x-t.x,z-t.z))):h&&!h.off||G.pods49||SC()?.fan?.goal?.report==='eggs'?Math.hypot(x-(h?.x||0),z-(h?.z||0)):0;return normal75(s,x,z,yaw)-(h?.race&&!escape&&G.ships.some(q=>q!==s&&q.team===s.team&&alive(q)&&(q.search33||q.towing33))?4:22)*d}if(SC()?.fan?.goal?.report==='artefact')return normal75(s,x,z,yaw)+seek921(G,s,x,z);if(missionPlan().override==='barrage'&&s.team===ATK()&&!s.low&&!s.escort)return -48*Math.abs(Math.hypot(x+6,z+3)-1.3);if(slot1146()&&s.team===DEF())return -65*Math.hypot(x-7,z);if(s.infiltrate1071)return objectiveAI().infiltrate(s,x,z,yaw);if(isPrototype())return goal1075(s,x,z,yaw);if(patrol1062()&&s.team===ATK())return scout1062(s,x,z);if(series1044())return normal75(s,x,z,yaw)+aim1044(s,x,z);if(isDiversion())return objectiveAI().aims.crowe(s,x,z)+normal75(s,x,z,yaw)*.2;if(isDarkness()&&s.team===ATK()&&clear895())return objectiveAI().aims.colony(s,x,z);if(isVisions()&&s.team===ATK()&&G.trader877&&mindOf(s.team)!=='sharp'){const t=G.holder877||G.trader877;return normal75(s,x,z,yaw)+(s.captive877?-45*Math.min(HW-Math.abs(x),HD-Math.abs(z)):-(s.escort?3:18)*Math.hypot(x-t.x,z-t.z))}
  if(isColdRun()&&s.runner882&&mindOf(s.team)!=='sharp')return -65*Math.hypot(x+8.75,z)
  if(isTears()&&s.team===ATK()&&!s.escort){const threats=G.ships.filter(t=>t.team!==s.team&&!t.dead&&(alive(t)||t.spectral66));if(threats.length)return normal75(s,x,z,yaw)-10*Math.abs(3-Math.min(...threats.map(t=>Math.hypot(t.x-x,t.z-z))))-8*Math.max(0,Math.abs(x)-6,Math.abs(z)-4)}
@@ -15541,6 +15562,7 @@ function vp(team,baseOnly=false) {if(holding()&&team===ATK())return 0;if(patrol1
   if(!baseOnly&&rule.armada&&team===ATK())v+=G.ships.reduce((n,s)=>n+(s.bonus821||0),0)
   if(scenarioRules(G).points)v+=scenarioRules(G).points(G,team);
   if(missionPlan().counterStrike)v+=cargoScore(G.ships,team,ATK())
+  if(G.booty)v+=bootyScore(G.ships,team)
   if(G.perimeter33?.race)v+=lootScore(G.ships,G.perimeter33,team)
   if(inWarp()&&G.turn>maxTurns())v+=tideScore(G.ships,team,shipPts,s=>alive(s)&&!s.disengaged&&!s.lost&&!hurt(s))
   if(evacuation()&&team===DEF())v+=evacuationScore(G.ships,crippled)
