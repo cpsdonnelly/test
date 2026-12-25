@@ -126,10 +126,10 @@ export const printedRosters={
  /* Warp Rift 44 p.15. No points are printed, so hulls keep their XR cost; a transport counts as 50. */
  norduun:{
   atk:{list:'gothic',rows:[
-   ['Vengeance',null,null,['vengeance396'],['gunn'],lead('Admiral',9,1),{grandCruiser:true,force:'imperial'}],
+   ['Vengeance',9,null,['vengeance396'],['gunn'],lead('Admiral',9,1),{grandCruiser:true,force:'imperial'}],
    ['Cobra Squadron',null,null,['cobra','cobra','cobra','cobra'],[],null,{force:'imperial'}]]},
   def:{list:'incursion',rows:[
-   ['Desolator',null,null,['desolator'],['sensor'],lead('Chaos Warmaster',9,1),{force:'A'}],
+   ['Desolator',9,null,['desolator'],['sensor'],lead('Chaos Warmaster',9,1),{force:'A'}],
    ['Endurance',null,null,['endurance'],[],null,{force:'A'}],
    ['Infidel Squadron',null,null,['infidel','infidel','infidel'],[],null,{force:'A'}],
    ['Inferno',null,null,['inferno'],[],null,{force:'B'}],

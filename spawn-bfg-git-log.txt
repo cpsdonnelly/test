@@ -1,3 +1,4 @@
+f80dbd62 2026-12-25 Claude Norduun: both flagships use the printed Leadership 9
 de7cd169 2026-12-25 Claude Add The Engagement at Norduun; fix Fularis defence points buying mines with no planet
 4af02d32 2026-12-25 Claude Port Maw Blockade: the strip's borders show
 e1482622 2026-12-25 Claude The Port Maw Blockade; a crashed battle no longer stops tuning; Fularis without platforms
