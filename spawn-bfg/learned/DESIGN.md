@@ -161,6 +161,10 @@ x rules is millions of cells, almost all never played, and one number per cell w
 Separate parts let every game inform each part it touches, and the two context layers learn the interactions the data
 supports. The rule combination is the one place with an explicit combined code, because it has only 64 cells.
 
+## Saved games
+
+Since 25 December every game is saved, magazine missions included (before that only the 31 rulebook battles were, and one game in 24). `packing.mjs` stores each field of each ship as its value over time and compresses 100 games as one block: 4.2 KB a game against 20 KB before, with actions and dice added. `data.mjs` reads entity rows from disk, so the training set may be larger than memory; allow about 33 KB of disk a game for the arrays at 4 positions a game.
+
 ## How to run it
 
 ```

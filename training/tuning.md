@@ -18,7 +18,7 @@ It copies the game into `../my-run`, plays 200,000 games, and compares the resul
 The same run by hand:
 
 ```bash
-SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix PILOT_STAGE=base START=hard GOALW=2 SNAP=snaps SNAPRATE=24 WORKERS=4 \
+SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix PILOT_STAGE=base START=hard GOALW=2 SNAP=snaps SNAPRATE=1 WORKERS=4 \
   node sharpbench.mjs tune 100 5 ledger.ndjson
 ```
 
@@ -36,7 +36,7 @@ How it learns: every matchup gets its own small random changes to the weights an
 | `OPP=mix` | opponents: half Normal, half the frozen starting weights |
 | `WINW=3` | weight of the result against the victory point margin |
 | `VARIED=1` | random legal fleet builds |
-| `SNAP=dir`, `SNAPRATE=24` | record positions for the learned evaluation from one game in 24 |
+| `SNAP=dir`, `SNAPRATE=1` | save every game for the learned evaluation: positions, actions and dice, about 1 GB for 200,000 games |
 | `MODES="std bag init adj"` | also train under the alternate-activation turn modes |
 | `BUILD=1` | tune the fleet builder instead (see fleet-builder.md) |
 

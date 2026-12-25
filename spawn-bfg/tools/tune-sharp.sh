@@ -20,7 +20,7 @@ exec 9>"$run/lock"; flock -n 9 || { echo 'This run is already going.' >&2; exit 
 if [ ! -e "$run/run-name.txt" ] && [ ! -e "$run/ledger" ]; then od -An -N4 -tx1 /dev/urandom | tr -d ' \n' > "$run/run-name.txt"; fi
 tag=$(cat "$run/run-name.txt" 2>/dev/null || true)
 set -- env -i RUN_TAG="$tag" PATH="$PATH" HOME="${HOME:-/tmp}" SHARP922=1 SCENS=all MATCHES=random:100 WINW=3 VARIED=1 OPP=mix START=hard GOALW=2 NO_CHECKS=1 WORKERS="${WORKERS:-4}"
-"$@" PILOT_STAGE=base SNAP="$run/snaps" SNAPRATE=24 node sharpbench.mjs tune "${STEPS:-100}" 5 "$run/ledger" 2>&1 | tee -a "$run/log"
+"$@" PILOT_STAGE=base SNAP="$run/snaps" SNAPRATE=1 node sharpbench.mjs tune "${STEPS:-100}" 5 "$run/ledger" 2>&1 | tee -a "$run/log"
 "$@" node audit/settleTest.mjs "$run/ledger" 2>&1 | tee "$run/settled.txt" || true
 "$@" node sharpbench.mjs holdout 5 "$run/ledger" 2>&1 | tee "$run/review.txt"
 echo "Finished. Read $run/review.txt: adopt says whether the tuned weights beat the live Hard AI."

@@ -12,7 +12,7 @@
 // Fitness is the VP margin (lower noise than wins; running away or holding back costs VP, so cowardice is punished).
 import {readFileSync,writeFileSync,existsSync,appendFileSync,mkdirSync} from 'node:fs'
 import {loadGame} from './audit/loadgame.mjs'
-import {gzipSync} from 'node:zlib'
+import {recorder} from './learned/packing.mjs'
 import {createHash} from 'node:crypto'
 import {RULES_EPOCH} from './learned/rules-epoch.mjs'
 import {TRAIN_FAN_SCENS,soloDrill,heldTrial} from './learned/features.mjs'   // SCENS=all also draws every verified fan scenario
@@ -52,6 +52,8 @@ const SLOPED=['wear','threat','brace','move','risk','raid','combo','far','cap','
 // scenarios each seed may draw (SCENS="fleet raid ..."); Fleet Battle alone by default
 // every scenario in the game (SCENS=all); a worker checks this against the game's own SCENS and stops if one is missing
 const ALL_SCENS='iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
+/* Battles whose positions are saved: the rulebook's and every finished magazine mission in the training pool. */
+const RECORDED=new Set([...ALL_SCENS,...TRAIN_FAN_SCENS].filter(s=>!heldTrial(s)))
 const SCEN_LIST=process.env.SCENS==='all'?[...ALL_SCENS,...TRAIN_FAN_SCENS]:(process.env.SCENS||'fleet').split(' ')
 if(SCEN_LIST.some(soloDrill)) throw Error('Gunnery Practice is solo, not a training duel')
 const workerOptions={}
@@ -205,7 +207,7 @@ if(!isMainThread){
   parentPort.on('message',async msg=>{try{if(!msg.gen&&!String(msg.match).startsWith('?'))for(const s of [selectedScenario(msg)])if(!warmed.has(s)){warmed.add(s);await pair({...msg,key:'warm',only:s,seat0:true})}
     parentPort.postMessage(await pair(msg))}catch(e){parentPort.postMessage({error:String(e.stack||e)})}})
   const gameDigest=createHash('sha256').update(readFileSync('game.js')).digest('hex')
-  const SNAP=process.env.SNAP,SNAPRATE=+(process.env.SNAPRATE||4),CODE=createHash('sha1').update(readFileSync('game.js')).digest('hex').slice(0,12)
+  const SNAP=process.env.SNAP,SNAPRATE=+(process.env.SNAPRATE||1),CODE=createHash('sha1').update(readFileSync('game.js')).digest('hex').slice(0,12)
   if(SNAP)mkdirSync(SNAP,{recursive:true})
   const hashKey=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0}
   const r1=v=>typeof v==='number'?Math.round(v*100)/100:v
@@ -231,11 +233,21 @@ if(!isMainThread){
     waves:(a.G.waves||[]).map(w=>{const sq=Array.isArray(w.sq)?w.sq.map(q=>q.kind??q):[],src=i=>w.parts?.[i]?.carrier18||w.from
      return {team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?sq.join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null,
       fids:sq.map((k,i)=>sid(src(i))),saves:sq.map((k,i)=>a.craftSaves(k,src(i),w.parts?.[i]).save),used:(w.saved||[]).filter(Boolean).length,flags:flagsOf(w)}})}}
+  /* What was done and rolled between two positions, in order: a letter for the action, the ship's number, details, a colon,
+     then every die rolled for it (a, b, c are the faces of a D3). Lengths in cm, headings in degrees. */
+  const taping=()=>{let text='';const id=o=>sid(o)??'?',cm=v=>Math.round(v*100)/10,deg=v=>Math.round(v*180/Math.PI)
+   const how={move:(s,p)=>(p?.pts||[]).slice(1).map((q,i)=>cm(Math.hypot(q[0]-p.pts[i][0],q[1]-p.pts[i][1]))).join()+'@'+[...new Set(p?.yaws||[])].map(deg).join(),
+    order:(s,key)=>key,fire:(t,shots)=>shots.map(q=>id(q.m)+'.'+(q.m.weapons||[]).indexOf(q.w)).join(),
+    nova:(s,p)=>p?cm(p[0]??p.x)+','+cm(p[1]??p.z):'',salvo:(s,v)=>(v.kind||'plain')+','+v.str+'@'+deg(v.yaw),wave:(s,w)=>(w.sq||[]).map(k=>k.kind??k).join(),
+    raid:(s,t)=>id(t),board:(s,t)=>id(t),leave:()=>'',defend:(s,o)=>(a.G.waves.includes(o)?'wave':a.G.salvos.includes(o)?'salvo':'mine')+cm(o.x)+','+cm(o.z)}
+   const letter={move:'M',order:'O',fire:'F',nova:'N',salvo:'T',wave:'W',raid:'R',board:'B',leave:'L',defend:'D'}
+   return {act(what,s,more){text+=(text?' ':'')+letter[what]+id(s)+' '+how[what](s,more)+':'},die(v,sides){text+=sides===3?'abc'[v-1]:v},take(){const t=text;text='';return t}}}
   // every ordnance piece names the ship(s) that launched it (their faction, list and weapon rules are in rec.fleet), the
   // save each craft gets (the game's own craftSaves) and its true boolean fields, so new rules reach the data unnamed
   const sid=o=>{const i=o?a.G.ships.indexOf(o):-1;return i<0?null:i}
   const flagsOf=o=>Object.keys(o).filter(k=>o[k]===true).sort()
   let weightsTag=null
+  const save=SNAP&&recorder(SNAP+'/w'+Date.now().toString(36)+'-'+process.pid+'-'+threadId)
   async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922,controlCap,pilot}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
     // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
@@ -335,19 +347,21 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       }}
       if(scen.startsWith("fan"))globalThis.bfgLists={} // no previous leg menu presets consuming a different dice stream
       Math.random=seed(key)
-      // SNAP=<dir>: keep positions for training a learned evaluation later. One game in SNAPRATE (default 4, chosen by
+      // SNAP=<dir>: keep positions for training a learned evaluation later. One game in SNAPRATE (default 1: every game; chosen by
       // the seed's key, so the choice doesn't depend on play) records the position after every player turn; at the
-      // end the final VP is attached and the game is appended to <dir>/<worker>.ndjson.gz. Reading only: play is unchanged
+      // end the final VP is attached and the game is appended to <dir>/<worker>.ndjson.gz. Each
+      // game also keeps its actions and dice (snaps[i].tape); learned/packing.mjs makes it small. Reading only: play is unchanged
       if(SNAP&&minds.includes("search"))globalThis.bfgSearchStats=null
-      const snaps=SNAP&&key!=='warm'&&controlCap==null&&ALL_SCENS.includes(scen)&&!heldTrial(scen)&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
+      const snaps=SNAP&&key!=='warm'&&controlCap==null&&RECORDED.has(scen)&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
       /* A game whose end condition can't trigger (Cold Passage after a rift took the Soul of Hate) once ran to turn 1,000 and filled memory. Stop any game past this cap; the tuner scores it as a draw and goes on. */
       const mt=+a.maxTurns(),cap=+process.env.TURNCAP||(Number.isFinite(mt)&&mt>0?Math.max(40,4*mt):60)
       // Campaign selection may have replaced both fixtures. Keep the roster
       // chosen in buildPhase, not the draft of the enclosing campaign.
       let chapterBudget
+      const tape=snaps&&taping();globalThis.bfgTape=tape||null
       globalThis.bfgSnap=team=>{
         if(a.G.turn>cap)throw Error('RUNAWAY '+key+' '+a.G.scen+' turn '+a.G.turn)
-        snaps?.push(snapshot(team))
+        snaps?.push({...snapshot(team),tape:tape.take()})
       }
       let balance1338
       if(process.env.SWAP1338&&key!=='warm'){
@@ -363,6 +377,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         chapterBudget={selected:scen,chapterLists:chosen.map(b=>b.list),muster:chosen.map(b=>a.buildPts(copy(b))),caps:chosen.map((_,i)=>a.LIMIT_(i))}
       }
       a.newGame();await a.scenarioPhase();await new Promise(r=>setTimeout(r,0))
+      const lastTape=tape?.take();globalThis.bfgTape=null
       if(!B.done)throw Error('unfinished '+key)
       if(scen==='iyanden'&&(!a.G.ships.some(s=>s.team===1&&!s.fixed)||a.G.fleets?.[1]?.list!=='craftworld'))throw Error('empty or wrong deployed defenders: '+key)
       const m=/^SEAT([01]) WINS/.exec(a.G.result),g=B.games.at(-1)
@@ -378,13 +393,13 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       if(process.env.GOLDEN&&key!=="warm"){const G=a.G,r=v=>Math.round(v*1e4)/1e4;console.log('GOLDEN '+JSON.stringify({key,side,scen,result:G.result,turn:G.turn,vp:[g.vpImp,g.vpChaos],ships:G.ships.map(s=>[s.cls??s.name,s.team,r(s.x),r(s.z),s.hp,s.dead?1:0,s.gone?1:0,JSON.stringify(s.crit??null)]),blasts:(G.blasts||[]).length,salvos:(G.salvos||[]).length,waves:(G.waves||[]).length}))}
       if(process.env.GAMEDUMP&&key!=="warm")console.error('GAME',JSON.stringify({key,side,scen,balance1338,...(process.env.GOALS940?{objectives:g.objectives,hive:a.G.scen==='fan90026'?{ends:B.observe?.events.paths?.map(k=>k.end),arrivals:B.observe?.events.arrivals,survived:B.observe?.events.survived,path:B.observe?.events.path,plans:B.observe?.events.plans,targets:B.observe?.events.targets,attempt:a.G.ships.some(t=>t.attempt971),breach:a.G.ships.some(t=>t.breach971),kill:a.G.ships.some(t=>t.kill971),raids:a.G.ships.find(t=>t.hive971)?.raids971||0}:undefined,prototype:a.G.scen==='fan70141'?{found:!!a.G.find1075,owner:a.G.prize1075?.team,escaped:!!a.G.prize1075?.escaped,destroyed:!!a.G.prize1075?.dead}:undefined,packet:!!a.G.link731,progress:[0,1].map(t=>{const ships=a.G.ships.filter(s=>s.team===t),count=fn=>ships.filter(fn).length;return {exit:count(s=>s.escaped&&!s.dead),cargo:count(s=>s.freight683&&s.escaped&&!s.dead),boarded:count(s=>s.won714),capitals:count(s=>s.won714&&!s.escort),out:count(s=>s.disengaged&&!s.escaped),alive:count(s=>!s.dead&&!s.disengaged&&!s.off)}})}:{}),turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],ships:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).length),dead:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&s.dead).length)}));if(process.env.GAMEDUMP&&a.G.pk)console.error('PK',JSON.stringify({atk:a.ATK(),hp:a.G.pk.hp,max:a.G.pk.maxHp??a.G.pk.hits,charging:a.G.pk.charging,cool:a.G.pk.cool102,hit:a.G.hit102,dead:a.G.pk.dead,x:+a.G.pk.x.toFixed(2),z:+a.G.pk.z.toFixed(2),yaw:+a.G.pk.yaw.toFixed(2),log:a.G.pkLog}))
       if(snaps)globalThis.bfgSnap=null
-      if(snaps?.length&&valid&&eligible&&a.G.scen===played&&ALL_SCENS.includes(played)&&!heldTrial(played)){
+      if(snaps?.length&&valid&&eligible&&a.G.scen===played&&RECORDED.has(played)){
         if(played!==scen&&!chapterBudget)throw Error('missing chapter muster '+key)
         if(chapterBudget&&!chapterBudget.chapterLists.every((list,i)=>list===a.G.fleets?.[i]?.list))throw Error('chapter fleets changed '+key)
         const budget=chapterBudget??{muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i))}
         const rec={purpose:pilot||process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
-        ...(minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),snaps}
-        appendFileSync(SNAP+'/w'+process.pid+'-'+threadId+'.ndjson.gz',gzipSync(JSON.stringify(rec)+'\n'))}
+        ...(minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),lastTape,snaps}
+        save(rec)}
     }
     return {...(pilot?{played:playedRows}:{}),score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
   }

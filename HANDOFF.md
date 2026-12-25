@@ -38,7 +38,7 @@ Older dated sections are in `handoff-archive.md`. Read them only when you need h
 - 25 Dec: Into the Nebula (Cerberus scenario 1, 80126) released solo at `b95fe6c4`: 132 missions, 46 held, 33 substitute; epoch 228; Review 34. Look at every new mission in a browser before telling Savi it is ready: the bench never loads models. Next: Cerberus 3 (80101), then 2 (90129).
 - 25 Dec: Hold the Line (Cerberus scenario 3, 80101) released solo at `aa3e99e5`: 133 missions, 45 held, 33 substitute; epoch 229; Review 35. `rolled` in fleetLimits.js marks a side with no fleet to buy. Look in a browser from both seats: the first version could not be started as the attacker. Next: Cerberus 2, Warp Space (90129).
 - 25 Dec: Warp Space (Cerberus scenario 2, 90129) released solo at `360ff1d7`: 134 missions, 44 held, 33 substitute; epoch 230; Review 36. All four Cerberus scenarios are playable, not yet linked.
-- 25 Dec, learned evaluation: tuning runs save 1 game in 24, so 200,000 games leave about 8,300. Proposed to the owner, not yet agreed: record 50,000 games with the final tuned AI and SNAPRATE=1, train on a quarter, half and all, and record more only if the last doubling still helps.
+- 25 Dec, learned evaluation: owner asked to save all games. New runs save every game, magazine missions included (they were silently skipped before), with actions and dice, at about 4.2 KB a game (`learned/packing.mjs`). Runs already going keep the old 1 in 24.
 - Token: `~/.spawn/token`. Never print it, commit it or ask for it. A new container has none: ask the owner to press reconnect and run the `spawn login --reconnect ...` they give you.
 - Fan game: pushing its code to the public cpsdonnelly/test repo is fine.
 

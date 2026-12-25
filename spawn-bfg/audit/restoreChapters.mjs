@@ -1,5 +1,6 @@
 // Regenerate the reviewed prefix as a unit. Not a writer to the training archive.
 // node audit/restoreChapters.mjs ../sharp210 12 NEW_FILE  (Node 24.14.0)
+import {readGame} from '../learned/packing.mjs'
 import fs from 'node:fs'
 import {resolve} from 'node:path'
 import os from 'node:os'
@@ -49,7 +50,7 @@ try{
    worker.postMessage({key,match,seat922:side,weights:w,minds:['sharp',i%2?'sharp':'heur'],opp:{},varied:true,pilot:true})
    const [result]=await response;if(result.error)throw Error(result.error)
    const files=fs.readdirSync(tmp);assert.equal(files.length,1)
-   const file=resolve(tmp,files[0]),t=JSON.parse(gunzipSync(fs.readFileSync(file)));fs.unlinkSync(file)
+   const file=resolve(tmp,files[0]),t=readGame(gunzipSync(fs.readFileSync(file)));fs.unlinkSync(file)
    assert.equal(t.selected,frozenSelection(r));assert.deepEqual(t.chapterLists,r.lists);assert(withinLimits(t))
    // Everything except the observer build ID and new budget fields must be identical.
    const {code,selected,chapterLists,muster,...rest}=t

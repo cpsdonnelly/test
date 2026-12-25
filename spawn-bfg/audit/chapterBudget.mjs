@@ -1,5 +1,6 @@
 // No training or amendment of archived records. Reproduce the seed and
 // candidate seat with stock piloting, compare rosters, not combat outcomes.
+import {readGame} from '../learned/packing.mjs'
 import assert from 'node:assert/strict'
 import {Worker} from 'node:worker_threads'
 import {once} from 'node:events'
@@ -18,7 +19,7 @@ async function* read(dir){
  for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.ndjson.gz'))){
   const input=fs.createReadStream(dir+'/'+file).pipe(createGunzip())
   for await(const line of createInterface({input,crlfDelay:Infinity})){
-   const r=JSON.parse(line);if(ids.has(r.key))yield r
+   const r=readGame(line);if(ids.has(r.key))yield r
   }
  }
 }

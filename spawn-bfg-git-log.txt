@@ -1,3 +1,4 @@
+ae57904f 2026-12-25 Claude Save every training game, packed small: positions, actions and dice
 360ff1d7 2026-12-25 Claude Warp Space: any facing, and the right hint while markers go down
 5fd3cee9 2026-12-25 Claude Finish Cerberus Scenario 2: Warp Space, solo only
 47ec4ae1 2026-12-25 savi Log the first Sharp comparison and Claude’s Hold the Line changes

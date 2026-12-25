@@ -95,7 +95,7 @@ if (job === 'tuning') {
   const stage = { PILOT_STAGE: 'base', START: 'hard', GOALW: '2', RUN_TAG: runName(ledger) }
   console.log('Run name (its random seed): ' + (stage.RUN_TAG || 'none, started before runs had names'))
   const env = quick ? { SCENS: 'raid fleet', MATCHES: 'random:4', SNAP: join(out, 'snaps'), ...stage }
-                    : { SHARP922: '1', SCENS: 'all', MATCHES: 'random:100', OPP: 'mix', SNAP: join(out, 'snaps'), SNAPRATE: '24', ...stage }
+                    : { SHARP922: '1', SCENS: 'all', MATCHES: 'random:100', OPP: 'mix', SNAP: join(out, 'snaps'), SNAPRATE: '1', ...stage }
   run('Tuning Sharp (stop any time with Ctrl+C; start again to resume)', ['sharpbench.mjs', 'tune', quick ? '2' : '100', quick ? '1' : '5', join(out, 'ledger.ndjson')], env)
   run('Checking which weights have settled', [join(game, 'audit', 'settleTest.mjs'), join(out, 'ledger.ndjson')], {}, game, true)
   run('Comparing the result with the live Hard AI on fresh battles', ['sharpbench.mjs', 'holdout', quick ? '1' : '5', join(out, 'ledger.ndjson')], { ...env, SNAP: '' })
