@@ -4,6 +4,7 @@
    1 = a whole win for the attacker, -1 for the defender. These are AI weights, not mission rules. */
 import {lachlonProgress} from './lachlon.js'
 import {executionProgress} from './executionHour.js'
+import {arcianrProgress} from './arcianr.js'
 import {marksProgress} from './marked.js'
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v))
 const gone=s=>s.dead||s.hulk||s.disengaged||s.off
@@ -65,9 +66,10 @@ function runners(g,atk,runs,value,travel){
  return ships[0].team===atk?through:-through
 }
 
+const arcianrPart=(g,atk)=>g.ships.some(s=>s.aspiration)?arcianrProgress(g.ships,atk,g.ap||0):0
 const killWorld=g=>{const k=g.ships.find(s=>s.worldKiller);return k?executionProgress(g.ships,k,!!k.spent129):0}
 export function goalProgress(g,atk,{travel,way,runs,value,delivery,standing,marker,assault,assaultGoal,strikeGoal,beaconGoal,dock}){
- let v=(standing?0:cargo(g,atk,delivery,travel))+couriers(g,atk,marker,travel)+breach(g,atk)+runners(g,atk,runs,value,way)+killer(g)+doomedHulk(g)+bastion(g)+lachlonProgress(g.ships,atk)+killWorld(g)+marksProgress(g.ships,atk)
+ let v=(standing?0:cargo(g,atk,delivery,travel))+couriers(g,atk,marker,travel)+breach(g,atk)+runners(g,atk,runs,value,way)+killer(g)+doomedHulk(g)+bastion(g)+lachlonProgress(g.ships,atk)+killWorld(g)+arcianrPart(g,atk)+marksProgress(g.ships,atk)
  if(assault)v+=Math.min(1,(g.ap||0)/assaultGoal)
  if(g.strike75)v+=Math.min(1,(g.bp75||0)/strikeGoal)
  if(g.relay67?.points)v+=(g.relay67.points[atk]-g.relay67.points[1-atk])/beaconGoal

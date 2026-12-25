@@ -17,10 +17,8 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 31
+## 3. Larger builds: a new system each · 30
 
-- **Fall of Ar'Cianr** (60201, Warp Rift 20). Ground defences overrun each turn, synapse from high orbit, low orbit fights, two objectives out of several.
-- **Siege of Fularis** (80206, Warp Rift 5). Blackstone shot at the planet by range, patrols joining by speed.
 - **The Port Maw Blockade** (30116, Fanatic Online 28). Minelayers launching orbital mines, result table by mines laid.
 - **Space Hulk Convoy** (40121, Planet Killer 1 (Fanatic Press), PDF page 50 (printed page 48)). Space Hulk towed across the table, its weapons waking at random, 15 damage limit.
 - **Imperial Counter-Strike** (40021, Warp Rift 28). Capturing cargo ships with assault boats over several turns; cargo scored by who owns it.

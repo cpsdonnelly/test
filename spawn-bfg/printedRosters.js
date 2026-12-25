@@ -71,6 +71,35 @@ export const printedRosters={
    ['Escorts B',null,null,['sword','sword','firestorm']],
    ['Cargo',null,null,['transport','transport','transport','transport','transport','transport']]]}
  },
+ /* Warp Rift 20 p.25. No points are printed, so hulls keep their XR cost. "No upgrades": the cruisers are the one bio-cruiser
+    strain that is free. Weapons, in points: hive ships 90 of 100, 110 of 120 and 110 of 120; cruisers 30 of 50 and of 40.
+    Shadowsun has the usual one re-roll and Aun'va adds two. */
+ arcianr:{
+  atk:{list:'kororvesh',rows:[
+   ['Aspiration',10,null,['custodian'],[],lead('Commander Shadowsun & Aun’va',10,3,true),{aspiration:true}],
+   ['Wardens',null,null,['warden5','warden5','warden5']],
+   ['Starsong',8,null,['protector']],
+   ['Destiny',7,null,['protector']],
+   ['Long Reach',8,null,['hero4']],
+   ['Progress',8,null,['explorer4']],
+   ['Orcas',null,null,['orca4','orca4','orca4']],
+   ['Defenders',8,null,['defender62','defender62','defender62']],
+   ['Castellans',7,null,['castellan','castellan','castellan','castellan']],
+   ['Convoy',null,null,Array(5).fill('transport')]]},
+  def:{list:'hivefleet',rows:[
+   ['Hive Ship One',null,null,['charybdis'],['acid2x'],null,{force:1}],
+   ['Hive Ship Two',null,null,['charybdis'],['acid2x','plasma3x'],null,{force:1}],
+   ['Escort Drones One',null,null,['edrone','edrone'],[],null,{force:1}],
+   ['Escort Drones Two',null,null,['edrone','edrone'],[],null,{force:1}],
+   ['Bio-Cruiser One',null,null,['guardian'],[],null,{force:2}],
+   ['Bio-Cruiser Two',null,null,['guardian'],[],null,{force:2}],
+   ['Vanguard Drones One',null,null,['vdrone','vdrone','vdrone'],[],null,{force:2}],
+   ['Vanguard Drones Two',null,null,['vdrone','vdrone','vdrone'],[],null,{force:2}],
+   ['Kraken Drones',null,null,['kraken','kraken'],[],null,{force:2}],
+   ['Hive Ship Three',null,null,['charybdis'],['acid2x','plasma3x','cysts62'],{title:'Hive Mind',ld:9,rerolls:1,pts:0,first:true},{force:3,ldFix:9}],
+   ['Escort Drones Three',null,null,['edrone','edrone','edrone'],[],null,{force:3}],
+   ['Kraken Drones Three',null,null,['kraken','kraken','kraken'],[],null,{force:3}]]}
+ },
  /* BFG Magazine 8 p.22. No points are printed, so hulls keep their XR cost. The 150 and 300 points of escorts are chosen
     at set-up. The Harbinger is a Chaos Marine battle barge; the Arbites cruiser flies assault boats, not Thunderhawks. */
  executionHour:{

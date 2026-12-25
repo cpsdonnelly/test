@@ -6,6 +6,8 @@ import {huntWinner} from './wolfHunt.js'
 import {resvarBonus,running,safeTraders,traders} from './resvar.js'
 import {nebulaLine,nebulaVerdict,subplots} from './nebula.js'
 import {evacuationTally,executionResult} from './executionHour.js'
+import {siegeWinner} from './fularis.js'
+import {arcianrFinal,arcianrLine,arcianrWinner,objectives,settled} from './arcianr.js'
 import {postFallen} from './wayStation.js'
 import {passed,holding921,tally,draftWin} from './draftTally.js'
 
@@ -53,7 +55,7 @@ export const goals={
  158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  95:{stop:'wolves',win:'wolves'},
- 71:{stop:'evacuated',win:'evacuated',report:'evacuated'},90:{stop:'resvar',report:'resvar'},
+ 92:{stop:'fularis',result:'fularis',report:'fularis'},72:{stop:'arcianr',result:'arcianr',report:'arcianr'},71:{stop:'evacuated',win:'evacuated',report:'evacuated'},90:{stop:'resvar',report:'resvar'},
  166:{stop:'wayPost'},131:{result:'nebula',report:'nebula'},133:{result:'holdLine',report:'holdLine'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
 }
@@ -143,6 +145,8 @@ export function sheetStop(r,g,atk,api){
   case 'quest':{const q=ships.find(s=>s.quest);return !!q&&(q.dead||q.off||!!q.escaped)||!present(1-(q?.team??atk))&&!reserves(1-(q?.team??atk)).length}
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'wolves':return huntWinner(ships,atk,present(atk))!==undefined
+  case 'fularis':return siegeWinner(g,atk,{crippled:api.crippled,present:t=>present(t)||t!==atk&&!!reserves(t).length})!==undefined
+  case 'arcianr':return settled(objectives(ships,atk,g.ap||0))
   case 'evacuated':return !evacuationTally(ships).left
   case 'resvar':return !running(ships).length||!present(atk)
   case 'wayPost':return postFallen(ships,present(atk))
@@ -227,6 +231,8 @@ export function sheetResult(r,g,atk,diff,freight,api){
  switch(r.goal?.result){
   case 'drill':return passed(g)?0:1
   case 'objectives':return draftWin(g,atk)
+  case 'fularis':return siegeWinner(g,atk,{crippled:api.crippled,present:t=>g.ships.some(s=>s.team===t&&api.alive(s))})??1-atk
+  case 'arcianr':return arcianrWinner(arcianrFinal(g.ships,atk,g.ap||0),atk)
   case 'nebula':return nebulaVerdict(subplots(g.ships,atk,api.crippled??(s=>s.hp<=s.maxHp/2)),atk).side
   case 'holdLine':return (atk?diff:-diff)>=2000?1-atk:atk
   case 'perimeter':return perimeterScore(g,atk,api.crippled??(s=>s.hp<=s.maxHp/2)).winner
@@ -353,6 +359,8 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
   case 'nebula':{const p=subplots(ships,atk,api.crippled);return nebulaVerdict(p,atk).text+' · '+nebulaLine(p)+none}
   case 'resvar':{const all=traders(ships),v=resvarBonus(ships,atk,api.crippled)
    return points+safeTraders(ships).length+'/'+all.length+' Demiurg safe'+(v?' · '+v.text+' · +'+v.renown+' renown':'')+none}
+  case 'fularis':return (g.fularisDead?'The planet is dead':'The planet stands')+none
+  case 'arcianr':{const o=arcianrFinal(ships,atk,g.ap||0);return arcianrLine(o)+none}
   case 'evacuated':{const out=evacuationTally(ships).out,k=a.find(s=>s.worldKiller),v=executionResult(out,!!k?.spent129,!!k?.dead)
    return v.text+' · '+out+'/15 transports escaped · Belatis '+(k?.spent129?'destroyed':'stands')+(k?.dead?' · Planet Killer destroyed':'')+none}
   case 'perimeter':return perimeterReport(g,atk,api.crippled)

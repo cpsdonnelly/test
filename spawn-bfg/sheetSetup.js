@@ -57,6 +57,8 @@ export const setupByCode={
   {attack:false,rows:[6,11],turn:2,x:-9,z:-6,label:'Cruiser Group Baruch'},
   {attack:true,rows:[0,2],turn:3,x:9,z:-.8,label:'Warmaster Bale'},
   {attack:false,rows:[0,6],turn:4,x:9,z:6,label:'Battle Group Sankara'}]},
+ '60201':{standard:true,fleet:'printed',printed:'arcianr',arcianr:true,zone:3,phenomena:'random',names:['TAU','TYRANIDS'],
+  page:{table:[180,120],map:['p 20 60 Ar’Cianr','a 150 0 30 120 Tau fleet and convoy'],turns:0,first:null,rule680:'Two of three: lose no Tau capital ship · land 10 assault points · let no Tyranid capital of Forces 1 and 2 escape'}},
  '40126':{standard:true,fleet:'printed',printed:'executionHour',executionHour:true,noWithdrawal:false,names:['CHAOS','IMPERIAL'],arrivals:[
   {attack:true,rows:[0,1],turn:1,x:9,z:0,label:'Charybdis',edge:3},
   {attack:true,rows:[1,2],turn:1,x:9,z:-3,label:'Infidels One',edge:3},
@@ -78,6 +80,7 @@ export const setupByCode={
   rule680:'The star fort is shared: the two highest of four dice go to whoever set up first · destroying an enemy quadrant scores 200, crippling one 100 · both fleets start in the corners at one short end'}},
  '80121':{portMaw:true,phenomena:'scatter',outerRoll:true,clearCentre:4.2,names:['RAIDERS','PORT MAW'],page:{map:['a 0 0 180 10 Any','a 0 110 180 10 one','a 0 0 10 120 edge','a 170 0 10 120','o 90 60 Port_Maw'],deploy:'a',first:'a',turns:12,
   rule680:'The defender has four times the points, but every ship starts docked: no shields, half strength, always closing · a 6 frees one each turn · normal victory points'}},
+ '80206':{fularis:true,phenomena:'scatter',outerRoll:true,names:['CHAOS','DEFENDERS'],page:{map:['p 65 60 Planet','a 165 0 15 120 Blackstones','c 65 60 60 Defence'],deploy:'d',first:null,turns:0,rule680:'Two free Blackstones fire at the planet from 75 cm or closer · the defender wins by crippling one'}},
  '80201':{siege:true,phenomena:'scatter',outerRoll:'siege',clearCentre:3,names:['BESIEGERS','GARRISON'],page:{map:['a 0 0 180 15 Any','a 0 105 180 15 one','a 0 0 15 120 edge','a 165 0 15 120','c 90 60 23 Garrison'],deploy:'d',first:null,turns:0,
   rule680:'Destroy the Primary Defence to win · the garrison’s other ships arrive in groups on random edges · choose the fort under SECTOR'}},
  '80026':{phenomena:'scatter',outerRoll:true,names:['RENEGADES','NAVY'],page:{map:['a 0 0 180 15 Renegades','b 0 105 180 15 Navy'],first:null,turns:0,

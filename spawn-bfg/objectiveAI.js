@@ -92,6 +92,8 @@ export const sheetTactics={
  '70121':{aim:'traitor'},
  '50111':{aim:'wayPost'},
  '40126':{aim:'belatis'},
+ '60201':{aim:'arcianr'},
+ '80206':{aim:'fularis'},
  '80211':{aim:'traders'},
  '80126':{aim:'nebula'},
  '80201':{aim:'targets'},
@@ -214,6 +216,14 @@ export function makeObjectiveAI(board,api){
    patrol:(s,x,z)=>patrol1062()?scout1062(s,x,z):ground1062()||race1061()?s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,board.current().apl.x,board.current().apl.z,1.55):0,
    palace:(s,x,z)=>s.team!==ATK()||s.low||s.escort||s.hp<=s.maxHp/2?0:winValue()*.6*ringValue(s,x,z,0,0,1.3),
    planetRing:(s,x,z)=>s.low||s.escort&&!s.transport?0:winValue()*.45*ringValue(s,x,z,0,0,1.55),
+   /* The Tau land troops. A crippled hive ship or cruiser of the first two forces is worth more off the far edge. */
+   /* A Blackstone wants the planet closer; the defenders want a Blackstone inside their guns. */
+   fularis:(s,x,z)=>{
+    if(s.fixed)return 0
+    if(s.fularis){const p=terr().find(isPlanet);return p?winValue()*Math.max(0,1-Math.max(0,Math.hypot(x-p.x,z-p.z)-p.r-s.base-4)/8):0}
+    if(s.team===ATK())return 0
+    return winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.fularis&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,2.5)))},
+   arcianr:(s,x,z)=>s.team===ATK()?assaultValue(s,x,z):s.low||s.fixed||s.escort||s.force===3||!crippled(s)?0:winValue()*.5*(x+board.width())/(2*board.width()),
    planetAssault:assaultValue,hulkTow:(s,x,z)=>s===board.current().hulk1053?proximity(s,x,z,board.current().fort1053.x,board.current().fort1053.z,.5)*150:assaultValue(s,x,z),
    
  /* Pelucidar: the defenders hold the orbit around the moon */

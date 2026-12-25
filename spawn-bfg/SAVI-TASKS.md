@@ -82,7 +82,7 @@ Settled (owner, 19 Dec; replaces the 17 Dec 2% rule, which cannot tell a settled
 9. Campaign restarts
 10. Replay
 11. Trophies
-12. Ships
+12. Ships · Owner, 25 Dec: once every scenario is done, checking that all the models look good comes next. The owner has checked every Imperial model; the other factions remain. Include weapon clearance (`audit/sightlines23.md`), Planet Killer first.
 13. Faction rules
 14. Pilot labels (retain 2,953 frozen labels)
 15. AI search · paused, separate from both training tasks
@@ -2207,3 +2207,7 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 24 Dec · v6490 confirmed live at 13:14 UTC. Claude’s nine changes: five guided Naval Academy lessons, phone coaching, drill corrections, Auto Fire at Will and free gravity turn before All Ahead Full. Automated Academy coach, orders, practice, shields and auto-fire checks passed (6/6 guns fired, torpedoes held, orbit prompt checked); not a manual playthrough of all lessons. Sharp remains separate.
 
 25 Dec · Task 7 recovery supersedes 24 Dec working path: /workspace/sharp25-0615 · f7ff7833 · epoch 227 from a5935b5. Keep the old 44 updates separate (files no longer available). New run uses tools/tune-sharp.sh and audit/run25/checkpoint.py. No adoption until review and approval.
+
+25 Dec · Task 7 owner restart · f7ff7833 stopped during step 16, never resume. Preserved 15 steps (7,474/7,500 matched sets), checks, tag and all 216 available recordings from this run; verified round trip in audit/run24/README.md. Dec 23/24 temporary runs not present. New 7c8e14e7 at /workspace/sharp25-1127, from c8e5c5d, rules 230, step 1 started 11:27 UTC, 163 scenarios; recording all eligible games. Verified first sample: 7 candidate saves, 6 fan mission games, movement and dice present. 100 updates scheduled then compare, no adoption. Warp Space solo dev; warp audit, packing and pilot checks passed. Live v6490 unchanged.
+
+25 Dec · 11:46 UTC · Claude handoff · Task 7 fresh run /workspace/sharp25-1127 · 7c8e14e7 · epoch 230 · first update complete, 497/500 matched sets, 3 skipped (indices 24, 35, 108). Recovery copy verified. Scheduled slots are not save counts. Retired f7ff7833 handoff in audit/run24/README.md. Do not resume the old run.

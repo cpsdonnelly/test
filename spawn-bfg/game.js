@@ -67,6 +67,8 @@ import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,
 import {crowds,dutyRoll,nebula} from './nebula.js'
 import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpSpace.js'
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
+import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
+import {arcianr,airfields,fallen,orbitLink,tauHeld} from './arcianr.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -1350,6 +1352,7 @@ function zonesOf(team, u, std) {
  if(scenarioRules(G).relicHunt)return [{x0:-HW,x1:HW,z0:-HD,z1:HD,yaw:team?Math.PI:0,div:0}]
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
  if(siegeSide(team))return [siegeZone()]
+ if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
  if(scenarioRules(G).cornerPair){const c=G.dep?.corner??{by:0,top:false,right:false};return [cornerPair(c.top===(team===c.by),c.right,HW,HD)]}
  if(scenarioRules(G).attackerFarEdge&&team===ATK())return [{x0:-HW,x1:HW,z0:HD-1.5,z1:HD,yaw:0,div:0}]
  if(scenarioRules(G).oppositeStrips){const a=team===(G.minorTop??ATK());if(!G.shortStrip)return [{x0:a?HW-3:-HW,x1:a?HW:3-HW,z0:a?-HD:HD-3,z1:a?3-HD:HD,yaw:a?Math.PI:0,div:0}];return [{x0:-2.25,x1:2.25,z0:a?-HD:HD-1.5,z1:a?-HD+1.5:HD,yaw:a?Math.PI:0,div:0}]}
@@ -5070,7 +5073,7 @@ function instinct(s){
  return ['return',nearest([...G.ships.filter(q=>alive(q)&&q.team===s.team&&q.syn&&!!q.low===!!s.low),...terr().filter(q=>!s.low&&q.kind==='planet')])];
 }
 function nodeLd47(n){return cmdLd(n,false,true)}
-function targets47(n,units){return units.filter(s=>!s.control&&!mates(s).some(m=>m.crit.link)&&mates(s).some(m=>!!m.low===!!n.low&&distCm(m,n)<=n.syn+1e-6))}
+function targets47(n,units){return units.filter(s=>!s.control&&!mates(s).some(m=>m.crit.link)&&mates(s).some(m=>!!m.low===!!n.low&&distCm(m,n)<=n.syn+1e-6||fromOrbit(n,m)))}
 async function check457(n,s,auto,roll=d6,choose=ask){
  const first=roll()+roll(),ld=nodeLd47(n);
  if(first<=ld||!rerollOK(n.team,n))return link47(n,s,first);
@@ -5111,6 +5114,7 @@ async function hiveOrders(team){
  }
 }
 function hivePath(s,p){
+ if(missionPlan().arcianr&&s.low&&s.instinct==='return'&&!s.goalBio&&Math.hypot(p.x-s.x,p.z-s.z)<.05)return p /* may hold station */
  const t=s.goalBio,k=s.instinct;if(!k||!['return','board','retros'].includes(k)||moveRules(s).held5)return p;
  if(k==='board'&&t&&alive(t)){
  const r=s.base+t.base,dx=t.x-s.x,dz=t.z-s.z,a=Math.atan2(dz,dx);
@@ -5751,6 +5755,7 @@ async function facTurn(team) {
  if(plan.planetFall)await planetFall(team)
  if(plan.lachlon){runnerSaved(team);if(over())return}
  if(plan.executionHour&&!FORK)await belatisTurn(team)
+ if(plan.arcianr&&team===DEF()&&!FORK)await overrun()
  if(plan.resvar)resvarTurn(team)
  if(plan.targets)for(const s of G.ships)if(s.team===team&&s.openReload){s.openReload=false;s.order='reload'}
  if(scenarioRules(G).secondSalvo)for(const s of G.ships)if(s.team===team)s.torpHot=false
@@ -5791,7 +5796,9 @@ const relayed=s=>!!G?.relayPost&&s.fixed&&!s.low&&s.team===G.relayPost.team&&ali
 const ldNow = (s) => s.fortress ? 18 : relayed(s) ? 8 : (Number(!!s.bonded) + Number(!!s.unit?.chastened) + Number(!!G?.ringHub&&!!(s.fixed||s.system||s.ringGuard)&&ringCommand(s)) + (s.demi499?Math.max(5,s.ldFix-s.maxHp+s.hp):s.vanguard4&&!s.cmd?.career?surviving463(s):s.commandLost79&&(s.cmd||s.elite333?.visitor1137||s.elite333?.strategic)&&Number.isFinite(s.crew80)?s.crew80:s.ld) + Number(s.cls==="memperor472"||s.cls==="moberon472"||s.cls==="astra354"||s.cls==="emperor"||s.cls==="oberon") - Number(!!s.unit?.mixed80&&!s.unit.ships.some(q=>!q.dead&&q.cls.startsWith("gk"))) - Number(!!s.freight683&&!s.printed1046&&!!missionPlan().evacuation) - aura66(s) - scream62(s) - earlyPenalty(missionPlan(),G.turn,s.team===DEF()) - (G.turn<=G.surprise1384&&s.team===DEF()?2:0) - (shaken715(s)?2:0) - (s.loss843||0) - (s.nightLoss||0) - (s.crit?.ldLoss||0) - (s.crit?.circuit||0) - Number(!!s.slow1353&&G.turn===1) - s.bridge * 3 - (s.demi499||(s.rh||s.spd)&&!inWarp()?0:G?.rad ?? 0) - (G?.alertT && G.turn <= G.alertT && s.team === DEF() ? 1 : 0));
 // a squadron uses the best leadership among its ships (core s.8); escorts share one roll anyway
 // Tyranid synapse: a ship within a synapse creature's range uses that creature's Ld (APPROX of synaptic control)
-const synLd = (s) => s.faction !== "tyranids" || s.crit.link ? 0 : Math.max(0, ...G.ships.filter((o) => o.syn && !o.crit.link && !!o.low===!!s.low && o.team === s.team && alive(o) && (o === s || distCm(o, s) <= o.syn)).map(ldNow));
+/* Ar'Cianr: a hive ship holding still in high orbit controls the whole low orbit table. */
+const fromOrbit=(n,s)=>!!missionPlan().arcianr&&n.cls==='charybdis'&&orbitLink(n,s)&&wellOf(n)===G.apl
+const synLd = (s) => s.faction !== "tyranids" || s.crit.link ? 0 : Math.max(0, ...G.ships.filter((o) => o.syn && !o.crit.link && o.team === s.team && alive(o) && (!!o.low===!!s.low && (o === s || distCm(o, s) <= o.syn) || fromOrbit(o,s))).map(ldNow));
 const vetActive352=s=>s?.elite333?.vet&&alive(s)&&!s.bridge&&!s.commandLost79;
 const normal409 = s=>(s.escort?s.unit?.ships?.some(q=>vetActive352(q)||q.dracon337!=null&&alive(q)&&!q.bridge&&!q.commandLost79):vetActive352(s))?Math.min(10,1+baseLd337(s)):baseLd337(s);
 const unitLd=s=>{const ld=normal409(s);return ld<9&&(s.escort?s.unit.ships:[s]).some(q=>q.elite333?.cap409&&alive(q)&&!q.bridge&&!q.commandLost79)?ld+1:ld};
@@ -6805,6 +6812,70 @@ async function holdBattlegroups(){
 /* Whole groups first, so dealing three hands gives each one. */
 const fullGroup=p=>p.some(u=>!u.escort)||p.reduce((n,u)=>n+u.ships.length,0)>=3
 const seedGroups=us=>us.slice().sort((a,b)=>Number(fullGroup([b]))-Number(fullGroup([a])))
+/* Siege of Fularis: two free Blackstones, 3D6 x 10 points of high orbit defences, and part of the fleet away on patrol. */
+function fortSiege(){return !!(G&&missionPlan().fularis)}
+const fularisWorld=()=>terr().find(isPlanet)
+function fularisZone(){const P=fularisWorld(),R=P.r+fularis.ring;return {x0:Math.max(-HW,P.x-R),x1:P.x+R,z0:-HD,z1:HD,yaw:Y_RIGHT,div:0,ring:{x:P.x,z:P.z,planet:P.r,band:fularis.ring}}}
+async function layFularis(){
+ const a=ATK(),d=DEF(),P=fularisWorld(),dice=Array.from({length:fularis.dice},d6),pts=10*dice.reduce((n,v)=>n+v,0)
+ G.beacons=[]
+ for(let i=0;i<fularis.blackstones;i++){const name=['Blackstone I','Blackstone II'][i],u=musterUnit(G.fleets[a],a,{name,ships:[['blackstone',name]]});u.ships[0].fularis=true}
+ say('High orbit defences · '+pts+' pts','3D6 × 10 · '+dice.join(' + '))
+ const first=G.units.length,guns=orbitalsOf(d).platforms,k=isAI(d)?Math.floor(Math.random()*guns.length):(await menu385('One platform is required',guns.map(c=>CLASSES[c].title+' · '+POINTS[c]+' pts')))??0
+ ringUnit(guns[k],CLASSES[guns[k]].title+' I')
+ G.defPts=pts-POINTS[guns[k]];if(G.defPts>0)await defenceShop(ask,d)
+ orbitSpots(P,G.units.slice(first),d)
+ await sendPatrol(d)
+}
+async function sendPatrol(d){
+ const us=G.units.filter(u=>u.team===d&&!u.placed),pts=us.map(u=>u.pts),all=pts.reduce((n,p)=>n+p,0),plan=patrolPick(pts);let away=new Set(plan)
+ const count=()=>[...away].reduce((n,i)=>n+pts[i],0),free=patrolIssue(all,plan.reduce((n,i)=>n+pts[i],0))
+ while(!isAI(d)){
+  const why=free?'':patrolIssue(all,count())
+  const k=await menu385('On patrol · '+count()+' pts'+(why?' · '+why:''),['DONE',...us.map((u,i)=>(away.has(i)?'PATROL · ':'PLANET · ')+u.name+' · '+pts[i])])
+  if(!k){if(why)continue;break}
+  if(!away.delete(k-1))away.add(k-1)
+ }
+ for(const i of away)holdBeacon(d,[us[i]],0,0,1,'late',us[i].name).late={groups:1,patrol:true,edge:'rolled'}
+}
+async function patrolRolls(c){
+ const need=patrolNeed(reserveSpeed(c.us.flatMap(u=>u.ships)))
+ if(!isAI(c.team)&&!await ask({title:c.id,body:'Call this patrol in on a '+need+'+?',yes:'ROLL',no:'WAIT'}))return false
+ const v=d6();record585(c.id+' · turn '+G.turn,v+' vs '+need+'+');say(c.id+' · '+v+' vs '+need+'+',v>=need?'Arriving':'Still on patrol')
+ if(v<need)return false
+ const e=d6(),edge=patrolEdge(e);Object.assign(c,edgePoint(edge,0),{edge,yaw:[Math.PI,0,Y_RIGHT,Y_LEFT][edge]})
+ say(c.id+' · edge '+e,['Top','Bottom','Left','Right'][edge]+' edge')
+ if(isAI(c.team)){
+  const foes=G.ships.filter(s=>s.fularis&&alive(s)),near=p=>Math.min(...foes.map(s=>Math.hypot(s.x-p.x,s.z-p.z)))
+  Object.assign(c,Array.from({length:13},(_,i)=>edgePoint(edge,(i-6)*(edge<2?HW-1.5:HD-1.5)/6)).reduce((p,q)=>Math.abs(near(q)-4)<Math.abs(near(p)-4)?q:p))
+ }
+ return true
+}
+/* Both Blackstones charge and fire as one, at the planet, from the farther one's range. */
+const fortPair=()=>G.ships.filter(s=>s.fularis&&alive(s)&&!crippled(s))
+const fortRange=()=>{const P=fularisWorld();return Math.max(...fortPair().map(s=>Math.max(0,Math.hypot(s.x-P.x,s.z-P.z)-P.r-s.base)/CM))}
+async function chargePair(team){
+ const pair=fortPair();if(team!==ATK()||pair.length<fularis.blackstones)return
+ for(const F of pair)if(F.stunNext){F.stunNext=false;F.stunT=`${G.turn}`;F.mds=0}
+ if(pair.some(F=>F.stunT===`${G.turn}`)||pair.some(F=>!F.mds)&&pair.some(F=>F.mds)){for(const F of pair){F.mds=0;mdsGlow(F,false)}say('The charge is broken','Both Blackstones must begin again');return}
+ if(pair[0].mds){for(const F of pair){F.mds=Math.min(3,F.mds+1);if(F.mds===3)mdsGlow(F,false);float(F,F.mds===3?'THE SHOT IS READY':'CHARGING II','#d9a0ff')}say('The Blackstones · '+(pair[0].mds===3?'the shot is ready':'second turn of the charge'),'They hold still and silent');return mdsSweep()}
+ const range=fortRange(),need=exterminatus(range);if(need===null)return
+ if(!(isAI(team)?need<=5:await ask({title:'Charge the Super Mega-Death Shot?',body:Math.ceil(range)+' cm from the planet · Exterminatus on '+(need?need+'+':'contact, no roll')+'\nBoth Blackstones hold still and silent this turn and the next, and fire on the third',yes:'BEGIN THE CHARGE',no:'CLOSE IN'})))return
+ for(const F of pair){F.mds=1;mdsGlow(F,true);float(F,'CHARGING I','#d9a0ff')}
+ say('The Blackstones begin to charge','Two turns still, then the planet');await mdsSweep()
+}
+async function planetShot(F){
+ if(F.mds!==3)return
+ const pair=G.ships.filter(s=>s.fularis&&alive(s)),P=fularisWorld(),ready=pair.length===fularis.blackstones&&pair.every(s=>s.mds===3&&!crippled(s)),range=ready?fortRange():0
+ for(const s of pair){s.mds=0;mdsGlow(s,false);for(const w of s.weapons)w.fired=true}
+ G.aim=false;if(!ready){say('The shot is lost','Both Blackstones are needed, and neither crippled');return}
+ const need=exterminatus(range);if(need===null){say('The planet is out of reach',Math.ceil(range)+' cm');return}
+ const v=need?d6():6,ok=v>=need;if(need)G.dice=[{v,hit:ok}]
+ play('nova',1,.6);for(const s of pair)beam(s,P);await sleep(.9)
+ record585('Super Mega-Death Shot · '+Math.ceil(range)+' cm',need?v+' vs '+need+'+':'contact')
+ say('Super Mega-Death Shot · '+(need?v+' vs '+need+'+':'contact'),ok?'Exterminatus':'The planet endures')
+ if(ok){G.fularisDead=true;burst(P.x,P.z,[.9,.2,300],1.6,40)}
+}
 /* D6 against the slowest ship, +1 a turn after the second, then a D6 for the edge. */
 function groupRolls(c){
  const need=arrivalTarget(reserveSpeed(c.us.flatMap(u=>u.ships))),v=d6(),add=Math.max(0,G.turn-2),ok=v+add>=need
@@ -7031,6 +7102,7 @@ function runnerSaved(team){
 async function lateArrives(c){
  const L=c.late
  if(L.bySpeed)return groupRolls(c)
+ if(L.patrol)return patrolRolls(c)
  if(L.leadership)return reliefTest(c)
  const row=L.rolls?.[Math.min(G.turn,L.rolls.length)-1]
  if(row?.need){const v=d6();record585('Late entry · turn '+G.turn,v+' vs '+row.need+'+');say('Late entry · '+v+' vs '+row.need+'+',v>=row.need?'The fleet arrives':'Still out of sight');if(v<row.need)return false}
@@ -7215,6 +7287,7 @@ async function beaconSetup(){
  if(plan.targets)await nameTargets()
  if(plan.trapStation)await raiseTrap()
  if(plan.siege)return laySiege()
+ if(plan.fularis)return layFularis()
  if(plan.portMaw)return layPort()
  if(plan.splitFort)return laySplitFort()
  if(plan.alurmen)return manAlurmen()
@@ -7224,6 +7297,7 @@ async function beaconSetup(){
  if(plan.battlegroups)return holdBattlegroups()
  if(plan.late||plan.tiles||plan.hideout){G.beacons=[];return plan.late?holdLate(plan):plan.tiles?holdTiles():hideRaider()}
  if(plan.executionHour)await layExecution()
+ if(plan.arcianr)await layArcianr()
  if(plan.resvar)return layResvar()
  if(missionPlan().arrivals)return holdArrivals(missionPlan())
  if(missionPlan().wings)return holdWings()
@@ -7251,7 +7325,7 @@ async function beaconSetup(){
   for(const [i,u] of late.entries())holdBeacon(a,[u],-7+14*(i+.5)/late.length,HD,2,'landing')
   holdBeacon(d,all(d),0,2.25,2,'pending')
  }else if(k==='60201'){
-  const t=markerTeam('tyranids',d),fleet=all(t);if(fleet.length>1)holdBeacon(t,fleet.slice(Math.ceil(fleet.length*2/3)),0,5.6,99,'relief')
+  holdBeacon(d,all(d).filter(u=>u.ships[0].force===3),0,5.6,99,'relief')
  }else if(['10202','10231','70206'].includes(k)){
   const flip=d6()>3,order=flip?[1,0]:[0,1],stack=k==='70206'
   for(const t of order){
@@ -7307,8 +7381,9 @@ async function beaconTurn(team){
   }
   if(c.mode==='stack'&&!c.tag&&c.turn===G.turn+1)beaconInk(c)
   if(c.mode==='relief'){
-   if(!c.called){if(G.ships.some(s=>s.team===team&&alive(s)&&crippled(s))&&(auto||await ask({title:'Force 3',body:'Call for relief?',yes:'CALL',no:'WAIT'}))){c.called=true;beaconInk(c);c.other=spawnFx({label:true,at:[1,0,.25,-5.6],text:'◇ Relief',style:'color:#ffc980'})}continue}
-   if(d6()<4)continue;if(d6()<4)c.z*=-1;if(c.other)destroyFx(c.other)
+   if(!c.called){if(G.ships.some(s=>s.team===team&&alive(s)&&crippled(s))&&(auto||await ask({title:'Force 3',body:'Call for relief?',yes:'CALL',no:'WAIT'}))){c.called=true;c.marks=await reliefMarks(auto);[c.x,c.z]=c.marks[1];beaconInk(c);c.other=spawnFx({label:true,at:[1,c.marks[0][0],.25,c.marks[0][1]],text:'◇ Relief',style:'color:#ffc980'})}continue}
+   {const v=d6();G.dice=[{v,hit:v>=arcianr.call}];if(v<arcianr.call){say('Force 3 · '+v,'Needed 4+');continue}}
+   [c.x,c.z]=c.marks[Number(d6()>3)];if(c.other)destroyFx(c.other)
   }else if(c.turn>G.turn)continue
   if(c.mode==='survivors'&&!lateSurvivors(c))continue
   if(['gift','hidden','choir'].includes(c.mode)){
@@ -7410,6 +7485,7 @@ async function beginSheetTable(plan,defence){
   await ask({title:'Veil of Sorrow',body:'Generate standard celestial phenomena?',yes:'STANDARD',no:'NONE'})))await randomTerrain()
  if(isApotheosis())layAlurmen()
  if(missionPlan().nebula)layNebula()
+ if(missionPlan().arcianr)worldArcianr()
  if(plan.phenomena==='scatter'){
   G.ter.mode='random';G.effects=clearedEffects();await randomTerrain();G.dice=[]
  }
@@ -8457,7 +8533,10 @@ async function deployPhase() {
   }
   if(plan.initiative==='rating'){let l,r;do{l=d6()+rate66(G.build?.lists?.[0]||G.fleets[0]);r=d6()+rate66(G.build?.lists?.[1]||G.fleets[1])}while(l===r);G.first=l>r?0:1;say('Attack rating · '+l+' : '+r,winName(G.first)+' first');G.dep=null;await approach8();if(G.mode)aaBattle();else{await turnStart();if(G.first)enemyTurn();else startTurn()}return}
   if(breakthrough){const v=d6();G.first=v===1?DEF():ATK();say('Breakthrough · '+v,winName(G.first)+' first');G.dep=null;await approach8();if(G.mode)aaBattle();else{await turnStart();if(G.first)enemyTurn();else startTurn()}return}
-  if(SC().fan?.defenderOnSix){
+  if(plan.arcianr){
+    const a=d6(),b=d6(),ld=G.cmd[ATK()]?.ld??10,ok=a+b<=ld;G.first=ok?ATK():DEF();G.dice=[a,b].map(v=>({v,hit:ok}));play('dice',.7)
+    say('Shadowsun · '+(a+b)+' vs Ld '+ld,winName(G.first)+' first');await sleep(1.4)
+  }else if(SC().fan?.defenderOnSix){
     const v=d6();G.first=v===6?DEF():ATK();G.dice=[{v,hit:v!==6}];play('dice',.7)
     say(SC().name+' · '+v,winName(G.first)+' first');await sleep(1.4)
   }else{
@@ -8596,6 +8675,58 @@ function orbitSpots(P,units,d){
  const a=i*Math.PI/24;spots.push({s,...(found||safeEntry(P.x+P0*Math.cos(a),P.z+P0*Math.sin(a),s.base,used))});i+=4}
  placeUnit(u,{spots,yaw:d?Math.PI:0,div:0});
  }
+}
+/* Fall of Ar'Cianr. The planet's near edge is 150cm from the Tau edge. */
+function worldArcianr(){
+ const p=makePiece('planet',arcianr.size),P=addPiece(p,HW-arcianr.tauEdge-p.r,0,true)
+ P.assault=true;G.apl=P;G.ap=0;(P.things??=[]).push(
+  spawnFx({lowtable:true,label:true,at:[1,(LO.x0+LO.x1+.8)/2,-.02,0],size:[LO.x1-LO.x0+.8,.01,HD*2]}),
+  spawnFx({label:true,text:'AR\u2019CIANR',at:[1,P.x,P.r+.2,P.z],style:TAG_STYLE(0,false)}))
+}
+/* The Tyranids stand round the world before the Tau deploy; the Tau airfields are on its surface. */
+async function layArcianr(){
+ const a=ATK(),d=DEF(),P=G.apl,R=P.r+arcianr.ring,turn={swing:45}
+ for(let i=0;i<arcianr.fields;i++){
+  const name='Airfield '+(i+1),u=musterUnit(G.fleets[a],a,{name,ships:[['abase',name]]}),s=u.ships[0];s.ld=arcianr.ld;s.airfield=true;u.pts=s.pts=POINTS.abase
+  placeUnit(u,{spots:[{s,x:LO.x1-s.base-.05,z:-HD+(i+.5)*2*HD/arcianr.fields}],yaw:Y_LEFT,div:0});s.low=true;s.moved=true
+ }
+ const hand=!isAI(d)&&!FORK&&!globalThis.bfgBench,swarm=G.units.filter(u=>u.team===d&&u.ships[0].force<3)
+ const ring={x0:Math.max(-HW,P.x-R),x1:P.x+R,z0:P.z-R,z1:P.z+R,yaw:Y_LEFT,div:0,overPlanet:true,exclude23:(x,z)=>Math.hypot(x-P.x,z-P.z)>R,...turn}
+ const strip={x0:LO.x0,x1:LO.x1-1.2,z0:-HD,z1:HD,yaw:Y_RIGHT,div:0,lowTable:true,...turn}
+ for(const u of swarm){
+  const low=u.ships[0].force===2,Z=low?strip:ring
+  if(!(hand&&await land23(u,Z,low?'Force 2 · low orbit':'Force 1 · within 20 cm of the planet'))){
+   const spots=[],free=(s,x,z)=>!G.ships.some(q=>!q.off&&!!q.low===low&&Math.hypot(q.x-x,q.z-z)<q.base+s.base+.02)&&!spots.some(q=>Math.hypot(q.x-x,q.z-z)<q.s.base+s.base+.02)
+   for(const s of u.ships){let spot
+    for(let i=0;i<1200&&!spot;i++){
+     const v=low?[LO.x0+s.base+.2+(i%6)*.5,(Math.ceil(Math.floor(i/6)/2)*(Math.floor(i/6)%2?1:-1))*.45]:[P.x+(P.r+s.base+.1+Math.floor(i/60)*.2)*Math.cos(i%60*Math.PI/30),P.z+(P.r+s.base+.1+Math.floor(i/60)*.2)*Math.sin(i%60*Math.PI/30)]
+     if(low?v[0]>strip.x1-s.base||Math.abs(v[1])>HD-s.base:Math.hypot(v[0]-P.x,v[1]-P.z)>R||Math.abs(v[0])>HW-s.base||Math.abs(v[1])>HD-s.base)continue
+     if(spots.length&&!spots.some(q=>Math.hypot(q.x-v[0],q.z-v[1])<=1.5))continue
+     if(free(s,...v))spot={s,x:v[0],z:v[1]}
+    }
+    spots.push(spot??{s,x:low?LO.x0+s.base+.1:P.x,z:0})
+   }
+   placeUnit(u,{spots,yaw:Z.yaw,div:0})
+  }
+  if(low)for(const s of u.ships)s.low=true
+ }
+ setTbl('main');apBox();say('Ar\u2019Cianr · three airfields hold out','Each Tyranid turn a 4+ overruns one, unless landed troops save it')
+}
+async function overrun(){
+ const fields=airfields(G.ships);if(!fields.length)return
+ const rolls=fields.map(()=>d6()),gone=fallen(rolls,G.ap||0);G.dice=rolls.map((v,i)=>({v,hit:gone[i]}));play('dice',.7)
+ fields.forEach((s,i)=>{if(!gone[i])return;s.dead=true;s.hp=0;s.hulk=null;s.gone=true;if(s.thing){destroyFx(s.thing);s.thing=null}if(s.tag)s.tag.text=''})
+ say('Ground attack · '+rolls.join(', '),gone.filter(Boolean).length+' overrun · '+airfields(G.ships).length+' still hold');await sleep(1)
+}
+/* One contact marker on each long edge, where the Tyranid player wants it. */
+async function reliefMarks(auto){
+ const at=[-4.5,0,4.5],out=[]
+ for(const [name,z] of [['Top edge',-5.6],['Bottom edge',5.6]]){
+  const flags=G.ships.filter(s=>s.team===ATK()&&alive(s)&&!s.low&&!s.escort),mid=flags.reduce((n,s)=>n+s.x,0)/Math.max(1,flags.length)
+  const i=auto?at.reduce((b,x,j)=>Math.abs(x-mid)<Math.abs(at[b]-mid)?j:b,0):(await menu385('Force 3 marker · '+name,['Near the planet','Middle','Near the Tau edge']))??1
+  out.push([at[i],z])
+ }
+ return out
 }
 /* Execution Hour. Evacuees, warships and chosen escorts start in low orbit; the orbitals ring Belatis. */
 async function pickEscorts(team,points,classes,label){
@@ -9889,7 +10020,8 @@ function pelLeave83(s){
  return G.pelK83.all||!holding()&&!s.escort&&crippled(s)&&s.hp<=Math.ceil(s.maxHp/3);
 }
 function relicBound22(s){return scenarioRules(G).relicHunt&&s&&(carriesRelic(s)||s.escort&&s.unit?.ships?.some(q=>q.relic921&&!q.dead))}
-function mayDisengage(s){if(evacuation()&&pinned(G.ships,s.team,DEF()))return false
+function mayDisengage(s){if(missionPlan().arcianr&&(s.team===DEF()||tauHeld(G.ships,s,ATK(),crippled)))return false
+ if(evacuation()&&pinned(G.ships,s.team,DEF()))return false
  if(G.perimeter33||relicBound22(s))return false;
  return mayWithdraw(missionPlan(),s,ATK(),G.turn,{isAI,cargo:cargo774,grips:grips5,ambushed})
 }
@@ -10584,7 +10716,7 @@ function mkPath(pts, yaws, s) {
   if (s?.low) {   // the low orbit table: off the planet edge it lands or burns; off any other edge it climbs to high orbit,
     // but not in the turn it came down
     const inL = x > LO.x0 + b && x < LO.x1 - b && Math.abs(z) < HD - b, offL = x < LO.x0 || x > LO.x1 || Math.abs(z) > HD;
-    const stuck = offL && (s.loT === `${G.turn}:${s.team}`||heldInOrbit(s,G.turn));
+    const stuck = offL && x>LO.x1 && missionPlan().arcianr && (s.team===DEF()||!s.transport&&tauHeld(G.ships,s,ATK(),crippled)) || offL && (s.loT === `${G.turn}:${s.team}`||heldInOrbit(s,G.turn));
     return { pts, yaws, x, z, yaw, len, pivot: pts.length > 2, valid: (inL || offL) && !stuck && (!s || coherent(s, x, z)), formed: true, off: offL, lowOff: offL ? (x > LO.x1 ? "planet" : "climb") : null };
   }
   const inside = Math.abs(x) < HW - b && Math.abs(z) < HD - b;
@@ -10592,7 +10724,7 @@ function mkPath(pts, yaws, s) {
   const formed = !s || coherent(s, x, z);
   // a ship that flies off any table edge disengages (core s.37)
   const off = Math.abs(x) > HW || Math.abs(z) > HD;
-  return { pts, yaws, x, z, yaw, len, pivot: pts.length > 2, valid: !(s?.worldKiller&&barredPast(true,LOP(),s.spent129,x)) && (inside || off && !relicBound22(s) && (!s?.runner882||pts.slice(1).some(([a,b],i)=>segDist(...pts[i],a,b,-HW+NOVA_R,0)<=NOVA_R+s.base)) && !(heldDefender(missionPlan(),s?.team,ATK(),G.turn)) && !(s&&evacuation()&&pinned(G.ships,s.team,DEF())) && !s?.bismark776 && !cargo774(s) && !missionPlan().huntWing && !(missionPlan().delayedContacts&&s?.team===DEF()&&!farEdge694(s,x,z))) && formed, formed, off };
+  return { pts, yaws, x, z, yaw, len, pivot: pts.length > 2, valid: !(s?.worldKiller&&barredPast(true,LOP(),s.spent129,x)) && (inside || off && !relicBound22(s) && (!s?.runner882||pts.slice(1).some(([a,b],i)=>segDist(...pts[i],a,b,-HW+NOVA_R,0)<=NOVA_R+s.base)) && !(heldDefender(missionPlan(),s?.team,ATK(),G.turn)) && !(off && s && missionPlan().arcianr && (s.team===DEF()?x<=HW:tauHeld(G.ships,s,ATK(),crippled))) && !(s&&evacuation()&&pinned(G.ships,s.team,DEF())) && !s?.bismark776 && !cargo774(s) && !missionPlan().huntWing && !(missionPlan().delayedContacts&&s?.team===DEF()&&!farEdge694(s,x,z))) && formed, formed, off };
 }
 // a single turn may come anywhere once the ship has gone its class's distance straight (core s.10): for the point
 // clicked, the headings it may end on form a span; turning at the pivot point is the least turn, later the most
@@ -14683,7 +14815,7 @@ async function aiTurn(team,pass,resume,one=false) {
   G.phase = "enemy"; G.actor = team; G.failed = [false, false]; G.undo = null; G.sel = -1;await pier291(team);
   if((G.fog685||G.echo)&&team===hidden850())await revealEcho(true);
   if (isAI(team)) { await reinforce(team); if (over()) return; await mdsStart(team); if (over()) return; }
-  if (G.exe76||(G.iy||ground1062()||isRace()||siege1053()||scenarioRules(G).planetAssault)||syncLop388()) { await lowPhase(team); if (over()) return; }
+  if (G.exe76||troopWar()||syncLop388()) { await lowPhase(team); if (over()) return; }
   for (const s of G.ships) { s.braceTried.clear(); if (s.team === team) { s.order = null; s.prevOrder = null; s.aaf = 0; s.moved = !!s.lockWith || !!s.berth306 || held(s) || lowHeld(s) || !!s.fixed; if(s.f304)await split311(s);else fixedReload(s); s.ram = null; } }
   await regroup(team); await facTurn(team);if(G.phase==='over')return;
   say(`Turn ${G.turn}: ${NM} moves.`, doctrine(team) === "def" ? "Outnumbered in bombers · screen the fleet" : "press the attack"); play("clank", .7, .8);
@@ -14770,7 +14902,7 @@ async function aiTurn(team,pass,resume,one=false) {
   }
   if(pass)return;
   G.sel = -1;if(G.daemons66)await daemonMove66(d6,team);if((G.fog685||G.echo)&&team!==hidden850())await revealEcho(false); if(slot1146())await reveal1152(team);await disengageTests(team); if (over()) return;
-  if(G.exe76)lowArms(G.actor);else if ((G.iy||ground1062()||isRace()||siege1053()||scenarioRules(G).planetAssault)) { await assaults(team); lowArms(team); if (over()) return; }
+  if(G.exe76)lowArms(G.actor);else if (troopWar()) { await assaults(team); lowArms(team); if (over()) return; }
   }
   forkSeed('g'+team);if(!pass){anomaly843(team);await shootGifts(team);if(missionPlan().portMaw)await portFire(team);if(missionPlan().executionHour&&!FORK&&team===DEF())await sendForSemper()}
   if(!one){say(`${NM} fires.`, ""); await sleep(.4);}
@@ -15147,7 +15279,7 @@ async function startTurn(){
  }
   if (G.auto) return aiTurn(0);
   if((G.fog685||G.echo)&&!hidden850()&&G.wakeTurn!==G.turn){G.wakeTurn=G.turn;G.actor=0;revealEcho(true).then(startTurn);return;}
-  if ((G.exe76||(G.iy||ground1062()||isRace()||siege1053()||scenarioRules(G).planetAssault)||syncLop388()) && G.loDone !== `${G.turn}:0`) { G.actor = 0; lowPhase(0).then(() => { if (!over()) startTurn(); }); return; }
+  if ((G.exe76||troopWar()||syncLop388()) && G.loDone !== `${G.turn}:0`) { G.actor = 0; lowPhase(0).then(() => { if (!over()) startTurn(); }); return; }
   if (G.mdsAsked !== G.turn && G.ships.some((q) => q.fortress && q.team === 0 && alive(q))) { G.mdsAsked = G.turn; G.actor = 0; mdsStart(0).then(() => { if (!over()) startTurn(); }); return; }
   G.actor = 0; G.failed = [false, false]; G.undo = null;await pier291(0);
   for (const s of G.ships) { s.braceTried.clear(); if (s.team === 0) { s.moved = !!s.lockWith || !!s.berth306 || held(s) || lowHeld(s) || !!s.fixed; s.order = null; if(s.f304)await split311(s);else if(s.fixed&&alive(s)&&!s.braced&&!G.failed[0]&&needsLoad46(s)){
@@ -15193,7 +15325,7 @@ function over() {
   const sheet=SC().fan
   if(sheet){
     if(sheet.goal?.stop==='hostages')orders703()
-    const stop=sheetStop(sheet,G,ATK(),{alive,reserves,hasReserves:reserves767,raidOver:ended1351,
+    const stop=sheetStop(sheet,G,ATK(),{alive,crippled,reserves,hasReserves:reserves767,raidOver:ended1351,
       dockWinner:won1051,transfer:end731,prizes:boardingReport})
     if(stop===false)return false
     if(stop){
@@ -15450,9 +15582,9 @@ async function endMovement() {
   G.drifting = false;
   for (const s of G.ships) if (s.team === 0 && alive(s) && !s.moved) { await complete43(s,drift1149(s),false); if (over()) { G.busy = false; return; } }
   if(G.daemons66)await daemonMove66();if((G.fog685||G.echo)&&hidden850()===1)await revealEcho(false);if(slot1146())await reveal1152(0);await disengageTests(0); if (over()) { G.busy = false; return; }
-  if(G.exe76)lowArms(G.actor);else if ((G.iy||ground1062()||isRace()||siege1053()||scenarioRules(G).planetAssault)) { await assaults(0); lowArms(0); if (over()) { G.busy = false; return; } }
+  if(G.exe76)lowArms(G.actor);else if (troopWar()) { await assaults(0); lowArms(0); if (over()) { G.busy = false; return; } }
   anomaly843(0);await shootGifts(0);if(missionPlan().portMaw)await portFire(0);if(missionPlan().executionHour&&!DEF())await sendForSemper();if(G.phase==='over')return;G.busy = false; G.phase = "shoot"; G.sel = -1; play("clank", .8); say("Your shooting phase", "pick a ship, then an enemy to fire a volley with it");
-  const F = G.ships.find((q) => q.team === 0 && alive(q) && q.mds === 3); if (F) { G.sel = G.ships.indexOf(F); G.aim = "mds"; say(`${F.name}: the shot is charged`, "tap the way it fires: a 90cm line from its stem, the purple bar shows it"); }
+  const F = G.ships.find((q) => q.team === 0 && alive(q) && q.mds === 3); if (F) { G.sel = G.ships.indexOf(F); G.aim = "mds"; say(`${F.name}: the shot is charged`, fortSiege() ? "tap anywhere to fire at the planet" : "tap the way it fires: a 90cm line from its stem, the purple bar shows it"); }
 }
 async function endTurn() {
   if (G.busy) return;
@@ -15510,6 +15642,7 @@ async function mdsDisrupt(s) {
 }
 const mdsWant = (F) => G.turn <= maxTurns() - 2 && G.ships.some((t) => t.team !== F.team && alive(t) && !t.escort && distCm(F, t) < 80) && Math.random() < .65;
 async function mdsStart(team) {
+  if(fortSiege())return chargePair(team)
   for (const F of G.ships) {
     if (!F.fortress || F.team !== team || !alive(F)) continue;
     if (F.stunNext) { F.stunNext = false; F.stunT = `${G.turn}`; say(`${F.name} reels from the broken charge`, "no move and no fire this turn"); float(F, "STUNNED", "#ffb35a"); await sleep(.8); continue; }
@@ -15533,6 +15666,7 @@ function mdsValue(F, seg) {
 }
 function mdsBest(F) { let best = null, bv = -1e9; for (let a = 0; a < 360; a += 5) { const r = a * Math.PI / 180, p = [F.x + Math.cos(r), F.z + Math.sin(r)], v = mdsValue(F, mdsLine(F, p)); if (v > bv) { bv = v; best = p; } } return best; }
 async function mdsFire(F, p) {
+  if(fortSiege())return planetShot(F)
   if (G.busy && !isAI(F.team)) return;
   if (crippled(F)) { F.mds = 0; mdsGlow(F, false); say(`${F.name}: crippled while charging`, "the Super Mega-Death Shot is lost"); float(F, "CHARGE LOST", "#ffb35a"); return; }
   const wasBusy = G.busy; G.busy = true; G.aim = false;
@@ -17687,7 +17821,7 @@ function drawHud() {
   const drop=dropPreview(D);
   showDropShips(drop);
   bearingButtons(hud,put,PLATE,drop?.step,drop?.degrees,delta=>{
-    drop.degrees=turnBearing(drop.degrees,delta);play('click',.6)
+    {const v=turnBearing(drop.degrees,delta),most=D.fullZone23?.swing;if(most==null||Math.abs((v%360+540)%360-180)<=most)drop.degrees=v}play('click',.6)
   },()=>deployAt(D,{...drop.base,yaw:adjustedYaw(drop.base.yaw,drop.degrees)}),()=>{D.bearing=null;play('click',.55)},drop?.base.ok);
   const mine = placing&&!drop ? (D.opening||G.units).filter((u) => first776(u)&&u.team === 0 && !u.placed && !u.reserve && (scenarioRules(G).deploy?.(u,D,freight519)??true)) : [];
   hud.roster.forEach((b, j) => {
@@ -19444,8 +19578,10 @@ function lowGate(shots) {
   return out;
 }
 // the AI: attackers steer for the planet (convoy hardest); defenders stay near it
+/* Battles where troops are landed from low orbit. */
+function troopWar(){return !!(G?.iy||ground1062()||isRace()||siege1053()||scenarioRules(G).planetAssault||missionPlan().arcianr)}
 function assaultPull(s, x, z) {
-  const P = G?.apl; if ((!G.exe76&&!G?.iy&&!ground1062()&&!isRace()&&!siege1053()&&!scenarioRules(G).planetAssault) || !P || s.low) return 0;
+  const P = G?.apl; if ((!G.exe76&&!troopWar()) || !P || s.low) return 0;
   const d = Math.max(0, Math.hypot(x - P.x, z - P.z) - P.r - P.well * .5);
   if(s===G.exe76)return -10*d;return s.team === (reverse1062()?DEF():ATK())||isRace() ? -d * (s.transport ? 3 : 1.6) : -d * .25;
 }

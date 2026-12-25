@@ -1,3 +1,12 @@
+60e3de2d 2026-12-25 Claude Siege of Fularis: the defender's zone waits for the planet
+47f23c02 2026-12-25 Claude Siege of Fularis: paired Blackstones, the shot at the planet, patrols
+8c4543a9 2026-12-25 savi Post Sharp’s verified first update for Claude, keeping the new mission notes intact
+ef73a783 2026-12-25 savi Post the new Sharp run name and first verified update for Claude once it completes
+96fad4a7 2026-12-25 Claude Fall of Ar'Cianr: three objectives, overrun airfields, orbital synapse and Force 3
+e8d1e5ff 2026-12-25 savi Log the handoff and check real battle recordings from the new run
+e79e7286 2026-12-25 savi Verify the new Sharp run and preserve its starting opponent and name
+d7398a03 2026-12-25 savi Hand Claude 216 verified battle saves and the discontinued Sharp run’s full records
+e5b78886 2026-12-25 savi Preserve the older Sharp run’s completed updates separately
 c8e5c5db 2026-12-25 Claude Saved games survive the release of other missions; tool to merge and compress saves; restart order for Sharp
 358974d2 2026-12-25 platform edited architecture
 28b49f0a 2026-12-25 Claude Tuning games count as training data again: they had been labelled test-only since 22 December

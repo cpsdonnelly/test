@@ -15,6 +15,8 @@ export const fleetLimits={
  /* Magazine 13 p.29: 1,600 a side; the attacker must take the Venturer and Lysander at 255 together. */
  fan80101:{a:0,d:1500,atk:{rolled:true},def:{guests:['blackShip9','deathwatch14'],ban:['blackstone','pk102'],banned:'no Planet Killer or Activated Blackstone Fortress'}},
  fan90129:{a:1000,d:1000},
+ /* The two Activated Blackstones are free and come on top. */
+ fan80206:{a:1500,d:1500,atk:{fac:['chaos'],ban:['blackstone','pk102'],banned:'the two Blackstones are free; no Planet Killer'},def:{notFac:'chaos'}},
  fan80126:{a:1600,d:1600,atk:{adds:['hawking'],min:{hawking:1},one:'hawking',cmd:true},def:{cmd:true}},
  /* Magazine 14 p.29: 3,000 a side, no transports; the Venturer and Lysander cost 255 together. */
  fan60101:{a:3000,d:3000,atk:{fac:['chaos'],ban:['blackstone','pk102','transport'],banned:'no Planet Killer, Blackstone Fortress or transports',cmd:true,

@@ -339,3 +339,15 @@ The draft map had the defenders against the edge. The picture reads 30cm between
 `warpSpace.js` holds the numbers; `inWarp()` in `game.js` is the one switch. Long shots are settled in `fire` and `fireAtOrd` before a gun's dice, and the AI halves what it expects past 30cm.
 The draft placed markers at fixed points. `warpMarkers()` now lets each side place its own in turn, and only where the whole division fits.
 Shields Collapse is caught in `afterDamage`, so every source of criticals counts. The page names only Eldar and Necrons as losing their protection in the optional storm, so Demiurg keep theirs.
+
+## Review 37 · Fall of Ar'Cianr (60201), Warp Rift 20 p.25-26
+
+`arcianr.js` holds the three objectives, the overrun rolls and the withdrawal rule. `troopWar()` in `game.js` replaces the list of landing battles that was written out four times.
+The sheet's table was 150cm long with half the planet off it. The picture gives 120cm plus a 30cm strip from the planet's near edge, so the table is 180cm and that edge stands 150cm from the Tau.
+The draft split the Tyranids into thirds. The printed forces now carry their own number, and Force 3 comes in through the two markers its player places.
+A Tyranid ship in low orbit with no synapse creature may hold station. Hive ships still in high orbit reach the whole low orbit table.
+
+## Review 38 · Siege of Fularis (80206), Warp Rift 5 p.32-34
+
+`fularis.js` holds the range table, the patrol rolls and the verdict. `chargePair` and `planetShot` take over from XR's own charge and shot in this mission only.
+Patrols use the `late` arrivals with `patrol:true`, one marker for each unit. The draft had the attacker's band marked as the defender's.
