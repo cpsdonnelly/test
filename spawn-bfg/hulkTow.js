@@ -6,7 +6,9 @@ export const ambushBands=[{x0:-9,x1:9,z0:-6,z1:-1.5,yaw:Math.PI,div:0},{x0:-9,x1
 /* Yaw -90 degrees looks right. dir 1 leaves by the right edge, so it starts on the left. */
 export const convoyBox=dir=>({x0:dir>0?-9:7,x1:dir>0?-7:9,z0:-3.3,z1:3.3,yaw:-dir*Math.PI/2,div:0})
 export const towDirection=roll=>roll<=3?1:-1
-export const inBand=(z,r)=>Math.abs(z)-r>=1.5&&Math.abs(z)+r<=6
+/* A field of reach r sits wholly in an ambush band, off the convoy's boxes and other fields [x,z,r]. */
+export const fieldFits=(x,z,r,fields)=>Math.abs(z)-r>=1.5&&Math.abs(z)+r<=6&&Math.abs(x)+r<=9&&
+ !(Math.abs(x)+r>7&&Math.abs(z)-r<3.3)&&fields.every(([a,b,c])=>Math.hypot(a-x,b-z)>=r+c+.05)
 const arms=[
  ['Prow Gunz Battery',w=>w.fpD&&w.arc==='front'],['Prow Torpedoes',w=>w.torp&&w.arc==='front'],
  ['Prow Heavy Gunz Battery',w=>w.fpNear],['Dorsal Lances',w=>w.lance],

@@ -67,7 +67,7 @@ import {alurmen,apotheosisHulls,canCarry,conqueror,inCorner,landing,nearestMark,
 import {crowds,dutyRoll,nebula} from './nebula.js'
 import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpSpace.js'
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
-import {ambushBands,convoyBox,hulkTow,inBand,storedArms,towDirection,towLine,towedHulk,wakes} from './hulkTow.js'
+import {ambushBands,convoyBox,fieldFits,hulkTow,storedArms,towDirection,towLine,towedHulk,wakes} from './hulkTow.js'
 import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
@@ -19411,7 +19411,7 @@ async function layHulkTow(){
 }
 /* "The attacker can place as much terrain as he likes in his deployment zones." Graveyards use the asteroid rules. */
 async function hideAmbush(team){
- const fits=(P,x,z)=>inBand(z,extent(P))&&pieceOK(P,x,z)
+ const fits=(P,x,z)=>fieldFits(x,z,extent(P),terr().map(T=>[T.x,T.z,extent(T)]))
  const scatter=()=>{const P=makePiece('rocks');for(let k=0;k<200;k++){const x=(Math.random()*2-1)*(HW-1),z=(Math.random()<.5?-1:1)*(1.5+Math.random()*4.5);if(fits(P,x,z)){addPiece(P,x,z);return}}}
  if(isAI(team)){for(let i=0;i<hulkTow.fields;i++)scatter();return}
  for(let n=0;;){

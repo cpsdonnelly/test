@@ -1,3 +1,4 @@
+6ef781c7 2026-12-25 Claude Space Hulk Convoy: the ambushers' fields go in their own zones, no planet
 894c0cff 2026-12-25 Claude Add Space Hulk Convoy; Norduun's goal back on its own sheet
 f80dbd62 2026-12-25 Claude Norduun: both flagships use the printed Leadership 9
 de7cd169 2026-12-25 Claude Add The Engagement at Norduun; fix Fularis defence points buying mines with no planet

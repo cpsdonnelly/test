@@ -2,12 +2,13 @@
 import fs from 'fs'
 import assert from 'assert/strict'
 import {sheets678} from '../fan678.js'
-import {ambushBands,convoyBox,inBand,storedArms,towDirection,towWinner,wakes} from '../hulkTow.js'
+import {ambushBands,convoyBox,fieldFits,storedArms,towDirection,towWinner,wakes} from '../hulkTow.js'
 const cm=z=>[(z.x1-z.x0)*10,(z.z1-z.z0)*10].map(Math.round)
 assert.deepEqual(ambushBands.map(cm),[[180,45],[180,45]])
 assert.deepEqual([1,3,4,6].map(towDirection),[1,1,-1,-1])
 assert(convoyBox(1).x0===-9&&convoyBox(-1).x1===9)
-assert(inBand(3.5,1)&&!inBand(2,1)&&!inBand(-5.5,1))
+assert.deepEqual([[0,3.5],[0,2],[0,-5.5],[7,3],[8,4.6]].map(([x,z])=>fieldFits(x,z,1,[])),[true,false,false,false,true])
+assert(!fieldFits(0,3.5,1,[[1,3.5,.5]]))
 const g=(arc,o)=>({arc,...o}),h={weapons:[...['front','left','right'].map(a=>g(a,{fpD:[2,6,6]})),g('front',{fp:8,fpNear:12}),{lance:4},
  ...['front','left','right'].map(a=>g(a,{torp:12})),{bays:16}]}
 const store=storedArms(h.weapons);assert.equal(store.length,9);assert(store.every(v=>v.weapon)&&!store.some(v=>v.weapon.bays))
