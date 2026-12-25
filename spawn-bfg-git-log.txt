@@ -1,3 +1,6 @@
+a5935b59 2026-12-25 Claude Test the Eldar stations' save against a solar flare
+8c57b912 2026-12-25 Claude Apotheosis: the rival is any fleet but Chaos, as printed
+883f2311 2026-12-25 Claude Give the Venturer and the Eldar stations models, and test that every class has one
 a3f9025c 2026-12-25 Claude Finish Cerberus Scenario 4: Apotheosis, solo only
 42982fb6 2026-12-25 Claude Pursuit at Resvar Six, released solo: Demiurg traders run for the Tau edge
 10a4fa99 2026-12-24 platform edited architecture

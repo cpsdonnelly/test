@@ -15,7 +15,7 @@ export const fleetLimits={
  /* Magazine 14 p.29: 3,000 a side, no transports; the Venturer and Lysander cost 255 together. */
  fan60101:{a:3000,d:3000,atk:{fac:['chaos'],ban:['blackstone','pk102','transport'],banned:'no Planet Killer, Blackstone Fortress or transports',cmd:true,
    lead:{title:'Ahriman',ld:10,named:true,card:{title:'Ahriman',ld:10,pts:200,rerolls:1,sorcery:true}}},
-  def:{adds:['hawking'],min:{hawking:1},one:'hawking',ban:['transport'],banned:'no transports',cmd:true}},
+  def:{notFac:'chaos',adds:['hawking'],min:{hawking:1},one:'hawking',ban:['transport'],banned:'no transports',cmd:true}},
  /* 2,000 is the whole defending fleet, Demiurg included; the survivors of Hydrass come on top. */
  fan80211:{a:1000,d:2000,atk:{fac:['imperial','marines'],cmd:false},
   def:{fac:['tau'],ban:['hero4','cit499','rig495','caravan497'],banned:'no Hero class cruisers, Citadels, Rigs or Caravans',traders:true,start:[['strong499'],['explorer4'],['explorer4'],['orca4','orca4','orca4'],['orca4','orca4','orca4'],['messenger4']]}},
@@ -75,7 +75,9 @@ export {leigh}
 export const sideLimits=(key,attack)=>fleetLimits[key]?.[attack?'atk':'def']
 export function limitHome(rule,team,list,facOf){
  if(rule.lists)return rule.lists.includes(list)?list:rule.lists[0]
- return list&&(!rule.fac||rule.fac.includes(facOf(list)))?list:home[rule.fac?.[0]]??list??(team?'incursion':'gothic')
+ const mine=list??(team?'incursion':'gothic')
+ if(rule.notFac)return facOf(mine)===rule.notFac?'gothic':mine
+ return list&&(!rule.fac||rule.fac.includes(facOf(list)))?list:home[rule.fac?.[0]]??mine
 }
 /* A berth for the commander in one of two sister cruisers. */
 export function pairSeat(units,kindOf){
@@ -84,6 +86,7 @@ export function pairSeat(units,kindOf){
 }
 export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,novas}){
  if(!rule)return ''
+ if(rule.notFac&&facOf(b.list||(b.team?'incursion':'gothic'))===rule.notFac)return 'Printed fleet · any fleet but Chaos'
  if(rule.fac&&!rule.fac.includes(facOf(b.list||(b.team?'incursion':'gothic'))))return 'Printed fleet · '+rule.fac.join(' or ')
  const ships=b.units.flatMap(u=>u.ships.map(c=>({u,c,kind:kindOf(c)})))
  const wrong=rule.kinds&&ships.find(s=>!rule.kinds.includes(s.kind))

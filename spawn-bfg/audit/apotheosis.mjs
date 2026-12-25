@@ -15,7 +15,7 @@ const ship=d=>({d,ship:true}),torp=d=>({d,ship:false})
 assert.equal(nearestMark([ship(46)],()=>1),null);assert.equal(nearestMark([torp(31),ship(40)],()=>1).d,40)
 assert.equal(nearestMark([{d:5,fighters:true},torp(12),ship(20)],()=>1).d,12)
 globalThis.bfgBench={}
-const a=await loadGame('G newGame defaultBuild patrolStarter buildPts buildWhy LISTS CLASSES musterUnit placeUnit layAlurmen manAlurmen enemy230 facSave venturerAid over zonesOf landTroops sorcerer missionPlan thrustDice PRESETS isRace LO'.split(' '))
+const a=await loadGame('G newGame defaultBuild patrolStarter buildPts buildWhy LISTS CLASSES musterUnit placeUnit layAlurmen manAlurmen enemy230 facSave receive76 venturerAid over zonesOf landTroops sorcerer missionPlan thrustDice PRESETS isRace LO'.split(' '))
 a.newGame();const g=a.G;Object.assign(g,{scen:'fan60101',atk:0,auto:true,build:{lists:[]}})
 assert(a.missionPlan().alurmen&&a.isRace())
 for(const [t,list] of [[0,'incursion'],...Object.keys(a.LISTS).map(k=>[1,k])]){
@@ -24,4 +24,10 @@ for(const [t,list] of [[0,'incursion'],...Object.keys(a.LISTS).map(k=>[1,k])]){
  const carries=b?.units.some(u=>u.ships.some(c=>a.CLASSES[c]?.transport))
  if(why||t===0||list==='gothic'||carries||a.buildPts(b)<2700)console.log(t,list,b&&a.buildPts(b),why||'ok',carries?'TRANSPORTS':'')
 }
+for(const [t,list] of [[1,undefined],[1,'incursion'],[1,'gothic'],[1,'craftworld'],[0,undefined]]){const b=a.defaultBuild(t,list),chaos=b.list==='incursion';assert.equal(chaos,t===0,'side '+t+' '+list+' got '+b.list);assert(!a.buildWhy(b),a.buildWhy(b))}
+assert(/any fleet but Chaos/.test(a.buildWhy({...a.defaultBuild(1),list:'incursion'})))
+/* "4+ save vs any damage": a flare's automatic hit is saved half the time. */
+let spared=0
+for(let i=0;i<400;i++){const q=a.musterUnit({},0,{name:'Station',ships:[['craftBattery','Station']]}).ships[0];q.team=2;q.low=true;q.off=false;await a.receive76(q,1,{shields:false,from:q,critOn:4});spared+=Number(q.hp>0)}
+assert(spared>150&&spared<250,'saves in 400 hits: '+spared)
 console.log('apotheosis holds');process.exit(0)
