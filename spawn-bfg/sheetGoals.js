@@ -3,6 +3,7 @@ import {lachlonWinner,runnerOf} from './lachlon.js'
 import {marksFallen,markedOut} from './marked.js'
 import {inPlay,treasureTally} from './treasure.js'
 import {huntWinner} from './wolfHunt.js'
+import {resvarBonus,running,safeTraders,traders} from './resvar.js'
 import {evacuationTally,executionResult} from './executionHour.js'
 import {postFallen} from './wayStation.js'
 import {passed,holding921,tally,draftWin} from './draftTally.js'
@@ -51,7 +52,7 @@ export const goals={
  158:{stop:'governor',win:'governor',report:'governor'},62:{stop:'holds',win:'holds',report:'holds'},
  161:{stop:'bastion',win:'bastion'},167:{stop:'data',win:'data'},164:{stop:'hulk',win:'hulk'},
  95:{stop:'wolves',win:'wolves'},
- 71:{stop:'evacuated',win:'evacuated',report:'evacuated'},
+ 71:{stop:'evacuated',win:'evacuated',report:'evacuated'},90:{stop:'resvar',report:'resvar'},
  166:{stop:'wayPost'},
  191:{stop:'hidden',win:'lead',report:'lead'},199:{stop:'reserve'}
 }
@@ -142,6 +143,7 @@ export function sheetStop(r,g,atk,api){
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'wolves':return huntWinner(ships,atk,present(atk))!==undefined
   case 'evacuated':return !evacuationTally(ships).left
+  case 'resvar':return !running(ships).length||!present(atk)
   case 'wayPost':return postFallen(ships,present(atk))
   case 'targets':return marksFallen(ships)||!present(atk)
   case 'prize':return ships.some(s=>s.captured&&clear(s))||[0,1].some(t=>!present(t))
@@ -344,6 +346,8 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
  const a=ships.filter(s=>s.team===atk),d=ships.filter(s=>s.team===def)
  const destroyed=d.filter(s=>s.dead).length,points=mine+' : '+theirs+' VP · ',none=' · no awards'
  switch(rule?.report){
+  case 'resvar':{const all=traders(ships),v=resvarBonus(ships,atk,api.crippled)
+   return points+safeTraders(ships).length+'/'+all.length+' Demiurg safe'+(v?' · '+v.text+' · +'+v.renown+' renown':'')+none}
   case 'evacuated':{const out=evacuationTally(ships).out,k=a.find(s=>s.worldKiller),v=executionResult(out,!!k?.spent129,!!k?.dead)
    return v.text+' · '+out+'/15 transports escaped · Belatis '+(k?.spent129?'destroyed':'stands')+(k?.dead?' · Planet Killer destroyed':'')+none}
   case 'perimeter':return perimeterReport(g,atk,api.crippled)

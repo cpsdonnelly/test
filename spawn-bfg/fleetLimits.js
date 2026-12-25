@@ -1,3 +1,4 @@
+import {tradersIssue} from './resvar.js'
 /* Printed force limits, one row per sheet. Data only: the checker below reads it.
    fac: factions allowed · kinds: hull kinds allowed · most: ceiling per kind
    share: least part of the points spent on a kind · cmd: false = no commander
@@ -11,6 +12,9 @@ const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
 const chaosMarks=['khorne','nurgle','slaanesh','undiv','tzeentch']
 const lineShips=['cr','hc','bc','bb']
 export const fleetLimits={
+ /* 2,000 is the whole defending fleet, Demiurg included; the survivors of Hydrass come on top. */
+ fan80211:{a:1000,d:2000,atk:{fac:['imperial','marines'],cmd:false},
+  def:{fac:['tau'],ban:['hero4','cit499','rig495','caravan497'],banned:'no Hero class cruisers, Citadels, Rigs or Caravans',traders:true,start:[['strong499'],['explorer4'],['explorer4'],['orca4','orca4','orca4'],['orca4','orca4','orca4'],['messenger4']]}},
  /* 500 more points of transports are free of this limit; each Imperial ship costs 185 at most. */
  fan70121:{a:1250,d:750,atk:{fac:['marines']},def:{fac:['imperial'],dearest:185,pair:true,cmd:true,start:[['lunar'],['lunar']]}},
  fan90406:{a:1500,d:1500,atk:{fac:['tau'],only:['explorer4','hero4','orca4'],capitals:7,min:{explorer4:1},start:[['explorer4'],['hero4']]},
@@ -80,6 +84,7 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,nova
  const ships=b.units.flatMap(u=>u.ships.map(c=>({u,c,kind:kindOf(c)})))
  const wrong=rule.kinds&&ships.find(s=>!rule.kinds.includes(s.kind))
  if(wrong)return 'Printed limit · '+rule.kinds.map(k=>plural[k]).join(', ')+' only'
+ if(rule.traders){const why=tradersIssue(ships.map(s=>s.c));if(why)return why}
  if(rule.exact){
   const odd=ships.find(s=>!rule.exact[s.kind]),off=Object.entries(rule.exact).find(([k,n])=>ships.filter(s=>s.kind===k).length!==n)
   if(odd||off)return 'Printed force · '+Object.entries(rule.exact).map(([k,n])=>n+' '+(n===1?plural[k].replace(/s$/,''):plural[k])).join(', ')

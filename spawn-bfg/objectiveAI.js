@@ -1,4 +1,5 @@
 import {suspects} from './wolfHunt.js'
+import {running} from './resvar.js'
 import {postOf} from './wayStation.js'
 import {besideComet,stayHidden} from './cometCover.js'
 import {havenPull} from './lachlon.js'
@@ -90,6 +91,7 @@ export const sheetTactics={
  '70121':{aim:'traitor'},
  '50111':{aim:'wayPost'},
  '40126':{aim:'belatis'},
+ '80211':{aim:'traders'},
  '80201':{aim:'targets'},
  '90153':{aim:'targets'},
  '90185':{aim:'flagEscape'},
@@ -190,6 +192,8 @@ export function makeObjectiveAI(board,api){
    boarding:boardingValue,
  /* Wolves close on whichever sister may be the traitor; the prize is hers alive. */
    /* Raiders want the station inside gun range, not under their bows. */
+   /* The pursuers steer for where the Demiurg will be next. */
+   traders:(s,x,z)=>s.team!==ATK()||s.fixed||s.low?0:winValue()*.3*Math.max(0,...running(board.current().ships).map(q=>proximity(s,x,z,q.x+speedM(q),q.z,2.5))),
    belatis:(s,x,z)=>{
     if(s.low||s.fixed)return 0
     if(s.worldKiller){const p=!s.spent129&&terr().find(isPlanet);return p?winValue()*proximity(s,x,z,p.x,p.z,p.r+p.well+s.base-.1):0}

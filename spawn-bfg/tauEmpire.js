@@ -7,14 +7,14 @@ export function wrongDivision(b){
  if(!barred)return ''
  return b.units.some(u=>u.ships.some(c=>barred.includes(c)))?(b.list==='merchantfleet'?'Protector ships cannot join Merchant Fleet':'Merchant ships cannot join Protector Fleet'):''
 }
-export function combine62(lists,cmd,cap){
+export function combine62(lists,cmd,cap,hiredAlone=()=>false){
  for(const k of ['kororvesh','merchantfleet'])Object.assign(lists[k],{
   ships:(k==='kororvesh'?protectors:merchants).concat('dhow488','rig495','caravan497','kroot2530','strong499','bast499','cit499'),cmdAt:751,esc:[1,6],
   note:k==='kororvesh'?'Protector Fleet · no teleport · Custodian 20cm tracking':'Merchant Fleet · half troops · no teleport · Messenger 10cm tracking',
   rule(n,p,b){
    const issue=wrongDivision(b);if(issue)return issue;
    const num=k=>n.cls[k]||0;let ward=3*num('custodian'),orca=3*num('explorer4');
-   if(num('strong499')>num('bast499'))return 'Each Stronghold requires a Bastion';
+   if(num('strong499')>num('bast499')&&!hiredAlone(b))return 'Each Stronghold requires a Bastion';
    for(const u of b.units){
     if(u.ships.some(c=>['strong499','bast499','cit499'].includes(c))){if(u.ships.some(c=>!['strong499','bast499','cit499'].includes(c)))return 'Demiurg squadron only';continue}
     const has=k=>u.up?.includes(k),a=u.ships;

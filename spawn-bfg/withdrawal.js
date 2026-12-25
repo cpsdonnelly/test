@@ -3,7 +3,7 @@
    Unknown vessels keep the original early return for prize carriers. */
 export const heldDefender=(plan,team,atk,turn)=>team===1-atk&&turn<=plan.holdUntil
 export function mayWithdraw(plan,s,atk,turn,{isAI,cargo,grips,ambushed}){
- if(s.staysOn)return false
+ if(s.staysOn||plan.resvar&&s.demi499)return false
  const defending=s.team===1-atk,attacking=s.team===atk
  if(plan.pincer&&s.freight683&&(s.escort||s.hp>s.maxHp/2))return false
  if(plan.silentStrike||s.prize1159||s.prize1075||plan.fleet==='slot'&&defending)return false

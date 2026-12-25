@@ -305,3 +305,9 @@ BFG Magazine 6 p.19-21, `ahriman.js`, `audit/ahriman.mjs`. It borrows XR's Escal
 Built from the printed page. `executionHour.js` holds the result table, the orbit hold, silo waves and escort picks; the fleets are in `printedRosters.js`.
 Chaos arrives on turns one, three and five. Fifteen transports are held in low orbit until turn three and must leave by the left edge. The Planet Killer may not pass Belatis while it stands; D6 turns after it falls an asteroid field replaces it.
 All three subplots run. Not scripted: the Macharius and the Inviolable Retribution do not form one squadron during the rescue.
+
+## Review 32 · Pursuit at Resvar Six (80211), Fanatic Magazine 1 p.26-27
+
+`resvar.js` holds the force check, late rolls, witnesses, renown lines and survivors. Hydrass survivors are kept for the visit only, not saved.
+The attacker's Major Victory needs a capital ship that came within 30cm to have left before the last Demiurg dies, because the page ends the game there.
+Also fixed: the automatic fleet commander no longer takes a seat on a Demiurg ship, which the Tau list forbids. Automatic Tau fleets can now include Bastions, so the Sy'Lklell golden games were re-recorded.
