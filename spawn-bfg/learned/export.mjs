@@ -54,10 +54,11 @@ class Split {
 const splits = { train: new Split('train'), val: new Split('val'), test: new Split('test'), ...(HOLD.length || HOLDRULES.length ? { holdout: new Split('holdout') } : {}) }
 // Optional provenance is never read as a prediction input. game.u32 links a
 // split row to its global game index; 'side' is not the side about to play.
+const checkpoint=process.env.PILOT_RUN==='checkpoint'
 const freshSearch=process.env.PILOT_RUN==='freshSearch22'
 const audit210=process.env.PILOT_RUN==='sharp210'
-if(process.env.PILOT_RUN&&!freshSearch&&!audit210)throw Error('unknown pilot provenance mode')
-const pilots=audit210||freshSearch?openSync(out+'/pilots.ndjson','w'):null
+if(process.env.PILOT_RUN&&!checkpoint&&!freshSearch&&!audit210)throw Error('unknown pilot provenance mode')
+const pilots=checkpoint||audit210||freshSearch?openSync(out+'/pilots.ndjson','w'):null
 const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {} }
 const firstRecording=inventory()
 stats.duplicates=0
@@ -89,16 +90,17 @@ for (const file of savedFiles(src)) {
     if (F.SUBST_SCENS.has(rec.scen)) { stats.subst = (stats.subst || 0) + 1; continue }   // substitute-ship sheet: never trained on
     if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m)||freshSearch&&m==='search')) throw Error('invalid pilot or scenario '+rec.key)
     if(freshSearch&&(!rec.key.startsWith('freshEval22-')||rec.scen.startsWith('fan')||rec.minds[1-rec.side]!=='heur'||!['sharp','search'].includes(rec.minds[rec.side])))throw Error('unexpected fresh game '+rec.key)
-    const identity=audit210?pilotIdentity(rec):freshSearch?{key:rec.key,side:rec.side,teams:rec.minds,weights:rec.weights,lookahead:rec.lookahead}:null
+    if(checkpoint&&rec.scen.startsWith('fan')&&!F.TRAIN_FAN_SCENS.includes(rec.scen))throw Error('unreviewed mission '+rec.scen)
+    const identity=checkpoint?{key:rec.key,side:rec.side,teams:rec.minds,weights:rec.weights,scenario:rec.scen,rules:rec.rules,code:rec.code,ruleset:rec.ruleset}:audit210?pilotIdentity(rec):freshSearch?{key:rec.key,side:rec.side,teams:rec.minds,weights:rec.weights,lookahead:rec.lookahead}:null
     if (rec.snaps.length) stats.usable++
     const id = rec.key + '/' + rec.side, u = hash('split/' + rec.key) % 100
-    const sp = HOLD.includes(rec.scen) || heldRules(rec) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
+    const sp = HOLD.includes(rec.scen) || heldRules(rec) || (checkpoint && rec.key.startsWith('eval26-init/')) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
     let ks = rec.snaps.map((_, k) => k)
     if (PER_GAME > 0 && ks.length > PER_GAME) { const r = rng('pick/' + id); ks = ks.map(k => [r(), k]).sort((a, b) => a[0] - b[0]).slice(0, PER_GAME).map(x => x[1]).sort((a, b) => a - b) }
     if(identity){
       const after=ks.map(k=>rec.snaps[k].after)
       if(after.some(t=>t!==0&&t!==1))throw Error('invalid moving team '+rec.key)
-      writeSync(pilots,JSON.stringify({game:gi,...identity,positions:ks,after,...(rec!==source?{chapter:{selected:rec.selected,played:rec.scen,muster:rec.muster,caps:rec.caps}}:{})})+'\n')
+      writeSync(pilots,JSON.stringify({game:gi,...identity,...(checkpoint?{split:Object.keys(splits).find(k=>splits[k]===sp)}:{}),positions:ks,after,...(rec!==source?{chapter:{selected:rec.selected,played:rec.scen,muster:rec.muster,caps:rec.caps}}:{})})+'\n')
     }
     for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi); stats.positions++ }
     stats.games++; gi++; stats.codes[rec.code] = (stats.codes[rec.code] || 0) + 1; stats.scen[rec.scen] = (stats.scen[rec.scen] || 0) + 1

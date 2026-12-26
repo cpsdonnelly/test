@@ -16,6 +16,10 @@ export const fleetLimits={
  /* Magazine 13 p.29: 1,600 a side; the attacker must take the Venturer and Lysander at 255 together. */
  fan80101:{a:0,d:1500,atk:{rolled:true},def:{guests:['blackShip9','deathwatch14'],ban:['blackstone','pk102'],banned:'no Planet Killer or Activated Blackstone Fortress'}},
  fan90129:{a:1000,d:1000},
+ /* The Hulk's 610 points come out of the Orks' 1,000. */
+ fan70102:{a:1000,d:390,atk:{},def:{fac:['orks'],ban:['levi96'],banned:'the Hulk is already in the force',start:[['rok87'],['rok87'],['rok87'],['rok87']]}},
+ /* No points are printed: two cruisers and two squadrons of three Swords. The pirates roll their escorts. */
+ fan30101:{a:700,d:0,atk:{fac:['imperial'],cruisers:2,escorts:6,most:{bc:1},min:{sword:6},cmd:false,start:[['lunar'],['lunar'],['sword','sword','sword'],['sword','sword','sword']]},def:{rolled:'escorts',list:'greentide'}},
  /* The Eldar Haven, Warp Rift 16: the Haven Spire is free and comes on top. */
  fan70136:{a:1500,d:1000,def:{fac:['eldar']}},
  fan50103:{a:1500,d:1000,def:{fac:['eldar']}},

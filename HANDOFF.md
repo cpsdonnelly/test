@@ -1,4 +1,17 @@
-# Handoff for the next Claude (current state, 18 Dec 2026)
+# Handoff for the next Claude (current state, 26 Dec 2026)
+
+## Start here (26 Dec 2026, 09:40 UTC)
+This section is current. Dated notes further down are history, and this one wins where they differ.
+
+- **Missions:** Spawn main `6961fe08`, rules epoch 248. 150 finished, 28 held, 33 with substitute ships. Live is still `277c32c1` with 118. What each held mission needs is in the game's `audit/held-missions.md`; reviews are in `audit/claude-batch-review-3.md` (next is Review 56).
+- **Publishing:** the owner has asked for main to go live, but the last Claude session was started with a rule blocking `spawn publish` and could not lift it. `claude-config/settings.json` no longer has that rule. In a session without it, confirm with the owner, then publish.
+- **Building a mission:** read the printed page first. A pure rules module, then its settings in `sheetSetup.js`, limits in `fleetLimits.js`, goal in `sheetGoals.js`, release row and readings in `publicSheets.js`, a test in `audit/`, epoch and `ONLY` in `learned/rules-epoch.mjs`. Commit `2a51cd44` is the latest example. Play it in a browser from the player's seat: `spawn play` uses the last push, so push first.
+- **Learned evaluation (owner, 26 Dec):** train at about 100,000, 250,000 and 500,000 saved games instead of waiting for 2 million. Task 8 in `SAVI-TASKS.md`.
+- **Tuning runs:** Savi, the owner's laptop and Claude each run their own seed; join them with `tools/pack-saves.mjs` and `tools/combine-runs.mjs`. Claude's 200,000-game run lives in one container and stops with that session. It is copied to branch `run-claude-200k` of the private repo cpsdonnelly/battlefleet-backup.
+- **Owner's laptop (8 GB, 4 cores, Windows):** its run stopped at update 3 of 100 on a Siege of Fularis crash that was already fixed on 25 Dec (`e1482622`); it had an older download. Trainers now write `log.txt` in the results folder, and it goes into the packed file. The owner has the first run's files on Google Drive; ask for the link (the folder was private when last tried).
+- **After the missions:** check every non-Imperial ship model (the owner has checked the Imperial ones), Planet Killer first.
+- **Known problems:** The Battle of Callavell can go on forever between computer players. In Who Goes There? the computer Imperials lost all 12 test games. In The Haven the computer attackers lost all of theirs.
+- **Never:** put training data, or anything from `audit/records` and `audit/run2*`, in this public repo. Never do anything that can't be undone. Never add a rule that blocks something the owner may ask for.
 
 Older dated sections are in `handoff-archive.md`. Read them only when you need history.
 

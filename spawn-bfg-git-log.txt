@@ -1,3 +1,15 @@
+6961fe08 2026-12-26 Claude Hidden groups: ships in low orbit don't wake them, and a player can place them in their own asteroids
+2a51cd44 2026-12-26 Claude Who Goes There? and Fannon's Patrol: Orks hidden in asteroid fields, scans, rolled escorts and a deadly edge
+34283760 2026-12-26 savi Queued the quarter, half and full training comparisons behind a shared eligibility check
+ec5c2194 2026-12-26 savi edited SAVI TASKS and checkpoint26
+a48c67a4 2026-12-26 savi edited PROGRESS
+fc8930fb 2026-12-26 savi edited checkpoint26 and export
+3a76522d 2026-12-26 savi edited SAVI TASKS, checkpoint26 and curve26
+f5727eed 2026-12-26 savi edited PROGRESS
+53c51acf 2026-12-26 savi edited checkpoint26 and export
+817724b2 2026-12-26 savi Backed up the latest Sharp steps and checked them against the originals
+cd685fa5 2026-12-26 Claude Learned evaluation: train at 100k, 250k and 500k games instead of waiting for 2 million
+282c28a2 2026-12-26 platform edited architecture
 9df21a65 2026-12-26 Claude Note the arrival fix
 1c94688f 2026-12-26 Claude Mid-battle arrivals accept taps: placement no longer runs while the game is marked busy
 51b0d114 2026-12-26 Claude Forcing the Mobeel Narrows: solid asteroid fields, two forts, D20 reinforcements and the three-cruiser line
@@ -386,15 +398,3 @@ a9eb4e43 2026-12-23 savi Checked upgrades on both full starter catalogues and ev
 4e74c0d8 2026-12-23 savi Removed the duplicate muster message from the table and kept the roster totals
 9cfff4ba 2026-12-23 savi Recorded the refit and muster display rules, without changing costs or eligibility
 7fceab6e 2026-12-23 savi Recorded the duplicate muster message and the desktop Tyrant test
-fb540908 2026-12-23 savi Added a regression check for Imperial and Chaos starter refits, Tyrant points and fitted weapons
-1ebea6e8 2026-12-23 savi Keyboard access for chart systems, academy actions and typed course confirm or cancel
-e7e1fca5 2026-12-23 savi Tyrant refits use the fleet’s default faction in both layouts. Number keys open upgrades, brackets change tabs, and Space finishes
-2e2dfc82 2026-12-23 Claude Battle list: INFO no longer covers the side choice on a sideways phone
-947f99a0 2026-12-23 Claude Battle list: keep filters clear of Back and the title on a sideways phone
-697fbdf5 2026-12-23 savi Tracked the Tyrant refit crash alongside earlier open tasks
-e193d519 2026-12-23 Claude Menus: Back goes one step and keeps choices, one filters window, turn order on the battle screen
-ed6a72bb 2026-12-23 Claude Note the next held missions in order
-34254ad6 2026-12-23 savi Logged the live battlefield setup update and kept earlier tasks queued
-48d8ef74 2026-12-23 savi Recorded the solo setup check: all six rolls in Battle Log, none across the board
-b0173950 2026-12-23 savi edited game
-df35f34c 2026-12-23 savi edited setupSpeed23 and design

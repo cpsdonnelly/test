@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-30 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+28 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -17,11 +17,9 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 17
+## 3. Larger builds: a new system each · 15
 
 - **The Solar Collectors** (50046, Warp Rift 15). Solar collectors that charge over six turns, then get carried or towed away. Diasporex fleet needed.
-- **Who Goes There?** (70102, Warp Rift 14). Scanning on a 6, hidden Orks in random asteroid clusters, Orks wake at the smaller planet.
-- **Fannon's Patrol** (30101, Warp Rift 21). Two hidden Ork groups revealed by attacking, and a deadly asteroid edge.
 - **Eliarenath's Gift** (70116, Warp Rift 11). Moving contact markers, a trap that springs, and subplot points for the Gift.
 - **Hunter, Prey** (70106, Warp Storm (White Dwarf Presents), part 2, PDF page 31 (printed page 95), Scenario Eleven: Hunter, Prey). Raider counters revealed within 30 cm, voluntary reveals, points for defences reached.
 - **Raiders (new scenario, Magazine 1)** (50026, BFG Magazine 1). Hidden raider counters, guards and base orbit scoring. Shares its system with Hunter, Prey.

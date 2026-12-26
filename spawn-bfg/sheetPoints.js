@@ -2,7 +2,7 @@
 export const awards={
  5:{breakthrough:true},81:{garrison:true},82:{garrison:true},96:{captured:true},9:{raid:50},22:{command:true},30:{byValue:true},
  40:{cargoOnly:true},45:{loot:true},41:{defenceOnly:true},48:{escape:2},51:{prize:200},
- 65:{rout:true},69:{capture:true},89:{fled:4},73:{boardingPrize:true},85:{warship:2},105:{escape:2,damaged:10,armada:true},
+ 65:{rout:true},74:{leaveFree:true},69:{capture:true},89:{fled:4},73:{boardingPrize:true},85:{warship:2},105:{escape:2,damaged:10,armada:true},
  117:{denySalvage:true,cripple:2},121:{carrier:true},126:{guidus:true},
  /* fledLost: a defender who disengages is lost, one who leaves by its own exit is not. */
  162:{fledLost:true},

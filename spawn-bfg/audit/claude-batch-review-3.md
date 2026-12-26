@@ -469,3 +469,10 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - Ours, not printed: Chaos wins once no Imperial capital ship is left on the table. Without it, one disengaged cruiser leaves Chaos unable to win. AI capital ships don't withdraw here.
 - Readings are in `publicSheets.js`.
 - Found in the browser: ships arriving mid-battle could not be placed by a player, because taps are ignored while a turn is starting. `openingPlace` now takes them. The Fate of the Abhorrence and the commerce raid (40202) share it.
+
+## Review 55 · Who Goes There? and Fannon's Patrol, 26 December
+
+- Warp Rift 14 pp.29-30 and Warp Rift 21 p.24. Both hide Orks in asteroid fields, so they share `rockLairs.js` and `G.lairs`, a list of hidden groups on top of the existing beacons. `audit/rockLairs.mjs`.
+- Who Goes There?: one scan die a capital ship each Imperial turn; a ship's second 6 confirms its own cluster. Places are measured off the figure.
+- Fannon's Patrol: escorts are rolled at set-up (`rolled:'escorts'`), so the pirates draft nothing. `leaveFree` scores an escaped ship at nothing. `G.fatalTop` is the deadly edge.
+- Readings are in `publicSheets.js`.
