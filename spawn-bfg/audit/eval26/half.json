@@ -1,0 +1,139 @@
+{
+ "cfg": {
+  "F": 137,
+  "GLOB_N": 29,
+  "D": 64,
+  "H": 4,
+  "L": 2,
+  "E": 16,
+  "SCEN": 210
+ },
+ "backend": "tensorflow",
+ "epochs": [
+  {
+   "epoch": 0,
+   "trainLoss": 0.5622,
+   "val": {
+    "rmse": 0.2685,
+    "logloss": 0.4771,
+    "acc": 0.78
+   },
+   "secs": 788.7,
+   "saved": true,
+   "test": {
+    "rmse": 0.197,
+    "logloss": 0.4901,
+    "acc": 0.774
+   }
+  },
+  {
+   "epoch": 1,
+   "trainLoss": 0.4853,
+   "val": {
+    "rmse": 0.2589,
+    "logloss": 0.4849,
+    "acc": 0.778
+   },
+   "secs": 857.1
+  },
+  {
+   "epoch": 2,
+   "trainLoss": 0.4662,
+   "val": {
+    "rmse": 0.2518,
+    "logloss": 0.4552,
+    "acc": 0.794
+   },
+   "secs": 963.5,
+   "saved": true,
+   "test": {
+    "rmse": 0.1823,
+    "logloss": 0.4661,
+    "acc": 0.786
+   }
+  },
+  {
+   "epoch": 3,
+   "trainLoss": 0.4507,
+   "val": {
+    "rmse": 0.2493,
+    "logloss": 0.4659,
+    "acc": 0.794
+   },
+   "secs": 897.3
+  },
+  {
+   "epoch": 4,
+   "trainLoss": 0.4398,
+   "val": {
+    "rmse": 0.248,
+    "logloss": 0.4441,
+    "acc": 0.802
+   },
+   "secs": 873.7,
+   "saved": true,
+   "test": {
+    "rmse": 0.1773,
+    "logloss": 0.4598,
+    "acc": 0.792
+   }
+  },
+  {
+   "epoch": 5,
+   "trainLoss": 0.4283,
+   "val": {
+    "rmse": 0.2509,
+    "logloss": 0.4623,
+    "acc": 0.796
+   },
+   "secs": 886
+  },
+  {
+   "epoch": 6,
+   "trainLoss": 0.419,
+   "val": {
+    "rmse": 0.2457,
+    "logloss": 0.4525,
+    "acc": 0.803
+   },
+   "secs": 1058.7
+  },
+  {
+   "epoch": 7,
+   "trainLoss": 0.4084,
+   "val": {
+    "rmse": 0.2493,
+    "logloss": 0.4724,
+    "acc": 0.794
+   },
+   "secs": 915.7
+  },
+  {
+   "epoch": 8,
+   "trainLoss": 0.4009,
+   "val": {
+    "rmse": 0.247,
+    "logloss": 0.4531,
+    "acc": 0.803
+   },
+   "secs": 783.2
+  },
+  {
+   "epoch": 9,
+   "trainLoss": 0.3913,
+   "val": {
+    "rmse": 0.2489,
+    "logloss": 0.4841,
+    "acc": 0.791
+   },
+   "secs": 810.6
+  }
+ ],
+ "part": 0.5,
+ "positions": 143828,
+ "test": {
+  "rmse": 0.1773,
+  "logloss": 0.4598,
+  "acc": 0.792
+ }
+}

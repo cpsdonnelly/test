@@ -482,3 +482,11 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - Minefields: XR p.67 wants one edge within 15cm of a feature. Ours lay just beyond the well, 30cm out at a large planet. `minefields.js` keeps the 15cm; a player places each field round the planet, in the well or out (owner, 2 and 17 Dec). The computer's go towards the attacker. `audit/minefields.mjs`.
 - A lone charging Blackstone Fortress: its player now chooses where on its base edge the template sits (`mdsAim`). The computer keeps dead ahead.
 - Left alone: missions that print their own minefields, and ring sieges.
+
+## Review 57 · The 100k learned evaluation, and its match test, 26 December
+
+- Savi's curve is sound: validation picks the pass, the test split is by fixture, and the full network beats all four references on both errors. The last doubling still cut test log loss by .026, so 250K is worth collecting.
+- Missing: the network's score on held-back families 40 and 80 (linear falls to 63%), and the network file itself.
+- `match` mode in `sharpbench.mjs`, `learned/leaf.mjs`, `tools/net-match.sh`, `audit/netMatch.mjs`. The live position was compared with the saved one at 69 positions: no difference.
+- The network costs its side about a fifth more time at 6,2, so the hand side gets 7,2.
+- Sharp 7c8e14e7: +1.47 points, standard error 1.34. Not shown to be stronger; agree with no adoption.

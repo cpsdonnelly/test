@@ -1,0 +1,91 @@
+{
+ "positions": {
+  "train": 288213,
+  "val": 16052,
+  "test": 15722,
+  "holdout": 78770
+ },
+ "const": {
+  "val": {
+   "rmse": 0.3463,
+   "logloss": 0.8474,
+   "acc": 0.491
+  },
+  "test": {
+   "rmse": 0.2891,
+   "logloss": 0.8596,
+   "acc": 0.487
+  },
+  "holdout": {
+   "rmse": 0.327,
+   "logloss": 0.7925,
+   "acc": 0.502
+  }
+ },
+ "scen": {
+  "train": {
+   "rmse": 0.2966,
+   "logloss": 0.6487,
+   "acc": 0.646
+  },
+  "val": {
+   "rmse": 0.3203,
+   "logloss": 0.6373,
+   "acc": 0.634
+  },
+  "test": {
+   "rmse": 0.2499,
+   "logloss": 0.6518,
+   "acc": 0.648
+  },
+  "holdout": {
+   "rmse": 0.327,
+   "logloss": 1.0983,
+   "acc": 0.502
+  }
+ },
+ "vp": {
+  "train": {
+   "rmse": 0.2496,
+   "logloss": 0.7426,
+   "acc": 0.67
+  },
+  "val": {
+   "rmse": 0.2727,
+   "logloss": 0.7333,
+   "acc": 0.668
+  },
+  "test": {
+   "rmse": 0.2181,
+   "logloss": 0.7372,
+   "acc": 0.673
+  },
+  "holdout": {
+   "rmse": 0.2347,
+   "logloss": 0.7382,
+   "acc": 0.634
+  }
+ },
+ "linear": {
+  "train": {
+   "rmse": 0.221,
+   "logloss": 0.4997,
+   "acc": 0.776
+  },
+  "val": {
+   "rmse": 0.2526,
+   "logloss": 0.4845,
+   "acc": 0.774
+  },
+  "test": {
+   "rmse": 0.1834,
+   "logloss": 0.5007,
+   "acc": 0.775
+  },
+  "holdout": {
+   "rmse": 0.277,
+   "logloss": 0.8155,
+   "acc": 0.633
+  }
+ }
+}
