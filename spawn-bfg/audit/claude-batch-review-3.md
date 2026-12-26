@@ -412,3 +412,13 @@ A large squadron in a line is wider than the space beside the comet, or than wha
 Owner's ruling: four damage points left. Readings: 180 x 120cm; Eldar strip on the right, Imperials anywhere else short of the pull; own edges left and right; medium planet, 8cm; the wreck falls from anywhere unless towed; the six Hellebores are two squadrons of three; a points match keeps the dearest ships, up to 45% of the fleet, on the table and brings the rest on turn five.
 
 12 AI games: the Eldar won 11, usually by turn five. About 1,570 points face about 640 until the relief arrives, as printed.
+
+## Review 47 · The Shattered Gate (90165), Warp Rift 47 p.28
+
+`shatteredGate.js` holds the zones, the holding test, the score and the places around the rim. The gate is a fixed unit flagged `webGate` with a `webwayGate` model; `layGate`, `gateTurn` and `gateFalls` in `game.js` place it, bring the held unit through on turn three and resolve the explosion. An Eldar fleet always takes the defender's role. With no Eldar the gate changes sides at each player's turn, so whoever is acting can shoot it.
+
+Readings: distances from the gate's centre and a 12cm base, from the diagram; holofields on a 4+ with no Eldar present; Eldar means Craftworld and Corsair fleets; D6 hits land without a roll to hit; the gate cannot be boarded; one planet at most; first turn rolled.
+
+About 28 AI games on the final rules, four pairings: every one ran to its end. Eldar held or lost the gate about equally; without Eldar somebody held it in about a third.
+
+**Whose turn it is.** `turnStart` runs while `G.actor` still holds the previous player, so its tests for "the defender's turn" were half a turn off. The gate, the Abhorrence's relief, guns, tow question and fall, and the comet's scan now run in `facTurn(team)`, which is given the right side. Put any new "at the start of your turn" rule there. Rules epoch 244, those three missions only.

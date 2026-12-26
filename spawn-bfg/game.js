@@ -69,6 +69,7 @@ import {collapses,inStrip,tideScore,warpShots,warpSpace,warpStrip} from './warpS
 import {arrivalsFor,deathwatch,defendZone,entryZones,holdLine,hullsFor,inquisitionHulls,spent} from './holdLine.js'
 import {abhor,abhorScore,abhorZone,adrift,onStation,ownSide,reliefEdges,towRate,towers} from './abhorrence.js'
 import {booty,bootyScore,bootyShip,bootyZone} from './booty.js'
+import {gateOf,gateScore,gateZone,holdsGate,mayWait,phenomenaKinds,rimSpots,webGate} from './shatteredGate.js'
 import {hulkLoot,lootScore,raceZones,raidZone,shareAreas,watchAreas} from './hulkLoot.js'
 import {cargoScore,counterStrike,holdFight,renegadeLine,orbitZones,threeOf} from './counterStrike.js'
 import {ambushBands,convoyBox,fieldFits,hulkTow,storedArms,towDirection,towLine,towedHulk,wakes} from './hulkTow.js'
@@ -1360,6 +1361,7 @@ function zonesOf(team, u, std) {
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
  if(siegeSide(team))return [siegeZone()]
  if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
+ if(missionPlan().shatteredGate)return gateZone(G.webGate,team,ATK(),HW,HD)
  if(missionPlan().booty)return bootyZone(team,G.bandFlip)
  if(missionPlan().abhor)return G.reliefNow&&u?.reserve?reliefEdges(HW,HD):abhorZone(team,ATK(),HW,HD)
  if(missionPlan().hulkLoot==='race')return raceZones(team)
@@ -3080,6 +3082,7 @@ function cargoApproach(m,x,z){
 /* Raiders need the command centre standing until they have boarded it. Craft and torpedoes hit whatever they touch
    on the way, so those (`room`) also leave its neighbours alone. */
 function keepHub(team,t,room=0){
+ if(t.webGate)return sparesGate(team,t)
  const hub=G.comet&&team===ATK()&&G.relayPost
  return !!hub&&alive(hub)&&hub.boardedBy!==team&&(t===hub||Math.hypot(t.x-hub.x,t.z-hub.z)<room)
 }
@@ -4866,7 +4869,7 @@ rtgcarrier:[0.2366361, 0.3343748, 0.8],rtgalleon:[0.2455574, 0.326594, 0.8],rtbr
 mtyrantNova244:[0.3606755, 0.5429153, 1.2833362],mtyrant:[0.3606755, 0.5429153, 1.1542132],mdictatorNova244:[0.3606755, 0.5429153, 1.2833362],mdictator:[0.3606755, 0.5429153, 1.1542132],mgothicNova244:[0.3606755, 0.5429153, 1.2833362],mgothic:[0.3606755, 0.5429153, 1.1542132],pk102:[0.3657906, 0.8057596, 1.4],styx:[0.2482549, 0.4, 0.96],executorFish280:[0.3093799, 0.451069, 1.03],executor:[0.2990672, 0.4360333, 1.03],nephilimFish280:[0.3093799, 0.451069, 1.03],nephilim:[0.2990672, 0.4360333, 1.03],retaliatorFish280:[0.3093799, 0.451069, 1.03],retaliator:[0.2990672, 0.4360333, 1.03],repulsive:[0.1979926, 0.4245669, 0.92],relictor:[0.2876501, 0.5025355, 1.13],desolator:[0.2851045, 0.4980883, 1.12],desecrator:[0.3004652, 0.4931031, 1.13],despoilerFish249:[0.3535929, 0.622511, 1.35],despoiler:[0.3535929, 0.622511, 1.35],dock504:[0.57, 0.4199969, 0.57],station504:[0.57, 0.5276504, 0.5677494],picketTrap:[0.48,0.05856,0.221],tauescort:[0.48,0.05424,0.221],messenger4:[0.278,0.088109,0.396682],orca4:[0.278,0.091907,0.401809],borKan257:[0.75,0.204475,1.467689],lytanExplorer:[0.75,0.209182,1.463349],protectorMine2530:[0.86,0.100333,0.368034],taucustodian:[1.32,.3146,.83292],explorer4:[0.75,0.204475,1.463349],hero4:[0.49,0.17,1.1485],avenger396Fish280:[0.40576, 0.5880661, 1.16132],avenger396:[0.40576, 0.5880661, 1.16132],dominator:[0.36068, 0.5429153, 1.28334],tyrantNova244:[0.36068, 0.5429153, 1.28334],tyrant:[0.36068, 0.5429153, 1.15421],dictator:[0.36068, 0.5429153, 1.15421],gothic:[0.36068, 0.5429153, 1.15421],lunarNova244:[0.36068, 0.5429153, 1.28334],lunar:[0.36068, 0.5429153, 1.15421],mars:[0.36068, 0.5429153, 1.2833],overlord:[0.36068, 0.5429153, 1.1542],arm396:[0.36068, 0.5429153, 1.1542],arm396Nova244:[0.36068, 0.5429153, 1.2833],dominion:[0.36068, 0.5429153, 1.1542],
 cardinal:[0.36068, 0.5429554, 1.166],veil5:[.56,.4,.93],archisNoca:[.64,.5,1.16],tradePinnace:[.23,.19,.44],tradeBrigantine:[.25,.2,.48],tradeCargo:[.26,.2,.48],relentless:[.64,.51,1.16],hellfire:[.64,.51,1.16],forgeTender:[.44,.34,.79],tarask:[.24,.2,.48],etherPrize:[.68,.44,1.25],proteus506:[1,.76,1.56],fire503:[0.0847637, 0.178296, 0.47],decoy502:[.24,.2,.48],escort501:[0.1210821, 0.2421642, 0.59],clip500:[0.0901741, 0.199005, 0.5],armed500:[0.0865672, 0.1910448, 0.48],bulk500:[0.1939366, 0.3160448, 0.77],strong499:[0.5256291, 0.6351416, 1.1],bast499:[0.4516517, 0.3433117, 0.94],cit499:[0.2515119, 0.3432441, 0.78],nest494:[.57,.5,.57],dormant490:[1.0, 0.6698565, 1.0],city496:[0.83, 0.451618, 0.83],security489:[0.46, 0.470249, 0.46],kroot2530:[0.4253255, 0.4253255, 0.68],caravan497:[.74,.52,.74],rig495:[.44,.27,.44],dhow488:[0.3357718, 0.2519111, 0.45],tube446:[0.1797773, 0.214122, 0.44],biel4:[.59,.36,1.05],wild4:[.66,.42,1.18],flame4:[.56,.34,1.04],citadel304:[0.92, 0.4476585, 0.92],cloister304:[1.1,1.05,1.1],haven292:[.78,.71,.78],
 ulthwe4:[.54,.36,1.05],eldanesh4:[.28,.18,.51],exorcist396:[0.40576, 0.5880661, 1.16132],exorcist396Fish280:[0.40576, 0.5880661, 1.16132],vengeance396:[0.40576, 0.5880661, 1.16132],vengeance396Fish280:[0.40576, 0.5880661, 1.16132],siluria:[0.27051, 0.2819467, 0.7271523],defiant:[0.27051, 0.2819467, 0.7271523],endurance:[0.27051, 0.2819467, 0.7271523],mercury:[0.36068,0.5429153,1.252],mercuryFish257:[0.36068,0.5429153,1.126],dauntless:[0.27051, 0.2819467, 0.8121363],dauntfish235:[0.27051, 0.2819467, 0.7271523],falchion:[.17,.1,.44],nhavoc:[.17,.1,.44],viper:[.17,.1,.44],astra354:[0.50112,0.8758745,1.918603],emperor:[0.50112,0.8758745,1.918603],oberon:[0.50112,0.8758745,1.918603],retribution:[0.50112,0.8758745,1.731315],apocalypse:[0.50112,0.8758745,1.92501],rok87:[.51,.45,.51],trader62:[0.49,0.131147,0.773335],trader62Ion2530:[0.523425,0.131147,0.773335],defender62:[0.417,0.124189,0.603283],moon5:[.42,.38,1.14],dying5:[.42,.38,1.14],iron5:[.42,.38,1.14],rose5:[.42,.38,1.14],warden5:[0.395,0.045096,0.221595],duct5:[.18,.18,.36],victis353:[0.50112,0.8758745,1.731315],victory:[0.50112,0.8758745,1.92501],hammer74:[.55,.48,1.12],gorbag:[.68,.6,1.42],zzons:[.18,.18,.38], tomb1160:[1,.26,.38],pylon:[.31,.31,.31], charybdis: [.5, .3, 1.12], scylla: [.32, .2, .82], prowler: [.32, .2, .82], carnivore: [.32, .2, .82], guardian: [.32, .2, .82], kraken: [.2, .12, .46], vdrone: [.18, .1, .44], edrone: [.18, .1, .44], voidstalker:[0.4493357, 0.6535905, 1.12], supernova:[0.3007713, 0.4104657, 0.92], eclipse:[0.3775524, 0.4205169, 0.82], shadow:[0.3847918, 0.4577313, 0.82], aurora:[0.2859394, 0.3416456, 0.66], solaris:[0.3210854, 0.3455236, 0.66], hellebore:[0.1797773, 0.214122, 0.44], aconite:[0.1874677, 0.2324376, 0.44], nightshade:[0.220889, 0.3120893, 0.4], hemlock:[0.187438, 0.188273, 0.4],
-  blackship: [.46, .26, 1.12],                   custodian:[1.32,0.3146,0.83292], protector:[0.86,0.100333,0.366387], emissary:[0.74,0.152933,0.51874], castellan:[0.48,0.05424,0.221],      reaper:[.48,.18,.94],           kroolboy: [.46, .26, 1.1],           transport:[0.0649254, 0.1365672, 0.36], silo: [.15, .1, .15], msilo: [.15, .1, .15], supplyDepot:[.41,.32,.41], relicVault:[.31,.33,.31], surfaceGun:[.3,.17,.3], abase: [.18, .08, .18], otorp:[0.3, 0.1941244, 0.2605284], wplat:[0.3, 0.1704252, 0.2663779], lplat:[0.3, 0.2329643, 0.2670237], sysesc:[0.0817397, 0.1674766, 0.42], dmon: [.2, .12, .44], endeavour:[0.27051, 0.2819467, 0.7271523], dauntless:[0.27051, 0.2819467, 0.8121363], sword: [.17, .1, .44], firestorm: [.17, .1, .44],  blackstone:[0.62, 0.4188258, 0.62],   cobra: [.17, .1, .44],   };
+  blackship: [.46, .26, 1.12],                   custodian:[1.32,0.3146,0.83292], protector:[0.86,0.100333,0.366387], emissary:[0.74,0.152933,0.51874], castellan:[0.48,0.05424,0.221],      reaper:[.48,.18,.94],           kroolboy: [.46, .26, 1.1],           transport:[0.0649254, 0.1365672, 0.36], silo: [.15, .1, .15], msilo: [.15, .1, .15], supplyDepot:[.41,.32,.41],webwayGate:[1.16,1.16,.24], relicVault:[.31,.33,.31], surfaceGun:[.3,.17,.3], abase: [.18, .08, .18], otorp:[0.3, 0.1941244, 0.2605284], wplat:[0.3, 0.1704252, 0.2663779], lplat:[0.3, 0.2329643, 0.2670237], sysesc:[0.0817397, 0.1674766, 0.42], dmon: [.2, .12, .44], endeavour:[0.27051, 0.2819467, 0.7271523], dauntless:[0.27051, 0.2819467, 0.8121363], sword: [.17, .1, .44], firestorm: [.17, .1, .44],  blackstone:[0.62, 0.4188258, 0.62],   cobra: [.17, .1, .44],   };
 const flightDirections=["front","left","right","rear"];
 for(const key of Object.keys(markerTypes))SIZES[key]=markerSize
 for(const [key,h] of Object.entries(colonyHulls))SIZES[key]=colonySize(h)
@@ -5763,6 +5766,10 @@ function relayLock(){
 }
 async function facTurn(team) {
  if(G.beacons&&!FORK)await beaconTurn(team)
+ /* turnStart still holds the previous player in G.actor: rules for "the start of your turn" belong here. */
+ if(G.webGate)await gateTurn(team)
+ if(G.abhor&&!FORK&&G.pulled!==G.turn+':'+team){G.pulled=G.turn+':'+team;await abhorTurn(team);if(over())return}
+ if(G.comet&&!FORK){cometDrift();if(team===DEF())cometWatch()}
  const plan=missionPlan()
  if(evacuation()&&team===DEF()&&!FORK)await wakeMerchant()
  if(missionPlan().hulkTow&&team===DEF()&&!FORK)await wakeHulk()
@@ -5810,7 +5817,7 @@ function scream62(s){if(!G?.scream62)return 0;let n=0;for(const q of G.ships)if(
 function surviving463(s){const sq=mates(s);return s.escort?clamp(sq.reduce((n,m)=>n+(m.cls==='kraken'?2:1),0),6,10):clamp(6+sq.length,7,10)}
 /* An orbital command centre steadies every small defence within 30 cm. */
 const relayed=s=>!!G?.relayPost&&s.fixed&&!s.low&&s.team===G.relayPost.team&&alive(G.relayPost)&&distCm(s,G.relayPost)<=30
-const ldNow = (s) => s.fortress ? 18 : relayed(s) ? 8 : (Number(!!s.bonded) + Number(!!s.unit?.chastened) + Number(!!G?.ringHub&&!!(s.fixed||s.system||s.ringGuard)&&ringCommand(s)) + (s.demi499?Math.max(5,s.ldFix-s.maxHp+s.hp):s.vanguard4&&!s.cmd?.career?surviving463(s):s.commandLost79&&(s.cmd||s.elite333?.visitor1137||s.elite333?.strategic)&&Number.isFinite(s.crew80)?s.crew80:s.ld) + Number(s.cls==="memperor472"||s.cls==="moberon472"||s.cls==="astra354"||s.cls==="emperor"||s.cls==="oberon") - Number(!!s.unit?.mixed80&&!s.unit.ships.some(q=>!q.dead&&q.cls.startsWith("gk"))) - Number(!!s.freight683&&!s.printed1046&&!!missionPlan().evacuation) - aura66(s) - scream62(s) - earlyPenalty(missionPlan(),G.turn,s.team===DEF()) - (G.turn<=G.surprise1384&&s.team===DEF()?2:0) - (shaken715(s)?2:0) - (s.loss843||0) - (s.nightLoss||0) - (s.crit?.ldLoss||0) - (s.crit?.circuit||0) - Number(!!s.slow1353&&G.turn===1) - s.bridge * 3 - (s.demi499||(s.rh||s.spd)&&!inWarp()?0:G?.rad ?? 0) - (G?.alertT && G.turn <= G.alertT && s.team === DEF() ? 1 : 0));
+const ldNow = (s) => s.fortress ? 18 : relayed(s) ? 8 : (Number(!!s.bonded) + Number(!!s.unit?.chastened) + Number(!!G?.ringHub&&!!(s.fixed||s.system||s.ringGuard)&&ringCommand(s)) + (s.demi499?Math.max(5,s.ldFix-s.maxHp+s.hp):s.vanguard4&&!s.cmd?.career?surviving463(s):s.commandLost79&&(s.cmd||s.elite333?.visitor1137||s.elite333?.strategic)&&Number.isFinite(s.crew80)?s.crew80:s.ld) + Number(s.cls==="memperor472"||s.cls==="moberon472"||s.cls==="astra354"||s.cls==="emperor"||s.cls==="oberon") - Number(!!s.unit?.mixed80&&!s.unit.ships.some(q=>!q.dead&&q.cls.startsWith("gk"))) - Number(!!s.freight683&&!s.printed1046&&!!missionPlan().evacuation) - Number(gateScar(s)) - aura66(s) - scream62(s) - earlyPenalty(missionPlan(),G.turn,s.team===DEF()) - (G.turn<=G.surprise1384&&s.team===DEF()?2:0) - (shaken715(s)?2:0) - (s.loss843||0) - (s.nightLoss||0) - (s.crit?.ldLoss||0) - (s.crit?.circuit||0) - Number(!!s.slow1353&&G.turn===1) - s.bridge * 3 - (s.demi499||(s.rh||s.spd)&&!inWarp()?0:G?.rad ?? 0) - (G?.alertT && G.turn <= G.alertT && s.team === DEF() ? 1 : 0));
 // a squadron uses the best leadership among its ships (core s.8); escorts share one roll anyway
 // Tyranid synapse: a ship within a synapse creature's range uses that creature's Ld (APPROX of synaptic control)
 /* Ar'Cianr: a hive ship holding still in high orbit controls the whole low orbit table. */
@@ -7258,6 +7265,68 @@ async function wakeLaunchers(team){
  }
 }
 /* A fixed fortress whose loss decides the battle. */
+const eldarFleet=team=>LISTS[G.fleets[team]?.list]?.fac==='eldar'
+const gateScar=s=>!!G?.webGate?.scar&&!s.low&&Math.hypot(s.x,s.z)<=webGate.blast+1e-6
+/* AI: with no Eldar about, holding the gate pays more than breaking it, unless the enemy has it at the end. */
+function sparesGate(team,gate){
+ const g=G.webGate;if(g.keeper!=null)return g.keeper===team
+ return G.turn<maxTurns()-1||!holdsGate(G.ships,1-team,alive)||holdsGate(G.ships,team,alive)
+}
+async function layGate(){
+ const u=ringUnit('wplat','Webway Gate'),s=u.ships[0],d=DEF(),keeper=eldarFleet(d)?d:null,v=keeper==null?d6():6
+ Object.assign(s,{title:'Webway Gate',skin79:'webwayGate',webGate:true,escort:false,inert:true,unbraced:true,hp:webGate.hits,maxHp:webGate.hits,shields:0,armor:webGate.armour,armorFront:webGate.armour,armorRear:webGate.armour,turrets:webGate.turrets,weapons:[],pts:0,base:webGate.base,holo:v>=webGate.field})
+ u.pts=0;u.escort=false;placeUnit(u,{spots:[{s,x:0,z:0}],yaw:0,div:0})
+ G.effects=clearedEffects()
+ const count=d6()+2;let laid=0
+ for(let i=0;i<count*12&&laid<count;i++){
+  const kind=phenomenaKinds[Math.floor(Math.random()*phenomenaKinds.length)]
+  if(kind==='planet'&&terr().some(isPlanet))continue
+  const P=makePiece(kind,['small','medium','large'][Math.floor(Math.random()*3)]),R=extent(P)
+  for(let k=0;k<80;k++){
+   const x=(Math.random()*2-1)*HW,z=(Math.random()*2-1)*HD
+   if(Math.hypot(x,z)>=R+webGate.clear&&pieceOK(P,x,z)){addPiece(P,x,z,true);laid++;break}
+  }
+ }
+ const [a,b]=await rollOff('Choice of table edge'),win=a>b?0:1
+ const top=isAI(win)?win===1:await ask({title:'Table edge · '+a+' to '+b,body:'Which long edge is yours?',yes:'TOP',no:'BOTTOM'})
+ G.webGate={keeper,by:null,scar:false,top:top?win:1-win}
+ if(keeper==null){say('Webway Gate · '+v+' vs '+webGate.field+'+',s.holo?'Its holofields still work':'Its holofields are dead');await sleep(1)}
+ else await holdGateReserve(keeper)
+}
+async function holdGateReserve(team){
+ const own=G.units.filter(u=>u.team===team&&!u.ships[0].webGate&&!u.placed),fit=mayWait(own,kindOf);if(!fit.length)return
+ let u=null
+ if(isAI(team))u=own.length>3&&d6()>3?fit.reduce((p,q)=>q.pts<p.pts?q:p):null
+ else{const i=await menu385('Hold a unit back for the Webway Gate, turn three?',['Nobody',...fit.map(q=>q.name+' · '+q.pts+' pts')]);u=i?fit[i-1]:null}
+ if(u)u.reserve=u.webWait=true
+}
+/* With no Eldar present the gate is nobody's: it stands against whichever side is acting, so either can shoot it. */
+async function gateTurn(team){
+ const g=G.webGate,s=gateOf(G.ships);if(!s||s.dead)return
+ if(g.keeper==null){s.team=s.unit.team=1-team;return}
+ if(FORK||G.turn<webGate.arrive||team!==g.keeper)return
+ const u=G.units.find(q=>q.webWait&&q.reserve);if(!u)return
+ const foes=G.ships.filter(q=>q.team!==g.keeper&&alive(q)&&onTable(q)),near=foes.sort((p,q)=>Math.hypot(p.x,p.z)-Math.hypot(q.x,q.z))[0]
+ const side=isAI(g.keeper)?near?Math.atan2(near.z,near.x):0:[0,Math.PI/2,Math.PI,-Math.PI/2][(await menu385(u.name+' · which side of the gate?',['Right','Bottom','Left','Top']))??0]
+ const free=(q,x,z)=>!G.ships.some(t=>t.unit!==u&&!t.webGate&&onTable(t)&&!t.low&&Math.hypot(t.x-x,t.z-z)<t.base+q.base+.01)&&!terr().some(t=>(isRocks(t)||t.kind==='rift'||isPlanet(t))&&inT(t,x,z,q.base))
+ const spots=rimSpots(u.ships,side,free);if(!spots){say(u.name,'No room at the gate this turn');return}
+ u.reserve=u.webWait=false;placeUnit(u,{spots,yaw:spots[0].yaw,div:0});for(const q of spots)q.s.yaw=q.yaw
+ play('warp',.7);burst(0,0,[.6,.2,240],.7,14);say(u.name+' comes through the Webway Gate','It may act normally this turn');await sleep(1)
+}
+/* D6 lance hits on every ship within 15cm, then a rift and -1 Leadership where the gate stood. */
+async function gateFalls(t,by){
+ if(t.dead)return
+ const g=G.webGate,who=by&&by!==t?(by.from||by).team:t.brokenBy
+ t.dead=t.gone=true;t.hp=0;t.order=t.hulk=null;g.by=who===0||who===1?who:1-t.team;g.scar=true
+ if(t.thing){destroyFx(t.thing);t.thing=null}if(t.tag)t.tag.text=''
+ play('boom',1,.7);burst(t.x,t.z,[.7,.25,280],1.4,26);say('The Webway Gate shatters','D6 lance hits on every ship within 15 cm');await sleep(.8)
+ for(const q of G.ships)if(q!==t&&alive(q)&&onTable(q)&&!q.low&&Math.hypot(q.x-t.x,q.z-t.z)<=webGate.blast+1e-6){
+  const n=d6();await braceChance(q,t,n,null,n+' lance hits')
+  const was=crippled(q),res=await receive76(q,n,{shields:true,from:t})
+  float(q,n+' HITS','#ff9a4a');await afterDamage(q,t,res,was);if(G.phase==='over')return
+ }
+ addPiece(makePiece('rift'),t.x,t.z);say('A warp rift opens','Leadership -1 within 15 cm for the rest of the battle')
+}
 function raiseBastion({cls,x,z}){
  const u=ringUnit(cls,CLASSES[cls].title),s=u.ships[0];s.bastion=true
  placeUnit(u,{spots:[{s,x,z}],yaw:Math.PI,div:0})
@@ -7376,6 +7445,7 @@ async function beaconSetup(){
  if(plan.counterStrike)return layCounterStrike()
  if(plan.hulkLoot==='watch')return postHulkGuard()
  if(plan.booty)return pickBand()
+ if(plan.shatteredGate)return layGate()
  if(plan.wayStation)return raiseWayStation()
  if(plan.treasure)return layTreasure(plan)
  if(plan.battlegroups)return holdBattlegroups()
@@ -7508,6 +7578,8 @@ async function beaconTurn(team){
 }
 function beaconReveal(team){for(const c of G.beacons||[])if(!c.done&&c.team!==team&&['hidden','gift'].includes(c.mode)&&(c.lit||G.ships.some(s=>s.team===team&&alive(s)&&Math.hypot(s.x-c.x,s.z-c.z)<=3)))openBeacon(c)}
 async function beginSheetTable(plan,defence){
+ /* The Eldar must be the gate's protectors, whichever seat they were built in. */
+ if(plan.shatteredGate&&eldarFleet(ATK())&&!eldarFleet(DEF()))G.atk=1-G.atk
  if(SC()?.fan?.goal?.result==='drill'){
  const s=G.ships.find(q=>q.team===0&&kindOf(q.cls)==='cr')
  if(!s){G.phase='build';G.busy=false;say('Cruiser required','Include one cruiser in your fleet');return}
@@ -8495,13 +8567,13 @@ async function abhorBlast(by){
  s.dead=true;if(!G.ships.includes(s)&&s.thing){destroyFx(s.thing);s.thing=null}
 }
 /* Each player's turn: relief, her guns once both sides have gone, then the planet's pull on all within 45cm. A wreck nobody holds falls from anywhere. */
-async function abhorTurn(){
+async function abhorTurn(team){
  const w=G.abhor
- if(G.turn===abhor.relief&&G.actor===DEF())await abhorRelief()
- if(adrift(w)&&G.actor===G.first&&G.turn>abhor.wakes){await abhorGuns();if(over())return}
- if(G.turn===1&&G.actor===G.first)return
+ if(G.turn===abhor.relief&&team===DEF())await abhorRelief()
+ if(adrift(w)&&team===G.first&&G.turn>abhor.wakes){await abhorGuns();if(over())return}
+ if(G.turn===1&&team===G.first)return
  const crew=towers(G.ships),line=abhor.pull-HD,keep=towRate(crew)>0
- if(keep&&crew[0].team===G.actor&&!isAI(G.actor)&&!G.auto&&!globalThis.bfgBench&&!await ask({title:'Abhorrence in tow',body:crew.map(q=>q.name).join(', ')+' · '+towRate(crew)*100+'% speed',yes:'KEEP TOWING',no:'CAST OFF'}))for(const q of crew)q.tow40=0
+ if(keep&&crew[0].team===team&&!isAI(team)&&!G.auto&&!globalThis.bfgBench&&!await ask({title:'Abhorrence in tow',body:crew.map(q=>q.name).join(', ')+' · '+towRate(crew)*100+'% speed',yes:'KEEP TOWING',no:'CAST OFF'}))for(const q of crew)q.tow40=0
  const held=towRate(towers(G.ships))>0
  for(const s of G.ships)if(alive(s)&&onTable(s)&&!s.fixed&&s.z<=line&&!(held&&s.tow40)){s.z-=abhor.fall;if(s.z-s.base<-HD){await abhorBurn(s,false);if(over())return}}
  if(adrift(w)&&(!held||w.z<=line)){
@@ -8707,7 +8779,7 @@ async function deployPhase() {
     }
     else if(G.hidden733?.some(c=>c.team===G.dep.turn&&!c.tag)){G.dep.pick=null;await place733(G.dep.turn)}
 
-    G.dep.turn = plan.resvar?(waiting().some(traderUnit)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.targets?(waiting().some(u=>u.team===DEF()&&!u.marked)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.lateField||plan.wolfHunt||plan.hulkTow?(waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.pincer?(waiting().some(u=>u.jaw==='B')?ATK():waiting().some(u=>u.team===DEF())?DEF():ATK()):(plan.initiative==='rating')?(waiting().some(q=>q.team===first)?first:1-first):G.strike75?(waiting().some(q=>q.team===ATK())?ATK():DEF()):SC().defFirst ? (G.units.some((u) => u.team === DEF() && !u.placed && !u.reserve) ? DEF() : ATK()) : 1 - G.dep.turn;
+    G.dep.turn = plan.resvar?(waiting().some(traderUnit)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.targets?(waiting().some(u=>u.team===DEF()&&!u.marked)?DEF():waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.lateField||G.webGate?.keeper===DEF()||plan.wolfHunt||plan.hulkTow?(waiting().some(u=>u.team===ATK())?ATK():DEF()):plan.pincer?(waiting().some(u=>u.jaw==='B')?ATK():waiting().some(u=>u.team===DEF())?DEF():ATK()):(plan.initiative==='rating')?(waiting().some(q=>q.team===first)?first:1-first):G.strike75?(waiting().some(q=>q.team===ATK())?ATK():DEF()):SC().defFirst ? (G.units.some((u) => u.team === DEF() && !u.placed && !u.reserve) ? DEF() : ATK()) : 1 - G.dep.turn;
     if(plan.hulkTow&&G.dep.turn===DEF()&&!towedHulk(G.ships).towRolled)await rollTowEnd()
   }
   if(plan.targets)await steadyNerves()
@@ -10012,8 +10084,6 @@ async function turnStart(roll=d6) {if(missionPlan().mission==='mines'&&G.actor==
   const result=heldIntact(G.ships,DEF(),G.turn,alive,onTable,hurt)
   if(result!=null){G.mouse904=result;for(const q of G.ships)if(q.team===DEF())q.mouse904=result}
  }
-if(G.abhor&&!FORK&&G.pulled!==G.turn+':'+G.actor){G.pulled=G.turn+':'+G.actor;await abhorTurn();if(over())return}
-if(G.comet&&!FORK){cometDrift();if(G.actor===DEF())cometWatch()}
 if(missionPlan().landingCraft)ready921(roll);if(isChase())drift874();if(isStoneStorm())await stormTurn844();if(isGravityWell())await gravity775(roll);if(orbit744())start744();if(missionPlan().fleet==='comet'&&G.mara731&&alive(G.mara731)&&alive(G.contact731)&&distCm(G.mara731,G.contact731)<=10){reveal731();link731()}if(!!missionPlan().huntWing&&G.ships.some(s=>s.shock715===G.turn-1&&alive(s)))say('Ry’zon recovered','Leadership restored · special orders available');
  if(missionPlan().fleet==='light'&&G.turn===2&&G.relief702?.reserve&&!FORK)await rescue702()
  if(missionPlan().commerce&&!FORK)await commerceWave(G,ATK(),{ask,isAI,alive,place:async(u,edges,attack)=>{
@@ -10335,7 +10405,7 @@ async function ramHit(s, t,crash1162=false) {if(!crash1162)s.reveal8=true;task38
 // critical by the table; 0 hits from boarding makes a drifting hulk; a draw locks the two ships together
 const BOARD_CRIT = { 1: [5, 5], 2: [5, 4], 3: [6, 3], 4: [6, 2] };
 const blocked785 = s => s.treasure||s.warpHidden||G.pack&&s.boardedToken===turnKey()||s.sat778||s.token||(s.cls==='dhow488'||s.cls==='rig495'||s.cls==='caravan497')||s.cls==='hemlock'||s.forge138|| s.phase137|| s.standby136||s.cool102||s.ghost53||s.shortGrip5===G.turn||s.lockWith||s.aaLock||s.board;
-const boardable785=(s,t)=>!(G.comet&&t.team===ATK()&&hiddenByComet(G,ATK()))&&!(t.silent984&&!t.seen984)&&!t.lab779&&!t.sat778&&(!t.f304||hulk96(s))&&t.team!==s.team&&alive(t)&&!!t.low===!!s.low&&!t.lockWith&&(!t.aaLock||G.ships.some(q=>q.board===t));
+const boardable785=(s,t)=>!t.webGate&&!(G.comet&&t.team===ATK()&&hiddenByComet(G,ATK()))&&!(t.silent984&&!t.seen984)&&!t.lab779&&!t.sat778&&(!t.f304||hulk96(s))&&t.team!==s.team&&alive(t)&&!!t.low===!!s.low&&!t.lockWith&&(!t.aaLock||G.ships.some(q=>q.board===t));
 const canBoard=s=>blocked785(s)?[]:G.ships.filter(t=>boardable785(s,t)&&touching(s,t));
 // Adeptus Mechanicus (02_adeptus-mechanicus.md): an attacker hit-and-running a Mechanicus ship may re-roll; the second stands
 // XR04:29. Suppression is positional, not removal of the purchased fitting.
@@ -11386,7 +11456,7 @@ async function dock306(team){for(const b of G.ships.filter(s=>s.team===team&&s.f
  if(stay){used.add(i);s.berth306=b}else{s.berth306=null;s.cycles306=0}
  }}}
 
-async function catastrophe(t, by, again) {if(t.sat778&&!t.dead){if(t.sleep778){t.hp=t.maxHp;return}t.by778??=(by?.from||by)?.team??-1;if(t.by778===0||t.by778===1){float(t,'+200 VP','#ffdb7e');say(t.name+' destroyed',winName(t.by778)+' · +200 VP')}burst(t.x,t.z,[.84,.18,52],.94,30);play('warp',.8,.58)}if(t.bismark776&&!t.dead&&t.killer776==null)t.killer776=(by?.from||by)?.team??-1;if(t.f304)return wreck306(t);
+async function catastrophe(t, by, again) {if(t.webGate)return gateFalls(t,by);if(t.sat778&&!t.dead){if(t.sleep778){t.hp=t.maxHp;return}t.by778??=(by?.from||by)?.team??-1;if(t.by778===0||t.by778===1){float(t,'+200 VP','#ffdb7e');say(t.name+' destroyed',winName(t.by778)+' · +200 VP')}burst(t.x,t.z,[.84,.18,52],.94,30);play('warp',.8,.58)}if(t.bismark776&&!t.dead&&t.killer776==null)t.killer776=(by?.from||by)?.team??-1;if(t.f304)return wreck306(t);
   if((t.cls==='rok87'||t.cls==='kroot2530'||t.cls==='stry509')||t.cls==='caravan497'){if(t.dead)return;t.dead=t.gone=true;t.hp=0;t.hulk=null;if(t.thing){destroyFx(t.thing);t.thing=null}if(t.tag)t.tag.text='';if(!t.sat778){if(t.team)G.kills++;else G.losses++}for(let i=0;i<4;i++){const a=i*Math.PI/2;G.blasts.push(blastAt(t.x+BM*.72*Math.cos(a),t.z+BM*.72*Math.sin(a)))}say(t.name+' breaks apart','Four blast markers');burst(t.x,t.z,[.8,.14,60],.75,12);play('boom',.7);return}
 
   if(t.wornStation){if(!t.dead){t.dead=true;t.hp=0;t.order=null;lose79(t,by);orphanPatrol(t,false);float(t,'OUT OF ACTION','#ff9a4a');say(t.name+' is out of action','Too solid to destroy · the dock still works')}return}
@@ -11727,7 +11797,7 @@ async function bleed(src){
 function creditLoss(t,by,dmg,weapon){if(t.pirate779&&dmg&&!t.hp&&t.by779==null)t.by779=(by?.from||by)?.team;
  if(by?.team!==2&&!G.auto&&!globalThis.bfgBench&&dmg&&!t.dead&&t.team===1&&!t.fixed){const p=G.pending?.get(t);if(p){if(p.loss>=t.hp&&p.loss-dmg<t.hp){p.finisher=by?.team===0?weapon:-1;p.source=by}}else if(t.hp===0&&!t.counted){t.counted=true;if(by?.team===0&&!G.underStrength&&!G.practice385&&!G.edit385&&!G.custom823&&!G.scen?.startsWith("fan"))sink(weapon)}}
 }
-async function afterDamage(t, by, res, wasCrippled,weapon=-1) {if(G.contacts38||SC()?.fan?.goal?.report==='orbit')hurtDraft(G,by?.from||by,t,res.dmg,ATK());
+async function afterDamage(t, by, res, wasCrippled,weapon=-1) {if(t.webGate&&res.dmg&&by&&by!==t)t.brokenBy=(by.from||by).team;if(G.contacts38||SC()?.fan?.goal?.report==='orbit')hurtDraft(G,by?.from||by,t,res.dmg,ATK());
  if(G.quest4===9&&cargo4(t)&&!t.team&&res.dmg&&!t.dead&&t.colonyBy==null&&((G.pending?.get(t)?.loss||0)>=t.hp||!t.hp))t.colonyBy=(by?.from||by)?.team;
  if((t.pirate779||t.sat778)&&!t.dead&&res.dmg&&!res.settled766){const hp=t.hp-(G.pending?.get(t)?.loss||0);if(hp<=0&&hp+res.dmg>0)t.by778=(by?.from||by)?.team??-1}
  if(t.bismark776&&!t.dead&&res.dmg&&!res.settled766){const hp=t.hp-(G.pending?.get(t)?.loss||0);if(hp<=0&&hp+res.dmg>0)t.killer776=(by?.from||by)?.team??-1}
@@ -13156,7 +13226,7 @@ function aiGoal(w) {
  const hold=w.from?.boatCarrier&&w.sq.includes('A')&&nearestHold(w);if(hold)return {ship:hold}
  const hive=raid1187(w);if(hive)return {ship:hive}
   const here=q=>!!q.low===!!w.low, dist=q=>Math.hypot(q.x-w.x,q.z-w.z);
-  const foes = G.ships.filter(q=>!(q.silent984&&!q.seen984)&&!(G.comet&&(protected703(w,q)||keepHub(w.team,q,1.5)))&&!q.phase137&&q.team!==w.team && alive(q) && here(q));
+  const foes = G.ships.filter(q=>!(q.silent984&&!q.seen984)&&!(G.comet&&protected703(w,q)||(G.comet||G.webGate)&&keepHub(w.team,q,1.5))&&!q.phase137&&q.team!==w.team && alive(q) && here(q));
   if(w.sq.includes("T")){const ship=G.ships.filter(q=>here(q)&&q.team!==w.team&&alive(q)).sort((a,b)=>dist(a)-dist(b))[0];return ship?{ship}:null;}
   if (!strikes(w) || hasF(w)&&doctrine(w.team,!!w.low)==="def") {
     const threat=[...G.waves.filter(q=>!q.cap && strikes(q)),...G.salvos.filter(q=>q.str>0)].filter(q=>here(q)&&q.team!==w.team).sort((a,b)=>dist(a)-dist(b))[0];
@@ -14453,7 +14523,7 @@ function objectiveAI(){
   current:()=>G,width:()=>HW,depth:()=>HD,mission:missionPlan,
   plan:()=>fan678[G.scen]?.fan.tactics??scenarioRules(G).tactics,
   // ships a scenario turns on that no aim names: what the attacker must destroy, and who must get through
-  target:q=>!!(scenarioRules(G).target?.(q)||q.garrison&&q.team===DEF()&&!(G.comet&&q===G.relayPost)),runs:mustPass
+  target:q=>!!(scenarioRules(G).target?.(q)||q.webGate&&G.webGate?.keeper===q.team||q.garrison&&q.team===DEF()&&!(G.comet&&q===G.relayPost)),runs:mustPass
  },{
   speedM,maxTurns,alive,crippled,terr,isPlanet,in744,shipPts,mindOf,ATK,DEF,
   isPrizeTarget,isSearchTarget,blocked785,boardable785,theft785,cargoValue784,stack784,
@@ -15650,6 +15720,7 @@ function vp(team,baseOnly=false) {if(holding()&&team===ATK())return 0;if(patrol1
   if(scenarioRules(G).points)v+=scenarioRules(G).points(G,team);
   if(missionPlan().counterStrike)v+=cargoScore(G.ships,team,ATK())
   if(G.booty)v+=bootyScore(G.ships,team)
+  if(G.webGate&&!baseOnly)v+=gateScore(G.webGate,G.ships,team,alive)
   v+=abhorScore(G.abhor,team)
   if(G.perimeter33?.race)v+=lootScore(G.ships,G.perimeter33,team)
   if(inWarp()&&G.turn>maxTurns())v+=tideScore(G.ships,team,shipPts,s=>alive(s)&&!s.disengaged&&!s.lost&&!hurt(s))
@@ -15748,7 +15819,7 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
       sheetResult(sheet,G,atk,diff,freight,{alive,crippled,transfer:end731,prizes:boardingReport,vp:[mine,theirs]})
     if(!surrender&&w!==undefined)G.result=w===null?'STALEMATE':G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY'
     if(!surrender&&sheet.goal?.tauDefeat&&w===null&&!globalThis.bfgBench)G.result='TAU DEFEAT'
-    G.resultSub=sheetSummary(sheet,G,atk,w,mine,theirs,freight,{crippled,
+    G.resultSub=sheetSummary(sheet,G,atk,w,mine,theirs,freight,{crippled,name:winName,
       alive,raid:raidReport1359,verdict:verdict971,protectors:verdict720,prizes:boardingReport,
       shuttleLoss:failure756,hostages:convoy1229,
       special(){

@@ -2,6 +2,7 @@ import {mawStrip} from './mawBlockade.js'
 import {suspects} from './wolfHunt.js'
 import {running} from './resvar.js'
 import {postOf} from './wayStation.js'
+import {gateOf,webGate} from './shatteredGate.js'
 import {besideComet,stayHidden} from './cometCover.js'
 import {havenPull} from './lachlon.js'
 import {treasureAim} from './treasure.js'
@@ -60,6 +61,7 @@ export const sheetTactics={
  '40206':{aim:'cargoDefence'},
  '90401':{aim:'grapple'},
  '80511':{aim:'comet'},
+ '90165':{aim:'webGate'},
  '80521':{aim:'palace'},
  '60202':{aim:'planetAssault'},
  '60203':{aim:'solar'},
@@ -286,6 +288,8 @@ export function makeObjectiveAI(board,api){
   // a ship too close and pointing past it cannot turn onto it next turn
   const ahead=gap<=reach+.02?1:-(Math.sin(yaw)*(hub.x-x)+Math.cos(yaw)*(hub.z-z))/gap
   return winValue()*(1.2*proximity(s,x,z,hub.x,hub.z,reach)+(gap<=reach+.02?.6:.4*ahead))}
+ /* Capital ships close on the gate as the last turn nears; escorts only have to stand beside an enemy there. */
+ aims.webGate=(s,x,z)=>{const t=gateOf(board.current().ships);return !t||t.dead||s.fixed||s.low?0:webGate.kept*progress()*(s.escort?.3:1.6)*proximity(s,x,z,t.x,t.z,webGate.hold-.1)}
  aims.pursuit=(s,x,z)=>s.team===ATK()?30*x-Math.abs(z)*3:0
  aims.flagEscape=(s,x)=>s.flag871?-20*x:0
  aims.spy=(s,x,z)=>s!==board.current().arina868?0:s.spy868?100*Math.max(Math.abs(x)/9,Math.abs(z)/6):150*proximity(s,x,z,6,0,2)
