@@ -429,3 +429,8 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - XR core s.39 allows one planet. `worldTaken()` tells the random roll, the AI's placement and the player's menu when a mission will place its own. Planetary Assault, Exterminatus, Iyanden and Fall of Ar'Cianr used to roll extras. Apotheosis, Hunter Prey and Wrecks O'Plenty print two and keep them. `audit/oneWorld.mjs`.
 - Saved games hold the terrain at each position, stored only when it changes. It was read once, at the end, so a comet or a broken gate's rift looked as if it had always been there. Feature version 14.
 - Rules epoch 245 retires only games with a ship in low orbit or a random second planet.
+
+## Review 49 · Audit, 26 December
+
+- The Fate of the Abhorrence was never released: a leftover second row in `publicSheets.js` overrode "solo". Removed. `audit/public22.mjs` now checks for repeated, missing and hidden rows and runs with the full check. It no longer writes the list: its `--write` rebuilt it from old records and would have withdrawn later releases.
+- The Kraken in Nua'ta's mine mission (held, substitute ships) arrived before the other side's turn. They now arrive at the start of their own.

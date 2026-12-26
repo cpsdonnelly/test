@@ -1,3 +1,5 @@
+> Old report, 22 December. The current list is `publicSheets.js`; `node audit/public22.mjs` checks it.
+
 # Public mission check · 22 December 2026
 Both-seat completion does not constitute release approval. Open source review means the exception list still needs reconciliation. All rows require approval.
 

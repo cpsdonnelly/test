@@ -5765,6 +5765,7 @@ function relayLock(){
  say(s.name+' · Lock On '+(a+b)+' vs Ld '+ldNow(s),ok?'Aimed by the command centre':'Check failed')
 }
 async function facTurn(team) {
+ if(missionPlan().mission==='mines'&&team===DEF()&&!FORK)await entry1388()
  if(G.beacons&&!FORK)await beaconTurn(team)
  /* turnStart still holds the previous player in G.actor: rules for "the start of your turn" belong here. */
  if(G.webGate)await gateTurn(team)
@@ -10080,7 +10081,7 @@ function capture923(t,from,n,roll=d6,combat=null){
  t.prize923=true;t.off=true;t.disengaged=false;t.escaped=false;if(t.thing)destroyFx(t.thing);t.thing=null;if(t.tag)put(t.tag,'text','');say(t.name+' captured','Imperial prize · '+shipPts(t)+' VP');moment93('Captured intact · '+t.name,6,2);return true
 }
 function ready921(roll=d6){for(const s of G.ships){if(s.team!==DEF()||!alive(s)||s.ready921||s.roll921===G.turn)continue;s.roll921=G.turn;const v=roll()+roll();s.ready921=v<=s.ld;s.standby136=!s.ready921;float(s,s.ready921?'READY':'STANDBY',s.ready921?'#88ffae':'#ffbd70');say(s.name+' · '+v+' vs Ld '+s.ld,s.ready921?'Ready to escape':'On standby · retry next round')}}
-async function turnStart(roll=d6) {if(missionPlan().mission==='mines'&&G.actor===DEF())await entry1388();
+async function turnStart(roll=d6) {
  if(G.turn===1&&SC()?.fan?.incomplete680)for(const q of G.ships)if(q.pdd1380&&q.cls==='protector'&&!q.ry1380&&/ry.zon/i.test(q.name)){const loaded=q.weapons.filter(w=>w.torp||w.bays).map(w=>w.loaded);fit1380(q,SC().fan.n,q.team===ATK(),true);for(const w of q.weapons)if(w.bays||w.torp)w.loaded=loaded.shift()??true;q.ry1380=true;q.unit.pts=q.unit.ships.reduce((a,b)=>a+shipPts(b),0)}
  if(missionPlan().override==='diasporex'&&G.mouse904==null){
   const result=heldIntact(G.ships,DEF(),G.turn,alive,onTable,hurt)

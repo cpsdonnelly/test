@@ -1,10 +1,10 @@
 {
- "taskNumberedFunctions": 784,
- "taskNumberedStateFields": 248,
+ "taskNumberedFunctions": 782,
+ "taskNumberedStateFields": 244,
  "taskNumberedShipFields": 286,
  "scenarioNameChecks": 25,
- "scenarioListChecks": 15,
- "fanSheetNumberChecks": 8,
+ "scenarioListChecks": 13,
+ "fanSheetNumberChecks": 6,
  "inlineMarkerOffsets": 0,
  "inlineSurvivalOdds": 0,
  "linesOver2000Chars": 7
