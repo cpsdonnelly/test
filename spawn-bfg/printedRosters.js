@@ -7,6 +7,28 @@ const attalidLord={title:'Chaos Lord of Tzeentch',ld:8,rerolls:1,pts:0}
 const lead=(title,ld,rerolls,first)=>({title,ld,rerolls,pts:0,first})
 const knights={boardingBonus:1,scornsSlaanesh:true}
 export const printedRosters={
+ /* Warp Rift 5 p.27-29 (PDF p.28-30). Only the leaders' Leadership and the White Consuls' 9 are printed. The last three rows of each side arrive on a D20. */
+ mobeel:{
+  atk:{list:'gothic',rows:[
+   ['Dominator 1',null,null,['dominator'],[],lead('Admiral Farragutus',9,2,true)],
+   ['Dominator 2',null,null,['dominator']],
+   ['Gothic 1',null,null,['gothic']],
+   ['Gothic 2',null,null,['gothic']],
+   ['Dauntless 1',null,null,['dauntless']],
+   ['Dauntless 2',null,null,['dauntless']],
+   ['Dauntless 3',null,null,['dauntless']],
+   ['Dauntless 4',null,null,['dauntless']],
+   ['Swords',null,null,['sword','sword','sword','sword']],
+   ['Cobras',null,null,['cobra','cobra','cobra','cobra','cobra','cobra']],
+   ['White Consuls',9,null,['firestorm','firestorm','firestorm','firestorm']],
+   ['Escort Carriers',null,null,['escort501','escort501']],
+   ['Defence Monitors',null,null,['dmon','dmon','dmon','dmon']]]},
+  def:{list:'incursion',rows:[
+   ['Desolator',null,null,['desolator'],['tzeentch','csm265','term268'],lead('Slaughter Admiral Buchanicus',8,1,true)],
+   ['Infidels',null,null,['infidel','infidel','infidel','infidel']],
+   ['Infidel Reinforcements',null,null,['infidel','infidel','infidel','infidel']],
+   ['Iconoclasts',null,null,['iconoclast','iconoclast','iconoclast','iconoclast','iconoclast','iconoclast']],
+   ['Styx',null,null,['styx']]]}},
  /* Fanatic Online 34 p.2: only Undeniable, Crown of Steel and Shrouded have a printed Leadership. */
  abhorrence:{
   atk:{list:'corsair',rows:[

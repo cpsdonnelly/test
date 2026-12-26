@@ -7,8 +7,10 @@ import {withdrawalLimit,warpEntries} from './rules.js'
    starts (TURN_STEPS), world for terrain the page prints (WORLD_STEPS), setOut for what is
    laid out before deployment (SET_OUT_STEPS). manifest names one cargo choice (MANIFESTS),
    zones one deployment area (DEPLOY_ZONES), dress the fleet's named fittings (DRESS_STEPS).
-   Fleet and deployment keys name one action at each timing window. nextPlacement
-   names who places next, never the first placement. extraVP and finalReport
+   firstPlacement uses the deployment dice, placementOverride can supersede the result.
+   placementStep runs before picking the unit, placementHint at the human prompt.
+   nextPlacement names who places next, never the first placement. initiative names
+   a mission roll for turn one. extraVP and finalReport
    are independent: e.g. wrecks award points but use ordinary sheet verdicts.
    planetPlaced means the mission brings its own planet, so none is rolled. */
 const solFleet={driftingEscorts:true,settlement:'sol',standard:true,custom:true,choice:'sol',fleet:'sol',opening:'sol',names:['SOLBLADE','TYRANIDS']}
@@ -51,11 +53,11 @@ export const setupByCode={
   page:{map:['p 90 60 Planet'],deploy:'d',turns:0,rule680:'Raiders first, from any edge · take transports by raid or boarding · one point for each transport you control at the end'}},
  '40206':{zones:'pincer',setOut:['splitPincer'],nextPlacement:'pincer',phenomena:'scatter',manifest:'merchant',pincer:{least:.25,most:.5}},
  '60501':{setOut:['doomHulk'],phenomena:'scatter',planetPlaced:true,garrison:{orbit:['wplat','wplat','otorp','otorp','cmdCenter'],launchers:true},hulk:'chulk96',orbitRace:'hulk'},
- '80101':{zones:'line',extraVP:'lineLosses',fleetSeats:'inquisition',turnStart:['bloodBond'],holdLine:true,phenomena:'scatter',zone:5,skipField:true,page:{map:['b 90 0 60 120 Defence'],turns:0,rule680:'Attackers arrive by dice every turn · the defender needs 2,000 points more than the worth of the ships it loses or withdraws'}},
+ '80101':{placementStep:'line',zones:'line',extraVP:'lineLosses',fleetSeats:'inquisition',turnStart:['bloodBond'],holdLine:true,phenomena:'scatter',zone:5,skipField:true,page:{map:['b 90 0 60 120 Defence'],turns:0,rule680:'Attackers arrive by dice every turn · the defender needs 2,000 points more than the worth of the ships it loses or withdraws'}},
  '90129':{afterPlacement:'removeBeacons',extraVP:'tide',warpSpace:true,phenomena:'scatter',zone:5,skipField:true,page:{map:['a 15 0 150 15 Fleet A','b 15 105 150 15 Fleet B'],first:null,turns:8,rule680:'Shots past 30 cm need a 4+ to get through · no attack craft or teleport attacks · most victory points after eight turns wins'}},
  '80126':{world:['layNebula'],fleetSeats:'venturer',nebulaRun:true,phenomena:'scatter',zone:5,skipField:true,page:{map:['b 0 0 60 60 1–2','b 60 0 60 60 3–4','b 120 0 60 60 5–6','a 0 105 180 15 Runners'],deploy:'d',first:null,turns:6,rule680:'Take the Venturer off the far long edge before anyone boards or raids her · six turns'}},
- '60101':{zones:'alurmenCorners',setOut:['manAlurmen'],world:['layAlurmen'],fleetSeats:'alurmen',alurmen:true,phenomena:'scatter',planetPlaced:true,zone:1,skipField:true,names:['CHAOS','RIVALS'],page:{map:['a 0 0 46 46 Corner','b 134 0 46 46 Corner','p 90 20 Planet','o 90 90 Alurmen'],first:null,turns:0,rule680:'Silence the Eldar stations in low orbit, then land troops · eight assault points ahead at the end of an End Phase wins'}},
- '80211':{zones:'traders',setOut:['layResvar'],nextPlacement:'traders',turnStart:['resvar'],turnEnd:['witnesses'],phenomena:'scatter',innerFlip:true,resvar:true,page:{map:['a 0 0 15 120 Attacker','b 165 0 15 120 Tau'],first:'a',turns:0,rule680:'Attacker first · the Demiurg run for the Tau edge · ends when they are gone'}},
+ '60101':{placementStep:'alurmen',zones:'alurmenCorners',setOut:['manAlurmen'],world:['layAlurmen'],fleetSeats:'alurmen',alurmen:true,phenomena:'scatter',planetPlaced:true,zone:1,skipField:true,names:['CHAOS','RIVALS'],page:{map:['a 0 0 46 46 Corner','b 134 0 46 46 Corner','p 90 20 Planet','o 90 90 Alurmen'],first:null,turns:0,rule680:'Silence the Eldar stations in low orbit, then land troops · eight assault points ahead at the end of an End Phase wins'}},
+ '80211':{placementOverride:'defender',zones:'traders',setOut:['layResvar'],nextPlacement:'traders',turnStart:['resvar'],turnEnd:['witnesses'],phenomena:'scatter',innerFlip:true,resvar:true,page:{map:['a 0 0 15 120 Attacker','b 165 0 15 120 Tau'],first:'a',turns:0,rule680:'Attacker first · the Demiurg run for the Tau edge · ends when they are gone'}},
  '90406':{phenomena:'scatter',keepFor:'hydrass',zone:4,sparse:true,auguries:true},
  '20201':{...outerBattle,clearFlagship:true},
  '10266':{setOut:['holdTiles'],},
@@ -74,7 +76,7 @@ export const setupByCode={
   {attack:false,rows:[6,11],turn:2,x:-9,z:-6,label:'Cruiser Group Baruch'},
   {attack:true,rows:[0,2],turn:3,x:9,z:-.8,label:'Warmaster Bale'},
   {attack:false,rows:[0,6],turn:4,x:9,z:6,label:'Battle Group Sankara'}]},
- '60201':{setOut:['layArcianr','tauRelief'],world:['worldArcianr'],turnStart:['overrun'],standard:true,fleet:'printed',printed:'arcianr',arcianr:true,zone:3,phenomena:'random',planetPlaced:true,names:['TAU','TYRANIDS'],
+ '60201':{initiative:'shadowsun',setOut:['layArcianr','tauRelief'],world:['worldArcianr'],turnStart:['overrun'],standard:true,fleet:'printed',printed:'arcianr',arcianr:true,zone:3,phenomena:'random',planetPlaced:true,names:['TAU','TYRANIDS'],
   page:{table:[180,120],map:['p 20 60 Ar’Cianr','a 150 0 30 120 Tau fleet and convoy'],turns:0,first:null,rule680:'Two of three: lose no Tau capital ship · land 10 assault points · let no Tyranid capital of Forces 1 and 2 escape'}},
  '40126':{setOut:['layExecution'],turnStart:['belatis'],standard:true,fleet:'printed',printed:'executionHour',executionHour:true,noWithdrawal:false,names:['CHAOS','IMPERIAL'],arrivals:[
   {attack:true,rows:[0,1],turn:1,x:9,z:0,label:'Charybdis',edge:3},
@@ -88,7 +90,7 @@ export const setupByCode={
  '10526':{wideFlanks:true,formation:true,terrain:'regular'},
  '10261':{setOut:['holdBattlegroups'],nextPlacement:'firstFleet',battlegroups:true,initiative:'rating',phenomena:'scatter',page:{map:[],rule680:'One battlegroup each in opposite triangular corners · two more roll to arrive, faster ships sooner · eight turns'}},
  '80102':{page:{rule680:'One cruiser · six turns · finish undamaged on the table with at least one asteroid destroyed'}},
- '80106':{page:{rule680:'Attacker moves first and may re-roll tests in the asteroid belt · defenders who cross the far short edge score half their value'}},
+ '80106':{firstPlacement:'chart',page:{rule680:'Attacker moves first and may re-roll tests in the asteroid belt · defenders who cross the far short edge score half their value'}},
  '50036':{phenomena:'scatter',outerRoll:true,clearCentre:3,orbitZone:{x:0,z:0,planet:.5,band:2.5},page:{name:'Defensive Ring (Refuelling Station)',map:['a 0 0 180 20 Any','a 0 100 180 20 one','a 0 0 20 120 edge','a 160 0 20 120','c 90 60 30 Defence','p 90 60 Station'],deploy:'d',first:'a',turns:8,
   rule680:'Refuelling station destroyed 300 VP, crippled 150, otherwise defender +150 · escorts and one cruiser per 750 points guard it · attackers enter from any one edge, six craft per 750 points in flight'}},
  '90153':{setOut:['nameTargets'],afterPlacement:'steadyNerves',nextPlacement:'targets',turnStart:['reloaded'],phenomena:'scatter',outerRoll:true,names:['ASSASSINS','TARGETS'],page:{map:['b 0 0 180 15 Targets','a 0 105 180 15 Assassins'],deploy:'d',first:'a',turns:0,
@@ -98,6 +100,7 @@ export const setupByCode={
  '80121':{setOut:['layPort'],turnStart:['castOffs'],portMaw:true,phenomena:'scatter',outerRoll:true,clearCentre:4.2,names:['RAIDERS','PORT MAW'],page:{map:['a 0 0 180 10 Any','a 0 110 180 10 one','a 0 0 10 120 edge','a 170 0 10 120','o 90 60 Port_Maw'],deploy:'a',first:'a',turns:12,
   rule680:'The defender has four times the points, but every ship starts docked: no shields, half strength, always closing · a 6 frees one each turn · normal victory points'}},
  '40116':{zones:'norduun',standard:true,fleet:'printed',printed:'norduun',norduun:true,skipField:true,heat:'none',zone:5,phenomena:'scatter',names:['IMPERIAL','CHAOS'],page:{table:[180,120],map:['a 120 75 60 45 Imperial','b 0 75 30 45 Force_A','b 120 0 60 15 Force_B','b 30 0 30 15 Convoy'],turns:0,first:null,rule680:'The Imperials need 230 points and their Grand Cruiser alive · the convoy runs for the right edge'}},
+ '90177':{zones:'mobeel',setOut:['layMobeel'],turnStart:['twentySided'],standard:true,fleet:'printed',printed:'mobeel',skipField:true,phenomena:'none',names:['IMPERIAL','CHAOS'],page:{table:[180,120],map:['a 0 105 180 15 Imperial','c 155 16 17 Chaos','c 56 54 3 Fort_Gaines','c 121 61 3 Fort_Morgan','c 89 31 2 Platform'],turns:0,first:null,rule680:'Force the gap between the two forts · Chaos must destroy all four Imperial cruisers · reinforcements on a D20 from turn 3'}},
  '70136':{setOut:['layFields'],turnEnd:['searchFields'],keepFor:'haven',nextSheet:'50103',standard:true,skipField:true,phenomena:'none',names:['SEARCHERS','ELDAR'],page:{table:[180,120],map:['a 0 0 15 120 Searchers','b 165 0 15 120 Eldar','v 60 0 120 -','v 120 0 120 -','l 0 60 180 -'],turns:10,first:null,rule680:'Search all six asteroid fields to find the Haven · end your turn with a ship or craft in a field and no Eldar ship or craft there'}},
  '50103':{zones:'haven',setOut:['layHaven'],afterInitiative:'standingPatrols',follows:'70136',anyFacing:true,standard:true,skipField:true,phenomena:'none',names:['SEARCHERS','ELDAR'],page:{table:[180,120],map:['c 90 60 45 -','c 90 60 30 -','p 90 60 Haven'],turns:10,first:null,rule680:'Cross the asteroid ring and destroy the Haven Spire, or make it disengage'}},
  '90165':{zones:'webGate',setOut:['layGate'],extraVP:'gate',turnStart:['webwayGate'],shatteredGate:true,skipField:true,standard:true,phenomena:'none',page:{table:[180,120],map:['a 0 0 180 30 A','b 0 90 180 30 B','c 90 60 15 Gate'],turns:6,rule680:'Six turns · destroy the Webway Gate for 200 VP or hold it for 300 · Eldar protect it and may bring one unit through on turn three'}},
@@ -107,10 +110,10 @@ export const setupByCode={
  '90001':{zones:'hulkRace',extraVP:'technology',hulkLoot:'race',standard:true,phenomena:'scatter',clearCentre:2.2,page:{table:[180,120],map:['p 90 60 Hulk','a 0 100 180 10 Any','b 0 10 180 10 Any'],turns:0,rule680:'Search or tow the drifting hulk · 50 points per piece of tech brought home · D6 × 75 for towing it off the table'}},
  '90006':{zones:'hulkWatch',setOut:['postHulkGuard'],hulkLoot:'watch',standard:true,phenomena:'scatter',clearCentre:3.2,page:{table:[180,120],map:['p 80 60 Hulk','a 0 0 20 120 Raiders','b 147 0 33 15 1','b 147 105 33 15 2','b 160 20 20 80 3'],turns:0,rule680:'Raiders loot or tow the hulk and must leave by a table edge · 1 per crippled, 2 per destroyed · tech 1, tow 4 · hulk still holding tech 2 to the defender'}},
  '40021':{zones:'gasRaid',setOut:['layCounterStrike'],world:['giantWorld'],extraVP:'cargo',counterStrike:true,standard:true,skipField:true,phenomena:'scatter',planetPlaced:true,names:['IMPERIAL','RENEGADES'],page:{table:[180,120],map:['p 90 60 World','a 0 0 8 120 Imperial','b 57 0 5 120 Line','o 90 15 Cargo'],first:'a',deploy:'d',turns:0,rule680:'Capture the four cargo ships with assault boats · 50 points each to whoever owns one at the end · Renegades leave by the far short edge'}},
- '40121':{zones:'towAmbush',setOut:['layHulkTow'],nextPlacement:'attackers',turnStart:['wakeHulk'],hulkTow:true,skipField:true,phenomena:'none',page:{table:[180,120],first:'d',deploy:'a',turns:0,map:['a 0 0 180 45 Ambush','a 0 75 180 45 Ambush','b 0 27 20 66 Convoy_1-3','b 160 27 20 66 Convoy_4-6'],rule680:'Get the hulk off the far short edge · more than 15 damage ruins it · its guns wake by dice from turn two'}},
+ '40121':{placementStep:'towEnd',zones:'towAmbush',setOut:['layHulkTow'],nextPlacement:'attackers',turnStart:['wakeHulk'],hulkTow:true,skipField:true,phenomena:'none',page:{table:[180,120],first:'d',deploy:'a',turns:0,map:['a 0 0 180 45 Ambush','a 0 75 180 45 Ambush','b 0 27 20 66 Convoy_1-3','b 160 27 20 66 Convoy_4-6'],rule680:'Get the hulk off the far short edge · more than 15 damage ruins it · its guns wake by dice from turn two'}},
  '30116':{zones:'maw',setOut:['layMaw'],world:['worldMaw'],maw:true,standard:true,skipField:true,heat:'left',zone:3,phenomena:'scatter',planetPlaced:true,names:['CHAOS','DEFENDERS'],page:{table:[225,120],map:['a 210 0 15 120 Attackers'],turns:6,first:'a',rule680:'Chaos lays 15 mines in the marked strip and keeps its minelayers alive · six turns'}},
  '80206':{zones:'fularis',setOut:['layFularis'],fularis:true,phenomena:'scatter',planetPlaced:true,outerRoll:true,names:['CHAOS','DEFENDERS'],page:{map:['p 65 60 Planet','a 165 0 15 120 Blackstones','c 65 60 60 Defence'],deploy:'d',first:null,turns:0,rule680:'Two free Blackstones fire at the planet from 75 cm or closer · the defender wins by crippling one'}},
- '80201':{zones:'siege',setOut:['laySiege'],siege:true,phenomena:'scatter',outerRoll:'siege',clearCentre:3,names:['BESIEGERS','GARRISON'],page:{map:['a 0 0 180 15 Any','a 0 105 180 15 one','a 0 0 15 120 edge','a 165 0 15 120','c 90 60 23 Garrison'],deploy:'d',first:null,turns:0,
+ '80201':{placementStep:'siegeEdge',zones:'siege',setOut:['laySiege'],siege:true,phenomena:'scatter',outerRoll:'siege',clearCentre:3,names:['BESIEGERS','GARRISON'],page:{map:['a 0 0 180 15 Any','a 0 105 180 15 one','a 0 0 15 120 edge','a 165 0 15 120','c 90 60 23 Garrison'],deploy:'d',first:null,turns:0,
   rule680:'Destroy the Primary Defence to win · the garrison’s other ships arrive in groups on random edges · choose the fort under SECTOR'}},
  '80026':{phenomena:'scatter',outerRoll:true,names:['RENEGADES','NAVY'],page:{map:['a 0 0 180 15 Renegades','b 0 105 180 15 Navy'],first:null,turns:0,
   rule680:'Drive every enemy ship off the table · one second torpedo salvo per Navy ship · a ship that leaves with under half its hits lost pays full VP, any other pays none'}},
@@ -126,7 +129,7 @@ export const setupByCode={
  '40006':{transports:'allied',rollConvoy:true},
  '10103':{stoneStorm:true},
  '90046':{salvageField:true},
- '10102':{afterPlacement:'removeLabels',turnStart:['reconArrivals'],recon:true},
+ '10102':{firstPlacement:'recon',afterPlacement:'removeLabels',turnStart:['reconArrivals'],recon:true},
  '90101':{turnStart:['warpEddy'],warpEdge:true},
  '70011':{cacheHunt:true},
  '10025':{intactOrbit:true,orbitWatch:true},
@@ -134,13 +137,13 @@ export const setupByCode={
  '10256':{zones:'corners',extraVP:'destruction',spacePower:true,entry:'flank'},
  '10131':{setOut:['minorEngagement'],phenomena:'scatter',squares:[null,'cloud','cloud','rocks','rocks','planetSM']},
  '10001':{wideFlanks:true,formation:true,terrain:'regular'},
- '10002':{zones:'plans',anyFacing:true,plans:true,terrain:'regular'},
- '10053':{zones:'sectors',anyFacing:true,freeDivision:true,...broadside,strip:'sectors'},
+ '10002':{placementHint:'orders',zones:'plans',anyFacing:true,plans:true,terrain:'regular'},
+ '10053':{firstPlacement:'sectors',zones:'sectors',anyFacing:true,freeDivision:true,...broadside,strip:'sectors'},
  '10069':{standard:true,fleet:'glory',opening:'glory'},
  '10073':{zones:'armada',anyFacing:true,beforePlacement:'armada',planetPlaced:true,entry:'alert',standard:true,custom:true,zone:4,phenomena:'random',armada:true,standbyPenalty:1},
  '10077':{dress:['emissaries'],turnStart:['mantisMove'],bridge:true,revivalPair:true,drive:warpEntries.reserve,holdAttack:true,settlement:'colony',standard:true,fleet:'darkness',opening:'darkness'},
  '10085':{standard:true,fleet:'cold',opening:'cold',lateZone:5,phenomena:'random'},
- '10093':{zones:'titan',...broadside,strip:'titan'},
+ '10093':{firstPlacement:'titan',zones:'titan',...broadside,strip:'titan'},
  '10101':{dress:['brood'],planetPlaced:true,standard:true,fleet:'nightmare',opening:'nightmare',zone:1,...sunward,brood:'nightmare'},
  '10111':{turnStart:['leaveOrbit'],defenderPenalty:1,standard:true,fleet:'spirit',opening:'spirit',zone:2,heat:'outer',rocks:true},
  '10136':{standard:true,fleet:'frontier',opening:'frontier',heat:'field'},
@@ -186,7 +189,7 @@ export const setupByCode={
  '40131':{...tale,zone:4},
  '50021':{custom:true,prologue:'pirate'},
  '50102':{zones:'patrol',...strike,bridge:true,choice:'strikeSize',navyCommand:{hull:'mars',title:'Fleet Admiral Starking',ld:8,rerolls:2,priced:true},denyWrecks:'tau',edgeBelt:true,patrol:{x:80,z:60,width:30}},
- '50202':{beforeRoll:'readiness',entry:'return',biosphere:true},
+ '50202':{placementHint:'biosphere',beforeRoll:'readiness',entry:'return',biosphere:true},
  '50401':{zones:'centris',finalReport:'centris',fleet:'centris',roster:'centris',names:['IMPERIAL','CHAOS']},
  '50501':{custom:true,prologue:'corsairs'},
  '50506':{settlement:'rescue',standard:true,fleet:'path',opening:'path',...cool},

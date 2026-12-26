@@ -1,3 +1,11 @@
+51b0d114 2026-12-26 Claude Forcing the Mobeel Narrows: solid asteroid fields, two forts, D20 reinforcements and the three-cruiser line
+8f5d8034 2026-12-26 savi Recorded Sharp’s training eligibility through update 63, keeping the original recordings separate
+e200e7ee 2026-12-26 savi Recorded both sides of 19 missions against their earlier battles, and checked the full reference replay result
+5331cbc6 2026-12-26 platform edited architecture
+810fff4d 2026-12-26 savi Logged Sharp’s 63 verified updates and 120k comparison, plus the deployment handoff
+528dc8ce 2026-12-26 savi Kept both choices for each deployment prompt under test, including both Titan flagships and a corner that stays chosen
+b7bdca21 2026-12-26 savi Mission sheets now name their opening placements, prompts and initiative rules. Checked both sides
+50e8b731 2026-12-26 savi Backed up Sharp’s completed steps since update 55, including the 120k comparison
 7300a7b9 2026-12-26 Claude The Haven drifts 5cm in any direction, and uncrippled ships carry over from The Asteroids
 d859029d 2026-12-26 Claude The Asteroids and The Haven: six fields to search, the printed Haven Spire, and fleets that carry on
 26165ff2 2026-12-26 Claude Task 0: single-mission deployment zones and fleet fittings named on the sheet; same play
@@ -390,11 +398,3 @@ b0173950 2026-12-23 savi edited game
 df35f34c 2026-12-23 savi edited setupSpeed23 and design
 01de71a5 2026-12-23 savi Battlefield rolls now go to Battle Log only. Solo setup has its own 1×–8× speed control
 f6a33d43 2026-12-23 savi edited SAVI TASKS and creator feedback1272
-5608fbe2 2026-12-23 savi Victory and her escorts now lead Battlefleet’s page trailer on phone and desktop
-d69d81e3 2026-12-23 savi edited PROGRESS
-d6a78a07 2026-12-23 savi edited SAVI TASKS
-8a924275 2026-12-23 savi edited creator feedback1272
-09774885 2026-12-23 Claude Build and release Shadow of the Comet
-36d72638 2026-12-23 savi Recorded live release for fleet editor navigation, turning and torpedo controls
-412dad28 2026-12-23 savi Recorded six phone checks for torpedo launch controls in dev
-6e114c4f 2026-12-23 savi changed launchConfirm23

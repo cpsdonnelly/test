@@ -12,6 +12,7 @@ import {lootReport} from './hulkLoot.js'
 import {bootyReport} from './booty.js'
 import {abhorReport} from './abhorrence.js'
 import {gateReport} from './shatteredGate.js'
+import {portReport,portWinner} from './mobeel.js'
 import {fieldLine,fieldVerdict,haven,searched} from './haven.js'
 import {towLine,towWinner,towedHulk} from './hulkTow.js'
 import {convoyLeft,norduunResult} from './norduun.js'
@@ -30,6 +31,7 @@ export const goals={
  31:{result:'drill',report:'drill'},
  35:{result:'objectives',report:'eggs'},37:{result:'objectives',report:'orbit'},38:{result:'objectives',report:'contacts'},49:{result:'objectives',report:'harvest'},
  26:{stop:'counter',win:'vp',report:'booty'},
+ 75:{stop:'port',result:'port',report:'port'},
  177:{stop:'fields',result:'fields',report:'fields'},181:{stop:'haven',result:'haven',report:'haven'},
  6:{stop:'webGate',win:'vp',report:'webGate'},
  107:{stop:'abhor',win:'vp',report:'abhor'},
@@ -160,6 +162,7 @@ export function sheetStop(r,g,atk,api){
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'wolves':return huntWinner(ships,atk,present(atk))!==undefined
   case 'counter':return !present(atk)||!present(1-atk)
+  case 'port':return portWinner(ships,atk,alive,r.table[1]/20)!==undefined
   case 'fields':return searched(g.fields)===haven.fields||!present(atk)||!present(1-atk)
   case 'haven':return !ships.some(s=>s.havenBase&&alive(s))||!present(atk)
   case 'webGate':return [0,1].some(t=>!ships.some(s=>s.team===t&&!s.webGate&&alive(s))&&!reserves(t).length)
@@ -251,6 +254,7 @@ export function sheetResult(r,g,atk,diff,freight,api){
  if(r.code==='50116'&&g.ringHub)return g.ringHub.dead?atk:1-atk
  switch(r.goal?.result){
   case 'drill':return passed(g)?0:1
+  case 'port':return portWinner(g.ships,atk,api.alive,r.table[1]/20)??null
   case 'fields':{const up=t=>g.ships.some(s=>s.team===t&&api.alive(s));return fieldVerdict(g.fields,up(atk),up(1-atk))==='hunters'?atk:1-atk}
   case 'haven':return g.ships.some(s=>s.havenBase&&api.alive(s))?1-atk:atk
   case 'objectives':return draftWin(g,atk)
@@ -387,6 +391,7 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
    return points+safeTraders(ships).length+'/'+all.length+' Demiurg safe'+(v?' · '+v.text+' · +'+v.renown+' renown':'')+none}
   case 'counter':return cargoTally(ships,atk)+none
   case 'booty':return bootyReport(ships,atk)+none
+  case 'port':return portReport(ships,atk)+none
   case 'fields':return fieldLine(g.fields)+(searched(g.fields)===haven.fields?' · the Haven is found':'')+none
   case 'haven':{const s=ships.find(q=>q.havenBase);return (s?.dead?'The Haven is destroyed':s&&alive(s)?'The Haven stands · '+s.hp+'/'+s.maxHp:'The Haven disengaged')+none}
   case 'webGate':return points+gateReport(g.webGate,ships,alive,api.name??(t=>'Side '+(t+1)))+none

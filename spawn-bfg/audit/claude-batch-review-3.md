@@ -460,3 +460,11 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - Printed: 1,500 against 1,000 points, the six fields, the ring, set-up outside it or inside the clearing, any combat air patrol, the Spire's profile and wear, and the wins. Readings are in `publicSheets.js`.
 - The Spire has its own profile. It must not take the rulebook Haven's critical table, berths or crippling, so `spire290` is off and `fifths` is on.
 - New sheet settings: `turnEnd`, `keepFor` with `nextSheet`, `follows` and `anyFacing`. Cruiser Crash at Hydrass uses `keepFor` too.
+
+## Review 54 · Forcing the Mobeel Narrows, 26 December
+
+- Warp Rift 5 pp.26-29 (PDF 27-30). Fleets and all three reinforcement groups a side are printed ship by ship. `mobeel.js`, `audit/mobeel.mjs`.
+- The map's 15cm Imperial band sets its scale: 120cm deep, forts 65cm apart centre to centre. Places are measured off it.
+- New terrain setting `solid`: a course through the piece isn't legal. A ship with no other course stops at its edge and turns there (`rockWall`). Any mission can use it.
+- Ours, not printed: Chaos wins once no Imperial capital ship is left on the table. Without it, one disengaged cruiser leaves Chaos unable to win. AI capital ships don't withdraw here.
+- Readings are in `publicSheets.js`.

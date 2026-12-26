@@ -2228,3 +2228,10 @@ Task 7 · 25 Dec · 17:29 UTC · Sharp 7c8e14e7 (rules 230) · 21/100 updates ve
 - [x] 2026-12-26 · Full architecture batch after mission dispatch changes — 344/344 reference games match, deployment and scoring assertions passed. See [progress](PROGRESS.md). Dev only.
 
 - [x] 2026-12-26 · Full architecture batch after mission dispatch changes — 344/344 reference games match, deployment and scoring assertions passed. See [progress](PROGRESS.md). Dev only.
+
+26 Dec · Task 7 · 63/100 frozen updates backed up, 125,288 counted. 120k check recorded in PROGRESS.md. Pending: finish, held comparison and decision before weights or fleet search; keep pilot labels separate. No new run.
+26 Dec · Follow-up · Profile the phone's slow frame during battle log/recording on recurrence before changing replay behaviour. No evidence yet of a persistent problem.
+
+26 Dec · Task 0 · First placements and special prompts done in dev, 344 reference replays and 38 before/after battles matched. Next: shared settlement where clearer. See PROGRESS.md.
+
+26 Dec · Task 8 · Eligibility through update 63 under rules 246 complete: 112,507/125,386 pass. See PROGRESS.md. Recheck later steps and subsequent rule changes before use. No adoption.

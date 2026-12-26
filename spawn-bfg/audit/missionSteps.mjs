@@ -5,6 +5,8 @@ import {setupByCode} from '../sheetSetup.js'
 import {fan678} from '../fan678.js'
 import {scenarioRules} from '../scenarioHooks.js'
 const fields={fleetSeats:'FLEET_SEATS',beforeFormation:'BEFORE_FORMATION',afterDraft:'AFTER_DRAFT',
+ firstPlacement:'FIRST_PLACEMENT',placementOverride:'PLACEMENT_OVERRIDE',placementStep:'PLACEMENT_STEP',
+ placementHint:'PLACEMENT_HINT',initiative:'INITIATIVE_ROLL',
  beforePlacement:'BEFORE_PLACEMENT',beforeRoll:'BEFORE_ROLL',nextPlacement:'NEXT_PLACEMENT',
  afterPlacement:'AFTER_PLACEMENT',afterInitiative:'AFTER_INITIATIVE',extraVP:'EXTRA_VP',finalReport:'FINAL_REPORT'}
 globalThis.bfgBench={}
@@ -29,6 +31,26 @@ for(const atk of [0,1]){
  Object.assign(g,{atk,scen:'fan80211',auto:true,units:[],ships:[],terrain:[],dep:{turn:atk}})
  const unit=(team,o={})=>({team,ships:[],...o}),a=unit(atk),d=unit(def)
  function next(code,units,first=def){g.scen='fan'+code;return api.nextDeployTeam(api.missionPlan(),units,first)}
+ g.scen='fan80211';assert.equal(api.PLACEMENT_OVERRIDE[api.missionPlan().placementOverride](),def)
+ for(const [code,dice,top] of [['10053',[5,2],'top829'],['10093',[1,3],'top965'],['80106',[5,2],null]]){
+  g.scen='fan'+code;const pick=api.FIRST_PLACEMENT[api.missionPlan().firstPlacement]
+  for(const [l,r] of [dice,[...dice].reverse()]){
+   const winner=l>r?0:1;assert.equal(await pick(l,r),winner);if(top)assert.equal(g[top],winner)
+  }
+ }
+ g.scen='fan80201';g.dep.edge=atk;await api.PLACEMENT_STEP[api.missionPlan().placementStep]();assert.equal(g.siegeEdge,atk)
+ g.scen='fan60101';g.alurmenLeft=atk;await api.PLACEMENT_STEP[api.missionPlan().placementStep]();assert.equal(g.alurmenLeft,atk)
+ g.scen='fan80101';g.holdLeft=!!atk;await api.PLACEMENT_STEP[api.missionPlan().placementStep]();assert.equal(g.holdLeft,!!atk)
+ g.scen='fan10002';g.plans728=['Picket','Convoy'];api.PLACEMENT_HINT[api.missionPlan().placementHint]({name:'Wing'});assert.match(g.log[0].line,/Picket · Wing/)
+ g.scen='fan50202';api.PLACEMENT_HINT[api.missionPlan().placementHint]({name:'Wing'});assert.match(g.log[0].sub,atk?/clear planet/:/South corners/)
+ const rand=Math.random
+ try{
+  for(let face=1;face<=6;face++){
+   Math.random=()=>(face-.5)/6
+   g.scen='fan30011';await api.INITIATIVE_ROLL[api.missionPlan().initiative]();assert.equal(g.first,face===1?def:atk)
+   g.scen='fan60201';g.cmd=[{ld:8},{ld:8}];await api.INITIATIVE_ROLL[api.missionPlan().initiative]();assert.equal(g.first,2*face<=8?atk:def)
+  }
+ }finally{Math.random=rand}
  assert.equal(next('80211',[a,unit(def,{ships:[{demi499:true}]})]),def)
  assert.equal(next('80211',[d,a]),atk)
  assert.equal(next('90153',[a,d]),def)
