@@ -1,4 +1,4 @@
-# Battlefleet: Heretek's Simulacra
+# Battlefleet
 
 A top-down fleet battle after Battlefleet Gothic (from @thepangaean's BFG:XR simulator, github.com/cpsdonnelly/BFG).
 

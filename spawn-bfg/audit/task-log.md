@@ -1,41 +1,37 @@
+# Task log up to 26 December 2026
+
+History only. Nothing here is an instruction any more: the live list is SAVI-TASKS.md. Task numbers here are the old ones.
+
 # Savi: task list from Claude (updated 2026-12-16, for thepangaean)
+
+**22 Dec · Public missions, first 22 ticked off (Claude, at the owner's request)** — solo only; list, held missions and reasons in audit/claude-batch-review-3.md, Review 9. Limits now enforced (fleetLimits.js) and 45 more ticked off, 67 in all: Review 10. Next: build the held missions listed there.
+
+**22 Dec · C2/C3 implementation** — split queue and unclaimed catastrophic hulk drift in dev. Prior confirmation request not a gate on development. Release remains separate.
+
+**C2/C3 · 22 Dec** — Auxiliary blocker superseded. Confirm fragment timing and wreck size together; review list now identifies a recorded ruling per remaining open sheet where available. No fan release yet.
+
+**22 Dec · C2–C6** — creator skip supersedes trial: no designation or auxiliary points while roster undefined. C6 command Ld point separate. Keep duration, cover ties and other mission gaps under review.
+
+**22 Dec · Public eligibility mechanism implemented** — [211-sheet report](audit/public22.md). No individual clearance yet. Resolve C2/C3 scatter and salvage first; 33 incomplete assets, three further zero-ruling cases with runtime gaps and 173 remaining reviews. Pilot labels and prior priorities retained.
+
+**22 Dec · HIGH PRIORITY · scenario fidelity and public eligibility** — Finish exact marker placements, fleet groups, orbit and manifests, clear substitute hulls, then assess individual missions against source and test both sides before replacing blanket exclusion. No guessed rules for release or training; no publishing without approval.
+
+22 Dec · Commander hull and guns now house-ruled. Profile blocker narrowed to electronic warfare and special rules.
+22 Dec · BBGM Defender and Enforcer staged. Remaining profile blocker: Commander-class System Defence Cruiser (source needed). Earlier three-profile counts superseded.
+**22 Dec · Supersedes marker absence below** · Eleven dev solo marker paths and Minor Engagement alternate layout staged. Outstanding exact placement, group and assault manifest fidelity per audit/savi-guesses.md, full battles, three unresolved BBGM profiles. Pilot labels/search unchanged.
+**22 Dec · Marker audit** · [6 entry and 5 concealment candidates](audit/markerReview22.md), including the existing BBGM gaps. Preserve prior queue.
+**22 Dec · BBGM marker gaps confirmed** · #10202 five divisions and successive edge contacts; #60106 transport-only opening and second-turn fleet entries, remove overlapping deployment. Retain prior queue.
+**22 Dec · Defences** · Complete #50116 system cruiser profiles (not supplied p75), placement, contact entry and full play; #50036 flexible spend; #70106/#50026 wider defence choices and placement. Audit other fan defence allowances. Retain pilot labels/search.
+**Priority · 22 Dec** · Fan campaign carryover. Six provisional dev battles first; outstanding fan raids, roster exceptions, variants, end-to-end setup and scoring. Retain pilot labels and search.
+[Battlefleet progress log](PROGRESS.md) · dated changes, measurements, blockers and next steps.
 
 **Previous priority · 17 Dec 2026 15:01 UTC (1323)** · Creator reordered the 14:58 list. Supersedes earlier priority numbering only. All other tasks, scenario review, pilot labels, search, review gates and release conditions retained.
 **Task 3a · 17 Dec 22:34 UTC · [Replace substitute ships across 33 excluded scenarios](audit/special-ships1379.md)** (formerly 9a). Ahead of invites. No change to the active batch or eligibility.
 
-Fix substitute-ship scenarios (owner, 17 Dec) · 33 sheets are INCOMPLETE because they use substitute ships (fan678.js INCOMPLETE680, learned/features.mjs SUBST_SCENS, audit/verification-ledger.md): all 29 Project Distant Darkness sheets (build the PDD ships from BFG/scenarios/fanzine/ships/distant_darkness/ (fleet-list-pdd.md, tau-pdd-special-rules.md, non-tau-forces-pdd.md) and BFG-Scenarios/sources/Fanatic_Online/82pdd), Guidus Prime (tanker, liner, tender), Centris (Relentless, Hellfire), Antioc 2 (prototype: Fra'al, Eldar cruiser, modified Dauntless/Slaughter) and Cat and Mouse (Diasporex fleet). Build the real profiles from the sources; where none exists, ask thepangaean. Then remove each sheet from both lists so it re-enters tuning, training and, once released, the public build. Custom ordnance markers are part of this (owner, 18 Dec): Ly'tan's shuttle (#146 The Lost Tale: 15cm, 4+ jinx save against enemy fire), Garit's shuttle (#141 Sub-Mission Nine: 20cm, 4+ jinx, small railgun 15cm that hits another marker on a 6+ and destroys it) and the Barracudas in #141 (25cm, fire 15cm on 5+) are today Orca hulls flagged marker713/pilot709. Give each its own marker kind and on-table tag (its own model and label, not an Orca), keep the agreed rules (enemy fire hits them as ordnance, rightmost column, 6+; one unsaved hit destroys; jinx save against every enemy hit). Their own weapons don't use the gunnery table: the railgun and the Barracuda guns are a straight D6 per shot at the printed 6+ and 5+ within 15cm (today they borrow the lance roll); give them their own direct-roll weapon rather than a lance, and check the other Distant Darkness markers the same way, such as the Tau hidden-vessel marker in tau-pdd-special-rules.
-
 **Current queue · 18 Dec 18:56 UTC · Real-time timer inserted after INFO. Previous tasks 2–19 and their subtasks move down one. Historical logs keep their original numbers.**
 
-0. **Architecture: one place for each rule (owner, 18 Dec).** Read audit/architecture-plan.md first. Guard rails (owner, 18 Dec: batch the checks, favour progress): work through several tasks, then run `tools/check.sh` (= `node audit/architecture.mjs`, about a minute) once at the end of the batch; `QUICK=1 tools/check.sh` takes a second (golden: re-record only for intended play changes, and say so) and never let a count go up (no new scenario checks in general code, no new rule numbers outside rules.js, no task numbers in new names, fix data loss at the step that loses it). Steps, alongside other work, one or a few commits each, same seed same result: (1) rules.js for marker size, contact distances and ordnance hazard odds, shared by the engine and the AI's predictions (moveSalvo/torpPath/torpClash first); (2) scenario hooks registry, starting with buildPhase, finish and deployPhase; (3) shared sheet fields read by one interpreter instead of sheet-number checks; (4) rename task-numbered functions as they move; (5) split game.js only after 1 and 2. No rule or AI changes; where two copies disagree, the XR-supported one wins and goes in the register.
-1. **Scenario INFO button (owner, 18 Dec).** Add an INFO button in scenario selection and during the battle. It opens a short box with two things only: the source's victory conditions (and its game-length/ending text where printed), quoted verbatim, and the scenario's source (publication, page, author where known). No paraphrase, summary or explanation written by us; no background, flavour or historical outcome. Where the source prints no victory conditions, say "Not stated in the source" and quote the ruling used from audit/savi-guesses.md, marked as a ruling. Built-in XR scenarios quote XR's text the same way. Close with one tap; it must not block play. Build it as data so the checks pass: store each quote and source as a field on the scenario record (scenarios/data) and XR's quotes in one data file, read by one generic function; no per-scenario branches in game.js, no task-numbered names, no long packed lines.
-2. **Real-time multiplayer turn timer (owner, 18 Dec 18:55–56 UTC) · dev recovery follow-up through #1194982; shared authority/live recovery still open.** Optional, ON by default. Each side gets 20 real minutes per phase in normal play, 5 real minutes per activation in alternate activations. Pause the countdown only when BOTH players have pressed Pause; one player cannot freeze it. Separate from the battle turn limit. Protect the opponent’s win against rage quits: plan for a shared deadline that survives disconnect/rejoin without resetting, and a single agreed result. Confirm precise timeout and resume rules before treating them as owner rulings. Check both seats, clocks off, phase/activation resets, one versus two pause votes, resume with remaining time, disconnect and reconnect.
-3. Alternate activations. Owner rules of 18 Dec below (section "AA owner rules, 18 Dec").
-3a. Special ship replacements · 33 excluded scenarios, scope above.
-4. Invites
-5. Reconnects
-6. ~~Scenario verification~~ **DONE 2026-12-17 (Claude, by thepangaean's order).** All 211 fan sheets play to an end from both seats headless; each carries a `verified` note; the ledger is audit/verification-ledger.md. Unresolved readings stay as each sheet's `rulings` and count as the recorded exceptions. Do not reopen sheet-by-sheet verification: fix a scenario only when a player reports a bug or thepangaean rules. Tasks 7 and 8 start now on all verified sheets. (Original wording: Scenario verification (Savi priority placement, 15:04): reconcile existing reviews of 211 fan sheets with source rules, maps and both-seat tests; record unresolved exceptions. Build only, no release or training.)
-7. Sharp AI tuning (C) · start after scenario verification alongside task 8, before campaign restarts. Preserve release218 uninterrupted, no duplicate run. Report progress every 10,000 games (owner, 18 Dec 13:46); retain independent Gothic comparisons every 20,000.
-**Order for 7, 8 and 8a (owner, 17 Dec):** task 7 tunes Sharp's piloting weights first, with snapshots recording (SNAP=) and without BUILD=1. Stop it at 2,000,000 games or when every faction has settled in every scenario seat (attacker and defender separate), whichever comes first. OWNER DECISION 19 Dec 07:35 UTC: stop the current 2M run now (epoch 208 rules, unmasked updates). Keep its ledger to ~110k games as the comparison baseline. Start the redesigned trainer (masked updates, final-fifth averaging, common seeds) on current main rules (RULES_EPOCH 210), same scenarios and pace. Compare with settleTest.mjs at matched game counts.
-Training redesign (owner, 19 Dec; for the NEXT run, do not change the running one). Finding at 110k games (audit/sharp108k.md): 86% of 15,348 weights wander like random walks, drift is at chance level. Cause in code: the SPSA update (sharpbench.mjs, `u=u.map(...)`) moves every weight every step, so offsets for scenario seats, factions, lists and modes not played in that step take a pure-noise step. Changes, in order: (1) Mask the update: a step moves base weights plus only the offsets whose scenario seat, faction, list or mode appeared in its games. (2) Average the iterates: report the mean of the last stretch of steps (e.g. last 20%) as the result, not the last step. (3) Common random numbers: plus and minus play the same fixtures and seeds; confirm or add. (4) Train in stages: base weights + faction offsets until they settle, freeze, then family offsets, then per-seat offsets only where a seat has enough games. (5) Leave per-seat detail mainly to the learned evaluation (task 8), which learns from every position. Measure (1)-(3) with audit/settleTest.mjs against this run at the same game count before starting stage (4).
-Settled (owner, 19 Dec; replaces the 17 Dec 2% rule, which cannot tell a settled weight from a random walk): judge each weight against its own noise, from the ledger. (1) Noise: the weight's step-to-step change gives its noise size. (2) Variance ratio: spread of change over 100,000 games vs over 50,000; about 2 means random walk, about 1 means settled in a band. (3) Trend: fit a line over the last 100,000 games; settled when the slope is statistically indistinguishable from zero and small in practice. (4) No-signal weights (updates averaging zero from the start, e.g. carrier weights in a fleet without carriers) are flagged and excluded, never allowed to block settling. A seat settles when all its signal weights pass (2) and (3). (5) Confirm in the next batch: weights from 100,000 games earlier vs current in that seat; no win-rate difference beyond chance. Claude writes the analysis script; send Claude the ledger and ledger.settle. Record weight movement (owner, 17 Dec, to test the settling hypothesis on a graph later): the tune ledger keeps every step's full named weights; each row now also has `games` (this step) and `gamesTotal` (cumulative, carried across resumes). Keep the whole ledger, never trim it, and save each 100,000-game check's per-seat movement figures beside it (ledger + '.settle'). Check every 100,000 games (owner, 17 Dec): test every faction in every scenario seat against the settled rule, log which seats settled, and retire them. Retire settled seats (owner, 17 Dec): once a faction has settled in one seat of a scenario (e.g. Imperial Navy as Line Breaker defender), the draw stops giving it that seat; it keeps drawing that faction in seats it has not settled (e.g. Line Breaker attacker). The other side of a retired seat still draws from unsettled factions. Settling is per faction because task 7's weights have no per-list level (a list level arrives with 8a). Then tasks 8 and 8a start together: 8 trains the learned evaluation on the recorded snapshots; 8a tunes the build weights (BUILD=1) and runs the fleet-list search with the finished piloting weights, using the learned evaluation once it is ready.
-8. Train learned evaluation (E) · start alongside task 7 after scenario verification, using eligible reviewed snapshots. Withhold games, scenario families and a rule combination for evaluation. No draft scenarios in either task.
-   **Owner 17 Dec:** tasks 7 and 8 use ALL scenarios: `SCENS=all` now adds the 211 verified fan sheets (learned/features.mjs FAN_SCENS; features VERSION 12, SCENARIOS 31 to 242). Games saved before this are excluded from learned evaluation: RULES_EPOCH 208, and export.mjs refuses any other epoch. Do not lower the epoch or re-admit older games. **Owner 17 Dec, later:** the 33 sheets that use substitute ships (all Project Distant Darkness, Guidus Prime, Centris, Antioc 2, Cat and Mouse) are incomplete and excluded from both tasks (learned/features.mjs SUBST_SCENS; SCENS=all leaves them out; export skips their games). 209 scenarios remain.
-8b. Ship-value probe (owner, 17 Dec; after 8 is trained; results feed 19 Balance) · value each ship the way a chess engine values a piece, from the learned evaluation's score of positions. Baseline first, as thepangaean set it: an empty board (no terrain), a generic fleet clash with no objective but sinking the enemy, the ship against one Lunar (180 pts), the Lunar as the baseline; Lunar vs Lunar is the zero point. For each ship: (1) the learned evaluation's score of the opening position, and (2) bench duels from both seats, sharp flying both sides; report both as a value relative to the Lunar, with the ship's points beside it, flagging ships whose value and cost disagree. Escorts as a squadron; carriers with their attack craft. Note in the report that a 1-on-1 duel measures dueling only (escort screens, carriers' reach and support roles count for more in fleets). Later: the same probe in real scenario openings and mid-game positions (crippled, out of position), and a check against direct price tests in 19, since a ship the AI flies badly scores low for that reason, not its price.
-8a. Smart fleet list builder (owner, 17 Dec) · EXTEND THE EXISTING CODE, don't start over. Already built in sharpbench.mjs: (1) BUILD=1 build preferences: per-ship-kind weights b_car/esc/lan/spd/rng/tor/prow/big/n plus a points-limit slope (b_*_lim), tuned with Sharp's weights and already split by the same levels as the Hard AI: scenario with attacker and defender as separate levels (SCEN_LEVELS :a/:d, with family and sub-family), our faction (@) and the enemy's (!), and the points limit; (2) the fleet-list search (`sharpbench.mjs build <list> …`, sharp-ai.md "Fleet lists"), report only, 1000 points only. Missing: (a) a subfaction level: one offset per fleet list (gothic, bastion, kororvesh …) under its faction, like the scenario hierarchy; (b) points limits beyond 1000 in the list search, so lists are learned at each limit a scenario uses; (c) feed from the learned evaluation (task 8) once it exists; (d) use it in the game: Hard builds AI fleets from the learned weights instead of aiBuild's random hard-coded picks, and the builder offers a SUGGEST button that fills the player's list the same way. Train it inside task 7's tuning (BUILD=1) on complete scenarios only (not SUBST_SCENS). Adopt only if the fleet-list search shows learned lists beat the current defaults.
-9. Campaign restarts
-10. Replay
-11. Trophies
-12. Ships
-13. Faction rules
-14. Pilot labels (retain 2,953 frozen labels)
-15. AI search · paused, separate from both training tasks
-16. Editor
-17. Ratings
-18. Phone performance
-19. Balance
-19a. Optional planetary defences (off by default)
-20. Rulesets (very last)
+   **RESTART (owner, 24 Dec):** stop the run in `/tmp/sharp23-1633`, keep all its data, don't resume it. It learned with an AI whose 15 cm battleships could never turn. Pull main (`89df1bf3` or later) and start a new folder with the command below. The new run names itself, so it won't repeat the owner's laptop run; `tools/combine-runs.mjs` joins the two later. Post the folder and the name in `run-name.txt` when it is going.
+   - 23 Dec · Task 7 restarted /tmp/sharp23-1633 from live Hard, perpair-1 (ab37928), 200k target, review before adoption. 24-game pilot audit passed. Older /tmp/sharp23-1543 stopped mid-step 3 and preserved separately: 4,000 scheduled games in two recorded updates, 990 matched sets and 10 skipped. Never resume old run.
 
 17 Dec 21:28 UTC · Historical numbering supersedes previous references. Tasks 5 and 6 (old 4 and 5) are independent of task 4 (old 3), scheduled to start together after it. Older log entries retain their historical numbering.
  
@@ -76,30 +72,6 @@ How to work now:
 - Data gathering and learned-evaluation training wait until the batch is done and Claude has reviewed it.
 - Never `spawn publish` without thepangaean's word.
 
-
-## AA owner rules, 18 Dec (task 3)
-
-Owner's aim: Space Marines gain too much from initiative through high Ld, which undermines the Eldar. Speed now counts too.
-
-- **Done (Claude, this push):** unit initiative = Ld + 10 - starting hits - crippled + speed bonus, in `roundRanks`. Speed bonus = slowest member's speed / 10, rounded down (15cm +1, 20cm +2, 30cm +3). Eldar (ships with variable `spd`, MMS and Corsair) use the slowest into-the-sun speed `spd[0]` / 10, rounded down, then +2; Dark Eldar use the normal rule. Base speed after refits, ignoring damage; a squadron uses its slowest ship. A crippled ship is a flat -1 while crippled, not cumulative. Applies to Initiative and Adjusted Dice Bag. RULES_EPOCH 210.
-- **Draws stay one at a time.** `activationPass` already draws a fresh unit from what remains for each activation; never pre-draw a phase's whole order (owner: that ruins the uncertainty).
-- **Bag display (Dice Bag and Adjusted Dice Bag):** a small dice bag shows whose turn it is. Coloured dice are drawn out of it one per activation until none remain, so both players see how many activations each side has used. Text counters on the bag show how many dice of each colour are still inside.
-- **Redraw with a re-roll (both bag modes):** a player may spend a command re-roll to redraw the bag's draw. The new die is drawn first, then the old die goes back in the bag (owner: returning it first would raise the odds of drawing it again). The other player may contest by spending a re-roll; the contest is ABFG's dice-off, 2D6 + the fleet's highest Ld (admiral re-rolls may influence it), and the winner decides whether the redraw stands or play continues. Both spent re-rolls are lost whoever wins (owner).
-- **Double re-rolls, bag modes only (owner):** every re-roll a fleet has is doubled in Dice Bag and Adjusted Dice Bag, e.g. an admiral's free re-roll plus one bought gives 4, not 2. Standard and Initiative keep normal re-rolls.
-- **Re-rolls left shown in every game, every mode (owner):** the player always sees how many command re-rolls they have left.
-- **Force rule, Initiative mode (owner: keep it):** at the start of movement or shooting a player may spend a re-roll to make one ship, friendly or enemy, activate first. A character's ship-only re-roll can force only that ship. If both players force, dice-off 2D6 + the fleet's highest Ld (admiral re-rolls may influence it) decides. Source: BFG repo `bfgxr/notes/AA_activation_order_notes_for_Claude_Code.md` System 1.
-- **AI:** Hard and Normal must choose when to redraw and when to contest; Sharp's per-mode offsets (`%a:bag`, `%a:adj`) cover the tuning.
-
-## Planetary defences mix-up (thepangaean, 17 Dec · VERY LOW PRIORITY, do last)
-
-XR p.62-63: defences may be used in any game "for added variety", but not "every time you stick a planet on the tabletop". Keep today's default: only scenarios that give the defender planetary defences and print the extra points (Planetary Assault and the like) have them; no other scenario does, and the AI never gets them otherwise. Add an opt-in "board mix-up" in the battlezone set-up screen: when ticked, a planet the battlezone rolls opens the "if a planet is present" defences (small D6-2, medium D6-1, large D6, each up to D6x5 points, the defender's; no defender: both roll a D6). Other board mix-ups can live beside it later.
-
-## Macharia's End forces (thepangaean, 16 Dec)
-XR14 p.112: Chaos spends up to 1500 points plus the Planet Killer free; the Navy up to 2000, of which up to 500 may be
-the vanguard (deployed within 5cm of the centreline). machStart() uses a fixed preset instead. Muster both sides from
-those limits like the other scenarios, keep the preset as an option. Keep pkReach102/charge102 (Claude's charge fixes).
-**Done (Claude, 17 Dec):** Macharia's End asks PRESET or BUILD. BUILD uses the builder at 1500/2000, adds the Planet Killer free to Chaos as reserve, and asks the Navy (AI: greedy) which units form the up-to-500-point vanguard; machBuilt() places them in the preset's zones. Bench and Watch keep the preset.
-
 ## Claude's recent fixes: keep them (16 Dec)
 
 Each of these fixed a real failure. If you rewrite the code around one, keep what it does.
@@ -111,22 +83,6 @@ Each of these fixed a real failure. If you rewrite the code around one, keep wha
 5. **Shared craft saves** (craftSaves in flights.js): the game's dice and the training data read the same function, so they cannot disagree. Eldar fighters keep their own better save there. Change saves only in that function.
 6. **Macharia charge (charge102, pkReach102):** the AI starts charging only when Macharia is in reach even at
    half-speed moves; a human gets told why the charge is unavailable (gun spent or disabled). Keep both.
-
-## Objective hooks: part of building every fan scenario (Claude, for thepangaean, 16 Dec)
-
-HARD (and VERY HARD's look-ahead) now value objectives three ways. Two are automatic; the third is yours, per scenario.
-
-1. **Automatic, nothing to do:** a ship whose loss swings the scenario beyond its VP (a flagship, a station, a rescue ship) and a ship whose escape is worth something (runners, cargo) are found by trying each on a throwaway copy of the battle (`stakes93`). This works only if your verdict and `vp()` read the ship's state (`dead`, `hp`, `escaped`). If the verdict reads a flag set elsewhere (like `G.machDown`), the AI can't see it: prefer reading ship state.
-2. **Automatic:** VERY HARD's look-ahead asks your verdict (`judge93` runs `finish()` on a copy with VP set level). Keep your verdict code free of side effects other than setting `G.result`/`G.resultSub`; it is already fenced from bench reports, sounds, moments and prompts.
-3. **Yours: an objective hook** for every fan scenario whose objective is a place or an action, not a kill: holding a point, sitting in orbit, bombarding, searching a hulk for relics, towing, reaching a zone. Set `sheetTactics[code]` in objectiveAI.js to a named aim (reuse one when possible), evaluated by `sharpMove`:
-   `aims.flame=(s,x,z,yaw)=> VP value of ship s standing at (x,z) this move, for its own side, objective only`
-   - Scale: `prize93()` is the value of winning. "1 of 6 points needed to win" is `prize93()/6`. A per-ship gain uses that ship's share.
-   - Distance: `near93(s,x,z,px,pz,r)` is 1 within r of a point, fading to 0 four moves out; `ring93(...)` the same for an orbit band. `late93()` is the share of the game gone, for things that only count at the end.
-   - Return 0 for ships that can't do the objective (wrong side, can't carry troops, already done).
-   - Examples already in: `strike` (Planet Strike bombardment), `assault`/`iyanden` (orbit band for landings), `pelu`, `conquest`, `domination` (beacons).
-   - **Looting the Hulk example:** the hulk's position, worth (chance of a find per end phase x 50 VP) to a ship that can board it, and once a ship carries tech the escape is valued automatically (point 1).
-4. **Actions need an AI decision path.** If the objective needs an order or a choice (board the hulk, keep searching or leave, tow, land troops), the AI must be able to take it: wherever your code asks the player (`ask(...)`), give `isAI(team)` a branch that decides. Search: keep searching while the hook's value of staying beats leaving. A rule the AI can never perform makes its hook useless, so build the decision with the rule.
-5. **Backfill:** add hooks (and AI decision paths) for the fan scenarios you've already built, then one per new scenario as part of building it. One line in savi-guesses.md if you had to guess a value.
 
 ## Fan scenarios: rules only, no AI experiments (Claude, 16 Dec)
 
@@ -153,8 +109,6 @@ tooling. The goal is playable battles in the build room.
    Write a code_rules hook only when several scenarios need the same rule.
 5. Order: the records with only standard parts first (likely most), then the rest. Training (SCENS) still waits for my
    one review at the end, but playing doesn't.
-
-
 
 1. **Rules:** finish F2, F3, H1-H3, I1-I3 if any part is open; J1/J2.
 2. **Table:** T1 retire compact604's 2/3 projection (booklet drafts go in at printed size); T2 tutorial positions on the
@@ -338,7 +292,6 @@ Claude's 15 Dec rules pass: fixes 1.1-1.9 and 1.11 checked against XR and correc
 table refits (Imperial/Xenos Refits tables) can no longer be bought in standard games except by Rogue Trader
 expedition fleets and one Xenos refit on an Ordo Xenos Inquisitor's ship (XR appendix 2, "Refits are not freely
 available"); the Chaos Space Hulk ram rules; and a scenario hero ship's random Ld boon now caps at 10.
-
 
 Every game saved before the rule fixes was played under wrong rules. Delete your `snaps/`, exported arrays and trained
 `nets/`. Saved games now carry `rules: RULES_EPOCH` (learned/rules-epoch.mjs, now 1) and `learned/export.mjs` refuses any
@@ -747,28 +700,6 @@ the live-game AI design.
 752 · Both sides require a cruiser or battleship in Manna and Supply Run. Profile equivalence review open.
 753 · Manna clock choice built. Vault roll exists at muster; broader Discipline / Mechanicus interpretation still open.
 
-## Z. Lowest priority: switchable rule sets (thepangaean, 16 Dec)
-
-Do this last, after everything else on the list, the position editor included.
-
-The game today plays thepangaean's **curated** rules (rule key `b:cur`): XR for most factions, corrected where
-thepangaean's booklet (cpsdonnelly/BFG) fixes XR's mistakes, and MMS for the Eldar. Players disagree on which source is
-best, so the game should later let a battle be set to another rule set:
-- **Remastered ("official")**: Simon Saier's Remastered Rulebook v1.10 and Remastered Fleets WIP v0.36, the 2007 rules
-  plus the 2010 Compendium/FAQ. Its own ship prices, fleet lists, faction special rules (e.g. Eldar movement and
-  holofields, Ork fighta-bommas, Necron reactive hulls, Tyranid synaptic control) and core-rule differences.
-- **Pure XR**, without the booklet's corrections.
-- Later perhaps a per-faction choice (for example MMS or Remastered Eldar inside an otherwise XR game).
-
-How, when the time comes:
-1. Each rule set is a new `b:` value (`b:rem`, `b:xr`), with its own entry in learned/rules-epoch.mjs EPOCHS, so a fix
-   to one set voids only that set's saved games. `rulesKeys` and RULE_AXES already take new values with no renumbering.
-2. Keep each set's data apart (points, profiles, lists, special rules) and pick it from `G.ruleBase` at setup; never
-   edit the curated values in place. A per-faction choice would be a further axis per faction, e.g. `e:mms`.
-3. The menu gets a rule-set picker next to the turn-mode picker; the default stays `cur`.
-4. Ask thepangaean for the two Remastered PDFs (or their text) when starting: they are not stored in the repos, since
-   cpsdonnelly/test is public. Do not work from memory of these books.
-5. Tuning and the learned evaluation pick the new set up through its `b:` key; it needs its own share of training games.
 754 · Road to Hell A2 pack setup, central control, secondary grades and Hard objective built. See guesses; source review and batch checks open.
 755 · A3 stratagems, reserves, secondary grades and pack scoring built for review. Diagonal map unresolved. Pilot labels and batch checks retained.
 756 · Review 1 corrections and labels saved across five records. Creator Ly’tan ruling retained. Full jinx damage-source audit and Phase II still open.
@@ -1708,3 +1639,474 @@ Sharp 2M · independent Gothic controls (W-D-L, 20 games per column)
 19 Dec · Tasks 7/8/14 · Optional pilot provenance for mixed epoch 210 exports, keeping frozen 2,953 labels separate. First two actual Sharp mirrors (40 positions; candidate occupied both sides across the sample) matched team order and win labels through binary export. Four artificial permutations, 80 positions including 40 mixed, passed; old epoch and two control keys excluded. Actual mixed pilot records not yet checked. No change to ongoing training, no model adoption or claim of parity. Search and all other tasks retained.
 19 Dec · Tasks 7/8/14 · Mixed real-record spot check complete. REQUIRE_MIXED=1 audit/pilot210.mjs on seven recorded epoch 210 games: 86 Sharp/Normal positions (52 candidate in seat 0, 34 in seat 1, each evenly split by next actor) and 40 Sharp mirrors. All 126 pilot and outcome labels matched including the 28-row default export subset (20 mixed); rejected reversed minds and wrong candidate seat. Separate artificial cases excluded from totals. Not whole-run coverage or policy evidence; no trainer change. Frozen 2,953 and search remain separate.
 19 Dec · Task 7 · Baseline supplemental movement pass complete: audit/seatMovement.mjs and seatMovementTest.mjs, instructions in sharp-ai.md. Pinned 208 reference at 110,000: 5,016 distinct projected seats, 140,448 series, 744 seats with mapped scenario family terms. Five overlapping endpoints (only one independent 100k interval), insufficient for retirement. Signed/unsigned family projection, missing-data, flat/linear/oscillation checks and quick architecture passed. No new trainer restart or change to Claude’s frozen comparison. Repeat supplement separately when epoch 210 reaches 100k. Signal exclusions, win evidence and retirement remain open. Keep frozen labels and search separate.
+19 Dec · Tasks 7/14 · First-update sample: audit/seatCoverage.mjs at 33 records, 24 distinct fixture/side combinations, 23 distinct scenario/role/faction seats. All six changed list musters matched separate stock replay observations, five also changed faction (90145 twice to Imperial, 30026 to Tyranids, 90061 to Imperial, 90125 to Eldar; Docks retained Rogue Trader). This verifies sampled fielded identities only, not training counts or acceptance: capped pairs may be excluded. No trainer change. Whole-run joint coverage cannot be inferred from separate role and faction totals. Search and frozen pilot labels retained.
+19 Dec · Task 7 · Raw ledger read for first epoch-210 step: 2,000 scheduled, 499 matched fixtures and one skipped fixture; seatGames summed to 1,996. The attempted `audit/pilotReceipt.mjs` reconciliation (role totals, 187 scenarios, 374 scenario-role combinations, 1,232 unchanged offsets, and attribution of the skip to the fan10241 turn-41 cap) is NOT verified: the platform adjudicated the script never ran, so do not rely on its derived output or classify the skipped fixture's cause from it. A later log showed step 2 underway; no strength comparison, settlement, or adoption. Frozen run, pilot labels and search unchanged; proper reconciliation remains open.
+19 Dec 09:10 UTC · Task 7 · Epoch 210 masked 10k checkpoint. Offline receipt executed and separately cross-checked against five raw ledger rows: 9,976 accepted (4,988 per role), 205 scenarios, 410 scenario-role combinations. Six skipped four-game blocks (24 scheduled games); five keyed turn caps and one warm-up cap (step 3 index 151 inferred from unique skip and seeded fan10053 draw, not an actual fixture reaching cap). Supersedes earlier unverified first-step status: 998 per role, 187 scenarios, 1232 inactive offsets unchanged; index 486 keyed fan10241 turn 41. Step 6 started; no controls at 10k, Gothic due 20k. No strength/settlement conclusion, adoption or change to frozen training, labels or search.
+19 Dec · Task 7 · Epoch 210 through step 9: 17,968 games counted of 18,000 scheduled, 8,984 per role, 8 skipped blocks. Direct ledger sum and offline receipt agree. All 209 entries drawn on accepted fixtures in reconstructed schedule; 205 distinct battle IDs counted. Four selection entries instead hand off to actual battles: {'fan10211': 92, 'fan10216': 72, 'fan50021': 68, 'fan50501': 88} accepted games by source (reconstructed); net 320 credited to battles instead. Not extra games. No evidence of missed battle IDs. Not full campaign progression, faction coverage or a settling decision. Step 10 in progress, pending Gothic at 20k. Frozen policy, pilot labels and search unchanged.
+19 Dec · Tasks 7/8/14 · Epoch 210 committed steps 1–9: checked both candidate versions for 348 scheduled fixture sides, 696 games (348 vs Normal and 348 vs stock Sharp). Matched both pilot labels, next actor and outcome across 11,186 positions: 690 games, 11,147 positions in disposable full binary export and 2,750 in default subset; six games, 39 positions checked separately in memory only. Blockade, Crown Belt and Elaysion Recon each had two recordings with muster exceeding recorded cap. Keep those draws out of learned data pending budget provenance review. No duplicate tags or skipped-block snapshots in this prefix. Not 18k recordings, independent matches, network parity, approval to fit or a strength finding. Frozen 2,953, active training and search untouched.
+19 Dec 10:39 UTC · Task 7 · Epoch 210 masked 20,000 scheduled, 19,960 counted, 9,980 per role. Four blocks skipped in latest 10k, ten overall. Recounted all 60 Gothic controls vs Normal, no caps: tuned 9-0-11, stock Sharp 10-0-10, Normal 11-0-9. Matched draws: tuned alone won 3, stock alone 4, same outcome 13. Inconclusive; no adoption or settlement result. Step 11 underway, next watch 30k. Six recorded budget holds, frozen labels and search retained.
+19 Dec · Tasks 7/8/14 · Traced the six first-nine-step holds. Frozen writer paired the initial campaign draft cost with the selected battle’s limits. Project stock replays using same worker seeds matched both archived opening snapshot hull rosters for each draw: fan10216 to fan80111: [1975, 1970] draft, [715, 565] chapter vs [800, 800] limits; fan10211 to fan70506: [955, 975] draft, [665, 1990] chapter vs [665, 1990] limits; fan50501 to blockade: [1950, 1485] draft, [1000, 500] chapter vs [1000, 500] limits. Future bench snapshots capture the chapter roster before launch instead. Quick guards passed. No policy, live trainer or archive changes. Existing six still held out of learned export; no inference of full list legality from hulls. Other tasks retained.
+19 Dec · Tasks 7/8/14 · Epoch 210, 11 committed updates (22,000 scheduled), sampled archive only: 832 recordings / 13384 positions. Held 14 recordings; 14 chapter recordings matched stock replays by initial hull mix and team, 4 passed the old numeric test, 4 of those had different chapter costs. Both temporary exports excluded stale drafts. Verified 818 recordings / 13205 positions in full export, 3262 positions at default sampling. No edits to original data, frozen trainer, labels, search or policy. Not certification of fleet legality, strength or adoption.
+19 Dec · Tasks 7/8/14 · [Recording on/off](audit/sharp210-recording.md): replayed both candidate versions for seven campaign draws in both seats. All 14 pairs agreed on score, VP margin and seat observations. All 14 archived results reproduced. No scoring change found; keep the stale budgets excluded from learned exports. No changes to training, pilot labels or search.
+19 Dec · Tasks 7/8/14 · Supersedes the campaign budget holds for the first 12 committed steps. 14 exact candidate replays, including the original 14, matched every archived position, pilot, result and fleet with only recording metadata and point costs changed. Applied replayed pre-launch budgets by full recording digest in learned export. Verified 892 games / 14262 positions (default 3550); no budget holds in prefix. Frozen raw inputs and running Sharp training unchanged; unmatched future handoffs stay held. Pilot labels and search retained.
+19 Dec · Task 2. Room wall time replaces each captain’s local date for duel deadlines. Simulated Standard rejoin with equal start, 40:95 vs 65:21: both retained 40:95, paused and resumed with 39:95. Different starts chose the earlier timestamp instead. No unilateral settlement of conflicting backups. Real invites, drops and physical timing unverified. Sharp unchanged.
+19 Dec · Task 2 expiry play: simulated conflicting active balances of 65 vs 5 seconds with identical starts. Both books used 5 seconds, both recorded exactly one Gold timeout on that room second. Payloads 421/422 and 422/421 matched, screens Defeat 984 / Victory 1016. Not physical outage evidence.
+19 Dec · Task 2 consolidated architecture batch passed on Node 24.14.0, including 540 scripted clock conflicts and 344 unchanged reference games. Set those checks aside. Real-device disconnect and order races remain live playtest items.
+19 Dec · Task 3 · Solo Champion rerolls on Bridge Smashed. XR core and Chaos Secondary checked. Active rules now 211. Keep the owner-requested frozen 210 comparison and its original recordings/receipt corrections intact; not eligible for epoch 211 learning exports. No retagging. Future current-rules data must be gathered separately. Remaining officers, live playtest items, 3a, pilot labels and search retained.
+19 Dec · Task 3 · Isolated play: Murder with Champion still had its retry under pending bridge damage, then had none after shared End. Task 14: historical audit 13 committed steps, 974 recordings, 15,575 positions, 14 corrected budgets, no old rows exported under 211. No changes to the 210 trainer or originals.
+19 Dec · Task 3 Champion batch passed on Node 24.14.0, including 16 solo command-loss cases and 344 unchanged golden battles. Retire this check unless related code changes. No human playtest claimed.
+19 Dec · Task 3 · Normal command packages from solo for all seven editable duel lists, including Master and Archmagos rerolls, plus stronger Navy and Chaos options. Alternate Armageddon Master branch not included. Live old/new client interoperability, other officers and human playtests remain open. Task 3a, pilot labels, search and all existing priorities retained.
+19 Dec · Fleet Duel phone-size simulation: Gothic Sector Vice Admiral 100 / ↻3 showed 1,050 and blocked opening; landscape Dice Bag Iron Covenant Archmagos 100 / ↻4 from 2 bought. Not a hardware or two-human check. One recorded portrait frame playback warned about a stale intro rift, not reproduced during input.
+19 Dec · Task 3 · 54 feasible command packages (seven editable duel lists) restored at 1,000 points from both seats, 108 round trips, 426 distinct rank and Champion code cases. Crusade 3 bought rerolls impossible at 1,000 under five-group constraints; checked bounds, excluded only from this duel menu. Simulated phone picked 2 successfully. The first batch caught the example gap; replacement commander contract passed separately.
+19 Dec 12:17 UTC · Task 7. Epoch 210 masked: 30,000 scheduled, 29,920 accepted across 205 battles. 20 four-game fixtures excluded at the turn cap (16 keyed, 4 warm-ups inferred from unique skips and draws). No new Gothic comparison until 40k; no retirement or adoption. Pilot labels and search retained.
+19 Dec · Task 3 · Armageddon Master, seconded Marine hulls, separate flag eligibility and per-wave raid bonuses. Human playtest pending. Task 3a and all later tasks retained.
+19 Dec · Task 7 · First 30k, Standard only: turn 41 twice each #154, #156, #12; once each #190, #51, #188, #8, #64, #1, #175, #9, #192, #13. Warm-ups only counted separately: two each #4 and #8. These are cap observations, not proof of a broken win condition. No sheet changes or reopening verification.
+19 Dec · Task 3 · Simulated phone selected the 50-point Master and saw the Battle Barge requirement. Batch reported no commander failures; reference replay requires its own Node runtime. No live sign-off.
+19 Dec · Task 3 · Strategic Commander fittings for editable Gothic, Bastion and Armageddon duel fleets. No human or cross-version sign-off. Solo parity, other officers, 3a, pilot labels, search and prior priorities retained.
+19 Dec · Task 3 · Batch matched 344 references; only duelCommand failed (escort charge). After fix, affected contract passed 30 Navy seat cases across five order modes and a three-officer fleet. Simulated phone opened a 1,000-point Gothic lobby with three Firestorms and one 45-point squadron commander. First escort as bearer and Navy-only Armageddon eligibility provisional. Live play still open. Retire this coverage unless affected.
+19 Dec 12:43 UTC · Owner asks for same game in SINGLE PLAYER and MULTI PLAYER. Task 3, not a replacement queue. Separate networking isn't a reason for different gameplay. Use the same rules and fleet data, including secondary officers, not two copies; keep both names consistent. Compare remaining formation limits, variants, upgrades, point budgets, scenario objectives and combat/activation decisions. Preserve Standard and mutual clocks, build-only exclusions, task 3a, live tests, pilot labels, search and prior work. No further publication requested.
+19 Dec 12:45 UTC · Owner: “Make multilayer the same as singleplayer”. Prioritize shared single-player rules, screens and roster validation over separate editor features. The two-seat order book still encodes groups 0–4, five targets, packed order priority, two split-fire banks, and reserves two slots for Convoy. A complete move to arbitrary formation counts needs variable-length orders, target/patrol ids, selection, scoring, turn and recovery together. Do NOT silently drop ships or mask objectives. Keep full scenario play, deployment, unrestricted armaments and direct movement/aiming on the queue until evidenced. No change to rank of pilot labels or search. Live and dev remain distinct.
+19 Dec · Task 3 shared play. Dev title and lobby labels changed, host chart and actual Single Player muster now used by both players, including Cruiser Clash. Paired phone-size simulations: two Gothic captains agreed on both 23-value Fleet Battle formations, chose flagships, advanced to firing. Both also received both 10-value Cruiser Clash rosters, host advanced to firing. Not real devices or complete games. 29 base library IDs restored, 48 Navy parity cases, refit and Clash checks passed. 344 seeded single-player games matched before the last menu/Clash changes. Keep new roster data separate from older compact orders. Open: five groups per captain still hardcoded in movement/shooting, targeting, splits and recovery; some scenarios use adapted objectives and several fittings/special faction effects still aren't supported. Setup parity isn't battle parity. Previous release v4918 unchanged.
+19 Dec 13:09 · Mobile report: ARCS stuck at origin during ship drag. Use the hull preview position for arc and target planning before release; include the Multi Player course overlay. Broader mode parity, Sharp, pilot labels and search remain on the existing queue.
+19 Dec · Deployment rotation follow-up: manual placement preview/turn and Multi Player group bearings. Preserve forced headings. Unreviewed fan and bespoke scripted setup coverage separate from ordinary deployment. No publication requested.
+19 Dec · Fleet parity / mobile: removed the shared 20-hull display cutoff hiding Black Crusade and Renegades escorts. Applies to all long lists; no changes to templates, points, scenarios or training. Dev only.
+19 Dec · Shared builder: explicit optional Chaos commander removal below 750, clear automatically added officer when trimming below. Keep distinct campaign and mission rules.
+19 Dec · Task 11: 1000-point enemy cap requires 900+ at muster for achievement eligibility. Warn before launch without blocking play. Dev only.
+19 Dec · Task 3 parity: shared roster now carries Dominator, Exorcist and Mercury battery variants, Mechanicus Retribution nova and Inquisitorial cruiser torpedo fits by appended IDs. Five-group limit and other variants still open. No publication.
+19 Dec · Task 3: added missing owner fleets and repairable custom drafts to multiplayer picker. Run shared checks on entry, label Edit, still require valid launch. Campaign records remain separate. Five order slots, special stores, scenario/combat parity, live playtest, pilot labels and search retained. Dev only.
+19 Dec · Consolidated command harness: 11 additional named default rows compared with prior multiplayer titles. Ten below 1,000 by 10–20 points and War of the Ancients needs nightField. Edit access, not launch parity. Incomplete saved drafts opened without clearing launch checks in Fleet and Clash. Wings of Fury solo command differs from earlier preset; review separately. No live verification.
+19 Dec · Mobile Lock On confirmation: use explicit fixed-course thumb confirmation with arcs on or off. Device retest separate; previous priorities retained.
+19 Dec · Lock On dev: confirmed a 16 cm straight move by tapping bottom-right with arcs on in a simulated phone battle. Six scripted layout/arc cases passed. Not live.
+19 Dec · Lock On reach check: straight projected taps, formation and table clearance. Distinct from prior confirmation fix. Special routes including two-turn fan remain approximate; phone hardware retest open.
+19 Dec · Lock On: 222 distance/formation checks and 480 projected taps matched board inputs after correcting edge rounding. Six helm layout cases passed. Not a pixel comparison.
+19 Dec · Two-turn movement: replace combined-angle fan with initial course sector, shared drag/dial calculation and actual valid trim endpoints. Initial sector continuous; dial snaps degrees and cm. Device retest separate. Existing Sharp/pilot and multiplayer tasks retained.
+19 Dec · Dev: 723 scripted trim endpoints matched, Turn 2 focus and Lock On regressions passed. Phone simulation confirmed a 30 cm double turn at the previewed endpoint. Not published.
+19 Dec · War of the Ancients: Shroud Khopesh and Cartouche added to shared roster. Keep launch blocked for Nightmare Field (target choice, LD, order denial, sweep) and Bloodswarm (teleport raid bonus); avoid charging for inert equipment. Pilot labels and all prior tasks retained.
+19 Dec · Correction: owner copy adds War Shell (fifth fit); include hull and turret adjustments. Nightmare Field and Bloodswarm remain blocked.
+19 Dec · Two simulated captains matched a custom 1,000-point Dynasty Shroud weapons, HP and turrets. War of the Ancients itself still blocked by Nightmare Field and Bloodswarm; no in-app or release claim.
+19 Dec · Nightmare Field added to shared formations, firing choice, resolve and movement block. Bloodswarm still requires teleport raids. Keep pilot labels, search and prior queues. Verify real device, reconnect, special defenses and ordnance variants independently.
+19 Dec · 16 Nightmare checks passed. Bloodswarm follow-up supersedes prior unsupported status; verify actual War of the Ancients package and portals. Per-portal targeting, special reactions, explicit wave/field pairing and live integration remain open.
+19 Dec · War of the Ancients now passes both scripted 1,000-point captain setups. Simulated shield blocked Bloodswarm, exposed target took four portal attempts. 16 field checks passed. Actual firing controls and network play unverified, no publication.
+19 Dec · Independent Nightmare Field order with gun and wave aim; verify touch and recovery. Retain pilot labels, search and previous priorities.
+19 Dec · Two simulated phones resumed Dynasty vs Dynasty, round 2 fire. End Fire recorded 1602: Field on group 1, guns and Bloodswarm on group 2. Help overlap removed. Duel command audit passed after fixing test fixture; full batch timed out after parse, ratchet and boundaries. No live or real disconnect claim. Wave combo checked by script only.
+19 Dec · Creator: match Multi Player battle GUI to Single Player. Shared helm materials, thumb controls, ship info, orders, end phase and selection; remove fixed five-slot strips. Underlying five groups, course presets and phase commitment remain separate. Keep pilot labels and all other tasks.
+19 Dec · Dev simulated two captains on phone: ship card, Orders → Lock On, Course → Half, End Movement, Target, End Turn recorded 19 / 1. Not live. No change to group cap or movement rules.
+19 Dec · Timed landscape orders and end turn recorded correctly on simulated phones. Side columns clear centre; separate nearest from target. Five groups and preset courses remain multiplayer limitations.
+19 Dec · Shared helm dev: course drag/turn UI and book transport, 72 scripted plot round trips. Keep five-group limit open: order indexing, target bits, draw, split allocation, saved captains and activation sequencing still assume five. Not live; pilot labels and search retained.
+19 Dec · Multi Player custom group expansion in dev: target six separate from waves, variable order columns, saved activation ranks, flight/cover and deployment. Check both seats; dense deployments, long rejoin and real device checks open. Pilot labels and search retained.
+19 Dec · Six-group Standard dev check passed with two simulated phones using restored legal Gothic 1,000-point fleets. Group six plotted and both books matched after selecting enemy six on page two. Not a hit test (96 cm), live disconnect, or large-fleet certification.
+19 Dec · DONE (dev simulation) Standard group six positive damage comparison. audit/groupDamage.mjs: both seats matched across 40 paired seeds for six phases, 2 positive sixth-group damage cases with group six firing, launches held. Separate restored-order two-phone simulation (101/108, launches enabled): both displayed End 2 hull 3 : 9 and the same Violet group six Cobra removed, two surviving. Not live-device, disconnect or split-fire proof. No rule changes.
+19 Dec · Added priority: optional typed movement, solo and multiplayer; keep pilot labels, search and remaining parity work.
+19 Dec · Text Movement optional setting built in dev for normal plotted courses. Both helms passed scripted validation and two-pivot heading/distance comparison. Simulated Multi Player phone accepted 10 L30 5 and 10 L30 10 R45 0, rejected early first and second pivots. Input values injected, not physical keyboard. Special free and staged movement use existing controls. Not published.
+19 Dec · Standing parity requirement extended to faction movement, same controls, same look and same fleet editor menus. Single Player remains baseline; preserve network and clock functions.
+19 Dec · Typed solar legs, shared thrust pool, solo step controls and conditional multiplayer Necron marks in dev. Faction tab now shared. Still open: post-roll timing in Multi, charts/sun, special free-vector ships, complete menu parity and physical keyboards. Not published.
+19 Dec · Scripted two-turn, solar caps, five thrust profiles, Necron end pivot and drive cutoff passed. Shared boost preview is conditional, not guaranteed exit. Full post-roll interaction remains blocked by when Multi Player resolves orders. Ship editor shares faction tab and build screen; library navigation and battle phase menus still differ.
+19 Dec · Keep numeric drafts stable during chart taps, restore edited sail stages. Shared tabs never switch to the dummy opponent. Conditional exit requires RISK confirmation. Remaining blocker: solo rolls before movement and edits both forces, multiplayer commits groups before dice and must not edit the opponent; share the phase/roster controllers without losing network order history. Do not mark complete.
+19 Dec · Owner objection: four mandatory multiplayer menus before the shared editor. Bypass all four after scenario; optional options for map and format. Retain pilot labels, search and remaining parity backlog.
+19 Dec · Role flow: move private seat selection before scenario; guest chooses available scenario with host settings. No post-muster private setup on normal route. Real invite delivery remains a live test.
+19 Dec · Join before choosing fleet: temporary scenario membership with host acknowledgment and exclusive seat. Live disconnect verification still open; retain parity and pilot labels.
+19 Dec · Rotation parity: on-map bearings instead of pre-map roster dialog. Shared groups still auto-placed. Check reconnect during deployment in live play. Retain pilot labels and existing priorities.
+19 Dec · Removed multiplayer scenario Options detour; inline scenario-specific controls. Remaining parity and pilot labels retained.
+19 Dec · Points selector both modes; verify special scenario derived forces and engagement setup matrix separately. Keep pilot labels, previous tasks.
+19 Dec · 242 entry [points/heading text register](audit/scenarioBearings.md). Diagram-only cases, deployment exceptions and scenario-specific scaling remain open, not approved. Keep pilot labels.
+19 Dec · Solo and both multiplayer books tested 1250 Fleet Battle. Daemon Blockade 625/1150 display tested. Engagement matrix: manual alternating placement and sparse divisions remain open.
+19 Dec · Shared adjustable points buttons implemented; prior scenario checks and pilot labels retained.
+19 Dec · Manual Multi Player deployment and heading check. Keep pilot labels; test reconnect and special zones separately.
+19 Dec · [Rotation lookup](audit/rotationQuick.md): eight core locks tested at rule level; per-role exceptions, fan figures and special reveals open.
+19 Dec · [Fixed points and special force restrictions](audit/rotationQuick.md#fixed-point-limits--quick-lookup) indexed beside heading locks. Full evidence register stays separate.
+19 Dec · [Faction lookup](audit/roleIndex.md). Fleet Battle dev: two simulated phones placed five groups each and rotated the first 45°, both saw identical submitted positions and reached flagship selection. Not live or all mission layouts.
+19 Dec · [Deployment spacing lookup](audit/deploymentIndex.md) XR + fan source links. Separate minimum spacing, proximity requirements, contact markers, terrain and special arrivals. Notes only; enforcement audit open. Pilot labels retained.
+19 Dec · [All-scenario restriction lookup](audit/restrictions.md) and [additional spacing](audit/deploymentIndex.md#second-pass--19-december). Text review distinct from original diagrams, role exceptions and enforcement in both modes. Prior tasks including pilot labels retained.
+19 Dec · Tau editor split per creator; retain earlier tasks including pilot labels. Mixed historical books and scripted forces separate from fresh editor tests.
+19 Dec · Tau roster check complete (audit/tauRoster.mjs): both team slots 6 Merchant / 5 Protector / 7 common allies, all 18 base costs match XR12 L142–152. Orbital City dedicated escort exceptions XR12 L65 separate. Not a battle or multiplayer package test. Priority before release: check old Tau formation indices against pre-split ship order (online rosterMessage indexes list; ally offsets changed); multiplayer defence exclusions separate. Pilot labels retained.
+19 Dec · Tau old public fleet slot review completed: 36 slot checks, original ally IDs preserved, mixed hulls rejected. Not a live reconnect test. Pilot labels retained.
+19 Dec · Difficulty menu merged: Hard selects former Very Hard, no second tap. Normal unchanged. Pilot labels and search benchmarking separate and retained.
+
+19 Dec · [Scenario balance watchlist](audit/balance210-56k.md) · notes DONE, follow-up OPEN alongside scenario verification. 139 below 40%, 22 with a winless side; check better-sampled extremes first. Not proof of imbalance. Keep pilot labels, tuning and search separate.
+
+19 Dec · Scenario review priority per creator: [worst win rate first](audit/balance210-56k.md), all 22 winless cases before nonzero, more fixture keys first for ties. Deadline attacker first. Existing pilot labels and search tasks retained.
+
+19 Dec · Diversions #90004 boarding veto corrected in dev. Matched epoch 210 replays: 0/14 to 13/14 games with declarations, 0 to 3 wins. Balance assessment remains open; no training, pilot label or search changes.
+19 Dec · Reviewed 168 records across the other 21 winless cases; see audit/balance210-56k.md. Replay subset incomplete (20/30 exact; step 0 has no prior vector). Preserve original pilot labels and run. Diversions contact comparison replaces automatic priority in dev; 5 choice tests passed; no win gain in 14 historical fixtures. No new tuning parameter.
+
+19 Dec · [Diversions AI change log](audit/diversionsChanges.md) — original veto → automatic boarding (retired) → compare boarding and gunfire. Includes test-only Deadline intervention and evidence limits.
+
+19 Dec · [Remaining 117](audit/remaining117.md): 1,307 archived results cross-checked against all flagged rows. Review complete; fresh play and rule validation separate. Prioritize Gunnery Practice setup before AI tuning. Pilot labels and search retained.
+19 Dec · 80102 solo vs generic trial: future Sharp duel selection and learning exports guarded, not a mid-run migration. Keep the frozen preflight and pilot labels on their original schedule; rebaseline before next curriculum. Actual one-cruiser drill, other print-only verdict audits, pilot labels and search remain separate. No live changes.
+
+19 Dec · [Print-only review](audit/printTrials.md) · 19 further trials held alongside Gunnery Practice for future duel selection and new exports. Historical labels, search, active run, and public build untouched. Next: objective-specific runtime checks before reinstatement; do not reuse the frozen preflight for a different curriculum.
+
+19 Dec · [Draft verdict probes](audit/draftVerdicts.md) · six special settlements need independent objectives: Perimeter, Retrieval, Nest Raid, Planetary Disease, Points of Interest, The Corpse. Keep all 20 holds; confirm objective paths, bonuses and setups separately. Pilot labels/search unchanged.
+
+19 Dec · Retrieval 90021 possession pass · see audit/savi-guesses.md for remaining setup, timing and AI gaps. Keep excluded, no approval. Other five special settlements, search and pilot labels retained.
+
+19 Dec · Hard search presentation isolation in dev. Preserve candidate evaluation and between-candidate drawing. Check on creator hardware separately. Pilot labels/search work retained.
+19 Dec · Hard vs Hard, extended dev-copy Fleet Battle watch at 8x completed through turn 3 (entered 4). Chaos/Imperium search picks 4/5, 5/6, 5/6; 31 picks, 1984 simulations, 5 changes vs baseline, 8 ships damaged or dead. No observed battle-reference swaps; 22,845 active ship coordinate observations, no out-and-back jumps (>0.15m then within 0.02m of origin across three samples). Round 2 visual samples, nine frames per side over one second each, no rapid board switching visible. Does not exclude intermittent flicker between samples or on other hardware. Public and creator device verification open. No rules, pilot labels or training changes.
+
+19 Dec · Completed full Hard vs Hard Fleet Battle at 8x, dev only. Turn 9, Imperium 699–115 Chaos. 68 search decisions, 4308 rollouts, 8 changes. 38324 ship position samples: zero rapid out-and-back jumps by preceding criterion, zero observed live battle swaps. Turn 4 visual samples for both sides showed no board flicker. Not continuous video or public/device proof. Speed set for test only.
+
+19 Dec · Replay quit label across results and archive in dev. Pilot labels and other tasks retained.
+
+19 Dec · Replay audio in dev: new solo and duel cues. Old films lack original tracks. Duel playback on two devices outstanding. Pilot labels retained.
+
+19 Dec · Simulated phone, shortened dev Fleet Battle replay at 8x: 9 recorded effects played including nova, shield and lance. Quit during playback at snapshot 63 returned to results. Archive cue roundtrip passed with no duplicate final sound. Picture reconstruction only reported ended style target, not observed in play. Public/device and two-captain testing open.
+19 Dec · Hard search isolation check complete (dev, scripted, audit/hardFrames.mjs). 64 simulated courses, 18,254 forced frame callbacks during forks: trial positions changed; original positions, headings and HP stayed unchanged; render did not query the scene or advance its clock. Not screen captures or public/device proof. Public v5078 still behind dev. No change to game, training or pilot labels.
+19 Dec · Hard search v5078 vs dev: isolated comparison using version diff, non-plain stand-in ship, simulated frame during search. Public guard admitted frame, shallow copy shared model position and yaw (x 1→4, yaw 0→2); dev guard stopped frame and independent vectors kept originals unchanged even when written separately. Mechanism reproduced, not proof of scheduling or actual pixels on live devices. Release awaits approval.
+20 Dec · Perimeter 90006: ordinary VP removed; draft casualties scored by capital/squadron. 144 synthetic settlements passed both seats with explicit hulk states, plus 160 draft endings across 20 holds and drill exclusion check. Live trial lacks hulk interaction, not approved. Keep all 20 holds, four scoring replacements plus Perimeter gameplay, Retrieval follow-up, pilot labels and search. v5113 flicker/replay update published 19 Dec 23:58 UTC.
+
+20 Dec · all-task batch; prior queue and frozen 2,953 labels retained. Perimeter boarding/search/towing and four draft scoring/action paths implemented; 144 Perimeter synthetic results, five scenario action fixtures both seats and 160 draft endings passed. Not complete scenarios: guard setup/targetable hulk/ties, Nest clock, Disease planet and madness effects, contacts 3/11 and rift, Corpse gunfire/casualties/clock still open. No promotion to live or training. Pilot audit 58 committed steps epoch 210: 4,848 recordings / 78,162 positions, mixed seats [[9989,10036],[9434,9536]], 14 budget corrections checked, zero exported; full 2M not available. At 110k scheduled 109,704 counted. Gothic tuned vs Normal wins and Normal mirror wins /20: 20k 9/11, 40k 14/12, 60k 13/8, 80k 14/11, 100k 15/10. Descriptive only. Keep Gunnery, Deadline, deployment/rotation/Tau, two-player/device gates, 33 special ships, learned evaluation, builder and full standing queue open.
+20 Dec · Retrieval alternating blind placement, 20cm edge and mutual distance checks, route search and undo guard. Tested 100 six-wreck layouts, path crossing and 12 possession sequences; terrain and deployment order, real play and first choice open. Scripted checks passed legacy Tau slots only, basic rotation, alternate freight/eligibility and clock rating. Actual accounts, network, supported phone and delivery checks outstanding. 20 held drafts excluded by schedule test. Existing architecture counters above baseline, not approved for release.
+20 Dec · repaired clock and invite test adapters; rejoin 72 deadline cases, 10 dual returns, 10 clock expiry conflict guards and 48 passive seat cases passed, invite seat/party/format tests passed. Not human or hardware signoff.
+20 Dec · Gunnery draft solo wave logic added, no campaign effects or final table certification. Deadline cycle audit passed; automated three-generator assumption needs ground inputs, no tuning from this sample. Pending: complete source/diagram reviews and controls, multiplayer and physical device checks, full 2M labels/learner, builder, architecture and release gates; preserve prior priority queue.
+Gunnery 80102 scripted route reaches movement with one cruiser, separate six-wave/kill gate tests pass. Campaign and actual playthrough not signed off. Non-exporting epoch 210 observations not eligible to train the epoch 211 evaluator.
+20 Dec · Practice turn adapter passed 6 transitions and simulated victory (waves cleared manually, one kill injected; no natural full game). Additional pending gates: full campaign reopen and grading, editor, ratings on hardware, phone performance, balance and optional defences, rulesets last. Training/labels status is partial not a full-run result.
+20 Dec · architecture ratchet and dependency checks passed after isolating objective totals. Full reference gate blocked by runtime (Bun alias, gate requires Node). Keep established baseline; no golden replacement.
+20 Dec · Three deployment gap checks passed both seats (Raiders, Rearguard and Alien Intervention); clean scripted reruns objectiveBatch, practiceRoute, retrieval, perimeter, draftVerdicts, soloDrill, deployBearing plus parse, ratchet, boundaries passed. Opened scenario menu on simulated desktop only. No hardware, real account or full golden certification. Not published. Outstanding source gaps, remaining parity, roster replacements and learned builder work are NOT done; see preceding entries. 58-step labels not final.
+20 Dec · #8 Deadline diagnosis done: audit/balance210-56k.md, 256 offline games. Full cannon contributed to the disadvantage; zero-win streak did not recur. Source p76 setup still pending. No balance change. Other tasks including full pilot labels retained.
+20 Dec · Build room only: Ship Models on home, hull/alias index, drag, zoom and fit studies (component samples, not every possible loadout). No publish. Pilot labels and previous queue retained.
+20 Dec · Dev: rebuilt five Imperial battlecruisers and both Armageddon fits; gallery faction/class index. Previous queue and pilot labels retained.
+
+### 2026-12-20 · Space Marines — deferred by creator, reported gaps
+- [ ] Add special Chapter Tactics rules. Check source rules and applicability in solo and multiplayer first.
+- [ ] Add the Grand Cruiser option. Verify eligible hulls and list restrictions from sources before implementation in both modes.
+20 Dec · Grand cruiser refit: Avenger first, both fits. Review Vengeance and Exorcist separately. Other priorities including pilot labels retained.
+
+### 2026-12-20 · Whole model review (queued, planning only; preserve pilot labels/search priorities)
+- [ ] Catalogue all models and variants. For non-placeholders: rank performance opportunities by actual battle cost, repetition and what disappears at battle zoom. Consider simpler distant detail without losing readable class, fittings or close views. Distinguish measured savings from proposals.
+- [ ] For each remaining placeholder, propose an existing good model to adapt, needed silhouette/weapon/faction changes and any gaps without a good donor. One consolidated review.
+- [x] Six named Marine barges adapted from Imperial/Chaos battleships; confirmed fixed, assess as non-placeholders.
+20 Dec · AI frame slicing saved; Watch ×8 reached turn 1. Seeded two-Lunar 12-rollout search max uninterrupted interval 128→24ms in isolated Node, not desktop verification. Task 0 parse, ratchet, boundaries passed; full reference blocked by print-only fan50036. Do not bypass training exclusion. Pilot labels/search retained.
+
+20 Dec · Task 0 reference blocker resolved. Fixed archive replay only for 50036, training exclusion retained. Node 22.16.0 architecture batch passed: 344/344 exact, six rejection tests passed. Desktop performance still open.
+
+20 Dec · [Model review](audit/model-review.md): inventory and donor planning done, 357 entries + 282 component studies. Source geometry only, not actual frame cost. Leave battle profiling and replacements open. Six Imperial light cruiser restorations done; decoy502 now renders the monitor placeholder. Task Zero contact cleanup covers the HUD, wave width, hazards and approach; remaining registry work open. Prior queue, pilot labels and paused search retained.
+20 Dec · Pilot 200k identity scan done, see PROGRESS.md. Open: repeated key handling in archive validation, full sample and outcome reconciliation; do not export historical records as current. Architecture batch passed. Keep prior tasks and search hold.
+20 Dec · 14: verified recorded pilot/outcome encoding and exact repeats through 200k. Missing log anchors 59–91 block independent schedule proof; 2M run and whole-run labels open, frozen labels unchanged. See PROGRESS.md.
+
+21 Dec 2026 · Creator prioritises working campaigns (task 9) now, alongside ongoing Sharp. Entry → sector → legal muster → battle → appeals → return after reload. Preserve the existing task numbers, pending live verification, pilot label restart audit and paused search. See PROGRESS.md.
+21 Dec · Task 9 · DONE direct entry, saved roster return, pending appeals path and target fix in build. Staged restart checks passed for 24 lists; actual device restart and naturally played campaign remain open. See PROGRESS.md for scope. Other priorities unchanged.
+21 Dec · Task 9 current batch: attacker/site claims and raider encounters on existing chart. Keep printed chart migration, neutral raid and special appeal questions, natural campaign and live restart, pilot label reconciliation and paused search open.
+
+21 Dec · Task 9 · Done on legacy chart: optional site claims, no defender substitution, separate raid sites and base-loss handling. Scope and remaining gates in PROGRESS.md.
+
+21 Dec · Task 7 · Owner 11:58 UTC: queue big test for 400k. Alongside automatic stability and Gothic checks, tools/blind400.sh waits for epoch 210 report 400000 then uses a private copy and a pinned 200-update prefix. My sample choice: 209 scenario draws × 10 seeds × both seats × 2 arms = 8,360 scheduled battles, tuned vs Normal and Normal vs Normal. Paired score, W/D/L, exclusions and actual coverage. Fresh test seeds, no stock arm, no training writes, no automatic adoption. On interruption check /workspace/battle-blind400/status, resume with bash tools/blind400.sh (single lock). Keep pilot labels, paused search and final unseen test separate.
+
+21 Dec · Task 7 · DONE 400k blind comparison (see PROGRESS.md). 205 distinct scenarios, not 209. No adoption; training and pilot labels remain separate, search paused.
+
+22 Dec · Task 8 · Tuned 400k review DONE: [62 side notes](audit/Tuned400-side-review.txt). Follow-up traces still open; no rule changes. Separate from older 56k sample, pilot labels and paused search.
+
+22 Dec · Task 8 · DONE [deep 400k study](audit/Tuned400-investigation.txt), with initial 124 diagnostic replays. OPEN: mission validity, full event fidelity and causal intervention batch, then fresh confirmation. Not part of pilot-label reconciliation; keep that, policy gates and paused search separate.
+
+22 Dec · Task 8 follow-up · [easiest-first test list](audit/Tuned400-easiest.txt). Measure 400k Tuned on 62 selected sides vs Normal with and without Hard movement search. Record actual picks and switches, excludes, W/D/L, paired gains/losses, >50% leads. Keep separate from paused search development, pilot-label reconciliation and running epoch 210. Confirmation on independent seeds and individual causal tests remain open.
+
+22 Dec · Task 8 comparison amendment: target 20 valid pairs per side (1,240 pairs). Preserve first 635; top up and replace invalid pairs on fresh seeds. Docks is a search-disabled control. Join both batches with `python3 audit/search20.py --final` after both finish; do not call original 635-pair output final. Preserve separate pilot labels, training, paused search development.
+22 Dec · 9 / multiplayer: shared campaign progression not implemented. Decide competitive human commands vs cooperative fleet before adding shared register, chapter result and resume. 1 / public: reconcile dev-only scenarios against sources and release gates. No publication without approval. Existing priorities including pilot labels retained.
+22 Dec · 9 / multiplayer decision: BOTH versus and co-op requested. Shared chart prototype only. Full tabletop orders, fleet ledgers, chapters, recovery, long-run tests remain. Task 8 original search batch timed out at one pair; resumed from saved arms, log exclusions. Pilot labels retained.
+22 Dec · Campaign orders: dev house pool roll implemented. Check all pool missions through campaign muster and settlement; retain fan eligibility review and separate proposed variant roll. Pilot labels and search remain tracked.
+
+22 Dec · Expanded dev campaign draws; other variants, restrictive forces and full trial plays outstanding. Search scope remains 62 sides.
+22 Dec 10:55 · Commander profile lead recorded in audit/savi-guesses.md. Verify quoted abilities and exact profile before implementation; check Defensive Ring, Exterminatus! and Planetary Assault separately.
+22 Dec · Open reserve gaps: audit/reserveSources22.md — Armageddon/Bastion AdMech, commander exemptions, Obscura variant, conditional sources and hull exclusions. Keep pilot labels and existing queue.
+22 Dec · High priority deployment sequence: [12 missions and wider regression plan](audit/deploymentPlan22.md). Planning only.
+22 Dec · First deployment pass not clearance. Remaining per audit/savi-guesses.md: printed manifest/orbit, Callavell movement, relief force, manual contact layout/preview, blocked entries, compare in-game overheads; check victory timing. Architecture counts still exceed baseline. Keep pilot and search tasks.
+
+22 Dec · Learned evaluation: keep search comparison games independent for testing. For additional training examples use new seeds, both search settings, eligible reviewed scenarios only, with position snapshots and final outcomes. Preserve pilot labels and held-out families. No change to running training.
+
+22 Dec · Compatibility required, recording optional. Skip invalid or uncleared games. Preserve pilot labels and independent test splits.
+
+22 Dec · Task 14: restart reconciliation through 530k complete for observed labels (see PROGRESS.md). Still open: missing draw anchors 59–91, whole-run verification, enforce deduplication in any future historical export. Preserve frozen labels, search and scenario work.
+
+22 Dec · Task 14: deduplication implemented for exporter and archive reader. Export trial passed. Schedule proof still blocked by missing draw logs for steps 59–91. Whole-run review, pilot labels and search remain tracked.
+
+22 Dec · Creator priority: halt epoch 210 after 540k checkpoint including Gothic checks. No restart. Focus on movement search comparison and hypotheses; preserve other tasks, pilot labels included.
+
+22 Dec · First 25: audit/first25.md. Keep on hold through individual rule checks. Retrieval: verify alternating deployment, transfer and board-edge loss. Keep pilot labels and search.
+
+22 Dec · Retrieval possession test complete (8 unique). Remaining: confirm forced movement and deployment under crowding. Pilot label and search tasks retained.
+
+22 Dec · Retrieval crowding/forced checks passed both seats. Open: provisional deadlock reset in audit/savi-guesses.md, not public.
+
+22 Dec · Retrieval restart simulation complete, both sides. Not player-tested or release-cleared. Continue first 25 source reviews; tuning, search and pilot labels retained.
+
+22 Dec · 24 opening/duration comparison: Cerberus Into the Nebula references standard Blockade Run, verify edition. Tournament time limits separate from round counts. The Bait still needs pursuit setup and reinforcement checks.
+
+22 Dec · The Bait remaining: terrain, flagship fallback and exit, review entry bands and scoring assumptions.
+
+22 Dec · Blockade Run review outstanding: manual facing, scoring on exit and disengagement, zone choice. Held from release and training.
+
+22 Dec · DONE: 540k stop confirmed, do not restart. Search and hypothesis tests remain priority; pilot labels retained.
+
+22 Dec · Search acceleration priority. Keep archived three workers running. Resume fresh comparisons with five, same timeout and paired observations. No tuner restart.
+
+22 Dec · Require 20 verified matched pairs for each of 62 sides before final report, excluding invalid attempts and replacing them. Destroy the Docks is a control, not search-enabled.
+
+22 Dec · Creator clarified: collect 20 real matched pairs per side, not a display change. Do not present unfinished comparisons as out of 20. Keep search running and replace invalid pairs.
+
+22 Dec · Search priority: investigate nine excluded Rath’s Last Stand defender pairs; only two verified at coverage snapshot. Do not treat timeouts as losses or change frozen pilot.
+
+22 Dec · Blockade Run both roles passed targeted exit and bonus checks. Heading availability confirmed in rules; manual touch play remains unverified.
+
+22 Dec · Commerce Raiders standard convoy and scoring in dev. Held: upgrade selection, rearguard, leader limits and staggered raiders.
+
+22 Dec · Commerce Raiders rearguard and raider waves implemented for dev. Leader points, upgrades, edge fidelity and faction checks still open. Search and labels retained.
+
+22 Dec · Commerce Raiders: restricted forward deployment for player and AI by remaining military allowance. Transport upgrades, faction defaults and blocked placement review remain open. Dev only.
+
+22 Dec · Commerce Raiders human-list transport swaps in dev. Pending faction eligibility, Q-ship military selection, physical deployment and mobile play. Pilot labels and running search retained.
+
+22 Dec · Commerce Raiders separate Q-ship purchase in dev. Fleet eligibility, blocked deployment and mobile play still pending. Running search and pilot labels retained.
+
+22 Dec · Commerce Raiders crowding: simulated 30 standard transports from each side, bases clear within box. Full-board fallback, manual congestion, faction review outstanding.
+
+22 Dec · Commerce Raiders manual crowding passed in staged phone play: ten taps at the same spot placed 30 transports inside bounds without overlap. Not a full manual battle. Faction eligibility and overflow still open.
+
+22 Dec · Commerce Raiders simulated both roles: 36 cargo ships retained without overlap and two blocked military squadrons called for entry on turn 2. Manual recovery prompt, larger cargo loads and faction review still open. Search and pilot labels retained.
+
+22 Dec · Staged Commerce Raiders phone recovery prompt: tapped REPACK, 36 real transports placed without overlaps. Automatic prompt trigger and redeploy choice not tested end to end.
+
+22 Dec · Commerce Raiders staged phone deployment loop: crowding triggered prompt twice. Redeploy cleared every ship; Repack placed all 36 transports without overlap. Four checks passed; fleet eligibility and oversized cargo remain open. Search ETA based on 282 additional verified pairs from 15:45 to 17:46, not a guarantee for timeout replacements.
+
+22 Dec · Commerce Raiders: checked 24 lists for generic XR support. 16 eligible, 8 excluded, 10 additional lists compared with the provisional six. Simulated purchase routing, not end-to-end play. Faction-specific cargo, oversized cargo and release review remain open.
+
+22 Dec · Commerce Raiders: Tyranid attacker restriction added to fleet choices and validation. Oversized convoys and faction-specific upgrade options remain on list.
+
+23 Dec 2026 · Owner ruling: Defender, Commander and Enforcer system light cruisers follow the same general fleet support rules as Defence Monitors when the scenario provides them. XR main rulebook p.75, System Ships: all fleets except Necrons and Tyranids, including Eldar, Dark Eldar and Tau. They retain their own cruiser profiles and costs. This settles support eligibility, not scenario bans or replacements. Recorded; gameplay unchanged.
+
+23 Dec · Search open: Rath defender 15/20 pairs. Verify replacements before final comparison. Keep pilot labels and Sharp freeze separate.
+
+23 Dec · Search reasoning recorded in audit/whySearch23.md. Results separate from hypotheses. Open: verify charge-window survival and exchanged damage on paired traces; keep Rath completion separate.
+
+**Rath’s Last Stand · incomplete at 06:03 UTC, 23 Dec.** Without search: 2 wins, 11 draws, 3 losses in 16 finished games. With search: 2 wins, 11 draws, 3 losses in 16 finished games. Four matched pairs still missing. The 20 is a target only. Excluded from complete-sample conclusions. See audit/searchOutOf20.md for the latest validated table.
+
+23 Dec · Follow-up, keep pilot labels and search. Rath at 19 matched results at 08:35 UTC (one still missing). Human reinforcements, patrol card and campaign roster commissioning in dev; see PROGRESS.md. Test before closure.
+
+23 Dec · Dev complete: solo chart commissioning builder, Exterminatus selection information and edge-choice pass. Checks in PROGRESS.md, list and limitations in audit/edgeEntries23.md. No change to promotion, replacement or permanent register rules. Not published. Search and pilot labels separate.
+
+23 Dec · Task 8 movement search comparison COMPLETE, superseding all partial Rath counts. 1,240 matched pairs; 20 per side including control. Final reports audit/fullSearch23.md and audit/searchOutOf20.md. See PROGRESS.md. Pilot labels, scenario work, follow-up hypotheses and Sharp freeze separate; no adoption.
+
+23 Dec · Priority battle controls: log-only battle narration, current subplots in INFO, safe enemy inspection while moving, distinct overlapping weapon ranges and Nova arc. See audit/creator-feedback1272.md. Preserve prior queue including pilot labels.
+
+23 Dec · Battle controls implemented in dev; see design.md and PROGRESS.md. Solo controls and layer checks in audit/bridge23.mjs. No live two-captain confirmation or release. Pilot labels retained.
+
+23 Dec · Published v6160. Battle controls, patrol and entry choices, campaign builder and four added solo sheets live. See PROGRESS.md for test scope. Live two-captain verification outstanding; pilot labels and prior queue retained.
+
+23 Dec · Title and box ship refresh plus direct blank fleet creation from editor. [Placeholder tally](audit/remainingModels23.md) separates gallery reports from borrowed pieces. Keep pilot labels and prior queue.
+
+23 Dec · Blank fleet start and title refreshed in dev; phone test and ship inventory recorded in PROGRESS.md. No game update published since v6160. Pilot labels remain separate.
+
+23 Dec · One Fleet Library editor entry including earlier duel saves. See PROGRESS.md for verification scope. Prior queue including pilot labels retained.
+
+23 Dec · Adjustable editor target built in dev; checks in PROGRESS.md. Keep prior queue, pilot labels included.
+
+23 Dec · Direct Skirmish entry and Editor map access in dev. See PROGRESS.md. Retain pilot labels and existing queue.
+
+23 Dec · Move custom maps to The Battlefield per screenshot; supersedes the Editor shortcut. Keep previous queue and pilot labels.
+
+23 Dec · Title follow-up: compare the live title and four current box images with the build at each complaint. Replace the similar-looking title composition with a distinct battleship and escort formation. Keep other reports in the same check, not a new release.
+
+23 Dec · [Complaint check](audit/crosscheck23.md) complete: new three-ship title in dev, box images verified separately. No new release. Pilot labels and live two-captain check retained.
+
+23 Dec · v6189 published. Title and menu work live; see PROGRESS.md. Pilot labels and prior open work retained.
+
+23 Dec 10:00 UTC · Fix changing fleets, cancelling a name and returning to Editor as one navigation task. Preserve prior queue including pilot labels.
+
+23 Dec · Editor navigation fixes tested in dev, not yet released. Six checks in PROGRESS.md. Pilot labels retained.
+
+23 Dec 10:09 UTC · Check Hammer of Terra's missing 10 cm pivot, Dauntless, Burn Retros, Come to New Heading, narrow and wide controls. Previous editor work stays in dev; pilot labels and other queued work retained. See PROGRESS.md.
+23 Dec · Turning controls checked in dev; details in PROGRESS.md. Not published.
+
+23 Dec 10:15 UTC · Optional camera lock while aiming torpedoes. Check drag, release, confirm and return to panning; editor and turn fixes remain in dev, pilot labels retained.
+
+23 Dec · Camera lock tested in dev, not published. Five portrait checks in PROGRESS.md.
+
+23 Dec 10:17 UTC · Next: optional Launch confirmation even while panning. Check touch aim, camera lock and direct tap independently; keep pilot labels and earlier items.
+
+23 Dec · Launch confirmation complete in dev, six portrait checks passed; not published. Editor, helm and camera-lock fixes still in dev. Pilot labels retained.
+
+23 Dec · v6217 live: editor navigation, short-tap turns and both torpedo control changes released. Remaining tasks, including pilot labels, retained.
+
+23 Dec 10:22 UTC · Game page media: replace separate December 18 trailer with Victory; small menu screenshot also reported to Spawn (b990eb73-64f6-8c46-ae29-0f8d0bd3b5b2). Game title already current. Pilot labels retained.
+
+23 Dec · Page trailer replaced and confirmed attached; separate small thumbnail refresh unverified, with Spawn.
+
+23 Dec 10:25 UTC · Solo board setup: log only, fast-forward. Keep earlier pilot labels and page thumbnail follow-up.
+
+23 Dec · Setup rolls and solo fast-forward tested in dev. See PROGRESS.md. Not published.
+
+23 Dec · v6228 published, setup and solo speed live. Continuing queue: scenario fidelity and special ships, pilot labels and other previous tasks retained. Page thumbnail still unconfirmed.
+
+23 Dec 10:49 UTC · Desktop Tyrant upgrade crash first, keyboard coverage with it. Preserve scenario review, pilot labels and prior queue.
+
+23 Dec · Tyrant starter list fix tested in dev (PROGRESS.md). Opening fleet limits notice to Battle Log only. Keep prior tasks including pilot labels.
+
+23 Dec · Fleet-wide refit crash and missing upgrade tabs fixed in dev. Duplicate opening muster notice removed from screen. Verification scope in PROGRESS.md. Prior tasks including pilot labels retained.
+
+23 Dec 10:55 UTC · Tutorial direct exit first; preserve the pilot labels and prior queue, including unpublished refit fixes.
+
+23 Dec · Direct tutorial title action tested (see PROGRESS.md), dev only. Prior queue unchanged.
+
+23 Dec 11:01 UTC · Prioritize friendly ship inspection and clear stats modes. No removal of previous work or pilot labels.
+
+23 Dec · Friendly ship stats, Summary vs Full + Weapons and tutorial completion marks implemented in dev. No change to publication. Prior queue including pilot labels retained.
+
+23 Dec 11:14 UTC · Compact: creator wants shorthand without omissions. Await shorthand discussion before changing it. Confirm friendly inspection after final move separately; still dev-only. Pilot labels and prior queue retained.
+
+23 Dec 11:51 UTC · Compact discussion: armour without prow label, no duplicate Leadership test, show each weapon’s own range. Check grouping with creator before changing the cards. Prior queue including pilot labels unchanged.
+
+23 Dec 11:53 UTC · Shorthand approved. Replace Summary in solo and duel, keep Full and the previous queue including pilot labels.
+
+23 Dec · Compact shorthand complete in dev. Desktop and phone checks in PROGRESS.md. No change to pilot labels or prior queue.
+
+23 Dec 11:55 UTC · Board labels: remove special orders only. Preserve pilot labels and remaining queue.
+
+23 Dec · Special orders off ship labels, verified in dev. See PROGRESS.md. Pilot labels and prior queue retained.
+
+23 Dec · Published full build v6281. Details in PROGRESS.md. Pilot labels and remaining queue unchanged.
+
+23 Dec · Fleet editor: Torps label for the standard torpedo option. Pilot labels and prior queue retained.
+
+23 Dec · Torps label implemented; cycle tested in dev. See PROGRESS.md.
+
+23 Dec · Ship special rules visibility and source checks, starting with Emperor. Pilot labels and earlier tasks retained.
+23 Dec · Ship stats source display implemented in dev; no balance changes. Includes anointed roll explanation. Separate from outstanding pilot-label work. See PROGRESS.md.
+
+23 Dec · Battle-menu save copy in dev. Prior items including pilot labels retained.
+
+23 Dec · Deployment overlays added in dev; pilot labels retained.
+
+23 Dec · Added trophy checklists in dev. Pilot labels retained.
+
+23 Dec · Patrol War reserve text layout in dev. Prior items including pilot labels retained.
+
+23 Dec · Patrol War direct reserve marker in dev; pilot labels retained.
+
+23 Dec · Five further human edge paths in dev. See PROGRESS.md. Pilot labels retained.
+
+23 Dec · Release v6317 live. See PROGRESS.md. Pilot labels retained.
+
+23 Dec · Split order/inspection controls in dev. Pilot labels retained.
+
+23 Dec · Zoom/trim separated in dev. Pilot labels retained.
+
+23 Dec · Academy First Battle choice and win check in dev; old attempts unverified.
+
+23 Dec · Typed incoming fire on brace prompt in dev; pilot labels retained.
+
+23 Dec · Blast markers previously left the full fan visible. Clip affected approaches and preview actual travel, keeping combat resolution unchanged.
+
+23 Dec · Confirmed v6334 live: inspection, camera controls, blast previews, brace prompts and First Battle.
+
+23 Dec · Deployment: replaced static warp ring and long flights with short ship-aligned arrivals at each assigned spot. Dev only.
+
+23 Dec · Per-hull rifts: stagger the openings, one thunderclap on breakthrough instead of an explosion on close. Duel reveal also uses per-ship rings after both captains deploy. No change to turn clocks. Dev.
+
+23 Dec · Confirmed v6340 live: individual deployment rifts and thunderclaps.
+
+23 Dec · Eldar (including Dark Eldar), Necrons and Tyranids: thunder only, no deployment rift. Solo and duel. Unique FTL visuals deferred by request. Dev.
+
+23 Dec · Confirmed v6344 live: Eldar, Dark Eldar, Necrons and Tyranids keep thunder without rifts.
+
+23 Dec · Fleet catalogue: separate Stats before purchase, Previous/Next across available classes, Add ship/pair subject to the same cap and restrictions. Fitted fleet inspection remains separate. Dev.
+
+23 Dec · View beside Stats opens a rotatable, zoomable catalogue model without adding it. Dev.
+
+23 Dec · Clear Fleet and Undo Clear on editable fleet drafts. Saved copies and opponent untouched. Dev.
+
+23 Dec · Catalogue View lacked vertical camera movement. Added ▲/▼ tap or hold, W/S and arrow keys, Reset and wider initial framing. Dev.
+
+23 Dec · Ship model viewer: renamed Catalogue to Back, including already-open views. Dev.
+
+23 Dec · Imperial twin broadside battery caps: 1,360 black centres across 36 distinct models, 37 hull references. Dev.
+
+23 Dec · Three brass rings per broadside lance on 26 Imperial hull variants. Victory View now picks the actual fitted model in Bakka and Banisher. 373 list entries checked for model references, not individual clicks. Dev.
+
+23 Dec · Dorsal twin cannon middle bands removed on Siluria family. Extended broadside lance tips; verified Mechanicus Gothic rings and Victory View via Bakka. Dev.
+
+23 Dec · Weapon sweep: checked 275 model references for shared muzzle patterns, inspected patrol escort and Relentless geometry. Added 128 bore centres to three Venerable studies (gallery only), 32 to Relentless. Checked Victory, Gothic and Siluria viewer in staged Bakka. No claim of individual manual inspection for every model. Five parallel scenario reviews kept behind existing release gate pending rulings; no training approval.
+
+23 Dec · Published v6370, Fleet inspection and weapon details. Confirmed live. Five new mission reviews remain gated.
+
+23 Dec 2026 · Broadside proportions (creator screenshot): long lances, short twin guns. Dev art pass: seat ringed lances deeper, extend twin barrels and dark centres together. No changes to stats or dorsal weapons.
+
+23 Dec 2026 · Supersedes partial broadside adjustment: remove lance sleeves; align tips with twin cannon bores on mixed hulls and family reference on lance-only hulls. Preserve three rings. Dev only.
+
+23 Dec · Lunar raised lance plates hid the shaft even with aligned tips. Recess Lunar-pattern mount faces to cannon level; retain three rings and aligned muzzles. Dev.
+
+2026-12-23 · Creator approved recessed housings; equal muzzle reach superseded. Broadside lances +50% from mount face to tip. Keep cannons, housings and dorsal guns unchanged. Dev only.
+
+2026-12-23 · Creator changed broadside lance art from one to two per housing. Keep mount count, longer barrels and three rings per shaft. Visual only; no additional attack dice. Dev.
+
+2026-12-23 · Keel wing simplified per creator: one swept blade, no shield relief, studs, rods or spikes. Preserve silhouette height and weapon fittings. Dev.
+
+2026-12-23 · Creator correction to plain keel: retain one forward-facing black retrothruster at the tip, no probes or shield relief. Dev art only.
+
+2026-12-23 · Creator chose four openings per hangar instead of extra detailing. Dev: 2×2 dividers on 168 bays across 18 Imperial-pattern variants, including refits. Cosmetic only; launch capacity unchanged.
+
+2026-12-23 · Creator spotted inconsistent hangar tops after subdivision. Matched the gold header on each of four openings, 18 variants in dev.
+
+23 Dec · Imperial detailing live v6395. Generated alternatives rejected; retain the existing composition and only refresh ship models. Claude clearance review still listed in audit/sightlines23.md.
+23 Dec · Existing layouts, current Mercury and Lunar model renders live v6414 with creator approval. Verified front, back, inside and share against published images:
+cover uploaded: cdn/value.cbfbf815b8cff6beb893d41acc3ba8ca244f1f027e21e4ba7c04ae077a2b83e8.webp
+back uploaded: cdn/value.6219029b17d32fc50977a08f1855eb16657c3602f4a33094500fed6d3572441e.webp
+inside uploaded: cdn/value.77f13c85c015a5a85b0b073b0b226f27db773f7faf4f0d99247bbf2eefdd825d.webp
+share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f928265084fa.webp
+23 Dec · Dev only: repaired interrupted planetary limb behind title escort. Gameplay trailer cuts from captain footage for approval; keep off live until requested.
+23 Dec · DONE in dev only: draw planets and moons on the shared tactical surface beneath ships and movement marks. Three Cobras visible approaching, crossing centre and leaving at reported camera angle in staged visual test. Movement and fire rules unchanged. Hold for approval.
+23 Dec · LIVE ships-in-clear-view: tactical planets and moons, title planet horizon. Approved update. Neither gameplay trailer selected or published.
+
+2026-12-23 · Dev · Selected ship description: Minimize keeps a single name strip across selections; Show Stats restores the previous compact/full choice. Separate dismissible inspections and brace prompts unchanged.
+23 Dec · Task 9 · Single Campaign Menu on sector maps. Tested custom setup, cancel End and quit in isolation. No production save touched; no publish.
+23 Dec · Task 9 supersedes prior Campaign Menu: direct quit on both sector maps; no restart or end. Dev only.
+23 Dec 2026 · Clarification supersedes direct quit: Restart duplicated End. One Campaign Menu on sector maps; Save & Quit keeps progress, End permanently clears only this command after confirmation. No Restart.
+23 Dec 17:38 UTC · Published and confirmed v6451: four solo scenarios, Campaign Menu (Save & Quit / End), Minimize, planet visibility fixes. No tuning adoption.
+23 Dec 2026 · Dark Eldar free Mimic approach: replace repeated binary distance and pivot prompts with movement fan, helm trim, undo, Set Course or Hold. Keep 15 cm, one pivot, obstacles and normal turn.
+23 Dec 18:19 UTC · Dark Eldar Mimic Engine controls published and confirmed live v6454.
+23 Dec · XR Dark Eldar L35: Mimic is a basic move up to 15 cm. Removed blanket terrain and ship crossing veto for players and AI. Apply normal travel hazards, preserve turn-one move. Dev.
+23 Dec · XR Mimic Engine (creator supplied): first enemy marker contact within 30 cm permits the torpedo line. Corrected wide arcs, marker radius and contact order; ram hits and boarding declarations expose attacker. Solo dev.
+2026-12-23 · Creator request: Setting the Table starts at 8× instead of 1×. Manual cycling and battle speed unchanged. Dev.
+2026-12-23 · Mobile: orbit switch moved from overlapping shooting row to Actions during battle, both directions. Dev.
+2026-12-23 · Published v6459: orbit via Actions on mobile, 8× setup, solo Mimic movement and targeting corrections. Confirmed live.
+2026-12-23 · Dev: mobile trophy and medal pages separate Back from paging, clear result controls and space cards for smaller screens.
+2026-12-23 · Published v6463: roomier mobile trophies and medals, unobstructed navigation. Confirmed live.
+2026-12-23 · Creator request: Wolfpack Tactics Expert changes from 75% escort points to no capital ships or at least two escorts per capital ship by count. Five wins, same progress, solo and duels. Dev.
+2026-12-23 · Green Tide campaign drafts: add Looted Cruisers to native catalogue. XR Orks L112–120, three native kroozers per looted cruiser. Dominator nova becomes front FP6 30cm Killkannon. Dev.
+2026-12-23 · Published v6467: Green Tide campaign Looted Cruisers and Wolfpack ship-count rule. Confirmed live.
+2026-12-23 · Dev: Looted Cruisers in regular Green Tide muster as well as campaign drafts, separate from Save/Clear. Fixed rosters excluded.
+2026-12-23 · Published v6469: Green Tide Looted Cruisers in regular muster. Mobile add checked with three Bashas. Confirmed live.
+2026-12-23 · Dev: Hold On to Your Butts lowered from five ramming kills to one at creator request. Same saved counter and trophy.
+
+24 Dec 2026 · 10:34 UTC · Read Claude Reviews 21–23. Task 7 restart: 15 cm battleship turn option repaired. Old run /tmp/sharp23-1633 stopped during update 47, 46 recorded updates (92,000 scheduled slots, not clean completions). Kept separate. Fresh /tmp/sharp24-1033, run-name 88477287, 200k target, independent of laptop. No adoption. First step started, 147 eligible scenarios. Pilot labels/search unchanged.
+24 Dec · Release checks: 118 sourced solo fan missions, including Treasure Fleet, Reunion at Daemon Run and Surprise at Lachlon II. 60 held, 33 incomplete assets. Lachlon uses the original text for the 120cm orientation rather than the later diagram; interpretation shown in game. Claude reports Academy 1–4, 6–8 finished, remaining six opened. One-ram trophy pending publication with lessons, 15 cm AI pivot and missions.
+24 Dec · v6480 confirmed live. Three reviewed solo missions (118 total), battleship pivot, Academy fixes, ramming trophy and result highlights. Quick checks, solo catalogue and opening Academy list passed. Sharp training separate, not adopted.
+
+24 Dec · v6490 confirmed live at 13:14 UTC. Claude’s nine changes: five guided Naval Academy lessons, phone coaching, drill corrections, Auto Fire at Will and free gravity turn before All Ahead Full. Automated Academy coach, orders, practice, shields and auto-fire checks passed (6/6 guns fired, torpedoes held, orbit prompt checked); not a manual playthrough of all lessons. Sharp remains separate.
+
+25 Dec · Task 7 recovery supersedes 24 Dec working path: /workspace/sharp25-0615 · f7ff7833 · epoch 227 from a5935b5. Keep the old 44 updates separate (files no longer available). New run uses tools/tune-sharp.sh and audit/run25/checkpoint.py. No adoption until review and approval.
+
+25 Dec · Task 7 owner restart · f7ff7833 stopped during step 16, never resume. Preserved 15 steps (7,474/7,500 matched sets), checks, tag and all 216 available recordings from this run; verified round trip in audit/run24/README.md. Dec 23/24 temporary runs not present. New 7c8e14e7 at /workspace/sharp25-1127, from c8e5c5d, rules 230, step 1 started 11:27 UTC, 163 scenarios; recording all eligible games. Verified first sample: 7 candidate saves, 6 fan mission games, movement and dice present. 100 updates scheduled then compare, no adoption. Warp Space solo dev; warp audit, packing and pilot checks passed. Live v6490 unchanged.
+
+25 Dec · 11:46 UTC · Claude handoff · Task 7 fresh run /workspace/sharp25-1127 · 7c8e14e7 · epoch 230 · first update complete, 497/500 matched sets, 3 skipped (indices 24, 35, 108). Recovery copy verified. Scheduled slots are not save counts. Retired f7ff7833 handoff in audit/run24/README.md. Do not resume the old run.
+
+25 Dec · 11:46 UTC · Claude handoff · Task 7 fresh run /workspace/sharp25-1127 · 7c8e14e7 · epoch 230 · first update complete, 497/500 matched sets, 3 skipped (indices 24, 35, 108). Recovery copy verified. Scheduled slots are not save counts. Retired f7ff7833 handoff in audit/run24/README.md. Do not resume the old run.
+
+Task 7 · 25 Dec · 17:29 UTC · Sharp 7c8e14e7 (rules 230) · 21/100 updates verified. 41,736 battles counted in 10,434 complete sets, 66 sets excluded. Still training; final review and adoption pending. See PROGRESS.md for the 20k and 40k checks. Do not start another run.
+
+25 Dec · 18:48 UTC · Task 7 · 7c8e14e7 still running, 26/100 updates backed up. 51,680 battles counted; no scenario overlap with rules changes 231–240. Next comparison at 60k scheduled. Review pending, no adoption. See PROGRESS.md.
+
+26 Dec · Sharp 7c8e14e7 55/100 milestones and comparisons through 100k in PROGRESS.md. Continue as a frozen study, not as current-rule play. Recheck older recordings using unpacked positions for rule version 245 before using any in learned evaluation. No adoption.
+26 Dec · Task 8 eligibility count through step 55 done: 98,270/109,450 recordings pass version 245 after unpacking. Exclude the remaining 11,180 when selecting for current evaluation, keep originals. Later steps and rule revisions need their own check. Pilot labels and paused search retained.
+26 Dec · Task 0 · Savi followed reviews 45–50. Build, deployment, bonus points and result selection batch done, full architecture check passed. See audit/architecture-plan.md and PROGRESS.md. Remaining: first-placement choices, special prompts and further shared settlement branches where useful. No adoption or release.
+
+- [x] 2026-12-26 · Full architecture batch after mission dispatch changes — 344/344 reference games match, deployment and scoring assertions passed. See [progress](PROGRESS.md). Dev only.
+
+- [x] 2026-12-26 · Full architecture batch after mission dispatch changes — 344/344 reference games match, deployment and scoring assertions passed. See [progress](PROGRESS.md). Dev only.
+
+26 Dec · Task 7 · 63/100 frozen updates backed up, 125,288 counted. 120k check recorded in PROGRESS.md. Pending: finish, held comparison and decision before weights or fleet search; keep pilot labels separate. No new run.
+26 Dec · Follow-up · Profile the phone's slow frame during battle log/recording on recurrence before changing replay behaviour. No evidence yet of a persistent problem.
+
+26 Dec · Task 0 · First placements and special prompts done in dev, 344 reference replays and 38 before/after battles matched. Next: shared settlement where clearer. See PROGRESS.md.
+
+26 Dec · Task 8 · Eligibility through update 63 under rules 246 complete: 112,507/125,386 pass. See PROGRESS.md. Recheck later steps and subsequent rule changes before use. No adoption.
+
+26 Dec · Sharp frozen study at 84/100 verified. Task 8 now running independently of Task 7 per the new checkpoint order. Savi preparing first local ~100k curve from recovered 227 and 230 recordings filtered under 247. Claude: other-machine recordings not available here; keep the pooled checkpoint open. Standard turns for training, whole 40/80 families and separate initiative games reserved. Still open: pilot review, handset frame profiling, shared mission settlement, next Sharp checks and later decision gates. No promotion, list search or publishing.
+26 Dec · Procedure, splits and gates for the first local evaluation: [checkpoint](audit/checkpoint26.md). Keep the full 240-game alternate-turn test batch apart (14 games forced standard). The task 7 milestone history and Task 8 dry run are in [progress](PROGRESS.md).

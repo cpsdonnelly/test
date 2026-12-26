@@ -1,0 +1,54 @@
+{
+  "rules": 247,
+  "games": 100467,
+  "positions": 398757,
+  "fixtures": 25418,
+  "bySource": {
+    "71630eb7a072": 185,
+    "b859da22229c": 100042,
+    "a21ee1062a4d": 240
+  },
+  "byFamily": {
+    "40": 11004,
+    "80": 8660
+  },
+  "initiative": 226,
+  "forcedStandard": 14,
+  "splits": {
+    "train": {
+      "games": 72596,
+      "positions": 288213
+    },
+    "holdout": {
+      "games": 19872,
+      "positions": 78770
+    },
+    "test": {
+      "games": 3958,
+      "positions": 15722
+    },
+    "val": {
+      "games": 4041,
+      "positions": 16052
+    }
+  },
+  "parts": [
+    {
+      "part": 0.25,
+      "games": 18189,
+      "positions": 72173
+    },
+    {
+      "part": 0.5,
+      "games": 36227,
+      "positions": 143828
+    },
+    {
+      "part": 1,
+      "games": 72596,
+      "positions": 288213
+    }
+  ],
+  "overflow": 32416,
+  "oldRules": 11425
+}

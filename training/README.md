@@ -61,11 +61,11 @@ git clone https://github.com/cpsdonnelly/test.git && cd test/spawn-bfg
 
 ```bash
 spawn login
-git clone https://git.spawn.co/@thepangaean/battlefleet-heretek-s-tactica.git && cd battlefleet-heretek-s-tactica
+git clone https://git.spawn.co/@thepangaean/battlefleet.git && cd battlefleet
 ```
 
 All commands below run from that folder. They are CPU-bound: `WORKERS` sets how many games play at once (default 4); each worker uses about 300 MB of memory.
 
 ## Rules epoch
 
-Every game records the rules version (`RULES_EPOCH` in `learned/rules-epoch.mjs`, 218 on 24 Dec). The learned evaluation refuses games from another epoch, so after a rules change, data from before it is dropped. Tuning runs started on older code should be restarted, not resumed.
+Every game records the rules version (`RULES_EPOCH` in `learned/rules-epoch.mjs`). The learned evaluation refuses games from another epoch, so after a rules change, data from before it is dropped. Tuning runs started on older code should be restarted, not resumed.
