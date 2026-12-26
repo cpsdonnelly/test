@@ -7,6 +7,8 @@ import {BLOCK,forTraining,gamesIn,packGame,readGame,recorder,savedFiles,unpackGa
 import {ONLY,RULES_EPOCH,currentRules} from '../learned/rules-epoch.mjs'
 assert(currentRules({rules:222,scen:'raid'},230));assert(!currentRules({rules:221,scen:'raid'},230),'222 changed the rules for everyone');assert(!currentRules({rules:228,scen:'fan80101'},230));assert(currentRules({rules:229,scen:'fan80101'},230));assert(!currentRules({rules:231,scen:'raid'},230));assert(!currentRules({rules:RULES_EPOCH-1,scen:'raid'},RULES_EPOCH+1),'an unlisted version refuses everything')
 assert(Object.keys(ONLY).every(n=>+n<=RULES_EPOCH))
+{ const game=(low,worlds,scen='raid')=>({rules:244,scen,snaps:[{ships:[{low}]}],terrain:Array(worlds).fill({kind:'planet'})}),ok=(...a)=>currentRules(game(...a),245)
+assert(ok(false,1)&&ok(false,2,'fan70106'));assert(!ok(true,1)&&!ok(false,2),'245 spoiled only low orbit and second-planet games') }
 const dir=fs.mkdtempSync(os.tmpdir()+'/packing-')
 const all=async(d,cut)=>{const out=[];for(const f of savedFiles(d))for await(const r of gamesIn(d+'/'+f,cut))out.push(r);return out}
 try{

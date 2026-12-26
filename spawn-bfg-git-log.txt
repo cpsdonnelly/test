@@ -1,3 +1,4 @@
+2bfb9516 2026-12-26 Claude Low orbit lances need a 4+ everywhere, one planet per table, and terrain saved per position
 7e8dc785 2026-12-26 Claude Start-of-turn rules in three missions now wait for the right player's turn
 2c4bf49a 2026-12-26 Claude The Shattered Gate: the gate, its explosion and rift, and the Eldar reserve
 73296018 2026-12-25 platform edited architecture
@@ -397,4 +398,3 @@ ace2ee3b 2026-12-23 savi edited SAVI TASKS and design
 25f53d28 2026-12-23 savi edited marsTurn23
 adc3daf7 2026-12-23 savi Keep turn controls when a tap stops at the legal minimum or maximum. Turn on the spot with Burn Retros
 dda3a78a 2026-12-23 Claude Tunable teamwork weights, and no more endless deployments in long training runs
-f4476912 2026-12-23 savi edited creator feedback1272

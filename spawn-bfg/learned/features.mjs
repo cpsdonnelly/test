@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 13   // 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 14   // 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 9, HD = 6, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 64
 
@@ -166,12 +166,14 @@ export function encode(rec, k) {
   }
   for (const m of snap.mines || []) { const [x, z] = view(p, m.x, m.z, 0), r = blank(T_MINE, m.team === p ? 1 : 0, x, z, 0); ordnance(r, rec, [m.fid], null, m); ents.push(pad(r)) }
   for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
-  for (const t of rec.terrain) {
+  /* The table as it stood then: a comet drifts and a broken gate leaves a rift. Games before 26 December saved it once, at the end. */
+  const terrain = snap.terrain ?? rec.terrain
+  for (const t of terrain) {
     const [x, z, rot] = view(p, t.x, t.z, t.rot ?? 0), r = blank(T_TERRAIN, 0, x, z, rot)
     const k2 = TERRAIN.indexOf(t.kind); r.push((t.r ?? 0) / 2, (t.a ?? 0) / 2, (t.b ?? 0) / 2, (k2 < 0 ? TERRAIN.length : k2) / TERRAIN.length); ents.push(pad(r))
   }
   // Ships and ordnance precede blast markers and terrain. Only the latter share a soft budget.
-  const active = ents.length - snap.blasts.length - rec.terrain.length
+  const active = ents.length - snap.blasts.length - terrain.length
   const kept = ents.slice(0, Math.max(MAX_ENT, active))
   const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = points[p], ptsThem = points[1 - p]
   // bfgMind already in team order

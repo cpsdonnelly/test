@@ -227,7 +227,7 @@ if(!isMainThread){
       tr:Object.keys(w).filter(k=>!PLAIN_W.has(k)&&w[k])}))})
   const PLAIN_W=new Set(['name','fp','range','lance','mount','bays','loaded','torp','speed','arc','arcs','min','kind'])
   const snapshot=team=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
-   return {turn:a.G.turn,max:a.maxTurns(),after:team,vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
+   return {turn:a.G.turn,max:a.maxTurns(),after:team,terrain:terrainOf(),vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
     mines:(a.G.mines||[]).map(m=>({team:m.team,x:r1(m.x),z:r1(m.z),kind:m.kind??null,fid:sid(m.from),flags:flagsOf(m)})),
     salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw),fid:sid(v.from),fids:(v.parts||[]).map(q=>sid(q?.carrier18||q?.from)).filter(i=>i!=null),flags:flagsOf(v)})),
     waves:(a.G.waves||[]).map(w=>{const sq=Array.isArray(w.sq)?w.sq.map(q=>q.kind??q):[],src=i=>w.parts?.[i]?.carrier18||w.from
@@ -398,7 +398,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         if(chapterBudget&&!chapterBudget.chapterLists.every((list,i)=>list===a.G.fleets?.[i]?.list))throw Error('chapter fleets changed '+key)
         const budget=chapterBudget??{muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i))}
         const rec={purpose:process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
-        ...(minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:terrainOf(),fleet:Object.fromEntries(statics),lastTape,snaps}
+        ...(minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:snaps[0].terrain,fleet:Object.fromEntries(statics),lastTape,snaps}
         save(rec)}
     }
     return {...(pilot?{played:playedRows}:{}),score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}

@@ -57,7 +57,7 @@ export const setupByCode={
   {attack:false,rows:[6,11],turn:2,x:-9,z:-6,label:'Cruiser Group Baruch'},
   {attack:true,rows:[0,2],turn:3,x:9,z:-.8,label:'Warmaster Bale'},
   {attack:false,rows:[0,6],turn:4,x:9,z:6,label:'Battle Group Sankara'}]},
- '60201':{standard:true,fleet:'printed',printed:'arcianr',arcianr:true,zone:3,phenomena:'random',names:['TAU','TYRANIDS'],
+ '60201':{standard:true,fleet:'printed',printed:'arcianr',arcianr:true,zone:3,phenomena:'random',planetPlaced:true,names:['TAU','TYRANIDS'],
   page:{table:[180,120],map:['p 20 60 Ar’Cianr','a 150 0 30 120 Tau fleet and convoy'],turns:0,first:null,rule680:'Two of three: lose no Tau capital ship · land 10 assault points · let no Tyranid capital of Forces 1 and 2 escape'}},
  '40126':{standard:true,fleet:'printed',printed:'executionHour',executionHour:true,noWithdrawal:false,names:['CHAOS','IMPERIAL'],arrivals:[
   {attack:true,rows:[0,1],turn:1,x:9,z:0,label:'Charybdis',edge:3},

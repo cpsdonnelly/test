@@ -422,3 +422,10 @@ Readings: distances from the gate's centre and a 12cm base, from the diagram; ho
 About 28 AI games on the final rules, four pairings: every one ran to its end. Eldar held or lost the gate about equally; without Eldar somebody held it in about a third.
 
 **Whose turn it is.** `turnStart` runs while `G.actor` still holds the previous player, so its tests for "the defender's turn" were half a turn off. The gate, the Abhorrence's relief, guns, tow question and fall, and the comet's scan now run in `facTurn(team)`, which is given the right side. Put any new "at the start of your turn" rule there. Rules epoch 244, those three missions only.
+
+## Review 48 · Low orbit lances, one planet, moving terrain
+
+- Owner's ruling (26 Dec): lances need a 4+ to fire in low orbit in every battle (XR p.54). Ground defences stay exempt.
+- XR core s.39 allows one planet. `worldTaken()` tells the random roll, the AI's placement and the player's menu when a mission will place its own. Planetary Assault, Exterminatus, Iyanden and Fall of Ar'Cianr used to roll extras. Apotheosis, Hunter Prey and Wrecks O'Plenty print two and keep them. `audit/oneWorld.mjs`.
+- Saved games hold the terrain at each position, stored only when it changes. It was read once, at the end, so a comet or a broken gate's rift looked as if it had always been there. Feature version 14.
+- Rules epoch 245 retires only games with a ship in low orbit or a random second planet.

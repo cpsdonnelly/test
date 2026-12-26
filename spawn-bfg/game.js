@@ -9837,6 +9837,8 @@ async function rollSun() {
   say(`${sunDial45(G.sun)}  Sunward · ${G.sun.x?"short":"long"} edge (D6: ${v})`, G.sun.hot ? "this close to the star, gunnery fired sunward doubles its range shifts" : "Eldar sails still use this edge · normal gunnery shifts");
   await sleep(1.3);
 }
+/* XR core s.39: at most one planet. True when one is on the table, or the mission is about to place its own. */
+const worldTaken=()=>terr().some(t=>t.kind==='planet')||!!(G.strike75||G.exe76||G.iy||scenarioRules(G).planetAssault||missionPlan().armada||missionPlan().planetPlaced||missionPlan().brood==='nightmare')
 async function randomTerrain() {
   G.effects??={flares:0,bursts:0,flareDone:false};
   // XR core s.39: the table in 60cm squares, so 3 x 2 on this 180 x 120 table
@@ -9844,7 +9846,7 @@ async function randomTerrain() {
   for (const [zi, zn] of [[0, "far"], [1, "near"]]) for (const [xi, xn] of [[0, "left"], [1, "centre"], [2, "right"]]) { areas.push([-HW + xi * 6, -HW + xi * 6 + 6, -HD + zi * 6, -HD + zi * 6 + 6]); names.push(`${zn} ${xn}`); }
   if(isApotheosis()){areas.length=names.length=0;for(let i=0;i<alurmen.rolls;i++){areas.push([-HW,HW,-HD,HD]);names.push(['first','second','third','fourth'][i])}}
   let fields=0;const sparse=missionPlan().sparse?d3():Infinity
-  const zone = G.ter.zone; let planet = !!G.strike75||missionPlan().armada||missionPlan().planetPlaced||missionPlan().brood==='nightmare';
+  const zone = G.ter.zone; let planet = worldTaken();
   for (let i = 0; i < areas.length; i++) {
     if(missionPlan().openPassage&&i%3===1)continue
     const v = d6(), squares = missionPlan().squares; G.dice = [{ v, hit: squares ? v > 1 : v >= 4 }]; play("dice", .6);
@@ -9917,7 +9919,7 @@ async function placeTerrain() {
 // the table's mind: a field, cloud or rift between the fleets, nearer your side
 function aiPiece(turn=1) {
   const who=zone754()?winName(turn):"Chaos";
-  const opts = ["rocks", "rocks", "cloud", "cloud", "rift"]; if (!terr().some(isPlanet)) opts.push("planet");
+  const opts = ["rocks", "rocks", "cloud", "cloud", "rift"]; if (!worldTaken() && !terr().some(isPlanet)) opts.push("planet");
   const kind = opts[Math.floor(Math.random() * opts.length)], P = makePiece(kind, kind === "planet" ? ["small", "medium", "large"][Math.floor(Math.random() * 3)] : undefined);
   let best = null, bv = -1e9;
   for (let k = 0; k < 300; k++) { const x = (Math.random() * 2 - 1) * (HW - 1), z = (Math.random() * 2 - 1) * (HD - 1.6); if (!pieceOK(P, x, z)) continue; const v = (kind === "cloud" ? -z : z) * .3 + Math.random(); if (v > bv) { bv = v; best = [x, z]; } }
@@ -12172,7 +12174,7 @@ async function fire(s, t, allocated=null) {if(s.warpHidden||t.warpHidden||s.slee
     G.busy=false;return !!fallback.size;
   }
   const split=allocated||t.dead?null:await split48(shots,t);
-  if(G.abhor)shots=lowGate(shots)
+  shots=lowGate(shots)
   if(inWarp()&&shots.length){const W=warpShots(shots,m=>distCm(m,t),d6);if(W.dice.length){
     for(const {w} of W.lost)w.fired=true
     G.dice=W.dice;play('dice',.6);say(s.name+' · warp currents',W.lost.length?W.lost.length+' of '+W.dice.length+' long-range weapons lost':'Every long-range weapon holds true');await sleep(.6)
@@ -13340,7 +13342,7 @@ async function fireAtOrd(s, o) { if(!o.stone1048&&s.faction==='tyranids'&&!marke
   if(select380&&!isAI(s.team))offered=await choose380(s,o,offered);
   if(!offered.length){G.busy=false;return}if(G.aaUnit)G.aaCommitted=true;
   const allowed=o.stone1048?offered:await priorityOK(s,o,offered,markers);
-  if(G.abhor)allowed.splice(0,allowed.length,...lowGate(allowed))
+  allowed.splice(0,allowed.length,...lowGate(allowed))
   if(inWarp()){const W=warpShots(allowed,m=>distCm(m,o),d6);if(W.dice.length){for(const {w} of W.lost)w.fired=true;G.dice=W.dice;say(s.name+' · warp currents',W.lost.length+' of '+W.dice.length+' long-range weapons lost');allowed.splice(0,allowed.length,...W.kept)}}
   if(!allowed.length){G.busy=false;return}
   taped('defend',s,o);teach(s,'ordfire');
@@ -17482,7 +17484,7 @@ function drawTerrain(phone) {
   }
   hide(hud.tGo); hide(hud.tAgain); hide(hud.tHead);
   // placing: the palette, yours to pick from on your turn
-  const mineT = TT.step === "place" && TT.turn === 0 && TT.wait, hasPlanet = terr().some((T) => T.kind === "planet");
+  const mineT = TT.step === "place" && TT.turn === 0 && TT.wait, hasPlanet = worldTaken();
   const NAMES2 = { "planet:small": "SMALL PLANET", "planet:medium": "MEDIUM PLANET", "planet:large": "LARGE PLANET", rocks: "ASTEROID FIELD", cloud: "GAS/DUST CLOUD", rift: "WARP RIFT", done: "✓ I'M DONE PLACING" };
   const shown = hud.tPal.filter(({ k }) => mineT && !(k.startsWith("planet") && hasPlanet));
   hud.tPal.forEach(({ k, b }) => {
@@ -19739,7 +19741,10 @@ function troopships(F){
  const own=printedWorld()?F.units.flatMap(u=>u.ships).reduce((n,[c])=>n+(c==='smstrike'||c==='smbarge'?POINTS[c]:0),0):0
  return Math.ceil((LIMIT_(ATK())-own)/500)*2
 }
-async function assaultPlanet() {const world=printedWorld();if(world){G.apZone=ZONES[world.zone];for(const t of G.terrain.filter(t=>t.kind==='planet')){for(const f of t.things??[])destroyFx(f);G.terrain.splice(G.terrain.indexOf(t),1)}}if(G.iy)G.apZone='Primary Biosphere';
+async function assaultPlanet() {const world=printedWorld();if(world)G.apZone=ZONES[world.zone]
+  /* A hand-drawn or hand-placed planet gives way to the mission's own, with its rings. */
+  for(const p of G.terrain.filter(t=>t.kind==='planet'))for(const t of G.terrain.filter(t=>t===p||t.kind==='ring'&&Math.hypot(t.x-p.x,t.z-p.z)<.01)){for(const f of t.things??[])destroyFx(f);G.terrain.splice(G.terrain.indexOf(t),1)}
+  if(G.iy)G.apZone='Primary Biosphere';
   if (!G.apZone) {
     if (isAI(DEF())) G.apZone = "Primary Biosphere";
     else G.apZone = (await ask({ title: "You defend: pick the battlezone", body: "the world you hold sits in\nthe primary or inner biosphere", yes: "PRIMARY", no: "INNER" })) ? "Primary Biosphere" : "Inner Biosphere";
