@@ -165,6 +165,13 @@ supports. The rule combination is the one place with an explicit combined code, 
 
 Since 25 December every game is saved, magazine missions included (before that only the 31 rulebook battles were, and one game in 24). `packing.mjs` stores each field of each ship as its value over time and compresses 100 games as one block: 4.2 KB a game against 20 KB before, with actions and dice added. `data.mjs` reads entity rows from disk, so the training set may be larger than memory; allow about 33 KB of disk a game for the arrays at 4 positions a game.
 
+## How many games (owner, 26 Dec)
+
+Train at about 100,000, 250,000 and 500,000 games instead of waiting for 2 million. The 10,000-game trial's lowest validation log loss was
+0.61 with a quarter of the games, 0.53 with half and 0.53 with all; the linear baseline had 0.49. So the network had not caught the baseline,
+and 10,000 games can't show where it levels off. Go past 500,000 only if the last doubling still helps. Then test in matches against the
+hand-written evaluation at the same search and thinking time; self-play starts once the network wins that.
+
 ## How to run it
 
 ```

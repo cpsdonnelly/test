@@ -17,7 +17,7 @@ cd learned && npm i && cd ..                                 # once; never commi
    SNAP=snaps SNAPRATE=1 VARIED=1 SCENS=all MATCHES=random:60 WORKERS=4 node sharpbench.mjs compare sharp heur 4 data1
    ```
 
-   **How many games:** a tuning run now saves every game (about 4 to 5 KB each, so about 1 GB for 200,000), magazine missions included. Runs started before 25 December saved only 1 game in 24, rulebook battles only. There is no known right number: train on a quarter, half and all of what you have, and record more only if the last doubling still improves the validation score. The training arrays need about 33 KB of disk a game.
+   **How many games:** a tuning run now saves every game (about 4 to 5 KB each, so about 1 GB for 200,000), magazine missions included. Runs started before 25 December saved only 1 game in 24, rulebook battles only. The plan is to train at about 100,000, 250,000 and 500,000 games, adding everyone's runs together, and to go further only if the results are still improving. At each point train on a quarter, half and all of the games (`PART=0.25`, `PART=0.5`, `PART=1` in front of the training command), and record more only if the last doubling still improves the validation score. The training arrays need about 33 KB of disk a game.
 
 2. Turn the saved games into training arrays (90% train, 5% validation, 5% test, split by game so one game's positions never land in two splits):
 
