@@ -14578,7 +14578,7 @@ async function searchPick(team,lead,ms,mv,cands,order){
   // the verdict uses only the last round's dice: the earlier rounds chose the challenger, so on those it looks better
   // than it is (winner's curse)
   const ch=alive2[1],d=ch?diff(ch,n,n>K?n/2:0):null,Z=cfg.z??1;
-  const best=d&&d.m>Z*d.se?ch:base;
+  const best=globalThis.bfgPick?.(team,lead,list,d&&d.m>Z*d.se?ch:base)??(d&&d.m>Z*d.se?ch:base);   // bench: self-play records the candidates and sometimes tries another
   const S=globalThis.bfgSearchStats??={picks:0,changed:0,rollouts:0,ms:0};S.picks++;S.rollouts+=list.reduce((a,c)=>a+(c.vals?.length||0),0);S.ms+=Date.now()-t0;if(best!==base)S.changed++;
   if(cfg.log)globalThis.bfgDbg?.('pick turn',G.turn,'ship',G.ships.indexOf(lead),'cands',list.length,'ms',Date.now()-t0,'n',n,'challenger',d?d.m.toFixed(1)+'±'+d.se.toFixed(1):'-',best===base?'keep':'SWITCH');
   return best;

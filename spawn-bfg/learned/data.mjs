@@ -18,7 +18,7 @@ export function loadSplit(dir, meta) {
   if (size !== off[n] * F * 2) throw Error('entity rows do not match their index in ' + dir)
   return {
     n, off, glob: buf('glob.f32', Float32Array), scen: buf('scen.u8', Uint8Array), ctx: existsSync(dir + '/ctx.u16') ? buf('ctx.u16', Uint16Array) : null,
-    margin: buf('margin.f32', Float32Array), result: buf('result.u8', Uint8Array), game: buf('game.u32', Uint32Array),
+    margin: buf('margin.f32', Float32Array), result: buf('result.u8', Uint8Array), game: buf('game.u32', Uint32Array), own: existsSync(dir + '/selfplay.u8') ? buf('selfplay.u8', Uint8Array) : null, judged: existsSync(dir + '/judged.f32') ? buf('judged.f32', Float32Array) : null,
     ENT_N: meta.ENT_N, GLOB_N: meta.GLOB_N,
     // the entity rows of position i, as arrays of numbers (what features.encode returned)
     rows(i) {

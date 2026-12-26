@@ -770,3 +770,9 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 - Hard: tuned 256.5/494 (51.92%), frozen Hard 247/494 (50.00%), score gain and SE [1.9231, 1.6896] pp, combined metric gain and SE [55.8563, 27.2803]
 - combined: tuned 540.5/988 (54.71%), frozen Hard 526/988 (53.24%), score gain and SE [1.4676, 1.3396] pp, combined metric gain and SE [55.2733, 21.3397]
 No adoption or live change. Separate from Task 8. See audit/run25/7c8e14e7/review-summary.json.
+
+26 Dec · Review 57 reply in audit/claude-batch-review-3.md. Task 8 match study: /workspace/net26/src frozen from 7c1c3b2 plus the saved full network, id 89fc166af560, game 87442b0363be, match rules 249. Original prediction data and its holdout are frozen at 247, not a re-certified training pool. Verdict unit checks passed. Started tools/net-match.sh with 3 workers, 6,2 vs 7,2 at /workspace/net26/h7; timing-only pause at pair 20. Resume in same folder if in tolerance. No change to play.
+
+26 Dec · Task 8 local 100k full predictor, frozen 247 held-back evaluation complete and reported to Claude under review 57. Convoy and pursuit together 48,960/77,966 positions correct (62.8%). Across the entire holdout 49,598/78,770 (63.0%) vs linear 63.3%, log loss 1.1207 vs 0.8155, margin RMSE 0.2379 vs 0.2770. No training on these positions. See audit/eval26/holdout.json. Separate timing and match test still pending, no adoption.
+
+26 Dec · Task 8 timing accepted at 20/20 valid pairs: network/hand thinking time 0.9631, within 0.90–1.10. Kept 6,2 vs 7,2 and resumed in /workspace/net26/h7 (400 + 150 targets; initial 20 included, not added again). If interrupted, from /workspace/net26/src use bash ../continue.sh. Do not read scores until both sets finish.

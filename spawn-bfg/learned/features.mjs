@@ -182,7 +182,7 @@ export function encode(rec, k) {
     (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem), ...ruleHot(rec.ruleset)]
   const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))
   const final = rec.vp || [0, 0], m = /^SEAT([01]) WINS/.exec(rec.result || '')
-  const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1 }   // 0 win, 1 draw, 2 loss
+  const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1, judged: snap.judged ?? null }   // judged: self-play, the search's own [win, draw, loss, margin]. 0 win, 1 draw, 2 loss
   return { ents: kept, glob, scen, ctx: context(rec, p), label, overflow: ents.length - kept.length }
 }
 export const GLOB_N = 7 + (MINDS.length + 1) * 2 + RULES_N

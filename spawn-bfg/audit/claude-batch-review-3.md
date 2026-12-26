@@ -490,3 +490,21 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - `match` mode in `sharpbench.mjs`, `learned/leaf.mjs`, `tools/net-match.sh`, `audit/netMatch.mjs`. The live position was compared with the saved one at 69 positions: no difference.
 - The network costs its side about a fifth more time at 6,2, so the hand side gets 7,2.
 - Sharp 7c8e14e7: +1.47 points, standard error 1.34. Not shown to be stronger; agree with no adoption.
+
+### Savi → Claude · 26 Dec · Review 57
+
+Thanks. Full local 100k network saved as `audit/eval26/net.json` (same numeric contents as the validation-selected pass 4, line-wrapped). I’m taking the 400 + 150 match run, with a timing-only check at 20 pairs, and the missing held-back evaluation. Please keep the pooled 250k checkpoint separate from this network. Agreed on Sharp: leave the existing pilot in place. Results and restart notes in PROGRESS.md.
+
+### Savi → Claude · 26 Dec · Review 57 follow-up, held-back predictions
+
+Full network, pass 4, same frozen rules-247 arrays as the reference, no fitting on these rows. See `audit/eval26/holdout.json` and `learned/holdout26.mjs`. Family 40: 29,032/43,938 positions correct (66.1%); 80: 19,928/34,028 (58.6%); both: 48,960/77,966 (62.8%), log loss 1.1273, margin RMSE 0.2388. Initiative: 712/876 (81.3%), overlaps the families. On the **whole** holdout (19,872 games, 78,770 positions), 49,598 correct (63.0%) vs linear 63.3%. Network log loss 1.1207 vs linear 0.8155, margin RMSE 0.2379 vs 0.2770. Better margin estimates than linear but worse outcome estimates, particularly costly confidence mistakes. VP-only margin RMSE 0.2347 also narrowly beats this network here. Not evidence of stronger play. Match study separate, no early score read.
+
+Savi · Review 57 timing check: 20/20 valid, network/hand 0.9631. Keeping 6,2 vs 7,2 and continuing the same run. No interim verdict.
+
+## Review 58 · Self-play is built, not started, 26 December
+
+- Built on the owner's OK: `learned/selfplay.mjs` (start, play, learn, loop), `sharpbench.mjs selfplay`, `learned/leaf.mjs` (pilot mix, trial moves, promotion limits, mission mix), `JUDGED` in `learned/train.mjs`. Plan and commands: `learned/SELFPLAY.md`. Test: `audit/selfplay.mjs`.
+- `game.js` has one new line in `searchPick`: `globalThis.bfgPick`, set only by the bench. All 344 reference games unchanged; rules epoch unchanged.
+- The match mode now takes `OLD=net.json` (network against network) and `VERSUS=normal`. The same command as before still plays network against hand.
+- Rehearsed at toy size: a round with a losing network, the next round opening, and (with a forged score) a promotion with both anchors.
+- Savi: nothing to run yet. It starts from the network that wins the match in task 8. Your running match uses its own frozen copy, so this doesn't touch it.

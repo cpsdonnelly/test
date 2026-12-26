@@ -37,16 +37,16 @@ function half(v) {
 class Split {
   constructor(name) {
     const d = out + '/' + name; mkdirSync(d, { recursive: true }); this.d = d; this.rows = 0; this.n = 0
-    this.f = Object.fromEntries(['ents.f16', 'off.u32', 'glob.f32', 'scen.u8', 'ctx.u16', 'margin.f32', 'result.u8', 'game.u32'].map(k => [k, openSync(d + '/' + k, 'w')]))
+    this.f = Object.fromEntries(['ents.f16', 'off.u32', 'glob.f32', 'scen.u8', 'ctx.u16', 'margin.f32', 'result.u8', 'game.u32', 'judged.f32', 'selfplay.u8'].map(k => [k, openSync(d + '/' + k, 'w')]))
     writeSync(this.f['off.u32'], new Uint32Array([0]))
   }
-  add(e, gi) {
+  add(e, gi, own = 0) {
     const h = new Uint16Array(e.ents.length * F.ENT_N); let i = 0
     for (const r of e.ents) for (let j = 0; j < F.ENT_N; j++) h[i++] = half(r[j] ?? 0)
     writeSync(this.f['ents.f16'], h); this.rows += e.ents.length; this.n++
     writeSync(this.f['off.u32'], new Uint32Array([this.rows])); writeSync(this.f['glob.f32'], new Float32Array(e.glob))
     writeSync(this.f['scen.u8'], new Uint8Array([e.scen])); writeSync(this.f['ctx.u16'], Uint16Array.from(e.ctx)); writeSync(this.f['margin.f32'], new Float32Array([e.label.margin]))
-    writeSync(this.f['result.u8'], new Uint8Array([e.label.result])); writeSync(this.f['game.u32'], new Uint32Array([gi]))
+    writeSync(this.f['result.u8'], new Uint8Array([e.label.result])); writeSync(this.f['game.u32'], new Uint32Array([gi])); writeSync(this.f['selfplay.u8'], new Uint8Array([own])); writeSync(this.f['judged.f32'], new Float32Array(e.label.judged ?? [NaN, NaN, NaN, NaN]))
   }
   close() { for (const fd of Object.values(this.f)) closeSync(fd) }
 }
@@ -88,21 +88,23 @@ for (const file of savedFiles(src)) {
     if (F.soloDrill(rec.scen)) { stats.soloDrill = (stats.soloDrill || 0) + 1; continue }
     if (F.heldTrial(rec.scen)) { stats.draftTrials = (stats.draftTrials || 0) + 1; continue }
     if (F.SUBST_SCENS.has(rec.scen)) { stats.subst = (stats.subst || 0) + 1; continue }   // substitute-ship sheet: never trained on
-    if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m)||freshSearch&&m==='search')) throw Error('invalid pilot or scenario '+rec.key)
+    if (!F.SCENARIOS.includes(rec.scen) || rec.minds?.length !== 2 || !rec.minds.every(m => F.MINDS.includes(m)||(freshSearch||rec.gen)&&m==='search')) throw Error('invalid pilot or scenario '+rec.key)
     if(freshSearch&&(!rec.key.startsWith('freshEval22-')||rec.scen.startsWith('fan')||rec.minds[1-rec.side]!=='heur'||!['sharp','search'].includes(rec.minds[rec.side])))throw Error('unexpected fresh game '+rec.key)
     if(checkpoint&&rec.scen.startsWith('fan')&&!F.TRAIN_FAN_SCENS.includes(rec.scen))throw Error('unreviewed mission '+rec.scen)
     const identity=checkpoint?{key:rec.key,side:rec.side,teams:rec.minds,weights:rec.weights,scenario:rec.scen,rules:rec.rules,code:rec.code,ruleset:rec.ruleset}:audit210?pilotIdentity(rec):freshSearch?{key:rec.key,side:rec.side,teams:rec.minds,weights:rec.weights,lookahead:rec.lookahead}:null
+    if (rec.gen) stats.selfplay = (stats.selfplay || 0) + 1
     if (rec.snaps.length) stats.usable++
     const id = rec.key + '/' + rec.side, u = hash('split/' + rec.key) % 100
     const sp = HOLD.includes(rec.scen) || heldRules(rec) || (checkpoint && rec.key.startsWith('eval26-init/')) ? splits.holdout : u < 90 ? splits.train : u < 95 ? splits.val : splits.test
     let ks = rec.snaps.map((_, k) => k)
-    if (PER_GAME > 0 && ks.length > PER_GAME) { const r = rng('pick/' + id); ks = ks.map(k => [r(), k]).sort((a, b) => a[0] - b[0]).slice(0, PER_GAME).map(x => x[1]).sort((a, b) => a - b) }
+    const most = rec.gen ? 2 * PER_GAME : PER_GAME   // a searched game costs far more to play, so more is kept of it
+    if (most > 0 && ks.length > most) { const r = rng('pick/' + id); ks = ks.map(k => [r(), k]).sort((a, b) => a[0] - b[0]).slice(0, most).map(x => x[1]).sort((a, b) => a - b) }
     if(identity){
       const after=ks.map(k=>rec.snaps[k].after)
       if(after.some(t=>t!==0&&t!==1))throw Error('invalid moving team '+rec.key)
       writeSync(pilots,JSON.stringify({game:gi,...identity,...(checkpoint?{split:Object.keys(splits).find(k=>splits[k]===sp)}:{}),positions:ks,after,...(rec!==source?{chapter:{selected:rec.selected,played:rec.scen,muster:rec.muster,caps:rec.caps}}:{})})+'\n')
     }
-    for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi); stats.positions++ }
+    for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi, rec.gen ? 1 : 0); stats.positions++ }
     stats.games++; gi++; stats.codes[rec.code] = (stats.codes[rec.code] || 0) + 1; stats.scen[rec.scen] = (stats.scen[rec.scen] || 0) + 1
   }
 }

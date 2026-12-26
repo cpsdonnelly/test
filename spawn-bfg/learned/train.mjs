@@ -6,7 +6,7 @@
 // codes below a parent are pulled to 0: a rule combination, a sub-family, a scenario, a fleet list. A level with few
 // games leans on its parent: the axes' main effects, the family, the faction).
 // Writes <outDir>/net.json (the best epoch on validation, for model.mjs) and <outDir>/report.json.
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { loadAll } from './data.mjs'
 import { pairs as pairRelations, PAIR_N, SCENARIOS, COMBOS, ruleIndex, CTX_SIZES } from './features.mjs'
@@ -44,7 +44,14 @@ export function makeNet(cfg, seed = 1) {
 }
 
 // a batch of positions as tensors: rows padded to the batch's largest position, with masks
-export function batch(S, idx, cfg) {
+/* JUDGED (0 to 1): how much of the lesson is the search's own judgement of the position, where self-play saved one. The rest is how the game ended. */
+const JUDGED = +(process.env.JUDGED || 0)
+function lesson(S, i, share) {
+  const r = [0, 0, 0]; r[S.result[i]] = 1; const q = share && S.judged && Number.isFinite(S.judged[i * 4]) ? S.judged.subarray(i * 4, i * 4 + 4) : null
+  return q ? { r: r.map((v, k) => (1 - share) * v + share * q[k]), m: (1 - share) * S.margin[i] + share * q[3] } : { r, m: S.margin[i] }
+}
+export function batch(S, idx, cfg, share = 0) {
+  const T = idx.map(i => lesson(S, i, share))
   const B = idx.length, R = idx.map(i => S.rows(i)), N = Math.max(1, ...R.map(r => r.length)), F = cfg.F
   const x = new Float32Array(B * N * F), real = new Float32Array(B * N), ours = new Float32Array(B * N), theirs = new Float32Array(B * N), pr = new Float32Array(B * N * N * PAIR_N)
   R.forEach((rows, b) => {
@@ -57,7 +64,7 @@ export function batch(S, idx, cfg) {
     B, N, x: tf.tensor3d(x, [B, N, F]), real: tf.tensor2d(real, [B, N]), ours: tf.tensor2d(ours, [B, N]), theirs: tf.tensor2d(theirs, [B, N]),
     pairs: tf.tensor4d(pr, [B, N, N, PAIR_N]), glob: tf.tensor2d(glob, [B, cfg.GLOB_N]), scen: tf.tensor1d(Int32Array.from(idx, i => S.scen[i]), 'int32'),
     combo: tf.tensor1d(Int32Array.from(idx, i => ruleIndex(S.globRow(i))), 'int32'), ctx: tf.tensor2d(Int32Array.from(idx.flatMap(i => S.ctxRow(i))), [B, 6], 'int32'),
-    margin: tf.tensor2d(Float32Array.from(idx, i => S.margin[i]), [B, 1]), result: tf.oneHot(tf.tensor1d(Int32Array.from(idx, i => S.result[i]), 'int32'), 3),
+    margin: tf.tensor2d(Float32Array.from(T, t => t.m), [B, 1]), result: tf.tensor2d(Float32Array.from(T.flatMap(t => t.r)), [B, 3]),
     dispose() { for (const k of ['x', 'real', 'ours', 'theirs', 'pairs', 'glob', 'scen', 'combo', 'ctx', 'margin', 'result']) this[k].dispose() },
   }
 }
@@ -97,15 +104,20 @@ export const lossOf = (o, t, net) => { const l = tf.losses.huberLoss(t.margin, o
 
 export function save(net) { return { cfg: net.cfg, w: Object.fromEntries(Object.entries(net.w).map(([k, v]) => [k, { shape: v.shape, data: Array.from(v.dataSync()) }])) } }
 
-function measure(net, S, size) {
-  let se = 0, ll = 0, ok = 0
-  for (let s = 0; s < S.n; s += size) {
-    const idx = Array.from({ length: Math.min(size, S.n - s) }, (_, i) => s + i), t = batch(S, idx, net.cfg)
+/* Once enough self-play games are held out, passes are judged on those alone: that is the play the network will see. */
+const ENOUGH = 500
+function exam(S) { const all = Array.from({ length: S.n }, (_, i) => i), own = S.own ? all.filter(i => S.own[i]) : []; return own.length >= ENOUGH ? own : all }
+function measure(net, S, size, missions = null) {
+  const on = exam(S)
+  let se = 0, ll = 0, ok = 0; const by = {}
+  for (let s = 0; s < on.length; s += size) {
+    const idx = on.slice(s, s + size), t = batch(S, idx, net.cfg)
     const [m, lp] = tf.tidy(() => { const o = forward(net, t); return [o.margin.dataSync(), tf.logSoftmax(o.logits).dataSync()] })
-    idx.forEach((i, b) => { se += (m[b] - S.margin[i]) ** 2; ll -= lp[b * 3 + S.result[i]]; const p = lp.slice(b * 3, b * 3 + 3); if (p.indexOf(Math.max(...p)) === S.result[i]) ok++ })
+    idx.forEach((i, b) => { se += (m[b] - S.margin[i]) ** 2; ll -= lp[b * 3 + S.result[i]]; const m0 = by[S.scen[i]] ??= [0, 0]; m0[0] -= lp[b * 3 + S.result[i]]; m0[1]++; const p = lp.slice(b * 3, b * 3 + 3); if (p.indexOf(Math.max(...p)) === S.result[i]) ok++ })
     t.dispose()
   }
-  return { rmse: +Math.sqrt(se / S.n).toFixed(4), logloss: +(ll / S.n).toFixed(4), acc: +(ok / S.n).toFixed(3) }
+  if (missions) for (const [k, [l, n]] of Object.entries(by)) missions[SCENARIOS[k]] = [+(l / n).toFixed(4), n]
+  return { rmse: +Math.sqrt(se / on.length).toFixed(4), logloss: +(ll / on.length).toFixed(4), acc: +(ok / on.length).toFixed(3) }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -115,22 +127,31 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const Dd = loadAll(root), env = k => process.env[k]
   const cfg = { F: Dd.meta.ENT_N, GLOB_N: Dd.meta.GLOB_N, D: +(env('D') || 96), H: +(env('H') || 4), L: +(env('L') ?? 4), E: +(env('E') || 16), SCEN: SCENARIOS.length + 1 }
   const EPOCHS = +(env('EPOCHS') || 10), BATCH = +(env('BATCH') || 64), seed = +(env('SEED') || 1)
-  const net = makeNet(cfg, seed), opt = tf.train.adam(+(env('LR') || 1e-3)), report = { cfg, backend: tf.getBackend(), epochs: [] }
+  const restore = o => { if (JSON.stringify(o.cfg) !== JSON.stringify(cfg)) throw Error('that network has another shape: ' + JSON.stringify(o.cfg)); for (const [k, v] of Object.entries(net.w)) { const t = tf.tensor(Float32Array.from(o.w[k].data), v.shape); v.assign(t); t.dispose() } }
+  /* INIT=net.json carries on from a trained network. Each finished pass is saved, so a stopped run resumes with the same command. */
+  const done = existsSync(out + '/report.json') && existsSync(out + '/last.json') ? JSON.parse(readFileSync(out + '/report.json', 'utf8')) : null
+  const net = makeNet(cfg, seed), opt = tf.train.adam(+(env('LR') || 1e-3)), report = done ?? { cfg, backend: tf.getBackend(), init: env('INIT') || null, epochs: [] }
+  if (done) restore(JSON.parse(readFileSync(out + '/last.json', 'utf8'))); else if (env('INIT')) restore(JSON.parse(readFileSync(env('INIT'), 'utf8')))
+  const knows = Dd.meta.selfplay || env('INIT') && JSON.parse(readFileSync(env('INIT'), 'utf8')).knows?.includes('search') ? ['sharp', 'heur', 'search'] : ['sharp', 'heur']
+  report.judged = JUDGED
   let s = seed; const rnd = () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) ^ Math.imul(s ^ (s >>> 13), 3266489917)) >>> 0) / 4294967296
   // PART (0 to 1) trains on that share of the training games, whole games at a time; val and test never change
   const PART = +(env('PART') || 1), inPart = i => ((Math.imul(Dd.train.game[i] + 1, 2654435761) >>> 0) / 4294967296) < PART
   const pool = Array.from({ length: Dd.train.n }, (_, i) => i).filter(inPart); report.part = PART; report.positions = pool.length
-  let best = Infinity
-  for (let ep = 0; ep < EPOCHS; ep++) {
-    const order = pool.slice().sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
+  /* The starting network is scored first, on the same games as every pass after it. */
+  if (!done && env('INIT')) { report.start = { val: measure(net, Dd.val, 128), ...(Dd.test?.n ? { test: measure(net, Dd.test, 128) } : {}) }; console.log('start', JSON.stringify(report.start)) }
+  let best = Math.min(Infinity, ...report.epochs.map(e => e.val.rmse ** 2 + e.val.logloss))
+  for (let ep = report.epochs.length; ep < EPOCHS; ep++) {
+    s = seed + ep * 7919; const order = pool.slice().sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
     for (let k = 0; k < order.length; k += BATCH) {
-      const t = batch(Dd.train, order.slice(k, k + BATCH), cfg)
+      const t = batch(Dd.train, order.slice(k, k + BATCH), cfg, JUDGED)
       const l = opt.minimize(() => lossOf(forward(net, t), t, net), true); sum += l.dataSync()[0]; l.dispose(); t.dispose(); nb++
     }
-    const val = measure(net, Dd.val, 128), row = { epoch: ep, trainLoss: +(sum / nb).toFixed(4), val, secs: +((Date.now() - t0) / 1000).toFixed(1) }
+    const missions = {}, val = measure(net, Dd.val, 128, missions), row = { epoch: ep, trainLoss: +(sum / nb).toFixed(4), val, secs: +((Date.now() - t0) / 1000).toFixed(1) }
     const v = val.rmse ** 2 + val.logloss
-    if (v < best) { best = v; writeFileSync(out + '/net.json', JSON.stringify(save(net))); row.saved = true; if (Dd.test?.n) report.test = row.test = measure(net, Dd.test, 128) }
+    if (v < best) { best = v; writeFileSync(out + '/net.json', JSON.stringify({ ...save(net), knows })); row.saved = true; report.missions = missions; if (Dd.test?.n) report.test = row.test = measure(net, Dd.test, 128) }
     report.epochs.push(row); console.log(JSON.stringify(row))
+    writeFileSync(out + '/last.json', JSON.stringify(save(net))); writeFileSync(out + '/report.json', JSON.stringify(report, null, 1))
   }
   writeFileSync(out + '/report.json', JSON.stringify(report, null, 1))
 }

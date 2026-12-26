@@ -23,7 +23,7 @@ import {episode} from './audit/pilotReference.mjs'
 import {tune as pilotTune,resultAt,observe,drawScenario} from './pilotTune.mjs'
 import {GOAL_SCENS,liveHard} from './learned/trainingGoals.mjs'
 import {SCEN_FAM} from './scenfam.js'
-import {readNet,position,value,worth,verdict} from './learned/leaf.mjs'
+import {readNet,position,guess,value,verdict,pilots,another,mean,FULL,TRY} from './learned/leaf.mjs'
 /* Quick checks (about a second) warn at start and never stop the run: batch the full tools/check.sh at the end of a batch of tasks. */
 if(isMainThread&&!process.env.GOLDEN&&!process.env.NO_CHECKS){const {spawnSync}=await import('node:child_process');const r=spawnSync('bash',[new URL('./tools/check.sh',import.meta.url).pathname],{env:{...process.env,QUICK:'1'},encoding:'utf8'});if(r.status)console.error('WARNING: quick checks failing; fix before the next push:\n'+(r.stdout||'')+(r.stderr||''))}
 const mega=process.env.SHARP922==='1'
@@ -228,19 +228,30 @@ if(!isMainThread){
       // a weapon's special rules, as the class table's own property names (nova, warp, pulsar, random firepower ...)
       tr:Object.keys(w).filter(k=>!PLAIN_W.has(k)&&w[k])}))})
   const PLAIN_W=new Set(['name','fp','range','lance','mount','bays','loaded','torp','speed','arc','arcs','min','kind'])
-  const leafNet=process.env.LEAF?readNet(process.env.LEAF):null,leafStats={netMs:0,handMs:0,leaves:0}
-  /* Each side's thinking is timed. HAND=C,K gives the hand-judged side its own search, to spend the time the network costs. */
+  const leafNet=process.env.LEAF?readNet(process.env.LEAF):null,oldNet=process.env.OLD?readNet(process.env.OLD):null,leafStats={netMs:0,handMs:0,leaves:0}
+  const NET_MINDS={net:()=>leafNet,old:()=>oldNet},plain=m=>m in NET_MINDS?'search':m
+  /* Each side's thinking is timed: netMs is the first mind of the pair, handMs the other. */
   let picking=null,clocked=0
   const clockTo=side=>{const ms=globalThis.bfgSearchStats?.ms||0;if(picking!=null)leafStats[picking?'netMs':'handMs']+=ms-clocked;clocked=ms;picking=side}
-  const twoSearches=seat=>{const [C,K]=(process.env.HAND||process.env.SEARCH).split(',').map(Number),net=globalThis.bfgSearch
-   globalThis.bfgSearch={...net,get C(){const mine=a.G.actor===seat;clockTo(mine);return mine?net.C:C},get K(){return a.G.actor===seat?net.K:K}}}
-  /* The 'net' mind: the same search as 'search', its leaves judged by the network. A finished battle needs no guess. */
-  const leafFor=(seat,rec)=>{const first={snap:null,fleet:new Map()}
-   globalThis.bfgLeaf=(g,team)=>{if(team!==seat)return null
-    const over=g.phase==='over',fleet=new Map(first.fleet),snap=snapshot(1-team,fleet);let v
-    if(over){const lead=snap.vp[team]-snap.vp[1-team],pts=g.ships.reduce((n,s)=>n+(s.fixed?0:s.pts||0),0)||1,j=a.judge93(team)??Math.sign(lead);v=worth(j>0?1:0,j<0?1:0,lead/pts)}
-    else v=value(leafNet.net,position(snap,first.snap,{...rec(),fleet:Object.fromEntries(fleet)}))
-    leafStats.leaves++;return v}
+  /* Seats a network for each side that flies one. The same search runs for both; its leaves are judged by the side's own
+     network, or by the game's hand-written evaluation. HAND=C,K gives the second mind its own search. learn: self-play. */
+  const judges=(kinds,side,rec,learn)=>{
+   const kind=t=>kinds[side?1-t:t],net=[0,1].map(t=>NET_MINDS[kind(t)]?.()??null),first={snap:null,fleet:new Map()},base=globalThis.bfgSearch
+   const pair=s=>s.split(',').map(Number),sizes=[pair(process.env.SEARCH),pair(process.env.HAND||process.env.SEARCH)],quick=pair(process.env.QUICK_SEARCH||'3,2')
+   let size=null,full=true;const guesses=new Map()
+   globalThis.bfgSearch={...base,get C(){const mine=a.G.actor===side;clockTo(mine);full=!learn||learn.r()<FULL;size=full?sizes[mine?0:1]:quick;guesses.clear();return size[0]},get K(){return size[1]}}
+   globalThis.bfgLeaf=(g,team)=>{const J=net[team];if(!J)return null
+    const over=g.phase==='over',fleet=new Map(first.fleet),snap=snapshot(1-team,fleet);let q
+    if(over){const lead=snap.vp[team]-snap.vp[1-team],pts=g.ships.reduce((n,s)=>n+(s.fixed?0:s.pts||0),0)||1,j=a.judge93(team)??Math.sign(lead);q=[j>0?1:0,j?0:1,j<0?1:0,lead/pts]}
+    else q=guess(J.net,position(snap,first.snap,{...rec(),fleet:Object.fromEntries(fleet)},J.as))
+    const v=value(q);guesses.set(v,q);leafStats.leaves++;return v}
+   if(learn)globalThis.bfgPick=(team,lead,list,best)=>{
+    const at=learn.snaps?.at(-1),early=a.G.turn*2<=(Number.isFinite(a.maxTurns())?a.maxTurns():10),other=full&&early&&learn.r()<TRY?another(list,best,learn.r):null,chosen=other??best
+    if(at&&at.after===1-team){
+     const seen=best.vals.map(v=>guesses.get(v)).filter(Boolean)
+     if(full&&net[team]&&!at.judged&&seen.length===best.vals.length)at.judged=[0,1,2,3].map(k=>+mean(seen.map(q=>q[k])).toFixed(4))
+     ;(at.search??=[]).push([a.G.ships.indexOf(lead),full?1:0,list.indexOf(chosen),other?1:0,list.map(c=>[r1(c.p.x),r1(c.p.z),r1(c.p.yaw),c.lock?1:0,c.vals?.length?+mean(c.vals).toFixed(4):null,c.vals?.length||0])])}
+    return chosen}
    return team=>{first.snap??=snapshot(team,first.fleet);for(const [i,s] of a.G.ships.entries())if(!first.fleet.has(i))first.fleet.set(i,staticRec(s))}}
   const snapshot=(team,statics=fleetSeen)=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
    return {turn:a.G.turn,max:a.maxTurns(),after:team,terrain:terrainOf(),vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
@@ -264,7 +275,7 @@ if(!isMainThread){
   const flagsOf=o=>Object.keys(o).filter(k=>o[k]===true).sort()
   let weightsTag=null
   const save=SNAP&&recorder(SNAP+'/w'+Date.now().toString(36)+'-'+process.pid+'-'+threadId)
-  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922,controlCap,pilot}){
+  async function pair({minds,weights,opp,match,key,varied,gen,fixed,seat0,only,seat922,controlCap,pilot,gen26}){
     // the faction of every list, by sharpFac's rule in game.js (the list's fac, else Imperial or Chaos by its side)
     // the lists that muster a legal 1000-point Fleet Battle fleet on either side: the pool random matchups draw from
     if(match==='?pool'){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});const ok=[];for(const id of Object.keys(a.LISTS)){let good=true
@@ -272,8 +283,9 @@ if(!isMainThread){
     if(match==='?build'){a.SCENS.fleet.limit=+(process.env.LIMIT||1000);a.setup({scen:'fleet',atk:0,auto:true});const b=JSON.parse(key);b.team=0;return {why:a.buildWhy(b),def:a.defaultBuild(0,b.list,true)}}   // check a hand-built fleet
     if(match==='?factions')return {factions:Object.fromEntries(Object.entries(a.LISTS).map(([id,L])=>[id,L.fac||(L.side?'chaos':'imperial')]))}
     if(gen){a.SCENS.fleet.limit=1000;a.setup({scen:'fleet',atk:0,auto:true});return {build:build(0,gen,seed('cand/'+key))}}
-    if(key==='warm')minds=minds.map(m=>m==='net'||leafNet&&m==='search'?'sharp':m)   // the throwaway game needs no search
-    const netAt=minds.indexOf('net');if(netAt>=0){if(!leafNet||!globalThis.bfgSearch)throw Error('the net mind needs LEAF and SEARCH');minds=minds.map(m=>m==='net'?'search':m)}
+    const kinds=key==='warm'&&leafNet?minds.map(m=>m==='heur'?m:'sharp'):minds,judged=kinds.some(m=>m in NET_MINDS)   // the throwaway game needs no search
+    for(const m of kinds)if(NET_MINDS[m]&&!(NET_MINDS[m]()&&globalThis.bfgSearch))throw Error('the '+m+' mind needs '+(m==='net'?'LEAF':'OLD')+' and SEARCH')
+    minds=kinds.map(plain)
     const [L0,L1]=match.split(','),out=[],playedRows=[]
     const oneSearch=globalThis.bfgSearch;if(leafNet){leafStats.netMs=leafStats.handMs=leafStats.leaves=0;globalThis.bfgSearchStats=null;picking=null;clocked=0}
     // a list search (seat0) plays each seed once, the same mind on both sides, and scores seat 0's list
@@ -378,8 +390,9 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       // chosen in buildPhase, not the draft of the enclosing campaign.
       let chapterBudget
       const tape=snaps&&taping();globalThis.bfgTape=tape||null
-      globalThis.bfgLeaf=null;globalThis.bfgSearch=oneSearch;if(netAt>=0)twoSearches(netAt?1-side:side)
-      const seen=netAt<0?null:leafFor(netAt?1-side:side,()=>({scen:a.G.scen,ruleset:a.rulesKeys(a.G),lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic'))}))
+      globalThis.bfgLeaf=globalThis.bfgPick=null;globalThis.bfgSearch=oneSearch
+const learn=gen26&&key!=='warm'?{r:seed('try/'+key+'/'+side),snaps}:null
+      const seen=judged?judges(kinds,side,()=>({scen:a.G.scen,ruleset:a.rulesKeys(a.G),lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic'))}),learn):null
       globalThis.bfgSnap=team=>{
         seen?.(team)
         if(a.G.turn>cap)throw Error('RUNAWAY '+key+' '+a.G.scen+' turn '+a.G.turn)
@@ -420,10 +433,10 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
         if(chapterBudget&&!chapterBudget.chapterLists.every((list,i)=>list===a.G.fleets?.[i]?.list))throw Error('chapter fleets changed '+key)
         const budget=chapterBudget??{muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i))}
         const rec={purpose:process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
-        ...(minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:snaps[0].terrain,fleet:Object.fromEntries(statics),lastTape,snaps}
+        ...(learn?{gen:gen26,pilots:side?[...kinds].reverse():kinds,nets:[leafNet?.id,oldNet?.id??null]}:minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:snaps[0].terrain,fleet:Object.fromEntries(statics),lastTape,snaps}
         save(rec)}
     }
-    if(leafNet){clockTo(null);globalThis.bfgSearch=oneSearch;globalThis.bfgLeaf=null}
+    if(leafNet){clockTo(null);globalThis.bfgSearch=oneSearch;globalThis.bfgLeaf=globalThis.bfgPick=null}
     return {...(pilot?{played:playedRows}:{}),...(leafNet?{scen:selectedScenario({only,key}),rollouts:globalThis.bfgSearchStats?.rollouts||0,...leafStats}:{}),score:out.reduce((a,o)=>a+o.score,0)/out.length,margin:out.reduce((a,o)=>a+o.margin,0)/out.length}
   }
 }else{
@@ -497,11 +510,24 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       row.goals=await goalCheck(weights,old&&{normal:old.normal,hard:old.hard})}
     appendFileSync(ledger+'.checks',JSON.stringify({...row,res})+'\n');console.log('CHECKPOINT',JSON.stringify(row))
   }
+  if(mode==='selfplay'){
+    // One generation's games. LEAF flies the champion, OLD an earlier one. Games go to SNAP; finished pairs to <out>, so it resumes.
+    const [pairs,tag,out,gen]=args   // 'pairs' are battles here: the champion against itself plays one game, any other meeting is played from both seats
+    if(!process.env.LEAF||!process.env.SEARCH||!process.env.SNAP||!(+gen>0))throw Error('usage: LEAF=net.json [OLD=net.json] SEARCH=C,K SNAP=<dir> node sharpbench.mjs selfplay <pairs> <tag> <out.ndjson> <generation>')
+    const head={selfplay:tag,gen:+gen,net:readNet(process.env.LEAF).id,old:process.env.OLD?readNet(process.env.OLD).id:null,rules:RULES_EPOCH,search:process.env.SEARCH,missions:createHash('sha256').update(process.env.SCENS||'').digest('hex').slice(0,8)}
+    const past=existsSync(out)?readFileSync(out,'utf8').split('\n').flatMap(l=>{try{return l?[JSON.parse(l)]:[]}catch{return []}}):[]
+    if(past.length&&JSON.stringify(past[0])!==JSON.stringify(head))throw Error(out+' was started with other settings: '+JSON.stringify(past[0]))
+    appendFileSync(out,past.length?'\n':JSON.stringify(head)+'\n')
+    const fx=fixtures(tag,1);while(fx.length<+pairs)fx.push(...fixtures(tag+'/'+fx.length,1));fx.length=+pairs
+    const have=Object.fromEntries(past.slice(1).filter(r=>fx[r.i]?.key===r.key).map(r=>[r.i,r]));let done=Object.keys(have).length
+    await run(fx.map(f=>{const minds=pilots(seed('pilots/'+f.key)(),!!process.env.OLD);return {...f,minds,seat0:minds[1]==='net',weights:liveHard(),varied:true,gen26:+gen}}),{have,each:(i,r)=>{appendFileSync(out,JSON.stringify({i,key:fx[i].key,...r})+'\n');if(++done%25===0)console.log(new Date().toISOString().slice(5,16),done+' of '+pairs+' battles')}})
+    console.log(done+' of '+pairs+' battles played')
+  }
   if(mode==='match'){
     // Every finished pair is written at once, so a stopped run carries on from the same command.
-    const [pairs,tag,out]=args,digest=createHash('sha256').update(readFileSync('game.js')).digest('hex').slice(0,12)
+    const [pairs,tag,out]=args,versus=process.env.OLD?'old':process.env.VERSUS==='normal'?'heur':'search',digest=createHash('sha256').update(readFileSync('game.js')).digest('hex').slice(0,12)
     if(!process.env.LEAF||!process.env.SEARCH||!out)throw Error('usage: LEAF=net.json SEARCH=C,K node sharpbench.mjs match <pairs> <tag> <out.ndjson>')
-    const head={match:tag,net:readNet(process.env.LEAF).id,rules:RULES_EPOCH,code:digest,search:process.env.SEARCH,hand:process.env.HAND||process.env.SEARCH,matches:process.env.MATCHES||'',scens:process.env.SCENS||'fleet',varied:process.env.VARIED||'',modes:process.env.MODES||'',limits:process.env.LIMITS||process.env.LIMIT||''}
+    const head={match:tag,net:readNet(process.env.LEAF).id,...(versus==='search'?{}:{versus:process.env.OLD?readNet(process.env.OLD).id:versus}),rules:RULES_EPOCH,code:digest,search:process.env.SEARCH,hand:process.env.HAND||process.env.SEARCH,matches:process.env.MATCHES||'',scens:process.env.SCENS||'fleet',varied:process.env.VARIED||'',modes:process.env.MODES||'',limits:process.env.LIMITS||process.env.LIMIT||''}
     const past=existsSync(out)?readFileSync(out,'utf8').split('\n').flatMap(l=>{try{return l?[JSON.parse(l)]:[]}catch{return []}}):[]
     if(past.length&&JSON.stringify(past[0])!==JSON.stringify(head))throw Error(out+' was started with other settings: '+JSON.stringify(past[0]))
     if(!past.length)appendFileSync(out,JSON.stringify(head)+'\n');else appendFileSync(out,'\n')
@@ -509,7 +535,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
     const have=Object.fromEntries(past.slice(1).filter(r=>fx[r.i]?.key===r.key).map(r=>[r.i,r])),rows=Object.values(have)
     const tell=()=>console.log(new Date().toISOString().slice(5,16),rows.length+' of '+pairs+' pairs',JSON.stringify(verdict(rows)))
     if(rows.length)tell()
-    await run(fx.map(f=>({...f,minds:['net','search'],weights:liveHard(),varied:process.env.VARIED==='1'})),{have,each:(i,r)=>{const row={i,key:fx[i].key,...r};rows.push(row);appendFileSync(out,JSON.stringify(row)+'\n');if(rows.length%10===0)tell()}})
+    await run(fx.map(f=>({...f,minds:['net',versus],weights:liveHard(),varied:process.env.VARIED==='1'})),{have,each:(i,r)=>{const row={i,key:fx[i].key,...r};rows.push(row);appendFileSync(out,JSON.stringify(row)+'\n');if(rows.length%10===0)tell()}})
     tell()
   }
   if(mode==='compare'){const [A,B,pairs,tag,w]=args,fx=fixtures(tag,+pairs).slice(+(process.env.SKIP||0)),r=await evaluate([A,B],w?JSON.parse(w):null,fx,process.env.OPPW?loadW(process.env.OPPW):null);if(process.env.PER)r.forEach((x,i)=>console.error('PAIR',fx[i].key,x.margin))

@@ -11,15 +11,18 @@ export const worth = (win, loss, margin) => win - loss + MARGIN * Math.max(-1, M
 export function readNet(file) {
   const text = readFileSync(file, 'utf8'), net = load(text), c = net.cfg
   if (c.F !== F.ENT_N || c.GLOB_N !== F.GLOB_N || c.SCEN !== F.SCENARIOS.length + 1) throw Error('this network was trained on other features: ' + JSON.stringify(c))
-  return { net, id: createHash('sha256').update(text).digest('hex').slice(0, 12) }
+  const knows = JSON.parse(text).knows || ['sharp', 'heur']
+  return { net, as: knows.includes('search') ? 'search' : 'sharp', id: createHash('sha256').update(text).digest('hex').slice(0, 12) }
 }
 
-/* Every search copy flies the tuned mind for both sides, so the network is told so. */
-export function position(snap, first, rec) { return { ...rec, minds: ['sharp', 'sharp'], terrain: snap.terrain, vp: [0, 0], result: '', snaps: [first ?? snap, snap] } }
-export function value(net, rec) {
+/* A search copy flies the tuned mind for both sides, so a network trained on tuned games is told so. One that has learned from searched games is asked about those. */
+export function position(snap, first, rec, as = 'sharp') { return { ...rec, minds: [as, as], terrain: snap.terrain, vp: [0, 0], result: '', snaps: [first ?? snap, snap] } }
+/* [win, draw, loss, margin] for the side about to act */
+export function guess(net, rec) {
   const e = F.encode(rec, rec.snaps.length - 1), o = evaluate(net, e.ents, e.glob, e.scen, null, e.ctx)
-  return worth(o.probs[0], o.probs[2], o.margin)
+  return [...o.probs, o.margin]
 }
+export const value = q => worth(q[0], q[2], q[3])
 
 /* A pair is one battle played from both seats; both minds use the same seed, fleets, search and dice. */
 export function verdict(rows) {
@@ -32,3 +35,38 @@ export function verdict(rows) {
     networkTime: fix(sum('netMs') / Math.max(1, sum('handMs'))),   // 1 = both sides thought equally long
     result: n < 30 ? 'too few pairs' : lo > 50 ? 'network stronger' : hi < 50 ? 'network weaker' : 'not settled' }
 }
+
+/* Is the challenger the new champion? Looked at after 200, 400 and 600 pairs, so each look needs more than the usual 1.96
+   standard errors (Pocock's limit for three looks, 2.5% one-sided). */
+export const LOOKS = [200, 400, 600], LIMIT = 2.289
+export function decide(rows, last = false) {
+  const v = verdict(rows); if (!v.pairs) return { ...v, say: 'more' }
+  const z = v.se ? (v.networkScore - 50) / v.se : Math.sign(v.networkScore - 50) * 99
+  return { ...v, z: +z.toFixed(2), say: z > LIMIT ? 'promote' : v.networkScore <= 50 || last ? 'keep' : 'more' }
+}
+
+/* Self-play: which pilots meet, how hard a squadron thinks, and when it tries another move. */
+export const FULL = .25, TRY = .4   // together one move in ten
+export function pilots(u, older) { return u < .7 ? ['net', 'net'] : u < .9 ? ['net', older && u < .8 ? 'old' : 'search'] : ['net', 'heur'] }
+const mean = v => v.reduce((a, b) => a + b, 0) / v.length
+/* Another candidate that the shared dice can't tell from the best one, or null. */
+export function another(list, best, r) {
+  const near = list.filter(c => {
+    if (c === best) return false
+    const n = Math.min(c.vals?.length || 0, best.vals?.length || 0); if (n < 2) return false
+    const d = Array.from({ length: n }, (_, i) => c.vals[i] - best.vals[i]), m = mean(d)
+    return m > -Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (n - 1) / n)
+  })
+  return near.length ? near[Math.floor(r() * near.length)] : null
+}
+export { mean }
+
+/* The missions of the next generation: every one at least once, more often where the network predicts worst. */
+export function missionList(all, byScen) {
+  const seen = Object.values(byScen || {}), n = seen.reduce((a, x) => a + x[1], 0); if (!n) return all
+  const avg = seen.reduce((a, x) => a + x[0] * x[1], 0) / n
+  return all.flatMap(s => { const [l, k] = byScen[s] || [avg, 0], loss = (l * k + avg * 40) / (k + 40); return Array(Math.max(1, Math.min(5, Math.round(2 * (loss / avg) ** 2)))).fill(s) })
+}
+
+/* Tuned games fade: half of them in generation 1, a quarter in 2, and so on. The files kept later are among those kept earlier. */
+export function tunedShare(file, gen) { return parseInt(createHash('sha256').update(file).digest('hex').slice(0, 8), 16) / 2 ** 32 < .5 ** gen }

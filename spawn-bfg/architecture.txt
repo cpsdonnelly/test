@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6647,
-  "updatedAt": "2026-12-26T16:49:29.834Z",
+  "basedOnSpecVersion": 6655,
+  "updatedAt": "2026-12-26T18:14:04.598Z",
   "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state/HUD; mission sheets dispatch setup and turns to shared rule modules.",
   "scriptPaths": [],
   "places": [
@@ -52,7 +52,7 @@
     "`game.js` builds battle state and uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
     "Fleet records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js`; `fleetLimits.js`/`printedRosters.js` enforce force caps and mission rosters",
     "Mission sheet `fan.setup`/`missionPlan()` → `game.js`: `zones`, `firstPlacement`, `placementStep`, `placementHint`, `initiative`, and `turnEnd` keys dispatch deployment, opening and turn-end behaviors",
-    "`sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `printedRosters.js` → `game.js`; IDs 70102/30101 dispatch hidden-group setup and turns using `rockLairs.js`; `sheetGoals.js` settles heap/patrol endings; `publicSheets.js` publishes rulings",
+    "`sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `printedRosters.js` → `game.js`; IDs 70102/30101 dispatch hidden-group setup and turns using `rockLairs.js`; `sheetGoals.js` settles heap/patrol endings; `publicSheets.js` publishes rules",
     "`game.js` imports hull/profile modules → `CLASSES`; `rules.js` `goodsShips` adds trade hulls; `POINTS` derives costs and `SIZES` controls battle/gallery/replay scales",
     "`scenarioHooks.js`/`fan678.js` plans → `game.js`; `objectiveAI.js` scores movement, `goalProgress.js` prices goals, `sheetGoals.js` settles outcomes; `nebula.js` supplies subplot/verdict calculations",
     "`game.js` objective/quest/side-task state → `duty23.js` `assignments` → battle INFO; it formats current assignments",
@@ -75,11 +75,11 @@
     "`admiral.js` - dice-distribution scoring and nova-template helpers; no runtime import/tool/data/spawn use found; `admiral-B.json` is an offline experiment snapshot",
     "`audit/nebula.mjs`, `audit/landing23.mjs`, `audit/holdLine.mjs`, `audit/warpSpace.mjs`, `audit/packing.mjs`, `audit/registerDraft.mjs`, `audit/arcianr.mjs`, `audit/fularis.mjs`, `audit/mobeel.mjs` - standalone tests/development scripts",
     "`audit/goal-ai.md`, `audit/edgeEntries23.md`, `audit/Tuned400-search20-results.txt`, `audit/fullSearch23.md`, `audit/searchOutOf20.md` - development notes and offline movement-search results",
-    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs`, `audit/abhorrence.mjs`, `audit/cometRoom.mjs` - standalone tests, not runtime modules",
+    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs`, `audit/abhorrence.mjs`, `audit/cometRoom.mjs` - standalone audit/test scripts",
     "`audit/run24/` and `audit/run25/` compressed `.b64` ledgers/game saves and ledger checks are archived training records; `PROGRESS.md` tracks runs",
     "`audit/missionSteps.mjs`, `audit/oneWorld.mjs`, `audit/shatteredGate.mjs`, `audit/turnSteps.mjs`, `audit/minefields.mjs` and other `audit/*.mjs` are audit/test scripts, not runtime tools",
     "`audit/golden.txt`, `audit/golden-runtime.json`, `audit/arch-baseline.json`, `audit/arch-ratchet.mjs` and audit review documents are fixtures/checks or development records",
-    "`audit/eval26/` JSON and SVG files are offline evaluation/parity outputs; `learned/checkpoint26.mjs`, `learned/curve26.mjs`, `learned/export.mjs`, `learned/rules-epoch.mjs` are training/evaluation tooling, not battle runtime"
+    "`audit/eval26/` JSONs are offline learned-evaluator outputs; `learned/holdout26.mjs` scores holdout, `leaf.mjs` supplies `sharpbench.mjs` match scoring; `tools/net-match.sh` resumes pair runs; `train.mjs` saves/restores checkpoints"
   ],
   "migrationNotes": [
     "Solo battle is `game.js`; duel is `online.js`. Chart saves use `sector:<chartId>:<listId>` and validate chart/list/war IDs, node indices and registers; `scenarioPrefs` persists; `menuSteps.js` keeps Back choices",
@@ -89,5 +89,5 @@
     "`rules.js` owns `lowOrbitFire=4`; `game.js` uses this shared 4+ threshold for low-orbit lance fire, rather than a local roll constant; `rockLairs.js` calculations are shared pure helpers",
     "`minefields.js` uses 10cm units (`REACH=1.5` is 15cm); human standard-planet placement offers legal spots, while AI, support/strike assets and scenario mines use `layMinefield` fallback"
   ],
-  "basedOnManifest": "bd0fe48562f0b4cb4455baeb9ab46db6cf9dc96628b353072e1578632426c033"
+  "basedOnManifest": "07f1769b782a5c12631f103f08bfddcb06dc124e410e60161c96bd18b250121d"
 }
