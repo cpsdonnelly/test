@@ -4,10 +4,10 @@ import {loadGame} from './loadgame.mjs'
 import {hunterShift,strike1384} from '../darkness1380.js'
 import {fan678,outcome680,field678} from '../fan678.js'
 import assert from 'node:assert/strict'
-globalThis.bfgBench={};const a=await loadGame('newGame G spend511 rerollOK cmdLd crossesExit recordPursuit bestMoves cloudPreview denseRun travel50 moveRules denseStops blocked blocksLOS makePiece setSheetSun muster fleetOf assignStrikeCommand strikeSetup1384 order43 zonesOf ownWreck67 canHit fire turnKey nearestFor ldNow shipPts fallen79 braceLd43 sheva1386 inT crossT'.split(' '))
+globalThis.bfgBench={};const a=await loadGame('newGame G spend511 rerollOK cmdLd crossesExit recordPursuit bestMoves cloudPreview denseRun travel50 moveRules denseStops blocked blocksLOS makePiece setSheetSun muster fleetOf assignStrikeCommand deployStrikeWing order43 zonesOf ownWreck67 canHit fire turnKey nearestFor ldNow shipPts fallen79 braceLd43 sheva1386 inT crossT'.split(' '))
 for(const atk of [0,1])for(const scen of ['fan50102','fan70001','fan70111'])for(const full of scen==='fan50102'?[false,true]:[false]){
  a.newGame();const g=a.G,r=fan678[scen].fan;Object.assign(g,{scen,atk,mode:0,turn:1,auto:true,ships:[],units:[],cmd:[null,null],terrain:[]})
- a.muster([0,1].map(t=>a.fleetOf(strike1384(r.n,t,atk,full))));if(r.setup.navyCommand){a.assignStrikeCommand();assert.equal(g.fleets[1-atk].total294,full?1490:995)}a.strikeSetup1384();const tau=g.ships.filter(q=>q.team===atk)
+ a.muster([0,1].map(t=>a.fleetOf(strike1384(r.n,t,atk,full))));if(r.setup.navyCommand){a.assignStrikeCommand();assert.equal(g.fleets[1-atk].total294,full?1490:995)}a.deployStrikeWing();const tau=g.ships.filter(q=>q.team===atk)
  if(r.n===93){
   assert.equal(g.fleets[atk].total294,995);assert.equal(tau.filter(q=>q.cls==='protector').length,3);assert.equal(tau.filter(q=>q.cls==='castellan').length,6);assert.equal(tau.find(q=>q.cls==='emissary').pts,125)
   for(const f of [atk,1-atk])assert.equal(g.units.filter(u=>u.team===f).reduce((n,u)=>n+u.pts,0),g.fleets[f].total294)

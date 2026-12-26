@@ -481,7 +481,8 @@ const parol132={
   return (g.pMines||0)+Math.floor(arrived.reduce((a,u)=>a+u.pts,0)/2)
  }
 }
-const conquest={tactics:{aim:'conquest'}}
+const conquest={tactics:{aim:'conquest'},orbitControl:true,pointsLabel:'Intact fleet in orbit'}
+const snake={flagshipHunt:true}
 export const RANGE_SCENARIO='fan80102'
 /* Fan sheets whose rules the engine asks about by name, never by number. */
 const sheetFlags={
@@ -521,7 +522,7 @@ export const SCEN_HOOKS={...sheetFlags,fan40202:{allowed:faction=>faction!=='tyr
    }
    return !path.length&&p.z< -h&&Math.abs(p.x)<=w
   }
- },fan20201:flagshipTrap,conquest,fleet,mach,engage,iyanden,alien135,surprise136,parol132,bait,raid,docks,pelu,assault,hidden,gauntlet,clash,chance,purge,strike,navigate,escalation,blockade,daemon131,convoy,breaker:lineScenario,rescue,ambush,rear,spaceport,storm,domination}
+ },fan20201:flagshipTrap,conquest,snake,fleet,mach,engage,iyanden,alien135,surprise136,parol132,bait,raid,docks,pelu,assault,hidden,gauntlet,clash,chance,purge,strike,navigate,escalation,blockade,daemon131,convoy,breaker:lineScenario,rescue,ambush,rear,spaceport,storm,domination}
 const empty={}
 export const scenarioRules=g=>SCEN_HOOKS[g?.scen]??empty
 export const sheetsWith=flag=>Object.keys(SCEN_HOOKS).filter(k=>SCEN_HOOKS[k][flag])

@@ -2220,3 +2220,6 @@ share uploaded: cdn/value.841856e6f41dad4adf4e37180ff93f1e6ba46fc3cf07e4e31af0f9
 Task 7 · 25 Dec · 17:29 UTC · Sharp 7c8e14e7 (rules 230) · 21/100 updates verified. 41,736 battles counted in 10,434 complete sets, 66 sets excluded. Still training; final review and adoption pending. See PROGRESS.md for the 20k and 40k checks. Do not start another run.
 
 25 Dec · 18:48 UTC · Task 7 · 7c8e14e7 still running, 26/100 updates backed up. 51,680 battles counted; no scenario overlap with rules changes 231–240. Next comparison at 60k scheduled. Review pending, no adoption. See PROGRESS.md.
+
+26 Dec · Sharp 7c8e14e7 55/100 milestones and comparisons through 100k in PROGRESS.md. Continue as a frozen study, not as current-rule play. Recheck older recordings using unpacked positions for rule version 245 before using any in learned evaluation. No adoption.
+26 Dec · Task 8 eligibility count through step 55 done: 98,270/109,450 recordings pass version 245 after unpacking. Exclude the remaining 11,180 when selecting for current evaluation, keep originals. Later steps and rule revisions need their own check. Pilot labels and paused search retained.

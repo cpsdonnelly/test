@@ -1,3 +1,10 @@
+ab5ae9d1 2026-12-26 savi Log the before-and-after comparison for both sides of 49 missions
+7b686c01 2026-12-26 savi Separate current-rule recordings from older-rule battles without changing Sharp’s training
+df33b736 2026-12-26 savi Document the new deployment and scoring hooks for Claude and the next mission
+95c99e3b 2026-12-26 savi Record Sharp’s three new comparisons and the updated eligibility rule for older games
+b4faf4dc 2026-12-26 savi Add checks for every named mission action, deployment priority and special score
+e9ed7643 2026-12-26 savi Put fleet setup, placement order, special awards and end reports on mission sheets
+ad57f205 2026-12-26 savi Back up Sharp’s training through update 55 and check all five comparisons
 c7d56f21 2026-12-26 Claude Task 0: missions name their own start-of-turn steps, one planet flag, low orbit 4+ in rules.js; same play
 26ec5a9b 2026-12-26 Claude Audit fixes: the Abhorrence is really released, the release list is checked, Kraken arrive on their own turn
 2bfb9516 2026-12-26 Claude Low orbit lances need a 4+ everywhere, one planet per table, and terrain saved per position
@@ -391,10 +398,3 @@ f2bacda6 2026-12-23 savi edited PROGRESS and SAVI TASKS
 db80b6fb 2026-12-23 savi edited PROGRESS
 718a0393 2026-12-23 savi edited design
 10880361 2026-12-23 savi Lock the camera while aiming torpedoes. Drag to set the line, lift to check it and tap Fire to launch
-d9c0995f 2026-12-23 savi edited SAVI TASKS
-b212d82c 2026-12-23 savi edited creator feedback1272
-bbb1a41b 2026-12-23 savi Verified Hammer of Terra turning 45° after 10 cm and Dauntless turning 90° at 10 then finishing at 12.5
-ace2ee3b 2026-12-23 savi edited SAVI TASKS and design
-77a00666 2026-12-23 savi Keep short straight taps straight on Dauntless and show the turning controls without doubling the course readout
-700126bd 2026-12-23 Claude Task 7: tuning can restart on current main
-25f53d28 2026-12-23 savi edited marsTurn23

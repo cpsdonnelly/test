@@ -3,10 +3,10 @@ import {loadGame} from './loadgame.mjs'
 import {barrage1385} from '../darkness1380.js'
 import {fan678,outcome680} from '../fan678.js'
 import assert from 'node:assert/strict'
-globalThis.bfgBench={};const a=await loadGame('newGame G muster fleetOf deploy1385 zonesOf layout aiPlace lowPhase steerSalvo runs61 ageMissiles tauMissile wellOf bearing arcOf bombardmentOrder commitBombardment launch torpAttack torpAim clash63 directLaunch ammo torpReady torpStr shieldedBarrage bayN'.split(' '))
+globalThis.bfgBench={};const a=await loadGame('newGame G muster fleetOf deployBarrage zonesOf layout aiPlace lowPhase steerSalvo runs61 ageMissiles tauMissile wellOf bearing arcOf bombardmentOrder commitBombardment launch torpAttack torpAim clash63 directLaunch ammo torpReady torpStr shieldedBarrage bayN'.split(' '))
 for(const atk of [0,1]){
  a.newGame();const g=a.G;Object.assign(g,{scen:'fan60004',atk,mode:0,turn:1,phase:'enemy',auto:true,ships:[],units:[],cmd:[null,null],terrain:[]})
- a.muster([0,1].map(t=>a.fleetOf(barrage1385(t,atk))));a.deploy1385();const r=g.ships.find(s=>s.relic1385);assert(r.low&&r.hp===4&&!r.weapons.length);assert.equal(g.ships.length,28);assert.equal(g.ships.filter(s=>s.low).length,3)
+ a.muster([0,1].map(t=>a.fleetOf(barrage1385(t,atk))));a.deployBarrage();const r=g.ships.find(s=>s.relic1385);assert(r.low&&r.hp===4&&!r.weapons.length);assert.equal(g.ships.length,28);assert.equal(g.ships.filter(s=>s.low).length,3)
  assert.equal(r.skin79,'relicVault');assert(r.ground&&r.fixed&&r.armor===6&&!r.turrets&&!r.shields)
  const surface=g.ships.find(s=>s.skin79==='surfaceGun'),silo=g.ships.find(s=>s.cls==='msilo');assert(surface.low&&surface.ground&&surface.weapons[0].fp===6);assert(silo.ground&&silo.low&&silo.weapons[0].torp===6);assert.equal(g.ships.filter(s=>s.cls==='wplat'&&!s.low&&!s.ground).length,2)
  const zone=a.zonesOf(1-atk)[0],fleet=g.units.filter(u=>u.team!==atk&&!u.ships[0].fixed&&!u.placed)
