@@ -14,6 +14,7 @@ import {plates,plateFor,plateGrade} from './atlasWar.js'
 import {slot,registerRows,commission,linked,infested,settleBook,worldProfile,defenceRoll} from './warRecord.js'
 import {rollHomes} from './warDesk.js'
 import {hideMap} from './warMap.js'
+import {innerGap,outerGap,spots as fieldSpots} from './minefields.js'
 import {bookPanel} from './warConsole.js'
 import {suggestedRegister,detachment,enlistOpponent,dressOpponent,issue as bookIssue} from './warRegister.js'
 import {actionLayout} from './campaignDesk.js'
@@ -16277,12 +16278,12 @@ async function endTurn() {
 // a Fortress not crippled may begin a charge at the start of its turn; it holds still and silent that turn and the next,
 // and in the third it stays still and fires in the shooting phase: a 90cm line from its stem, any way, swept with the
 // nova template. A stem under the template: 8 lance shots through shields; under its centre: destroyed outright.
-// While it charges, the template sits on its base edge ahead: ordnance and escorts touching it are unmade, and a capital
+// While it charges, the template sits on its base edge (mdsAim): ordnance and escorts touching it are unmade, and a capital
 // ship that ends a move on it may disrupt it (8 unbraceable lance shots through its shields; the Fortress takes D6 hits,
 // may not move or fire its next turn, and must charge again).
 const MDS_RANGE = 90 * CM, MDS_SHOTS = 8;
 const held = (s) => !!s.search33|| !!s.moored291|| s.gate138===G.turn||!!s.forge138|| !!s.standby136||!!s.fortress && (!!s.mds || s.stunT === `${G.turn}`);
-const mdsCentre = (F) => { const f = fwd(F.yaw); return [F.x + f[0] * F.base, F.z + f[1] * F.base]; };
+const mdsCentre = (F) => { const f = fwd(F.mdsYaw ?? F.yaw); return [F.x + f[0] * F.base, F.z + f[1] * F.base]; };
 const charging = () => G.ships.filter((F) => F.fortress && alive(F) && F.mds && F.mds < 3);
 function mdsGlow(F, on) {
   if (!on) { if (F.mdsT) { destroyFx(F.mdsT); F.mdsT = null; } return; }
@@ -16319,6 +16320,15 @@ async function mdsDisrupt(s) {
   }
 }
 const mdsWant = (F) => G.turn <= maxTurns() - 2 && G.ships.some((t) => t.team !== F.team && alive(t) && !t.escort && distCm(F, t) < 80) && Math.random() < .65;
+/* Owner, 17 Dec: the template of a lone charging Fortress sits on its base edge where its player chooses. The computer keeps dead ahead. */
+async function mdsAim(F){
+  F.mdsYaw=null;if(isAI(F.team))return;
+  for(let i=0;;i++){
+    F.mdsYaw=F.yaw+(i%8)*Math.PI/4;mdsGlow(F,false);mdsGlow(F,true);
+    if(await ask({title:F.name+': where does the charge gather?',body:'Escorts and ordnance touching it are destroyed\nAn enemy capital ship touching it can break the charge\nSpot '+(i%8+1)+' of 8',yes:'HERE',no:'NEXT SPOT'}))break
+  }
+  mdsGlow(F,false)
+}
 async function mdsStart(team) {
   if(fortSiege())return chargePair(team)
   for (const F of G.ships) {
@@ -16332,7 +16342,7 @@ async function mdsStart(team) {
     }
     if (crippled(F)) continue;
     const want = isAI(team) ? mdsWant(F) : await ask({ title: `${F.name}: charge the Super Mega-Death Shot?`, body: "no move, no guns this turn and next\nturn 3: a 90cm line, any way you pick\n8 warp lances on each ship under it\nunder its centre: destroyed outright", yes: "BEGIN THE CHARGE", no: "NOT NOW" });
-    if (want) { F.mds = 1; G.mdsCharges = (G.mdsCharges ?? 0) + 1; mdsGlow(F, true); play("implode", .7, .5); float(F, "CHARGING I", "#d9a0ff"); say(`${F.name} begins charging its Super Mega-Death Shot`, "two turns still, then a 90cm line of annihilation in the third"); await sleep(.9); }
+    if (want) { await mdsAim(F); F.mds = 1; G.mdsCharges = (G.mdsCharges ?? 0) + 1; mdsGlow(F, true); play("implode", .7, .5); float(F, "CHARGING I", "#d9a0ff"); say(`${F.name} begins charging its Super Mega-Death Shot`, "two turns still, then a 90cm line of annihilation in the third"); await sleep(.9); }
   }
   await mdsSweep();
 }
@@ -19507,7 +19517,7 @@ const DEF_SHOP = [
   {cls:'dock504',title:'Orbital Dock',max:12,where:'HIGH ORBIT · shipyard',what:'6 hits · 2 shields · FP4 · 4 bays'},
   genericMine,
   { cls: "silo", max: 8, where: "LOW ORBIT · ground facility on the planet edge", what: "1 hit · 6+ · lances 60cm FP3 (front), ignores low orbit's 4+" },
-  { cls: "mines", title: "Minefield", max: 2, where: "HIGH ORBIT · a field between the planet and the attacker, outside the gravity well", what: "an asteroid field that strikes: enemies within 30cm detected on a 5+, inside on a 5+" },
+  { cls: "mines", title: "Minefield", max: 2, where: "HIGH ORBIT · an edge within 15cm of the planet, in its gravity well or out", what: "an asteroid field that strikes: enemies within 30cm detected on a 5+, inside on a 5+" },
   { cls: "abase", max: 4, where: "LOW ORBIT · ground facility on the planet edge", what: "1 hit · 6+ · turrets 2 · launch bays S4, launched even in low orbit" },
   { cls: "msilo", max: 8, where: "LOW ORBIT · ground facility on the planet edge", what: "1 hit · 6+ · torpedoes S6 30cm (front), launched even in low orbit" },
   { cls: "otorp", max: 4, where: "HIGH ORBIT · fixed in the gravity well", what: "2 hits · shields 1 · 6+ · turrets 2 · torpedoes S6 30cm all round" },
@@ -19637,7 +19647,7 @@ async function defenceShop(choose=ask,D=DEF(),prior={},label507="") {
   for(let j=0;j<n('tormentor290');j++){const name='Tormentor '+(j+1);const u=musterUnit(F,D,{name,ships:[['tormentor290',name]]});if(owned295)u.ships[0].base295=owned295.posts.indexOf(posts351[j+(prior.haven292||prior.tormentor290||0)])}
   if(n('tomb1160')&&!G.ships.some(s=>s.team===D&&s.tombComplex)){const t=mk('tomb1160',1,'Buried Citadel').ships[0];t.span1160=(d3()+d3())*.5;t.defence=true;t.ld=7}
   for(let k=0;k<n('pylon');k++)musterUnit(F,D,{name:NAMES.pylon[k],ships:[['pylon',NAMES.pylon[k]]]});
-  for(const cls of ['seeds','spores']) for(let k=0;k<n(cls);k++) layMinefield(D,k,n(cls),cls);
+  for(const cls of ['seeds','spores']) for(let k=0;k<n(cls);k++) await placeMinefield(D,k,n(cls),cls);
   for(const cls of ['seed','phage','orbmine']) for(let k=0;k<n(cls);k++){
     const P=G.support504||G.strike75||G.apl, a=Math.PI+((k%12+.5)/Math.min(n(cls),12)-.5)*2.5, R=P.r+P.well*(k<12?.75:.4);
     orbitalMine(D,P.x+R*Math.cos(a),P.z+R*Math.sin(a),cls,true);
@@ -19657,7 +19667,7 @@ async function defenceShop(choose=ask,D=DEF(),prior={},label507="") {
   if(n('dirge')){const u=mk('dirge',n('dirge'),'Dirge system pickets');for(const s of u.ships)supportDirge(s,true)}
   if(n('fire503'))musterUnit(F,D,{name:'Fire ships',ships:Array.from({length:n('fire503')},(_,i)=>['fire503','Ember '+(i+1)])});
   if (n("sysesc")) mk("sysesc", n("sysesc"), "System pickets");
-  for (let k = 0; k < n("mines"); k++) layMinefield(D, k, n("mines"));
+  for (let k = 0; k < n("mines"); k++) await placeMinefield(D, k, n("mines"));
   if (n("dmon")) mk("dmon", n("dmon"), "Defence monitors");
   const spent = (G.defPts ?? 0) - left;G.receipt504={spent,left,buy};if(!G.support504)await webShop294(D,spent);
   say(`Planetary defences: ${spent} of ${G.defPts ?? 0} pts`, allowed.filter((q) => n(q.cls)).map((q) => `${n(q.cls)}× ${ttl(q)}`).join(" · ") || "none bought"); await sleep(1.2);
@@ -20378,16 +20388,28 @@ function orbitalMine(team,x,z,kind,bought=false){
   (G.mines??=[]).push({team,x,z,kind,phage,bought,body:spawnFx({label:true,glowball:3,at:[1,x,SHIP_Y,z],size:[.1,.1,.1],color:[.8,.23,phage?315:seed?145:30]}),tag:spawnFx({label:true,text:'✦ '+name,at:[1,x,.3,z],style:`color:${phage?'#ffa5ff':seed?'#8affb0':'#ff9966'};font:bold 11px Georgia;pointer-events:none`})});
   if(bought){G.boughtMines=(G.boughtMines||0)+1;(G.mineLedger514??=[0,0])[team]++}
 }
+const fieldFree=(P,rad)=>p=>Math.abs(p.x)+rad<=HW&&Math.abs(p.z)+rad<=HD&&!terr().some(t=>t!==P&&(isPlanet(t)?Math.hypot(p.x-t.x,p.z-t.z)<t.r+(t.well||0)+rad:inT(t,p.x,p.z,rad+(t.kind==='rift'?3:0))))
+/* A player places each minefield round the planet; the computer's go between it and the attacker (owner, 2 and 17 Dec). */
+async function placeMinefield(team,k,of,kind='mines'){
+  const P=G.apl;
+  if(isAI(team)||!P||!isPlanet(P)||G.support504||G.strike75||scenarioRules(G).mine)return layMinefield(team,k,of,kind);
+  const M=makePiece('rocks'),rad=extent(M),near=[outerGap(P.well,rad,Math.min(M.a,M.b)),innerGap(rad)].map(g=>fieldSpots(P,rad,g,12,fieldFree(P,rad)));
+  let i=0,close=0,pick;
+  for(;;){
+    const list=near[close].length?near[close]:near[close=1-close];if(!list.length)return layMinefield(team,k,of,kind);
+    pick=list[i%list.length];
+    const mark=spawnFx({glowball:3,label:true,at:[1,pick.x,SHIP_Y,pick.z],size:[M.a*2,.05,M.b*2],color:[.8,.23,30],rotation:[0,M.rot||0,0]});
+    const v=await ask({title:'Minefield '+(k+1)+' of '+of,body:(close?'Close to the planet, in its gravity well':'Out from the planet, within 15cm of its edge')+'\nSpot '+(i%list.length+1)+' of '+list.length,yes:'PLACE',no:'NEXT SPOT',alt:close?'FURTHER OUT':'CLOSER IN'});
+    destroyFx(mark);
+    if(v==='alt')close=1-close;else if(v)break;else i++
+  }
+  return layMinefield(team,k,of,kind,{...M,x:pick.x,z:pick.z})
+}
 function layMinefield(team, k, of,kind='mines',at=null) {
   const P = G.support504||G.strike75||G.apl||{x:0,r:1,well:1}, M = makePiece("rocks");
   let x = P.x - P.r - P.well - extent(M) - .35, z = (P.z||0)+(of > 1 ? (k ? 1 : -1) * (extent(M) + .5) : 0);
-  const rad=extent(M);
-  for(let j=0;j<96;j++){
-   const angle=Math.PI+(j%2?1:-1)*Math.ceil(j/2)*Math.PI/48,dist=P.r+P.well+rad+.08;
-   const a=P.x+dist*Math.cos(angle),b=(P.z||0)+dist*Math.sin(angle);
-   if(Math.abs(a)+rad>HW||Math.abs(b)+rad>HD||terr().some(t=>t!==P&&(isPlanet(t)?Math.hypot(a-t.x,b-t.z)<t.r+(t.well||0)+rad:inT(t,a,b,rad+(t.kind==='rift'?3:0)))))continue;
-   x=a;z=b;break
-  }
+  const spot=fieldSpots(P,extent(M),isPlanet(P)?outerGap(P.well,extent(M),Math.min(M.a,M.b)):P.well+extent(M)+.08,96,fieldFree(P,extent(M)))[0];
+  if(spot){x=spot.x;z=spot.z}
   const T = at?addPiece({...M,...at},at.x,at.z,true):scenarioRules(G).mine?scenarioRules(G).mine(addPiece,M,k):addPiece(M, x, z); T.mines = team; T.mineKind=kind; T.phage=kind==="spores";
   for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3, rr = .6 + (i % 2) * .3; T.things.push(spawnFx({ glowball: 3, label: true, at: [1, T.x + Math.cos(a) * T.a * rr, SHIP_Y, T.z + Math.sin(a) * T.b * rr], size: [.035, .035, .035], color: [.6, .24, 25] })); }
   T.things.push(spawnFx({ label: true, text: T.phage?"SPORE FIELD":kind==="seeds"?"DEATHSEEDS":"MINEFIELD", at: [1, T.x, .25, T.z - T.b - .12], style: "font: 800 12px Georgia, serif; color: #ff9a7a; letter-spacing: .15em; text-shadow: 0 1px 3px #000; pointer-events: none; white-space: nowrap;" }));

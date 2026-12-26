@@ -476,3 +476,9 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - Who Goes There?: one scan die a capital ship each Imperial turn; a ship's second 6 confirms its own cluster. Places are measured off the figure.
 - Fannon's Patrol: escorts are rolled at set-up (`rolled:'escorts'`), so the pirates draft nothing. `leaveFree` scores an escaped ship at nothing. `G.fatalTop` is the deadly edge.
 - Readings are in `publicSheets.js`.
+
+## Review 56 · Second pass over the owner's December rulings, 26 December
+
+- Minefields: XR p.67 wants one edge within 15cm of a feature. Ours lay just beyond the well, 30cm out at a large planet. `minefields.js` keeps the 15cm; a player places each field round the planet, in the well or out (owner, 2 and 17 Dec). The computer's go towards the attacker. `audit/minefields.mjs`.
+- A lone charging Blackstone Fortress: its player now chooses where on its base edge the template sits (`mdsAim`). The computer keeps dead ahead.
+- Left alone: missions that print their own minefields, and ring sieges.
