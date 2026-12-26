@@ -3,6 +3,7 @@ import {suspects} from './wolfHunt.js'
 import {running} from './resvar.js'
 import {postOf} from './wayStation.js'
 import {gateOf,webGate} from './shatteredGate.js'
+import {haven} from './haven.js'
 import {besideComet,stayHidden} from './cometCover.js'
 import {havenPull} from './lachlon.js'
 import {treasureAim} from './treasure.js'
@@ -62,6 +63,8 @@ export const sheetTactics={
  '90401':{aim:'grapple'},
  '80511':{aim:'comet'},
  '90165':{aim:'webGate'},
+ '70136':{aim:'fields'},
+ '50103':{aim:'haven'},
  '80521':{aim:'palace'},
  '60202':{aim:'planetAssault'},
  '60203':{aim:'solar'},
@@ -289,6 +292,15 @@ export function makeObjectiveAI(board,api){
   const ahead=gap<=reach+.02?1:-(Math.sin(yaw)*(hub.x-x)+Math.cos(yaw)*(hub.z-z))/gap
   return winValue()*(1.2*proximity(s,x,z,hub.x,hub.z,reach)+(gap<=reach+.02?.6:.4*ahead))}
  /* Capital ships close on the gate as the last turn nears; escorts only have to stand beside an enemy there. */
+ /* Searchers spread over the fields nobody closer is heading for; the Eldar sit in one the enemy can reach. */
+ aims.fields=(s,x,z)=>{
+  const g=board.current();if(s.fixed||s.low||!g.fields)return 0
+  const left=g.fields.filter(f=>!f.done).map(f=>g.terrain[f.at]),near=(q,t)=>Math.hypot(q.x-t.x,q.z-t.z),share=winValue()/haven.fields
+  const others=g.ships.filter(q=>q!==s&&q.unit!==s.unit&&alive(q)&&onTable(q)&&!q.fixed)
+  if(s.team===ATK())return Math.max(0,...left.map(t=>share*(others.some(q=>q.team===s.team&&near(q,t)<near(s,t))?.35:1)*proximity(s,x,z,t.x,t.z,t.b)))
+  return Math.max(0,...left.map(t=>others.some(q=>q.team!==s.team&&near(q,t)<=3)?share*.5*proximity(s,x,z,t.x,t.z,t.b):0))
+ }
+ aims.haven=(s,x,z)=>{const t=board.current().ships.find(q=>q.havenBase&&alive(q));return !t||s===t||s.low||s.team!==ATK()?0:winValue()*.25*proximity(s,x,z,t.x,t.z,3)}
  aims.webGate=(s,x,z)=>{const t=gateOf(board.current().ships);return !t||t.dead||s.fixed||s.low?0:webGate.kept*progress()*(s.escort?.3:1.6)*proximity(s,x,z,t.x,t.z,webGate.hold-.1)}
  aims.pursuit=(s,x,z)=>s.team===ATK()?30*x-Math.abs(z)*3:0
  aims.flagEscape=(s,x)=>s.flag871?-20*x:0

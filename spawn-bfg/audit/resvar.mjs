@@ -32,7 +32,7 @@ boat.hp=4;a.resvarTurn(1);assert(boat.retreat508,'crippled: straight for the far
 globalThis.bfgBench=undefined
 const old={list:'merchantfleet'},veteran=a.musterUnit(old,0,{name:'Vash’ya',ships:[['explorer4','Vash’ya']]}),fallen=a.musterUnit(old,0,{name:'Lost',ships:[['hero4','Lost']]})
 Object.assign(g,{scen:'fan90406',atk:0,auto:false,units:[veteran,fallen]});veteran.ships[0].hp=4;veteran.ships[0].crit.engine=1;fallen.ships[0].dead=true
-assert(a.missionPlan().beforeResvar);a.keepSurvivors()
+assert.equal(a.missionPlan().keepFor,'hydrass');a.keepSurvivors()
 Object.assign(g,{scen:'fan80211',atk:0,ships:[boat,navy,tau],units:[boat.unit,navy.unit,tau.unit],phase:'terrain',prompt:null})
 const laid=a.layResvar();for(let i=0;i<50&&!g.prompt;i++)await new Promise(r=>setTimeout(r,5))
 assert.match(g.prompt.body,/^1 Tau ships lived/);g.prompt.res(true);await laid

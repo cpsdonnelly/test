@@ -453,3 +453,10 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 
 - No rule changed. 27 deployment areas that one mission uses moved from `zonesOf` to a table; five missions' named fittings moved out of `muster`. 36 missions replay identically.
 - `beginSheetTable` and `buildPhase` still read many sheet settings. Most are shared choices (zone, sun, phenomena, fleet, cargo), so they stay.
+
+## Review 53 · The Asteroids and The Haven, 26 December
+
+- Warp Rift 16 pp.47-49, two linked battles. Six fields to search; then the Haven Spire inside a ring of asteroids 30 to 45cm out. `haven.js`, `audit/haven.mjs`.
+- Printed: 1,500 against 1,000 points, the six fields, the ring, set-up outside it or inside the clearing, any combat air patrol, the Spire's profile and wear, and the wins. Readings are in `publicSheets.js`.
+- The Spire has its own profile. It must not take the rulebook Haven's critical table, berths or crippling, so `spire290` is off and `fifths` is on.
+- New sheet settings: `turnEnd`, `keepFor` with `nextSheet`, `follows` and `anyFacing`. Cruiser Crash at Hydrass uses `keepFor` too.

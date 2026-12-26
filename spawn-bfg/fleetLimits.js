@@ -16,6 +16,9 @@ export const fleetLimits={
  /* Magazine 13 p.29: 1,600 a side; the attacker must take the Venturer and Lysander at 255 together. */
  fan80101:{a:0,d:1500,atk:{rolled:true},def:{guests:['blackShip9','deathwatch14'],ban:['blackstone','pk102'],banned:'no Planet Killer or Activated Blackstone Fortress'}},
  fan90129:{a:1000,d:1000},
+ /* The Eldar Haven, Warp Rift 16: the Haven Spire is free and comes on top. */
+ fan70136:{a:1500,d:1000,def:{fac:['eldar']}},
+ fan50103:{a:1500,d:1000,def:{fac:['eldar']}},
  /* One Devastation or Styx for every 500 points becomes a minelayer, free. */
  fan30116:{a:1000,d:1000,atk:{fac:['chaos'],layers:2,start:[['devastation'],['devastation']]}},
  /* The two Activated Blackstones are free and come on top. */

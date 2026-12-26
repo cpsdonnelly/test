@@ -1,3 +1,5 @@
+7300a7b9 2026-12-26 Claude The Haven drifts 5cm in any direction, and uncrippled ships carry over from The Asteroids
+d859029d 2026-12-26 Claude The Asteroids and The Haven: six fields to search, the printed Haven Spire, and fleets that carry on
 26165ff2 2026-12-26 Claude Task 0: single-mission deployment zones and fleet fittings named on the sheet; same play
 09da1b96 2026-12-26 platform edited architecture
 ee050c2d 2026-12-26 savi edited PROGRESS and SAVI TASKS
@@ -396,5 +398,3 @@ d6a78a07 2026-12-23 savi edited SAVI TASKS
 36d72638 2026-12-23 savi Recorded live release for fleet editor navigation, turning and torpedo controls
 412dad28 2026-12-23 savi Recorded six phone checks for torpedo launch controls in dev
 6e114c4f 2026-12-23 savi changed launchConfirm23
-2ae5a32a 2026-12-23 savi Choose Torpedoes · Launch Button in battle or gameplay settings. Touch defaults to confirmation even with the camera unlocked
-29583ebd 2026-12-23 savi edited SAVI TASKS and design
