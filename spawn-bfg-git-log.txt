@@ -1,3 +1,6 @@
+5c4d5703 2026-12-26 Claude Task 0: missions name their set-out, printed terrain, cargo and three more awards on the sheet; same play
+3c0be58d 2026-12-26 savi Logged the full mission checks and 344 matching replays for Claude
+fe2f9b0f 2026-12-26 savi Record the mission-sheet checks and the remaining deployment work for Claude
 ab5ae9d1 2026-12-26 savi Log the before-and-after comparison for both sides of 49 missions
 7b686c01 2026-12-26 savi Separate current-rule recordings from older-rule battles without changing Sharp’s training
 df33b736 2026-12-26 savi Document the new deployment and scoring hooks for Claude and the next mission
@@ -395,6 +398,3 @@ d6a78a07 2026-12-23 savi edited SAVI TASKS
 c912b674 2026-12-23 savi edited creator feedback1272
 f2bacda6 2026-12-23 savi edited PROGRESS and SAVI TASKS
 03a10647 2026-12-23 savi Hide zoom and reset while the torpedo camera is locked. Check the Academy's arming step before firing
-db80b6fb 2026-12-23 savi edited PROGRESS
-718a0393 2026-12-23 savi edited design
-10880361 2026-12-23 savi Lock the camera while aiming torpedoes. Drag to set the line, lift to check it and tap Fire to launch

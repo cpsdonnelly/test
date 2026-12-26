@@ -441,3 +441,10 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - Left in `facTurn` on purpose: beacons, hidden contacts, sorcerers, the command centre and grown wrecks. They follow a commander, a fleet or a shared rule, so naming them mission by mission would be repetition.
 - Checked by replaying the same seeded games before and after on every moved mission that runs headless.
 - Found on the way: Into the Nebula had reused the flag `nebula`, so the older 70111 (held) crashed in set-up. The new mission's flag is now `nebulaRun`. Before naming a flag, search for it.
+
+## Review 51 · Task 0, deployment and scoring, 26 December
+
+- No rule changed. Savi and I did the placing order and the awards at the same time. Savi's version landed first and is the one kept; mine adds set-out, printed terrain, cargo choices and three awards.
+- Left in shared code on purpose: garrisons, late groups, arrivals and bought defences, because several missions share them; the evacuation award, because it belongs to a printed world and not a sheet.
+- The two Voidis convoy missions (50101, 50106) now roll crew skills before the garrison instead of after. Same rolls, same odds, different dice order. With the old order put back, their replays match exactly.
+- Every other moved mission replays identically from the same seeds.

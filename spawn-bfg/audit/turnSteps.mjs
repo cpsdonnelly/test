@@ -1,13 +1,19 @@
-// Every start-of-turn step a mission names exists in the engine, and every step has a mission that uses it.
+// Every step a mission names on its sheet exists in the engine, and every step has a mission that uses it.
 import assert from 'node:assert/strict'
 import {loadGame} from './loadgame.mjs'
 import {setupByCode} from '../sheetSetup.js'
 import {fleetLimits} from '../fleetLimits.js'
 import {fan678} from '../fan678.js'
 globalThis.bfgBench={}
-const {TURN_STEPS}=await loadGame(['TURN_STEPS'],{simulation:true})
-const used=[...Object.entries(setupByCode).map(([k,v])=>['fan'+k,v.turnStart]),...Object.entries(fleetLimits).map(([k,v])=>[k,v.world?.turnStart])].filter(x=>x[1])
-for(const [k,steps] of used){assert(fan678[k],k+' is not a mission');for(const s of steps)assert.equal(typeof TURN_STEPS[s],'function',k+' names an unknown step: '+s)}
-const named=new Set(used.flatMap(x=>x[1]));assert.deepEqual(Object.keys(TURN_STEPS).filter(s=>!named.has(s)),[],'steps no mission uses')
-console.log(named.size+' turn steps, '+used.length+' missions')
+const G=await loadGame(['TURN_STEPS','SET_OUT_STEPS','WORLD_STEPS','MANIFESTS'],{simulation:true})
+const sheets=Object.entries(setupByCode).map(([k,v])=>['fan'+k,v]),worlds=Object.entries(fleetLimits).map(([k,v])=>[k,v.world??{}])
+function check(table,sources,field){
+ const named=new Set()
+ for(const [k,v] of sources)for(const s of [v[field]??[]].flat()){
+  assert(fan678[k],k+' is not a mission');assert.equal(typeof G[table][s],'function',k+' names an unknown step: '+s);named.add(s)
+ }
+ assert.deepEqual(Object.keys(G[table]).filter(s=>!named.has(s)),[],table+' has steps no mission uses')
+ return named.size
+}
+console.log([check('TURN_STEPS',[...sheets,...worlds],'turnStart'),check('SET_OUT_STEPS',sheets,'setOut'),check('WORLD_STEPS',sheets,'world'),check('MANIFESTS',sheets,'manifest')].join(' + ')+' steps, all named and used')
 process.exit(0)
