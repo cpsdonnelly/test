@@ -468,3 +468,4 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - New terrain setting `solid`: a course through the piece isn't legal. A ship with no other course stops at its edge and turns there (`rockWall`). Any mission can use it.
 - Ours, not printed: Chaos wins once no Imperial capital ship is left on the table. Without it, one disengaged cruiser leaves Chaos unable to win. AI capital ships don't withdraw here.
 - Readings are in `publicSheets.js`.
+- Found in the browser: ships arriving mid-battle could not be placed by a player, because taps are ignored while a turn is starting. `openingPlace` now takes them. The Fate of the Abhorrence and the commerce raid (40202) share it.

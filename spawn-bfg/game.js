@@ -7888,15 +7888,16 @@ function guardSpace(u){
 function openingBox(x0,x1,z0,z1,yaw=0){return {x0,x1,z0,z1,yaw}}
 async function openingPlace(units,zones,hint,gap=0,step=5,planet=null){
  if(!units.length)return
- const phase=G.phase,dep=G.dep
+ /* Mid-battle arrivals come while a turn is starting, when the game is busy and ignores taps. */
+ const phase=G.phase,dep=G.dep,busy=G.busy
  const D=G.dep={step:'place',turn:0,opening:units,zones,gap,angleStep:step,planet,hint}
  G.phase='deploy'
  while(units.some(u=>!u.placed)){
   D.pick=units.find(u=>!u.placed);say(D.pick.name,hint)
-  await new Promise(res=>D.wait=res)
+  G.busy=false;await new Promise(res=>D.wait=res)
   if(G.dep!==D)return
  }
- G.dep=dep;G.phase=phase
+ G.dep=dep;G.phase=phase;G.busy=busy
 }
 // Human reinforcements choose a coordinate, not a new edge. The ordinary deploy
 // preview follows the hand. No general formation limits from initial deployment.

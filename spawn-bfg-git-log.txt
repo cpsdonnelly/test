@@ -1,3 +1,5 @@
+9df21a65 2026-12-26 Claude Note the arrival fix
+1c94688f 2026-12-26 Claude Mid-battle arrivals accept taps: placement no longer runs while the game is marked busy
 51b0d114 2026-12-26 Claude Forcing the Mobeel Narrows: solid asteroid fields, two forts, D20 reinforcements and the three-cruiser line
 8f5d8034 2026-12-26 savi Recorded Sharp’s training eligibility through update 63, keeping the original recordings separate
 e200e7ee 2026-12-26 savi Recorded both sides of 19 missions against their earlier battles, and checked the full reference replay result
@@ -396,5 +398,3 @@ ed6a72bb 2026-12-23 Claude Note the next held missions in order
 48d8ef74 2026-12-23 savi Recorded the solo setup check: all six rolls in Battle Log, none across the board
 b0173950 2026-12-23 savi edited game
 df35f34c 2026-12-23 savi edited setupSpeed23 and design
-01de71a5 2026-12-23 savi Battlefield rolls now go to Battle Log only. Solo setup has its own 1×–8× speed control
-f6a33d43 2026-12-23 savi edited SAVI TASKS and creator feedback1272
