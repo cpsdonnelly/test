@@ -79,3 +79,7 @@ The tuned weights are in `ledger.ndjson.result`, the average of the last fifth o
 Start `Tuning.bat` (or `Tuning.command`) again. Each pair of games is saved as it finishes, so only the games being played at that moment are lost (copies downloaded before 16:20 UTC on 25 December lose the update in progress, up to 2,000 games). If the crash cut the last save short, the start file sets the damaged copy aside and carries on from the last whole one. Keep the `training/runs/tuning` folder: that is the run.
 
 The start files play three games at once and always leave a core free. If the computer gets hot or slow, open a terminal in this folder and run `node run.mjs tuning --workers 2`. The number of games at once can change between restarts.
+
+## If it stops with an error
+
+Everything the window shows is also kept in `training/runs/tuning/log.txt`, with the date, Node version and memory at the top of each start. It goes into the packed file too, so sending that file is enough.
