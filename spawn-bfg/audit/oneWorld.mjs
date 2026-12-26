@@ -13,7 +13,7 @@ async function roll(scen,flag){
  return [most,any]
 }
 const [most,any]=await roll('fleet',{});assert.equal(most,1);assert(any>5,'an ordinary battle still rolls planets')
-for(const [scen,flag] of [['assault',{}],['purge',{exe76:{}}],['iyanden',{iy:true}]])assert.deepEqual(await roll(scen,flag),[0,0],scen)
+for(const [scen,flag] of [['assault',{}],['purge',{}],['iyanden',{}],['strike',{}],['fan60201',{}],['fan10073',{}],['fan10101',{}]])assert.deepEqual(await roll(scen,flag),[0,0],scen)
 g.newGame();g.G.scen='fleet';g.G.terrain=[{kind:'planet',x:0,z:0,r:1,well:1}];assert(g.worldTaken())
 const shot=(low,ground,lance=true)=>({m:{name:'x',low,ground,x:0,z:0,unit:{}},w:{lance,fp:4}}),real=Math.random
 const kept=(v,q)=>{Math.random=()=>v;try{return g.lowGate([q]).length}finally{Math.random=real}}

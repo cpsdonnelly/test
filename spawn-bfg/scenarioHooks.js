@@ -146,7 +146,7 @@ const domination={
   if(!surrender&&beaconWin(g.relay67.points))try{moment('Held ten beacon points',8,4)}catch{}
  }
 }
-const purge={
+const purge={planetPlaced:true,
  attackError(b,{daemon,escort,granted}){
   if(!b.units.some((u,j)=>!daemon(u)&&u.ships.some((c,i)=>!escort(c)&&!granted(j,i)))){
    return 'Exterminatus needs a non-daemonic capital ship'
@@ -169,7 +169,7 @@ const purge={
   await choose()
  }
 }
-const strike={
+const strike={planetPlaced:true,
  tactics:{aim:'strike'},
  listDefault:true,
  formation(team,atk,u,{w,h,right,left}){
@@ -399,7 +399,7 @@ const pelu={
   g.busy=false;play(winner?'lose':'win');done(mine,theirs,true)
  }
 }
-const assault={
+const assault={planetPlaced:true,
  tactics:{aim:'planetAssault'},
  planetAssault:true,fortOption:true,
  groundEnd(g,alive,need){
@@ -438,7 +438,7 @@ const fleet={
 }
 const mach={planetKillerDuel:true,presetBrief:true,attackLabel:'CHAOS',startLabel:'MACHARIA ▸'}
 const engage={formationChoice:true}
-const iyanden={
+const iyanden={planetPlaced:true,
  tactics:{aim:'planetAssault'},webway:true,defenderList:list=>list==='craftworld'}
 const alien135={gap:10,clearCentre:true,
  entry:'wing',standardSetup:true,alliedWing:true}

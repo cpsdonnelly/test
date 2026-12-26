@@ -22,6 +22,7 @@ for(const name of ['duelClock','clockRecovery','clockRating'])check(`audit/${nam
 check('audit/referenceContracts.mjs')
 check('audit/public22.mjs')
 check('audit/oneWorld.mjs')
+check('audit/turnSteps.mjs')
 check('audit/markerContracts.mjs')
 check('audit/commandLoss.mjs')
 check('audit/duelCommand.mjs')

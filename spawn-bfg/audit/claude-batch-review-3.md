@@ -434,3 +434,10 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 
 - The Fate of the Abhorrence was never released: a leftover second row in `publicSheets.js` overrode "solo". Removed. `audit/public22.mjs` now checks for repeated, missing and hidden rows and runs with the full check. It no longer writes the list: its `--write` rebuilt it from old records and would have withdrawn later releases.
 - The Kraken in Nua'ta's mine mission (held, substitute ships) arrived before the other side's turn. They now arrive at the start of their own.
+
+## Review 50 · Task 0 clean-up, 26 December
+
+- No rule changed. 48 missions' start-of-turn rules moved off `facTurn` onto their sheets, and the planet rule reads one declared flag.
+- Left in `facTurn` on purpose: beacons, hidden contacts, sorcerers, the command centre and grown wrecks. They follow a commander, a fleet or a shared rule, so naming them mission by mission would be repetition.
+- Checked by replaying the same seeded games before and after on every moved mission that runs headless.
+- Found on the way: Into the Nebula had reused the flag `nebula`, so the older 70111 (held) crashed in set-up. The new mission's flag is now `nebulaRun`. Before naming a flag, search for it.

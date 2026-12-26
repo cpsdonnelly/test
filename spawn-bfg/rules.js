@@ -11,6 +11,8 @@ export const torpBlast=BM+TR*.6, interception=WR+TR*.6
 export const salvosMeet=(dx,dz)=>Math.hypot(dx,dz)<=2*TR
 export const hazardRoll=kind=>kind==='seeking'?5:6
 export const hazardSurvival=kind=>(hazardRoll(kind)-1)/6
+/* Lances and nova cannon in low orbit need this to find a shot (XR p.54). Ground defences don't roll. */
+export const lowOrbitFire=4
 export const shortHoloPass=5/6, reinforcedSave=5/6
 export const runMin=20, runMax=40, aimRange=90
 export const torpedoSpeed=faction=>faction==='tau'?runMax:faction==='tyranids'?runMin:30

@@ -36,7 +36,7 @@ export const fleetLimits={
   def:{fac:['chaos','imperial'],cruisers:2,escorts:6,most:{bc:1},decks:1,threes:true,start:[['murder'],['carnage'],['iconoclast','iconoclast','iconoclast'],['iconoclast','iconoclast','iconoclast']]}},
  fan40121:{a:2000,d:1500,atk:{ban:['levi96'],banned:'no second Ork Space Hulk'},def:{fac:['imperial'],lists:['armageddon'],min:{smstrike:2},start:[['smstrike'],['smstrike'],['lunar'],['lunar'],['sword','sword','sword']]}},
  /* `world` belongs to the borrowed Planetary Assault: size, battlezone and the free station. */
- fan60005:{a:1500,d:1500,world:{size:'medium',zone:3,evacuation:true},
+ fan60005:{a:1500,d:1500,world:{size:'medium',zone:3,evacuation:true,turnStart:['wakeMerchant']},
   atk:{fac:['imperial'],lists:['armageddon'],adds:['retribution'],min:{retribution:1,smstrike:2},start:[['retribution'],['smstrike'],['smstrike'],['lunar'],['lunar'],['lunar']],
    cmd:true,lead:{title:'Admiral Jallaque',ld:10,named:true,aboard:'retribution',card:{title:'Admiral Jallaque',ld:10,pts:200,rerolls:2}}},
   def:{fac:['tau']}},

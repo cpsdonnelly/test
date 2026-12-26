@@ -4,6 +4,8 @@ thepangaean asked for this. It is not a rewrite. The game works and keeps workin
 each step is small, is checked with the headless runs we already use, and leaves the code simpler
 than it found it. Read the problem areas first, then the guard rails, then the steps.
 
+The question behind it, the exceptions rule and progress to 26 December are in SAVI-TASKS.md, task 0.
+
 ## Why
 
 `game.js` is 1.7 MB in about 15,000 lines, some over 60,000 characters long. Of its 1,389 functions,

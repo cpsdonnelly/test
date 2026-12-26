@@ -1,3 +1,4 @@
+c7d56f21 2026-12-26 Claude Task 0: missions name their own start-of-turn steps, one planet flag, low orbit 4+ in rules.js; same play
 26ec5a9b 2026-12-26 Claude Audit fixes: the Abhorrence is really released, the release list is checked, Kraken arrive on their own turn
 2bfb9516 2026-12-26 Claude Low orbit lances need a 4+ everywhere, one planet per table, and terrain saved per position
 7e8dc785 2026-12-26 Claude Start-of-turn rules in three missions now wait for the right player's turn
@@ -397,4 +398,3 @@ ace2ee3b 2026-12-23 savi edited SAVI TASKS and design
 77a00666 2026-12-23 savi Keep short straight taps straight on Dauntless and show the turning controls without doubling the course readout
 700126bd 2026-12-23 Claude Task 7: tuning can restart on current main
 25f53d28 2026-12-23 savi edited marsTurn23
-adc3daf7 2026-12-23 savi Keep turn controls when a tap stops at the legal minimum or maximum. Turn on the spot with Burn Retros

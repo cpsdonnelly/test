@@ -16,7 +16,7 @@ globalThis.bfgBench={}
 const a=await loadGame('G newGame defaultBuild buildPts buildWhy fleetOf muster seatNebula layNebula zonesOf rerollOK distCm escapeDirection missionPlan CLASSES LISTS'.split(' '))
 for(const atk of [0,1]){
  a.newGame();const g=a.G;Object.assign(g,{scen:'fan80126',atk,auto:true,build:{lists:[]},terrain:[]})
- assert(a.missionPlan().nebula)
+ assert(a.missionPlan().nebulaRun)
  const b=[a.defaultBuild(0),a.defaultBuild(1)];for(const q of b)assert(!a.buildWhy(q),a.buildWhy(q));assert(b[atk].units.some(u=>u.ships.includes('hawking')))
  console.log(atk,b.map(q=>q.list+' '+a.buildPts(q)).join(' / '))
  a.muster(b.map(q=>a.fleetOf(q)));const before=g.cmd[1-atk].rerolls;a.seatNebula()

@@ -96,7 +96,7 @@ import {beaconWin} from './rules.js'
 import {flagshipRestricted,strategicKey,strategicList,strategicPrice,strategicLd,strategicRolls,strategicCommand} from './rules.js'
 import {scenarioRules,SCEN_HOOKS,sheetsWith,RANGE_SCENARIO} from './scenarioHooks.js'
 import {isSalvage,claimed,exposeCore,anchoredHulk} from './salvage.js'
-import {BM,TR,WR,waveWidth,contactSlack,sweepEpsilon,waveContact,shipContact,mineContact,hiddenContact,recoveryContact,dropContact,flightBlast,torpBlast,interception,salvosMeet,hazardRoll,hazardSurvival,shortHoloPass,reinforcedSave,runMin,runMax,aimRange,torpedoSpeed,straightRun,launchReach,openingRun,guidedRun,craftTypes as CRAFT} from './rules.js'
+import {lowOrbitFire,BM,TR,WR,waveWidth,contactSlack,sweepEpsilon,waveContact,shipContact,mineContact,hiddenContact,recoveryContact,dropContact,flightBlast,torpBlast,interception,salvosMeet,hazardRoll,hazardSurvival,shortHoloPass,reinforcedSave,runMin,runMax,aimRange,torpedoSpeed,straightRun,launchReach,openingRun,guidedRun,craftTypes as CRAFT} from './rules.js'
 import {hunterShift,fallingPositions,fallingFleet,hunters1389,last1388,night1388,brood1387,bridge1386,barrage1385,strike1384,depot1384,fit1380,city1383,command1383,expedition1383} from './darkness1380.js'
 import {relief1087,ports1067,rim1067,approach1067,multiplier1067,initiative1067,line1067,score1067,start1067,taskforce1067} from './corsairs1067.js'
 import {releasedSheet} from './publicSheets.js'
@@ -3413,7 +3413,6 @@ async function start873(){G.phase='enemy';G.first=ATK();G.actor=G.first;G.limit1
  for(const [j,m] of u.ships.entries()){m.name=u.name+(u.ships.length>1?' '+(j+1):'');m.ld=u.ld;if(!i){G.cmd[t]=m.cmd={ship:m,title:el?'Akaeris Starblade':'Barha’desh Dear’tuz',ld:10,pts:0,rerolls:2};m.flag873=true}spots.push({s:m,x:el?i?(j?1:-1):0:[0,1,-1,1.8][i]+j*.45,z:el?5.5:-5.5})}
  placeUnit(u,{spots,div:0,yaw:el?0:Math.PI})}}
  say('Starblade · no sunward edge','Destroy the enemy flagship');await sleep(1);await turnStart();if(G.first)enemyTurn();else startTurn()}
-const isGrace=()=>missionPlan().fleet==='grace'
 function fleet871(team){const el=team===ATK();return {team,list:el?'craftworld':'gothic',cmd:false,units:(el?[['voidDragon4'],['dragon4',1,'cwB'],['wraith4',1,'cwL'],['wraith4',1,'cwL'],['hunt4',2],['aconite',2],['nightshade',3],['hemlock',3],['hemlock',3]]:[['arm396'],['tyrant'],['dictator'],['lunar'],['dauntless'],['dauntless'],['sword',3],['firestorm',2],['firestorm',3],['sword',3]]).map(([c,n,k])=>({ships:Array(n||1).fill(c),up:k?[k]:[]}))}}
 async function start871(){G.phase='enemy';G.first=DEF();G.actor=G.first;G.limit112=0;G.dep=null
  for(const t of [ATK(),DEF()]){const el=t===ATK();for(const [i,u] of G.units.filter(q=>q.team===t).entries()){
@@ -5539,7 +5538,7 @@ async function boatsPalace(w){
  trimWave(w);if(G.wsel===w&&!w.sq.length)G.wsel=null
  return !w.sq.length
 }
-function first776(u){if(missionPlan().nebula&&u.team===ATK()&&!u.ships.some(s=>s.venturer)&&G.units.some(v=>!v.placed&&v.ships.some(s=>s.venturer)))return false;if(missionPlan().resvar&&u.team===DEF()&&!traderUnit(u)&&G.units.some(v=>traderUnit(v)&&!v.placed))return false;if(u.marked&&G.units.some(v=>!v.marked&&!v.placed&&!v.reserve))return false;if(u.jaw==='A'&&G.units.some(v=>!v.placed&&!v.reserve&&v.jaw!=='A'))return false;return !sink776()||u.ships.some(s=>s.bismark776)||!G.units.some(v=>v.team===u.team&&!v.placed&&v.ships.some(s=>s.bismark776))}
+function first776(u){if(missionPlan().nebulaRun&&u.team===ATK()&&!u.ships.some(s=>s.venturer)&&G.units.some(v=>!v.placed&&v.ships.some(s=>s.venturer)))return false;if(missionPlan().resvar&&u.team===DEF()&&!traderUnit(u)&&G.units.some(v=>traderUnit(v)&&!v.placed))return false;if(u.marked&&G.units.some(v=>!v.marked&&!v.placed&&!v.reserve))return false;if(u.jaw==='A'&&G.units.some(v=>!v.placed&&!v.reserve&&v.jaw!=='A'))return false;return !sink776()||u.ships.some(s=>s.bismark776)||!G.units.some(v=>v.team===u.team&&!v.placed&&v.ships.some(s=>s.bismark776))}
 async function targets776(){
  for(const team of [0,1]){
  const caps=G.ships.filter(s=>s.team===team&&capital776(s)),top=Math.max(...caps.map(shipPts)),tied=caps.filter(q=>shipPts(q)===top);if(!tied.length)continue
@@ -5764,33 +5763,67 @@ function relayLock(){
  if(ok)s.order='lock'
  say(s.name+' · Lock On '+(a+b)+' vs Ld '+ldNow(s),ok?'Aimed by the command centre':'Check failed')
 }
+/* What a mission does as a player's turn starts. A sheet lists its steps in `turnStart` (sheetSetup.js, or its printed
+   world in fleetLimits.js), and they run in that order. `turnStart()` still holds the previous player in G.actor, so "the start of your turn" belongs here. */
+const live=step=>team=>FORK?undefined:step(team)   // changes a look-ahead copy must not make
+const forDefender=step=>team=>team===DEF()?step(team):undefined
+const forAttacker=step=>team=>team===ATK()?step(team):undefined
+const TURN_STEPS={
+ kraken:live(forDefender(()=>entry1388())),
+ webwayGate:gateTurn,
+ abhorrence:live(async team=>{const id=G.turn+':'+team;if(G.pulled===id)return;G.pulled=id;await abhorTurn(team)}),
+ comet:live(async team=>{cometDrift();if(team!==DEF())return;cometWatch();await cometPatrol()}),
+ wakeMerchant:live(forDefender(()=>wakeMerchant())),
+ wakeHulk:live(forDefender(()=>wakeHulk())),
+ bloodBond:live(forDefender(team=>{if(bloodBond(capitalsOf(team),isLost))say('Blood Bond','The other capital ships have +1 Leadership this turn')})),
+ mantisMove:moveMantis,
+ mantisAlarm:alarm1394,
+ planetFall,
+ runnerSaved,
+ belatis:live(belatisTurn),
+ overrun:live(forDefender(()=>overrun())),
+ resvar:resvarTurn,
+ reloaded(team){for(const s of G.ships)if(s.team===team&&s.openReload){s.openReload=false;s.order='reload'}},
+ castOffs,
+ traitorSignal,
+ adrift(team){for(const s of G.ships)if(s.inert&&s.team===team)s.moved=s.stationary50=true},
+ slotFlights:flights1146,
+ tender:tender1081,
+ evacEvent:forDefender(async team=>{if(G.turn>=3&&G.event976!==G.turn)await event976(team)}),
+ minesweep:sweep1075,
+ carrierLane:lane1122,
+ cadiaPatrol:patrol1071,
+ flagSignal:flag1070,
+ beltDrift:drift1051,
+ solarSurge:()=>surge1044(),
+ solDrift:driftSol1093,
+ silentStrike:silent984,
+ landings:launch922,
+ debris:async team=>{const m=G.metis908;if(!m||m.captured908||!alive(m))return
+  const id=G.turn*2+team;if(G.shifted908===id)return;G.shifted908=id;if(G.turn>1||team!==G.first)await shift908(false)},
+ visionsPatrol:patrol877,
+ corsairs:corsairs871,
+ gravity:gravity840,
+ reconArrivals:reinforce777,
+ warpEddy:eddy772,
+ drones:team=>{if(team)wave721()},
+ leaveOrbit:forDefender(()=>leave717()),
+ allyLock:forAttacker(()=>{if(G.turn===1)for(const q of G.ships)if(q.lock716&&alive(q)&&!q.braced)q.order='lock'}),
+ scuttle:forDefender(()=>scuttle714()),
+ chase:chase713,
+ drift:drift691
+}
 async function facTurn(team) {
- if(missionPlan().mission==='mines'&&team===DEF()&&!FORK)await entry1388()
  if(G.beacons&&!FORK)await beaconTurn(team)
- /* turnStart still holds the previous player in G.actor: rules for "the start of your turn" belong here. */
- if(G.webGate)await gateTurn(team)
- if(G.abhor&&!FORK&&G.pulled!==G.turn+':'+team){G.pulled=G.turn+':'+team;await abhorTurn(team);if(over())return}
- if(G.comet&&!FORK){cometDrift();if(team===DEF())cometWatch()}
- const plan=missionPlan()
- if(evacuation()&&team===DEF()&&!FORK)await wakeMerchant()
- if(missionPlan().hulkTow&&team===DEF()&&!FORK)await wakeHulk()
- if(holding()&&team===DEF()&&bloodBond(capitalsOf(team),isLost)&&!FORK)say('Blood Bond','The other capital ships have +1 Leadership this turn')
+ for(const step of [...missionPlan().turnStart??[],...printedWorld()?.turnStart??[]]){await TURN_STEPS[step](team);if(over())return}
+ /* These follow a commander, a fleet or a rule that several missions share, so they ask the table instead. */
  if(sorcerer())sorcererTurn(team)
- if(plan.drive)await moveMantis(team)
- if(plan.planetFall)await planetFall(team)
- if(plan.lachlon){runnerSaved(team);if(over())return}
- if(plan.executionHour&&!FORK)await belatisTurn(team)
- if(plan.arcianr&&team===DEF()&&!FORK)await overrun()
- if(plan.resvar)resvarTurn(team)
- if(plan.targets)for(const s of G.ships)if(s.team===team&&s.openReload){s.openReload=false;s.order='reload'}
  if(scenarioRules(G).secondSalvo)for(const s of G.ships)if(s.team===team)s.torpHot=false
- if(plan.portMaw)await castOffs(team)
- if(plan.wolfHunt)traitorSignal()
- if(plan.treasure)for(const s of G.ships)if(s.inert&&s.team===team)s.moved=s.stationary50=true
- if(G.comet&&team===DEF()&&!FORK)await cometPatrol()
  if(G.relayPost?.team===team)relayLock()
- if(plan.fleet==='mantis')await alarm1394(team)
- muster1350(team);if(slot1146())await flights1146(team);if(G.extra1079?.some(q=>q.kabal1134))await betrayal1134(team);if(guidus1046()||evac976())tender1081(team);if(isPrototype())await sweep1075(team);if(isCarrierClash())await lane1122(team);if(isCadia())await patrol1071(team);if(isIntercept())await flag1070(team);if(crownBelt())drift1051(team);if(isBurn()){surge1044();if(over())return}if(isHive()||series1044()){await driftSol1093(team);if(over())return;await silent984(team)};if(evac976()&&team===DEF()&&G.turn>=3&&G.event976!==G.turn)await event976(team);if(missionPlan().landingCraft)await launch922(team);if(isDiversion()&&G.metis908&&!G.metis908.captured908&&alive(G.metis908)){const id=G.turn*2+team;if(G.shifted908!==id){G.shifted908=id;if(G.turn>1||team!==G.first)await shift908(false)}}if(isVisions())patrol877(team);if(isGrace())await corsairs871(team);if(star840())await gravity840(team);if(isRecon())await reinforce777(team);if(isWarpEdge())await eddy772(team);if(G.hidden733)await turn733(team);if(team&&missionPlan().fleet==='drones')wave721();if(missionPlan().fleet==='spirit'&&team===DEF())await leave717();if(plan.opening==='allies'&&team===ATK()&&G.turn===1)for(const q of G.ships)if(q.lock716&&alive(q)&&!q.braced)q.order='lock';if(missionPlan().board==='prizes'&&team===DEF()){await scuttle714();if(over())return}if(!!missionPlan().garit)chase713(team);if(privateer691()){await drift691(team);if(G.phase==='over')return}for(const q of G.ships)if(q.f304){turn272(q.f304);sync304(q)}
+ muster1350(team)
+ if(G.extra1079?.some(q=>q.kabal1134))await betrayal1134(team)
+ if(G.hidden733)await turn733(team)
+ for(const q of G.ships)if(q.f304){turn272(q.f304);sync304(q)}
   for(const s of G.ships)if(s.team===team){reset43(s);if(G.strike75)s.ready75=alive(s)&&touch75(s);s.warp43=false}
   await hiveOrders(team);
   if (!G.alert) { const pts = [0, 1].map((k) => G.ships.reduce((a,q)=>a+(q.team===k&&alive(q)?shipPts(q):0),0)); G.alert = [0,1].map(i=>1+Number(pts[1-i]>pts[i])*2+Number(G.ships.some(q=>q.team!==i&&alive(q)&&(q.fortress||hulk96(q)||q.cls==='pk102'||q.cls==='proteus506')))); }
@@ -5869,7 +5902,7 @@ function share411(s){if(!s||s.wing255||s.ally66)return null;
  for(const q of G.ships)if(q.team===s.team&&q.elite333?.fleet411&&live333(q)&&!q.crit?.monument&&!(G.subQuest===7&&!s.team&&distCm(s,q)>30)&&(!G.rad||s===q||mates(s).includes(q)))return q.elite333;
  return null}
 function spend511(c){c.rerolls--;if(c.pirate516||c.ship?.pirate509)c.lastPirate511=turnKey()}
-const rerollOK = (team, s) => {if(s?.unit?.forsaken)return false;if((missionPlan().nebula&&team===ATK()||inWarp()&&G.warpStorm)&&s?.team===team&&!s.breaksFree&&!signalled(s))return false;if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return false;if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
+const rerollOK = (team, s) => {if(s?.unit?.forsaken)return false;if((missionPlan().nebulaRun&&team===ATK()||inWarp()&&G.warpStorm)&&s?.team===team&&!s.breaksFree&&!signalled(s))return false;if(s?.ecf967&&G.cmd[team]?.ship?.taska967)return false;if(s?.cls==='dhow488'||s?.cls==='rig495'||s?.cls==='caravan497')return false; if(s?.team===team&&share411(s))return true; if(s?.team===team&&local263(s))return true; if(s?.team===team&&s.unit?.cryptek?.rerolls&&alive(s))return true; const c = s?.wing255?s.wingCmd255:G.cmd[team];if(c&&s&&hasUp(s,'snake73')&&c.ship?.ups?.some(k=>clans73[k]&&k!=='snake73'))return false; return c && !(c.ship?.pirate509&&c.lastPirate511===turnKey()) && (s?.wing255||!s?.ally66) && !(G.subQuest===7&&!team&&s&&distCm(s,c.ship)>30)&& c.rerolls > 0 && alive(c.ship) && !c.ship.bridge && !c.ship.crit.monument && (c.ship.rh || !G.rad || !s || s === c.ship || mates(s).includes(c.ship)); };
 
 function start586(n=1,page='intro',split1311=false,chaos=false){
  deckOpen1046=false;helm.show=false;helm.orders=false
@@ -6416,7 +6449,7 @@ async function buildPhase() {
   if(evacuation())hoistFlag()
   if(sorcerer())seatSorcerer()
   if(isApotheosis())await seatApotheosis([mine,theirs])
-  if(missionPlan().nebula)seatNebula()
+  if(missionPlan().nebulaRun)seatNebula()
   if(holding())await seatInquisition([mine,theirs])
   for(const t of [0,1]){if(printedSide(t)?.captain)seatCaptain(t,printedSide(t).captain);if(printedSide(t)?.second)seatSecond(t,printedSide(t).second)}
   if(!G.raid1060&&!G.auto&&scenarioRules(G).markTarget)await scenarioRules(G).markTarget(G,DEF(),say,sleep)
@@ -7641,7 +7674,7 @@ async function beginSheetTable(plan,defence){
  if(plan.phenomena==='random'||plan.phenomena==='optional'&&(G.auto||globalThis.bfgBench||
   await ask({title:'Veil of Sorrow',body:'Generate standard celestial phenomena?',yes:'STANDARD',no:'NONE'})))await randomTerrain()
  if(isApotheosis())layAlurmen()
- if(missionPlan().nebula)layNebula()
+ if(missionPlan().nebulaRun)layNebula()
  if(missionPlan().arcianr)worldArcianr()
  if(missionPlan().maw)worldMaw()
  if(missionPlan().counterStrike)addPiece(makePiece('planet','large'),0,0,true)
@@ -7894,7 +7927,7 @@ function layout(u, p, probe735=false, cols=0) {
   for (const sp of spots) if (Math.abs(sp.x) > HW - sp.s.base || Math.abs(sp.z) > HD - sp.s.base) ok = false;
   for (const sp of spots) for (const q of G.ships) if (!q.off && Math.hypot(q.x - sp.x, q.z - sp.z) < q.base + sp.s.base + .01) ok = false;
   // the Raiders: each defending ship or squadron at least 20cm from the next
-  if(missionPlan().nebula&&G.phase==='deploy'&&u.team===ATK()&&spots.some(v=>G.ships.some(q=>q.venturer&&!q.off&&q!==v.s&&crowds(v.s,Math.hypot(q.x-v.x,q.z-v.z)/CM))))ok=false
+  if(missionPlan().nebulaRun&&G.phase==='deploy'&&u.team===ATK()&&spots.some(v=>G.ships.some(q=>q.venturer&&!q.off&&q!==v.s&&crowds(v.s,Math.hypot(q.x-v.x,q.z-v.z)/CM))))ok=false
   if(u.warpMark&&G.phase==='deploy'&&spots.some(v=>Math.hypot(v.x-u.warpMark.x,v.z-u.warpMark.z)>warpSpace.near+1e-6))ok=false
   if(scenarioRules(G).foeGap&&spots.some(v=>G.ships.some(q=>!q.off&&q.team!==u.team&&Math.hypot(q.x-v.x,q.z-v.z)<scenarioRules(G).foeGap*CM)))ok=false
   if (scenarioRules(G).gap && u.team === DEF()) for (const sp of spots) for (const q of G.ships) if (!q.off && q.team === u.team && q.unit !== u && Math.hypot(q.x - sp.x, q.z - sp.z) - q.base - sp.s.base < scenarioRules(G).gap * CM) ok = false;
@@ -9839,7 +9872,7 @@ async function rollSun() {
   await sleep(1.3);
 }
 /* XR core s.39: at most one planet. True when one is on the table, or the mission is about to place its own. */
-const worldTaken=()=>terr().some(t=>t.kind==='planet')||!!(G.strike75||G.exe76||G.iy||scenarioRules(G).planetAssault||missionPlan().armada||missionPlan().planetPlaced||missionPlan().brood==='nightmare')
+const worldTaken=()=>!!(missionPlan().planetPlaced||scenarioRules(G).planetPlaced)||terr().some(t=>t.kind==='planet')
 async function randomTerrain() {
   G.effects??={flares:0,bursts:0,flareDone:false};
   // XR core s.39: the table in 60cm squares, so 3 x 2 on this 180 x 120 table
@@ -12539,7 +12572,7 @@ async function novaFire(s, p,auto50=false) { taped('nova',s,p);if(G.aaUnit)G.aaC
   const aim = novaAim(s, p); if (aim.why) { float(s, aim.why, "#ff8a7a"); return; }
   G.busy = true; G.aim = false; w.fired = true; teach(s, 'nova');
   if(inWarp()&&!await warpAim(s,aim.L/CM)){G.busy=wasBusy50;return}
-  if(lowSky(s)){const v=d6();G.dice=[{v,hit:v>=4}];if(v<4){say(s.name+' · no firing solution','Low orbit · '+v+' vs 4+');G.busy=wasBusy50;return}}
+  if(lowSky(s)){const v=d6(),hit=v>=lowOrbitFire;G.dice=[{v,hit}];if(!hit){say(s.name+' · no firing solution','Low orbit · '+v+' vs '+lowOrbitFire+'+');G.busy=wasBusy50;return}}
   const rangeCm = Math.round(aim.L / CM), k = (rangeCm <= 45 ? 1 : rangeCm <= 60 ? 2 : 3);
   say(`${s.name} fires its nova cannon: ${rangeCm}cm`, "the scatter die decides where it lands");
   for (const q of G.ships) { const d = Math.hypot(q.x - aim.x, q.z - aim.z); if (alive(q) && d < q.base + NOVA_R + k * 6 * CM) await braceChance(q, s, d < q.base + NOVA_R ? 3 : 1, `${s.name}'s nova cannon may land on ${q.name}`); }
@@ -19965,7 +19998,7 @@ const lowSky=s=>!!s.low||!!G?.abhor   // The Abhorrence is fought wholly in low 
 function lowGate(shots) {
   const out = [], said = new Set();
   for (const q of shots) {
-    if (lowSky(q.m) && !q.m.ground && q.w.lance) { if (d6() < 4) { q.w.fired = true; if (!said.has(q.m)) { said.add(q.m); float(q.m, "LANCES: NO SOLUTION (low orbit, 4+)", "#ff9a7a"); } continue; } }
+    if (lowSky(q.m) && !q.m.ground && q.w.lance) { if (d6() < lowOrbitFire) { q.w.fired = true; if (!said.has(q.m)) { said.add(q.m); float(q.m, `LANCES: NO SOLUTION (low orbit, ${lowOrbitFire}+)`, "#ff9a7a"); } continue; } }
     out.push(q);
   }
   return out;
