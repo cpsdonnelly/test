@@ -1,3 +1,6 @@
+26165ff2 2026-12-26 Claude Task 0: single-mission deployment zones and fleet fittings named on the sheet; same play
+09da1b96 2026-12-26 platform edited architecture
+ee050c2d 2026-12-26 savi edited PROGRESS and SAVI TASKS
 5c4d5703 2026-12-26 Claude Task 0: missions name their set-out, printed terrain, cargo and three more awards on the sheet; same play
 3c0be58d 2026-12-26 savi Logged the full mission checks and 344 matching replays for Claude
 fe2f9b0f 2026-12-26 savi Record the mission-sheet checks and the remaining deployment work for Claude
@@ -395,6 +398,3 @@ d6a78a07 2026-12-23 savi edited SAVI TASKS
 6e114c4f 2026-12-23 savi changed launchConfirm23
 2ae5a32a 2026-12-23 savi Choose Torpedoes · Launch Button in battle or gameplay settings. Touch defaults to confirmation even with the camera unlocked
 29583ebd 2026-12-23 savi edited SAVI TASKS and design
-c912b674 2026-12-23 savi edited creator feedback1272
-f2bacda6 2026-12-23 savi edited PROGRESS and SAVI TASKS
-03a10647 2026-12-23 savi Hide zoom and reset while the torpedo camera is locked. Check the Academy's arming step before firing

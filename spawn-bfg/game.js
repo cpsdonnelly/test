@@ -1349,43 +1349,55 @@ const wedgeSide=k=>k%2?1:-1,wedgeEnd=k=>k>1?1:-1
 function wedgeZone(k){const x=wedgeSide(k),z=wedgeEnd(k);return {x0:x<0?-HW:0,x1:x<0?0:HW,z0:z<0?-HD:0,z1:z<0?0:HD,yaw:Math.atan2(x,z),div:0,corner764:k+2}}
 /* The attackers start beside the comet, within 10cm of it. */
 function cometZone(){const c=G.comet,R=cometRules.r+cometRules.cover;return [{x0:c.x-R,x1:c.x+R,z0:Math.max(-HD,c.z-R),z1:Math.min(HD,c.z+R),yaw:c.dir<0?0:Math.PI,div:0,ring:{x:c.x,z:c.z,planet:cometRules.r,band:cometRules.cover}}]}
+/* Where a side may deploy when only one mission works that way. A sheet names its rule in `zones`; the rule answers with
+   boxes, or nothing when the ordinary zones apply to that side or unit. */
+const DEPLOY_ZONES={
+ line:team=>team===DEF()?[defendZone(!!G.holdLeft,HW,HD)]:entryZones(!!G.holdLeft,G.turn,HW,HD),
+ alurmenCorners(team){const right=(G.alurmenLeft??0)!==team;return [{x0:right?HW-4.65:-HW,x1:right?HW:4.65-HW,z0:-HD,z1:4.65-HD,yaw:right?Math.PI*.75:-Math.PI*.75,div:0,corner764:right?-3:-2}]},
+ siege:team=>team===DEF()&&[siegeZone()],
+ fularis:team=>team===DEF()&&fularisWorld()&&[fularisZone()],
+ maw:team=>team===DEF()&&fularisWorld()&&[mawZone()],
+ webGate:team=>gateZone(G.webGate,team,ATK(),HW,HD),
+ booty:team=>bootyZone(team,G.bandFlip),
+ abhorrence:(team,u)=>G.reliefNow&&u?.reserve?reliefEdges(HW,HD):abhorZone(team,ATK(),HW,HD),
+ hulkRace:team=>raceZones(team),
+ hulkWatch:(team,u)=>team===ATK()?[raidZone]:watchAreas[u?.watch33||3],
+ gasRaid:(team,u)=>team===ATK()?[{...edgeStrip(2,HW,HD,.8),div:0}]:u?.orbiting?orbitZones(gasWorld().r,Math.sign(G.units.find(q=>q.orbiting&&q.placed)?.ships[0].z||0)):[renegadeLine],
+ towAmbush:(team,u)=>team===DEF()?[convoyBox(towedHulk(G.ships)?.quest||1)]:G.blockCol?.has(u)?[ambushBands[G.blockCol.get(u)]]:ambushBands,
+ norduun:(team,u)=>u?.ships[0].force&&[norduunZones[u.ships[0].force]],
+ patrol(team,u){if(!u?.patrol1384)return;const {x,z,width}=missionPlan().patrol,h=width/20;return [{x0:x/10-9-h,x1:x/10-9+h,z0:z/10-6-h,z1:z/10-6+h,yaw:-Math.PI/2,div:0}]},
+ centris:team=>zones678(SC().fan,team===(G.north1049??ATK())),
+ titan:team=>zones678(SC().fan,team===(G.top965??ATK())),
+ rising(team){if(!G.reinf||team!==ATK())return;const a=G.reinf.edge,b=Math.min(18,edgeAdvance(G.turn)*CM);return [{x0:8,x1:9,z0:-6,z1:6,yaw:Math.PI/2,div:0},{x0:9-b,x1:9,z0:-6,z1:-5,yaw:Math.PI,div:1},{x0:9-b,x1:9,z0:5,z1:6,yaw:0,div:2}].filter((q,i)=>(!i||b)&&(a==null||a===i))},
+ sectors(team,u,std){if(std)return;const top=team===(G.top829??ATK()),zones=[0,1,2].map(i=>({x0:-9+i*6,x1:-3+i*6,z0:top?-6:3,z1:top?-3:6,yaw:G.yaw829??-Math.PI/2,div:i+1}));const own=G.units.filter(q=>q.team===team&&!q.reserve),empty=zones.filter(z=>!own.some(q=>q.placed&&q.div===z.div));return empty.length&&empty.length>=own.filter(q=>!q.placed).length?empty:zones},
+ armada(team,u,std){if(std)return;const p=G.terrain.find(t=>t.kind==='planet'),r=(p?.r||.7)+1.5;return [team===ATK()?{x0:-9,x1:-7+(u?.push821||0),z0:-6,z1:6,yaw:-Math.PI/2,div:0}:u?.alert821?{x0:-4,x1:9,z0:-6,z1:6,yaw:Math.PI/2,div:0}:{x0:3.5-r,x1:3.5+r,z0:-r,z1:r,yaw:Math.PI/2,div:0}]},
+ corners(team){const side=corner764(team);return side&&[{x0:-9,x1:9,z0:-6,z1:6,yaw:side>0?Math.PI:0,div:0,corner764:side}]},
+ plans:(team,u)=>G.plans728&&zones728(team,u),
+ leaders(team,u){if(team!==DEF()||!u||u.reserve)return;const boxes=zones678(SC().fan,false);return leaderRoom(G.units,u)?boxes:boxes.slice(0,1)},
+ traders(team,u){if(team!==DEF()||!u?.ships.some(s=>s.demi499))return;const {x0,x1,z}=resvar.start;return [{x0,x1,z0:-z,z1:z,yaw:Y_RIGHT,div:0}]},
+ pincer:(team,u)=>pincerZones(team,u),
+ wayStation:team=>team===DEF()&&[{x0:postSpot().x,x1:HW,z0:-wayStation.halfZone,z1:wayStation.halfZone,yaw:Y_RIGHT,div:0}],
+ wolves:(team,u)=>team===ATK()&&G.blockCol?.has(u)&&[zones678(SC().fan,true)[G.blockCol.get(u)]],
+ orbitGuard:(team,u)=>team===DEF()&&u?.ships.some(s=>s.standby136)&&orbitBerth()
+}
 function zonesOf(team, u, std) {
  if(!std&&G.dep?.landing&&team===0)return G.dep.zones
  if(!std&&inWarp()&&u?.warpMark){const {x,z}=u.warpMark;return [{x0:Math.max(-HW,x-1),x1:Math.min(HW,x+1),z0:Math.max(-HD,z-1),z1:Math.min(HD,z+1),yaw:u.warpMark.yaw,div:0}]}
  if(!std&&G.wingCorner!=null)return cornerSteps(team?opposite(G.wingCorner):G.wingCorner,HW,HD)
  if(!std&&G.wedges)return [wedgeZone(G.wedges[team])]
- if(holding())return team===DEF()?[defendZone(!!G.holdLeft,HW,HD)]:entryZones(!!G.holdLeft,G.turn,HW,HD)
- if(isApotheosis()){const right=(G.alurmenLeft??0)!==team;return [{x0:right?HW-4.65:-HW,x1:right?HW:4.65-HW,z0:-HD,z1:4.65-HD,yaw:right?Math.PI*.75:-Math.PI*.75,div:0,corner764:right?-3:-2}]}
+ if(G.dep?.opening&&team===0)return G.dep.zones
+ if(G.tradeEdge&&u?.reserve)return G.tradeEdge
+ const own=DEPLOY_ZONES[missionPlan().zones]?.(team,u,std)
+ if(own)return own
  if(scenarioRules(G).flagshipTrap&&team===DEF())return [{x0:-HW,x1:-6,z0:-HD,z1:HD,yaw:Y_RIGHT,div:0}]
  if(scenarioRules(G).relicHunt)return [{x0:-HW,x1:HW,z0:-HD,z1:HD,yaw:team?Math.PI:0,div:0}]
  if(scenarioRules(G).anyEdge&&team===ATK())return (G.dep?.edge!=null?[G.dep.edge]:[0,1,2,3]).map(e=>({...edgeStrip(e,HW,HD,scenarioRules(G).anyEdge),div:0}))
- if(siegeSide(team))return [siegeZone()]
- if(fortSiege()&&team===DEF()&&fularisWorld())return [fularisZone()]
- if(missionPlan().shatteredGate)return gateZone(G.webGate,team,ATK(),HW,HD)
- if(missionPlan().booty)return bootyZone(team,G.bandFlip)
- if(missionPlan().abhor)return G.reliefNow&&u?.reserve?reliefEdges(HW,HD):abhorZone(team,ATK(),HW,HD)
- if(missionPlan().hulkLoot==='race')return raceZones(team)
- if(missionPlan().hulkLoot)return team===ATK()?[raidZone]:watchAreas[u?.watch33||3]
- if(missionPlan().counterStrike)return team===ATK()?[{...edgeStrip(2,HW,HD,.8),div:0}]:u?.orbiting?orbitZones(gasWorld().r,Math.sign(G.units.find(q=>q.orbiting&&q.placed)?.ships[0].z||0)):[renegadeLine]
- if(missionPlan().hulkTow)return team===DEF()?[convoyBox(towedHulk(G.ships)?.quest||1)]:G.blockCol?.has(u)?[ambushBands[G.blockCol.get(u)]]:ambushBands
- if(nebulaStorm()&&u?.ships[0].force)return [norduunZones[u.ships[0].force]]
- if(mawRun()&&team===DEF()&&fularisWorld())return [mawZone()]
  if(scenarioRules(G).cornerPair){const c=G.dep?.corner??{by:0,top:false,right:false};return [cornerPair(c.top===(team===c.by),c.right,HW,HD)]}
  if(scenarioRules(G).attackerFarEdge&&team===ATK())return [{x0:-HW,x1:HW,z0:HD-1.5,z1:HD,yaw:0,div:0}]
  if(scenarioRules(G).oppositeStrips){const a=team===(G.minorTop??ATK());if(!G.shortStrip)return [{x0:a?HW-3:-HW,x1:a?HW:3-HW,z0:a?-HD:HD-3,z1:a?3-HD:HD,yaw:a?Math.PI:0,div:0}];return [{x0:-2.25,x1:2.25,z0:a?-HD:HD-1.5,z1:a?-HD+1.5:HD,yaw:a?Math.PI:0,div:0}]}
  if(G.beaconFoe!=null&&team!==G.beaconFoe&&!scenarioRules(G).beaconOpenEntry){const right=scenarioRules(G).beaconFromRight||G.convoyRight22;return [{x0:right?HW-1.5:-HW,x1:right?HW:1.5-HW,z0:-1.5,z1:1.5,yaw:right?Math.PI/2:-Math.PI/2,div:0}]}
- if(G.dep?.opening&&team===0)return G.dep.zones;if(missionPlan().patrol&&u?.patrol1384){const {x,z,width}=missionPlan().patrol,h=width/20;return [{x0:x/10-9-h,x1:x/10-9+h,z0:z/10-6-h,z1:z/10-6+h,yaw:-Math.PI/2,div:0}]}if(ambush1062()&&u?.zone71)return [u.zone71];if(isCentris())return zones678(SC().fan,team===(G.north1049??ATK()));if(missionPlan().strip==='titan')return zones678(SC().fan,team===(G.top965??ATK()));if(isRising()&&G.reinf&&team===ATK()){const a=G.reinf.edge,b=Math.min(18,edgeAdvance(G.turn)*CM);return [{x0:8,x1:9,z0:-6,z1:6,yaw:Math.PI/2,div:0},{x0:9-b,x1:9,z0:-6,z1:-5,yaw:Math.PI,div:1},{x0:9-b,x1:9,z0:5,z1:6,yaw:0,div:2}].filter((q,i)=>(!i||b)&&(a==null||a===i))}if(missionPlan().strip==='sectors'&&!std){const top=team===(G.top829??ATK()),zones=[0,1,2].map(i=>({x0:-9+i*6,x1:-3+i*6,z0:top?-6:3,z1:top?-3:6,yaw:G.yaw829??-Math.PI/2,div:i+1}));const own=G.units.filter(q=>q.team===team&&!q.reserve),empty=zones.filter(z=>!own.some(q=>q.placed&&q.div===z.div));return empty.length&&empty.length>=own.filter(q=>!q.placed).length?empty:zones}if(missionPlan().armada&&!std){const p=G.terrain.find(t=>t.kind==='planet'),r=(p?.r||.7)+1.5;return [team===ATK()?{x0:-9,x1:-7+(u?.push821||0),z0:-6,z1:6,yaw:-Math.PI/2,div:0}:u?.alert821?{x0:-4,x1:9,z0:-6,z1:6,yaw:Math.PI/2,div:0}:{x0:3.5-r,x1:3.5+r,z0:-r,z1:r,yaw:Math.PI/2,div:0}]}if(isRecon()&&G.cells777?.[team])return [cell777(G.cells777[team])];const side764=corner764(team);if(side764)return [{x0:-9,x1:9,z0:-6,z1:6,yaw:side764>0?Math.PI:0,div:0,corner764:side764}];if(missionPlan().plans&&G.plans728)return zones728(team,u);if(G.run698&&team===DEF())return [{x0:-3,x1:3,z0:-3,z1:3,yaw:-G.run698*Math.PI/2,div:0}];
- if(G.tradeEdge&&u?.reserve)return G.tradeEdge
- if(missionPlan().commerce&&team===DEF()&&u&&!u.reserve){
-  const boxes=zones678(SC().fan,false)
-  return leaderRoom(G.units,u)?boxes:boxes.slice(0,1)
- }
+ if(ambush1062()&&u?.zone71)return [u.zone71];if(isRecon()&&G.cells777?.[team])return [cell777(G.cells777[team])];if(G.run698&&team===DEF())return [{x0:-3,x1:3,z0:-3,z1:3,yaw:-G.run698*Math.PI/2,div:0}];
  if(scenarioRules(G).rolledThird&&team===DEF()&&G.blockCol?.has(u))return [zones678(SC().fan,false)[G.blockCol.get(u)]]
- if(missionPlan().resvar&&team===DEF()&&u?.ships.some(s=>s.demi499)){const {x0,x1,z}=resvar.start;return [{x0,x1,z0:-z,z1:z,yaw:Y_RIGHT,div:0}]}
- if(missionPlan().pincer)return pincerZones(team,u)
- if(missionPlan().wayStation&&team===DEF())return [{x0:postSpot().x,x1:HW,z0:-wayStation.halfZone,z1:wayStation.halfZone,yaw:Y_RIGHT,div:0}]
- if(missionPlan().wolfHunt&&team===ATK()&&G.blockCol?.has(u))return [zones678(SC().fan,true)[G.blockCol.get(u)]]
- if(missionPlan().alertGuard&&team===DEF()&&u?.ships.some(s=>s.standby136))return orbitBerth()
  if(G.comet&&team===ATK())return cometZone()
  if(!(G.reinf&&(scenarioRules(G).flagshipTrap||scenarioRules(G).stationTrap))&&fan678[G.scen]&&!missionPlan().formation)return zones678(SC().fan,zone754()&&G.top745!=null?team===G.top745:team===ATK(),G.entry685);
   const S2 = std ? null : G?.scen, home = team ? Math.PI : 0;
@@ -6089,6 +6101,24 @@ function newGame() {
 }
 
 function weakOpponent(cap,points){return cap===1000&&Number.isFinite(points)&&points<900}
+/* Named ships and fittings one mission's fleet carries. A sheet lists them in `dress`. */
+const DRESS_STEPS={
+ night:plan=>night1388(G,ATK(),plan.mission==='rescue',organ464,shipPts),
+ brood:plan=>brood1387(G,DEF(),plan.brood==='nightmare',organ464,shipPts),
+ emissaries(plan){
+  const pair=G.ships.filter(q=>q.team===ATK()&&q.cls==='emissary')
+  for(const [i,q] of pair.entries()){
+   fitEmissary(q,i===1);q.crew80=q.ld=q.unit.ld=8;q.unit.pts=shipPts(q)
+   if(plan.chapterPilot){q.hunter1389='N';q.name=q.unit.name='Nua’ta · Marauder'}
+  }
+ },
+ mantis(){
+  for(const q of G.ships){
+   if(q.team===ATK()&&q.cls==='emissary'){fitEmissary(q,true);q.unit.pts=shipPts(q);q.name=q.unit.name='L’ikei · Mantis'}
+   if(q.cls==='city496')q.name=q.unit.name='Dockyard · city proxy'
+  }
+ }
+}
 function muster(fleets) {
   G.underStrength=!G.auto&&!globalThis.bfgBench&&weakOpponent(LIMIT_(1),fleets[1]?.total294??(G.build?.lists?.[1]?buildPts(G.build.lists[1]):undefined))
   G.enemy1306=null;G.copy188='';G.copied1306=false
@@ -6108,21 +6138,9 @@ function muster(fleets) {
     for (const U of F.units) {const u=musterUnit(F, team, U);if(G.hunt1067&&U.slot80!=null)u.ships.forEach((s,i)=>{s.id1067=G.hunt1067.forces[team].units[U.slot80]?.ids1067?.[i];crew1133(G.hunt1067,s)});if(G.raid1060&&team===ATK())crew1060(u)}
   });
  const plan=missionPlan()
- if(plan.fleet==='night')night1388(G,ATK(),plan.mission==='rescue',organ464,shipPts)
- if(plan.brood)brood1387(G,DEF(),plan.brood==='nightmare',organ464,shipPts)
  if(plan.bridge)bridge1386(G,SC().fan.n,ATK(),plan.revivalPair)
- if(plan.revivalPair||plan.chapterPilot){
-  const pair=G.ships.filter(q=>q.team===ATK()&&q.cls==='emissary')
-  for(const [i,q] of pair.entries()){
-   fitEmissary(q,i===1);q.crew80=q.ld=q.unit.ld=8;q.unit.pts=shipPts(q)
-   if(plan.chapterPilot){q.hunter1389='N';q.name=q.unit.name='Nua’ta · Marauder'}
-  }
- }
+ for(const step of plan.dress??[])DRESS_STEPS[step](plan)
  if(plan.override==='expedition'&&G.ships.some(q=>q.cls==='explorer4'&&q.team===ATK()))command1383(G,ATK(),!!plan.second)
- if(plan.fleet==='mantis')for(const q of G.ships){
-  if(q.team===ATK()&&q.cls==='emissary'){fitEmissary(q,true);q.unit.pts=shipPts(q);q.name=q.unit.name='L’ikei · Mantis'}
-  if(q.cls==='city496')q.name=q.unit.name='Dockyard · city proxy'
- }
  if(SC()?.fan?.incomplete680)hunters1389(G,ATK(),SC().fan.n,shipPts)
  const book=activeBook()
  if(book&&book.order){

@@ -448,3 +448,8 @@ About 28 AI games on the final rules, four pairings: every one ran to its end. E
 - Left in shared code on purpose: garrisons, late groups, arrivals and bought defences, because several missions share them; the evacuation award, because it belongs to a printed world and not a sheet.
 - The two Voidis convoy missions (50101, 50106) now roll crew skills before the garrison instead of after. Same rolls, same odds, different dice order. With the old order put back, their replays match exactly.
 - Every other moved mission replays identically from the same seeds.
+
+## Review 52 · Task 0, zones and fleet fittings, 26 December
+
+- No rule changed. 27 deployment areas that one mission uses moved from `zonesOf` to a table; five missions' named fittings moved out of `muster`. 36 missions replay identically.
+- `beginSheetTable` and `buildPhase` still read many sheet settings. Most are shared choices (zone, sun, phenomena, fleet, cargo), so they stay.

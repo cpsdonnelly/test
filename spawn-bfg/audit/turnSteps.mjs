@@ -5,7 +5,7 @@ import {setupByCode} from '../sheetSetup.js'
 import {fleetLimits} from '../fleetLimits.js'
 import {fan678} from '../fan678.js'
 globalThis.bfgBench={}
-const G=await loadGame(['TURN_STEPS','SET_OUT_STEPS','WORLD_STEPS','MANIFESTS'],{simulation:true})
+const G=await loadGame(['TURN_STEPS','SET_OUT_STEPS','WORLD_STEPS','MANIFESTS','DEPLOY_ZONES','DRESS_STEPS'],{simulation:true})
 const sheets=Object.entries(setupByCode).map(([k,v])=>['fan'+k,v]),worlds=Object.entries(fleetLimits).map(([k,v])=>[k,v.world??{}])
 function check(table,sources,field){
  const named=new Set()
@@ -15,5 +15,5 @@ function check(table,sources,field){
  assert.deepEqual(Object.keys(G[table]).filter(s=>!named.has(s)),[],table+' has steps no mission uses')
  return named.size
 }
-console.log([check('TURN_STEPS',[...sheets,...worlds],'turnStart'),check('SET_OUT_STEPS',sheets,'setOut'),check('WORLD_STEPS',sheets,'world'),check('MANIFESTS',sheets,'manifest')].join(' + ')+' steps, all named and used')
+console.log([check('TURN_STEPS',[...sheets,...worlds],'turnStart'),check('SET_OUT_STEPS',sheets,'setOut'),check('WORLD_STEPS',sheets,'world'),check('MANIFESTS',sheets,'manifest'),check('DEPLOY_ZONES',sheets,'zones'),check('DRESS_STEPS',sheets,'dress')].join(' + ')+' steps, all named and used')
 process.exit(0)
