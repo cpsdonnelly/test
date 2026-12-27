@@ -550,3 +550,14 @@ Frozen 6f1692aabf37, rules 249, 6,2 vs hand 7,2. Timing at 20 pairs 0.9875. All 
 - No actual per-game cap logged. Removing Assault and Convoy entirely gives 376.5/746 and 127/242. Positive catalog turns only gives 169/322 and 28/54 (just 27 pairs in second). Neither proxy isolates all invalid inferences; no demonstrated edge on main in any cut.
 
 Original 100k scored 370.5/800 and 132/300. Higher observed pooled scores, not proof of superiority. No self-play or adoption. Next v15 comparison should record actual turn caps and invalid evaluations per seat. Sharp f06bef03 remains separate and predates Review 59.
+
+## Review 60 (Claude, 27 Dec): when a result is a draw
+
+Owner's rulings, also in cpsdonnelly/BFG `docs/RULINGS.md`. The code is `stalemate.js`.
+
+- **Domination:** a lead of one point is a draw, at 9 to 8 and at 10 to 9. On a strict reading 10 wins; the owner prefers the draw. Multiplayer does the same.
+- **Objectives:** a lead of up to 10% of all the objectives, rounded down, is a draw. 3 to 2 of five wins.
+- **Our turn limits:** the closeness rules of Review 59 also apply when the ten-turn limit runs out in a rulebook mission won on victory points. XR prints no length for those (`ON_POINTS`). Printed limits, magazine missions and missions with their own goal are unchanged.
+- **Exterminatus:** no draw. If nobody holds the field and the planet stands, the defender wins. Victory points no longer decide it.
+- **Rules version 251** refuses every older Exterminatus game, and only those other games whose recorded winner would now be a draw.
+- **Open, needs the owner:** XR prints 8 turns for The Raiders, Rearguard Attack, Destroy the Docks and Alien Intervention, and 6 for Chance Encounter and Blockade Run. Most tuning games play them for 10.

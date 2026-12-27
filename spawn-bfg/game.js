@@ -81,7 +81,7 @@ import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
 import {arcianr,airfields,ashore,fallen,orbitLink,tauHeld} from './arcianr.js'
-import {watch as watchLull,level,onlyFixed,stalled as lullOver,quiet} from './stalemate.js'
+import {watch as watchLull,level,onlyFixed,stalled as lullOver,quiet,evenCount,ourTimeUp} from './stalemate.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -10647,7 +10647,9 @@ const canLeave50=mayDisengage /* archived bench binding */
 function followExit50(s){return !!s.escort&&s.unit.ships.some(m=>m.disengaged)}
 const countsHits=()=>!!(scenarioRules(G).damageOnly||isCentris())
 /* The share of the points limit only means something where the score is in victory points, not hits or markers. */
-const tooClose=(a,b)=>level(a,b,countsHits()||G.relay67?[]:[fleetCap(0),fleetCap(1)])
+const tooClose=(a,b)=>G.relay67?evenCount(a,b,beaconRules.goal):level(a,b,countsHits()?[]:[fleetCap(0),fleetCap(1)])
+/* Domination is always judged on closeness, even at ten points (owner, 27 Dec). Elsewhere a called battle, or our own turn limit. */
+const mayDraw=()=>!G.echo&&(!!G.callOff||!!G.relay67||ourTimeUp(G.scen,G.turn,maxTurns()))
 /* For the learned evaluation: how near this battle is to being called, and whether the score now would be a draw. */
 function drawFacts(){
  const score=G.relay67?t=>G.relay67.points[t]:countsHits()?damage1049:vp
@@ -16194,7 +16196,7 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
   const clash = countsHits(), mine = G.relay67?G.relay67.points[0]:FORK?.flat?0:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:FORK?.flat?0:clash ? dmgPts(1) : vp(1);
   if(!FORK)G.prompt?.res(false); G.riftPick = null;
   G.aaDone=null;G.phase = "over"; G.result = surrender ? "SURRENDER" : G.auto ? (mine > theirs ? `${winName(0)} WINS` : mine < theirs ? `${winName(1)} WINS` : "STALEMATE") : mine > theirs ? "VICTORY" : mine < theirs ? "DEFEAT" : "STALEMATE";
-  const close=!!G.callOff&&tooClose(mine,theirs);if(close)G.result="STALEMATE"
+  const close=mayDraw()&&!surrender&&(!FORK?.flat||G.relay67)&&tooClose(mine,theirs);if(close)G.result="STALEMATE"
   if(isAnnual()&&!isRace()){
     if(!surrender&&siege1062())assaultResult(mine,theirs)
     else if(!surrender&&reverse1062()){const w=G.ap>0?DEF():ATK();G.result=G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY';G.resultSub=G.ap>0?'Landing confirmed':'No troops landed'}
@@ -16239,9 +16241,9 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
   if(!surrender&&G.pirate326&&(G.pirate326.dead||G.pirate326.hp<=0)){G.result=G.auto?winName(ATK())+' WINS':'VICTORY';G.resultSub='Ork pirate base destroyed';G.busy=false;play('win',.9);if(!globalThis.bfgBench)try{moment93('Pirate base destroyed',8,3)}catch{}benchDone(mine,theirs);return}
   if(G.exe76&&!surrender){
     // XR: planet destroyed = attacker, all Exterminators lost = defender, otherwise whoever holds the field. At the house
-    // turn limit with both fleets still on the table nobody holds it: victory points decide, a tie going to the defender
-    const live=G.purged76||alive(G.exe76)&&!lost523(G.exe76),defUp=G.ships.some(q=>q.team===DEF()&&(alive(q)||q.unit.reserve)),vpA=ATK()?theirs:mine,vpD=ATK()?mine:theirs;
-    const team=G.purged76?ATK():!live?DEF():!defUp?ATK():vpA>vpD?ATK():DEF();G.exeVP76=!G.purged76&&live&&defUp;G.result=G.auto?winName(team)+' WINS':team?'DEFEAT':'VICTORY';G.resultSub=G.purged76==='edge'?'Planet destroyed · Armageddon strike':lost523(G.exe76)?'Planet Killer disabled':G.purged76?(G.pirate326?'Pirate base destroyed · D6 ':'Planet destroyed · D6 ')+G.purged76:G.exeVP76?'Turn limit · victory points '+mine+' / '+theirs:team===ATK()?'Field held':'Exterminator lost';play(team?'lose':'win',.8);if(G.purged76)try{moment93('Exterminatus · low orbit',8,3)}catch{}G.busy=false;benchDone(mine,theirs);return}
+    // turn limit with both fleets still on the table nobody holds it, and the planet stands: the defender wins (owner, 27 Dec)
+    const live=G.purged76||alive(G.exe76)&&!lost523(G.exe76),defUp=G.ships.some(q=>q.team===DEF()&&(alive(q)||q.unit.reserve)); const stands=!G.purged76&&live&&defUp
+    const team=G.purged76||live&&!defUp?ATK():DEF();G.result=G.auto?winName(team)+' WINS':team?'DEFEAT':'VICTORY';G.resultSub=G.purged76==='edge'?'Planet destroyed · Armageddon strike':lost523(G.exe76)?'Planet Killer disabled':G.purged76?(G.pirate326?'Pirate base destroyed · D6 ':'Planet destroyed · D6 ')+G.purged76:stands?'Turn limit · the planet stands':team===ATK()?'Field held':'Exterminator lost';play(team?'lose':'win',.8);if(G.purged76)try{moment93('Exterminatus · low orbit',8,3)}catch{}G.busy=false;benchDone(mine,theirs);return}
   if(G.strike75&&!surrender){
     const up=t=>G.ships.some(s=>s.team===t&&alive(s)&&!s.fixed),v=result75(G.bp75,up(ATK())&&!up(DEF()),d6),winner=v.win?ATK():DEF();
     G.result=G.auto?winName(winner)+' WINS':winner?'DEFEAT':'VICTORY';if(!winner&&!G.auto)try{moment93('Planet Strike · '+G.bp75+' bombardment points',8,3)}catch{}G.resultSub=G.bp75+' bombardment points · '+v.line;play(winner?'lose':'win',.9);G.busy=false;benchDone(mine,theirs);return;

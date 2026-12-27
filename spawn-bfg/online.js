@@ -21,6 +21,7 @@ import {restoredExpiry,restoreDisplay,clearingSide,lostSignal,resumeSignal,allow
 import {settleDraw} from './duelChoices.js'
 import {compareInitiative,initiativeEdge,initiativeSpeed,bagMode} from './activationOrders.js'
 import {beaconWin,beaconRules} from './rules.js'
+import {evenCount} from './stalemate.js'
 import {rescueBonus,flagshipRestricted,strategicCommand,strategicList,strategicPrice,strategicLd,strategicRolls,officerRoster} from './rules.js'
 import {cargoPoints,lineRules,lineAllowance,breachReport} from './rules.js'
 import {binding} from './controls181.js'
@@ -1679,7 +1680,7 @@ function resolve(h,B){
  if(B.sheet?.k==='breaker'&&result1403(B).won||B.beacons1278&&beaconWin(B.score)||(turn%(standard1397(B)?4:2)===(standard1397(B)?3:1)&&round1397(B)===(limit1407(B.books[0].online)-1))||(B.sheet?.k==='breaker'?!B.units[0].flat().some(q=>q.hp):B.convoy?!count1400(B).live:[0,1].some(i=>!B.ships.some(s=>s.team===i&&s.hp))))verdict1003(B)
  const voices=new Set((B.shots||[]).map(({s})=>s.faction==='darkeldar'?'eldar':['eldar','tau','tyranids','necrons'].includes(s.faction)?s.faction:'gun'));for(const id of voices)h.play(id,.7)
 }
-function verdict1003(B){if(B.sheet?.k==='breaker'){B.end=result1403(B).won===(B.side===0)?'Victory':'Defeat';return}B.end=B.score[0]===B.score[1]?'Draw':B.score[B.side]>B.score[1-B.side]?'Victory':'Defeat'}
+function verdict1003(B){if(B.sheet?.k==='breaker'){B.end=result1403(B).won===(B.side===0)?'Victory':'Defeat';return}B.end=B.score[0]===B.score[1]||B.beacons1278&&evenCount(...B.score,beaconRules.goal)?'Draw':B.score[B.side]>B.score[1-B.side]?'Victory':'Defeat'}
 function scoreDuel1003(B){
  if(B.beacons1278){if((standard1397(B)?turn%4===3:turn%2)&&B.last1278!==turn){B.last1278=turn;const live=B.ships.filter(s=>s.hp>0);for(const p of B.beacons1278){const teams=new Set(live.filter(s=>Math.hypot(s.x-p.x,s.z-p.z)<=beaconRules.duelRadius).map(s=>s.team));if(teams.size===1)B.held1278[[...teams][0]]++}}B.score=B.held1278.slice();return}
  if(B.clash1271){B.score=[0,0];for(const s of B.ships){const hp=s.hp||s.fled||0;B.score[1-s.team]+=s.max-hp+(!hp?3:hp<=s.max/2?1:0)}return}
