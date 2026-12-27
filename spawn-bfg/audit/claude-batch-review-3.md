@@ -528,13 +528,15 @@ Version 15 readback on the new run: 20 actual saved battles, 277/277 sampled pos
 Task 7 · /workspace/sharp27-0913 · f06bef03 · update 1/100 committed. 499/500 complete matched sets (1,996 counted of 2,000), 1 set dropped. Ledger row in audit/run25/f06bef03. Continued from 63 saved pairs after launch timeout, no change to run name or rules.
 ### Review 59 (Claude, 27 Dec): AI games that never finished
 
-Owner: "fix the AI games that never finish". About 115 of 150,000 tuning games hit the turn-41 cap, all in missions printed without a turn limit. Four causes, all fixed:
+Owner: "fix the AI games that never finish". About 115 of 150,000 tuning games hit the turn-41 cap, all in missions printed without a turn limit. Five causes, all fixed:
 
 - **Callavell:** a division of 30 to 45 ships could not fit within 10cm of its marker, so none of it ever arrived. As printed, "Models not moved on stay with the marker and move on in later turns." Squadrons that fit now arrive; the rest follow. Rules epoch 250, Callavell only.
 - **Survivors circling:** two or three ships a side, shields taking every hit. After 8 game turns with no hull lost and no side nearing its goal, the weaker AI fleet disengages (level: the attacker). If that hasn't ended it 6 turns later and both sides are AI, both do. `stalemate.js`; only where `maxTurns()` is unlimited, only for AI ships allowed to disengage, and the usual Leadership test still applies.
 - **Fall of Ar'Cianr:** the AI Tau kept landing troops for ever (25 points, 10 needed). With ten ashore they climb out and hunt the Tyranids.
 - **A Prophecy Untold:** ships drifted off and rolled to return without end. The source says they "may try"; an AI whose fight has stalled no longer does.
+- **The Trap (20106):** a Nicassar Rig and a station were the only things left, neither able to move, leave or finish the other. With only fixed pieces on the table and 8 turns of nothing, both fleets have gone and the battle ends.
 
 The bench also read the turn cap from the previous mission. It now reads the one being played (60 with no limit). Replays of the actual stuck battles all end. Test: `audit/stalemate.mjs`.
 
 Large escort counts are many squadrons, not one: 13,240 escort squadrons checked, none over its list's limit. The only 12 is The Engagement at Norduun's printed "12 transports in a single squadron".
+

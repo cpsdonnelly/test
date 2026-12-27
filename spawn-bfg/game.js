@@ -81,7 +81,7 @@ import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
 import {arcianr,airfields,ashore,fallen,orbitLink,tauHeld} from './arcianr.js'
-import {watch as watchLull,breaksOff,stalled as gaveUp} from './stalemate.js'
+import {watch as watchLull,breaksOff,onlyFixed,stalled as gaveUp} from './stalemate.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -16027,7 +16027,7 @@ function over() {
   }
   if(G.beacons?.some(c=>!c.done&&c.mode==='relief')&&[0,1].some(t=>!G.ships.some(s=>s.team===t&&alive(s)))){finish();return true}
   const a = G.ships.some((s) => s.team === 0 && (alive(s) || s.unit.reserve)), b = G.ships.some((s) => s.team === 1 && (alive(s) || s.unit.reserve));
-  if (a && b) return false; finish(); return true;
+  if (a && b && !(maxTurns()===Infinity&&onlyFixed(G,alive))) return false; finish(); return true;
 }
 // victory points (core s.38): a destroyed capital ship (hulk or gone) is worth its points with its commander, a crippled
 // one a quarter; an escort squadron all gone is worth its points, half or more of it gone a quarter; a fleet holding

@@ -9,6 +9,8 @@ export function watch(g,progress){
  return g.turn-g.lull.turn
 }
 export const stalled=g=>!!g.lull&&g.turn-g.lull.turn>=QUIET
+/* Only stations and other fixed pieces are left, and none of them can finish the other: both fleets have gone. */
+export const onlyFixed=(g,alive)=>stalled(g)&&g.ships.every(s=>s.dead||s.disengaged||s.escaped||(alive(s)?s.fixed:!s.unit?.reserve))
 /* The weaker fleet leaves first (level: the attacker). If it can't get away and both sides are AI, the other leaves too. */
 export function breaksOff(g,team,{atk,otherAI}){
  const quiet=g.lull?g.turn-g.lull.turn:0
