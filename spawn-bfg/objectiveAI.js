@@ -1,3 +1,4 @@
+import {ashore} from './arcianr.js'
 import {mawStrip} from './mawBlockade.js'
 import {suspects} from './wolfHunt.js'
 import {running} from './resvar.js'
@@ -244,7 +245,7 @@ export function makeObjectiveAI(board,api){
     if(s.fularis){const p=terr().find(isPlanet);return p?winValue()*Math.max(0,1-Math.max(0,Math.hypot(x-p.x,z-p.z)-p.r-s.base-4)/8):0}
     if(s.team===ATK())return 0
     return winValue()*.3*Math.max(0,...board.current().ships.filter(q=>q.fularis&&alive(q)).map(q=>proximity(s,x,z,q.x,q.z,2.5)))},
-   arcianr:(s,x,z)=>s.team===ATK()?assaultValue(s,x,z):s.low||s.fixed||s.escort||s.force===3||!crippled(s)?0:winValue()*.5*(x+board.width())/(2*board.width()),
+   arcianr:(s,x,z)=>s.team===ATK()?ashore({arcianr:true},board.current().ap)?0:assaultValue(s,x,z):s.low||s.fixed||s.escort||s.force===3||!crippled(s)?0:winValue()*.5*(x+board.width())/(2*board.width()),
    planetAssault:assaultValue,hulkTow:(s,x,z)=>s===board.current().hulk1053?proximity(s,x,z,board.current().fort1053.x,board.current().fort1053.z,.5)*150:assaultValue(s,x,z),
    
  /* Pelucidar: the defenders hold the orbit around the moon */

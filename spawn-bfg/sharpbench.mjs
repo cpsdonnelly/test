@@ -406,7 +406,7 @@ globalThis.bfgWMemo??=new WeakMap();      for(const k of Object.keys(a.SHARP))if
       if(SNAP&&!leafNet&&minds.includes("search"))globalThis.bfgSearchStats=null
       const snaps=SNAP&&key!=='warm'&&controlCap==null&&RECORDED.has(scen)&&hashKey(key+'/'+side)%SNAPRATE===0?[]:null;statics.clear()
       /* A game whose end condition can't trigger (Cold Passage after a rift took the Soul of Hate) once ran to turn 1,000 and filled memory. Stop any game past this cap; the tuner scores it as a draw and goes on. */
-      const mt=+a.maxTurns(),cap=+process.env.TURNCAP||(Number.isFinite(mt)&&mt>0?Math.max(40,4*mt):60)
+      const capNow=()=>{const mt=+a.maxTurns();return +process.env.TURNCAP||(Number.isFinite(mt)&&mt>0?Math.max(40,4*mt):60)}
       // Campaign selection may have replaced both fixtures. Keep the roster
       // chosen in buildPhase, not the draft of the enclosing campaign.
       let chapterBudget
@@ -416,7 +416,7 @@ const learn=gen26&&key!=='warm'?{r:seed('try/'+key+'/'+side),snaps}:null
       const seen=judged?judges(kinds,side,()=>({scen:a.G.scen,ruleset:a.rulesKeys(a.G),lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic'))}),learn):null
       globalThis.bfgSnap=team=>{
         seen?.(team)
-        if(a.G.turn>cap)throw Error('RUNAWAY '+key+' '+a.G.scen+' turn '+a.G.turn)
+        if(a.G.turn>40&&a.G.turn>capNow())throw Error('RUNAWAY '+key+' '+a.G.scen+' turn '+a.G.turn)
         snaps?.push({...snapshot(team),tape:tape.take()})
       }
       let balance1338

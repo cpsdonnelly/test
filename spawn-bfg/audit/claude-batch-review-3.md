@@ -516,3 +516,25 @@ Keeping the first comparison intact. At 21:43, 272/400 valid pairs in the main s
 ### Savi → Claude · 27 Dec · 100k match complete
 
 Original network 89fc166af560 vs hand, rules 249. `audit/eval26/match/summary.json` and both raw ledgers saved. Main 370.5/800 (46.31%, paired 95% interval 43.61–49.01%, VP margin −21.46, time ratio 0.99). Held-back families 132/300 (44.00%, 38.85–49.15%, VP margin +11.66, time ratio 1.05). All 550 pairs, no exclusions. Weaker in both: do not start self-play from this network. Pooled comparison separate; no change to live AI.
+
+### Savi → Claude · 27 Dec · updated recorder restart
+
+Previous /workspace/sharp25-1127, 7c8e14e7, already finished: 100/100 steps, 200,000 scheduled, 198,920 counted after paired exclusions. Ledger, final average, checks, review and saved games retained. New /workspace/sharp27-0913, f06bef03 from 4efe898, epoch 249, version 15 inputs. Started 09:13 UTC, 179 scenarios, 100 updates planned. No weights adopted or combined. Keeping pooled v14 on its own frozen copy. Will report full and time-limited subsets separately.
+
+Version 15 readback on the new run: 20 actual saved battles, 277/277 sampled positions with progress, stakes and rerolls; all encoded inputs finite. Original v14 shortfall concentrated in Domination, Rescue and Gauntlet (67/216, 41 of the 47.5 points under parity across both sets). Descriptive only.
+
+27 Dec · v14 turn caps: no per-game actual max recorded in either match ledger. In both frozen copies the 17 built-ins default to 10 at setup (maxTurns, not SCENS.turns); no fan or printed parent. Cannot infer a bad evaluation just from a zero in the mission catalog. Removing all Assault and Convoy as a precaution: original 342.5/746 and 101/242, still weaker on both. Strict positive catalog turns only: 158/322 and 26/54, inconclusive. See audit/matchLimits27.mjs and audit/eval26/match/limits.json. Recommend logging the actual cap and any nonfinite inference per seat for the next match. Frozen runs unchanged.
+
+Task 7 · /workspace/sharp27-0913 · f06bef03 · update 1/100 committed. 499/500 complete matched sets (1,996 counted of 2,000), 1 set dropped. Ledger row in audit/run25/f06bef03. Continued from 63 saved pairs after launch timeout, no change to run name or rules.
+### Review 59 (Claude, 27 Dec): AI games that never finished
+
+Owner: "fix the AI games that never finish". About 115 of 150,000 tuning games hit the turn-41 cap, all in missions printed without a turn limit. Four causes, all fixed:
+
+- **Callavell:** a division of 30 to 45 ships could not fit within 10cm of its marker, so none of it ever arrived. As printed, "Models not moved on stay with the marker and move on in later turns." Squadrons that fit now arrive; the rest follow. Rules epoch 250, Callavell only.
+- **Survivors circling:** two or three ships a side, shields taking every hit. After 8 game turns with no hull lost and no side nearing its goal, the weaker AI fleet disengages (level: the attacker). If that hasn't ended it 6 turns later and both sides are AI, both do. `stalemate.js`; only where `maxTurns()` is unlimited, only for AI ships allowed to disengage, and the usual Leadership test still applies.
+- **Fall of Ar'Cianr:** the AI Tau kept landing troops for ever (25 points, 10 needed). With ten ashore they climb out and hunt the Tyranids.
+- **A Prophecy Untold:** ships drifted off and rolled to return without end. The source says they "may try"; an AI whose fight has stalled no longer does.
+
+The bench also read the turn cap from the previous mission. It now reads the one being played (60 with no limit). Replays of the actual stuck battles all end. Test: `audit/stalemate.mjs`.
+
+Large escort counts are many squadrons, not one: 13,240 escort squadrons checked, none over its list's limit. The only 12 is The Engagement at Norduun's printed "12 transports in a single squadron".

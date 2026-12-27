@@ -31,6 +31,8 @@ export function objectives(ships,atk,points,over=false){
   landed,relief:swarm.some(waiting)
  }
 }
+/* With the ten assault points ashore, an AI fleet turns to its other objectives. */
+export const ashore=(plan,points)=>!!plan.arcianr&&(points||0)>=arcianr.landing
 /* A hive ship that kept still in high orbit reaches every Tyranid in low orbit. */
 export const orbitLink=(node,s)=>!!s.low&&!node.low&&node.stationary50!==false
 const all=o=>[o.fleet,o.landing,o.hunt]
