@@ -81,7 +81,7 @@ import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
 import {arcianr,airfields,ashore,fallen,orbitLink,tauHeld} from './arcianr.js'
-import {watch as watchLull,level,onlyFixed,stalled as lullOver,quiet,evenCount,ourTimeUp} from './stalemate.js'
+import {watch as watchLull,level,onlyFixed,stalled as lullOver,quiet,evenCount,ourTimeUp,ON_POINTS} from './stalemate.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -1332,7 +1332,9 @@ const ROSTER = new Proxy([], { get: (o, k) => {
   return ROSTERS[k]; } });
 const invasion=()=>invasionGame(G?.scen);
 // Pelucidar (XR): no turn limit by default; the battle ends when the Navy has disengaged or been destroyed.
-const maxTurns = () => (G.limit112??(scenarioRules(G).unlimited?0:G.mode?5:10))||Infinity;
+/* With no limit chosen: the length XR prints for the mission, or ten turns where it prints none. Other turn orders keep five. */
+const usualTurns=mode=>scenarioRules(G).unlimited?0:mode?5:!ON_POINTS.has(G.scen)&&SCENS[G.scen]?.turns||10
+const maxTurns = () => (G.limit112??usualTurns(G.mode))||Infinity;
 // deployment zones: rects in cm on the rulebook's 180 x 120 table (this table); facing as a yaw.
 // a set-up's "top" side is drawn on the far edge; when you are that side it's mirrored so you're on the near edge
 const Y_DOWN = Math.PI, Y_UP = 0, Y_RIGHT = -Math.PI / 2, Y_LEFT = Math.PI / 2;
@@ -18031,7 +18033,7 @@ function drawScenario(phone) {
    })
   }else hud.pointControls.forEach(b=>put(b,'style','display:none;'))
   if(!hud.cap112){hud.cap112=Array.from({length:3},()=>spawnFx({style:'display:none;',press:{}}));globalThis.bfgBoxes.push(...hud.cap112)}
-  const def112=SC().fan?SC().turns:scenarioRules(G).unlimited?0:showAA&&G.mode?5:10;
+  const def112=SC().fan?SC().turns:usualTurns(showAA&&G.mode);
   hud.cap112.forEach((b,i)=>{
    if(G.phase!=='scenario'||G.prompt){put(b,'style','display:none;');return}
    const n=G.limit112??def112;

@@ -560,4 +560,13 @@ Owner's rulings, also in cpsdonnelly/BFG `docs/RULINGS.md`. The code is `stalema
 - **Our turn limits:** the closeness rules of Review 59 also apply when the ten-turn limit runs out in a rulebook mission won on victory points. XR prints no length for those (`ON_POINTS`). Printed limits, magazine missions and missions with their own goal are unchanged.
 - **Exterminatus:** no draw. If nobody holds the field and the planet stands, the defender wins. Victory points no longer decide it.
 - **Rules version 251** refuses every older Exterminatus game, and only those other games whose recorded winner would now be a draw.
-- **Open, needs the owner:** XR prints 8 turns for The Raiders, Rearguard Attack, Destroy the Docks and Alien Intervention, and 6 for Chance Encounter and Blockade Run. Most tuning games play them for 10.
+- **Printed lengths:** see Review 61.
+
+## Review 61 (Claude, 27 Dec): printed game lengths
+
+Owner's ruling: a rulebook mission with a printed length plays that number of turns, not our ten.
+
+- **8 turns:** Cruiser Clash, The Raiders, Rearguard Attack, Destroy the Docks, Alien Intervention. **6 turns:** Chance Encounter, Blockade Run, Daemon Blockade.
+- `usualTurns` in `game.js` is the one place that decides it. A limit the player picks still wins. The Dice Bag and Initiative turn orders keep their five turns, which are ours.
+- **Rules version 252** refuses only the saved games of those eight missions that were played to ten.
+- **Tuning:** start new runs on this version.

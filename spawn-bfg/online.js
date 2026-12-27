@@ -2949,7 +2949,7 @@ function run1293(h,dt){
   else{
    selectedBase=budgets(sheet.k).length?(m.pointsKey===sheet.k?m.agreed||budgets(sheet.k)[0]:budgets(sheet.k)[0]):0
    format1270=sheet.id===2&&m.count<4?m.count+3:sheet.id;rule391=g.mode||5;untimed=m.off
-   pick1407=g.limit112===0?100:g.limit112??(sheet.n?sheet.turns:g.mode?5:10)
+   pick1407=g.limit112===0?100:g.limit112??(sheet.n||!g.mode&&sheet.id?sheet.turns:g.mode?5:10)
    picker1273='';proposal109=0;page1273=0
    const map=m.maps[g.scen]?.[m.mapIndex[g.scen]];if(map?.q){choice1253=map.q;proposal109=16777216}else choice1253=null
   }
