@@ -5,7 +5,7 @@ import {inventory} from '../learned/recordings.mjs'
 // keep; default all). Games played before their battle's rules last changed (learned/rules-epoch.mjs) are always refused. Splits are by game, never by position (positions of one game share its result): 90% train, 5%
 // validation, 5% test by a hash of the fixture key alone (both seats and all perturbations stay together). HOLD (comma-separated scenarios) moves those scenarios' games
 // to a separate 'holdout' split, to test play on scenarios the network never trained on.
-// Output per split: ents.f16 (ENT_N half floats per entity row), off.u32 (first row of each position, plus the end),
+// Output per split: ents.f16, cols.u16, starts.f64 (the filled slots of each entity row), off.u32 (first row of each position, plus the end),
 // glob.f32 (GLOB_N per position), scen.u8, margin.f32, result.u8 (0 win, 1 draw, 2 loss for the side to act),
 // game.u32 (game index, to group positions); meta.json describes them.
 import { mkdirSync, openSync, writeSync, closeSync, writeFileSync } from 'node:fs'
@@ -36,14 +36,21 @@ function half(v) {
 
 class Split {
   constructor(name) {
-    const d = out + '/' + name; mkdirSync(d, { recursive: true }); this.d = d; this.rows = 0; this.n = 0
-    this.f = Object.fromEntries(['ents.f16', 'off.u32', 'glob.f32', 'scen.u8', 'ctx.u16', 'margin.f32', 'result.u8', 'game.u32', 'judged.f32', 'selfplay.u8'].map(k => [k, openSync(d + '/' + k, 'w')]))
-    writeSync(this.f['off.u32'], new Uint32Array([0]))
+    const d = out + '/' + name; mkdirSync(d, { recursive: true }); this.d = d; this.rows = 0; this.cells = 0; this.n = 0
+    this.f = Object.fromEntries(['ents.f16', 'cols.u16', 'starts.f64', 'off.u32', 'glob.f32', 'scen.u8', 'ctx.u16', 'margin.f32', 'result.u8', 'game.u32', 'judged.f32', 'selfplay.u8'].map(k => [k, openSync(d + '/' + k, 'w')]))
+    writeSync(this.f['off.u32'], new Uint32Array([0])); writeSync(this.f['starts.f64'], new Float64Array([0]))
   }
   add(e, gi, own = 0) {
-    const h = new Uint16Array(e.ents.length * F.ENT_N); let i = 0
-    for (const r of e.ents) for (let j = 0; j < F.ENT_N; j++) h[i++] = half(r[j] ?? 0)
-    writeSync(this.f['ents.f16'], h); this.rows += e.ents.length; this.n++
+    /* Most slots of a row are 0, so only the others are kept: their columns, their values, and where each row starts. */
+    const cols = [], vals = [], starts = []
+    for (const r of e.ents) {
+      if (r.length !== F.ENT_N) throw Error('row of ' + r.length + ' columns, not ' + F.ENT_N)
+      for (let j = 0; j < F.ENT_N; j++) { const v = half(r[j] ?? 0); if (v & 0x7fff) { cols.push(j); vals.push(v) } }
+      starts.push(this.cells + cols.length)
+    }
+    this.cells += cols.length
+    if (cols.length) { writeSync(this.f['ents.f16'], Uint16Array.from(vals)); writeSync(this.f['cols.u16'], Uint16Array.from(cols)) }
+    if (starts.length) writeSync(this.f['starts.f64'], Float64Array.from(starts)); this.rows += e.ents.length; this.n++
     writeSync(this.f['off.u32'], new Uint32Array([this.rows])); writeSync(this.f['glob.f32'], new Float32Array(e.glob))
     writeSync(this.f['scen.u8'], new Uint8Array([e.scen])); writeSync(this.f['ctx.u16'], Uint16Array.from(e.ctx)); writeSync(this.f['margin.f32'], new Float32Array([e.label.margin]))
     writeSync(this.f['result.u8'], new Uint8Array([e.label.result])); writeSync(this.f['game.u32'], new Uint32Array([gi])); writeSync(this.f['selfplay.u8'], new Uint8Array([own])); writeSync(this.f['judged.f32'], new Float32Array(e.label.judged ?? [NaN, NaN, NaN, NaN]))
@@ -69,6 +76,7 @@ for (const file of savedFiles(src)) {
     if(!forTraining(rec)){stats.skipped++;continue}
     if (/^control(?:922|2m4545)\//.test(rec.key)) { stats.controls=(stats.controls||0)+1; continue }
     if (!currentRules(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
+    if ((rec.ruleset || []).some(k => k.startsWith('a:') && k !== 'a:std') || (rec.ruleset || []).some(k => k.startsWith('b:') && !['b:cur', 'b:xr'].includes(k))) { stats.otherRuleset = (stats.otherRuleset || 0) + 1; continue }   // owner, 27 Dec: standard rules only for now
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
     // recordings from before ordnance carried its launchers, saves and flags (feature version 9) would show every salvo,
     // wave and mine as factionless with no saves: leave them out rather than teach that

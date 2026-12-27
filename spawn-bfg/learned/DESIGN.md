@@ -53,6 +53,8 @@ The document has three parts: the first draft as written, the flaws found when r
 
 **One feature extractor (flaw 3).** `learned/features.mjs` is plain JavaScript with no game imports: snapshot in, arrays out. The exporter uses it to write training arrays, and the game will use the same file for live inference. Python only reads the arrays and never computes features. A parity test checks that the JavaScript forward pass matches PyTorch on the same inputs.
 
+**Version 15 (27 Dec).** Added the mission as it stands, objective markers, each ship's stake in the mission, damage counts, upgrades and Marks (`learned/upgrades.mjs`), Leadership, rerolls, reserves and a no-limit flag. The budget is 128 pieces and only blast markers can be dropped. Rows are 536 slots, mostly 0, so the export stores the filled ones (`ents.f16`, `cols.u16`, `starts.f64`). A global slot says whether a record saved the mission facts. In a live search copy, a ship's stake is the one from the start of the search.
+
 **Entities (target 64 per position, always retain all live ships, padded with a mask).**
 - Ships alive and on the table, from the perspective side: ours or theirs; position ÷ half-table; sin and cos of heading; hull fraction; max hull; shields now; shields down; crippled; braced; escort; squadron ships alive; special order (one-hot); crits (multi-hot over a fixed list); low orbit; fixed; class stats from the static record; guns per arc (battery strength, lances, maximum range); torpedoes; bays; points ÷ fleet points; faction (one-hot); kind (one-hot).
 - Torpedo salvos and attack-craft waves: side, position, heading, strength.

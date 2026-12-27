@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6655,
-  "updatedAt": "2026-12-26T18:14:04.598Z",
-  "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state/HUD; mission sheets dispatch setup and turns to shared rule modules.",
+  "basedOnSpecVersion": 6662,
+  "updatedAt": "2026-12-27T02:26:03.895Z",
+  "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state/HUD and mission dispatch; `sharpbench.mjs` plus `learned/` support an offline self-play, training and evaluator-matching loop.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -25,7 +25,7 @@
     "`board.js` - local board mesh/shader and `marks`/`tmarks` GPU buffers; `game.js` uploads tactical rows while shader projects planets",
     "`lib/sound` - ordered world tool imported by `game.js`; plays music, battle/event effects and recorded replay cues",
     "`signal.js` - local `route` and persistent helpers and borrowed hull aliases; imported by `game.js`, `online.js`, `chronicle.js`, `shipGallery.js`",
-    "`shatteredGate.js`, `haven.js`, `mobeel.js`, `rockLairs.js`, `minefields.js` - mission geometry, scoring, reporting and minefield placement helpers used by battle/result dispatch"
+    "`learned/selfplay.mjs` - offline generation runner: launches `sharpbench.mjs` self-play, exports saved positions, trains/matches candidate nets and advances generations"
   ],
   "shared": [
     "`rules.js` - shared fleet, ship, weapon and combat rules; `lowOrbitFire` is the 4+ low-orbit lance threshold consumed by `game.js`",
@@ -52,13 +52,13 @@
     "`game.js` builds battle state and uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
     "Fleet records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js`; `fleetLimits.js`/`printedRosters.js` enforce force caps and mission rosters",
     "Mission sheet `fan.setup`/`missionPlan()` → `game.js`: `zones`, `firstPlacement`, `placementStep`, `placementHint`, `initiative`, and `turnEnd` keys dispatch deployment, opening and turn-end behaviors",
-    "`sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `printedRosters.js` → `game.js`; IDs 70102/30101 dispatch hidden-group setup and turns using `rockLairs.js`; `sheetGoals.js` settles heap/patrol endings; `publicSheets.js` publishes rules",
+    "`sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `printedRosters.js` → `game.js`; IDs 70102/30101 dispatch hidden-group turns via `rockLairs.js`; `sheetGoals.js` settles heap/patrol endings; `publicSheets.js` publishes mission rules.",
     "`game.js` imports hull/profile modules → `CLASSES`; `rules.js` `goodsShips` adds trade hulls; `POINTS` derives costs and `SIZES` controls battle/gallery/replay scales",
     "`scenarioHooks.js`/`fan678.js` plans → `game.js`; `objectiveAI.js` scores movement, `goalProgress.js` prices goals, `sheetGoals.js` settles outcomes; `nebula.js` supplies subplot/verdict calculations",
-    "`game.js` objective/quest/side-task state → `duty23.js` `assignments` → battle INFO; it formats current assignments",
+    "`sharpbench.mjs` selfplay sets optional `globalThis.bfgPick`; `game.js` offers search candidates and uses the returned pick (null/absent keeps its default), while the runner records saved positions and search judgements",
+    "`learned/selfplay.mjs` → `sharpbench.mjs` games/snaps → `learned/export.mjs` feature arrays → `learned/train.mjs` candidate net → `sharpbench.mjs` matches; `learned/leaf.mjs` chooses promotion and next-generation pilots/missions",
     "`game.js` direct-fire arcs and `fireBands.js` → `board.js` `marks` rows 194–205 → shader draws range rims and separate Nova band",
     "`game.js` blast-marker data → `board.js` `marks` rows 206+ → movement preview clips paths and shows reduced/blocked travel",
-    "Shattered Gate plan → `game.js` creates `webGate` ship/`G.webGate`, reserve arrival and damage; `shatteredGate.js` supplies zone/hold/VP/report calculations → mission scoring",
     "`minefields.js` `outerGap`/`innerGap`/`spots` → `game.js` human field placement; AI/unsupported contexts fall back; Fortress `mdsAim` selects `mdsYaw`; Mobeel setup → `game.js`/`sheetGoals.js`"
   ],
   "behaviorFamilies": [
@@ -75,19 +75,19 @@
     "`admiral.js` - dice-distribution scoring and nova-template helpers; no runtime import/tool/data/spawn use found; `admiral-B.json` is an offline experiment snapshot",
     "`audit/nebula.mjs`, `audit/landing23.mjs`, `audit/holdLine.mjs`, `audit/warpSpace.mjs`, `audit/packing.mjs`, `audit/registerDraft.mjs`, `audit/arcianr.mjs`, `audit/fularis.mjs`, `audit/mobeel.mjs` - standalone tests/development scripts",
     "`audit/goal-ai.md`, `audit/edgeEntries23.md`, `audit/Tuned400-search20-results.txt`, `audit/fullSearch23.md`, `audit/searchOutOf20.md` - development notes and offline movement-search results",
-    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs`, `audit/abhorrence.mjs`, `audit/cometRoom.mjs` - standalone audit/test scripts",
+    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs`, `audit/abhorrence.mjs`, `audit/cometRoom.mjs` - standalone audit scripts, not runtime tools",
     "`audit/run24/` and `audit/run25/` compressed `.b64` ledgers/game saves and ledger checks are archived training records; `PROGRESS.md` tracks runs",
     "`audit/missionSteps.mjs`, `audit/oneWorld.mjs`, `audit/shatteredGate.mjs`, `audit/turnSteps.mjs`, `audit/minefields.mjs` and other `audit/*.mjs` are audit/test scripts, not runtime tools",
     "`audit/golden.txt`, `audit/golden-runtime.json`, `audit/arch-baseline.json`, `audit/arch-ratchet.mjs` and audit review documents are fixtures/checks or development records",
-    "`audit/eval26/` JSONs are offline learned-evaluator outputs; `learned/holdout26.mjs` scores holdout, `leaf.mjs` supplies `sharpbench.mjs` match scoring; `tools/net-match.sh` resumes pair runs; `train.mjs` saves/restores checkpoints"
+    "`audit/eval26/` JSONs are offline learned-evaluator outputs; `learned/holdout26.mjs` scores holdout, `leaf.mjs` supplies `sharpbench.mjs` matching and self-play policy; `tools/net-match.sh` resumes pair runs, `train.mjs` trains/restores checkpoints"
   ],
   "migrationNotes": [
     "Solo battle is `game.js`; duel is `online.js`. Chart saves use `sector:<chartId>:<listId>` and validate chart/list/war IDs, node indices and registers; `scenarioPrefs` persists; `menuSteps.js` keeps Back choices",
     "Keep tool order `[lib/light, lib/sound, ribbons, duelTime, game]`; `duelTime.js` is room server-time source before `game.js`; duel clocks wait for nonzero `duelTime.second`",
     "`game.js`/`board.js` share `marks`/`tmarks`; retain fireBands rows 194–205, deployment zones in tmarks, blast-preview rows 206+ and capacity for 129 marker rows",
     "Mission IDs couple `sheetSetup.js`, `fleetLimits.js`, `printedRosters.js`, `publicSheets.js`, `game.js` and `sheetGoals.js`; 70102/30101 use `rockLairs.js` for rules and distinct hooks",
-    "`rules.js` owns `lowOrbitFire=4`; `game.js` uses this shared 4+ threshold for low-orbit lance fire, rather than a local roll constant; `rockLairs.js` calculations are shared pure helpers",
+    "`rules.js` owns `lowOrbitFire=4`; `game.js` shares the 4+ lance threshold. Optional `globalThis.bfgPick(team,lead,list,default)` is supplied by `sharpbench.mjs` self-play; null/absent preserves game.js's default search pick",
     "`minefields.js` uses 10cm units (`REACH=1.5` is 15cm); human standard-planet placement offers legal spots, while AI, support/strike assets and scenario mines use `layMinefield` fallback"
   ],
-  "basedOnManifest": "07f1769b782a5c12631f103f08bfddcb06dc124e410e60161c96bd18b250121d"
+  "basedOnManifest": "5d182fe0cdd7327ddcc68275cb4188bf8ae0542df7cfd38fae4021ef07cc6705"
 }

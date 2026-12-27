@@ -3,7 +3,7 @@
 // --quick runs a tiny version (a few minutes) to check everything works before a long run.
 // Results go to training/runs/<job>/. Long runs can be stopped with Ctrl+C and resumed by starting them again.
 import { spawn, spawnSync } from 'node:child_process'
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { cpus, totalmem } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -103,9 +103,12 @@ if (job === 'tuning') {
   // A run made by an older version of the trainer can't be continued: keep it under another name and start afresh
   mend(join(out, 'ledger.ndjson')); mend(join(out, 'ledger.ndjson.checks'))
   const ledger = join(out, 'ledger.ndjson'), version = /version='([^']+)'/.exec(readFileSync(join(game, 'pilotTune.mjs'), 'utf8'))?.[1]
-  if (existsSync(ledger) && version && !readFileSync(ledger, 'utf8').slice(0, 200).includes('"pilot":"' + version + '"')) {
+  const first = existsSync(ledger) ? JSON.parse(readFileSync(ledger, 'utf8').split('\n')[0] || '{}') : null
+  const code = createHash('sha256').update(readFileSync(join(game, 'game.js'))).digest('hex')
+  if (first && (first.pilot !== version || first.config?.code && first.config.code !== code)) {
+    pack('tuning')
     const old = out + '-old-' + Date.now(); renameSync(out, old); mkdirSync(out)
-    console.log('The trainer has changed since your last run. That run is kept in ' + old + ' and a new one starts now.')
+    console.log('The game or the trainer has changed since your last run. That run is kept in ' + old + ' and packed for sharing. A new one starts now.')
   }
   const stage = { PILOT_STAGE: 'base', START: 'hard', GOALW: '2', RUN_TAG: runName(ledger) }
   console.log('Run name (its random seed): ' + (stage.RUN_TAG || 'none, started before runs had names'))

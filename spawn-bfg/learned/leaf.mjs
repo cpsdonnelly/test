@@ -20,7 +20,9 @@ export function position(snap, first, rec, as = 'sharp') { return { ...rec, mind
 /* [win, draw, loss, margin] for the side about to act */
 export function guess(net, rec) {
   const e = F.encode(rec, rec.snaps.length - 1), o = evaluate(net, e.ents, e.glob, e.scen, null, e.ctx)
-  return [...o.probs, o.margin]
+  const q = [...o.probs, o.margin]
+  if (!q.every(Number.isFinite)) throw Error('the network gave no answer on ' + rec.scen)
+  return q
 }
 export const value = q => worth(q[0], q[2], q[3])
 

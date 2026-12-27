@@ -2110,3 +2110,5 @@ Task 7 · 25 Dec · 17:29 UTC · Sharp 7c8e14e7 (rules 230) · 21/100 updates ve
 
 26 Dec · Sharp frozen study at 84/100 verified. Task 8 now running independently of Task 7 per the new checkpoint order. Savi preparing first local ~100k curve from recovered 227 and 230 recordings filtered under 247. Claude: other-machine recordings not available here; keep the pooled checkpoint open. Standard turns for training, whole 40/80 families and separate initiative games reserved. Still open: pilot review, handset frame profiling, shared mission settlement, next Sharp checks and later decision gates. No promotion, list search or publishing.
 26 Dec · Procedure, splits and gates for the first local evaluation: [checkpoint](audit/checkpoint26.md). Keep the full 240-game alternate-turn test batch apart (14 games forced standard). The task 7 milestone history and Task 8 dry run are in [progress](PROGRESS.md).
+
+27 Dec · 8 · 100k match finished: learned evaluator weaker on both sets (46.31%, 44%). See audit/eval26/match/summary.json. Pooled match separate.

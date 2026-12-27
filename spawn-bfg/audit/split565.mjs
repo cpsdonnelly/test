@@ -18,7 +18,7 @@ assert.deepEqual(new Set(D.meta.HOLD),new Set(initiative?[]:convoy))
 assert.equal(D.meta.skipped+(D.meta.oldRules||0),0)
 let g=0,checked=0,mixed=0,empty=0,controls=0,trainShips=0,zero=0
 for(const sp of ['train','val','test','holdout']){
- const a=D[sp];assert(a.n>0);assert.equal(a.off[a.n]*a.ENT_N*2,fs.statSync((process.argv[3]||'.')+'/'+sp+'/ents.f16').size)
+ const a=D[sp];assert(a.n>0);assert.equal(fs.statSync((process.argv[3]||".")+"/"+sp+"/cols.u16").size,fs.statSync((process.argv[3]||'.')+'/'+sp+'/ents.f16').size)
  for(let i=0;i<a.n;i++){
   const id=a.game[i];if(!owner.has(id))owner.set(id,{sp,rows:[]});const q=owner.get(id);assert.equal(q.sp,sp);q.rows.push(i)
   assert(Number.isFinite(a.margin[i])&&a.result[i]<3)

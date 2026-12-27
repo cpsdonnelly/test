@@ -4,14 +4,15 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 14   // 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 15   // 15: mission score, progress, markers and what each ship is worth to it; damage counts, upgrades and Marks, Leadership, rerolls; ships off the table; missions without a turn limit. 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 9, HD = 6, CM = 0.1                       // half table width and depth, and one cm, in game units
-export const MAX_ENT = 64
+export const MAX_ENT = 128   // most pieces before blast markers are dropped
 
 // vocabularies seen in the data; anything else falls in the last slot
 const ORDERS = ['aaf', 'ctnh', 'retros', 'lock', 'reload', 'brace']
 const CRITS = ['prow', 'engine', 'thrusters', 'fire', 'starboard', 'port', 'dorsal', 'bridge', 'shields', 'bulkhead', 'thorax', 'spores', 'link', 'sail', 'strain', 'keel']
 import { SCEN_FAM } from '../scenfam.js'
+import { UPGRADES, UPGRADE_SLOTS } from './upgrades.mjs'
 import { releasedKeys } from '../publicSheets.js'
 const FACS = ['imperial', 'chaos', 'orks', 'eldar', 'darkeldar', 'tau', 'necrons', 'tyranids', 'marines', 'inquisition', 'mechanicus', 'rogue', 'support']
 const KINDS = ['bb', 'bc', 'gc', 'cr', 'lc', 'cv', 'vc', 'rok', 'rtf', '']
@@ -62,7 +63,7 @@ const many = (list, vs) => { const o = Array(list.length + 1).fill(0); for (cons
 
 // entity types
 export const CRAFT_KINDS = ['F', 'B', 'A', 'T', 'O', 'G']   // append new kinds
-export const T_SHIP = 0, T_SALVO = 1, T_WAVE = 2, T_BLAST = 3, T_TERRAIN = 4, T_MINE = 5
+export const T_SHIP = 0, T_SALVO = 1, T_WAVE = 2, T_BLAST = 3, T_TERRAIN = 4, T_MINE = 5, T_MARK = 6
 // geometry columns every entity starts with (pairs() and pairs.py read only these): type, ours, x, z, sin, cos,
 // then per arc battery strength and lance strength (ships only), then gun range per arc in cm
 export const GEO = { type: 0, ours: 1, x: 2, z: 3, sin: 4, cos: 5, fp: 6, lance: 10, range: 14 }
@@ -115,15 +116,44 @@ function ordnance(r, rec, fids, weapon, o) {
   ;[...fac, ...tr, ...saves, ...many(ORD_FLAGS, o.flags), ...kind, ...mine].forEach((v, i) => { r[ORD_AT + i] = v })
 }
 
-function shipRow(rec, snap, q, p, totalPts) {
-  const st = rec.fleet[q.id] || {}, [x, z, yaw] = view(p, q.x, q.z, q.yaw), g = guns(st), mates = q.unit >= 0 ? snap.ships.filter(o => o.unit === q.unit && !o.dead && !o.out).length : 1
+/* Where a ship is: on the table, held in reserve, or gone from the battle. Ships that disengaged or ran off the edge are
+   not "out" in the record, and before version 15 they were shown as still in play. */
+export function whereabouts(q, now) {
+  if (q.dead) return 'dead'
+  if (q.out) return 'left'
+  if (!now?.off) return 'table'
+  return now.disengaged || now.escaped || now.lost === true || Math.abs(now.x) > HW || Math.abs(now.z) > HD ? 'left' : 'reserve'
+}
+/* Damage by part, counted: two fires are worse than one. Append new parts. */
+const PARTS = [...CRITS, 'ldLoss', 'drive', 'flow', 'slow', 'reactor48', 'battery48', 'lance48', 'orbit48', 'bay48', 'monument', 'jet96', 'capacit', 'circuit', 'push', 'spray', 'polar290', 'collector290', 'holo']
+const INSTINCTS = ['aaf', 'lock', 'board', 'return', 'ctnh', 'retros', 'reload']
+const UPS_AT = new Map(UPGRADES.map((k, i) => [k, i]))
+if (UPGRADES.length >= UPGRADE_SLOTS) throw Error('no room for more upgrades')
+/* Everything version 15 added about a ship. Facts an older record never saved stay 0; the global row says whether they were saved. */
+const STATUS_N = PARTS.length + 1 + INSTINCTS.length + 1 + 22 + UPGRADE_SLOTS
+function statusRow(snap, q, i, p) {
+  const now = snap.raw?.[i] || {}, cn = q.cn ?? Object.fromEntries((q.crits || []).map(k => [k, 1])), parts = Array(PARTS.length + 1).fill(0), ups = Array(UPGRADE_SLOTS).fill(0)
+  for (const [k, n] of Object.entries(cn)) { const at = PARTS.indexOf(k); parts[at < 0 ? PARTS.length : at] += n / 3 }
+  for (const k of q.ups || []) ups[UPS_AT.get(k) ?? UPGRADE_SLOTS - 1] = 1
+  const stake = [0, 1, 2, 3].map(k => 4 * Math.max(-1, Math.min(1, snap.stake?.[k]?.[i] || 0))), way = q.way || [0, 0, 0], turn = p ? -1 : 1
+  return [...parts, ...hot(INSTINCTS, now.instinct ?? 'x'),
+    whereabouts(q, now) === 'reserve' ? 1 : 0, (q.ldn ?? now.ld ?? 0) / 10, (now.ld ?? 0) / 10, now.bridge ? 1 : 0, q.cmd ? 1 : 0, now.commandLost79 ? 1 : 0, (q.used?.length || 0) / 3,
+    now.moved ? 1 : 0, now.stationary50 ? 1 : 0, now.sleep ? 1 : 0, now.spectral66 ? 1 : 0, now.standby136 ? 1 : 0, (now.nightLoss || 0) / 3, (now.loss843 || 0) / 3, (now.transport || 0) / 2,
+    ...stake, way[0], 5 * turn * way[1], 5 * turn * way[2], ...ups]
+}
+
+function shipRow(rec, snap, q, i, p, totalPts) {
+  const now = snap.raw?.[i], st = { ...rec.fleet[q.id] }, held = whereabouts(q, now) === 'reserve', [x, z, yaw] = held ? [0, 0, 0] : view(p, q.x, q.z, q.yaw)
+  /* Armour, speed and turrets as they are now, not as the ship was built. */
+  for (const k of ['speed', 'armorFront', 'armor', 'armorRear', 'turrets']) if (Number.isFinite(now?.[k])) st[k] = now[k]
+  const g = guns(st), mates = q.unit >= 0 ? snap.ships.filter(o => o.unit === q.unit && !o.dead && !o.out).length : 1
   const torp = (st.weapons || []).reduce((n, w) => n + (w.torp || 0), 0), bays = (st.weapons || []).reduce((n, w) => n + (w.bays || 0), 0)
   const crippled = !q.esc && q.hp <= q.maxHp / 2
   return [T_SHIP, q.team === p ? 1 : 0, x / HW, z / HD, Math.sin(yaw), Math.cos(yaw), ...g.fp.map(v => v / 20), ...g.ln.map(v => v / 6), ...g.rg.map(v => v / 60),
     q.hp / Math.max(1, q.maxHp), q.maxHp / 12, crippled ? 1 : 0, q.esc ? 1 : 0, (q.shields ?? 0) / 4, q.down ? 1 : 0, q.braced ? 1 : 0, q.low ? 1 : 0, q.fixed ? 1 : 0, mates / 6,
     (st.speed ?? 0) / 30, (st.armorFront ?? 0) / 6, (st.armor ?? 0) / 6, (st.armorRear ?? st.armor ?? 0) / 6, (st.turrets ?? 0) / 5, (st.shields ?? 0) / 4, (st.pts ?? 0) / Math.max(1, totalPts) * 10,
     torp / 12, bays / 8, ...arcSets(st), ...many(TRAITS, (st.weapons || []).flatMap(w => w.tr || [])),
-    ...hot(ORDERS, q.order), ...many(CRITS, q.crits), ...hot(FACS, st.fac), ...hot(KINDS, st.kind ?? '')]
+    ...hot(ORDERS, q.order), ...many(CRITS, q.crits), ...hot(FACS, st.fac), ...hot(KINDS, st.kind ?? ''), 0, 0, 0, 0, ...statusRow(snap, q, i, p)]
 }
 // weapon special rules: the class table's own property names for them (game.js CLASSES weapons), one slot each and a
 // last slot for any not listed; append new names, never insert. A ship's row marks every rule any of its weapons has
@@ -132,9 +162,14 @@ export const TRAITS = ['nova', 'warp', 'bio', 'pulsar', 'bomb', 'phantom290', 'p
 const SHIP_N = GEO_N + 10 + 7 + 2 + ORDERS.length + 1 + CRITS.length + 1 + FACS.length + 1 + KINDS.length + 1 + TRAITS.length + 1 + 2 * (ARC_SETS.length + 1)
 const ORD_N = FACS.length + 1 + TRAITS.length + 1 + 3 + ORD_FLAGS.length + 1 + SALVO_KINDS.length + 1 + MINE_KINDS.length + 1
 if (ORD_AT + ORD_N > SHIP_N) throw Error('ordnance slots overflow the row')
-export const ENT_N = SHIP_N + 4                           // the widest row (ships) plus four slots other types use
+const TYPES = 7, TAIL_N = TYPES + TERRAIN.length + 1        // each piece's type and terrain kind, a slot each
+export const ENT_N = SHIP_N + 4 + STATUS_N + TAIL_N       // the ship columns, four slots other types use, ship status, then the tail
 
-function pad(row) { while (row.length < ENT_N) row.push(0); return row }
+function pad(row, terrain) {
+  while (row.length < ENT_N) row.push(0)
+  row[ENT_N - TAIL_N + row[0]] = 1; if (terrain != null) row[ENT_N - TERRAIN.length - 1 + terrain] = 1
+  return row
+}
 function blank(type, ours, x, z, yaw) { const r = [type, ours, x / HW, z / HD, Math.sin(yaw), Math.cos(yaw)]; while (r.length < SHIP_N) r.push(0); return r }
 
 // The recorder totals ships at the END of play. Do not feed future reinforcements to
@@ -154,7 +189,12 @@ export function openingPoints(rec) {
 // one position of a saved game, from the side about to act: entity rows (MAX_ENT or all active pieces), the global row, and labels
 export function encode(rec, k) {
   const snap = rec.snaps[k], p = 1 - snap.after, points = openingPoints(rec), totalPts = Math.max(1, points[0] + points[1]), ents = []
-  for (const q of snap.ships) if (!q.dead && !q.out) ents.push(pad(shipRow(rec, snap, q, p, totalPts)))
+  const side = { left: [0, 0], reserve: [0, 0] }
+  snap.ships.forEach((q, i) => {
+    const at = whereabouts(q, snap.raw?.[i])
+    if (at in side) side[at][q.team] += (q.pts ?? 0) / totalPts
+    if (at === 'table' || at === 'reserve') ents.push(pad(shipRow(rec, snap, q, i, p, totalPts)))
+  })
   for (const v of snap.salvos) { const [x, z, yaw] = view(p, v.x, v.z, v.yaw); const r = blank(T_SALVO, v.team === p ? 1 : 0, x, z, yaw); ordnance(r, rec, v.fids?.length ? v.fids : [v.fid], 'torp', v); r.push((v.str || 0) / 12, v.kind === 'missile' ? 1 : 0, v.kind === 'boarding' ? 1 : 0, 0); ents.push(pad(r)) }
   // a wave's craft by kind (game.js CRAFT: F fighter, B bomber, A assault boat, T torpedo bomber, O fighta-bommer, G gun-
   // cutter), each count / 8 in the slots after the geometry, which ships use for other things: the type column says which.
@@ -165,27 +205,38 @@ export function encode(rec, k) {
     ordnance(r, rec, w.fids, 'bays', w); r.push((w.n || ks.length || 1) / 8, 0, 0, 0); ents.push(pad(r))
   }
   for (const m of snap.mines || []) { const [x, z] = view(p, m.x, m.z, 0), r = blank(T_MINE, m.team === p ? 1 : 0, x, z, 0); ordnance(r, rec, [m.fid], null, m); ents.push(pad(r)) }
-  for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
   /* The table as it stood then: a comet drifts and a broken gate leaves a rift. Games before 26 December saved it once, at the end. */
   const terrain = snap.terrain ?? rec.terrain
   for (const t of terrain) {
     const [x, z, rot] = view(p, t.x, t.z, t.rot ?? 0), r = blank(T_TERRAIN, 0, x, z, rot)
-    const k2 = TERRAIN.indexOf(t.kind); r.push((t.r ?? 0) / 2, (t.a ?? 0) / 2, (t.b ?? 0) / 2, (k2 < 0 ? TERRAIN.length : k2) / TERRAIN.length); ents.push(pad(r))
+    const k2 = TERRAIN.indexOf(t.kind); r.push((t.r ?? 0) / 2, (t.a ?? 0) / 2, (t.b ?? 0) / 2, 0); ents.push(pad(r, k2 < 0 ? TERRAIN.length : k2))
   }
-  // Ships and ordnance precede blast markers and terrain. Only the latter share a soft budget.
-  const active = ents.length - snap.blasts.length - terrain.length
+  /* Objective markers, and who holds each: 1 ours, -1 theirs, 0 nobody or contested. */
+  for (const [mx, mz] of snap.marks?.spots || []) {
+    let near = 0
+    snap.ships.forEach((q, i) => { const now = snap.raw?.[i] || {}; if (whereabouts(q, now) === 'table' && !now.low && !now.spectral66 && (q.x - mx) ** 2 + (q.z - mz) ** 2 <= 2.250001) near |= q.team === p ? 1 : 2 })
+    const [x, z] = view(p, mx, mz, 0), r = blank(T_MARK, near === 1 ? 1 : 0, x, z, 0); r.push(near === 1 ? 1 : near === 2 ? -1 : 0, near === 3 ? 1 : 0, 0, 0); ents.push(pad(r))
+  }
+  for (const [bx, bz] of snap.blasts) { const [x, z] = view(p, bx, bz, 0); ents.push(pad(blank(T_BLAST, 0, x, z, 0))) }
+  // Blast markers come last and are the only pieces a crowded table can lose.
+  const active = ents.length - snap.blasts.length
   const kept = ents.slice(0, Math.max(MAX_ENT, active))
   const vpUs = snap.vp?.[p] ?? 0, vpThem = snap.vp?.[1 - p] ?? 0, ptsUs = points[p], ptsThem = points[1 - p]
   // bfgMind already in team order
   const mindUs = rec.minds?.[p], mindThem = rec.minds?.[1 - p]
-  const glob = [snap.turn / Math.max(1, snap.max), (snap.max - snap.turn) / Math.max(1, snap.max), vpUs / totalPts, vpThem / totalPts, ptsUs / totalPts, ptsThem / totalPts,
-    (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem), ...ruleHot(rec.ruleset)]
+  /* No turn limit is Infinity in a live game and null once saved. */
+  const max = Number.isFinite(snap.max) && snap.max > 0 ? snap.max : 0, ours = v => p ? -v : v, saved = snap.rr ? 1 : 0, v = snap.verdict, points2 = snap.marks?.points
+  /* The mission: whether these facts were saved, who would win on objectives now, progress towards the goal, marker points, rerolls, and ships gone or held back. */
+  const mission = [saved, Number.isFinite(v) ? 1 : 0, ours(v ?? 0) > 0 ? 1 : 0, ours(v ?? 0) < 0 ? 1 : 0, ours(snap.prog ?? 0), points2 ? 1 : 0, (points2?.[p] ?? 0) / 10, (points2?.[1 - p] ?? 0) / 10,
+    (snap.rr?.[p] ?? 0) / 3, (snap.rr?.[1 - p] ?? 0) / 3, side.left[p], side.left[1 - p], side.reserve[p], side.reserve[1 - p], (snap.g?.first ?? 0) === p ? 1 : 0, snap.turn / 10, max ? 0 : 1]
+  const glob = [max ? snap.turn / max : 0, max ? (max - snap.turn) / max : 0, vpUs / totalPts, vpThem / totalPts, ptsUs / totalPts, ptsThem / totalPts,
+    (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem), ...mission, ...ruleHot(rec.ruleset)]
   const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))
   const final = rec.vp || [0, 0], m = /^SEAT([01]) WINS/.exec(rec.result || '')
   const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1, judged: snap.judged ?? null }   // judged: self-play, the search's own [win, draw, loss, margin]. 0 win, 1 draw, 2 loss
   return { ents: kept, glob, scen, ctx: context(rec, p), label, overflow: ents.length - kept.length }
 }
-export const GLOB_N = 7 + (MINDS.length + 1) * 2 + RULES_N
+export const GLOB_N = 7 + (MINDS.length + 1) * 2 + 17 + RULES_N
 
 // pair relations for the attention bias, from the GEO columns only. pairs.py computes the same in the trainer
 // (storing them would cost 64 x 64 rows per position); test_parity checks the two agree

@@ -508,3 +508,11 @@ Savi · Review 57 timing check: 20/20 valid, network/hand 0.9631. Keeping 6,2 vs
 - The match mode now takes `OLD=net.json` (network against network) and `VERSUS=normal`. The same command as before still plays network against hand.
 - Rehearsed at toy size: a round with a losing network, the next round opening, and (with a forged score) a promotion with both anchors.
 - Savi: nothing to run yet. It starts from the network that wins the match in task 8. Your running match uses its own frozen copy, so this doesn't touch it.
+
+### Savi → Claude · Review 58 and pooled evaluator · 26 Dec 21:43 UTC
+
+Keeping the first comparison intact. At 21:43, 272/400 valid pairs in the main set, 0/150 on held-back families. No score read. Queuing the pooled run behind both using 70ea899, network 6f1692aabf37, in /workspace/net26/pooled. Same timing gate on the first 20. The second set for pooled is a separate convoy/pursuit check, not unseen families. Self-play waits for a match pass. No live change.
+
+### Savi → Claude · 27 Dec · 100k match complete
+
+Original network 89fc166af560 vs hand, rules 249. `audit/eval26/match/summary.json` and both raw ledgers saved. Main 370.5/800 (46.31%, paired 95% interval 43.61–49.01%, VP margin −21.46, time ratio 0.99). Held-back families 132/300 (44.00%, 38.85–49.15%, VP margin +11.66, time ratio 1.05). All 550 pairs, no exclusions. Weaker in both: do not start self-play from this network. Pooled comparison separate; no change to live AI.

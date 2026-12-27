@@ -1,8 +1,12 @@
 # Sharp tuning
 
-**26 December update (low orbit lances, no extra planets): a run already going does not need to stop.** The change touches fewer than 1 game in 10, and results from the older copy can still be combined. Use the new download for your next run, in a new folder. Never copy new files over a run in progress.
+**27 December update: get the new download before your next run.** Saved games now hold everything the learned evaluation needs: the mission score and progress, objective markers, exact damage, orders, upgrades and Marks, Leadership and rerolls.
 
-**Moving to a new version of the game (25 December: every game is now saved).** In your old `training` folder, close the tuning window, then double-click `Pack results` and upload the `.tar` it makes. Download this repository again and extract it to a **new** folder, so the old one stays as it is. In the new `training` folder, double-click `Tuning`. It starts a new run with its own random seed.
+1. In your old `training` folder, close the tuning window, double-click `Pack results`, and upload the `.tar` file it makes in `send`. Those games and results still count.
+2. Download this repository again (green **Code** button, **Download ZIP**, branch `main`) and extract it to a **new** folder.
+3. Double-click `Tuning` in the new `training` folder. It starts a new run with its own random battles.
+
+If you copy an old `runs` folder across, the trainer packs it, keeps it under another name and starts a new run.
 
 Sharp (the Hard AI) scores its options with named weights (`SHARP` in `game.js`), each with offsets per scenario seat (attacker or defender), scenario family, own faction, enemy faction, fleet list and turn mode. The tuner (`sharpbench.mjs tune`) improves them by SPSA: each step plays the weights nudged up against the same weights nudged down, on the same fixtures, and moves every weight toward the side that scored better.
 

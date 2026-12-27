@@ -146,7 +146,7 @@ function hiveTrace(){
 }
 
 if(!isMainThread){
-  const a=await loadGame(['SC', 'craftSaves', 'sharpList', 'sharpFac', 'rulesKeys', 'CLASSES', 'POINTS', 'ATK', 'SCENS', 'LISTS', 'chanceList235', 'chanceFill236', 'defaultBuild', 'buildWhy', 'buildPts', 'fixAdm', 'isEsc', 'newGame', 'scenarioPhase', 'G', 'SHARP', 'SHARP_F', 'LIMIT_', 'maxTurns', 'vp', 'judge93'],{simulation:true})
+  const a=await loadGame(['SC', 'craftSaves', 'sharpList', 'sharpFac', 'rulesKeys', 'CLASSES', 'POINTS', 'ATK', 'SCENS', 'LISTS', 'chanceList235', 'chanceFill236', 'defaultBuild', 'buildWhy', 'buildPts', 'fixAdm', 'isEsc', 'newGame', 'scenarioPhase', 'G', 'SHARP', 'SHARP_F', 'LIMIT_', 'maxTurns', 'vp', 'judge93', 'ldNow', 'stakes93', 'STAKES93', 'verdictOn93', 'progressValue', 'cloneG', 'exitTravel', 'vipTravel'],{simulation:true})
   // SEARCH=C,K[,top[,z[,obj]]]: (obj = weight on the scenario's verdict in the leaf, default 1, 0 = VP only)
   // the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -215,7 +215,28 @@ if(!isMainThread){
   const r1=v=>typeof v==='number'?Math.round(v*100)/100:v
   const shipRec=s=>({id:a.G.ships.indexOf(s),team:s.team,cls:s.cls,fac:s.faction,unit:a.G.units.indexOf(s.unit),x:r1(s.x),z:r1(s.z),yaw:r1(s.yaw),hp:s.hp,maxHp:s.maxHp,
     shields:s.shields,down:!!s.shieldsGone,esc:!!s.escort,dead:!!s.dead,hulk:!!s.hulk,out:!!(s.escaped||s.gone),braced:!!s.braced,order:s.order??null,low:!!s.low,
-    crits:s.crit?Object.keys(s.crit).filter(k=>s.crit[k]):[],pts:s.pts??null,fixed:!!s.fixed})
+    crits:s.crit?Object.keys(s.crit).filter(k=>s.crit[k]):[],pts:s.pts??null,fixed:!!s.fixed,...statusOf(s)})
+  /* What the game knows about a ship beyond its plain fields: how often each part is damaged, upgrades and Marks, upgrades
+     spent, the Leadership it would test on now, who is aboard, and which way it must run to win. Left out when there is nothing to say. */
+  const statusOf=s=>{const o={},cn=Object.entries(s.crit||{}).filter(([,v])=>v),used=Object.keys(s.upUsed||{}).filter(k=>s.upUsed[k])
+   if(cn.length)o.cn=Object.fromEntries(cn.map(([k,v])=>[k,typeof v==='number'?v:1]))
+   if(s.ups?.length)o.ups=[...s.ups];if(used.length)o.used=used;if(s.cmd)o.cmd=1
+   try{const v=a.ldNow(s);if(Number.isFinite(v))o.ldn=v}catch{}
+   if(!s.dead&&!s.off)for(const f of [a.exitTravel,a.vipTravel])try{const t=f(s);if(Number.isFinite(t)){o.way=[r3(t),r3(f(s,s.x+.5,s.z)-t),r3(f(s,s.x,s.z+.5)-t)];break}}catch{}
+   return o}
+  const r3=v=>Math.round((v||0)*1e3)/1e3
+  /* The mission as it stands: who would win on objectives now and how far along they are (seat 0's view), what losing, crippling or
+     freeing each ship would do to it (share of half the fleets' points), rerolls left, and objective markers with their score.
+     fork: a search copy about to be thrown away, which may be judged in place. */
+  const goalsOf=fork=>{const G=a.G,o={},half=()=>G.ships.reduce((n,s)=>n+(s.fixed?0:s.pts||0),0)/2||1
+   o.rr=[0,1].map(t=>G.cmd?.[t]?.rerolls??0)
+   if(G.relay67?.spots)o.marks={spots:G.relay67.spots.map(p=>[r1(p.x),r1(p.z)]),points:[...(G.relay67.points||[0,0])]}
+   try{o.prog=r3(a.progressValue(0))}catch{}
+   const had=fork?null:a.STAKES93.get(G)
+   try{const e=a.stakes93();if(e){const h=e.half||half(),row=k=>G.ships.map((s,i)=>r3((e[k][i]||0)/h));o.stake=[row('dead'),row('crip'),row('esc'),row('goal')]}}catch{}
+   if(!fork){if(had)a.STAKES93.set(G,had);else a.STAKES93.delete(G)}   // play must price ships exactly as it would without the recorder
+   try{o.verdict=fork?a.judge93(0):a.verdictOn93(a.cloneG(G))}catch{}
+   return o}
   const terrainOf=()=>(a.G.terrain||[]).map(p=>({kind:p.kind,size:p.size??null,x:r1(p.x),z:r1(p.z),r:r1(p.r),a:r1(p.a),b:r1(p.b),rot:r1(p.rot)}))
   // learned/DESIGN.md: features come from each ship as recorded (its own weapons and stats), not from today's class
   // table; the current VP; and every plain field of the game state and of each ship as a raw dump, so scenario state
@@ -241,7 +262,7 @@ if(!isMainThread){
    let size=null,full=true;const guesses=new Map()
    globalThis.bfgSearch={...base,get C(){const mine=a.G.actor===side;clockTo(mine);full=!learn||learn.r()<FULL;size=full?sizes[mine?0:1]:quick;guesses.clear();return size[0]},get K(){return size[1]}}
    globalThis.bfgLeaf=(g,team)=>{const J=net[team];if(!J)return null
-    const over=g.phase==='over',fleet=new Map(first.fleet),snap=snapshot(1-team,fleet);let q
+    const over=g.phase==='over',fleet=new Map(first.fleet),snap=over?{vp:[a.vp(0),a.vp(1)]}:snapshot(1-team,fleet,true);let q
     if(over){const lead=snap.vp[team]-snap.vp[1-team],pts=g.ships.reduce((n,s)=>n+(s.fixed?0:s.pts||0),0)||1,j=a.judge93(team)??Math.sign(lead);q=[j>0?1:0,j?0:1,j<0?1:0,lead/pts]}
     else q=guess(J.net,position(snap,first.snap,{...rec(),fleet:Object.fromEntries(fleet)},J.as))
     const v=value(q);guesses.set(v,q);leafStats.leaves++;return v}
@@ -253,13 +274,13 @@ if(!isMainThread){
      ;(at.search??=[]).push([a.G.ships.indexOf(lead),full?1:0,list.indexOf(chosen),other?1:0,list.map(c=>[r1(c.p.x),r1(c.p.z),r1(c.p.yaw),c.lock?1:0,c.vals?.length?+mean(c.vals).toFixed(4):null,c.vals?.length||0])])}
     return chosen}
    return team=>{first.snap??=snapshot(team,first.fleet);for(const [i,s] of a.G.ships.entries())if(!first.fleet.has(i))first.fleet.set(i,staticRec(s))}}
-  const snapshot=(team,statics=fleetSeen)=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
+  const snapshot=(team,statics=fleetSeen,fork=false)=>{for(const s of a.G.ships){const i=a.G.ships.indexOf(s);if(!statics.has(i))statics.set(i,staticRec(s))}
    return {turn:a.G.turn,max:a.maxTurns(),after:team,terrain:terrainOf(),vp:[a.vp(0),a.vp(1)],g:prim(a.G),raw:a.G.ships.map(prim),ships:a.G.ships.map(shipRec),blasts:a.G.blasts.map(b=>[r1(b.x),r1(b.z)]),
     mines:(a.G.mines||[]).map(m=>({team:m.team,x:r1(m.x),z:r1(m.z),kind:m.kind??null,fid:sid(m.from),flags:flagsOf(m)})),
     salvos:(a.G.salvos||[]).map(v=>({team:v.team,kind:v.kind,str:v.str,x:r1(v.x),z:r1(v.z),yaw:r1(v.yaw),fid:sid(v.from),fids:(v.parts||[]).map(q=>sid(q?.carrier18||q?.from)).filter(i=>i!=null),flags:flagsOf(v)})),
     waves:(a.G.waves||[]).map(w=>{const sq=Array.isArray(w.sq)?w.sq.map(q=>q.kind??q):[],src=i=>w.parts?.[i]?.carrier18||w.from
      return {team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?sq.join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null,
-      fids:sq.map((k,i)=>sid(src(i))),saves:sq.map((k,i)=>a.craftSaves(k,src(i),w.parts?.[i]).save),used:(w.saved||[]).filter(Boolean).length,flags:flagsOf(w)}})}}
+      fids:sq.map((k,i)=>sid(src(i))),saves:sq.map((k,i)=>a.craftSaves(k,src(i),w.parts?.[i]).save),used:(w.saved||[]).filter(Boolean).length,flags:flagsOf(w)}}),...goalsOf(fork)}}
   /* What was done and rolled between two positions, in order: a letter for the action, the ship's number, details, a colon,
      then every die rolled for it (a, b, c are the faces of a D3). Lengths in cm, headings in degrees. */
   const taping=()=>{let text='';const id=o=>sid(o)??'?',cm=v=>Math.round(v*100)/10,deg=v=>Math.round(v*180/Math.PI)
