@@ -146,7 +146,7 @@ function hiveTrace(){
 }
 
 if(!isMainThread){
-  const a=await loadGame(['SC', 'craftSaves', 'sharpList', 'sharpFac', 'rulesKeys', 'CLASSES', 'POINTS', 'ATK', 'SCENS', 'LISTS', 'chanceList235', 'chanceFill236', 'defaultBuild', 'buildWhy', 'buildPts', 'fixAdm', 'isEsc', 'newGame', 'scenarioPhase', 'G', 'SHARP', 'SHARP_F', 'LIMIT_', 'maxTurns', 'vp', 'judge93', 'ldNow', 'stakes93', 'STAKES93', 'verdictOn93', 'progressValue', 'cloneG', 'exitTravel', 'vipTravel'],{simulation:true})
+  const a=await loadGame(['SC', 'drawFacts', 'craftSaves', 'sharpList', 'sharpFac', 'rulesKeys', 'CLASSES', 'POINTS', 'ATK', 'SCENS', 'LISTS', 'chanceList235', 'chanceFill236', 'defaultBuild', 'buildWhy', 'buildPts', 'fixAdm', 'isEsc', 'newGame', 'scenarioPhase', 'G', 'SHARP', 'SHARP_F', 'LIMIT_', 'maxTurns', 'vp', 'judge93', 'ldNow', 'stakes93', 'STAKES93', 'verdictOn93', 'progressValue', 'cloneG', 'exitTravel', 'vipTravel'],{simulation:true})
   // SEARCH=C,K[,top[,z[,obj]]]: (obj = weight on the scenario's verdict in the leaf, default 1, 0 = VP only)
   // the 'search' mind plays C candidate moves per squadron forward K times each (game.js searchPick)
   // SEARCHLOG=1 logs each search pick (to the file DBG names, else stderr)
@@ -235,6 +235,7 @@ if(!isMainThread){
    const had=fork?null:a.STAKES93.get(G)
    try{const e=a.stakes93();if(e){const h=e.half||half(),row=k=>G.ships.map((s,i)=>r3((e[k][i]||0)/h));o.stake=[row('dead'),row('crip'),row('esc'),row('goal')]}}catch{}
    if(!fork){if(had)a.STAKES93.set(G,had);else a.STAKES93.delete(G)}   // play must price ships exactly as it would without the recorder
+   try{o.draw=a.drawFacts()}catch{}
    try{o.verdict=fork?a.judge93(0):a.verdictOn93(a.cloneG(G))}catch{}
    return o}
   const terrainOf=()=>(a.G.terrain||[]).map(p=>({kind:p.kind,size:p.size??null,x:r1(p.x),z:r1(p.z),r:r1(p.r),a:r1(p.a),b:r1(p.b),rot:r1(p.rot)}))

@@ -81,7 +81,7 @@ import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
 import {arcianr,airfields,ashore,fallen,orbitLink,tauHeld} from './arcianr.js'
-import {watch as watchLull,level,onlyFixed,stalled as lullOver} from './stalemate.js'
+import {watch as watchLull,level,onlyFixed,stalled as lullOver,quiet} from './stalemate.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -10645,6 +10645,14 @@ function mayDisengage(s){if(s.towedHulk||s.gasHold&&s.team===DEF()||nebulaStorm(
 }
 const canLeave50=mayDisengage /* archived bench binding */
 function followExit50(s){return !!s.escort&&s.unit.ships.some(m=>m.disengaged)}
+const countsHits=()=>!!(scenarioRules(G).damageOnly||isCentris())
+/* The share of the points limit only means something where the score is in victory points, not hits or markers. */
+const tooClose=(a,b)=>level(a,b,countsHits()||G.relay67?[]:[fleetCap(0),fleetCap(1)])
+/* For the learned evaluation: how near this battle is to being called, and whether the score now would be a draw. */
+function drawFacts(){
+ const score=G.relay67?t=>G.relay67.points[t]:countsHits()?damage1049:vp
+ return [maxTurns()===Infinity?quiet(G):0,tooClose(score(0),score(1))?1:0]
+}
 async function disengageTests(team) {if(maxTurns()===Infinity)watchLull(G,progressValue(0));for(const step of missionPlan().turnEnd??[])TURN_END_STEPS[step](team);await jumpAway(team);if(over())return;if(siege1053())await contacts1053(team);if(isFolly()&&team===ATK()){landing1044();if(G.success1044)return}if(series1044())return;if(recon973()&&team===ATK())scan973();if(isGravityWell())return;if(!!missionPlan().huntWing)return;
   const done = new Set();
   for (const s of G.ships.filter((q) => q.team === team && alive(q))) {
@@ -16183,10 +16191,10 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
    stormReturn921(game).then(()=>{if(G===game){G.returning921=false;finish(false)}});return;
   }
   const dmgPts=damage1049;
-  const clash = scenarioRules(G).damageOnly||isCentris(), mine = G.relay67?G.relay67.points[0]:FORK?.flat?0:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:FORK?.flat?0:clash ? dmgPts(1) : vp(1);
+  const clash = countsHits(), mine = G.relay67?G.relay67.points[0]:FORK?.flat?0:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:FORK?.flat?0:clash ? dmgPts(1) : vp(1);
   if(!FORK)G.prompt?.res(false); G.riftPick = null;
   G.aaDone=null;G.phase = "over"; G.result = surrender ? "SURRENDER" : G.auto ? (mine > theirs ? `${winName(0)} WINS` : mine < theirs ? `${winName(1)} WINS` : "STALEMATE") : mine > theirs ? "VICTORY" : mine < theirs ? "DEFEAT" : "STALEMATE";
-  const close=!!G.callOff&&level(mine,theirs);if(close)G.result="STALEMATE"
+  const close=!!G.callOff&&tooClose(mine,theirs);if(close)G.result="STALEMATE"
   if(isAnnual()&&!isRace()){
     if(!surrender&&siege1062())assaultResult(mine,theirs)
     else if(!surrender&&reverse1062()){const w=G.ap>0?DEF():ATK();G.result=G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY';G.resultSub=G.ap>0?'Landing confirmed':'No troops landed'}

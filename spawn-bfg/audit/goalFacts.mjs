@@ -1,4 +1,4 @@
-/* What the network is told about the mission and each ship's state (learned/features.mjs, version 15). */
+/* What the network is told about the mission and each ship's state (learned/features.mjs, version 16). */
 import assert from 'node:assert/strict'
 import {loadGame} from './loadgame.mjs'
 import * as F from '../learned/features.mjs'
@@ -18,7 +18,7 @@ for(const [name,edit,more] of [
  ['one fire',s=>{s[0].cn={fire:1}}],['bridge smashed',(s,r)=>{r[0].bridge=1}],['Leadership',s=>{s[0].ldn=6}],['Mark of Khorne',s=>{s[0].ups=['khorne']}],
  ['Nightmare Field',s=>{s[0].ups=['nightField']}],['an unlisted upgrade',s=>{s[0].ups=['made-up']}],['Tyranid instinct',(s,r)=>{r[0].instinct='board'}],
  ['order',s=>{s[0].order='lock'}],['commander',s=>{s[0].cmd=1}],['way out',s=>{s[0].way=[.4,.02,0]}],
- ['rerolls',()=>{},{rr:[2,0]}],['verdict',()=>{},{verdict:1}],['progress',()=>{},{prog:.5}],['stake',()=>{},{stake:[[.1,0,0],[0,0,0],[0,0,0],[0,0,0]]}],['turn limit',()=>{},{max:8}],
+ ['rerolls',()=>{},{rr:[2,0]}],['verdict',()=>{},{verdict:1}],['progress',()=>{},{prog:.5}],['stake',()=>{},{stake:[[.1,0,0],[0,0,0],[0,0,0],[0,0,0]]}],['turn limit',()=>{},{max:8}],['quiet spell',()=>{},{draw:[.5,0]}],['level score',()=>{},{draw:[0,1]}],
  ['markers',()=>{},{marks:{spots:[[1,1]],points:[2,1]}}]])assert.equal(changes(edit,more).same,false,name+' never reaches the network')
 const two=changes(s=>{s[0].cn={fire:2}}).c.ents,one=changes(s=>{s[0].cn={fire:1}}).c.ents;assert.notDeepEqual(one,two,'fires are not counted')
 /* A ship that has left is not shown; one in reserve is, and says so. */

@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 15   // 15: mission score, progress, markers and what each ship is worth to it; damage counts, upgrades and Marks, Leadership, rerolls; ships off the table; missions without a turn limit. 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 16   // 16: how near a quiet battle is to being called, and whether its score now is a draw. 15: mission score, progress, markers and what each ship is worth to it; damage counts, upgrades and Marks, Leadership, rerolls; ships off the table; missions without a turn limit. 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 9, HD = 6, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 128   // most pieces before blast markers are dropped
 
@@ -228,7 +228,8 @@ export function encode(rec, k) {
   const max = Number.isFinite(snap.max) && snap.max > 0 ? snap.max : 0, ours = v => p ? -v : v, saved = snap.rr ? 1 : 0, v = snap.verdict, points2 = snap.marks?.points
   /* The mission: whether these facts were saved, who would win on objectives now, progress towards the goal, marker points, rerolls, and ships gone or held back. */
   const mission = [saved, Number.isFinite(v) ? 1 : 0, ours(v ?? 0) > 0 ? 1 : 0, ours(v ?? 0) < 0 ? 1 : 0, ours(snap.prog ?? 0), points2 ? 1 : 0, (points2?.[p] ?? 0) / 10, (points2?.[1 - p] ?? 0) / 10,
-    (snap.rr?.[p] ?? 0) / 3, (snap.rr?.[1 - p] ?? 0) / 3, side.left[p], side.left[1 - p], side.reserve[p], side.reserve[1 - p], (snap.g?.first ?? 0) === p ? 1 : 0, snap.turn / 10, max ? 0 : 1]
+    (snap.rr?.[p] ?? 0) / 3, (snap.rr?.[1 - p] ?? 0) / 3, side.left[p], side.left[1 - p], side.reserve[p], side.reserve[1 - p], (snap.g?.first ?? 0) === p ? 1 : 0, snap.turn / 10, max ? 0 : 1,
+    snap.draw ? 1 : 0, snap.draw?.[0] ?? 0, snap.draw?.[1] ?? 0]   // the draw rule (stalemate.js): saved, quiet spell 0 to 1, level now
   const glob = [max ? snap.turn / max : 0, max ? (max - snap.turn) / max : 0, vpUs / totalPts, vpThem / totalPts, ptsUs / totalPts, ptsThem / totalPts,
     (snap.g?.atk ?? 1) === p ? 1 : 0, ...hot(MINDS, mindUs), ...hot(MINDS, mindThem), ...mission, ...ruleHot(rec.ruleset)]
   const scen = Math.max(0, SCENARIOS.indexOf(rec.scen))
@@ -236,7 +237,7 @@ export function encode(rec, k) {
   const label = { margin: (final[p] - final[1 - p]) / totalPts, result: m ? (+m[1] === p ? 0 : 2) : 1, judged: snap.judged ?? null }   // judged: self-play, the search's own [win, draw, loss, margin]. 0 win, 1 draw, 2 loss
   return { ents: kept, glob, scen, ctx: context(rec, p), label, overflow: ents.length - kept.length }
 }
-export const GLOB_N = 7 + (MINDS.length + 1) * 2 + 17 + RULES_N
+export const GLOB_N = 7 + (MINDS.length + 1) * 2 + 20 + RULES_N
 
 // pair relations for the attention bias, from the GEO columns only. pairs.py computes the same in the trainer
 // (storing them would cost 64 x 64 rows per position); test_parity checks the two agree
