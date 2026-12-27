@@ -169,3 +169,5 @@ How, when the time comes:
 - Task 8 local 100k: prediction gate passed; full network saved in audit/eval26/net.json. Running the head-to-head test and the separate withheld prediction check. Timing only at pair 20. No result until both match sets finish. Pooled checkpoints separate. [Progress](PROGRESS.md).
 
 27 Dec · 7 · Updated recorder run f06bef03 started, /workspace/sharp27-0913. Previous /workspace/sharp25-1127 (7c8e14e7) complete, 198,920/200,000 counted, retained. First update and checkpoints pending. Task 8: pooled comparison remains on frozen v14; include limited-turn sensitivity analysis. [Progress](PROGRESS.md).
+
+27 Dec 11:45 UTC · Task 8 · Both frozen v14 comparisons complete. Original weaker on both; pooled 402.5/800 main and 156/300 convoy/pursuit, inconclusive even after precautionary exclusions. Match gate not passed; self-play blocked. V15 backfill, standard-only retraining and new match remain separate. [Progress](PROGRESS.md). Task 7 recorder first update verified, training continues separately.

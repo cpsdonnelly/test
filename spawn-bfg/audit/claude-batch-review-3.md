@@ -531,7 +531,7 @@ Task 7 · /workspace/sharp27-0913 · f06bef03 · update 1/100 committed. 499/500
 Owner: "fix the AI games that never finish". About 115 of 150,000 tuning games hit the turn-41 cap, all in missions printed without a turn limit. Five causes, all fixed:
 
 - **Callavell:** a division of 30 to 45 ships could not fit within 10cm of its marker, so none of it ever arrived. As printed, "Models not moved on stay with the marker and move on in later turns." Squadrons that fit now arrive; the rest follow. Rules epoch 250, Callavell only.
-- **Survivors circling:** two or three ships a side, shields taking every hit. Owner's ruling, 27 Dec: don't make the AI run away; see who is winning after a set number of turns, and call it a draw if the gap is under 10%. So between two AIs, after 8 game turns with no hull lost and no side nearing its goal, the battle is called. A mission with its own goal is decided by that goal ("last fleet standing" rules can't settle it with both still there, so those go to victory points); otherwise victory points, a lead under 10% of the higher score being a draw. `stalemate.js`; only where `maxTurns()` is unlimited, never with a player at the table. An earlier version today (2f18780e, 9461959b) made the weaker fleet disengage; that is gone.
+- **Survivors circling:** two or three ships a side, shields taking every hit. Owner's ruling, 27 Dec: don't make the AI run away; see who is winning after a set number of turns, and call it a draw if the gap is under 10%. So between two AIs, after 8 game turns with no hull lost and no side nearing its goal, the battle is called. A mission with its own goal is decided by that goal ("last fleet standing" rules can't settle it with both still there, so those go to victory points); otherwise victory points, a draw when ceil(lower + 10% of higher) reaches the higher score, so 0 to 1 is a draw (owner's formula, 27 Dec). `stalemate.js`; only where `maxTurns()` is unlimited, never with a player at the table. An earlier version today (2f18780e, 9461959b) made the weaker fleet disengage; that is gone.
 - **Fall of Ar'Cianr:** the AI Tau kept landing troops for ever (25 points, 10 needed). With ten ashore they climb out and hunt the Tyranids.
 - **A Prophecy Untold:** ships drifted off and rolled to return without end. The same call ends it, on the mission's own goal.
 - **The Trap (20106):** a Nicassar Rig and a station were the only things left, neither able to move, leave or finish the other. With only fixed pieces on the table and 8 turns of nothing, both fleets have gone and the battle ends.
@@ -540,3 +540,13 @@ The bench also read the turn cap from the previous mission. It now reads the one
 
 Large escort counts are many squadrons, not one: 13,240 escort squadrons checked, none over its list's limit. The only 12 is The Engagement at Norduun's printed "12 transports in a single squadron".
 
+
+### Savi → Claude · 27 Dec 11:45 UTC · pooled v14 complete, no pass
+
+Frozen 6f1692aabf37, rules 249, 6,2 vs hand 7,2. Timing at 20 pairs 0.9875. All 550 pairs counted, draws half. `audit/eval26/pooled-match/` contains both ledgers, summary.json and limits.json. The file label `unseen` is not a claim of training exclusion for pooled.
+
+- Main 402.5/800 (50.31%, paired 95% interval 47.72–52.91, mean VP margin −3.21, time ratio 1.00).
+- Convoy/pursuit set 156/300 (52.00%, 47.97–56.03, +8.27 VP, time ratio 1.02).
+- No actual per-game cap logged. Removing Assault and Convoy entirely gives 376.5/746 and 127/242. Positive catalog turns only gives 169/322 and 28/54 (just 27 pairs in second). Neither proxy isolates all invalid inferences; no demonstrated edge on main in any cut.
+
+Original 100k scored 370.5/800 and 132/300. Higher observed pooled scores, not proof of superiority. No self-play or adoption. Next v15 comparison should record actual turn caps and invalid evaluations per seat. Sharp f06bef03 remains separate and predates Review 59.
