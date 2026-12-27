@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 6662,
-  "updatedAt": "2026-12-27T02:26:03.895Z",
-  "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state/HUD and mission dispatch; `sharpbench.mjs` plus `learned/` support an offline self-play, training and evaluator-matching loop.",
+  "basedOnSpecVersion": 6677,
+  "updatedAt": "2026-12-27T11:04:49.808Z",
+  "summary": "Battlefleet is a tabletop space-combat game with solo battles, duels, campaigns, replays and custom maps. `game.js` owns battle state, HUD and mission dispatch; `sharpbench.mjs` and `learned/` record self-play, encode/train evaluators and run offline matches.",
   "scriptPaths": [],
   "places": [
     "space 1 - tabletop battle and distant low-orbit strip; no scene data file. `game.js` creates fleets, terrain, markers and effects; `sun.yml` starts the `sun` light thing"
@@ -23,43 +23,43 @@
     "`academy586.js`, `academyCoach.js`, `academyProgress23.js`, `scenarioHooks.js`, `missionMuster.js` - lesson fleets/placement, guided checks, saved drill completion, callbacks and presets",
     "`online.js` - title routes to Skirmish, multiplayer, Shipyard, Learn and Record; owns fleet/map editors and honours; imports `warpBreak.js` for duel arrivals",
     "`board.js` - local board mesh/shader and `marks`/`tmarks` GPU buffers; `game.js` uploads tactical rows while shader projects planets",
-    "`lib/sound` - ordered world tool imported by `game.js`; plays music, battle/event effects and recorded replay cues",
-    "`signal.js` - local `route` and persistent helpers and borrowed hull aliases; imported by `game.js`, `online.js`, `chronicle.js`, `shipGallery.js`",
-    "`learned/selfplay.mjs` - offline generation runner: launches `sharpbench.mjs` self-play, exports saved positions, trains/matches candidate nets and advances generations"
+    "`lib/sound` - ordered world tool; `world.yml` starts audio before `game.js`, replay cues use battle sound map",
+    "`sharpbench.mjs` - offline workers load `game.js`, self-play records positions, tapes, ship status and mission goal facts; optional `bfgPick` connects search to game AI",
+    "`learned/features.mjs`, `export.mjs`, `train.mjs`, `data.mjs`, `leaf.mjs` - encode recordings, export sparse datasets, train/evaluate nets and select match pilots"
   ],
   "shared": [
-    "`rules.js` - shared fleet, ship, weapon and combat rules; `lowOrbitFire` is the 4+ low-orbit lance threshold consumed by `game.js`",
-    "`lib/mesh` and hull profile modules - shared model builders/fittings used by battle rendering, ship gallery and fleet editors",
-    "`fleetLimits.js` / `printedRosters.js` - scenario force caps, additions, bans and printed-roster constraints, including mission-specific turn-start setup",
-    "`holdLine.js` - Hold the Line constants, printed arrivals, entry zones, eligible hull grouping and lost-value calculations; imported by `game.js`",
-    "`warpSpace.js` - `warpSpace` thresholds, `warpShots`, `warpStrip`, `inStrip`, `collapses`, `tideScore`; imported by `game.js`",
-    "`counterStrike.js`, `hulkLoot.js`, `hulkTow.js`, `booty.js`, `norduun.js`, `mawBlockade.js`, `abhorrence.js` - mission constants, scoring, zones and reports consumed by `game.js`, `draftPlay.js` or `sheetGoals.js`",
-    "`mobeel.js` - Mobeel setup/scoring; `rockLairs.js` - hidden-group and heap rules; `minefields.js` - `REACH`, `outerGap`, `innerGap`, `bearings`, `spots` placement geometry; battle helpers imported by `game.js`/`sheetGoals.js`",
-    "`scenarioHooks.js`, `sheetSetup.js`, `sheetGoals.js`, `turnRules.js` - shared scenario flags, sheet setup policies, entry timing and result/report helpers"
+    "`rules.js` `goodsShips`, fleet/mission helpers and profile modules are imported by `game.js`; `POINTS` derives costs, `SIZES` controls battle/gallery/replay scales",
+    "`scenarioHooks.js`, `sheetSetup.js`, `sheetGoals.js`, `turnRules.js` - shared scenario flags, sheet setup policies, entry timing and result/report helpers",
+    "`minefields.js` exports `REACH`, `outerGap`, `innerGap`, `bearings`, `spots`; imported by `game.js` for legal field-placement geometry",
+    "`shatteredGate.js` exports pure gate constants and scoring/zones/rim calculations; `rockLairs.js` exports hidden-group/heap calculations consumed by battle dispatch",
+    "`fireBands.js` packs direct-fire/Nova board range rows for `board.js`; `view.js` supplies local camera/table view; `cinematic.js` gates battle updates",
+    "`stalemate.js` exports `strength`, `watch`, `stalled`, `onlyFixed`, `breaksOff`; `game.js` uses turn progress and fleet status to settle no-limit AI battles",
+    "`learned/upgrades.mjs` exports ordered `UPGRADES` and `UPGRADE_SLOTS`; `learned/features.mjs` maps each recorded ship's upgrades into fixed network feature slots",
+    "`learned/features.mjs` defines v15 entity/global feature layouts; `learned/data.mjs` reads sparse `.f16` values with `.u16` columns and `.f64` row starts"
   ],
   "ownership": [
-    "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; creates fleets, terrain and effects; maintains `CLASSES`, `REC`, `G.range`, `G.beacons`, `G.ringHub`",
-    "`game.js` - reserve deployment owns `G.dep`/phase selection during `land23`; Hold the Line owns `G.holdLeft`, arrivals, defender setup and command state",
+    "`game.js` - local `G` battle/fleet/class/scenario/ordnance/phase/AI/result/campaign state; creates fleets, terrain and effects; maintains `CLASSES`, `REC`, `G.range`, `G.beacons`, `G.ringHub`, `G.lull`",
+    "`game.js` - reserve deployment owns `G.dep`/phase selection during `land23`; Hold the Line owns `G.holdLeft`, arrivals, defender setup and command state; Callavell partial beacons retain divisions not yet placed",
     "`game.js` - mission state includes Counter-Strike, Hulk Tow, Norduun, Port Maw, Capture the Hulk, Abhorrence, Shattered Gate `G.webGate`, Asteroids `G.fields`/Haven survivor and Spire state",
     "`game.js` - Mobeel creates forts, walls and minefields; field things store `mines`, `mineKind`, `phage`; Fortress charge aiming stores `F.mdsYaw`; also owns D20 reserve and hidden-group state",
-    "`rockLairs.js` - pure scenario data and calculations: `whoGoes`, `patrol`, `asleep`, `scan`, `reached`, `springs`, `nearestLair`, `rollForce`, `heapFate`; no battle state",
+    "`rockLairs.js` - pure scenario data/calculations (`whoGoes`, `patrol`, `asleep`, `scan`, `reached`, `springs`, `nearestLair`, `rollForce`, `heapFate`); `shatteredGate.js` owns `webGate` constants and pure gate calculations",
     "`sheetGoals.js` - mission stop/result/report dispatch; `goals` maps mission IDs to score and report policies, including Abhorrence, salvage, field search, Haven and Mobeel",
-    "`shatteredGate.js` - owns `webGate` constants and pure `gateOf`, `holdsGate`, `gateScore`, `gateReport`, `gateZone`, `mayWait`, `rimSpots` calculations",
-    "`board.js` - bool board mesh/shader consumes `marks`/`tmarks` and local `globes`; `game.js` owns tactical buffers, `fireBands.js` packs range rows"
+    "`board.js` - bool board mesh/shader consumes `marks`/`tmarks` and local `globes`; `game.js` owns tactical buffers and `fireBands.js` packs range rows",
+    "`stalemate.js` - writes `g.lull`, the full-turn HP/objective-progress snapshot used to decide when a battle has stalled"
   ],
   "flows": [
     "`world.yml` `[lib/light, lib/sound, ribbons, duelTime, game]` → lighting/audio/records/clock; `honours.js` writes captain awards → `ribbons.js` → `cabinet.js` draws via `medallist.js` labels",
     "`game.js` builds battle state and uploads `board.js` buffers; local `view` → `view.js`, pointer → table controls, `cinematic.cinematic` gates updates",
     "Fleet records → `musterRules.js`, `tauEmpire.js`, `missions.js`, `promotion111.js` → `game.js`; `fleetLimits.js`/`printedRosters.js` enforce force caps and mission rosters",
     "Mission sheet `fan.setup`/`missionPlan()` → `game.js`: `zones`, `firstPlacement`, `placementStep`, `placementHint`, `initiative`, and `turnEnd` keys dispatch deployment, opening and turn-end behaviors",
-    "`sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `printedRosters.js` → `game.js`; IDs 70102/30101 dispatch hidden-group turns via `rockLairs.js`; `sheetGoals.js` settles heap/patrol endings; `publicSheets.js` publishes mission rules.",
+    "`sheetSetup.js`, `scenarioHooks.js`, `fleetLimits.js`, `printedRosters.js` → `game.js`; IDs 70102/30101 dispatch hidden-group turns via `rockLairs.js`; `sheetGoals.js` settles heap/patrol endings; `publicSheets.js` publishes mission rules",
     "`game.js` imports hull/profile modules → `CLASSES`; `rules.js` `goodsShips` adds trade hulls; `POINTS` derives costs and `SIZES` controls battle/gallery/replay scales",
     "`scenarioHooks.js`/`fan678.js` plans → `game.js`; `objectiveAI.js` scores movement, `goalProgress.js` prices goals, `sheetGoals.js` settles outcomes; `nebula.js` supplies subplot/verdict calculations",
-    "`sharpbench.mjs` selfplay sets optional `globalThis.bfgPick`; `game.js` offers search candidates and uses the returned pick (null/absent keeps its default), while the runner records saved positions and search judgements",
-    "`learned/selfplay.mjs` → `sharpbench.mjs` games/snaps → `learned/export.mjs` feature arrays → `learned/train.mjs` candidate net → `sharpbench.mjs` matches; `learned/leaf.mjs` chooses promotion and next-generation pilots/missions",
-    "`game.js` direct-fire arcs and `fireBands.js` → `board.js` `marks` rows 194–205 → shader draws range rims and separate Nova band",
-    "`game.js` blast-marker data → `board.js` `marks` rows 206+ → movement preview clips paths and shows reduced/blocked travel",
-    "`minefields.js` `outerGap`/`innerGap`/`spots` → `game.js` human field placement; AI/unsupported contexts fall back; Fortress `mdsAim` selects `mdsYaw`; Mobeel setup → `game.js`/`sheetGoals.js`"
+    "`sharpbench.mjs` selfplay sets optional `globalThis.bfgPick`; `game.js` offers search candidates and uses its returned pick (null/absent keeps default), while the runner saves positions, actions and judgments",
+    "`sharpbench.mjs` snapshots → `learned/export.mjs` → `learned/features.mjs` encodes v15 mission/objective/ship status and ordered upgrades → `learned/train.mjs`; `learned/leaf.mjs` guesses values for matches and pilot selection",
+    "`learned/export.mjs` writes sparse entity values/columns/row starts; `learned/data.mjs` reconstructs rows for training; export filters stale and non-standard rule sets",
+    "`game.js` direct-fire arcs and `fireBands.js` → `board.js` `marks` rows 194–205; blast-marker data → rows 206+; shader draws range rims, Nova bands and clipped movement previews",
+    "`game.js` calls `stalemate.watch(G, progressValue(0))` → `G.lull`; `stalemate.breaksOff` makes weaker AI fleets leave after quiet turns; `onlyFixed` ends no-limit battles when no mobile/reserve pieces remain"
   ],
   "behaviorFamilies": [
     "`bast499.js`, `strong499.js`, `cit499.js` - Demiurg commerce hulls: open spine, paired holds and cutting prow; shared fittings, distinct geometry",
@@ -69,25 +69,23 @@
     "`navyLegacy.js` `navy244` supplies Imperial/Mechanicus meshes; refits retain twin black-bore cannons and exposed three-ring broadside lances; `forge`/kind fit sterns, Relentless has swept fins",
     "`dictator.js`/`mdictator.js`, `devastation.js`, `styx.js`, `overlord.js`, `gothic.js`/`tyrant.js` reuse hull families; Tau variants share `tauYard2530.js`; Shroud refits use smooth vanes and gold tiers",
     "`ruin249.js` builds older Chaos profiles; bool/local GLBs cover classes/refits (`arm396.js` → `cdn/value.50da46381ae485d6933aa4d958782907110702fc4a854d2c583611b336f6ca81.glb`); simplified keels have forward black retrothrusters",
-    "`game.js` Mobeel has forts, walls, minefields and D20 reserves; `minefields.js` places fields around planets; Fortress charge markers use selected `mdsYaw`; Asteroids/Haven and rock-lair missions vary hidden groups and hazards"
+    "`game.js` Mobeel has forts, walls, minefields and D20 reserves; `minefields.js` places fields around planets; Fortress charge markers use selected `mdsYaw`; Callavell stack beacons split arrivals; Asteroids/Haven and rock-lair missions vary hazards"
   ],
   "probableOrphans": [
     "`admiral.js` - dice-distribution scoring and nova-template helpers; no runtime import/tool/data/spawn use found; `admiral-B.json` is an offline experiment snapshot",
     "`audit/nebula.mjs`, `audit/landing23.mjs`, `audit/holdLine.mjs`, `audit/warpSpace.mjs`, `audit/packing.mjs`, `audit/registerDraft.mjs`, `audit/arcianr.mjs`, `audit/fularis.mjs`, `audit/mobeel.mjs` - standalone tests/development scripts",
     "`audit/goal-ai.md`, `audit/edgeEntries23.md`, `audit/Tuned400-search20-results.txt`, `audit/fullSearch23.md`, `audit/searchOutOf20.md` - development notes and offline movement-search results",
-    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs`, `audit/abhorrence.mjs`, `audit/cometRoom.mjs` - standalone audit scripts, not runtime tools",
+    "`audit/duel1312.mjs`, `audit/hardFrames.mjs`, `audit/turnSlices.mjs`, `audit/counterStrike.mjs`, `audit/hulkLoot.mjs`, `audit/hulkTow.mjs`, `audit/mawBlockade.mjs`, `audit/norduun.mjs`, `audit/abhorrence.mjs`, `audit/cometRoom.mjs` - standalone test programs, not runtime imports",
     "`audit/run24/` and `audit/run25/` compressed `.b64` ledgers/game saves and ledger checks are archived training records; `PROGRESS.md` tracks runs",
-    "`audit/missionSteps.mjs`, `audit/oneWorld.mjs`, `audit/shatteredGate.mjs`, `audit/turnSteps.mjs`, `audit/minefields.mjs` and other `audit/*.mjs` are audit/test scripts, not runtime tools",
-    "`audit/golden.txt`, `audit/golden-runtime.json`, `audit/arch-baseline.json`, `audit/arch-ratchet.mjs` and audit review documents are fixtures/checks or development records",
-    "`audit/eval26/` JSONs are offline learned-evaluator outputs; `learned/holdout26.mjs` scores holdout, `leaf.mjs` supplies `sharpbench.mjs` matching and self-play policy; `tools/net-match.sh` resumes pair runs, `train.mjs` trains/restores checkpoints"
+    "`audit/missionSteps.mjs`, `audit/oneWorld.mjs`, `audit/shatteredGate.mjs`, `audit/turnSteps.mjs`, `audit/minefields.mjs`, `audit/stalemate.mjs`, `audit/goalFacts.mjs` and other `audit/*.mjs` are test/audit scripts, not runtime tools; `audit/golden.txt` and review docs are fixtures/records"
   ],
   "migrationNotes": [
     "Solo battle is `game.js`; duel is `online.js`. Chart saves use `sector:<chartId>:<listId>` and validate chart/list/war IDs, node indices and registers; `scenarioPrefs` persists; `menuSteps.js` keeps Back choices",
     "Keep tool order `[lib/light, lib/sound, ribbons, duelTime, game]`; `duelTime.js` is room server-time source before `game.js`; duel clocks wait for nonzero `duelTime.second`",
     "`game.js`/`board.js` share `marks`/`tmarks`; retain fireBands rows 194–205, deployment zones in tmarks, blast-preview rows 206+ and capacity for 129 marker rows",
-    "Mission IDs couple `sheetSetup.js`, `fleetLimits.js`, `printedRosters.js`, `publicSheets.js`, `game.js` and `sheetGoals.js`; 70102/30101 use `rockLairs.js` for rules and distinct hooks",
-    "`rules.js` owns `lowOrbitFire=4`; `game.js` shares the 4+ lance threshold. Optional `globalThis.bfgPick(team,lead,list,default)` is supplied by `sharpbench.mjs` self-play; null/absent preserves game.js's default search pick",
-    "`minefields.js` uses 10cm units (`REACH=1.5` is 15cm); human standard-planet placement offers legal spots, while AI, support/strike assets and scenario mines use `layMinefield` fallback"
+    "Mission IDs couple `sheetSetup.js`, `fleetLimits.js`, `printedRosters.js`, `publicSheets.js`, `game.js` and `sheetGoals.js`; 70102/30101 use `rockLairs.js`; Callavell partial beacon arrivals preserve unplaced units across turns",
+    "`stalemate.js` counts full turns: `watch` resets `G.lull` on lost HP or ≥0.05 objective progress; quiet starts at 8 turns, and dual-AI fallback at 14; game uses this only with `maxTurns()===Infinity`",
+    "`learned/features.mjs` v15 layout and ordered `learned/upgrades.mjs` slots are training compatibility: append upgrade IDs, never reorder; sparse entity values require matching `.u16` columns and `.f64` row starts"
   ],
-  "basedOnManifest": "5d182fe0cdd7327ddcc68275cb4188bf8ae0542df7cfd38fae4021ef07cc6705"
+  "basedOnManifest": "0f80e4f64cc1ba480c992666a67daeb12c07c36c6351d8a51a4879dc8b525637"
 }

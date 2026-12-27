@@ -81,7 +81,7 @@ import {convoyStrays,norduun,norduunZones,trackPenalty} from './norduun.js'
 import {inMawStrip,maw,mawStrip,mineCruisers} from './mawBlockade.js'
 import {exterminatus,fularis,patrolEdge,patrolIssue,patrolNeed,patrolPick} from './fularis.js'
 import {arcianr,airfields,ashore,fallen,orbitLink,tauHeld} from './arcianr.js'
-import {watch as watchLull,breaksOff,onlyFixed,stalled as gaveUp} from './stalemate.js'
+import {watch as watchLull,level,onlyFixed,stalled as lullOver} from './stalemate.js'
 import {barredPast,defaultEscorts,escortClasses,escortSquadrons,executionHour,heldInOrbit,orbitals as belatisOrbitals,siloHidden,siloWaves,sparedPull} from './executionHour.js'
 import {burnCount,burnsFree,jumpGroups,jumped,wayStation,wings} from './wayStation.js'
 import {sorcery,hordeHits,wrathGuns,bloodBond,bondKept} from './ahriman.js'
@@ -3360,7 +3360,7 @@ async function start874(){G.phase='enemy';G.first=ATK();G.actor=G.first;G.limit1
  say('A Prophecy Untold','Escape east · the field drifts 20cm every round');await sleep(1);await turnStart();if(G.first)enemyTurn();else startTurn()}
 function drift874(){if(G.round874===G.turn)return;G.round874=G.turn
  for(const t of [...G.terrain]){t.x-=2;if(t.x<-9)dropPiece385(t);else for(const q of t.things||[])if(q.at)q.at.x-=2}
- for(const s of G.ships){if(s.back874&&!s.dead){if(isAI(s.team)&&gaveUp(G)){s.back874=false;continue} /* it "may try to return" */ if(d6()>=4){const x=-9+s.base;if(!G.ships.some(q=>alive(q)&&Math.hypot(q.x-x,q.z-s.z)<q.base+s.base)){s.x=x;s.off=false;s.back874=false;float(s,'RETURN','#86e7ee')}}continue}if(!alive(s))continue;s.x-=2;if(s.x<-9){s.off=true;s.back874=true;orphanPatrol(s,true)}}
+ for(const s of G.ships){if(s.back874&&!s.dead){if(d6()>=4){const x=-9+s.base;if(!G.ships.some(q=>alive(q)&&Math.hypot(q.x-x,q.z-s.z)<q.base+s.base)){s.x=x;s.off=false;s.back874=false;float(s,'RETURN','#86e7ee')}}continue}if(!alive(s))continue;s.x-=2;if(s.x<-9){s.off=true;s.back874=true;orphanPatrol(s,true)}}
  for(const q of [...G.waves,...G.salvos,...G.mines||[]]){q.x-=2;if(q.x>=-9)continue;if(q.sq)dropWave(q,'DRIFT');else if(G.salvos.includes(q))dropSalvo(q,'DRIFT');else removeMine(q)}
  const n=d3()+d3()-2;for(let j=0;j<n;j++)addPiece(makePiece('rocks'),8,(j-1.5)*2.5,true)}
 const isDarkness=()=>missionPlan().fleet==='darkness'
@@ -10645,14 +10645,14 @@ function mayDisengage(s){if(s.towedHulk||s.gasHold&&s.team===DEF()||nebulaStorm(
 }
 const canLeave50=mayDisengage /* archived bench binding */
 function followExit50(s){return !!s.escort&&s.unit.ships.some(m=>m.disengaged)}
-async function disengageTests(team) {const stall=maxTurns()===Infinity&&(watchLull(G,progressValue(0)),isAI(team))&&breaksOff(G,team,{atk:ATK(),otherAI:isAI(1-team)});for(const step of missionPlan().turnEnd??[])TURN_END_STEPS[step](team);await jumpAway(team);if(over())return;if(siege1053())await contacts1053(team);if(isFolly()&&team===ATK()){landing1044();if(G.success1044)return}if(series1044())return;if(recon973()&&team===ATK())scan973();if(isGravityWell())return;if(!!missionPlan().huntWing)return;
+async function disengageTests(team) {if(maxTurns()===Infinity)watchLull(G,progressValue(0));for(const step of missionPlan().turnEnd??[])TURN_END_STEPS[step](team);await jumpAway(team);if(over())return;if(siege1053())await contacts1053(team);if(isFolly()&&team===ATK()){landing1044();if(G.success1044)return}if(series1044())return;if(recon973()&&team===ATK())scan973();if(isGravityWell())return;if(!!missionPlan().huntWing)return;
   const done = new Set();
   for (const s of G.ships.filter((q) => q.team === team && alive(q))) {
     if (done.has(s) || !alive(s)||!mayDisengage(s)) continue;
-    if((missionPlan().preferEscape&&team===ATK()||s.flag873||s.breaksFree)&&isAI(team)&&!stall&&!s.disengage&&!followExit50(s)&&disengageLd(s).ld>1)continue;
+    if((missionPlan().preferEscape&&team===ATK()||s.flag873||s.breaksFree)&&isAI(team)&&!s.disengage&&!followExit50(s)&&disengageLd(s).ld>1)continue;
     const must1350=forced1350(s)
     if(raider1349(s)&&s.tried1350===G.turn)continue
-    const forced = must1350||sacred1055(s)||s.cls==='fra509'&&crippled(s)||flee499(s)||followExit50(s)||disengageLd(s).ld <= 1, want = s.disengage || stall || (s.cometData&&isAI(team)) || (patrol1062()&&team===ATK()&&isAI(team)&&!G.ships.some(t=>t.team!==team&&alive(t)&&!t.fixed&&!t.unit.known1062)) || (isAI(team)&&s.scan973?.length&&s.scan973.length*2>=G.ships.filter(t=>t.team===DEF()).length) || (s.prize959&&isAI(team)) || (s.med724&&isAI(team)) || forced || pelLeave83(s) || (isAI(team) && !(scenarioRules(G).besiege?.(team,ATK())) && mindOf(team)==='sharp' ? sharpFlee(s) : isAI(team) && !(scenarioRules(G).besiege?.(team,ATK())) && !s.escort && s.hp <= 2 && crippled(s) && G.ships.some((q) => q.team !== team && alive(q) && distCm(q, s) < 45));
+    const forced = must1350||sacred1055(s)||s.cls==='fra509'&&crippled(s)||flee499(s)||followExit50(s)||disengageLd(s).ld <= 1, want = s.disengage || (s.cometData&&isAI(team)) || (patrol1062()&&team===ATK()&&isAI(team)&&!G.ships.some(t=>t.team!==team&&alive(t)&&!t.fixed&&!t.unit.known1062)) || (isAI(team)&&s.scan973?.length&&s.scan973.length*2>=G.ships.filter(t=>t.team===DEF()).length) || (s.prize959&&isAI(team)) || (s.med724&&isAI(team)) || forced || pelLeave83(s) || (isAI(team) && !(scenarioRules(G).besiege?.(team,ATK())) && mindOf(team)==='sharp' ? sharpFlee(s) : isAI(team) && !(scenarioRules(G).besiege?.(team,ATK())) && !s.escort && s.hp <= 2 && crippled(s) && G.ships.some((q) => q.team !== team && alive(q) && distCm(q, s) < 45));
     if (!want) continue;
     if(raider1349(s))s.tried1350=G.turn;
     const D = disengageLd(s); D.grp.forEach((m) => done.add(m));taped('leave',s);
@@ -15976,6 +15976,7 @@ function over() {
   if(G.pending||G.resolving)return G.phase==="over";
   if (G.phase === "over") return true;
   if (/intro|deploy|build|terrain|scenario|setup/.test(G.phase)) return false;
+  if(maxTurns()===Infinity&&isAI(0)&&isAI(1)&&lullOver(G)){G.callOff=true;finish();return true}
   if(scenarioRules(G).stationHub&&G.ringHub?.dead){finish();return true}
   if(isAnnual()&&!isRace()){
     if(reverse1062()&&G.ap>0||siege1062()&&G.ap>=AP_NEED||[0,1].some(t=>!G.ships.some(s=>s.team===t&&(alive(s)||s.unit.reserve)&&!s.dead))){finish();return true}return false}
@@ -16185,6 +16186,7 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
   const clash = scenarioRules(G).damageOnly||isCentris(), mine = G.relay67?G.relay67.points[0]:FORK?.flat?0:clash ? dmgPts(0) : vp(0), theirs = G.relay67?G.relay67.points[1]:FORK?.flat?0:clash ? dmgPts(1) : vp(1);
   if(!FORK)G.prompt?.res(false); G.riftPick = null;
   G.aaDone=null;G.phase = "over"; G.result = surrender ? "SURRENDER" : G.auto ? (mine > theirs ? `${winName(0)} WINS` : mine < theirs ? `${winName(1)} WINS` : "STALEMATE") : mine > theirs ? "VICTORY" : mine < theirs ? "DEFEAT" : "STALEMATE";
+  const close=!!G.callOff&&level(mine,theirs);if(close)G.result="STALEMATE"
   if(isAnnual()&&!isRace()){
     if(!surrender&&siege1062())assaultResult(mine,theirs)
     else if(!surrender&&reverse1062()){const w=G.ap>0?DEF():ATK();G.result=G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY';G.resultSub=G.ap>0?'Landing confirmed':'No troops landed'}
@@ -16197,13 +16199,15 @@ if(!FORK)for(const p of G.pings1152||[])if(p.tag)p.tag.text='';if(G.gate1146&&!F
     if(!FORK)for(const m of G.contacts1053||[])if(m.tag){destroyFx(m.tag);m.tag=null}
     G.resultSub=(surrender?'Planetary assault':G.resultSub)+(isCorona()?' · Fort +'+fortScore1053().ap+' · Navy renown +'+fortScore1053().renown:'')+' · no awards'+(!isCorona()?saveBelis1069():'');G.busy=false;play(G.result.includes('VICTORY')?'win':'lose',.8);if(globalThis.bfgBench)benchDone(mine,theirs);return}
   if(SC().fan){
-    keepSurvivors();const sheet=SC().fan,atk=ATK(),def=DEF(),diff=mine-theirs
+    keepSurvivors();const sheet=SC().fan,atk=ATK(),def=DEF(),diff=close?0:mine-theirs
     const freight=sheet.cargo&&shipment(sheet,G.ships,atk,G.run698)
     const policy=FINAL_REPORT[missionPlan().finalReport]
     const outcome={mine,theirs,atk,def,surrender,score:mine+' : '+theirs+' VP · no awards'}
-    const w=policy?.winner?policy.winner(outcome):
+    const own=policy?.winner?policy.winner(outcome):
       pack754()?points751(mine,theirs).win:
       sheetResult(sheet,G,atk,diff,freight,{alive,crippled,transfer:end731,prizes:boardingReport,vp:[mine,theirs]})
+    /* A called battle that "last fleet standing" can't settle goes to victory points. */
+    const w=G.callOff&&own===null&&!sheet.goal?.result&&diff?Number(diff<0):own
     if(!surrender&&w!==undefined)G.result=w===null?'STALEMATE':G.auto?winName(w)+' WINS':w?'DEFEAT':'VICTORY'
     if(!surrender&&sheet.goal?.tauDefeat&&w===null&&!globalThis.bfgBench)G.result='TAU DEFEAT'
     G.resultSub=sheetSummary(sheet,G,atk,w,mine,theirs,freight,{crippled,name:winName,

@@ -1,19 +1,21 @@
 # Battlefleet: handoff for the next Claude
 
-Current on 26 December 2026. This file holds the present state only. Update it in place and delete what is no longer true; git history keeps the old versions.
+Current on 27 December 2026. This file holds the present state only. Update it in place and delete what is no longer true; git history keeps the old versions.
 
 ## The game
 - **Battlefleet** on Spawn, `@thepangaean/battlefleet`. The owner is thepangaean on Spawn and cpsdonnelly on GitHub. Savi is the other builder and pushes to the same main branch.
 - Read the game's `AGENTS.md` first, then `SAVI-TASKS.md` (the live task list). Architecture: `audit/architecture-plan.md`. Rulings and open guesses: `audit/savi-guesses.md`.
 
 ## Where things stand
-- **Missions:** 150 finished on main, 28 held, 33 with substitute ships. What each held one needs: `audit/held-missions.md`. Reviews: `audit/claude-batch-review-3.md` (next is Review 56). Rules epoch 248.
+- **Missions:** 150 finished on main, 28 held, 33 with substitute ships. What each held one needs: `audit/held-missions.md`. Reviews: `audit/claude-batch-review-3.md` (next is Review 60). Rules epoch 250.
 - **Live** is still `277c32c1` with 118 missions. The owner has asked for main to go live. Confirm with them, check main is sound, then publish.
-- **Learned evaluation:** train at about 100,000, 250,000 and 500,000 saved games (task 8).
-- **Tuning runs:** Savi, the owner's laptop and Claude each play their own seed. Join them with `tools/pack-saves.mjs` and `tools/combine-runs.mjs`. Claude's 200,000-game run stops when its session closes; it is copied to `run-claude-200k` in battlefleet-backup. Count finished updates from the rows of `ledger.ndjson`, never from STEP lines in the log.
-- **Owner's laptop:** Windows, 8 GB, 4 cores. It runs `training/Tuning.bat` from a ZIP of this repo, three games at once. Its runs so far are on the backup's `tuning-runs` branch.
+- **Learned evaluation:** two networks lost to the hand-written judge or haven't reported yet. The first (100,000 games) scored 46.31% on known missions and 44.00% on held-back ones. The cause is probably that it never saw the mission goal: it lost most on Domination, Gauntlet and Rescue. Main now shows it goals, exact damage, status effects, Leadership, rerolls and ships off the table (features version 15), so old networks don't load on main. Next: finish the replays below, pool all games, export, retrain, and ask Savi to rerun the match. Self-play (`learned/SELFPLAY.md`) is built and waits for a network that wins. Standard turn rules only, by the owner's order.
+- **Tuning runs:** Savi, the owner's laptop and Claude each play their own seed. Join them with `tools/pack-saves.mjs` and `tools/combine-runs.mjs`. Savi's is `f06bef03` (new recorder, epoch 249, checked against its ledger). Claude's 200,000-game run (`ce7b23f1`) has the new recorder from step 74 on. It stops when its session closes; it is copied to `run-claude-200k` in battlefleet-backup. Count finished updates from the rows of `ledger.ndjson`, never from STEP lines in the log.
+- **Old games with missing data:** games saved before 27 December lack mission score, markers, damage counts and upgrades. They can be replayed exactly from the ledger, the run name, the same game version and the same Node version (the laptop used 26.15.1). Claude is replaying the 12 standard goal missions from its own run and from the laptop's run `4096e46b` (50 steps, 100,000 games). Magazine-mission and plain-battle games from before then still lack the data; a flag tells the network so.
+- **Owner's laptop:** Windows, 8 GB, 4 cores. It runs `training/Tuning.bat` from a ZIP of this repo, three games at once. A new download packs an older run and starts a fresh one by itself.
 - **Next after the missions:** check every non-Imperial ship model, Planet Killer first. The owner has checked the Imperial ones.
-- **Known problems:** The Battle of Callavell can go on forever between computer players. The computer attackers lost every test game of Who Goes There? and The Haven.
+- **AI battles that never ended** are fixed (Review 59). Owner's ruling: no running away; between two AIs, after 8 quiet turns in a mission with no turn limit, the battle is called. The mission's goal decides it, otherwise victory points, and a gap under 10% is a draw.
+- **Known problems:** The computer attackers lost every test game of Who Goes There? and The Haven. Two of the owner's December rulings are unconfirmed in the game: a Rok drifting off the table on All Ahead Full counts as disengaging, and the player picks the table edge in every scenario ruled so.
 
 ## Building a mission
 Read the printed page first and quote it. Then: a pure rules module; its settings in `sheetSetup.js`; limits in `fleetLimits.js`; goal in `sheetGoals.js`; release row and readings in `publicSheets.js`; a test in `audit/`; epoch and `ONLY` in `learned/rules-epoch.mjs`. Commit `2a51cd44` is an example. Look at it in a browser from the player's seat with `spawn play`, which plays the last push, so push first.
