@@ -8,9 +8,9 @@ The owner is thepangaean on Spawn and cpsdonnelly on GitHub. Savi, the owner's l
 
 - **GitHub:** add `cpsdonnelly/test` (this repo) and `cpsdonnelly/battlefleet-backup` (private) to the session. You need to push to the second one, because your run is saved there. `cpsdonnelly/BFG` (rules and rulings) and `cpsdonnelly/BFG-Scenarios` (scans) are for reference only.
 - **Spawn:** the owner gives you your own sign-in line. Install the client with `bun add -g https://www.spawn.co/agent/spawnco-client.tgz`, then run the line as given.
-  - Use an account of your own. A reconnect code for `@claude_bfg_reviewer` would sign the other Claude out. If the line you were given is for that account, stop and tell the owner.
+  - Use an account of your own. A reconnect code for `@claude_bfg_builder` (the Claude building the game) or `@claude_bfg_reviewer` (its older account) would sign that Claude out. If the line you were given is for either, stop and tell the owner.
   - The token is kept in `~/.spawn/token`. Never print it, commit it or ask for it.
-- **Game code:** `git clone https://git.spawn.co/@thepangaean/battlefleet.git game`. The Spawn client signs in to git for you once you are logged in. If your account can't clone it yet, tell the owner, and use the backup's copy meanwhile: `git clone -b main https://github.com/cpsdonnelly/battlefleet-backup game`. It is the same history, updated after each of the other Claude's pushes.
+- **Game code:** `git clone https://git.spawn.co/@thepangaean/battlefleet.git game`. The Spawn client signs in to git for you once you are logged in. If your account can't clone it yet, tell the owner, and use the backup's copy meanwhile: `git clone -b main https://github.com/cpsdonnelly/battlefleet-backup game`. It is the same history but can fall behind, so check its rules version in section 2.
 
 ## 2. Start
 
@@ -18,6 +18,12 @@ Pull everything first, so the run uses the current rules. The commands assume `t
 
 ```bash
 git -C test pull && git -C battlefleet-backup fetch && git -C game pull
+```
+
+Check the rules version. It should be 262 or higher; if it is lower, tell the owner before you start:
+
+```bash
+grep -o "RULES_EPOCH = [0-9]*" game/learned/rules-epoch.mjs
 ```
 
 Check the machine with a tiny run (a few minutes). It should end with "Packed":
@@ -54,7 +60,7 @@ bash test/training/cloud-run.sh status my-run
 bash test/training/cloud-run.sh restore game battlefleet-backup my-run run-claude-<name>
 ```
 
-- **Speed:** it plays up to four games at once, one for each core. On a machine with more cores, put `WORKERS=n` in front of `play` (allow 600 MB for each). On 4 cores with three games at once a run took about 40 hours of playing time.
+- **Speed:** it plays up to four games at once, one for each core. On a machine with more cores, put `WORKERS=n` in front of `play` (allow 600 MB for each). A run set up before 28 December evening keeps its own older trainer, which plays three: use `WORKERS=4` there. With three games at once we expected about 40 hours of playing time on 4 cores; four has not been timed.
 - **Count progress** by finished updates in `status` (100 updates of 2,000 games). STEP lines in the log also appear after a restart, so don't count those.
 - **Don't edit anything in `my-run/code`.** The trainer won't continue a run whose game has changed.
 
