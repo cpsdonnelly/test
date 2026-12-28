@@ -62,7 +62,7 @@ bash test/training/cloud-run.sh status my-run
 bash test/training/cloud-run.sh restore game battlefleet-backup my-run run-claude-<name>
 ```
 
-- **Speed:** it plays up to four games at once, one for each core. On a machine with more cores, put `WORKERS=n` in front of `play` (allow 600 MB for each). A run set up before 28 December evening keeps its own older trainer, which plays three: use `WORKERS=4` there. With three games at once we expected about 40 hours of playing time on 4 cores; four has not been timed.
+- **Speed:** it plays up to four games at once, one for each core. On a machine with more cores, put `WORKERS=n` in front of `play` (allow 600 MB for each). A run set up before 28 December evening keeps its own older trainer, which plays three: use `WORKERS=4` there. Expect about 50 hours of playing time on 4 cores: two runs of this version played 950 of the first 1,000 pairs in their first half hour (28 December, an update is 1,000 pairs). Time your first finished update, multiply by 100, and tell the owner that figure.
 - **Count progress** by finished updates in `status` (100 updates of 2,000 games). STEP lines in the log also appear after a restart, so don't count those.
 - **Don't edit anything in `my-run/code`.** The trainer won't continue a run whose game has changed.
 
