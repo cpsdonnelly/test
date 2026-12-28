@@ -47,7 +47,7 @@ Two runs can only be combined if they used the same trainer version and the same
 
 A long run can be stopped at any time by closing its window or pressing Ctrl+C. Starting the same file again resumes where it stopped. Results go to `training/runs/`. The window says where each result is when it finishes.
 
-The start files use as many games at once as your computer has cores (minus one) and memory (about 400 MB a game). The fleet builder searches the Gothic list by default; for another list, run `node run.mjs fleet-builder --list <list name>` in the `training` folder.
+The start files play four games at once, or fewer if your computer has fewer cores or too little memory (600 MB a game after 4 GB for everything else). The fleet builder searches the Gothic list by default; for another list, run `node run.mjs fleet-builder --list <list name>` in the `training` folder.
 
 The sections below and the other guides explain what each trainer does and its settings, for running the commands by hand.
 

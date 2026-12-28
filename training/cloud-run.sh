@@ -5,7 +5,7 @@
 #   bash cloud-run.sh status  <run folder>
 #   bash cloud-run.sh update  <game clone> <backup clone> <old run> <new run>     stop an old run, file it under old-version/, set up a new one
 #   bash cloud-run.sh restore <game clone> <backup clone> <run folder> <branch>   carry on in a new container
-# WORKERS=n in front of play sets how many games run at once (default 3, fewer on a small machine).
+# WORKERS=n in front of play sets how many games run at once (default 4, fewer on a small machine).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 stop() { echo "STOPPED: $*" >&2; exit 1; }
