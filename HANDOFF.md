@@ -34,7 +34,7 @@ Read the printed page first and quote it. Then: a pure rules module; its setting
 ## The other repos
 - **cpsdonnelly/BFG:** XR rules (`bfgxr/rules/`), rulings (`docs/RULINGS.md`), scenario texts (`scenarios/fanzine/`).
 - **cpsdonnelly/BFG-Scenarios:** scanned sources. The Remastered books, XR books and Tactica Voidis are in `sources/new_upload/`; Tactica Voidis PDF page = printed page + 1. Warp Rift is in `sources/Warp_Rift/`.
-- **cpsdonnelly/battlefleet-backup (private):** `main` is the game, `assets` the models and sounds, `spawn-notes` the build notes, `training-data`, `tuning-runs` and `run-claude-200k` the training, `archive` four dropped AI experiments.
+- **cpsdonnelly/battlefleet-backup (private):** `main` is the game, and the cloud tuning runs clone it because they have no Spawn login, so push main here after every push to Spawn (`git push https://github.com/cpsdonnelly/battlefleet-backup HEAD:refs/heads/main`), `assets` the models and sounds, `spawn-notes` the build notes, `training-data`, `tuning-runs` and `run-claude-200k` the training, `archive` four dropped AI experiments.
 - **Deprecated branches** hold a `DEPRECATED.txt`. Ignore them. Claude's sessions cannot rename or delete GitHub branches.
 - **This repo:** `spawn-bfg/` is a copy of the game for the laptop trainers, `training/` the trainers, `claude-config/` the Claude Code settings (its README has the install command).
 
