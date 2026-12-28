@@ -33,6 +33,7 @@ check('audit/colonyContracts.mjs')
 check('audit/turn947.mjs')
 for(const name of ['dive1395','alarm1394','dock1396','mantis1393','strike1384'])check(`audit/${name}.mjs`)
 check('audit/campaignHandoff.mjs')
+for(const name of ['launchClash','goalFill','poolSaves','launchWave','computerAims','raiders','dominationEnd','minesTogether','mixedSquadron','shipByShip','typeSetting','runBuilder'])check(`audit/${name}.mjs`)
 check('audit/search1075.mjs')
 for(const name of ['cold1344','link1050','hunt1067','raid1060','missionContracts','positionContracts','boardingContracts','prize1159','musterContracts','turnContracts','shoal479','relief1063','crown1051','belis1069'])check(`audit/${name}.mjs`)
 check('sharpbench.mjs',['compare','sharp','heur','1','hiveTrace'],{

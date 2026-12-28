@@ -3,7 +3,7 @@ import {threeOf} from './counterStrike.js'
 /* Printed force limits, one row per sheet. Data only: the checker below reads it.
    fac: factions allowed · kinds: hull kinds allowed · most: ceiling per kind
    share: least part of the points spent on a kind · cmd: false = no commander
-   capitals: most ships that are not escorts
+   groups: least number of ships and squadrons · capitals: most ships that are not escorts
    lead: the printed commander, as an XR rank and mark
    captain: a free printed captain, seated in the first unit after muster */
 const cruisers=['lc','cr','hc'] /* the refights field Styx and Hades heavy cruisers under "cruisers only" */
@@ -11,8 +11,21 @@ const janobeg={title:'Janobeg the Vile',ld:8,mark:'slaanesh'}
 const leigh={title:'Captain Leigh',ld:9,rerolls:1}
 const drusil={title:'Drusil Spittletongue',ld:9,mark:'slaanesh'}
 const chaosMarks=['khorne','nurgle','slaanesh','undiv','tzeentch']
+/* Raiders and Hunter, Prey print one roster: half escorts each side, and two raider groups. */
+const swords=Array(6).fill('sword'),infidels=Array(4).fill('infidel')
+const hunt={
+ atk:{most:{bb:1},share:{esc:.5},start:[['lunar'],['dictator'],swords,swords,Array(6).fill('cobra')]},
+ def:{most:{bb:0},share:{esc:.5},groups:2,start:[['slaughter'],infidels,infidels]}
+}
 const lineShips=['cr','hc','bc','bb']
+/* Three rulebook runs (XR pp.94-96, 111). They take their points from the scenario or the convoy's size, not from a row here. */
+const navyRun={listName:'an Imperial Navy list',ban:['smbarge','smstrike','nova','gladius','hunter'],banned:'no Space Marine ships'}
+export const ownRuns=['gauntlet','pelu','hidden']
 export const fleetLimits={
+ gauntlet:{atk:{fac:['orks'],kinds:['esc']},def:{...navyRun,lists:['gothic','armageddon','bastion','bakka'],kinds:['esc','lc','cr'],most:{cr:1}}},
+ /* `room` keeps the starting fleet short of the limit, here for four minefields. */
+ pelu:{atk:{fac:['orks'],rolled:'arrivals',list:'greentide'},def:{...navyRun,lists:['gothic','armageddon','bastion'],kinds:['cr','bc','bb'],room:160}},
+ hidden:{atk:{rolled:'contacts'},def:{}},
  /* Magazine 13 p.29: 1,600 a side; the attacker must take the Venturer and Lysander at 255 together. */
  fan80101:{a:0,d:1500,atk:{rolled:true},def:{guests:['blackShip9','deathwatch14'],ban:['blackstone','pk102'],banned:'no Planet Killer or Activated Blackstone Fortress'}},
  fan90129:{a:1000,d:1000},
@@ -55,6 +68,14 @@ export const fleetLimits={
  fan20101:{a:1000,d:870,atk:{fac:['chaos'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true},def:{fac:['imperial'],most:{bb:0,bc:0,gc:0,hc:0},cmd:true}},
  fan20106:{a:500,d:500,atk:{},def:{fac:['imperial','chaos','eldar','darkeldar','orks','tau','marines','inquisition','mechanicus','rogue']}},
  fan40201:{a:750,d:750,atk:{share:{esc:.5}},def:{}},
+ fan50026:{a:1000,d:500,...hunt},
+ fan70106:{a:1000,d:500,...hunt},
+ /* Captain Durhan's Lunar and the Gift itself come on top. */
+ fan70116:{a:1000,d:1250,atk:{fac:['imperial'],share:{esc:.5},start:[['lunar'],['dictator'],swords,swords,Array(6).fill('cobra')]},
+  def:{fac:['orks'],share:{esc:.5},groups:4,start:[['terrorship'],['killkroozer'],['killkroozer'],Array(4).fill('onslaught'),Array(4).fill('onslaught'),Array(4).fill('ravager'),Array(4).fill('grunt'),Array(5).fill('brute')]}},
+ /* No points are printed: four cruisers against two and one squadron of five. */
+ fan90066:{a:1000,d:1000,atk:{fac:['chaos'],exact:{cr:4},decks:1,start:[['carnage'],['murder'],['slaughter'],['devastation']]},
+  def:{fac:['imperial'],exact:{cr:2,esc:5},decks:1,squads:1,start:[['lunar'],['dictator'],Array(5).fill('sword')]}},
  fan90403:{a:1500,d:1500,atk:{},def:{}},
  fan80511:{a:500,d:500,atk:{},def:{}},
  fan80521:{a:500,d:1000,atk:{},def:{}},
@@ -141,6 +162,8 @@ export function limitIssue(rule,b,{kindOf,facOf,price,total,rank,decks,bays,nova
  if(rule.flag&&!ships.some(s=>rule.flag.includes(s.c)))return 'Printed force · include Fynd’yon, an Explorer or Custodian'
  for(const [kind,part] of Object.entries(rule.share||{}))
   if(ships.reduce((n,s)=>n+(s.kind===kind?price(b,s.u,s.c):0),0)<part*total(b))return 'Printed limit · at least '+part*100+'% on '+plural[kind]
+ if(rule.squads&&b.units.filter(u=>kindOf(u.ships[0])==='esc').length>rule.squads)return 'Printed force · the escorts form a single squadron'
+ if(rule.groups&&b.units.length<rule.groups)return 'Printed force · at least '+rule.groups+' ships or squadrons, to split in two'
  if(rule.ban&&ships.some(s=>rule.ban.includes(s.c)))return 'Printed fleet · '+(rule.banned??'no Nicassar vessels')
  if(rule.cmd&&!b.cmd)return 'Printed force · include the fleet commander'
  if(rule.cmd===false&&b.cmd)return 'Printed limit · no fleet commander'

@@ -1,6 +1,6 @@
 /* Going back in the solo menus: Battle, Fleets, Battlefield. Back moves one step and keeps the choices. */
 export const turnNames=['Standard','Dice Bag','Initiative','Adjusted Dice Bag']
-const kept=['auto','hard193','homeMode204','agreed','pointsKey','pointStride','pts747','watch225','filters679']
+const kept=['auto','hard193','homeMode204','agreed','pointsKey','pointStride','pts747','watch225','filters679','holds517']
 /* A campaign battle goes back to its sector map, then to the Campaigns page. The editor has its own door. */
 export function backStep(g){
  const campaign=(g.campaignList||g.service||g.sectorSlot)&&!g.scriptedOrder&&!g.edit109

@@ -35,7 +35,7 @@ export function settings181(el,h){const w=Math.min(470,canvas.width-60,canvas.he
   row('gameTutor','SINGLE PLAYER  /  TRAINING',4,0,1,false)
   row('gameStep',assist385?'No trophies, medals or award progress.':'Let Hard AI take one action at a time.',6,0,1,false)
   row('bothHelms','BOTH MODES  /  MOVEMENT',7,0,1,false)
-  if(row('typeCourse','TEXT MOVEMENT  ·  '+(typeCourse?'ON  ✓':'OFF'),8))toggleCourse()
+  if(row('typeCourse',courseLabel(),8))toggleCourse()
   if(row('leavePlay','◂ BACK',9))return false
   return true
  }
@@ -65,10 +65,13 @@ export let assist385=false
 let warn385=false,read385=false,wrote385=false
 function load385(){if(read385||typeof storage==='undefined')return;read385=true;storage.read('assist385').then(v=>{if(!wrote385)assist385=v?.[0]===1}).catch(()=>{})}
 function set385(on){wrote385=true;assist385=on;if(typeof storage!=='undefined')writes=writes.then(()=>storage.write('assist385',new Uint8Array([+on]))).catch(()=>{})}
-export let typeCourse=false
+/* Typed moves: a button on the move bar, the button and a tap on the table, or neither. Saved as 0, 1 and 2; 0 is where
+   everyone starts, and what OFF saved before the button had a setting. */
+export let typeCourse=false,typeButton=true
 let loadingCourse=false,changedCourse=false
-function loadCourse(){if(loadingCourse||typeof storage==='undefined')return;loadingCourse=true;storage.read('typed-course').then(v=>{if(!changedCourse)typeCourse=v?.[0]===1}).catch(()=>{})}
-function toggleCourse(){changedCourse=true;typeCourse=!typeCourse;const data=new Uint8Array([+typeCourse]);writes=writes.then(()=>storage.write('typed-course',data)).catch(()=>{})}
+function loadCourse(){if(loadingCourse||typeof storage==='undefined')return;loadingCourse=true;storage.read('typed-course').then(v=>{if(!changedCourse){typeCourse=v?.[0]===1;typeButton=v?.[0]!==2}}).catch(()=>{})}
+export const courseLabel=()=>'TYPE MOVE  ·  '+(typeCourse?'BUTTON + TAP':typeButton?'BUTTON':'OFF')+'  ↻'
+export function toggleCourse(){changedCourse=true;const next=typeCourse?2:typeButton?1:0;typeCourse=next===1;typeButton=next!==2;const data=new Uint8Array([next]);writes=writes.then(()=>storage.write('typed-course',data)).catch(()=>{})}
 
 // Keep a desktop tap preference from arming direct touch launches on a phone.
 const launchModes23=[false,true], launchDirty23=[false,false]

@@ -153,7 +153,7 @@ export function guidusManifest(){const out=[],add=(name,ld,cls='transport',value
   for(let i=0;i<count-1;i++){const hidden=i===1&&name!=='Blue';add(name+' '+(i+1),ld,hidden?'decoy502':'transport',hidden?0:10)}
   add(name+' · Armed',ld,'armed500')}
  for(const n of [1,2])add('Upsalla '+n,8,'clip500',30)
- add('St. Helena',7,'transport',20);add('Via Lactis',6,'transport',20);add('Tender Pontifex Ironika',5,'forgeTender',30);add('Dawntreader',6,'bulk500',20)
+ add('St. Helena',7,'fuelTanker',20);add('Via Lactis',6,'starLiner',20);add('Tender Pontifex Ironika',5,'forgeTender',30);add('Dawntreader',6,'bulk500',20)
  return out}
 
 

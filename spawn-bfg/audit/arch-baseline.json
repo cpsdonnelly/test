@@ -4,9 +4,17 @@
  "taskNumberedShipFields": 286,
  "scenarioNameChecks": 16,
  "scenarioListChecks": 13,
- "missionFlagChecks": 357,
+ "missionFlagChecks": 359,
  "fanSheetNumberChecks": 6,
  "inlineMarkerOffsets": 0,
  "inlineSurvivalOdds": 0,
- "linesOver2000Chars": 7
+ "linesOver2000Chars": 7,
+ "exceptions": [
+  {
+   "count": "missionFlagChecks",
+   "from": 357,
+   "to": 359,
+   "why": "Savi's random skirmish picker reads the attacker and Shattered Gate settings to preview both factions before mustering"
+  }
+ ]
 }

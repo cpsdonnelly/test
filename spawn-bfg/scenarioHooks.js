@@ -507,7 +507,7 @@ const sheetFlags={
  fan50116:{ring:true,stationHub:true},
  fan60106:{attackerFarEdge:true},
  fan70106:{prey:true,escortsOnly:true},
- fan70116:{beaconFoeSecond:true,beaconOpenEntry:true},
+ fan70116:{beaconOpenEntry:true},
  fan90016:{relicHunt:true},
  fan90066:{beaconFoeSecond:true}
 }

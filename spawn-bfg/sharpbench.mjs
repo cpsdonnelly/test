@@ -1,7 +1,7 @@
 // Offline bench and tuner for the sharp AI mind. Never touches the live game. Run from the world root:
 //   node sharpbench.mjs compare <mindA> <mindB> <pairs> <seedTag> [weightsJSON]   pooled result over MATCHES
 //   node sharpbench.mjs tune <steps> <pairsPerMatch> <ledger.ndjson>                tune the SHARP weights by SPSA (resumes)
-//   LEAF=net.json SEARCH=C,K HAND=C,K node sharpbench.mjs match <pairs> <tag> <out.ndjson>   learned evaluation vs hand evaluation, same search (resumes)
+//   LEAF=net.json SEARCH=C,K HAND=C,K node sharpbench.mjs match <pairs> <tag> <out.ndjson>   learned evaluation vs hand evaluation, same search (resumes); VERSUS=hard or normal: against that AI, which doesn't search
 //   node sharpbench.mjs holdout <pairs> <ledger.ndjson>                            final weights vs defaults on fresh seeds
 //   node sharpbench.mjs converge <ledger.ndjson>                                   has the run settled? (ledger only, no games)
 //   node sharpbench.mjs progress <pairs> <ledger.ndjson> [back]                    latest weights vs those [back] steps ago
@@ -283,13 +283,15 @@ if(!isMainThread){
      return {team:w.team,x:r1(w.x),z:r1(w.z),sq:Array.isArray(w.sq)?sq.join(','):w.sq??null,n:Array.isArray(w.sq)?w.sq.length:null,
       fids:sq.map((k,i)=>sid(src(i))),saves:sq.map((k,i)=>a.craftSaves(k,src(i),w.parts?.[i]).save),used:(w.saved||[]).filter(Boolean).length,flags:flagsOf(w)}}),...goalsOf(fork)}}
   /* What was done and rolled between two positions, in order: a letter for the action, the ship's number, details, a colon,
-     then every die rolled for it (a, b, c are the faces of a D3). Lengths in cm, headings in degrees. */
+     then every die rolled for it (a, b, c are the faces of a D3). Contacts name both launchers and the place, with ! for a salvo still leaving
+     its ship: I fighters stop a salvo, G fighters meet craft, H a salvo reaches a ship, A craft reach a ship. A later rules fix can then find the games it touched. Lengths in cm, headings in degrees. */
   const taping=()=>{let text='';const id=o=>sid(o)??'?',cm=v=>Math.round(v*100)/10,deg=v=>Math.round(v*180/Math.PI)
    const how={move:(s,p)=>(p?.pts||[]).slice(1).map((q,i)=>cm(Math.hypot(q[0]-p.pts[i][0],q[1]-p.pts[i][1]))).join()+'@'+[...new Set(p?.yaws||[])].map(deg).join(),
     order:(s,key)=>key,fire:(t,shots)=>shots.map(q=>id(q.m)+'.'+(q.m.weapons||[]).indexOf(q.w)).join(),
     nova:(s,p)=>p?cm(p[0]??p.x)+','+cm(p[1]??p.z):'',salvo:(s,v)=>(v.kind||'plain')+','+v.str+'@'+deg(v.yaw),wave:(s,w)=>(w.sq||[]).map(k=>k.kind??k).join(),
+    ...Object.fromEntries(['intercept','dogfight','hit','strike'].map(k=>[k,(s,o)=>id(o.from)+(o.fresh?'!':'')+'@'+cm(o.x)+','+cm(o.z)])),
     raid:(s,t)=>id(t),board:(s,t)=>id(t),leave:()=>'',defend:(s,o)=>(a.G.waves.includes(o)?'wave':a.G.salvos.includes(o)?'salvo':'mine')+cm(o.x)+','+cm(o.z)}
-   const letter={move:'M',order:'O',fire:'F',nova:'N',salvo:'T',wave:'W',raid:'R',board:'B',leave:'L',defend:'D'}
+   const letter={move:'M',order:'O',fire:'F',nova:'N',salvo:'T',wave:'W',raid:'R',board:'B',leave:'L',defend:'D',intercept:'I',dogfight:'G',hit:'H',strike:'A'}
    return {act(what,s,more){text+=(text?' ':'')+letter[what]+id(s)+' '+how[what](s,more)+':'},die(v,sides){text+=sides===3?'abc'[v-1]:v},take(){const t=text;text='';return t}}}
   // every ordnance piece names the ship(s) that launched it (their faction, list and weapon rules are in rec.fleet), the
   // save each craft gets (the game's own craftSaves) and its true boolean fields, so new rules reach the data unnamed
@@ -454,7 +456,7 @@ const learn=gen26&&key!=='warm'?{r:seed('try/'+key+'/'+side),snaps}:null
         if(played!==scen&&!chapterBudget)throw Error('missing chapter muster '+key)
         if(chapterBudget&&!chapterBudget.chapterLists.every((list,i)=>list===a.G.fleets?.[i]?.list))throw Error('chapter fleets changed '+key)
         const budget=chapterBudget??{muster:lists.map(l=>a.buildPts(l)),caps:lists.map((_,i)=>a.LIMIT_(i))}
-        const rec={purpose:process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
+        const rec={node:process.version,purpose:process.env.GOLDEN?'independent':'candidate',v:2,rules:RULES_EPOCH,ruleset:a.rulesKeys(a.G),code:CODE,key,side,scen:a.G.scen,draw:ids,lists:lists.map((l,i)=>a.G.fleets?.[i]?.list??l?.list??(i?'incursion':'gothic')),...budget,bench:575,
         ...(learn?{gen:gen26,pilots:side?[...kinds].reverse():kinds,nets:[leafNet?.id,oldNet?.id??null]}:minds.includes("search")?{lookahead:{...globalThis.bfgSearch,...globalThis.bfgSearchStats}}:{}),minds:globalThis.bfgMind,weights:weightsTag,turns:g.turns,result:a.G.result,vp:[g.vpImp,g.vpChaos],pts:[0,1].map(t=>a.G.ships.filter(s=>s.team===t&&!s.fixed).reduce((n,s)=>n+(s.pts||0),0)),terrain:snaps[0].terrain,fleet:Object.fromEntries(statics),lastTape,snaps}
         save(rec)}
     }
@@ -547,7 +549,7 @@ const learn=gen26&&key!=='warm'?{r:seed('try/'+key+'/'+side),snaps}:null
   }
   if(mode==='match'){
     // Every finished pair is written at once, so a stopped run carries on from the same command.
-    const [pairs,tag,out]=args,versus=process.env.OLD?'old':process.env.VERSUS==='normal'?'heur':'search',digest=createHash('sha256').update(readFileSync('game.js')).digest('hex').slice(0,12)
+    const [pairs,tag,out]=args,versus=process.env.OLD?'old':({normal:'heur',hard:'sharp'})[process.env.VERSUS]??'search',digest=createHash('sha256').update(readFileSync('game.js')).digest('hex').slice(0,12)
     if(!process.env.LEAF||!process.env.SEARCH||!out)throw Error('usage: LEAF=net.json SEARCH=C,K node sharpbench.mjs match <pairs> <tag> <out.ndjson>')
     const head={match:tag,net:readNet(process.env.LEAF).id,...(versus==='search'?{}:{versus:process.env.OLD?readNet(process.env.OLD).id:versus}),rules:RULES_EPOCH,code:digest,search:process.env.SEARCH,hand:process.env.HAND||process.env.SEARCH,matches:process.env.MATCHES||'',scens:process.env.SCENS||'fleet',varied:process.env.VARIED||'',modes:process.env.MODES||'',limits:process.env.LIMITS||process.env.LIMIT||''}
     const past=existsSync(out)?readFileSync(out,'utf8').split('\n').flatMap(l=>{try{return l?[JSON.parse(l)]:[]}catch{return []}}):[]

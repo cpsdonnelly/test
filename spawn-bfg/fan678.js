@@ -24,7 +24,7 @@ function setup683(r){const n=r.n,v=fleets683[n];if(!v)return
  if(n===207){r.rule680='Six Eldar transports · exit right · 4 marginal, 5–6 full win';r.missing='Draft · 10/10/15 solar sails · holofield · no shields or turrets. Six free hulls, armour 5+, 1 HP, deployment, ten turns and escort lists provisional.'}
  if(n===138)r.roster='Necrons vs Tau convoy'
  if(n===154||n===196||n===165)r.roster='Orks vs Imperial convoy'
- if(n===80){r.a=360;r.d=470;r.roster='any';r.rule680='Tau first · Ry’zon receives orders at 45 cm · trial: right exit per diagram · 5 escape to win, 3–4 draw';r.missing='Outer Reaches · Test: Phase II Ry’zon with Elite Command Crew, centred Tau entry. Hostages when escorts gone after orders with none escaped. Zero escapes counts for Tau.'}
+ if(n===80){r.a=360;r.d=470;r.roster='any';r.rule680='Tau first · Ry’zon receives orders at 45 cm · leave by the right edge · 5 escape to win, 3–4 draw';r.missing='Outer Reaches · Test: Phase II Ry’zon with Elite Command Crew, centred Tau entry. Hostages when escorts gone after orders with none escaped. Zero escapes counts for Tau.'}
  if(n===138){r.a=240;r.d=280;r.first='d';r.deploy='d';r.turns=0;r.roster='any';r.rule680='Tau first · two of five escape any edge · Ry’zon arrives turn two';r.missing='Test profiles: Protector and standard transports. Necron stems pairwise within 10 cm. No printed turn limit.'}
  if(n===165){r.a=455;r.d=340;r.first='d';r.deploy='d';r.roster='any';r.rule680='Navy first · swap Ork escorts after muster · far corners after Navy turn one · 12 cargo · +70 per escape';r.missing='Test readings: 20 cm deployment strip, Gauntlet terrain, 35 VP per destroyed cargo, ten-turn default. Standard cargo, no troop variants.'}
  if(n===196){r.deploy='d';r.roster='any';r.rule680='Orks first · intercept six Imperial transports · three escape across the far short edge to win';r.missing='Test: six transports for 300 points per fleet, free one-for-one XR heavy swaps (Warp Storm p.28 unverified). Running: three must survive turn 10.'}
@@ -81,7 +81,7 @@ const NOTE680={
  159:'Points budgets: BUILD or PRESET (three waves). The source’s campaign ideas are optional, not rules.',
  115:'Points budgets: BUILD or PRESET · optional Sword groups. Reading: a failed boarding draws unless the Hiveship is destroyed.',
  3:'BUILD or PRESET. Reading: route widths.',
- 126:'Printed forces; Goliath forge tender; tanker and liner still use ordinary XR hulls. The dispersed fleets are campaign rosters, not part of this battle.',
+ 126:'Printed forces. The dispersed fleets are campaign rosters, not part of this battle.',
  36:'Uses the XR parent scenarios · BUILD or PRESET. Campaign links are outside a single battle.',
  128:'Draft · Aegis: Relentless by owner ruling, FP8 broadsides and S8 torpedoes. Lunar hull and 30 cm range provisional. Bloodlust: Annual Hellfire. Imperial entries 290, printed 300.',
  208:'BUILD or PRESET. Appeals and refits belong to the campaign, not this battle.',
@@ -98,7 +98,7 @@ const NOTE680={
 }
 // Owner 17 Dec: sheets that use substitute ships are INCOMPLETE. They stay in the build room for testing and never ship in the public build,
 // even once fan sheets are released. Same list as learned/features.mjs SUBST_SCENS.
-export const INCOMPLETE680=new Set('fan10077 fan10101 fan10111 fan10136 fan10276 fan10501 fan10516 fan20006 fan20111 fan30031 fan30102 fan30106 fan30502 fan30511 fan40011 fan40016 fan40101 fan40102 fan40131 fan50102 fan50401 fan60004 fan70001 fan70101 fan70111 fan70141 fan70511 fan80002 fan90102 fan90103 fan90201 fan90501 fan90502'.split(' '))
+export const INCOMPLETE680=new Set()
 import {awards} from './sheetPoints.js'
 import {deliveryGoals} from './rules.js'
 import {goals} from './sheetGoals.js'
@@ -230,7 +230,11 @@ for(const r of sheets678){setup683(r);
  if(r.n===39){r.rule680='Print only · defenders start docked with four times the attacking points · port unscored';r.missing='printed ratio, docks, release and port fire. Generic trial only'}
  if(r.n===40)r.rule680='Cargo only · opposite exit pays convoy · destroyed or disengaged pays raiders · upgrades excluded. '+r.rule680
  if(r.n===41){r.rule680='Defenders cannot disengage · cross the short edge away from the sun. '+r.rule680;r.missing='Free fleet choice and agreed terrain. 600 vs 400 is a trial of the printed 3:2 allowance.'}
- if(r.n===42){r.rule680='Print · hunters score ships in base orbit, raiders earn 10% for withdrawals';r.missing='Trial · automatic guard positions, approximate orbit, limited platform choices'}
+ if(r.n===108){r.map=['a 0 0 15 120 Crowe','b 165 0 15 120 Lart'];r.first='a';r.turns=0;r.missing='';r.rule680='Crowe must board the ship Premar Lart hides on · Lart must leave by the left edge, or see the Damnation’s Fear destroyed'}
+ if(r.n===78){r.map=['p 60 30 Kravertus II','o 60 90 Arbitrum','h 60 30 60 90'];r.first='a';r.turns=12;r.missing='';r.rule680='Chaos wants the Imperial ships crippled or destroyed, then to escape by the right edge · 3 points or more wins, 2 draws'}
+ if(r.n===70){r.first='d';r.turns=0;r.missing='';r.rule680='Victory points · Orks +100 if the Gift leaves by the right edge · Navy +200 for the first ship or squadron to leave by it'}
+ if(r.n===60){r.turns=0;r.missing='';r.rule680='Imperials: get the Black Ship off the right edge · Chaos: desecrate it by hit and run, then take it back off the left edge'}
+ if(r.n===42||r.n===203){r.first='a';r.missing='';r.rule680='Hunters score the value of their ships in low orbit of the raider base at the end · raiders score a tenth of any ship that withdraws · ten turns'}
  if(r.n===43){r.rule680='Print · one random group starts in each opposite triangular corner, two in reserve';r.missing='diagonal boundaries, three groups, speed rolls and entry edges. Trial uses rectangles'}
  if(r.n===44){r.rule680='Roll for artefact · pass within 5 cm to search · finish within 5 cm to transfer · board to steal · possession wins, unclaimed draws';r.missing='Draft · alternating blind wrecks. Fleet spacing, first placement and terrain order under review.'}
  if(r.n===8){r.turns=0;r.missing='The fleet with the highest victory points wins; the battle has no turn limit.'}
@@ -269,8 +273,10 @@ for(const r of sheets678){setup683(r);
  if([76,77,93].includes(r.n)){r.roster='any';r.first='a';r.roles718=['TAU',r.n===76?'PIRATES':r.n===77?'NOVAMARINES':'NAVY']}
  if(r.n===76){r.turns=0;r.rule680='Ry’zon and Tas’ka · pirates −2 Ld for D3 turns · standard VP';r.missing='Trial deployments and pirate refits'}
  if(r.n===77){r.turns=0;r.rule680='Mantis · exit across either green edge. Daedalus · win a boarding or land a Hit & Run. Either ship wins by destruction.';r.missing='L’ikei Ld 8, two re-rolls · map deployment and optional 25cm redeployment · trial facings and first-turn warp dive; clouds block sight and fire, −10cm movement · trial corner exit · both or neither objective draws'}
- if(r.n===150)r.rule680='Hold dockyard contact through your next turn, then exit any edge · city proxy · trial'
+ if(r.n===150)r.rule680='Hold dockyard contact through your next turn, then exit any edge'
  if(r.n===93){r.a=1000;r.d=1500;r.map=['a 160 24 20 72 Tau','b 0 24 20 72 Navy','r 0 90 180 30 Asteroids'];r.rule680='Destroy 3 of 4 depots · shoot your Tau hulks to hide evidence · Navy −2 Ld for D3 turns · 8 turns';r.missing='Trial fleets: equal 995 each or full Navy 1490 vs Tau 995. Patrol position and depot spacing provisional. Friendly hulk priority test provisional. Optional defences and turn 9 relief not scripted.'}
+ if(r.n===54)r.rule680='Ly’tan first · Tau keep Ly’tan and Sheva’s alive · Eldar destroy every Tau ship'
+ if(r.n===149)r.rule680='Heroes save Ly’tan · Empire destroys Ly’tan'
  if(r.n===54||r.n===149){r.roles718=r.n===54?['TAU','CORSAIRS']:['HEROES','EMPIRE'];r.roster='any';r.missing+=' Fixed fleets · trial deployment and VP; special arrivals and rescue not scripted.'}
  if(INCOMPLETE680.has('fan'+r.code)){r.incomplete680=true;r.missing=(r.setup?.choice==='colony'?'INCOMPLETE · trial wings · build room only. ':'INCOMPLETE · substitute ships · build room only. ')+r.missing}
  if([143,152,138,136,148,145,149].includes(r.n))r.rule680=(r.rule680||'')+([148,145,149].includes(r.n)?' · Five captains · 3 shared re-rolls':' · 1 Hunter re-roll')+(r.n===149?' · Empire Heroes: 1 each':'')

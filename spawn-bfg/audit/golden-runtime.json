@@ -1,5 +1,5 @@
 {
-  "runtime": "Node 22.23.5 V8 12.4.254.21-node.57",
+  "runtime": "Node 22.24.0 V8 12.4.254.21-node.57",
   "platform": "linux",
   "arch": "x64",
   "fixture": {
@@ -58,5 +58,5 @@
     "fan90056",
     "fan90149"
   ],
-  "sha256": "3768b8836dac86c8980a195cb2062b461a2dc086dde4b99395e9152c8bef5f81"
+  "sha256": "2f66a4a849ce5f25ac6bbdabb3f8443c07ef8078a39a9432e010e8473c6cdd04"
 }

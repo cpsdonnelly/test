@@ -14,6 +14,7 @@ import * as F from './features.mjs'
 import {pairedBudget,staleDraft,correctedBudget} from './pairedBudget.mjs'
 import {pilotIdentity} from './pilotIdentity.mjs'
 import { RULES_EPOCH, currentRules } from './rules-epoch.mjs'
+import { fillable, fillGoals } from './fillGoals.mjs'
 
 const [src, out] = process.argv.slice(2)
 if (!src || !out) { console.error('usage: node learned/export.mjs <snapsDir> <outDir>'); process.exit(1) }
@@ -66,17 +67,20 @@ const freshSearch=process.env.PILOT_RUN==='freshSearch22'
 const audit210=process.env.PILOT_RUN==='sharp210'
 if(process.env.PILOT_RUN&&!checkpoint&&!freshSearch&&!audit210)throw Error('unknown pilot provenance mode')
 const pilots=checkpoint||audit210||freshSearch?openSync(out+'/pilots.ndjson','w'):null
-const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {} }
+const stats = { games: 0, usable: 0, skipped: 0, positions: 0, overflow: 0, codes: {}, scen: {}, ...(process.env.RECORDED ? { olderSaves: 0 } : {}) }
 const firstRecording=inventory()
 stats.duplicates=0
 let gi = 0
-for (const file of savedFiles(src)) {
+/* SHARE=0/4 exports every fourth file, so four can run at once; learned/joinArrays.mjs puts the parts together. */
+const [part, parts] = (process.env.SHARE || '0/1').split('/').map(Number)
+for (const file of savedFiles(src).filter((_, i) => i % parts === part)) {
   for await (const saved of gamesIn(src + '/' + file, () => { stats.cutShort = (stats.cutShort || 0) + 1 })) {
     let rec = saved
     if(!forTraining(rec)){stats.skipped++;continue}
     if (/^control(?:922|2m4545)\//.test(rec.key)) { stats.controls=(stats.controls||0)+1; continue }
     if (!currentRules(rec)) { stats.oldRules = (stats.oldRules || 0) + 1; continue }   // played under other rules (rules-epoch.mjs)
     if ((rec.ruleset || []).some(k => k.startsWith('a:') && k !== 'a:std') || (rec.ruleset || []).some(k => k.startsWith('b:') && !['b:cur', 'b:xr'].includes(k))) { stats.otherRuleset = (stats.otherRuleset || 0) + 1; continue }   // owner, 27 Dec: standard rules only for now
+    if (process.env.RECORDED && (rec.salvaged || !['prog', 'draw'].every(k => k in (rec.snaps[0] || {})) || !rec.snaps[0].ships.some(q => 'ldn' in q))) { stats.olderSaves = (stats.olderSaves || 0) + 1; continue }   // RECORDED=1: only games whose mission facts were all saved as they were played
     if (rec.v < 2 || (CODES && !CODES.includes(rec.code))) { stats.skipped++; continue }
     // recordings from before ordnance carried its launchers, saves and flags (feature version 9) would show every salvo,
     // wave and mine as factionless with no saves: leave them out rather than teach that
@@ -112,6 +116,7 @@ for (const file of savedFiles(src)) {
       if(after.some(t=>t!==0&&t!==1))throw Error('invalid moving team '+rec.key)
       writeSync(pilots,JSON.stringify({game:gi,...identity,...(checkpoint?{split:Object.keys(splits).find(k=>splits[k]===sp)}:{}),positions:ks,after,...(rec!==source?{chapter:{selected:rec.selected,played:rec.scen,muster:rec.muster,caps:rec.caps}}:{})})+'\n')
     }
+    if (fillable(rec)) { rec = await fillGoals(rec, ks); stats.filled = (stats.filled || 0) + 1 }   // older saves: mission facts worked out from the positions
     for (const k of ks) { const e = F.encode(rec, k); stats.overflow += e.overflow > 0; sp.add(e, gi, rec.gen ? 1 : 0); stats.positions++ }
     stats.games++; gi++; stats.codes[rec.code] = (stats.codes[rec.code] || 0) + 1; stats.scen[rec.scen] = (stats.scen[rec.scen] || 0) + 1
   }

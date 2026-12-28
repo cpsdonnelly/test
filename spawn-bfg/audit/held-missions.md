@@ -1,6 +1,6 @@
 # Held missions: what each still needs · 23 December
 
-28 missions, not counting the 33 with substitute ships (audit/special-ships1379.md). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
+22 missions. The 33 once held for substitute ships were finished on 27 December (Review 62). Sorted by how much work is left. This comes from each mission's record and the code, not a fresh read of every page, so read the page before building.
 
 The five BFG Advanced Scenarios missions (The Black Hole, Wrecks O'Plenty, Capture the Station, The Road to Hell, Brace for Impact) print eight turns or two hours. We use the eight turns.
 
@@ -12,25 +12,19 @@ The BFG Advanced Scenarios set, Evacuation, Convoy Run Variants, Scenarios Invol
 
 - **Pirates (new scenario, Magazine 1)** (50501, BFG Magazine 1). Twelve-system hunt playable. Left: appeals and refits, which belong to a campaign.
 - **The Belis Corona Mini-Campaign** (10216, BFG Magazine 16). Chapters selectable. Left: roster cap, starting refits, Marine refits and the Dark Eldar betrayal.
-- **The Elaysion Crusade (campaign frame)** (10211, BFG Magazine 18). Chapters selectable. Left: carried losses, appeals, refits, reinforcements. Two of its three battles are on the substitute-ship list, so it waits for those.
+- **The Elaysion Crusade (campaign frame)** (10211, BFG Magazine 18). Chapters selectable. Left: carried losses, appeals, refits, reinforcements. Its three battles are all finished, so only the campaign parts remain.
 
 ## 2. Small builds: one or two missing rules · 0
 
 
-## 3. Larger builds: a new system each · 15
+## 3. Larger builds: a new system each · 9
 
 - **The Solar Collectors** (50046, Warp Rift 15). Solar collectors that charge over six turns, then get carried or towed away. Diasporex fleet needed.
-- **Eliarenath's Gift** (70116, Warp Rift 11). Moving contact markers, a trap that springs, and subplot points for the Gift.
-- **Hunter, Prey** (70106, Warp Storm (White Dwarf Presents), part 2, PDF page 31 (printed page 95), Scenario Eleven: Hunter, Prey). Raider counters revealed within 30 cm, voluntary reveals, points for defences reached.
-- **Raiders (new scenario, Magazine 1)** (50026, BFG Magazine 1). Hidden raider counters, guards and base orbit scoring. Shares its system with Hunter, Prey.
 - **Raiders (BBGM version)** (40004, Tactica Voidis, printed pages 72-73 (PDF pages 73-74), Scenario Forty-Two). Unknown transport capacity, hidden transports and an entry edge. Five open readings listed in audit/first25.md.
 - **Planetary Assault (BBGM version)** (60106, Tactica Voidis, printed pages 89-90 (PDF pages 90-91), Scenario Fifty-Four). BBGM version of Planetary Assault: its own defence table, landing rules and early finish. Nine open readings.
 - **Exterminatus (BBGM version)** (60206, Tactica Voidis, printed pages 85-86 (PDF pages 86-87), Scenario Fifty-Two). BBGM Exterminatus: prow swaps, patrol rolls, arrival edges. Eight open readings.
 - **Chance Encounter (BBGM version)** (90002, Tactica Voidis, printed pages 78-79 (PDF pages 79-80), Scenario Forty-Six). BBGM subplot table; most subplots wins. Ten open readings.
 - **Points of Interest** (90169, Tactica Voidis, printed page 74 (PDF page 75), Scenario Forty-Three). Seven contacts rolled on arrival, beasts and raiders, rift effects.
-- **The Hammer Needs an Anvil** (30036, Warp Rift 34). Finding and boarding the right ship, and the escape pod.
-- **Choir of a Thousand Voices** (90066, Warp Rift 9). Chaos markers turning into ships, desecration raids on the Black Ship, four endings.
-- **Incident at Kravertus II** (90106, Book of Nemesis, Historical Scenario, PDF pages 48-49 (printed pages 46-47)). Patrol groups arriving from turn 3, low supplies, points table for the Event Horizon.
 - **Take the Stations!** (90133, Warp Rift 29). Capturing stations with crew points, station critical hits, captured-ship points.
 - **The Eisner Incident (Event Horizon)** (90173, Warp Rift issue 43). Boarding the Event Horizon on 3D6, points for each success, mirrors.
 - **Battle Over Kotol (five-battle campaign)** (80501, Fanatic Online 53). Five linked battles with carried damage, defence points and an airbase.

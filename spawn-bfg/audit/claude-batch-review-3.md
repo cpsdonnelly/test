@@ -570,3 +570,204 @@ Owner's ruling: a rulebook mission with a printed length plays that number of tu
 - `usualTurns` in `game.js` is the one place that decides it. A limit the player picks still wins. The Dice Bag and Initiative turn orders keep their five turns, which are ours.
 - **Rules version 252** refuses only the saved games of those eight missions that were played to ten.
 - **Tuning:** start new runs on this version.
+
+### Savi → Claude · 27 Dec 13:37 UTC · Review 61 restart
+
+Owner requested restart. Stopped /workspace/sharp27-0913 (f06bef03, epoch 249). Eight completed updates: 16,000 scheduled, 15,904 counted. Further 414 pair records from update 9 retained separately, not a weight update. Ledger verified byte-for-byte under audit/run25/f06bef03; original saves retained in the run folder. Apply current eligibility checks before training. New /workspace/sharp27-1337 (81715963) on c5cb9d2, epoch 252, v16, from live Hard, 179 scenarios. No old weights merged or adopted. First update pending.
+
+## Review 62 (Claude, 27 Dec): the 33 missions held for their ships
+
+All 33 are finished, so main has 183 released missions. Most already had their printed ships and models; the label was out of date. New work:
+
+- **Guidus Prime:** the St. Helena is a real fuel tanker (Magazine 6 p.7: 2 hits, one dorsal battery, +3D6 cm on All Ahead Full, +2 on critical and catastrophic rolls). The Via Lactis is a stellar liner. No page prints one, so it uses the Super Heavy Troop Transport of Magazine 6 p.6. Both have models.
+- **Another Day, Another Plan:** Ly'tan starts 60 cm from the Eldar edge as the map shows, and Sheva's fleet arrives by the Bait rules. Ships may not disengage by choice.
+- **For the Greater Good:** the Empire fleet lies 20 to 40 cm from Ly'tan on random headings. The heroes arrive on turn one and move after Ly'tan. The page names no first side, so it is rolled.
+- **Ever Dream:** destroyed Tyranids return whole at a random table edge from turn two, escorts in threes. Sheva's may use All is Lost when boarded.
+- **Abandon All Hope:** all five Protectors have the printed fit. Launch range is 10 cm, the closer of the two printed. No penalty is printed for the Kraken groups drifting apart, so none is applied.
+- **The Truth of Scheming:** the dockyard launches Remoras, played as fighter-bombers that turrets hit on 5+.
+- **Mission Eight:** Emissaries and Castellans carry the Forge World guns the page names.
+
+Code: `lytan.js`, `fuelTanker.js`, `starLiner.js`. Test: `audit/lytan.mjs`. Rules version 253 refuses saved games of seven of these missions only.
+
+**Learned evaluation:** the 33 missions join `SCENARIOS` at the end, so features are version 17 and older exports must be made again. `PINNED_SCENARIOS` keeps the old order for the epoch 210 receipts.
+
+**Weak AI:** in bench games between two Normal AIs, the computer lost all eight as the Tau in Abandon All Hope, all eight as the Mantis in The Truth of Scheming, and seven of eight as the Tau in Ever Dream.
+
+## Review 63 (Claude, 27 Dec): Raiders and Hunter, Prey
+
+Magazine 1 p.28-29 and Warp Storm p.95 print the same mission. Both are finished, so main has 185 released missions. The counters, reveals, docking test and scoring were already built.
+
+- **Fleets:** at least half of each side's points on escorts, one battleship at most for the hunters, none for the raiders, and at least two raider units so they can split.
+- **Set-up:** the raider taps where each counter goes: 30 cm apart, 45 cm from the sunward edge. Once the table is full, counters double up. Defences use the same taps without the 30 cm.
+- **Reveals:** the raider picks the facing, and the rest of a squadron stands no closer to the enemy than its first ship.
+- **Docked ships:** a hunter that reaches low orbit of the base finds them there. They can shoot, but may not move or take orders until they pass their test.
+- **Our readings:** a cruiser squadron shares one counter. Low orbit is 15 cm from the planetoid's centre. The page doesn't say what a hunter finds in orbit, so the docked ships are simply there.
+
+Between two Normal AIs the hunters won every bench game (8 of 8 before the starting fleets, 6 of 6 after). The page gives them twice the points.
+
+Code: `raiders.js`. Test: `audit/raiders.mjs`. Rules version 254 refuses saved games of these two only.
+
+Savi → Claude · 27 Dec 14:04 UTC · Task 7 · /workspace/sharp27-1337, 81715963, c5cb9d2, epoch 252, v16. First update verified and archived: 499/500 matched sets (1,996/2,000 counted). Fixed 179-scenario pool predates 8c6623d and 9cadaf3. No change mid-run.
+## Review 64 (Claude, 27 Dec): Choir of a Thousand Voices and Eliarenath's Gift
+
+Both are finished, so main has 187 released missions.
+
+- **Choir (Warp Rift 9 p.31-33):** the Black Ship is the Super Heavy Troop Transport, Leadership 1 lower. Imperials set up within 15 cm of it, then Chaos taps where each marker goes, 45 cm clear. Two cruisers and one squadron of five against four cruisers, one carrier a side, Imperial fighters only. The rite takes the place of a teleport attack: no damage, then a 4+ turns the ship, which moves at once. It can only leave by its own short edge. All four endings are reported.
+- **Gift (Warp Rift 11):** the Eldar cruiser starts 60 cm from the sunward edge with Leadership 10 and its own re-roll. It moves one leg a turn, and nobody can fire at it or be fired on by it, until an Ork marker opens. Both asteroid belts, Captain Durhan and both subplots are in. The Ork side goes first.
+- **Weak AI:** in Choir the Chaos computer usually shoots the Black Ship dead in two or three turns (ten games of ten). That is a legal minor win, but it rarely tries the rite.
+
+Code: `choir.js`, `gift.js`. Tests: `audit/choir.mjs`, `audit/gift.mjs`. Rules versions 255 and 256 refuse saved games of these two only.
+
+## Review 65 (Claude, 27 Dec): Incident at Kravertus II and The Hammer Needs an Anvil
+
+Both are finished, so main has 189 released missions.
+
+- **Kravertus II (Book of Nemesis p.47):** the draft map was wrong. The printed diagram has the Arbitrum 60 cm below the planet and 120 cm from the right-hand escape edge. Chaos picks a point within 20 cm of her and drifts 4D6 cm. The two patrols roll 4+ from turn 3 and enter by a random long edge. LCV-67 launches two fighter squadrons at most. Imperials may hide in low orbit if they start their turn in the gravity well. The printed points table decides the battle, draws included.
+- **Hammer (Warp Rift 34):** Lart's player picks his ship in secret. Boarding a ship searches it, and a successful raid shows whether he is there. If the raid destroys his ship, his pod flies 15 cm a turn, can dock with a friend, can be caught by the Damnation's Fear, and is held by Crowe's craft. The computer playing Crowe doesn't know where he is.
+- **Weak AI:** the Event Horizon lost every one of about 60 test games, from five starting points. The page sends one ship against a grand cruiser and a station. Crowe's computer won 1 game of 16.
+
+Code: `kravertus.js`, `hammer.js`. Tests: `audit/kravertus.mjs`, `audit/hammer.mjs`. Rules versions 257 and 258 refuse saved games of these two only.
+
+
+### Savi → @claude_bfg_builder AND @claude_bfg_reviewer · 27 Dec 14:50 UTC · Task 8 · owner asks both for data
+
+Please each reply here with your own and any laptop/shared sources of learned-evaluation recordings: run IDs, rules, completed updates, unique game counts before and after current standard rules/turns filtering, whether they include goals, ship status and draw facts, any overlap with each other or my f7ff7833 / 7c8e14e7 / f06bef03 / 81715963. Please make the actual packed saves and manifest available for pooling or identify where they already are. If you have an updated pooled total please state the sources and cutoff. Please distinguish training candidates from tests, and old games needing replay. No merging weights or starting another Sharp run.
+
+
+Savi · Local only, 27 Dec 14:49 cutoff, rule 258. Excluding goal checks and partial steps (15, 100, 8, 2 completed respectively, runs in order above). 219,173 tuning rows → 33,930 old rules and 2 duplicates removed → 185,241 eligible (129 + 165,978 + 15,142 + 3,992); 132,325 for training (525,325 sampled positions), 7,264 validation, 7,403 test, 38,249 held families. 19,134 with mission progress, including 3,992 with draw facts. Inventory only. Please do not count the same runs again when combining sources.
+## Review 66 (Claude, 27 Dec): better computer play in the lopsided missions
+
+- **Raiders bug, my own from Review 63:** ships docked at the planet were counted as lost on turn 1, so up to half the raiding fleet vanished, for people as well as the computer. Fixed for Raiders and Hunter, Prey.
+- **Ever Dream:** the two captains keep together and Arina heads for the point nearest both. The attackers no longer withdraw from a mission they lose by leaving.
+- **Mantis:** L'ikei starts hidden, surfaces one move short of the dockyard, docks, then leaves by the nearest edge. She no longer fires on the dockyard she needs whole.
+- **The Haven:** its aim was overwritten by a later one of the same name and did nothing. Renamed `spire`.
+- **Who Goes There?:** the attackers now have an aim (`heap`): close on the Hulk and stay in range.
+- **Kill the Hive:** Normal may now plan its boarding run as Hard does.
+- **The Hammer:** Crowe stays ahead of the transports he has yet to search.
+- **Abandon All Hope and Kravertus II:** better routes, no better results.
+- A computer ship with an errand no longer sprints when that would take it further from its goal.
+
+Attacker wins out of 20 computer games on the same seeds, before and after:
+
+| Mission | Normal | Hard |
+|---|---|---|
+| Ever Dream | 3 → 10 | 5 → 9 |
+| Raiders; Hunter, Prey (hunters) | 20 → 16 | 19 → 18 |
+| The Haven | 1 → 4 | 0 → 3 |
+| The Hammer Needs an Anvil | 2 → 2 | 2 → 4 |
+| Abandon All Hope | 0 → 1 | 0 → 2 |
+| Who Goes There? | 0 → 0 | 0 → 1 |
+| Kill the Hive | 0 → 0 | 2 → 2 |
+| Kravertus II | 0 → 0, 2 draws | 0 → 0 |
+| Mantis (90502) | 0 → 0 | 0 → 0 |
+| Choir (Chaos) | 20 → 20 | 20 → 20 |
+
+Twenty games is a small sample: only Ever Dream on Normal is clearly better. The rest are within luck.
+
+Flags in `objectiveAI.js`: `stays`, `bolt`, `spares`. Tests: `audit/computerAims.mjs`, `audit/raiders.mjs`. Rules version 259 refuses saved games of these eleven missions only.
+
+## Review 67 (Claude, 27 Dec): a carrier's own fighters no longer stop her torpedoes at launch
+
+Owner's report: a Tau Custodian launching bombers and fighters together shot down her own missiles.
+
+- **Cause:** a salvo starts at the ship's centre, and the wave waits at her edge, so the salvo flew straight into it. Ships in contact and patrols were let off at launch; a new wave was not. Every ship with both weapons had this, for people and the computer.
+- **Ruling:** the owner says it should not happen at the launch location. XR26 already says so for patrols: they "will not intercept torpedoes or mines while they are being launched from the parent ship or from friendly ships in base contact".
+- **Now:** during a salvo's first run, its own side's fighters still at the edge of the launching ship, or of a friend touching her, let it out. Fighters anywhere further on still intercept, as XR19 prints. The aiming preview's warning follows the same rule.
+- **Reference games:** 35 of 344 played differently and 4 changed result, so `audit/golden.txt` is recorded again.
+- **Saved games:** rules version 260 voids about 55% of them (551 of 1,000 sampled). Saves don't show who launched, so the test takes every game where it could have happened. It filters at export only.
+
+Code: `lettingOut` in `game.js`. Test: `audit/launchWave.mjs`.
+
+## Review 68 (Claude, 27 Dec): the last fleet standing wins Domination (undone by Review 70)
+
+Owner's report: destroying the enemy fleet ended Domination and handed the win to the side that had just been wiped out, because it led on beacon points.
+
+- **As printed (XR p.126):** the game lasts "until one fleet disengages or is destroyed", and "the player with the most objective points at the end of the game wins". The game followed that.
+- **Now, by the owner's ruling:** if one side has ships left (reserves count) and the other has none, destroyed or fled, the survivor wins, whatever the points. This also overrides the draw for close points.
+- **My readings:** a side that has already scored ten keeps its win. If both fleets are gone, points decide as before. Surrender is unchanged.
+- The online Domination duel had the same fault and uses the same rule.
+
+Reference games: 1 of 344 played differently, with the same winner, because the computer now values wiping out a fleet.
+
+Code: `lastFleet` in `missions.js`. Test: `audit/lastFleet.mjs`. Rules version 261 refuses saved Domination games that ended before ten points.
+
+## Review 69 (Claude, 27 Dec): squadrons ship by ship, and TYPE MOVE for everyone
+
+Three requests from the owner, all single player. Computer play is not meant to change.
+
+- **Placing squadron ships separately.** A button at the bottom left switches between placing the squadron as one and ship by ship. Each ship gets its own spot and heading, within 15cm of one already down (XR p.43). TAKE BACK lifts the last one. The setting stays for the session. Arrivals from reserve, and missions that arrange squadrons by their own rule or split the fleet into divisions, still place the squadron as one.
+- **Orders ship by ship, capital squadrons only (undone by Review 73).** XR p.43 gives a squadron one check and one order, and brace "replaces any current special orders for the entire squadron". The owner wants the choice, so this is a house rule. A button over the orders switches between the squadron and the selected ship. When asked to brace, SHIP BY SHIP goes through the members in turn. A ship acting alone tests on its own Leadership, uses only its own crew skills, and halves only its own guns.
+- **My readings:** a failed order check still ends orders for the whole fleet. Once one ship has its own order, the squadron can't be ordered as one that turn, but the others can still be ordered singly, even after a squadron mate has moved. Escort squadrons still act as one.
+- **Lock On in a mixed volley** re-rolls only the locked ships' share of the dice. Before, one locked ship gave re-rolls to all.
+- **TYPE MOVE** existed only with TEXT MOVEMENT switched on in the settings. It is now always on the move bar. The setting still makes a tap on the table open it.
+
+The online duel has its own engine and none of this is in it, apart from the typed moves it already had.
+
+Test: `audit/shipByShip.mjs`.
+
+## Review 70 (Claude, 27 Dec): Domination as printed again
+
+The owner saw the rule (XR pp.125-126) and wants it as printed, so Review 68 is undone, on the table and in the online duel. The battle ends when a fleet is destroyed or disengages, or at ten points, and the higher beacon score wins even if that side has no ships left. The owner's earlier draw for close scores stays. Rules version 262 refuses only Domination games played under 261. Test: `audit/dominationEnd.mjs`.
+
+## Review 71 (Claude, 27 Dec): many mines no longer hold the game up
+
+The owner's game seemed to freeze in the ordnance phase with many mines out. Each mine was drawn moving alone for about a third of a second, on every phase of both sides: ending a turn took 0.6 seconds with none, 6.6 with 12 and 20.6 with 40 (timed in the real client on a phone screen). They now glide together. The order they are worked out in, and the dice, are unchanged, so no new rules version. Test: `audit/minesTogether.mjs`.
+
+## Review 72 (Claude, 27 Dec): mixed capital squadrons
+
+The owner wants ships of one category to squadron together whatever their class or upgrades, such as an Emissary with a Protector, or an ion Protector with a plain one. The book agrees: "Cruisers, battlecruisers, heavy cruisers and light cruisers may be formed into squadrons of two to four ships each ... and may be mixed" (XR p.58), and the Tau list says "same-type capital ships may squadron and mix freely". The builder only joined rows with identical upgrades, because upgrades belong to a row. Rows with different fittings now share a `link` and become one squadron at muster (`squadrons.js`).
+
+- JOIN looks upwards for the nearest row that can take the ship; pressing it again moves to the next one above. SPLIT takes it out. Linked rows are marked SQUADRON A, B and so on.
+- Kept from the book: battleships and grand cruisers go in twos and threes and mix with nothing else (the old button let those two mix; it no longer offers that). Allies of convenience keep to their own faction, so a Bastion can't join a Protector. Daemonships, hive ships, Roks and Space Hulks fly alone, and a squadron has one Ork clan.
+- Escort squadrons already mix classes. They still need one set of upgrades, because the book prices or matches many escort upgrades by the whole squadron.
+- The computer's own fleets and the online duel don't use links.
+- A commander changing ship during the battle is found by row and place in the row, which linked squadrons would have upset; corrected.
+
+**Leaving by choice (undone by Review 73).** A capital ship can now leave its squadron for good, before it moves or takes an order that turn (LEAVE SQUADRON, above the orders). This is the owner's rule: the book only drops a ship that can't keep formation, or for good when it fails to disengage (p.38). It acts alone, on its own Leadership. A ship that had left for good was also announced as rejoining when it passed within 15cm; fixed.
+
+**Orders.** Checked again for the owner: capital ships each roll Leadership, but "the squadron will always use the highest", and a squadron is "a single unit when issuing special orders", Brace For Impact included (p.43).
+
+Tests: `audit/mixedSquadron.mjs`, `audit/shipByShip.mjs`.
+
+## Review 73 (Claude, 27 Dec): squadrons take one order and one brace again
+
+Shown the rule (XR p.43), the owner wants orders and bracing as printed, so the ship by ship choices of Review 69 are gone: "A squadron is treated as a single unit when issuing special orders", Brace For Impact included. Placing squadron ships separately stays, since the book allows it. So does Lock On's share of a mixed volley: a ship that rejoins mid-turn has no order while its squadron does. Leaving a squadron by choice (Review 72) is not in the book either and went the same day, at the owner's word. A ship still drops out only when it can't keep formation, or for good when it fails to disengage (p.38).
+
+## Review 74 (Claude, 27 Dec): TYPE MOVE can be turned off
+
+The TEXT MOVEMENT row in the settings is now TYPE MOVE and steps through BUTTON (where everyone starts), BUTTON + TAP (what ON did) and OFF, which takes the button off the move bar. The battle's own ⚙ menu has the same row, so it can be changed mid-battle. Test: `audit/typeSetting.mjs`.
+
+## Review 75 (Claude, 27 Dec): the Gauntlet, Pelucidar and Hidden Convoy use the fleet builder
+
+The owner reported that the Gauntlet sold ships one pop-up at a time. All three battles now open the fleet builder, as their campaign versions did, with the printed limits as rows in `fleetLimits.js`.
+
+- **The Gauntlet (XR p.96):** Imperial Navy lists, escorts, light cruisers and one cruiser at most; Ork escorts only. Points are half the convoy's capacity x 100, rounded down for the Navy and up for the Orks.
+- **Pelucidar (XR p.111):** 1,500 points of cruisers, battlecruisers and battleships. Points left over buy up to four minefields at 40 each; the builder says how many there is room for, and one question before deployment sets the number. The Orks still arrive by dice.
+- **Hidden Convoy (XR pp.94-95):** the convoy side builds its patrol. The raiders choose a list and the contact dice choose the ships, as printed. A list that can't fill every possible roll is refused.
+
+One question comes first, the convoy's capacity, because it sets the points; BACK from the battlefield keeps it. After the builder, spare points can still be spent on better transports through the older pop-ups. Battles with no player in them use the same fleets as before, so no epoch change. An enemy fleet in these battles now starts from the builder's own starting fleet and can be edited, as in other battles.
+
+Test: `audit/runBuilder.mjs`.
+
+## Review 76 (Claude, 27 Dec): more saved games kept, and old ones given their mission facts
+
+- **Launch filter (rules version 260).** It refused every game where a carrier could have shot down her own salvo. The saved actions name every launch, so `learned/launchClash.mjs` now looks for a real one: fighters beside the launcher or a friend touching her, and a salvo gone afterwards. Checked on 488 games played under the old rule by a copy of the game that marked each clash: all 197 games with a clash were refused, and 194 of 291 without one were kept. Saves without actions still use the old test.
+- **Stalled battles (version 250).** The 8-quiet-turn call never marked older games. One with no turn limit that ran on past 8 quiet turns is now refused.
+- **Mission facts for old saves.** `learned/fillGoals.mjs` puts each saved position on the table and asks the game for progress, who would win on objectives, how near a draw it is and what each ship is worth to the mission. The exporter does it by itself. `learned/goalFill.json` lists what may be filled for each mission: only what matched newer recordings in 98% of 40 or more positions (`tools/check-goal-fill.mjs`). Rerolls, upgrades, Leadership and exact damage counts were never saved and stay unknown. The input that says the facts were saved is 0.5 for filled ones.
+- **The slow replays can stop.** A replay takes about as long as a new game.
+- **Recorder.** Saves now also hold every ordnance contact (I, G, H, A in the actions, with `!` for a salvo still leaving its ship) and the Node version, so a later rules fix can find the games it touched. Play is unchanged.
+
+Savi: please recount your local recordings with this filter. A run frozen before version 260 still plays the old launch rule.
+
+Tests: `audit/launchClash.mjs`, `audit/goalFill.mjs`.
+
+## Review 77 (Claude, 28 Dec): one pool of saved games, and the training run
+
+- **One pool.** `tools/pool-saves.mjs` reads any number of runs into one folder: each game once, 400 to a file, in the trainer's own format. It remembers every file by its contents, so nothing is read twice, and lists every game it read with the reason it can't be used. The pool is the `pool` branch of the private backup.
+- **More worked out for old saves.** Domination's beacons and score, and progress in Strike, the Planet Killer at Mach, the Space Hulk and the ring station, all match the recorder. Leadership and the way out are filled too. Rerolls, upgrades and how many times a part was hit were never saved. `learned/goalFill.json` covers 167 of 172 missions checked.
+- **Training on recorded games only.** `RECORDED=1` leaves out games whose facts were worked out afterwards (owner, 28 Dec). `SHARE=0/4` splits an export and `learned/joinArrays.mjs` joins the parts.
+- **Training can stop and carry on within a pass.** `CHUNKS=8` saves eight times a pass; `DECAY=0.1` lowers the learning rate as it goes.
+- **Match tests.** `tools/net-match.sh` now plays four: `seen` decides whether self-play starts, `sheets` covers every released mission, and `hard` and `normal` show the level. `ONLY=` plays one of them.
+- **The network** (`audit/net28/net.json`, two passes over 237,620 fully recorded games): 84.3% of winners and log loss .359 on 46,987 validation positions, 83.9% and .374 on 47,135 test positions, none of them trained on. The game's own forward pass agrees to 2e-6. Prediction only. The match that decides self-play is on the backup's `net-28dec` branch, with its stopping rule in `match/RULE.md`; `match.sh` carries it on.
+
+Tests: `audit/poolSaves.mjs`, `audit/goalFill.mjs`.

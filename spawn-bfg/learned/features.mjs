@@ -4,7 +4,7 @@
 // entity features; it computes the pair relations from the GEO columns with pairs.py, which test_parity checks against
 // pairs() here.
 
-export const VERSION = 16   // 16: how near a quiet battle is to being called, and whether its score now is a draw. 15: mission score, progress, markers and what each ship is worth to it; damage counts, upgrades and Marks, Leadership, rerolls; ships off the table; missions without a turn limit. 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
+export const VERSION = 17   // 17: the 33 Distant Darkness and Magazine missions with real ships join SCENARIOS at the end. 16: how near a quiet battle is to being called, and whether its score now is a draw. 15: mission score, progress, markers and what each ship is worth to it; damage counts, upgrades and Marks, Leadership, rerolls; ships off the table; missions without a turn limit. 14: terrain as it stood at each position. 13: substitute-ship sheets leave SCENARIOS (owner 17 Dec). 12: 12: the 211 verified fan scenarios join SCENARIOS. 11: 11: positions on the 180 x 120 table. 10: ordnance by source faction, weapon rules, saves, flags and kind. 9: never truncate active ordnance. 8: attack-craft waves by kind. 7: 7: guns and lances by exact arc combination. 6: 6: weapon special rules per ship, mines as pieces, sum pooling. 5: 5: context codes (scenario family/sub-family, faction and fleet list per side). 4: rule-set slots
 const HW = 9, HD = 6, CM = 0.1                       // half table width and depth, and one cm, in game units
 export const MAX_ENT = 128   // most pieces before blast markers are dropped
 
@@ -21,19 +21,24 @@ const TERRAIN = ['planet', 'moon', 'rocks', 'cloud', 'rift', 'ring']
 export const SCENARIOS = 'iyanden clash fleet engage raid daemon131 blockade chance assault parol132 bait navigate domination storm convoy clashline ambush rear spaceport rescue surprise136 alien135 purge strike escalation docks breaker mach pelu hidden gauntlet'.split(' ')
 // Every verified fan sheet (task 3, 17 Dec; audit/verification-ledger.md), appended so the built-in indices keep their place.
 export const FAN_SCENS = 'fan10001 fan10002 fan10021 fan10025 fan10029 fan10053 fan10061 fan10069 fan10073 fan10077 fan10085 fan10093 fan10101 fan10102 fan10103 fan10111 fan10131 fan10136 fan10141 fan10146 fan10151 fan10171 fan10201 fan10202 fan10206 fan10211 fan10216 fan10231 fan10236 fan10241 fan10246 fan10256 fan10261 fan10266 fan10276 fan10416 fan10501 fan10506 fan10511 fan10516 fan10526 fan20006 fan20101 fan20106 fan20111 fan20116 fan20201 fan20206 fan20301 fan30002 fan30003 fan30006 fan30011 fan30016 fan30026 fan30031 fan30036 fan30101 fan30102 fan30103 fan30104 fan30106 fan30116 fan30201 fan30202 fan30501 fan30502 fan30506 fan30511 fan40002 fan40003 fan40004 fan40005 fan40006 fan40007 fan40008 fan40011 fan40016 fan40021 fan40101 fan40102 fan40111 fan40116 fan40121 fan40126 fan40131 fan40201 fan40202 fan40206 fan50002 fan50011 fan50021 fan50026 fan50036 fan50041 fan50046 fan50051 fan50101 fan50102 fan50103 fan50106 fan50111 fan50116 fan50202 fan50401 fan50406 fan50501 fan50506 fan60002 fan60003 fan60004 fan60005 fan60011 fan60016 fan60026 fan60031 fan60101 fan60106 fan60201 fan60202 fan60203 fan60206 fan60211 fan60216 fan60501 fan60502 fan60503 fan70001 fan70011 fan70016 fan70101 fan70102 fan70103 fan70106 fan70111 fan70116 fan70121 fan70126 fan70136 fan70141 fan70206 fan70211 fan70501 fan70506 fan70511 fan80002 fan80026 fan80031 fan80101 fan80102 fan80106 fan80111 fan80116 fan80121 fan80126 fan80201 fan80206 fan80211 fan80501 fan80506 fan80511 fan80521 fan80526 fan90001 fan90002 fan90004 fan90006 fan90011 fan90016 fan90021 fan90026 fan90031 fan90036 fan90041 fan90046 fan90051 fan90056 fan90061 fan90066 fan90101 fan90102 fan90103 fan90104 fan90105 fan90106 fan90113 fan90117 fan90121 fan90125 fan90129 fan90133 fan90141 fan90145 fan90149 fan90153 fan90157 fan90161 fan90165 fan90169 fan90173 fan90177 fan90181 fan90185 fan90201 fan90401 fan90402 fan90403 fan90406 fan90411 fan90501 fan90502'.split(' ')
-// Owner 17 Dec: sheets that use substitute ships are incomplete and stay out of tuning and learned evaluation:
+// Owner 17 Dec: sheets that used substitute ships stayed out of tuning and learned evaluation:
 // every Project Distant Darkness scenario, Guidus Prime (tanker, liner, tender), Centris (Relentless, Hellfire), Antioc 2 (prototype), Cat and Mouse (Diasporex).
-export const SUBST_SCENS = new Set('fan10077 fan10101 fan10111 fan10136 fan10276 fan10501 fan10516 fan20006 fan20111 fan30031 fan30102 fan30106 fan30502 fan30511 fan40011 fan40016 fan40101 fan40102 fan40131 fan50102 fan50401 fan60004 fan70001 fan70101 fan70111 fan70141 fan70511 fan80002 fan90102 fan90103 fan90201 fan90501 fan90502'.split(' '))
+const lateFans = ('fan10077 fan10101 fan10111 fan10136 fan10276 fan10501 fan10516 fan20006 fan20111 fan30031 fan30102 fan30106 fan30502 fan30511 fan40011 fan40016 fan40101 fan40102 fan40131 fan50102 fan50401 fan60004 fan70001 fan70101 fan70111 fan70141 fan70511 fan80002 fan90102 fan90103 fan90201 fan90501 fan90502'.split(' '))
+/* Missions still flying substitutes. None since 27 Dec. */
+export const SUBST_SCENS = new Set()
 // Never compact the recorded feature slots: pairedBudget needs the original order.
-const recordedFans = FAN_SCENS.filter(s => !SUBST_SCENS.has(s))
+const recordedFans = FAN_SCENS.filter(s => !lateFans.includes(s))
 SCENARIOS.push(...recordedFans)
+export const PINNED_SCENARIOS = [...SCENARIOS]
+// Released on 27 Dec, after the slots above were recorded. Add later missions to the end.
+SCENARIOS.push(...lateFans)
 export const soloDrill = s => s === 'fan80102'
 // 19 Dec: explicit generic/print-only trials. Keep the ids reserved until source and runtime agree.
-const draftTrials = new Set('fan50011 fan50026 fan90021 fan90169'.split(' '))
+const draftTrials = new Set('fan50011 fan90021 fan90169'.split(' '))
 export const heldTrial = s => soloDrill(s) || draftTrials.has(s)
 // Owner, 23 Dec: only finished missions train. Each joins the next run once it is released.
 const finished = new Set(releasedKeys)
-export const TRAIN_FAN_SCENS = recordedFans.filter(s => finished.has(s) && !heldTrial(s))
+export const TRAIN_FAN_SCENS = [...recordedFans, ...lateFans].filter(s => finished.has(s) && !heldTrial(s))
 export const MINDS = ['sharp', 'heur']
 // the rule set (game.js rulesKeys): one block of slots per axis, base rules then turn structure. Each block keeps spare
 // slots so a new rule set or mode takes a free slot without changing the input layout; the block's last slot catches
@@ -225,8 +230,8 @@ export function encode(rec, k) {
   // bfgMind already in team order
   const mindUs = rec.minds?.[p], mindThem = rec.minds?.[1 - p]
   /* No turn limit is Infinity in a live game and null once saved. */
-  const max = Number.isFinite(snap.max) && snap.max > 0 ? snap.max : 0, ours = v => p ? -v : v, saved = snap.rr ? 1 : 0, v = snap.verdict, points2 = snap.marks?.points
-  /* The mission: whether these facts were saved, who would win on objectives now, progress towards the goal, marker points, rerolls, and ships gone or held back. */
+  const max = Number.isFinite(snap.max) && snap.max > 0 ? snap.max : 0, ours = v => p ? -v : v, saved = snap.rr ? 1 : 'prog' in snap ? .5 : 0, v = snap.verdict, points2 = snap.marks?.points
+  /* The mission: whether these facts were saved (a half when fillGoals.mjs worked them out), who would win on objectives now, progress towards the goal, marker points, rerolls, and ships gone or held back. */
   const mission = [saved, Number.isFinite(v) ? 1 : 0, ours(v ?? 0) > 0 ? 1 : 0, ours(v ?? 0) < 0 ? 1 : 0, ours(snap.prog ?? 0), points2 ? 1 : 0, (points2?.[p] ?? 0) / 10, (points2?.[1 - p] ?? 0) / 10,
     (snap.rr?.[p] ?? 0) / 3, (snap.rr?.[1 - p] ?? 0) / 3, side.left[p], side.left[1 - p], side.reserve[p], side.reserve[1 - p], (snap.g?.first ?? 0) === p ? 1 : 0, snap.turn / 10, max ? 0 : 1,
     snap.draw ? 1 : 0, snap.draw?.[0] ?? 0, snap.draw?.[1] ?? 0]   // the draw rule (stalemate.js): saved, quiet spell 0 to 1, level now

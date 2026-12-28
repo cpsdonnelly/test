@@ -4,6 +4,12 @@ const stock={escort:true,transport:.5,hp:1,speed:15,pivot:0,turn:45,shields:1,ar
 // Magazine 4, p12. Printed Ld including the penalty belongs to the manifest.
 export const forgeTender={title:'Goliath Forge Tender',kind:'cr',transport:1,tender1081:true,hp:6,speed:15,pivot:10,turn:45,shields:2,armor:5,armorFront:5,turrets:2,weapons:[
  ...['port','starboard'].map((mount,j)=>({mount,name:mount+' battery',range:15,fp:3,arc:j?'right':'left'})),{...broad(3,15),mount:'dorsal'}]}
+/* Magazine 6 p7, Super Heavy Fuel Transport. Printed Ld 7 already belongs to the manifest.
+   No page prints a stellar liner. It uses the Super Heavy Troop Transport, Magazine 6 p6, whose Magazine 7 price is the liner's 20. */
+const superHeavy=title=>({title,kind:'cr',transport:1,thrustDice:3,hp:2,speed:15,pivot:10,turn:45,shields:1,armor:5,armorFront:5,turrets:1,
+ weapons:[{...broad(2,15),mount:'dorsal'}]})
+export const fuelTanker={...superHeavy('Super Heavy Fuel Transport'),volatile:2}
+export const starLiner=superHeavy('Stellar Liner')
 /* Navis Mercantilis, Warp Rift 19 p.4-8. `holds` is the printed transport capacity. */
 const merchant=(title,holds,hp,armor,shields,turrets,side,top=side)=>({title,holds,...(hp===1?{escort:true}:{kind:'cr'}),transport:1,tender1081:true,hp,speed:15,pivot:0,turn:45,shields,armor,armorFront:armor,turrets,weapons:[
  ...['port','starboard'].map((mount,j)=>({mount,name:mount+' battery',range:15,fp:side,arc:j?'right':'left'})),{...broad(top,15),mount:'dorsal'}]})
@@ -51,7 +57,7 @@ export function raidOptions(roll,ships,classes,points){
 }
 export const evacuationEscorts=[[['lunar'],Array(4).fill('cobra')],[['gothic'],Array(4).fill('cobra')],[['dauntless'],['dauntless'],['cobra','cobra']],
  [Array(4).fill('sword'),Array(4).fill('sword')]]
-export const freight500={tarask,forgeTender,...merchants,decoy502:{...stock,title:'Q-Ship',transport:1,noCredit501:true,shields:2,turrets:2,weapons:[broad(3,30),{name:'Lance',arc:'front',range:30,lance:1}]},escort501:{...stock,title:'Escort Carrier',transport:1,noCredit501:true,hp:2,turrets:2,weapons:[{...broad(2,15),mount:'dorsal'},{name:'Launch bays',mount:'bays',bays:2,arc:'front',decks45:{port:1,starboard:1},loaded:true}]},clip500:{...stock,title:'Fast Clipper',speed:20,weapons:[]},armed500:{...stock,title:'Armed Freighter',weapons:[broad(3,30)]},bulk500:{...stock,escort:false,title:'Heavy Transport',transport:2,kind:'cv',hp:6,pivot:10,shields:2,turrets:2,weapons:[...['left','right'].map(arc=>({name:'Side batteries',fp:3,range:15,arc})),{...broad(2,15),mount:'dorsal'}]}}
+export const freight500={tarask,forgeTender,fuelTanker,starLiner,...merchants,decoy502:{...stock,title:'Q-Ship',transport:1,noCredit501:true,shields:2,turrets:2,weapons:[broad(3,30),{name:'Lance',arc:'front',range:30,lance:1}]},escort501:{...stock,title:'Escort Carrier',transport:1,noCredit501:true,hp:2,turrets:2,weapons:[{...broad(2,15),mount:'dorsal'},{name:'Launch bays',mount:'bays',bays:2,arc:'front',decks45:{port:1,starboard:1},loaded:true}]},clip500:{...stock,title:'Fast Clipper',speed:20,weapons:[]},armed500:{...stock,title:'Armed Freighter',weapons:[broad(3,30)]},bulk500:{...stock,escort:false,title:'Heavy Transport',transport:2,kind:'cv',hp:6,pivot:10,shields:2,turrets:2,weapons:[...['left','right'].map(arc=>({name:'Side batteries',fp:3,range:15,arc})),{...broad(2,15),mount:'dorsal'}]}}
 export async function book500(fs,d,capacity,left,ask,charge=()=>{}){
  const initial=left;
  const full=[],heavy=[];let n=capacity;

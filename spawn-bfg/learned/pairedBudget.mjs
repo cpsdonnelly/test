@@ -1,4 +1,4 @@
-import {SCENARIOS} from './features.mjs'
+import {PINNED_SCENARIOS as SCENARIOS} from './features.mjs'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 // The unpatched epoch-210 writer saved the played chapter but charged

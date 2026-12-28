@@ -2111,3 +2111,4 @@ The creator values minimalism. Keep text that changes a decision, identifies an 
 2026-12-23 · Green Tide campaign drafts: add Looted Cruisers to native catalogue. XR Orks L112–120, three native kroozers per looted cruiser. Dominator nova becomes front FP6 30cm Killkannon. Dev.
 2026-12-23 · Dev: Looted Cruisers in regular Green Tide muster as well as campaign drafts, separate from Save/Clear. Fixed rosters excluded.
 2026-12-23 · Dev: Hold On to Your Butts lowered from five ramming kills to one at creator request. Same saved counter and trophy.
+2026-12-27 · Owner asked for Random scenario + both factions. Solo Play → Random uses filtered, released battles with two open sides, no campaign/printed overrides. My pick: distinct factions, draw factions before sublists, avoid immediate scenario repeats when possible. Preview and reroll before committing; keep the pilot setting. No change to combat, training or player saves.

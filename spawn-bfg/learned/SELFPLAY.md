@@ -2,7 +2,7 @@
 
 The learned evaluation judges positions, the search picks moves with it, the games it plays teach the next network. One turn of that loop is a generation.
 
-**Starts when** a network beats the hand-written evaluation in `tools/net-match.sh`. A network that loses that match writes worse lessons than the tuned AI already gives. If it isn't settled, collect more tuned games first.
+**Starts when** a network beats the hand-written evaluation in `tools/net-match.sh`: the whole 95% range above 50% in `seen`, and not clearly below 50% in `sheets`. The matches against Hard and Normal only show its level. A network that loses that match writes worse lessons than the tuned AI already gives. If it isn't settled, collect more tuned games first.
 
 ## One generation
 

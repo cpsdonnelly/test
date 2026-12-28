@@ -7,6 +7,28 @@ const attalidLord={title:'Chaos Lord of Tzeentch',ld:8,rerolls:1,pts:0}
 const lead=(title,ld,rerolls,first)=>({title,ld,rerolls,pts:0,first})
 const knights={boardingBonus:1,scornsSlaanesh:true}
 export const printedRosters={
+ /* Warp Rift 34, PDF p.45. Leadership is printed for the two leaders only. The Sunstar is the eight-hit Galleon with
+    the Rogue Trader +1 shield; the Cargo Transports are the rulebook's. */
+ hammer:{
+  atk:{list:'banisher',rows:[
+   ['Damnation’s Fear',10,null,['inqcruiser'],[],{...lead('Inquisitor Lord Crowe',10,1,true),ord:'Hereticus'},{huntsLart:true,staysOn:true,guard415:'Hereticus',sisters:true}]]},
+  def:{list:'wolf509',rows:[
+   ['Sunstar',9,null,['rtgalleon'],[],null,{lartFleet:true,staysOn:true,shields:3}],
+   ['Armed Freighter 1',null,null,['armed500'],[],null,{lartFleet:true,staysOn:true}],
+   ['Armed Freighter 2',null,null,['armed500'],[],null,{lartFleet:true,staysOn:true}],
+   ['Cargo Transport 1',null,null,['transport'],[],null,{lartFleet:true,staysOn:true}],
+   ['Cargo Transport 2',null,null,['transport'],[],null,{lartFleet:true,staysOn:true}],
+   ['Cargo Transport 3',null,null,['transport'],[],null,{lartFleet:true,staysOn:true}],
+   ['Cargo Transport 4',null,null,['transport'],[],null,{lartFleet:true,staysOn:true}]]}},
+ /* Book of Nemesis, printed p.47. Both grand cruisers have Leadership 8; the patrols' is rolled. The Event Horizon's
+    torpedoes are rolled on the special torpedo table when she sets up. */
+ kravertus:{
+  atk:{list:'incursion',rows:[
+   ['Event Horizon',8,null,['repulsive'],['caps'],null,{staysOn:true}]]},
+  def:{list:'gothic',rows:[
+   ['Arbitrum',8,null,['vengeance396'],['trim','nav'],null,{staysOn:true}],
+   ['Patrol group Thames',null,null,['firestorm','firestorm','sword'],[],null,{staysOn:true,patrolGroup:'Thames'}],
+   ['Patrol group Rhein',null,null,['firestorm','sword','sword'],[],null,{staysOn:true,patrolGroup:'Rhein'}]]}},
  /* Warp Rift 5 p.27-29 (PDF p.28-30). Only the leaders' Leadership and the White Consuls' 9 are printed. The last three rows of each side arrive on a D20. */
  mobeel:{
   atk:{list:'gothic',rows:[

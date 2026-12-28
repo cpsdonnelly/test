@@ -3,7 +3,7 @@ import {loadGame} from './loadgame.mjs'
 import {hand256,warning256} from '../eligibility249.js'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const a=await loadGame('newGame G defaultBuild muster fleetOf deployPhase layout zonesOf click waits allowed236 buildWhy buildPts LISTS raiders242 patrol238 contactPick242'.split(' '))
+const a=await loadGame('newGame G defaultBuild muster fleetOf deployPhase layout zonesOf click waits allowed236 buildWhy buildPts LISTS raiders242 patrol238 contactIssue'.split(' '))
 const lists=Object.keys(a.LISTS),tick=()=>new Promise(r=>setTimeout(r,0))
 let seed=584;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 for(const mode of [0,1,2,3])for(const atk of [0,1]){
@@ -38,11 +38,7 @@ for(const n of [3,4,5,6,7]){
   if(atk)continue;const held=lists.filter(l=>warning256(l,a.raiders242(l,atk),n));const patrols=lists.filter(l=>a.LISTS[l].fac!=='tyranids'&&a.patrol238(1-atk,l).units.length)
   guard=patrols.length
   
-  const pick=a.contactPick242(0,1),blocked=[]
-  for(let k=0;k<lists.length;k++){
-   await tick();const q=g.prompt;assert(q);if(q.yes==='NEXT LIST')blocked.push(q.body.split('\n')[0]);q.res(q.yes==='NEXT LIST')
-  }
-  await tick();assert.equal(blocked.length,held.length);g.prompt.res(true);await pick
+  assert.deepEqual(lists.filter(l=>a.contactIssue({team:0,list:l})),held)
   for(const l in counts){const pools=a.raiders242(l,0)
    function visit(f,w){if(f.length===n){if(!hand256(l,pools,f))counts[l]+=w;return}for(const v of [1,4,5,6])visit([...f,v],w*(v===1?3:1))}visit([],1)
   }
@@ -50,4 +46,4 @@ for(const n of [3,4,5,6,7]){
  }
 }
 // Locate moving anchors for the accompanying review.
-readFileSync('game.js','utf8').split('\n').forEach((s,i)=>{if(/not within 40cm|G.blockCol = new Map|G.scen==='daemon131'&&|function (contactPick242|hiddenRun|raiders242|layout|allowed236|deployPhase)|YOU DEFEND|const entry=hand|function enter372|G.scen==='hidden'.*hiddenRun|G\.atk\s*=[^=]/.test(s))console.log(i+1,s.trim().slice(0,82))})
+readFileSync('game.js','utf8').split('\n').forEach((s,i)=>{if(/not within 40cm|G.blockCol = new Map|G.scen==='daemon131'&&|function (contactIssue|hiddenRun|raiders242|layout|allowed236|deployPhase)|YOU DEFEND|const entry=hand|function enter372|G.scen==='hidden'.*hiddenRun|G\.atk\s*=[^=]/.test(s))console.log(i+1,s.trim().slice(0,82))})

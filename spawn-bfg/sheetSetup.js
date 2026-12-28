@@ -36,8 +36,11 @@ export function chapterSeries(code){
 }
 const outerBattle={phenomena:'scatter',outerRoll:true}
 export const setupByCode={
- '90066':{setOut:['choirContacts']},
- '70116':{setOut:['giftContacts']},
+ '90066':{setOut:['blackShip'],zones:'blackShip',dress:['fighterDecks'],afterPlacement:'layChoir',phenomena:'scatter'},
+ '30036':{afterPlacement:'hideLart',turnStart:['podFlight'],standard:true,fleet:'printed',printed:'hammer',phenomena:'scatter',names:['CROWE','LART']},
+ '90106':{setOut:['kravertus'],turnStart:['hideInOrbit'],standard:true,fleet:'printed',printed:'kravertus',zone:4,phenomena:'scatter',planetPlaced:true,world:['kravertusWorld'],quest:{attack:true,dir:1},names:['CHAOS','IMPERIAL'],
+  late:{attack:false,edge:'long',groups:2,turn:3,near:4,rolls:[{need:4}]}},
+ '70116':{setOut:['giftContacts'],world:['giftBelts'],extraVP:'gift'},
  '70206':{setOut:['stackedDivisions']},
  '10231':{setOut:['chaosDivisions']},
  '10202':{setOut:['divisions']},
@@ -164,7 +167,7 @@ export const setupByCode={
  '10506':{...broken,lateZone:5},
  '10511':{standard:true,fleet:'veil',opening:'veil',...cool,phenomena:'optional'},
  '10516':{turnStart:['mantisMove','allyLock'],drive:warpEntries.deployed,standard:true,fleet:'allies',opening:'allies',zone:2},
- '20006':expedition,
+ '20006':{...expedition,standard:true,phenomena:'scatter',zones:'rising',entry:'trap',opening:'lytanBait',noWithdrawal:true},
  '20111':{dress:['brood'],zones:'rising',entry:'trap',standard:true,fleet:'rising',opening:'rising',brood:'rising'},
  '30011':{custom:true,initiative:'breakthrough',phenomena:'place'},
  '30016':{afterInitiative:'airRaid',turnStart:['tender','evacEvent'],page:{rule680:'Convoy first · cross the right edge for each transport’s points · each transport tests Leadership alone at −1 · D10 table from turn three'},evacuation:true,choice:'evacuation',zone:2,phenomena:'scatter',},
@@ -225,16 +228,16 @@ export const setupByCode={
  '90004':{turnStart:['debris'],standard:true,fleet:'diversion',opening:'diversion',names:['CROWE','DIASPOREX']},
  '90026':{turnStart:['solDrift','silentStrike'],...solFleet,solSeries:false,fleet:'hive',opening:'hive'},
  '90061':{turnStart:['slotFlights'],...slot,prizeCrew:true},
- '90102':{turnStart:['kraken'],...night,mission:'mines'},
+ '90102':{turnStart:['kraken'],...night,phenomena:'scatter',mission:'mines'},
  '90103':{turnStart:['scuttle'],board:'prizes',standard:true,fleet:'pursuit',opening:'pursuit'},
  '90104':{turnStart:['visionsPatrol'],visions:true,preferEscape:true,...broken,...cool},
  '90121':{standard:true,fleet:'final',opening:'final',heat:'none'},
  '90125':{holdDaemon:true,preferEscape:true,standard:true,fleet:'tears',opening:'tears',heat:'oblique'},
  '90145':{turnStart:['solDrift','silentStrike'],...sol,fleet:'stones',opening:'stones'},
  '90185':{turnStart:['corsairs'],standard:true,fleet:'grace',opening:'grace',...cool},
- '90201':{...expedition,second:true},
- '90501':{...night,mission:'rescue'},
- '90502':{dress:['mantis'],turnStart:['mantisMove','mantisAlarm'],drive:warpEntries.edge,settlement:'mantis',standard:true,fleet:'mantis',opening:'mantis'}
+ '90201':{...expedition,second:true,standard:true,phenomena:'scatter',opening:'lytanStand',turnStart:['heroesArrive']},
+ '90501':{turnStart:['regrow'],...night,phenomena:'scatter',mission:'rescue'},
+ '90502':{dress:['mantis'],turnStart:['mantisMove','mantisAlarm'],drive:{...warpEntries.edge,yard:'city496'},settlement:'mantis',standard:true,fleet:'mantis',opening:'mantis'}
 }
 
 /* Absent optional flags are not numbers. Read modifiers through this boundary. */

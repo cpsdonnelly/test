@@ -35,7 +35,7 @@ export async function driveTurn(g,ship,rule,api){
  g.diveTurn1395=g.turn
  const {ai,roll,ask,record,say,point}=api
  if(!ship.warpHidden){
-  if(ai||!await ask({title:'Mantis · experimental drive',body:'Dive into the warp? On '+driveFailure+'+ the drive fails permanently.',yes:'DIVE',no:'STAY'}))return
+  if(ai?!api.dives:!await ask({title:'Mantis · experimental drive',body:'Dive into the warp? On '+driveFailure+'+ the drive fails permanently.',yes:'DIVE',no:'STAY'}))return
   const r=roll()
   ship.driveBroken=r>=driveFailure
   record('Warp dive · '+r,ship.driveBroken?'Engine failed':'Mantis hidden')

@@ -1,3 +1,7 @@
+import {lartFate,lartLine,lartWinner} from './hammer.js'
+import {kravertusGrade,kravertusScore,kravertusWinner} from './kravertus.js'
+import {choirLine,choirWinner} from './choir.js'
+import {baitWinner,lytanLine,standOver,standWinner} from './lytan.js'
 import {dataOut} from './cometCover.js'
 import {lachlonWinner,runnerOf} from './lachlon.js'
 import {marksFallen,markedOut} from './marked.js'
@@ -56,6 +60,10 @@ export const goals={
  140:{stop:'prizes',result:'prizes',report:'prizes'},141:{stop:'belt',result:'belt',pilot:'Garit'},
  142:{stop:'battle',noLoss:true,win:'intact',report:'protectors'},
  143:{stop:'battle',commanders:true,win:'heroes',report:'heroes'},
+ 108:{stop:'hammer',result:'hammer',report:'hammer'},
+ 78:{stop:'kravertus',result:'kravertus',report:'kravertus'},
+ 60:{stop:'choir',win:'choir',report:'choir'},
+ 54:{stop:'fleets',win:'lytanBait',report:'lytan'},149:{stop:'lytanStand',win:'lytanStand',report:'lytan'},
  144:{stop:'rescue',win:'rescue',report:'Captains rescued',spare:3},
  145:{stop:'noLoss',win:'intact',minimum:limits.wing,report:'necrons'},
  146:{stop:'belt',result:'belt',pilot:'Ly’tan'},147:{stop:'rescue',win:'rescue',report:'Mines deployed'},
@@ -161,6 +169,9 @@ export function sheetStop(r,g,atk,api){
  const present=team=>ships.some(s=>s.team===team&&alive(s))
  switch(rule?.stop){
   case 'quest':{const q=ships.find(s=>s.quest);return !!q&&(q.dead||q.off||!!q.escaped)||!present(1-(q?.team??atk))&&!reserves(1-(q?.team??atk)).length}
+  case 'choir':return choirWinner(ships,atk)!==null
+  case 'hammer':return !!lartFate(g,r.table[0]/20)
+  case 'kravertus':return !ships.some(s=>attack(s)&&alive(s))||!present(def)&&!reserves(def).length
   case 'haven':return lachlonWinner(ships,atk,present(atk)||!!reserves(atk).length)!==undefined
   case 'wolves':return huntWinner(ships,atk,present(atk))!==undefined
   case 'counter':return !present(atk)||!present(1-atk)
@@ -190,6 +201,8 @@ export function sheetStop(r,g,atk,api){
   case 'commerce':return !present(atk)||!ships.some(s=>s.freight683&&alive(s))
   case 'pursuit':return ships.some(s=>s.dead||s.leftHunt||s.escaped)
   case 'mantis':return ships.some(s=>attack(s)&&(s.dead||s.disengaged))||!ships.some(s=>s.cls==='city496'&&alive(s))
+  case 'fleets':return [0,1].some(t=>!present(t)&&!reserves(t).length)
+  case 'lytanStand':return standOver(ships)||!present(def)
   case 'rescue':if(ships.some(s=>s.win1388||protectedLoss(s,rule)))return true;break
   case 'relic':return ships.some(s=>isReliquary(s)&&s.dead)||[0,1].some(t=>!ships.some(s=>s.team===t&&!s.fixed&&alive(s)))
   case 'raid':return !!api.raidOver()
@@ -259,6 +272,8 @@ export function sheetResult(r,g,atk,diff,freight,api){
  switch(r.goal?.result){
   case 'drill':return passed(g)?0:1
   case 'port':return portWinner(g.ships,atk,api.alive,r.table[1]/20)??null
+  case 'hammer':return lartWinner(lartFate(g,r.table[0]/20),atk)
+  case 'kravertus':return kravertusWinner(kravertusScore(g.ships,atk,r.table[0]/20,api.crippled??(s=>s.hp<=s.maxHp/2)).points,atk)
   case 'fields':{const up=t=>g.ships.some(s=>s.team===t&&api.alive(s));return fieldVerdict(g.fields,up(atk),up(1-atk))==='hunters'?atk:1-atk}
   case 'haven':return g.ships.some(s=>s.havenBase&&api.alive(s))?1-atk:atk
   case 'objectives':return draftWin(g,atk)
@@ -327,6 +342,7 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
    const q=ships.find(s=>s.quest);if(!q)return undefined
    return questGrade(q,rule).won?q.team:1-q.team
   }
+  case 'choir':return choirWinner(ships,atk)
   case 'haven':return lachlonWinner(ships,atk,a.some(live))
   case 'targets':return win(marksFallen(ships))
   case 'wolves':return huntWinner(ships,atk,a.some(live))??null
@@ -337,6 +353,8 @@ export function sheetOutcome(r,ships,atk,turn,diff,alive){
   case 'holds':return win(convoyHolds(ships).share<.6)
   case 'data':return win(dataOut(ships,atk))
   case 'treasure':{const [x,y]=treasureTally(ships,atk);return x===y?null:win(x>y)}
+  case 'lytanBait':return baitWinner([...a,...d],atk)
+  case 'lytanStand':return standWinner([...a,...d],atk)
   case 'bastion':return win(d.some(s=>s.bastion&&s.dead))
   case 'hulk':return win(a.some(s=>s.doomHulk&&!s.dead&&(s.low||live(s)&&!d.some(live))))
   case 'heap':return win(heapFate(a.concat(d))==='destroyed')
@@ -397,6 +415,8 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
   case 'counter':return cargoTally(ships,atk)+none
   case 'booty':return bootyReport(ships,atk)+none
   case 'port':return portReport(ships,atk)+none
+  case 'hammer':return lartLine(lartFate(g,r.table[0]/20))+none
+  case 'kravertus':{const v=kravertusScore(ships,atk,r.table[0]/20,api.crippled??(s=>s.hp<=s.maxHp/2));return kravertusGrade(v.points)+' · '+v.points+' points'+v.rows.map(q=>'\n'+(q[0]>0?'+':'')+q[0]+' '+q[1]).join('')+none}
   case 'heap':return heapReport(ships)+none
   case 'patrol':return 'Escaped ships count for neither side'+none
   case 'fields':return fieldLine(g.fields)+(searched(g.fields)===haven.fields?' · the Haven is found':'')+none
@@ -418,8 +438,10 @@ export function sheetSummary(r,g,atk,w,mine,theirs,freight,api){
    return [m.dead?'Mantis destroyed':m.escaped?'Mantis escaped':m.leftHunt?'Missed escape zone':'',n.dead?'Daedalus destroyed':n.leftHunt?'Daedalus withdrew':'',m.pursuitRaid?'Daedalus · '+m.pursuitRaid:'',w===null?'Draw':'','Trial'].filter(Boolean).join(' · ')
   }
   case 'mantis':return (w===atk?'Mantis escaped · dockyard intact':!ships.some(s=>s.cls==='city496'&&alive(s))?
-    'Dockyard lost':'Mantis failed to complete extraction')+' · trial'
-  case 'Mines deployed':case 'Captains rescued':return (ships.some(s=>s.win1388)?rule.report:'Objective not completed')+' · trial'
+    'Dockyard lost':'Mantis failed to complete extraction')
+  case 'choir':return choirLine(ships)+none
+  case 'lytan':return lytanLine(ships,atk)+none
+  case 'Mines deployed':case 'Captains rescued':return (ships.some(s=>s.win1388)?rule.report:'Objective not completed')
   case 'relic':return (ships.some(s=>isReliquary(s)&&s.dead)?'Reliquary destroyed':'Reliquary held')+
     ' · Tau capitals left: '+a.filter(s=>!s.escort&&alive(s)).length
   case 'depots':return ships.filter(s=>s.depot1384&&s.dead).length+'/'+limits.depots+' depots destroyed · '+

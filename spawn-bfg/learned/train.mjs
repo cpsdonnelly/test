@@ -2,7 +2,7 @@
 // here for training; test.mjs checks the two agree. Offline only: `cd learned && npm i` first.
 //   node learned/train.mjs <exportDir> <outDir>
 // Env: D (width, 96), H (heads, 4), L (attention layers, 4; 0 = the no-attention baseline), E (scenario code, 16),
-// EPOCHS (10), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu), CODE_L2 (0.01: how hard the
+// EPOCHS (10), CHUNKS (1: saves a pass), DECAY (1), BATCH (64), LR (0.001), SEED, BACKEND (node, the default, else wasm or cpu), CODE_L2 (0.01: how hard the
 // codes below a parent are pulled to 0: a rule combination, a sub-family, a scenario, a fleet list. A level with few
 // games leans on its parent: the axes' main effects, the family, the faction).
 // Writes <outDir>/net.json (the best epoch on validation, for model.mjs) and <outDir>/report.json.
@@ -141,9 +141,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   /* The starting network is scored first, on the same games as every pass after it. */
   if (!done && env('INIT')) { report.start = { val: measure(net, Dd.val, 128), ...(Dd.test?.n ? { test: measure(net, Dd.test, 128) } : {}) }; console.log('start', JSON.stringify(report.start)) }
   let best = Math.min(Infinity, ...report.epochs.map(e => e.val.rmse ** 2 + e.val.logloss))
-  for (let ep = report.epochs.length; ep < EPOCHS; ep++) {
-    s = seed + ep * 7919; const order = pool.slice().sort(() => rnd() - .5), t0 = Date.now(); let sum = 0, nb = 0
-    for (let k = 0; k < order.length; k += BATCH) {
+  /* CHUNKS=4 saves and scores the network four times a pass. DECAY=0.1 brings the learning rate down in a straight line to a tenth by the end. */
+  const CHUNKS = +(env('CHUNKS') || 1), DECAY = +(env('DECAY') || 1), rate = opt.learningRate, steps = Math.ceil(pool.length / BATCH) * EPOCHS
+  let order, pass = -1; report.chunks = CHUNKS; report.decay = DECAY
+  for (let ep = report.epochs.length; ep < EPOCHS * CHUNKS; ep++) {
+    const now = Math.floor(ep / CHUNKS), t0 = Date.now(), share = k => Math.round(order.length / BATCH * k / CHUNKS) * BATCH; let sum = 0, nb = 0
+    if (now !== pass) { pass = now; s = seed + pass * 7919; order = pool.slice().sort(() => rnd() - .5) }
+    for (let k = share(ep % CHUNKS), end = ep % CHUNKS === CHUNKS - 1 ? order.length : share(ep % CHUNKS + 1); k < end; k += BATCH) {
+      opt.learningRate = rate * (1 - (1 - DECAY) * Math.min(1, (pass * order.length + k) / BATCH / steps))
       const t = batch(Dd.train, order.slice(k, k + BATCH), cfg, JUDGED)
       const l = opt.minimize(() => lossOf(forward(net, t), t, net), true); sum += l.dataSync()[0]; l.dispose(); t.dispose(); nb++
     }

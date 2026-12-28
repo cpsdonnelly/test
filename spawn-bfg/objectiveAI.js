@@ -1,3 +1,4 @@
+import {hammer,lartSuspects} from './hammer.js'
 import {ashore} from './arcianr.js'
 import {mawStrip} from './mawBlockade.js'
 import {suspects} from './wolfHunt.js'
@@ -66,7 +67,8 @@ export const sheetTactics={
  '90165':{aim:'webGate'},
  '90177':{aim:'narrows'},
  '70136':{aim:'fields'},
- '50103':{aim:'haven'},
+ '50103':{aim:'spire'},
+ '70102':{aim:'heap',stays:true},
  '80521':{aim:'palace'},
  '60202':{aim:'planetAssault'},
  '60203':{aim:'solar'},
@@ -90,7 +92,12 @@ export const sheetTactics={
  '90046':{aim:'fieldSalvage'},
  '90056':{aim:'moon'},
  '90101':{cards:true},
- '90102':{aim:'mines'},
+ '20006':{aim:'lytan'},
+ '90201':{aim:'lytan'},
+ '90066':{aim:'choir',bolt:true},
+ '90106':{aim:'raiderRun',bolt:true,stays:true},
+ '30036':{aim:'hammer',stays:true},
+ '90102':{aim:'mines',stays:true},
  '90103':{aim:'boarding'},
  '90104':{aim:'captive'},
  '90105':{cards:true},
@@ -111,8 +118,8 @@ export const sheetTactics={
  '80201':{aim:'targets'},
  '90153':{aim:'targets'},
  '90185':{aim:'flagEscape'},
- '90501':{aim:'rescue'},
- '90502':{aim:'mantis'},
+ '90501':{aim:'rescue',stays:true},
+ '90502':{aim:'mantis',stays:true,spares:'city496'},
 }
 
 /* The API supplies current gameplay functions; read the board and its size live.
@@ -274,11 +281,27 @@ export function makeObjectiveAI(board,api){
   return mice?32*d-60*Math.max(0,1.8-Math.min(board.width()-Math.abs(x),board.depth()-Math.abs(z))):-24*d}
  aims.mantis=(s,x,z)=>{
   if(s.team!==ATK())return 0;
-  if(s.ready1396)return 180*Math.max(Math.abs(x),Math.abs(z));
+  if(s.ready1396)return -180*Math.min(board.width()-Math.abs(x),board.depth()-Math.abs(z));
   const d=board.current().ships.find(q=>q.cls==='city496');
   return d?-200*Math.abs(Math.hypot(x-d.x,z-d.z)-s.base-d.base):0}
  aims.colony=(s,x,z)=>s===board.current().mantis895?-50*Math.hypot(x-board.current().nua895.x,z-board.current().nua895.z):s===board.current().nua895&&clear895()?-60*Math.hypot(x+6,z):0
  aims.runner=(s,x,z)=>s.runner882?-55*Math.hypot(x+8.75,z):0
+ /* Crowe closes on the nearest ship not yet searched, or on the one a raid has pointed out. */
+ aims.hammer=(s,x,z)=>{
+  if(!s.huntsLart)return 0
+  const g=board.current(),marks=g.pod?[{...g.pod,base:0,lead:hammer.pod}]:lartSuspects(g.ships,alive).map(t=>({x:t.x,z:t.z,base:t.base,lead:speedM(t)}))
+  /* meet a running transport where it will be when he gets there, not where it is now */
+  const speed=Math.max(1,speedM(s)),turns=t=>Math.max(1,Math.min(4,Math.ceil(Math.hypot(t.x-s.x,t.z-s.z)/(speed+t.lead))))
+  /* staying west of the ships still to search lets them come to him; one that gets past is gone */
+  const past=g.pod||!marks.length?0:Math.max(0,x-Math.min(...marks.map(t=>t.x))+s.base)
+  return -.12*winValue()*past+winValue()*(g.pod?1:.5)*Math.max(0,...marks.map(t=>proximity(s,x,z,Math.max(-board.width(),t.x-t.lead*turns(t)),t.z,s.base+t.base)))}
+ /* The lone raider scores by getting away in one piece, and trades shots on the way. */
+ aims.raiderRun=(s,x,z,yaw)=>s.quest?winValue()*(.15*x+.5*fwd(yaw??s.yaw)[0]):0
+ /* Chaos closes on the Black Ship; its own side stays between it and the hunters. */
+ aims.choir=(s,x,z)=>{
+  const q=board.current().ships.find(t=>t.choirShip)
+  if(!q||q===s||s.fixed||!alive(q))return 0
+  return winValue()*(q.team===s.team?.1:.4)*proximity(s,x,z,q.x+q.quest,q.z,1.5)}
  aims.captive=(s,x,z)=>{
   const t=board.current().holder877||board.current().trader877;
   return s.captive877?180*Math.max(Math.abs(x)/9,Math.abs(z)/6):t?125*proximity(s,x,z,t.x,t.z,.7):0}
@@ -302,7 +325,15 @@ export function makeObjectiveAI(board,api){
   if(s.team===ATK())return Math.max(0,...left.map(t=>share*(others.some(q=>q.team===s.team&&near(q,t)<near(s,t))?.35:1)*proximity(s,x,z,t.x,t.z,t.b)))
   return Math.max(0,...left.map(t=>others.some(q=>q.team!==s.team&&near(q,t)<=3)?share*.5*proximity(s,x,z,t.x,t.z,t.b):0))
  }
- aims.haven=(s,x,z)=>{const t=board.current().ships.find(q=>q.havenBase&&alive(q));return !t||s===t||s.low||s.team!==ATK()?0:winValue()*.25*proximity(s,x,z,t.x,t.z,3)}
+ /* The searchers bring their guns to bear on the Haven Spire; the Eldar guard it by shooting (its mark below). */
+ aims.spire=(s,x,z)=>{
+  const t=s.team===ATK()&&!s.low&&!s.fixed&&board.current().ships.find(q=>q.havenBase&&alive(q))
+  return t?winValue()*.5*proximity(s,x,z,t.x,t.z,1.5):0}
+ /* The patrol makes for the small planet, which wakes the Orks, then closes on the Hulk once it can be seen. */
+ aims.heap=(s,x,z)=>{
+  if(s.team!==ATK()||s.fixed||s.low)return 0
+  const t=board.current().ships.find(q=>q.heap&&alive(q)&&onTable(q))
+  return t?winValue()*.5*proximity(s,x,z,t.x,t.z,2):15*Math.min(x,0)-6*Math.abs(z)}
  aims.webGate=(s,x,z)=>{const t=gateOf(board.current().ships);return !t||t.dead||s.fixed||s.low?0:webGate.kept*progress()*(s.escort?.3:1.6)*proximity(s,x,z,t.x,t.z,webGate.hold-.1)}
  aims.pursuit=(s,x,z)=>s.team===ATK()?30*x-Math.abs(z)*3:0
  aims.flagEscape=(s,x)=>s.flag871?-20*x:0
@@ -327,8 +358,20 @@ export function makeObjectiveAI(board,api){
  aims.intercept=(s,x,z)=>s.team===DEF()?20*x-3*Math.abs(z):0
  aims.deck=(s,x,z)=>s.team===ATK()?Math.max(0,
    ...board.current().ships.filter(m=>alive(m)&&m.deck959).map(m=>120*proximity(s,x,z,m.x,m.z,1.5))):0
- aims.mines=(s,x,z)=>s.mines1388?-80*Math.hypot(x-8.2,z):0
- aims.rescue=(s,x,z)=>s.key1388?-45*Math.hypot(x,z):0
+ /* Nua'ta needs one creature of each Kraken group within reach. His friends keep out of the swarm's way,
+    since losing any of them ends it. */
+ aims.mines=(s,x,z)=>{
+  const g=board.current();if(s.team!==ATK()||s.low)return 0
+  if(!s.mines1388)return -60*g.ships.reduce((n,q)=>n+(q.team!==s.team&&alive(q)&&onTable(q)?proximity(s,x,z,q.x,q.z,1.5):0),0)
+  const gap=k=>Math.min(99,...g.ships.filter(q=>q.kr1388===k&&alive(q)&&onTable(q)).map(q=>Math.hypot(x-q.x,z-q.z)))
+  const far=Math.max(gap(1),gap(2))
+  return far>=99?-80*Math.hypot(x-7.2,z+2):far<=.95?400:-80*far}
+ /* The captains keep together and turn toward the rescuer; she wants both of them in reach at once. */
+ aims.rescue=(s,x,z)=>{
+  const g=board.current(),key=k=>g.ships.find(q=>q.key1388===k&&alive(q)),near=q=>q?Math.hypot(x-q.x,z-q.z):0
+  if(s.key1388===4){const far=Math.max(near(key(1)),near(key(2)));return far<=.95?400:-80*far}
+  if(s.key1388!==1&&s.key1388!==2)return 0
+  return -60*near(key(3-s.key1388))-20*near(key(4))}
  aims.scout=(s,x,z)=>s.taska967?35*x-65*Math.max(0,
    ...board.current().ships.filter(t=>t.ecf967&&alive(t)).map(t=>Math.max(0,3.2-Math.hypot(x-t.x,z-t.z)))):0
  aims.shipyards=(s,x,z)=>{
@@ -394,8 +437,11 @@ export function makeObjectiveAI(board,api){
   tow:q=>q.towedHulk?.5:0,
   norduun:q=>q.norduunCargo?.2:q.grandCruiser?.3:0,
   flagship:q=>q.flag873?.5:0,
+  lytan:q=>q.mustLive||q.lytan?.35:0,
   flame:q=>q.cls==='flame4'?.5:0,
   haven:q=>q.homeward?.5:0,
+  heap:q=>q.heap?.5:0,
+  spire:q=>q.havenBase?.5:0,
   targets:q=>q.marked?.4:0,
   infiltration:q=>q.infiltrate1071?.3:0,
   intercept:q=>hulls1070().includes(q)?.3:0,
@@ -417,5 +463,12 @@ export function makeObjectiveAI(board,api){
    return (plan.cards?v+cardValue(s,x,z):plan.visit?v+visitValue(s,z):v)||0
   }catch{return 0}
  }
- return {value,mark,aims,proximity,cardValue,patrolRisk,infiltrate}
+ /* A mission's own ships are lost to it once they leave, and a runner goes flat out while that costs it nothing. */
+ const keeps=s=>!!board.plan()?.stays&&s.team===ATK()
+ const bolts=s=>!!board.plan()?.bolt&&!!s.quest
+ /* Sprinting blind takes such a ship past its goal, or into the enemy. */
+ const strays=(s,x,z)=>keeps(s)&&value(s,x,z,s.yaw)<value(s,s.x,s.z,s.yaw)
+ /* a target whose loss would lose the attacker the mission */
+ const spares=(m,t)=>m.team===ATK()&&t.cls===board.plan()?.spares
+ return {value,mark,keeps,bolts,strays,spares,aims,proximity,cardValue,patrolRisk,infiltrate}
 }

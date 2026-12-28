@@ -14,13 +14,13 @@ const envoyFit={
  castellan:{title:'Castellan · Heavy Escort',skin79:'picketTrap',pts:50,turn:90,weapons:[{name:'Prow railguns',mount:'prow',range:30,fp:3,arcs:['left','front','right']},fish(2)]}
 }
 export function fit1380(s,n,attacker,personal=false){
- if(![54,56,63,73,76,77,79,80,93,97,135,136,137,138,139,140,142,143,144,145,148,149,150,151,152,153].includes(n))return
+ if(![54,56,63,73,76,77,79,80,93,97,135,136,137,138,139,140,142,143,144,145,147,148,149,150,151,152,153].includes(n))return
  if(n===140?attacker:n===138?!attacker:false)return
  if([149,153].includes(n)&&!attacker)return
  if(s.pdd1380&&!personal)return
  const c=s.cls
  if(!['protector','custodian','castellan','warden5','emissary'].includes(c))return
- if(n===73&&envoyFit[c]){
+ if([73,135].includes(n)&&envoyFit[c]){
   const fit=envoyFit[c]
   Object.assign(s,fit,{speed:20,turrets:2,weapons:fit.weapons.map(w=>({...w,...w.decks45?{decks45:{...w.decks45}}:{},fired:false}))})
   return
@@ -163,7 +163,7 @@ export function night1388(g,a,ever,organ,price){
   s.name=s.unit.name=(ever?['Ry’zon','L’ikei','Sheva’s','Spirit of Arina']:['Ry’zon','L’ikei','Nua’ta','Sheva’s','Tas’ka'])[i];s.key1388=i+1
   if(!i){fit1380(s,ever?144:147,true,true);s.ry1380=true}
   if(ever){if(i===3){s.ld=s.crew80=s.unit.ld=10;s.faction='eldar';s.ally66='corsair';s.legend443={title:s.name,rerolls:3};s.cmd={title:s.name,pts:0,ld:10,rerolls:3};s.wing255=true;s.wingCmd255=s.legend443;s.wingCmd255.ship=s;continue}
-   s.hp=i===2?1:5;if(i!==1)s.weapons=s.weapons.filter(w=>!w.bays);if(!i)s.ion1388=true;if(i===2){s.crit.port=1;s.shieldsGone=true;s.braced=1}
+   s.hp=i===2?1:5;if(i!==1)s.weapons=s.weapons.filter(w=>!w.bays);if(!i)s.ion1388=true;if(i===2){s.crit.port=1;s.shieldsGone=true;s.braced=1;s.lastResort=true}
   }else if(i===2)s.mines1388=3
  }
  for(const [i,u] of bugs.entries()){
