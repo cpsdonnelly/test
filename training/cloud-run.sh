@@ -4,12 +4,13 @@
 #   bash cloud-run.sh play    <run folder>                                        start it, or carry on after a stop
 #   bash cloud-run.sh status  <run folder>
 #   bash cloud-run.sh update  <game clone> <backup clone> <old run> <new run>     stop an old run, file it under old-version/, set up a new one
+#   bash cloud-run.sh stop    <run folder>                                        end it for good and save everything
 #   bash cloud-run.sh restore <game clone> <backup clone> <run folder> <branch>   carry on in a new container
 # WORKERS=n in front of play sets how many games run at once (default 4, fewer on a small machine).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 stop() { echo "STOPPED: $*" >&2; exit 1; }
-usage() { sed -n 3,7p "$0"; exit 1; }
+usage() { sed -n 3,8p "$0"; exit 1; }
 
 # The run keeps its own copy of the trainer and the game, so later pushes can't change it half way.
 copy_code() { # game clone, game commit, run folder
@@ -34,6 +35,17 @@ save() { # run folder, minutes a growing file must have been left alone (0 once 
   git -C "$b" push -q -u origin HEAD
 }
 
+# play sits in the run's own training folder: end it the way Ctrl+C would, then wait for its last save
+halt() {
+  for p in /proc/[0-9]*; do if [ "$(readlink "$p/cwd" 2>/dev/null)" = "$1/code/training" ] && tr '\0' ' ' < "$p/cmdline" 2>/dev/null | grep -q 'cloud-run.sh play'; then kill -TERM "${p#/proc/}" 2>/dev/null || true; fi; done
+  flock -w 60 "$1/lock" true || stop "the run is still playing. Stop its background task, then run this again."
+  flock -w 600 "$1/save.lock" true || stop 'the run is still saving. Run this again in a few minutes.'
+}
+last_save() { # run folder, name
+  save "$1" 0; git -C "$1/backup" fetch -q origin "run-claude-$2"
+  [ "$(git -C "$1/backup" rev-parse HEAD)" = "$(git -C "$1/backup" rev-parse FETCH_HEAD)" ] || stop 'the last save did not reach GitHub. Nothing was moved or deleted.'
+}
+
 rules_of() { sed -n 's/^export const RULES_EPOCH = \([0-9]*\).*/\1/p' "$1/learned/rules-epoch.mjs"; }
 
 case ${1:-} in
@@ -44,16 +56,18 @@ update)
   [ ! -e "$new" ] || stop "$new already exists. Choose a new folder."
   was=$(rules_of "$old/code/spawn-bfg"); now=$(rules_of "$2"); [ "${now:-0}" -gt "${was:-0}" ] || stop "the run plays rules version $was and the game clone holds $now. Pull the game first."
   name=$(cat "$old/code/training/runs/tuning/run-name.txt"); filed=$(dirname "$old")/old-version/rules-$was-$name; [ ! -e "$filed" ] || stop "$filed already exists"
-  # play sits in the run's own training folder: end it the way Ctrl+C would, then wait for its last save
-  for p in /proc/[0-9]*; do if [ "$(readlink "$p/cwd" 2>/dev/null)" = "$old/code/training" ] && tr '\0' ' ' < "$p/cmdline" 2>/dev/null | grep -q 'cloud-run.sh play'; then kill -TERM "${p#/proc/}" 2>/dev/null || true; fi; done
-  flock -w 60 "$old/lock" true || stop "the old run is still playing. Stop its background task, then run this again."
-  flock -w 600 "$old/save.lock" true || stop 'the old run is still saving. Run this again in a few minutes.'
+  halt "$old"
   printf 'Run %s\nRules version: %s (old)\nStopped: %s, to restart on rules version %s\nIts games still count: tools/pool-saves.mjs drops the ones a later rule change affects.\n' "$name" "$was" "$(date -u +%F)" "$now" > "$old/backup/OLD-VERSION.txt"
-  save "$old" 0; git -C "$old/backup" fetch -q origin "run-claude-$name"
-  [ "$(git -C "$old/backup" rev-parse HEAD)" = "$(git -C "$old/backup" rev-parse FETCH_HEAD)" ] || stop 'the last save did not reach GitHub. Nothing was moved.'
+  last_save "$old" "$name"
   mkdir -p "$(dirname "$filed")"; mv "$old" "$filed"; git -C "$backup" worktree repair "$filed/backup" >/dev/null
   echo "Run $name is saved and filed in $filed"
   bash "$here/cloud-run.sh" setup "$2" "$3" "$new"; echo "New rules version: $now. Now: play $new";;
+stop)
+  [ $# = 2 ] || usage
+  run=$(realpath "$2") || stop "no run at $2"; d=$run/code/training/runs/tuning; [ -f "$d/run-name.txt" ] && [ -d "$run/backup" ] || stop "$run is not a run folder"
+  name=$(cat "$d/run-name.txt"); halt "$run"
+  printf 'Run %s\nRules version: %s\nStopped for good: %s, after %s updates. Its games count like any others.\n' "$name" "$(rules_of "$run/code/spawn-bfg")" "$(date -u +%F)" "$(cat "$d/ledger.ndjson" 2>/dev/null | wc -l)" > "$run/backup/STOPPED.txt"
+  last_save "$run" "$name"; echo "Run $name is stopped, and everything is on branch run-claude-$name";;
 setup)
   [ $# = 4 ] || usage
   run=$(realpath -m "$4"); [ ! -e "$run" ] || stop "$run already exists. Use play to carry on, or choose a new folder."

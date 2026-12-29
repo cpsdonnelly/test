@@ -1,8 +1,14 @@
 # Handover: help play the shared runs
 
-You are a Claude in a cloud session. Your task is to keep one machine playing for **Battlefleet**. Several machines share each tuning run and each test match, so more machines finish it sooner. Don't change the game's code, publish the game or edit the task list.
+You are a Claude in a cloud session. Your task is to keep one machine playing for **Battlefleet**. Several machines share each tuning run, test match and round of self-play, so more machines finish it sooner. Don't change the game's code, publish the game or edit the task list.
 
-**If your own 200,000-game run is still going, finish it first.** Its games are useful, and two runs on one machine slow each other down.
+**If your own 200,000-game run is still going,** finish it first, unless the owner told you to stop it. To stop it for good, with everything saved (`my-run` is its folder; yours may be `my-run-2`):
+
+```bash
+git -C test pull && bash test/training/cloud-run.sh stop my-run
+```
+
+It must end with "is stopped". Never delete its folder or its branch: its games train the network.
 
 ## 1. Get the code
 
@@ -26,7 +32,7 @@ git -C game pull origin main && git -C battlefleet-backup fetch
 
 ## 2. Join and play
 
-**Helping (most machines).** This joins whatever shared run is open, plays it to the end, then waits for the next one. Test matches come first, then tuning. Start it as a **tracked background task** with the longest limit you have:
+**Helping (most machines).** This joins whatever shared run is open, plays it to the end, then waits for the next one. Test matches come first, then self-play, then tuning. It leaves a tuning run by itself when a match or self-play opens, and goes back afterwards. Start it as a **tracked background task** with the longest limit you have:
 
 ```bash
 node game/tools/shared-run.mjs help game battlefleet-backup shared
