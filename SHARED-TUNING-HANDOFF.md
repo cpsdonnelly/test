@@ -32,7 +32,7 @@ git -C game pull origin main && git -C battlefleet-backup fetch
 
 ## 2. Join and play
 
-**Helping (most machines).** This joins whatever shared run is open, plays it to the end, then waits for the next one. Test matches come first, then self-play, then tuning. It leaves a tuning run by itself when a match or self-play opens, and goes back afterwards. Start it as a **tracked background task** with the longest limit you have:
+**Helping (most machines).** This joins whatever shared run is open, plays it to the end, then waits for the next one. Test matches come first, then self-play, then tuning. It leaves a tuning run by itself when a match or self-play opens, moves on when a run has nothing left for it, and goes back afterwards. It also fetches new versions of the game by itself between runs. Start it as a **tracked background task** with the longest limit you have:
 
 ```bash
 node game/tools/shared-run.mjs help game battlefleet-backup shared
