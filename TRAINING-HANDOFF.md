@@ -2,7 +2,7 @@
 
 You are a Claude in a cloud session. Your task is to train one network for **Battlefleet** on saved games, with one command. It takes most of a day. Don't change the game's code, publish the game or edit the task list.
 
-The owner gives you a **kind**: `recorded` or `all`. Another Claude trains the other one, and a match decides which is better.
+The owner gives you a **kind**: `recorded`, `all` or `sizes`. If the owner also gives you a name, use it in place of `29dec-all`. Another Claude trains the other one, and a match decides which is better.
 
 **If your machine is playing a tuning run or helping with a shared run, stop that first** (`SHARED-TUNING-HANDOFF.md` says how to stop and save a tuning run). Training needs every core.
 
@@ -38,6 +38,12 @@ For `all`:
 
 ```bash
 bash game/tools/train-net.sh battlefleet-backup training-net 29dec-all all
+```
+
+For `sizes` (the same network on 3%, 10% and 30% of the games, one after the other; it ends with `ALL SIZES FINISHED`, and the logs are in `training-net/size-*/net/train.log`):
+
+```bash
+bash game/tools/train-sizes.sh battlefleet-backup training-net 30dec-size
 ```
 
 It installs the trainer, downloads the games, prepares them, then trains. It ends with a line that starts `FINISHED`.
