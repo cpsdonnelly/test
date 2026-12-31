@@ -4,7 +4,7 @@ Current on 28 December 2026. This file holds the present state only. Update it i
 
 ## The game
 - **Battlefleet** on Spawn, `@thepangaean/battlefleet`. The owner is thepangaean on Spawn and cpsdonnelly on GitHub. Savi is the other builder and pushes to the same main branch.
-- **Files moved on 31 December:** tests are in `tests/` (was `audit/`), notes in `docs/notes/`, the task list in `docs/`, and the screens are in `screens/`, out of `game.js`. The copy of the game in this repo's `spawn-bfg/` still has the old layout.
+- **Files moved on 31 December:** tests are in `tests/` (was `audit/`), notes in `docs/notes/`, the task list in `docs/`, and the screens are in `screens/`, out of `game.js`. The rule files are in `rules/`, `missions/`, `fleets/`, `campaign/`, `computer/`, `duel/` and `shipyard/`; ship models stay at the top because Spawn names them by place. The game's `AGENTS.md` has the map. The copy of the game in this repo's `spawn-bfg/` still has the old layout.
 - Read the game's `AGENTS.md` first, then `docs/SAVI-TASKS.md` (the live task list). Architecture: `docs/notes/architecture-plan.md`. Rulings and open guesses: `docs/notes/savi-guesses.md`.
 
 ## Where things stand
