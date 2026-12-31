@@ -15,7 +15,7 @@ usage() { sed -n 3,8p "$0"; exit 1; }
 # The run keeps its own copy of the trainer and the game, so later pushes can't change it half way.
 copy_code() { # game clone, game commit, run folder
   mkdir -p "$3/code/spawn-bfg" "$3/code/training"
-  git -C "$1" archive "$2" -- . ':!cdn' ':!audit/records' | tar -xf - -C "$3/code/spawn-bfg"
+  git -C "$1" archive "$2" -- . ':!cdn' ':!audit/records' ':!tests/records' | tar -xf - -C "$3/code/spawn-bfg"
   [ -f "$3/code/spawn-bfg/sharpbench.mjs" ] || stop "$1 is not the game"
 }
 

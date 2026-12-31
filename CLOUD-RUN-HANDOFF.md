@@ -71,7 +71,7 @@ bash test/training/cloud-run.sh restore game battlefleet-backup my-run run-claud
 Pull the repos when you check in, and read what changed:
 
 - `HANDOFF.md` in this repo: the state of everything, including the other runs.
-- `SAVI-TASKS.md` and the end of `audit/claude-batch-review-3.md` in the game: tasks and recent rulings.
+- `docs/SAVI-TASKS.md` and the end of `docs/notes/claude-batch-review-3.md` in the game: tasks and recent rulings.
 - `learned/rules-epoch.mjs` in the game: `RULES_EPOCH`, the rules version. It was 262 on 28 December.
 
 If the rules version goes up while you play, carry on. Training leaves out only the games a rule change affects. Restart on newer rules only if the owner asks.
@@ -103,6 +103,6 @@ The trainer compares the tuned weights with the live Hard AI and prints `adopt`.
 
 ## Rules
 
-- Keep saved games, ledgers and anything from the game's `audit/records`, `audit/run2*` and `audit/eval26` out of this public repo. They go only to the private backup.
+- Keep saved games, ledgers and anything from the game's `tests/records`, `tests/run2*` and `tests/eval26` out of this public repo. They go only to the private backup.
 - Stop only programs you started. Don't force-push, and don't delete branches or saved games.
 - With the owner: open with the answer, use short plain sentences, no flattery, no em dashes. Say plainly when something failed or wasn't checked.
