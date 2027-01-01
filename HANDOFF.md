@@ -1,6 +1,6 @@
 # Battlefleet: handoff for the next Claude
 
-Current on 1 January 2027, 05:00 UTC. This file holds the present state only. Update it in place and delete what is no longer true; git history keeps the old versions.
+Current on 1 January 2027, 06:50 UTC. This file holds the present state only. Update it in place and delete what is no longer true; git history keeps the old versions.
 
 ## The game
 - **Battlefleet** on Spawn, `@thepangaean/battlefleet`. The owner is thepangaean on Spawn and cpsdonnelly on GitHub. Savi is the other builder and pushes to the same main branch.
@@ -9,7 +9,7 @@ Current on 1 January 2027, 05:00 UTC. This file holds the present state only. Up
 
 ## Where things stand
 - **Missions:** 189 of 211 finished on main, 22 held: 3 lack only campaign parts, 9 need a new system each, 10 wait for the owner's rulings (asked on 27 December). The 33 with substitute ships are done. What each held one needs: `docs/notes/held-missions.md`. Reviews: `docs/notes/claude-batch-review-3.md` (next is Review 92). Rules version 265.
-- **Live** is `77b4bc21`, published 31 December. Dev is well ahead. On 1 January the owner said to publish once three things are fixed: the architecture, Multi Player and the phone menus. What is still missing is one real match in a Spawn room (next lines) and a full `tools/check.sh` pass on that commit. The 14 unclear missions stay hidden on live. Any other publish needs the owner's yes. Spawn does not let automated browsers into a public game, so ask the owner to look at the live page.
+- **Live** is `77b4bc21`, published 31 December. Dev is well ahead. On 1 January the owner said to publish once three things are fixed: the architecture, Multi Player and the phone menus. A whole battle has been played in a real Spawn room by one player against the computer (alternate activation, on a phone screen). Claude can't fill both seats: Spawn counts all its plays as one person, so two real people have not been seen together. The owner has been asked whether to publish on that. `828f5baa8` passed the full check. Spawn allows 100 room plays in any 7 days, 727 seconds each.
 - **Difficulty targets** (owner, 29 December): Hard 200 Elo above Normal, then Very Hard 400. Measured on plain deathmatch as a mirror match, reported by faction; other missions only need about the same training. The mark for 200 is a score of 76%. Normal's rules stay frozen as the yardstick.
 - **Where the AI is (31 December):** the champion network (`champions/outside-1.json`, 975,715 games, self-play run `2ae4c29f`) with a 6,2 search is 185 Elo above Normal over 864 pairs. It is now Hard, in `computer/judge.js` and written there by `tools/seat-judge.mjs`. The old Hard was 148. Champion against the old Hard directly: 54.5% over 1,200 pairs, 31 Elo ahead. Eldar are the one faction it may fly worse than live Hard; `eldar-hard.sh` settles it. Weakest above Normal: Necrons 62, Tau 116. The search network adds nothing clear (192 with it) and is off.
 - **Training size (the owner's graph):** 3% of the pool 77 Elo, no network 126, 237,620 games 181, 796,866 games 180, champion 191. The 10% and 30% networks are being measured, the full pool (`net-30dec-all`) is in training on a Haiku.
