@@ -1,6 +1,6 @@
 # Battlefleet: handoff for the next Claude
 
-Current on 1 January 2027, 03:20 UTC. This file holds the present state only. Update it in place and delete what is no longer true; git history keeps the old versions.
+Current on 1 January 2027, 05:00 UTC. This file holds the present state only. Update it in place and delete what is no longer true; git history keeps the old versions.
 
 ## The game
 - **Battlefleet** on Spawn, `@thepangaean/battlefleet`. The owner is thepangaean on Spawn and cpsdonnelly on GitHub. Savi is the other builder and pushes to the same main branch.
